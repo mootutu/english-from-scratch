@@ -1,0 +1,233 @@
+[
+  {
+    "id": "letter_a", "upper": "A", "lower": "a", "name": "A", "nameIpa": "/eɪ/",
+    "sound": "/æ/", "soundPhonemeId": "ph_ae",
+    "example": { "en": "apple", "zh": "苹果", "ipa": "/ˈæpəl/" },
+    "pinyinNote": "拼音 a 读「啊」；字母音 /æ/ 嘴角更往两边拉，介于「啊」和「诶」之间。字母名读 /eɪ/，像「诶一」连起来。",
+    "mouthTip": "下巴放低，嘴角往两边拉开，像咧嘴笑。",
+    "confusable": ["e"],
+    "audioName": "letters/name/a.mp3", "audioSound": "letters/sound/a.mp3"
+  },
+  {
+    "id": "letter_b", "upper": "B", "lower": "b", "name": "B", "nameIpa": "/biː/",
+    "sound": "/b/", "soundPhonemeId": "ph_b",
+    "example": { "en": "bus", "zh": "公共汽车", "ipa": "/bʌs/" },
+    "pinyinNote": "拼音 b 后面总带着「o」（玻）；英语 /b/ 只是双唇一碰一放，不加元音，喉咙还要振动。",
+    "mouthTip": "双唇合上，再轻轻弹开，喉咙有振动。",
+    "confusable": ["d", "p"],
+    "audioName": "letters/name/b.mp3", "audioSound": "letters/sound/b.mp3"
+  },
+  {
+    "id": "letter_c", "upper": "C", "lower": "c", "name": "C", "nameIpa": "/siː/",
+    "sound": "/k/", "soundPhonemeId": "ph_k",
+    "example": { "en": "cat", "zh": "猫", "ipa": "/kæt/" },
+    "pinyinNote": "拼音 c 读「次」；英语 c 从不读「次」。在 a、o、u 前读 /k/（cat），在 e、i、y 前读 /s/（city）。",
+    "mouthTip": "舌根抵住上颚后部，突然放开，吐一小股气。",
+    "confusable": ["k", "s"],
+    "audioName": "letters/name/c.mp3", "audioSound": "letters/sound/c.mp3"
+  },
+  {
+    "id": "letter_d", "upper": "D", "lower": "d", "name": "D", "nameIpa": "/diː/",
+    "sound": "/d/", "soundPhonemeId": "ph_d",
+    "example": { "en": "duck", "zh": "鸭子", "ipa": "/dʌk/" },
+    "pinyinNote": "拼音 d 读「得」，带着元音；英语 /d/ 不带元音，喉咙振动。词尾的 d（bed, good）要发出来，不能吞掉。",
+    "mouthTip": "舌尖抵在上门牙后面的牙龈上，弹开，喉咙振动。",
+    "confusable": ["b"],
+    "audioName": "letters/name/d.mp3", "audioSound": "letters/sound/d.mp3"
+  },
+  {
+    "id": "letter_e", "upper": "E", "lower": "e", "name": "E", "nameIpa": "/iː/",
+    "sound": "/e/", "soundPhonemeId": "ph_e",
+    "example": { "en": "egg", "zh": "鸡蛋", "ipa": "/eɡ/" },
+    "pinyinNote": "拼音 e 读「鹅」，舌头靠后；英语字母音 /e/ 像短促的「诶」，舌头靠前。字母名读 /iː/，像拼音的「衣」。",
+    "mouthTip": "嘴半开，嘴角略向两边，比 /æ/ 张得小。",
+    "confusable": ["a", "i"],
+    "audioName": "letters/name/e.mp3", "audioSound": "letters/sound/e.mp3"
+  },
+  {
+    "id": "letter_f", "upper": "F", "lower": "f", "name": "F", "nameIpa": "/ef/",
+    "sound": "/f/", "soundPhonemeId": "ph_f",
+    "example": { "en": "fish", "zh": "鱼", "ipa": "/fɪʃ/" },
+    "pinyinNote": "和拼音 f 的辅音基本一样，但单独发时不加「o」（佛）。字母名读 /ef/，最后嘴唇停在 f 的位置。",
+    "mouthTip": "上门牙轻贴下唇，往外吹气，喉咙不振动。",
+    "audioName": "letters/name/f.mp3", "audioSound": "letters/sound/f.mp3"
+  },
+  {
+    "id": "letter_g", "upper": "G", "lower": "g", "name": "G", "nameIpa": "/dʒiː/",
+    "sound": "/ɡ/", "soundPhonemeId": "ph_g",
+    "example": { "en": "gift", "zh": "礼物", "ipa": "/ɡɪft/" },
+    "pinyinNote": "拼音 g 读「哥」；英语 g 通常读 /ɡ/，不带元音，喉咙振动。在 e、i 前有时读 /dʒ/（gym）。字母名读 /dʒiː/，不读「哥」。",
+    "mouthTip": "舌根抵住上颚后部，放开时喉咙振动。",
+    "confusable": ["j", "q"],
+    "audioName": "letters/name/g.mp3", "audioSound": "letters/sound/g.mp3"
+  },
+  {
+    "id": "letter_h", "upper": "H", "lower": "h", "name": "H", "nameIpa": "/eɪtʃ/",
+    "sound": "/h/", "soundPhonemeId": "ph_h",
+    "example": { "en": "hat", "zh": "帽子", "ipa": "/hæt/" },
+    "pinyinNote": "拼音 h（喝）喉咙里有明显摩擦；英语 /h/ 只是轻轻哈气，几乎没有摩擦。字母名读 /eɪtʃ/，开头是「诶」，不是「爱」。",
+    "mouthTip": "嘴摆成后面元音的样子，轻轻哈一口气，像对着镜子哈雾。",
+    "audioName": "letters/name/h.mp3", "audioSound": "letters/sound/h.mp3"
+  },
+  {
+    "id": "letter_i", "upper": "I", "lower": "i", "name": "I", "nameIpa": "/aɪ/",
+    "sound": "/ɪ/", "soundPhonemeId": "ph_i",
+    "example": { "en": "it", "zh": "它", "ipa": "/ɪt/" },
+    "pinyinNote": "拼音 i 读「衣」，又长又紧；英语字母音 /ɪ/ 短而放松，介于「衣」和「诶」之间。字母名读 /aɪ/，像「爱」。",
+    "mouthTip": "嘴巴和舌头都放松，比「衣」张开一点，发得短。",
+    "confusable": ["e"],
+    "audioName": "letters/name/i.mp3", "audioSound": "letters/sound/i.mp3"
+  },
+  {
+    "id": "letter_j", "upper": "J", "lower": "j", "name": "J", "nameIpa": "/dʒeɪ/",
+    "sound": "/dʒ/", "soundPhonemeId": "ph_dzh",
+    "example": { "en": "jam", "zh": "果酱", "ipa": "/dʒæm/" },
+    "pinyinNote": "拼音 j（鸡）嘴角扁平；英语 j 读 /dʒ/，嘴唇往前噘，舌尖抬起，喉咙振动，也不同于翘舌的 zh。拼音 y 的音在英语里写作 y，不是 j。",
+    "mouthTip": "嘴唇稍往前噘，舌尖抵上牙龈后方，再滑开，喉咙振动。",
+    "confusable": ["g", "y"],
+    "audioName": "letters/name/j.mp3", "audioSound": "letters/sound/j.mp3"
+  },
+  {
+    "id": "letter_k", "upper": "K", "lower": "k", "name": "K", "nameIpa": "/keɪ/",
+    "sound": "/k/", "soundPhonemeId": "ph_k",
+    "example": { "en": "key", "zh": "钥匙", "ipa": "/kiː/" },
+    "pinyinNote": "和拼音 k 很像，也要送气；但单独发时不加「e」（科）。英语里 c 和 k 常常发同一个音 /k/。",
+    "mouthTip": "舌根抵住上颚后部，放开时吐出一小股气。",
+    "confusable": ["c"],
+    "audioName": "letters/name/k.mp3", "audioSound": "letters/sound/k.mp3"
+  },
+  {
+    "id": "letter_l", "upper": "L", "lower": "l", "name": "L", "nameIpa": "/el/",
+    "sound": "/l/", "soundPhonemeId": "ph_l",
+    "example": { "en": "leg", "zh": "腿", "ipa": "/leɡ/" },
+    "pinyinNote": "词首和拼音 l 一样；但英语 l 还能出现在词尾（ball, milk），这时舌尖也要抵住上牙龈，不能丢。字母名读 /el/，结尾舌尖抵住。",
+    "mouthTip": "舌尖抵住上门牙后的牙龈，气流从舌头两侧出去。",
+    "confusable": ["n", "r"],
+    "audioName": "letters/name/l.mp3", "audioSound": "letters/sound/l.mp3"
+  },
+  {
+    "id": "letter_m", "upper": "M", "lower": "m", "name": "M", "nameIpa": "/em/",
+    "sound": "/m/", "soundPhonemeId": "ph_m",
+    "example": { "en": "map", "zh": "地图", "ipa": "/mæp/" },
+    "pinyinNote": "和拼音 m 一样。区别在词尾：普通话没有以 m 结尾的音，英语词尾 m（am, ham）嘴唇一定要合上，别读成 n。",
+    "mouthTip": "双唇闭合，用鼻子出声。",
+    "confusable": ["n"],
+    "audioName": "letters/name/m.mp3", "audioSound": "letters/sound/m.mp3"
+  },
+  {
+    "id": "letter_n", "upper": "N", "lower": "n", "name": "N", "nameIpa": "/en/",
+    "sound": "/n/", "soundPhonemeId": "ph_n",
+    "example": { "en": "nose", "zh": "鼻子", "ipa": "/noʊz/" },
+    "pinyinNote": "和拼音 n 一样。如果你的方言 n、l 不分，要特别注意：night 和 light 是两个词。",
+    "mouthTip": "舌尖抵住上牙龈，气流从鼻子出来。",
+    "confusable": ["l", "m"],
+    "audioName": "letters/name/n.mp3", "audioSound": "letters/sound/n.mp3"
+  },
+  {
+    "id": "letter_o", "upper": "O", "lower": "o", "name": "O", "nameIpa": "/oʊ/",
+    "sound": "/ɑː/", "soundPhonemeId": "ph_o",
+    "example": { "en": "olive", "zh": "橄榄", "ipa": "/ˈɑːlɪv/" },
+    "pinyinNote": "拼音 o 读「喔」，嘴唇撮圆；美式字母音 /ɑː/ 嘴张大、嘴唇不圆，接近「啊」（英式 /ɒ/ 嘴唇略圆）。字母名读 /oʊ/，像「欧」。",
+    "mouthTip": "下巴放低，嘴张大，嘴唇放松，不要撮圆。",
+    "confusable": ["a", "u"],
+    "audioName": "letters/name/o.mp3", "audioSound": "letters/sound/o.mp3"
+  },
+  {
+    "id": "letter_p", "upper": "P", "lower": "p", "name": "P", "nameIpa": "/piː/",
+    "sound": "/p/", "soundPhonemeId": "ph_p",
+    "example": { "en": "pen", "zh": "笔", "ipa": "/pen/" },
+    "pinyinNote": "和拼音 p 一样要送气，但单独发时不加「o」（坡）。词尾 p（cup, map）双唇要合上，不能吞掉。",
+    "mouthTip": "双唇闭紧，突然张开吐一口气，能吹动面前的纸片。",
+    "confusable": ["b", "q"],
+    "audioName": "letters/name/p.mp3", "audioSound": "letters/sound/p.mp3"
+  },
+  {
+    "id": "letter_q", "upper": "Q", "lower": "q", "name": "Q", "nameIpa": "/kjuː/",
+    "sound": "/kw/", "soundPhonemeId": "ph_kw",
+    "example": { "en": "queen", "zh": "女王", "ipa": "/kwiːn/" },
+    "pinyinNote": "拼音 q 读「七」；英语 q 几乎总和 u 写在一起（qu），读 /kw/，是 k 紧接着 w。字母名读 /kjuː/，和 cue 同音。",
+    "mouthTip": "先摆好 k 的舌位，嘴唇同时撮圆，放开时直接滑到 w。",
+    "confusable": ["p", "g"],
+    "audioName": "letters/name/q.mp3", "audioSound": "letters/sound/q.mp3"
+  },
+  {
+    "id": "letter_r", "upper": "R", "lower": "r", "name": "R", "nameIpa": "/ɑːr/",
+    "sound": "/r/", "soundPhonemeId": "ph_r",
+    "example": { "en": "red", "zh": "红色", "ipa": "/red/" },
+    "pinyinNote": "拼音 r（日）舌尖翘起，有摩擦；英语 /r/ 舌尖往后卷但不碰上颚，没有摩擦，嘴唇略噘圆。注意 right 和 light 不同。",
+    "mouthTip": "嘴唇稍微噘圆，舌尖往后卷，不碰到任何地方。",
+    "confusable": ["l"],
+    "audioName": "letters/name/r.mp3", "audioSound": "letters/sound/r.mp3"
+  },
+  {
+    "id": "letter_s", "upper": "S", "lower": "s", "name": "S", "nameIpa": "/es/",
+    "sound": "/s/", "soundPhonemeId": "ph_s",
+    "example": { "en": "sun", "zh": "太阳", "ipa": "/sʌn/" },
+    "pinyinNote": "和拼音 s 的辅音一样，但单独发只是「嘶」的气流，不带「i」（思）。词尾 s（bus, yes）要清楚发出来。",
+    "mouthTip": "上下牙轻轻合拢，舌尖靠近上牙龈，送出「嘶」的气流。",
+    "confusable": ["z"],
+    "audioName": "letters/name/s.mp3", "audioSound": "letters/sound/s.mp3"
+  },
+  {
+    "id": "letter_t", "upper": "T", "lower": "t", "name": "T", "nameIpa": "/tiː/",
+    "sound": "/t/", "soundPhonemeId": "ph_t",
+    "example": { "en": "ten", "zh": "十", "ipa": "/ten/" },
+    "pinyinNote": "和拼音 t 一样要送气，但单独发时不加「e」（特）。词尾 t（cat, hot）要轻轻发出来，不吞掉，也不加元音。",
+    "mouthTip": "舌尖抵住上牙龈，弹开吐气。",
+    "confusable": ["d"],
+    "audioName": "letters/name/t.mp3", "audioSound": "letters/sound/t.mp3"
+  },
+  {
+    "id": "letter_u", "upper": "U", "lower": "u", "name": "U", "nameIpa": "/juː/",
+    "sound": "/ʌ/", "soundPhonemeId": "ph_u",
+    "example": { "en": "umbrella", "zh": "雨伞", "ipa": "/ʌmˈbrelə/" },
+    "pinyinNote": "拼音 u 读「乌」，嘴唇撮圆；英语字母音 /ʌ/ 嘴唇不圆，短而放松，像轻声的「啊」。字母名读 /juː/，和 you 同音。",
+    "mouthTip": "嘴半开，嘴唇不圆，全身放松，短短地发。",
+    "confusable": ["a", "o"],
+    "audioName": "letters/name/u.mp3", "audioSound": "letters/sound/u.mp3"
+  },
+  {
+    "id": "letter_v", "upper": "V", "lower": "v", "name": "V", "nameIpa": "/viː/",
+    "sound": "/v/", "soundPhonemeId": "ph_v",
+    "example": { "en": "van", "zh": "面包车", "ipa": "/væn/" },
+    "pinyinNote": "拼音里没有 v 这个音（输入法用 v 代替 ü）。英语 /v/ 要上齿轻咬下唇，喉咙振动；不要读成 w，very 不是 wery。",
+    "mouthTip": "上门牙轻贴下唇，像发 f，但喉咙要振动。",
+    "confusable": ["w", "f"],
+    "audioName": "letters/name/v.mp3", "audioSound": "letters/sound/v.mp3"
+  },
+  {
+    "id": "letter_w", "upper": "W", "lower": "w", "name": "W", "nameIpa": "/ˈdʌbəljuː/",
+    "sound": "/w/", "soundPhonemeId": "ph_w",
+    "example": { "en": "window", "zh": "窗户", "ipa": "/ˈwɪndoʊ/" },
+    "pinyinNote": "和拼音 w 接近，都要撮圆嘴唇。有些人说拼音 w 时上齿会碰下唇，英语 /w/ 不能碰，否则就成了 v。字母名读 /ˈdʌbəljuː/（double-u），三个音节。",
+    "mouthTip": "嘴唇撮圆往前噘，再迅速张开，牙齿不碰嘴唇。",
+    "confusable": ["v"],
+    "audioName": "letters/name/w.mp3", "audioSound": "letters/sound/w.mp3"
+  },
+  {
+    "id": "letter_x", "upper": "X", "lower": "x", "name": "X", "nameIpa": "/eks/",
+    "sound": "/ks/", "soundPhonemeId": "ph_ks",
+    "example": { "en": "box", "zh": "盒子", "ipa": "/bɑːks/" },
+    "pinyinNote": "拼音 x 读「希」；英语 x 通常读 /ks/（box, six），是 k 加 s 两个音，多出现在词尾。字母名读 /eks/，一个音节。",
+    "mouthTip": "先 k 后 s，两个音紧紧连在一起，中间不加元音。",
+    "audioName": "letters/name/x.mp3", "audioSound": "letters/sound/x.mp3"
+  },
+  {
+    "id": "letter_y", "upper": "Y", "lower": "y", "name": "Y", "nameIpa": "/waɪ/",
+    "sound": "/j/", "soundPhonemeId": "ph_j",
+    "example": { "en": "yes", "zh": "是", "ipa": "/jes/" },
+    "pinyinNote": "词首 y 读 /j/，和拼音 y（衣）开头的音一样。音标 /j/ 就是这个音，不是拼音 j。在词尾 y 常读元音：my /maɪ/，happy /ˈhæpi/。字母名读 /waɪ/。",
+    "mouthTip": "舌面抬近上颚，像要说「衣」，再迅速滑到后面的元音。",
+    "confusable": ["j"],
+    "audioName": "letters/name/y.mp3", "audioSound": "letters/sound/y.mp3"
+  },
+  {
+    "id": "letter_z", "upper": "Z", "lower": "z", "name": "Z", "nameIpa": "/ziː/",
+    "sound": "/z/", "soundPhonemeId": "ph_z",
+    "example": { "en": "zoo", "zh": "动物园", "ipa": "/zuː/" },
+    "pinyinNote": "拼音 z（资）带一个 t 的成分；英语 /z/ 是 s 加上喉咙振动：先发长长的 s「嘶——」，舌头不动，再让喉咙振动，变成 zzz，开头不带 t。也不同于翘舌的 zh。字母名美式读 /ziː/，英式读 /zed/。",
+    "mouthTip": "舌位和 s 一样，同时让喉咙振动。",
+    "confusable": ["s"],
+    "audioName": "letters/name/z.mp3", "audioSound": "letters/sound/z.mp3"
+  }
+]

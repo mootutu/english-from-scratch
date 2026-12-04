@@ -1,0 +1,130 @@
+// Spaced repetition on top of ts-fsrs (docs/ROADMAP.md, 贯穿主线 → SRS).
+// Cards are keyed "itemId:face". One face per item per session.
+import { createEmptyCard, fsrs, generatorParameters, Rating, State } from 'ts-fsrs'
+import { FACES, itemById } from '../content'
+import { getState, update, logActivity } from './storage'
+
+export { Rating, State }
+
+export const scheduler = fsrs(
+  generatorParameters({ request_retention: 0.88, maximum_interval: 3650, enable_fuzz: true }),
+)
+
+const RETIRE_DAYS = 180
+/** Rough seconds per review, used to throttle new lessons. */
+export const SECONDS_PER_REVIEW = 9
+
+const DATE_FIELDS = ['due', 'last_review']
+
+function revive(card) {
+  const c = { ...card }
+  for (const f of DATE_FIELDS) if (c[f]) c[f] = new Date(c[f])
+  return c
+}
+
+function serialize(card) {
+  const c = { ...card }
+  for (const f of DATE_FIELDS) if (c[f] instanceof Date) c[f] = c[f].toISOString()
+  return c
+}
+
+export function cardKey(itemId, face) {
+  return `${itemId}:${face}`
+}
+
+/**
+ * Add cards for an item if they don't exist yet.
+ * @param {{itemId: string, kind: string, faces: string[]}} spec
+ */
+export function enroll({ itemId, kind, faces }, now = new Date()) {
+  let added = 0
+  update((s) => {
+    for (const face of faces) {
+      const key = cardKey(itemId, face)
+      if (s.srs[key]) continue
+      s.srs[key] = { kind, card: serialize(createEmptyCard(now)) }
+      added += 1
+    }
+  })
+  return added
+}
+
+export function isEnrolled(itemId) {
+  const prefix = `${itemId}:`
+  return Object.keys(getState().srs).some((k) => k.startsWith(prefix))
+}
+
+/** Can this card still be shown? (its item exists in content and the face is known) */
+function isLive(itemId, face) {
+  const { kind, item } = itemById(itemId)
+  return Boolean(item) && Boolean(FACES[kind]?.includes(face))
+}
+
+/**
+ * All due cards, at most one face per item, oldest due first.
+ * Cards whose item no longer exists are left out (storage.load() also removes them),
+ * so they can never block the review step.
+ */
+export function dueCards(now = new Date(), srs = getState().srs) {
+  const byItem = new Map()
+  for (const [key, entry] of Object.entries(srs)) {
+    if (entry.retired) continue
+    const due = new Date(entry.card.due)
+    if (due > now) continue
+    const itemId = key.slice(0, key.lastIndexOf(':'))
+    if (!isLive(itemId, key.slice(key.lastIndexOf(':') + 1))) continue
+    const prev = byItem.get(itemId)
+    if (!prev || due < prev.due) byItem.set(itemId, { key, itemId, face: key.slice(key.lastIndexOf(':') + 1), kind: entry.kind, due, state: entry.card.state })
+  }
+  return [...byItem.values()].sort((a, b) => a.due - b.due)
+}
+
+export function estimateReviewMinutes(now = new Date(), srs = getState().srs) {
+  return (dueCards(now, srs).length * SECONDS_PER_REVIEW) / 60
+}
+
+/** Should new lessons pause because the review backlog is too big? */
+export function shouldThrottleNew(now = new Date()) {
+  const { dailyGoalMin } = getState().settings
+  return estimateReviewMinutes(now) > dailyGoalMin * 0.5
+}
+
+/**
+ * Grade a card. rating: Rating.Again | Hard | Good | Easy
+ * Pass the same `now` used for previewIntervals(): ts-fsrs fuzz depends on the review time,
+ * so grading at a different moment schedules a different interval than the label showed.
+ */
+export function grade(key, rating, now = new Date()) {
+  update((s) => {
+    const entry = s.srs[key]
+    if (!entry) return
+    const { card } = scheduler.next(revive(entry.card), now, rating)
+    entry.card = serialize(card)
+    if (card.scheduled_days >= RETIRE_DAYS) entry.retired = true
+  })
+  logActivity({ reviews: 1, minutes: SECONDS_PER_REVIEW / 60 })
+}
+
+/** Preview the next due date for each rating, for button labels. Grade with the same `now`. */
+export function previewIntervals(key, now = new Date()) {
+  const entry = getState().srs[key]
+  if (!entry) return null
+  const out = {}
+  const rec = scheduler.repeat(revive(entry.card), now)
+  for (const r of [Rating.Again, Rating.Hard, Rating.Good, Rating.Easy]) {
+    out[r] = rec[r].card.due
+  }
+  return out
+}
+
+export function formatInterval(due, now = new Date()) {
+  const mins = Math.round((new Date(due) - now) / 60000)
+  if (mins < 60) return `${Math.max(1, mins)} 分钟`
+  const hours = Math.round(mins / 60)
+  if (hours < 24) return `${hours} 小时`
+  const days = Math.round(hours / 24)
+  if (days < 30) return `${days} 天`
+  const months = Math.round(days / 30)
+  if (months < 12) return `${months} 个月`
+  return `${(days / 365).toFixed(1)} 年`
+}

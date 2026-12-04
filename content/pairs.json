@@ -1,0 +1,79 @@
+[
+  {
+    "id": "pair_ship_sheep",
+    "focusZh": "短 /ɪ/ 和长 /iː/",
+    "contrastZh": "sheep 的 /iː/ 更长，嘴角往两边拉；ship 的 /ɪ/ 短而放松，舌头稍低，不是拼音的 i。",
+    "a": { "en": "ship", "zh": "船", "ipa": "/ʃɪp/", "audio": "pairs/ship.mp3" },
+    "b": { "en": "sheep", "zh": "绵羊", "ipa": "/ʃiːp/", "audio": "pairs/sheep.mp3" }
+  },
+  {
+    "id": "pair_bed_bad",
+    "focusZh": "/e/ 和 /æ/",
+    "contrastZh": "bad 的 /æ/ 下巴放得更低，嘴角往两边拉开；bed 的 /e/ 嘴张得小一些，下巴不用往下掉。",
+    "a": { "en": "bed", "zh": "床", "ipa": "/bed/", "audio": "pairs/bed.mp3" },
+    "b": { "en": "bad", "zh": "坏的", "ipa": "/bæd/", "audio": "pairs/bad.mp3" }
+  },
+  {
+    "id": "pair_think_sink",
+    "focusZh": "/θ/ 和 /s/",
+    "contrastZh": "think 的舌尖轻轻放在上下齿之间，往外送气；sink 的舌尖藏在牙齿后面，不伸出来。",
+    "a": { "en": "think", "zh": "想，思考", "ipa": "/θɪŋk/", "audio": "pairs/think.mp3" },
+    "b": { "en": "sink", "zh": "水槽", "ipa": "/sɪŋk/", "audio": "pairs/sink.mp3" }
+  },
+  {
+    "id": "pair_vest_west",
+    "focusZh": "/v/ 和 /w/",
+    "contrastZh": "vest 的上齿轻碰下唇，声带振动；west 的双唇先收圆再张开，牙齿不碰嘴唇。",
+    "a": { "en": "vest", "zh": "背心", "ipa": "/vest/", "audio": "pairs/vest.mp3" },
+    "b": { "en": "west", "zh": "西边", "ipa": "/west/", "audio": "pairs/west.mp3" }
+  },
+  {
+    "id": "pair_light_night",
+    "focusZh": "/l/ 和 /n/",
+    "contrastZh": "light 的气流从舌头两侧出来，鼻子不出气；night 的气流从鼻子出来。捏住鼻子试试：/l/ 能发出来，/n/ 发不出来。",
+    "a": { "en": "light", "zh": "光，灯", "ipa": "/laɪt/", "audio": "pairs/light.mp3" },
+    "b": { "en": "night", "zh": "夜晚", "ipa": "/naɪt/", "audio": "pairs/night.mp3" }
+  },
+  {
+    "id": "pair_light_right",
+    "focusZh": "/l/ 和 /r/",
+    "contrastZh": "light 的舌尖顶住上齿后面的牙龈；right 的舌尖不碰任何地方，稍微往后卷，嘴唇微微收圆。",
+    "a": { "en": "light", "zh": "光，灯", "ipa": "/laɪt/", "audio": "pairs/light.mp3" },
+    "b": { "en": "right", "zh": "右边；对的", "ipa": "/raɪt/", "audio": "pairs/right.mp3" }
+  },
+  {
+    "id": "pair_full_fool",
+    "focusZh": "短 /ʊ/ 和长 /uː/",
+    "contrastZh": "fool 的 /uː/ 更长，嘴唇收得又圆又紧；full 的 /ʊ/ 短，嘴唇放松，只是微微收圆。",
+    "a": { "en": "full", "zh": "满的；吃饱的", "ipa": "/fʊl/", "audio": "pairs/full.mp3" },
+    "b": { "en": "fool", "zh": "傻瓜", "ipa": "/fuːl/", "audio": "pairs/fool.mp3" }
+  },
+  {
+    "id": "pair_man_men",
+    "focusZh": "/æ/ 和 /e/",
+    "contrastZh": "man 的 /æ/ 嘴张大，嘴角拉开；men 的 /e/ 嘴张得小。一个人是 man，几个人是 men，听错了意思就变了。",
+    "a": { "en": "man", "zh": "男人（一个）", "ipa": "/mæn/", "audio": "pairs/man.mp3" },
+    "b": { "en": "men", "zh": "男人们（几个）", "ipa": "/men/", "audio": "pairs/men.mp3" }
+  },
+  {
+    "id": "pair_cap_cup",
+    "focusZh": "/æ/ 和 /ʌ/",
+    "contrastZh": "cap 的嘴角往两边拉开；cup 的 /ʌ/ 嘴自然半张，放松，短促，有点像轻声的「啊」。",
+    "a": { "en": "cap", "zh": "鸭舌帽", "ipa": "/kæp/", "audio": "pairs/cap.mp3" },
+    "b": { "en": "cup", "zh": "杯子", "ipa": "/kʌp/", "audio": "pairs/cup.mp3" }
+  },
+  {
+    "id": "pair_three_free",
+    "focusZh": "/θ/ 和 /f/",
+    "contrastZh": "three 的舌尖放在上下齿之间；free 的上齿轻碰下唇。两个音都只送气，声带不振动。",
+    "a": { "en": "three", "zh": "三", "ipa": "/θriː/", "audio": "pairs/three.mp3" },
+    "b": { "en": "free", "zh": "免费的；自由的", "ipa": "/friː/", "audio": "pairs/free.mp3" }
+  },
+  {
+    "id": "pair_they_day",
+    "focusZh": "/ð/ 和 /d/",
+    "contrastZh": "they 的舌尖轻轻伸到上下齿之间，喉咙振动，气流从舌尖和牙齿的缝里慢慢出来；day 的舌尖藏在上齿后面的牙龈上，一弹就放开，不伸出来。",
+    "a": { "en": "they", "zh": "他们", "ipa": "/ðeɪ/", "audio": "pairs/they.mp3" },
+    "b": { "en": "day", "zh": "天；白天", "ipa": "/deɪ/", "audio": "pairs/day.mp3" }
+  }
+]

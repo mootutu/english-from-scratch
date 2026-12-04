@@ -1,0 +1,167 @@
+/* Home / 今日任务 (#/) */
+
+.today-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 28px;
+}
+
+.today-cta .btn--primary {
+  min-height: 48px;
+  padding: 12px 22px;
+}
+
+.today-cta__note {
+  font-size: 0.88rem;
+}
+
+.today-welcome {
+  margin-top: 8px;
+}
+
+.today-welcome + .today-welcome {
+  margin-top: 12px;
+}
+
+/* Task rows */
+
+.today-step {
+  min-height: 64px;
+}
+
+.today-step__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.today-step__opt {
+  margin-left: 8px;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.today-step__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.today-step__min {
+  display: none;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+@media (min-width: 520px) {
+  .today-step__min {
+    display: inline;
+  }
+}
+
+.today-step--done .entry__title {
+  color: var(--muted);
+}
+
+.today-step .chip {
+  white-space: nowrap;
+}
+
+/* Stats */
+
+.today-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+
+@media (min-width: 760px) {
+  .today-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+.today-stat {
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.today-stat__value {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 5vw, 2rem);
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.today-stat__unit {
+  margin-left: 4px;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.today-stat__label {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* Stage map */
+
+.today-map__hint {
+  font-size: 0.82rem;
+  text-align: right;
+}
+
+.today-stage--active {
+  border-color: var(--accent);
+}
+
+.today-stage__now {
+  margin-left: 10px;
+  font-family: var(--font-sans);
+}
+
+.today-stage__progress {
+  margin-bottom: 14px;
+}
+
+.today-stage--locked {
+  background: transparent;
+  border-style: dashed;
+}
+
+.today-stage--locked .topic-card__title,
+.today-stage--locked .topic-card__index {
+  color: var(--muted);
+}
+
+/* Quick links */
+
+.today-quick__card {
+  min-height: 0;
+}
+
+.today-quick__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent-wash);
+  color: var(--accent-ink);
+}
+
+.today-quick__icon svg {
+  width: 22px;
+  height: 22px;
+}

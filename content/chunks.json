@@ -1,0 +1,217 @@
+[
+  {
+    "id": "ch_hi", "scene": "greet", "en": "Hi.", "zh": "嗨。",
+    "say": null, "noteZh": "最常用的打招呼方式，对朋友、同事、店员都可以说。",
+    "audio": "chunks/hi.mp3"
+  },
+  {
+    "id": "ch_hello", "scene": "greet", "en": "Hello.", "zh": "你好。",
+    "say": null, "noteZh": "比 Hi 稍微正式一点，接电话时也说 Hello?",
+    "audio": "chunks/hello.mp3"
+  },
+  {
+    "id": "ch_good_morning", "scene": "greet", "en": "Good morning.", "zh": "早上好。",
+    "say": null, "noteZh": "中午以前都可以用。",
+    "audio": "chunks/good_morning.mp3"
+  },
+  {
+    "id": "ch_how_are_you", "scene": "greet", "en": "How are you?", "zh": "你好吗？",
+    "say": null, "noteZh": "这是打招呼，不是真的问你身体怎么样。简单回答一句就好。",
+    "audio": "chunks/how_are_you.mp3"
+  },
+  {
+    "id": "ch_good_thanks_and_you", "scene": "greet", "en": "Good, thanks. And you?", "zh": "挺好的，谢谢。你呢？",
+    "say": null, "noteZh": "回答 How are you? 的常用说法。最后问一句 And you? 显得更友好。",
+    "audio": "chunks/good_thanks_and_you.mp3"
+  },
+  {
+    "id": "ch_goodbye", "scene": "greet", "en": "Goodbye.", "zh": "再见。",
+    "say": null, "noteZh": "比较正式。熟人之间更常说 Bye. 或 See you.",
+    "audio": "chunks/goodbye.mp3"
+  },
+  {
+    "id": "ch_bye", "scene": "greet", "en": "Bye.", "zh": "拜拜。",
+    "say": null, "noteZh": null,
+    "audio": "chunks/bye.mp3"
+  },
+  {
+    "id": "ch_see_you", "scene": "greet", "en": "See you.", "zh": "回头见。",
+    "say": null, "noteZh": "不一定真的约好了见面，只是一种告别的说法。",
+    "audio": "chunks/see_you.mp3"
+  },
+
+  {
+    "id": "ch_im_lee", "scene": "intro", "en": "I'm Lee.", "zh": "我是 Lee。",
+    "say": null, "noteZh": "把 Lee 换成你自己的名字。英语自我介绍通常只说名字，不加「先生」「女士」。",
+    "audio": "chunks/im_lee.mp3"
+  },
+  {
+    "id": "ch_my_name_is_lee", "scene": "intro", "en": "My name is Lee.", "zh": "我叫 Lee。",
+    "say": null, "noteZh": "比 I'm Lee. 稍微正式一点。",
+    "audio": "chunks/my_name_is_lee.mp3"
+  },
+  {
+    "id": "ch_whats_your_name", "scene": "intro", "en": "What's your name?", "zh": "你叫什么名字？",
+    "say": null, "noteZh": "先介绍自己再问，会更自然：I'm Lee. What's your name?",
+    "audio": "chunks/whats_your_name.mp3"
+  },
+  {
+    "id": "ch_nice_to_meet_you", "scene": "intro", "en": "Nice to meet you.", "zh": "很高兴认识你。",
+    "say": null, "noteZh": "第一次见面时说。",
+    "audio": "chunks/nice_to_meet_you.mp3"
+  },
+  {
+    "id": "ch_nice_to_meet_you_too", "scene": "intro", "en": "Nice to meet you, too.", "zh": "我也很高兴认识你。",
+    "say": null, "noteZh": "别人先说了 Nice to meet you.，你就这样回答。",
+    "audio": "chunks/nice_to_meet_you_too.mp3"
+  },
+  {
+    "id": "ch_im_from_china", "scene": "intro", "en": "I'm from China.", "zh": "我来自中国。",
+    "say": null, "noteZh": "China 的 Ch 读 /tʃ/，不读成拼音的「拆」。",
+    "audio": "chunks/im_from_china.mp3"
+  },
+
+  {
+    "id": "ch_please", "scene": "polite", "en": "Please.", "zh": "请。",
+    "say": null, "noteZh": "请别人做事或要东西时几乎都要加。常放在句尾：Water, please.",
+    "audio": "chunks/please.mp3"
+  },
+  {
+    "id": "ch_thank_you", "scene": "polite", "en": "Thank you.", "zh": "谢谢。",
+    "say": null, "noteZh": "英语里对家人、朋友、店员都常说，小事也说。th 要把舌尖放在齿间，不读成 sank you。",
+    "audio": "chunks/thank_you.mp3"
+  },
+  {
+    "id": "ch_youre_welcome", "scene": "polite", "en": "You're welcome.", "zh": "不客气。",
+    "say": null, "noteZh": "别人说 Thank you. 时这样回答。",
+    "audio": "chunks/youre_welcome.mp3"
+  },
+  {
+    "id": "ch_no_problem", "scene": "polite", "en": "No problem.", "zh": "没事，小意思。",
+    "say": null, "noteZh": "回答 Thank you. 或 Sorry. 都可以，比 You're welcome. 更随意。",
+    "audio": "chunks/no_problem.mp3"
+  },
+  {
+    "id": "ch_sorry", "scene": "polite", "en": "Sorry.", "zh": "对不起。",
+    "say": null, "noteZh": "做错事、撞疼了人时道歉用。想引起别人注意或请人让路，用 Excuse me.；只是轻轻碰到人，两个都可以说。",
+    "audio": "chunks/sorry.mp3"
+  },
+  {
+    "id": "ch_excuse_me", "scene": "polite", "en": "Excuse me.", "zh": "打扰一下。",
+    "say": null, "noteZh": "主要用来引起注意、问路、请人让路，相当于「劳驾」「不好意思」。轻轻碰到人、打断别人时也常说；真的做错事再说 Sorry. 用升调说 Excuse me? 是「你说什么？」。",
+    "audio": "chunks/excuse_me.mp3"
+  },
+  {
+    "id": "ch_can_i_have_water", "scene": "polite", "en": "Can I have some water, please?", "zh": "可以给我一些水吗？",
+    "say": null, "noteZh": "整句记住，把 some water 换成你要的东西就能用：Can I have the menu, please? 句尾的 please 让请求更礼貌。",
+    "audio": "chunks/can_i_have_water.mp3"
+  },
+
+  {
+    "id": "ch_num_0", "scene": "numbers", "en": "Zero.", "zh": "零。",
+    "say": null, "noteZh": "说电话号码、房间号时，0 常读作 oh，和字母 O 一样。",
+    "audio": "chunks/num_0.mp3"
+  },
+  {
+    "id": "ch_num_1_3", "scene": "numbers", "en": "One, two, three.", "zh": "一、二、三。",
+    "say": null, "noteZh": "three 的 th 舌尖放在齿间，不读成 free 或 sree。",
+    "audio": "chunks/num_1_3.mp3"
+  },
+  {
+    "id": "ch_num_4_6", "scene": "numbers", "en": "Four, five, six.", "zh": "四、五、六。",
+    "say": null, "noteZh": "five 结尾的 v 要上齿碰下唇，不要吞掉。",
+    "audio": "chunks/num_4_6.mp3"
+  },
+  {
+    "id": "ch_num_7_9", "scene": "numbers", "en": "Seven, eight, nine.", "zh": "七、八、九。",
+    "say": null, "noteZh": "seven 有两个音节：SEV-en。",
+    "audio": "chunks/num_7_9.mp3"
+  },
+  {
+    "id": "ch_num_10_12", "scene": "numbers", "en": "Ten, eleven, twelve.", "zh": "十、十一、十二。",
+    "say": null, "noteZh": "eleven 和 twelve 要整个记，不像中文「十一」那样是「十」加「一」。",
+    "audio": "chunks/num_10_12.mp3"
+  },
+  {
+    "id": "ch_num_13_15", "scene": "numbers", "en": "Thirteen, fourteen, fifteen.", "zh": "十三、十四、十五。",
+    "say": null, "noteZh": "-teen 重音在后面：thir-TEEN。15 是 fifteen，不是 fiveteen。",
+    "audio": "chunks/num_13_15.mp3"
+  },
+  {
+    "id": "ch_num_16_18", "scene": "numbers", "en": "Sixteen, seventeen, eighteen.", "zh": "十六、十七、十八。",
+    "say": null, "noteZh": "eighteen 中间只有一个 t 音。",
+    "audio": "chunks/num_16_18.mp3"
+  },
+  {
+    "id": "ch_num_19_20", "scene": "numbers", "en": "Nineteen, twenty.", "zh": "十九、二十。",
+    "say": null, "noteZh": "nineteen 重音在后：nine-TEEN；twenty 重音在前：TWEN-ty。",
+    "audio": "chunks/num_19_20.mp3"
+  },
+
+  {
+    "id": "ch_sorry_question", "scene": "rescue", "en": "Sorry?", "zh": "不好意思，你说什么？",
+    "say": null, "noteZh": "用升调说，表示没听清，请对方再说一遍。比 What? 礼貌得多。",
+    "audio": "chunks/sorry_question.mp3"
+  },
+  {
+    "id": "ch_again_please", "scene": "rescue", "en": "Again, please.", "zh": "请再说一遍。",
+    "say": null, "noteZh": null,
+    "audio": "chunks/again_please.mp3"
+  },
+  {
+    "id": "ch_slowly_please", "scene": "rescue", "en": "Slowly, please.", "zh": "请说慢一点。",
+    "say": null, "noteZh": "听不懂很正常。直接请对方说慢点，大多数人都愿意。",
+    "audio": "chunks/slowly_please.mp3"
+  },
+  {
+    "id": "ch_i_dont_understand", "scene": "rescue", "en": "I don't understand.", "zh": "我不明白。",
+    "say": null, "noteZh": "前面加 Sorry 更客气：Sorry, I don't understand.",
+    "audio": "chunks/i_dont_understand.mp3"
+  },
+  {
+    "id": "ch_how_do_you_say_this", "scene": "rescue", "en": "How do you say this in English?", "zh": "这个用英语怎么说？",
+    "say": null, "noteZh": "指着东西问。也可以把 this 换成一个中文词，比如 How do you say「饺子」in English?",
+    "audio": "chunks/how_do_you_say_this.mp3"
+  },
+  {
+    "id": "ch_what_does_this_mean", "scene": "rescue", "en": "What does this mean?", "zh": "这是什么意思？",
+    "say": null, "noteZh": "指着一个词或一句话问。",
+    "audio": "chunks/what_does_this_mean.mp3"
+  },
+  {
+    "id": "ch_where_is_the_restroom", "scene": "rescue", "en": "Where is the restroom?", "zh": "洗手间在哪里？",
+    "say": null, "noteZh": "整句记住，把 the restroom 换成别的地方就能问路：Where is the subway? 前面加一句 Excuse me. 更礼貌。",
+    "audio": "chunks/where_is_the_restroom.mp3"
+  },
+
+  {
+    "id": "ch_yes", "scene": "yesno", "en": "Yes.", "zh": "是的。",
+    "say": null, "noteZh": null,
+    "audio": "chunks/yes.mp3"
+  },
+  {
+    "id": "ch_no", "scene": "yesno", "en": "No.", "zh": "不；不是；不要。",
+    "say": null, "noteZh": "单说 No. 有点生硬，常加一句 No, thanks. 或 Sorry, no.",
+    "audio": "chunks/no.mp3"
+  },
+  {
+    "id": "ch_ok", "scene": "yesno", "en": "OK.", "zh": "好的。",
+    "say": "Okay.", "noteZh": "读作两个字母名 O-K，重音在后面。",
+    "audio": "chunks/ok.mp3"
+  },
+  {
+    "id": "ch_sure", "scene": "yesno", "en": "Sure.", "zh": "当然可以。",
+    "say": null, "noteZh": "别人请你帮忙时常这样回答，比 Yes. 更自然。",
+    "audio": "chunks/sure.mp3"
+  },
+  {
+    "id": "ch_yes_please", "scene": "yesno", "en": "Yes, please.", "zh": "好的，麻烦了。",
+    "say": null, "noteZh": "别人问你要不要某样东西，接受时这样说，比只说 Yes. 礼貌。",
+    "audio": "chunks/yes_please.mp3"
+  },
+  {
+    "id": "ch_no_thanks", "scene": "yesno", "en": "No, thanks.", "zh": "不用了，谢谢。",
+    "say": null, "noteZh": "英语里对方会把第一次拒绝当真，不会像中文那样再三劝。想要就直接说 Yes, please.",
+    "audio": "chunks/no_thanks.mp3"
+  }
+]

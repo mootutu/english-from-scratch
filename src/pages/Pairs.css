@@ -1,0 +1,268 @@
+/* #/pairs — minimal pair listening practice. */
+
+.pairs-practice {
+  scroll-margin-top: 80px;
+}
+
+.pairs-tap {
+  min-height: 40px;
+}
+
+.pairs-practice .audio-btn:not(.audio-btn--icon),
+.pairs-list .audio-btn:not(.audio-btn--icon) {
+  min-height: 40px;
+}
+
+/* ---------- Intro ---------- */
+
+.pairs-intro {
+  display: grid;
+  gap: 18px;
+  max-width: var(--reading);
+}
+
+.pairs-intro p {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+.pairs-notice {
+  font-size: 0.85rem;
+}
+
+/* ---------- Round ---------- */
+
+.pairs-round {
+  display: grid;
+  gap: 18px;
+  max-width: var(--reading);
+}
+
+.pairs-round__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: -8px;
+}
+
+.pairs-round__count {
+  font-size: 0.85rem;
+  color: var(--accent-ink);
+}
+
+.pairs-round__score {
+  font-size: 0.85rem;
+}
+
+.pairs-round__prompt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pairs-round__prompt p {
+  margin: 0;
+}
+
+.pairs-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pairs-option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 128px;
+  padding: 18px 10px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.2s var(--ease), border-color 0.2s var(--ease),
+    background-color 0.2s var(--ease), opacity 0.2s var(--ease);
+}
+
+.pairs-option:hover:not(:disabled) {
+  border-color: var(--text);
+}
+
+.pairs-option:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.pairs-option:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.pairs-option:disabled {
+  cursor: default;
+}
+
+.pairs-option__en {
+  font-family: var(--font-serif);
+  font-size: clamp(1.7rem, 7vw, 2.3rem);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.pairs-option__ipa {
+  font-size: 0.95rem;
+}
+
+.pairs-option__zh {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.pairs-option__mark {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  color: var(--ok);
+}
+
+.pairs-option__mark svg {
+  width: 18px;
+  height: 18px;
+}
+
+.pairs-option.is-correct {
+  border-color: var(--ok);
+  background: var(--ok-wash);
+}
+
+.pairs-option.is-wrong {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+}
+
+.pairs-option.is-dim {
+  opacity: 0.6;
+}
+
+/* ---------- Feedback ---------- */
+
+.pairs-feedback {
+  display: grid;
+  gap: 14px;
+}
+
+.pairs-feedback__head {
+  margin: 0 0 6px;
+}
+
+.pairs-feedback__contrast {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.92rem;
+}
+
+.pairs-feedback__replay {
+  display: grid;
+  gap: 8px;
+}
+
+.pairs-next {
+  min-width: 140px;
+}
+
+/* ---------- Word line (word + IPA + meaning) ---------- */
+
+.pairs-word {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  min-width: 0;
+}
+
+.pairs-word .audio-btn span {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+}
+
+.pairs-word__zh {
+  font-size: 0.85rem;
+}
+
+/* ---------- Summary ---------- */
+
+.pairs-summary {
+  display: grid;
+  gap: 14px;
+  max-width: var(--reading);
+}
+
+.pairs-summary p {
+  margin: 0;
+}
+
+.pairs-summary__score {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.pairs-summary__num {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 9vw, 3.2rem);
+  line-height: 1;
+  color: var(--accent-ink);
+}
+
+.pairs-summary__title {
+  margin: 8px 0 0;
+  font-size: 1.15rem;
+}
+
+.pairs-summary__entry {
+  grid-template-columns: 32px minmax(0, 1fr);
+  align-items: start;
+}
+
+.pairs-summary__entry .entry__index {
+  padding-top: 4px;
+}
+
+.pairs-summary__rate {
+  margin-top: 6px;
+}
+
+.pairs-summary__words {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* ---------- All pairs ---------- */
+
+.pairs-card {
+  min-height: 0;
+}
+
+.pairs-card .topic-card__title {
+  font-family: var(--font-serif);
+}
+
+.pairs-card__words {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.pairs-rate--high {
+  color: var(--accent-ink);
+  font-weight: 600;
+}

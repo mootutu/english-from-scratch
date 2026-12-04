@@ -1,0 +1,338 @@
+{
+  "id": "p10",
+  "order": 10,
+  "layer": 2,
+  "titleZh": "ng 和 nk，以及 wh、ph、qu",
+  "titleEn": "ng, wh, ph, qu",
+  "ruleZh": "ng 读一个鼻音 /ŋ/；nk 里的 n 也读 /ŋ/。wh 读 /w/，ph 读 /f/，qu 读 /kw/，都当成一块来拼。",
+  "focusPhonemes": [
+    "ph_ng",
+    "ph_w",
+    "ph_f",
+    "ph_kw"
+  ],
+  "graphemes": [
+    {
+      "g": "ng",
+      "phonemeId": "ph_ng"
+    },
+    {
+      "g": "wh",
+      "phonemeId": "ph_w"
+    },
+    {
+      "g": "ph",
+      "phonemeId": "ph_f"
+    },
+    {
+      "g": "qu",
+      "phonemeId": "ph_kw"
+    }
+  ],
+  "words": [
+    {
+      "id": "w_sing",
+      "en": "sing",
+      "zh": "唱歌",
+      "ipa": "/sɪŋ/",
+      "segments": [
+        {
+          "g": "s",
+          "phonemeId": "ph_s"
+        },
+        {
+          "g": "i",
+          "phonemeId": "ph_i"
+        },
+        {
+          "g": "ng",
+          "phonemeId": "ph_ng"
+        }
+      ],
+      "audio": "words/sing.mp3",
+      "blendAudio": "phonics/blend/sing.mp3"
+    },
+    {
+      "id": "w_thing",
+      "en": "thing",
+      "zh": "东西；事情",
+      "ipa": "/θɪŋ/",
+      "segments": [
+        {
+          "g": "th",
+          "phonemeId": "ph_th"
+        },
+        {
+          "g": "i",
+          "phonemeId": "ph_i"
+        },
+        {
+          "g": "ng",
+          "phonemeId": "ph_ng"
+        }
+      ],
+      "audio": "words/thing.mp3",
+      "blendAudio": "phonics/blend/thing.mp3"
+    },
+    {
+      "id": "w_long",
+      "en": "long",
+      "zh": "长的",
+      "ipa": "/lɑːŋ/",
+      "ipaAlt": "/lɒŋ/",
+      "segments": [
+        {
+          "g": "l",
+          "phonemeId": "ph_l"
+        },
+        {
+          "g": "o",
+          "phonemeId": "ph_o"
+        },
+        {
+          "g": "ng",
+          "phonemeId": "ph_ng"
+        }
+      ],
+      "audio": "words/long.mp3",
+      "blendAudio": "phonics/blend/long.mp3"
+    },
+    {
+      "id": "w_think",
+      "en": "think",
+      "zh": "想；认为",
+      "ipa": "/θɪŋk/",
+      "segments": [
+        {
+          "g": "th",
+          "phonemeId": "ph_th"
+        },
+        {
+          "g": "i",
+          "phonemeId": "ph_i"
+        },
+        {
+          "g": "n",
+          "phonemeId": "ph_ng"
+        },
+        {
+          "g": "k",
+          "phonemeId": "ph_k"
+        }
+      ],
+      "audio": "words/think.mp3",
+      "blendAudio": "phonics/blend/think.mp3"
+    },
+    {
+      "id": "w_when",
+      "en": "when",
+      "zh": "什么时候",
+      "ipa": "/wen/",
+      "segments": [
+        {
+          "g": "wh",
+          "phonemeId": "ph_w"
+        },
+        {
+          "g": "e",
+          "phonemeId": "ph_e"
+        },
+        {
+          "g": "n",
+          "phonemeId": "ph_n"
+        }
+      ],
+      "audio": "words/when.mp3",
+      "blendAudio": "phonics/blend/when.mp3"
+    },
+    {
+      "id": "w_which",
+      "en": "which",
+      "zh": "哪一个",
+      "ipa": "/wɪtʃ/",
+      "segments": [
+        {
+          "g": "wh",
+          "phonemeId": "ph_w"
+        },
+        {
+          "g": "i",
+          "phonemeId": "ph_i"
+        },
+        {
+          "g": "ch",
+          "phonemeId": "ph_ch"
+        }
+      ],
+      "audio": "words/which.mp3",
+      "blendAudio": "phonics/blend/which.mp3"
+    },
+    {
+      "id": "w_quiz",
+      "en": "quiz",
+      "zh": "小测验",
+      "ipa": "/kwɪz/",
+      "segments": [
+        {
+          "g": "qu",
+          "phonemeId": "ph_kw"
+        },
+        {
+          "g": "i",
+          "phonemeId": "ph_i"
+        },
+        {
+          "g": "z",
+          "phonemeId": "ph_z"
+        }
+      ],
+      "audio": "words/quiz.mp3",
+      "blendAudio": "phonics/blend/quiz.mp3"
+    },
+    {
+      "id": "w_quick",
+      "en": "quick",
+      "zh": "快的",
+      "ipa": "/kwɪk/",
+      "segments": [
+        {
+          "g": "qu",
+          "phonemeId": "ph_kw"
+        },
+        {
+          "g": "i",
+          "phonemeId": "ph_i"
+        },
+        {
+          "g": "ck",
+          "phonemeId": "ph_k"
+        }
+      ],
+      "audio": "words/quick.mp3",
+      "blendAudio": "phonics/blend/quick.mp3"
+    },
+    {
+      "id": "w_dolphin",
+      "en": "dolphin",
+      "zh": "海豚",
+      "ipa": "/ˈdɑːlfɪn/",
+      "ipaAlt": "/ˈdɒlfɪn/",
+      "segments": [
+        {
+          "g": "d",
+          "phonemeId": "ph_d"
+        },
+        {
+          "g": "o",
+          "phonemeId": "ph_o"
+        },
+        {
+          "g": "l",
+          "phonemeId": "ph_l"
+        },
+        {
+          "g": "ph",
+          "phonemeId": "ph_f"
+        },
+        {
+          "g": "i",
+          "phonemeId": "ph_i"
+        },
+        {
+          "g": "n",
+          "phonemeId": "ph_n"
+        }
+      ],
+      "audio": "words/dolphin.mp3",
+      "blendAudio": "phonics/blend/dolphin.mp3"
+    }
+  ],
+  "families": [
+    {
+      "rime": "-ing",
+      "wordIds": [
+        "w_sing",
+        "w_thing"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "type": "spellTiles",
+      "wordId": "w_sing",
+      "distractors": [
+        "n",
+        "a"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_thing",
+      "optionIds": [
+        "w_thing",
+        "w_thin",
+        "w_think"
+      ]
+    },
+    {
+      "type": "spellTiles",
+      "wordId": "w_think",
+      "distractors": [
+        "s",
+        "ng"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_think",
+      "optionIds": [
+        "w_think",
+        "w_thing",
+        "w_thin"
+      ]
+    },
+    {
+      "type": "spellTiles",
+      "wordId": "w_when",
+      "distractors": [
+        "w",
+        "a"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_when",
+      "optionIds": [
+        "w_when",
+        "w_then",
+        "w_ten"
+      ]
+    },
+    {
+      "type": "spellTiles",
+      "wordId": "w_quick",
+      "distractors": [
+        "k",
+        "e"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_quiz",
+      "optionIds": [
+        "w_quiz",
+        "w_quick",
+        "w_which"
+      ]
+    },
+    {
+      "type": "spellTiles",
+      "wordId": "w_dolphin",
+      "distractors": [
+        "f",
+        "a"
+      ]
+    }
+  ],
+  "tipZh": "ng 是舌根抵住软腭的鼻音，像「嗯」的收尾，结尾不要加 g 或「哥」：sing 不读成 sing-ge。thin 和 thing 只差 n 和 ng，像「新」和「星」的区别。think 的结尾 k 要轻轻读出来。"
+}

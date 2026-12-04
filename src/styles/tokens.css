@@ -1,0 +1,78 @@
+/* Design tokens — values taken from mootutu.github.io (see docs/DESIGN.md). */
+:root {
+  --bg: #f4f1ea;
+  --surface: #faf8f3;
+  --surface-strong: #ebe6da;
+  --text: #1f1e1b;
+  --text-soft: #3d3b36;
+  --muted: #6e6a62;
+  --line: rgba(31, 30, 27, 0.12);
+  --line-strong: rgba(31, 30, 27, 0.22);
+  --accent: #c4633f;
+  --accent-ink: #a64d2c;
+  --accent-wash: rgba(196, 99, 63, 0.1);
+  --shadow: 0 1px 2px rgba(31, 30, 27, 0.04), 0 8px 24px -12px rgba(31, 30, 27, 0.18);
+
+  /* Semantic colours borrowed from the illustration palette */
+  --ok: #7d8a5c;
+  --ok-ink: #5b6640; /* --ok for small text: ≥4.5:1 on --ok-wash */
+  --ok-wash: rgba(154, 166, 122, 0.18);
+  --info: #5f86ad;
+  --info-wash: rgba(157, 186, 214, 0.22);
+  --warn: var(--accent);
+  --warn-wash: var(--accent-wash);
+
+  /* Illustration palette */
+  --illo-ink: #1f1e1b;
+  --illo-paper: #faf8f3;
+  --illo-clay: #d98a64;
+  --illo-olive: #9aa67a;
+  --illo-sky: #9dbad6;
+  --illo-sand: #e9dcc3;
+  --illo-panel: #ece6d9;
+
+  --font-serif: 'Source Serif 4', 'Songti SC', 'STSong', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Microsoft YaHei', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --container: 1120px;
+  --reading: 640px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --radius: 14px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --tabbar-h: 64px;
+
+  color-scheme: light;
+}
+
+html.dark-mode {
+  --bg: #1a1917;
+  --surface: #22211e;
+  --surface-strong: #2c2a26;
+  --text: #eeebe3;
+  --text-soft: #d6d2c8;
+  --muted: #a29e94;
+  --line: rgba(238, 235, 227, 0.1);
+  --line-strong: rgba(238, 235, 227, 0.2);
+  --accent: #e08a63;
+  --accent-ink: #eda283;
+  --accent-wash: rgba(224, 138, 99, 0.12);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -16px rgba(0, 0, 0, 0.6);
+
+  --ok: #a3b07f;
+  --ok-ink: #a3b07f;
+  --ok-wash: rgba(111, 122, 85, 0.25);
+  --info: #8fb0d0;
+  --info-wash: rgba(93, 124, 153, 0.25);
+
+  --illo-ink: #e9e5dc;
+  --illo-paper: #22211e;
+  --illo-clay: #b8694a;
+  --illo-olive: #6f7a55;
+  --illo-sky: #5d7c99;
+  --illo-sand: #4a4337;
+  --illo-panel: #2a2824;
+
+  color-scheme: dark;
+}

@@ -1,0 +1,394 @@
+{
+  "id": "p11",
+  "order": 11,
+  "layer": 3,
+  "titleZh": "辅音连缀 bl、st、sp、tr：中间不插音",
+  "titleEn": "bl, st, sp, tr",
+  "ruleZh": "两个辅音挨在一起时，要连着读，中间不加元音：stop 是 s-t-o-p，不是 sə-top。",
+  "focusPhonemes": [
+    "ph_b",
+    "ph_l",
+    "ph_s",
+    "ph_t",
+    "ph_p",
+    "ph_r"
+  ],
+  "graphemes": [
+    {
+      "g": "b",
+      "phonemeId": "ph_b"
+    },
+    {
+      "g": "l",
+      "phonemeId": "ph_l"
+    },
+    {
+      "g": "s",
+      "phonemeId": "ph_s"
+    },
+    {
+      "g": "t",
+      "phonemeId": "ph_t"
+    },
+    {
+      "g": "p",
+      "phonemeId": "ph_p"
+    },
+    {
+      "g": "r",
+      "phonemeId": "ph_r"
+    }
+  ],
+  "blends": [
+    {
+      "g": "bl",
+      "phonemeIds": [
+        "ph_b",
+        "ph_l"
+      ]
+    },
+    {
+      "g": "st",
+      "phonemeIds": [
+        "ph_s",
+        "ph_t"
+      ]
+    },
+    {
+      "g": "sp",
+      "phonemeIds": [
+        "ph_s",
+        "ph_p"
+      ]
+    },
+    {
+      "g": "tr",
+      "phonemeIds": [
+        "ph_t",
+        "ph_r"
+      ]
+    }
+  ],
+  "words": [
+    {
+      "id": "w_black",
+      "en": "black",
+      "zh": "黑色",
+      "ipa": "/blæk/",
+      "segments": [
+        {
+          "g": "b",
+          "phonemeId": "ph_b"
+        },
+        {
+          "g": "l",
+          "phonemeId": "ph_l"
+        },
+        {
+          "g": "a",
+          "phonemeId": "ph_ae"
+        },
+        {
+          "g": "ck",
+          "phonemeId": "ph_k"
+        }
+      ],
+      "audio": "words/black.mp3",
+      "blendAudio": "phonics/blend/black.mp3"
+    },
+    {
+      "id": "w_block",
+      "en": "block",
+      "zh": "积木；街区",
+      "ipa": "/blɑːk/",
+      "ipaAlt": "/blɒk/",
+      "segments": [
+        {
+          "g": "b",
+          "phonemeId": "ph_b"
+        },
+        {
+          "g": "l",
+          "phonemeId": "ph_l"
+        },
+        {
+          "g": "o",
+          "phonemeId": "ph_o"
+        },
+        {
+          "g": "ck",
+          "phonemeId": "ph_k"
+        }
+      ],
+      "audio": "words/block.mp3",
+      "blendAudio": "phonics/blend/block.mp3"
+    },
+    {
+      "id": "w_stop",
+      "en": "stop",
+      "zh": "停",
+      "ipa": "/stɑːp/",
+      "ipaAlt": "/stɒp/",
+      "segments": [
+        {
+          "g": "s",
+          "phonemeId": "ph_s"
+        },
+        {
+          "g": "t",
+          "phonemeId": "ph_t"
+        },
+        {
+          "g": "o",
+          "phonemeId": "ph_o"
+        },
+        {
+          "g": "p",
+          "phonemeId": "ph_p"
+        }
+      ],
+      "audio": "words/stop.mp3",
+      "blendAudio": "phonics/blend/stop.mp3"
+    },
+    {
+      "id": "w_step",
+      "en": "step",
+      "zh": "一步；台阶",
+      "ipa": "/step/",
+      "segments": [
+        {
+          "g": "s",
+          "phonemeId": "ph_s"
+        },
+        {
+          "g": "t",
+          "phonemeId": "ph_t"
+        },
+        {
+          "g": "e",
+          "phonemeId": "ph_e"
+        },
+        {
+          "g": "p",
+          "phonemeId": "ph_p"
+        }
+      ],
+      "audio": "words/step.mp3",
+      "blendAudio": "phonics/blend/step.mp3"
+    },
+    {
+      "id": "w_spin",
+      "en": "spin",
+      "zh": "旋转",
+      "ipa": "/spɪn/",
+      "segments": [
+        {
+          "g": "s",
+          "phonemeId": "ph_s"
+        },
+        {
+          "g": "p",
+          "phonemeId": "ph_p"
+        },
+        {
+          "g": "i",
+          "phonemeId": "ph_i"
+        },
+        {
+          "g": "n",
+          "phonemeId": "ph_n"
+        }
+      ],
+      "audio": "words/spin.mp3",
+      "blendAudio": "phonics/blend/spin.mp3"
+    },
+    {
+      "id": "w_spell",
+      "en": "spell",
+      "zh": "拼写",
+      "ipa": "/spel/",
+      "segments": [
+        {
+          "g": "s",
+          "phonemeId": "ph_s"
+        },
+        {
+          "g": "p",
+          "phonemeId": "ph_p"
+        },
+        {
+          "g": "e",
+          "phonemeId": "ph_e"
+        },
+        {
+          "g": "ll",
+          "phonemeId": "ph_l"
+        }
+      ],
+      "audio": "words/spell.mp3",
+      "blendAudio": "phonics/blend/spell.mp3"
+    },
+    {
+      "id": "w_trip",
+      "en": "trip",
+      "zh": "旅行",
+      "ipa": "/trɪp/",
+      "segments": [
+        {
+          "g": "t",
+          "phonemeId": "ph_t"
+        },
+        {
+          "g": "r",
+          "phonemeId": "ph_r"
+        },
+        {
+          "g": "i",
+          "phonemeId": "ph_i"
+        },
+        {
+          "g": "p",
+          "phonemeId": "ph_p"
+        }
+      ],
+      "audio": "words/trip.mp3",
+      "blendAudio": "phonics/blend/trip.mp3"
+    },
+    {
+      "id": "w_truck",
+      "en": "truck",
+      "zh": "卡车",
+      "ipa": "/trʌk/",
+      "segments": [
+        {
+          "g": "t",
+          "phonemeId": "ph_t"
+        },
+        {
+          "g": "r",
+          "phonemeId": "ph_r"
+        },
+        {
+          "g": "u",
+          "phonemeId": "ph_u"
+        },
+        {
+          "g": "ck",
+          "phonemeId": "ph_k"
+        }
+      ],
+      "audio": "words/truck.mp3",
+      "blendAudio": "phonics/blend/truck.mp3"
+    }
+  ],
+  "families": [
+    {
+      "rime": "bl-",
+      "wordIds": [
+        "w_black",
+        "w_block"
+      ]
+    },
+    {
+      "rime": "st-",
+      "wordIds": [
+        "w_stop",
+        "w_step"
+      ]
+    },
+    {
+      "rime": "sp-",
+      "wordIds": [
+        "w_spin",
+        "w_spell"
+      ]
+    },
+    {
+      "rime": "tr-",
+      "wordIds": [
+        "w_trip",
+        "w_truck"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "type": "spellTiles",
+      "wordId": "w_stop",
+      "distractors": [
+        "e",
+        "d"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_stop",
+      "optionIds": [
+        "w_stop",
+        "w_top",
+        "w_shop"
+      ]
+    },
+    {
+      "type": "spellTiles",
+      "wordId": "w_black",
+      "distractors": [
+        "e",
+        "p"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_black",
+      "optionIds": [
+        "w_black",
+        "w_back",
+        "w_block"
+      ]
+    },
+    {
+      "type": "spellTiles",
+      "wordId": "w_trip",
+      "distractors": [
+        "ch",
+        "e"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_truck",
+      "optionIds": [
+        "w_truck",
+        "w_duck",
+        "w_back"
+      ]
+    },
+    {
+      "type": "spellTiles",
+      "wordId": "w_spin",
+      "distractors": [
+        "b",
+        "e"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_spell",
+      "optionIds": [
+        "w_spell",
+        "w_bell",
+        "w_spin"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_step",
+      "optionIds": [
+        "w_step",
+        "w_stop",
+        "w_ten"
+      ]
+    }
+  ],
+  "tipZh": "辅音连缀不要插「额」：black 不读 bə-lack，stop 不读「斯淘普」。s 后面的 p、t 不送气，听起来有点像 b、d，但写法不变：spin 不是 sbin。tr 连得很紧，有点像「戳」的开头。"
+}

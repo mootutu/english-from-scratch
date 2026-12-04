@@ -1,0 +1,283 @@
+{
+  "id": "p03",
+  "order": 3,
+  "layer": 1,
+  "titleZh": "短元音 i /ɪ/：-ig 和 -it",
+  "titleEn": "Short i",
+  "ruleZh": "字母 i 在短词里读短促、放松的 /ɪ/，不是拼音的「衣」。x 在词尾读 /ks/。",
+  "focusPhonemes": [
+    "ph_i"
+  ],
+  "graphemes": [
+    {
+      "g": "i",
+      "phonemeId": "ph_i"
+    }
+  ],
+  "words": [
+    {
+      "id": "w_big",
+      "en": "big",
+      "zh": "大的",
+      "ipa": "/bɪɡ/",
+      "segments": [
+        {
+          "g": "b",
+          "phonemeId": "ph_b"
+        },
+        {
+          "g": "i",
+          "phonemeId": "ph_i"
+        },
+        {
+          "g": "g",
+          "phonemeId": "ph_g"
+        }
+      ],
+      "audio": "words/big.mp3",
+      "blendAudio": "phonics/blend/big.mp3"
+    },
+    {
+      "id": "w_pig",
+      "en": "pig",
+      "zh": "猪",
+      "ipa": "/pɪɡ/",
+      "segments": [
+        {
+          "g": "p",
+          "phonemeId": "ph_p"
+        },
+        {
+          "g": "i",
+          "phonemeId": "ph_i"
+        },
+        {
+          "g": "g",
+          "phonemeId": "ph_g"
+        }
+      ],
+      "audio": "words/pig.mp3",
+      "blendAudio": "phonics/blend/pig.mp3"
+    },
+    {
+      "id": "w_dig",
+      "en": "dig",
+      "zh": "挖",
+      "ipa": "/dɪɡ/",
+      "segments": [
+        {
+          "g": "d",
+          "phonemeId": "ph_d"
+        },
+        {
+          "g": "i",
+          "phonemeId": "ph_i"
+        },
+        {
+          "g": "g",
+          "phonemeId": "ph_g"
+        }
+      ],
+      "audio": "words/dig.mp3",
+      "blendAudio": "phonics/blend/dig.mp3"
+    },
+    {
+      "id": "w_sit",
+      "en": "sit",
+      "zh": "坐",
+      "ipa": "/sɪt/",
+      "segments": [
+        {
+          "g": "s",
+          "phonemeId": "ph_s"
+        },
+        {
+          "g": "i",
+          "phonemeId": "ph_i"
+        },
+        {
+          "g": "t",
+          "phonemeId": "ph_t"
+        }
+      ],
+      "audio": "words/sit.mp3",
+      "blendAudio": "phonics/blend/sit.mp3"
+    },
+    {
+      "id": "w_hit",
+      "en": "hit",
+      "zh": "打；击中",
+      "ipa": "/hɪt/",
+      "segments": [
+        {
+          "g": "h",
+          "phonemeId": "ph_h"
+        },
+        {
+          "g": "i",
+          "phonemeId": "ph_i"
+        },
+        {
+          "g": "t",
+          "phonemeId": "ph_t"
+        }
+      ],
+      "audio": "words/hit.mp3",
+      "blendAudio": "phonics/blend/hit.mp3"
+    },
+    {
+      "id": "w_six",
+      "en": "six",
+      "zh": "六",
+      "ipa": "/sɪks/",
+      "segments": [
+        {
+          "g": "s",
+          "phonemeId": "ph_s"
+        },
+        {
+          "g": "i",
+          "phonemeId": "ph_i"
+        },
+        {
+          "g": "x",
+          "phonemeId": "ph_ks"
+        }
+      ],
+      "audio": "words/six.mp3",
+      "blendAudio": "phonics/blend/six.mp3"
+    },
+    {
+      "id": "w_pin",
+      "en": "pin",
+      "zh": "别针",
+      "ipa": "/pɪn/",
+      "segments": [
+        {
+          "g": "p",
+          "phonemeId": "ph_p"
+        },
+        {
+          "g": "i",
+          "phonemeId": "ph_i"
+        },
+        {
+          "g": "n",
+          "phonemeId": "ph_n"
+        }
+      ],
+      "audio": "words/pin.mp3",
+      "blendAudio": "phonics/blend/pin.mp3"
+    },
+    {
+      "id": "w_lip",
+      "en": "lip",
+      "zh": "嘴唇",
+      "ipa": "/lɪp/",
+      "segments": [
+        {
+          "g": "l",
+          "phonemeId": "ph_l"
+        },
+        {
+          "g": "i",
+          "phonemeId": "ph_i"
+        },
+        {
+          "g": "p",
+          "phonemeId": "ph_p"
+        }
+      ],
+      "audio": "words/lip.mp3",
+      "blendAudio": "phonics/blend/lip.mp3"
+    }
+  ],
+  "families": [
+    {
+      "rime": "-ig",
+      "wordIds": [
+        "w_big",
+        "w_pig",
+        "w_dig"
+      ]
+    },
+    {
+      "rime": "-it",
+      "wordIds": [
+        "w_sit",
+        "w_hit"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "type": "spellTiles",
+      "wordId": "w_pig",
+      "distractors": [
+        "e",
+        "b"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_pin",
+      "optionIds": [
+        "w_pin",
+        "w_pen",
+        "w_pan"
+      ]
+    },
+    {
+      "type": "spellTiles",
+      "wordId": "w_six",
+      "distractors": [
+        "e",
+        "z"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_hit",
+      "optionIds": [
+        "w_hit",
+        "w_hat",
+        "w_sit"
+      ]
+    },
+    {
+      "type": "spellTiles",
+      "wordId": "w_lip",
+      "distractors": [
+        "e",
+        "b"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_big",
+      "optionIds": [
+        "w_big",
+        "w_pig",
+        "w_dig"
+      ]
+    },
+    {
+      "type": "spellTiles",
+      "wordId": "w_sit",
+      "distractors": [
+        "e",
+        "d"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_six",
+      "optionIds": [
+        "w_six",
+        "w_sit",
+        "w_big"
+      ]
+    }
+  ],
+  "tipZh": "/ɪ/ 很短，嘴巴放松，介于「衣」和「诶」之间。sit 不读成「西特」，big 不读成「比格」。pin、pen、pan 三个元音嘴越张越大，多听几遍对比。"
+}

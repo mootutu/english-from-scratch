@@ -1,0 +1,301 @@
+/* Shared exercise components: SpellTiles, ListenPick. Prefix: ex- */
+
+.ex {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ex__prompt {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-soft);
+}
+
+.ex__listen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.ex__hint {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.ex__actions {
+  margin-top: 4px;
+}
+
+.ex__feedback {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ex__feedback-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  line-height: 1.6;
+}
+
+.ex__feedback-text {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.ex__word {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+.ex__feedback.feedback--ok {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 10px;
+}
+
+.ex__feedback.feedback--ok .ex__feedback-line {
+  flex-basis: 100%;
+}
+
+/* ---------- SpellTiles ---------- */
+
+.ex-spell__slots,
+.ex-spell__tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ex-spell__slots {
+  padding: 14px 0;
+  border-top: 1px dashed var(--line-strong);
+  border-bottom: 1px dashed var(--line-strong);
+}
+
+.ex-spell__slot,
+.ex-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  height: 52px;
+  padding: 0 10px;
+  border-radius: 12px;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--text);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.2s var(--ease), background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease), opacity 0.2s var(--ease);
+}
+
+.ex-spell__slot {
+  border: 1.5px dashed var(--line-strong);
+  background: transparent;
+}
+
+.ex-spell__slot.is-filled {
+  border-style: solid;
+  border-color: var(--text);
+  background: var(--surface);
+}
+
+.ex-spell__slot:disabled {
+  cursor: default;
+}
+
+.ex-spell__slot.is-right {
+  border-color: var(--ok);
+  background: var(--ok-wash);
+}
+
+.ex-spell__slot.is-wrong {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+  color: var(--accent-ink);
+}
+
+.ex-tile {
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  box-shadow: 0 1px 0 var(--line-strong);
+}
+
+.ex-tile:hover:not(:disabled) {
+  border-color: var(--text);
+}
+
+.ex-tile:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.ex-tile:disabled {
+  opacity: 0.3;
+  cursor: default;
+  box-shadow: none;
+}
+
+.ex-spell__answer {
+  display: inline-flex;
+  gap: 3px;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+}
+
+.ex-spell__answer span {
+  padding: 0 3px;
+  border-radius: 6px;
+}
+
+.ex-spell__answer .is-wrong {
+  color: var(--accent-ink);
+  background: var(--accent-wash);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---------- ListenPick ---------- */
+
+.ex-pick__play {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ex-pick__big {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.ex-pick__big svg {
+  width: 30px;
+  height: 30px;
+}
+
+.ex-pick__big:active {
+  transform: scale(0.96);
+}
+
+.ex-pick__slow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.ex-pick__slow svg {
+  width: 18px;
+  height: 18px;
+}
+
+.ex-pick__big.is-playing,
+.ex-pick__slow.is-playing {
+  border-color: var(--info);
+  background: var(--info-wash);
+}
+
+.ex-pick__options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+  gap: 10px;
+}
+
+.ex-pick__option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 64px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease),
+    opacity 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.ex-pick__option:hover:not(:disabled) {
+  border-color: var(--text);
+}
+
+.ex-pick__option:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.ex-pick__option:disabled {
+  cursor: default;
+}
+
+.ex-pick__label {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+.ex-pick__sub {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.ex-pick__option.is-right {
+  border-color: var(--ok);
+  background: var(--ok-wash);
+}
+
+.ex-pick__option.is-wrong {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+}
+
+.ex-pick__option.is-dim {
+  opacity: 0.5;
+}
+
+.ex-pick__compare {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ex-pick__compare-item {
+  display: inline-flex;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ex-spell__slot,
+  .ex-tile,
+  .ex-pick__big,
+  .ex-pick__option {
+    transition: none;
+  }
+}

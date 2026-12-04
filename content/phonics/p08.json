@@ -1,0 +1,293 @@
+{
+  "id": "p08",
+  "order": 8,
+  "layer": 2,
+  "titleZh": "二合字母 th：清音 /θ/ 和浊音 /ð/",
+  "titleEn": "th",
+  "ruleZh": "th 有两种读法：think 里的清音 /θ/ 只送气，this 里的浊音 /ð/ 声带振动。舌尖都要放在上下牙之间。",
+  "focusPhonemes": [
+    "ph_th",
+    "ph_dh"
+  ],
+  "graphemes": [
+    {
+      "g": "th",
+      "phonemeId": "ph_th"
+    },
+    {
+      "g": "th",
+      "phonemeId": "ph_dh"
+    }
+  ],
+  "words": [
+    {
+      "id": "w_thin",
+      "en": "thin",
+      "zh": "薄的；瘦的",
+      "ipa": "/θɪn/",
+      "segments": [
+        {
+          "g": "th",
+          "phonemeId": "ph_th"
+        },
+        {
+          "g": "i",
+          "phonemeId": "ph_i"
+        },
+        {
+          "g": "n",
+          "phonemeId": "ph_n"
+        }
+      ],
+      "audio": "words/thin.mp3",
+      "blendAudio": "phonics/blend/thin.mp3"
+    },
+    {
+      "id": "w_math",
+      "en": "math",
+      "zh": "数学",
+      "ipa": "/mæθ/",
+      "segments": [
+        {
+          "g": "m",
+          "phonemeId": "ph_m"
+        },
+        {
+          "g": "a",
+          "phonemeId": "ph_ae"
+        },
+        {
+          "g": "th",
+          "phonemeId": "ph_th"
+        }
+      ],
+      "audio": "words/math.mp3",
+      "blendAudio": "phonics/blend/math.mp3"
+    },
+    {
+      "id": "w_bath",
+      "en": "bath",
+      "zh": "洗澡；浴缸",
+      "ipa": "/bæθ/",
+      "ipaAlt": "/bɑːθ/",
+      "segments": [
+        {
+          "g": "b",
+          "phonemeId": "ph_b"
+        },
+        {
+          "g": "a",
+          "phonemeId": "ph_ae"
+        },
+        {
+          "g": "th",
+          "phonemeId": "ph_th"
+        }
+      ],
+      "audio": "words/bath.mp3",
+      "blendAudio": "phonics/blend/bath.mp3"
+    },
+    {
+      "id": "w_moth",
+      "en": "moth",
+      "zh": "飞蛾",
+      "ipa": "/mɑːθ/",
+      "ipaAlt": "/mɒθ/",
+      "segments": [
+        {
+          "g": "m",
+          "phonemeId": "ph_m"
+        },
+        {
+          "g": "o",
+          "phonemeId": "ph_o"
+        },
+        {
+          "g": "th",
+          "phonemeId": "ph_th"
+        }
+      ],
+      "audio": "words/moth.mp3",
+      "blendAudio": "phonics/blend/moth.mp3"
+    },
+    {
+      "id": "w_this",
+      "en": "this",
+      "zh": "这个",
+      "ipa": "/ðɪs/",
+      "segments": [
+        {
+          "g": "th",
+          "phonemeId": "ph_dh"
+        },
+        {
+          "g": "i",
+          "phonemeId": "ph_i"
+        },
+        {
+          "g": "s",
+          "phonemeId": "ph_s"
+        }
+      ],
+      "audio": "words/this.mp3",
+      "blendAudio": "phonics/blend/this.mp3"
+    },
+    {
+      "id": "w_that",
+      "en": "that",
+      "zh": "那个",
+      "ipa": "/ðæt/",
+      "segments": [
+        {
+          "g": "th",
+          "phonemeId": "ph_dh"
+        },
+        {
+          "g": "a",
+          "phonemeId": "ph_ae"
+        },
+        {
+          "g": "t",
+          "phonemeId": "ph_t"
+        }
+      ],
+      "audio": "words/that.mp3",
+      "blendAudio": "phonics/blend/that.mp3"
+    },
+    {
+      "id": "w_then",
+      "en": "then",
+      "zh": "然后；那时",
+      "ipa": "/ðen/",
+      "segments": [
+        {
+          "g": "th",
+          "phonemeId": "ph_dh"
+        },
+        {
+          "g": "e",
+          "phonemeId": "ph_e"
+        },
+        {
+          "g": "n",
+          "phonemeId": "ph_n"
+        }
+      ],
+      "audio": "words/then.mp3",
+      "blendAudio": "phonics/blend/then.mp3"
+    },
+    {
+      "id": "w_them",
+      "en": "them",
+      "zh": "他们／她们／它们（如 see them）",
+      "ipa": "/ðem/",
+      "segments": [
+        {
+          "g": "th",
+          "phonemeId": "ph_dh"
+        },
+        {
+          "g": "e",
+          "phonemeId": "ph_e"
+        },
+        {
+          "g": "m",
+          "phonemeId": "ph_m"
+        }
+      ],
+      "audio": "words/them.mp3",
+      "blendAudio": "phonics/blend/them.mp3"
+    }
+  ],
+  "families": [
+    {
+      "rime": "-ath",
+      "wordIds": [
+        "w_math",
+        "w_bath"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "type": "spellTiles",
+      "wordId": "w_thin",
+      "distractors": [
+        "s",
+        "f",
+        "e"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_thin",
+      "optionIds": [
+        "w_thin",
+        "w_chin",
+        "w_pin"
+      ]
+    },
+    {
+      "type": "spellTiles",
+      "wordId": "w_bath",
+      "distractors": [
+        "t",
+        "s"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_math",
+      "optionIds": [
+        "w_math",
+        "w_map",
+        "w_mat"
+      ]
+    },
+    {
+      "type": "spellTiles",
+      "wordId": "w_then",
+      "distractors": [
+        "d",
+        "z",
+        "a"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_then",
+      "optionIds": [
+        "w_then",
+        "w_ten",
+        "w_hen"
+      ]
+    },
+    {
+      "type": "spellTiles",
+      "wordId": "w_moth",
+      "distractors": [
+        "s",
+        "f"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_that",
+      "optionIds": [
+        "w_that",
+        "w_this",
+        "w_hat"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_them",
+      "optionIds": [
+        "w_them",
+        "w_then",
+        "w_ten"
+      ]
+    }
+  ],
+  "tipZh": "th 的舌尖要轻轻伸到上下牙之间，再把气送出来。/θ/ 不要读成 s 或 f：thin 不是 sin；/ð/ 不要读成 d 或 z：then 不是 den，也不是 zen（they 不是 day）。镜子前练习，能看到舌尖就对了。"
+}

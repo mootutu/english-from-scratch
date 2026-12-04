@@ -1,0 +1,290 @@
+{
+  "id": "p02",
+  "order": 2,
+  "layer": 1,
+  "titleZh": "短元音 e /e/：-en 和 -et",
+  "titleEn": "Short e",
+  "ruleZh": "字母 e 在短词里常读 /e/，嘴比 /æ/ 张得小。pen 和 pan 只差一个元音。",
+  "focusPhonemes": [
+    "ph_e"
+  ],
+  "graphemes": [
+    {
+      "g": "e",
+      "phonemeId": "ph_e"
+    }
+  ],
+  "words": [
+    {
+      "id": "w_bed",
+      "en": "bed",
+      "zh": "床",
+      "ipa": "/bed/",
+      "segments": [
+        {
+          "g": "b",
+          "phonemeId": "ph_b"
+        },
+        {
+          "g": "e",
+          "phonemeId": "ph_e"
+        },
+        {
+          "g": "d",
+          "phonemeId": "ph_d"
+        }
+      ],
+      "audio": "words/bed.mp3",
+      "blendAudio": "phonics/blend/bed.mp3"
+    },
+    {
+      "id": "w_red",
+      "en": "red",
+      "zh": "红色",
+      "ipa": "/red/",
+      "segments": [
+        {
+          "g": "r",
+          "phonemeId": "ph_r"
+        },
+        {
+          "g": "e",
+          "phonemeId": "ph_e"
+        },
+        {
+          "g": "d",
+          "phonemeId": "ph_d"
+        }
+      ],
+      "audio": "words/red.mp3",
+      "blendAudio": "phonics/blend/red.mp3"
+    },
+    {
+      "id": "w_pen",
+      "en": "pen",
+      "zh": "笔",
+      "ipa": "/pen/",
+      "segments": [
+        {
+          "g": "p",
+          "phonemeId": "ph_p"
+        },
+        {
+          "g": "e",
+          "phonemeId": "ph_e"
+        },
+        {
+          "g": "n",
+          "phonemeId": "ph_n"
+        }
+      ],
+      "audio": "words/pen.mp3",
+      "blendAudio": "phonics/blend/pen.mp3"
+    },
+    {
+      "id": "w_ten",
+      "en": "ten",
+      "zh": "十",
+      "ipa": "/ten/",
+      "segments": [
+        {
+          "g": "t",
+          "phonemeId": "ph_t"
+        },
+        {
+          "g": "e",
+          "phonemeId": "ph_e"
+        },
+        {
+          "g": "n",
+          "phonemeId": "ph_n"
+        }
+      ],
+      "audio": "words/ten.mp3",
+      "blendAudio": "phonics/blend/ten.mp3"
+    },
+    {
+      "id": "w_hen",
+      "en": "hen",
+      "zh": "母鸡",
+      "ipa": "/hen/",
+      "segments": [
+        {
+          "g": "h",
+          "phonemeId": "ph_h"
+        },
+        {
+          "g": "e",
+          "phonemeId": "ph_e"
+        },
+        {
+          "g": "n",
+          "phonemeId": "ph_n"
+        }
+      ],
+      "audio": "words/hen.mp3",
+      "blendAudio": "phonics/blend/hen.mp3"
+    },
+    {
+      "id": "w_net",
+      "en": "net",
+      "zh": "网",
+      "ipa": "/net/",
+      "segments": [
+        {
+          "g": "n",
+          "phonemeId": "ph_n"
+        },
+        {
+          "g": "e",
+          "phonemeId": "ph_e"
+        },
+        {
+          "g": "t",
+          "phonemeId": "ph_t"
+        }
+      ],
+      "audio": "words/net.mp3",
+      "blendAudio": "phonics/blend/net.mp3"
+    },
+    {
+      "id": "w_wet",
+      "en": "wet",
+      "zh": "湿的",
+      "ipa": "/wet/",
+      "segments": [
+        {
+          "g": "w",
+          "phonemeId": "ph_w"
+        },
+        {
+          "g": "e",
+          "phonemeId": "ph_e"
+        },
+        {
+          "g": "t",
+          "phonemeId": "ph_t"
+        }
+      ],
+      "audio": "words/wet.mp3",
+      "blendAudio": "phonics/blend/wet.mp3"
+    },
+    {
+      "id": "w_leg",
+      "en": "leg",
+      "zh": "腿",
+      "ipa": "/leɡ/",
+      "segments": [
+        {
+          "g": "l",
+          "phonemeId": "ph_l"
+        },
+        {
+          "g": "e",
+          "phonemeId": "ph_e"
+        },
+        {
+          "g": "g",
+          "phonemeId": "ph_g"
+        }
+      ],
+      "audio": "words/leg.mp3",
+      "blendAudio": "phonics/blend/leg.mp3"
+    }
+  ],
+  "families": [
+    {
+      "rime": "-en",
+      "wordIds": [
+        "w_pen",
+        "w_ten",
+        "w_hen"
+      ]
+    },
+    {
+      "rime": "-et",
+      "wordIds": [
+        "w_net",
+        "w_wet"
+      ]
+    },
+    {
+      "rime": "-ed",
+      "wordIds": [
+        "w_bed",
+        "w_red"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "type": "spellTiles",
+      "wordId": "w_bed",
+      "distractors": [
+        "a",
+        "t"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_pen",
+      "optionIds": [
+        "w_pen",
+        "w_pan",
+        "w_ten"
+      ]
+    },
+    {
+      "type": "spellTiles",
+      "wordId": "w_ten",
+      "distractors": [
+        "a",
+        "d"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_net",
+      "optionIds": [
+        "w_net",
+        "w_wet",
+        "w_mat"
+      ]
+    },
+    {
+      "type": "spellTiles",
+      "wordId": "w_leg",
+      "distractors": [
+        "a",
+        "k"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_bed",
+      "optionIds": [
+        "w_bed",
+        "w_red",
+        "w_wet"
+      ]
+    },
+    {
+      "type": "spellTiles",
+      "wordId": "w_wet",
+      "distractors": [
+        "v",
+        "a"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_hen",
+      "optionIds": [
+        "w_hen",
+        "w_ten",
+        "w_hat"
+      ]
+    }
+  ],
+  "tipZh": "/e/ 短而干脆，不要拖成「诶一」。pen 和 pan 要分开：pan 嘴张得更大。bed 的 d 和 bet 的 t 不一样，词尾 d 要轻轻带出来，但不要读成「贝的」。r 开头时舌尖往后卷，不碰上颚。"
+}
