@@ -22,7 +22,7 @@ function StatusChip({ rec, unlocked }) {
     return (
       <span className="phonics-list__status">
         <span className="chip chip--ok">已完成</span>
-        <span className="phonics-stars" aria-label={`${rec.stars || 0} 颗星`}>
+        <span className="phonics-stars" role="img" aria-label={`${rec.stars || 0} 颗星`}>
           {starText(rec.stars)}
         </span>
       </span>

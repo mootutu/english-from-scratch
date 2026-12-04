@@ -1,7 +1,10 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { phonemesById } from '../../content'
+import { isSilent } from '../../lib/audio'
+import { useCanSpeak } from '../../lib/capability'
 import AudioButton from '../AudioButton'
 import IpaText from '../IpaText'
+import NoVoiceNotice from '../NoVoiceNotice'
 import './exercises.css'
 
 /** Small deterministic PRNG so the same word always gets the same tile order. */
@@ -68,6 +71,19 @@ export default function SpellTiles({ word, distractors = [], onResult, showMeani
   const tiles = useMemo(() => buildTiles(word, distractors), [word, distractors])
   const [slots, setSlots] = useState(() => segs.map(() => null))
   const [result, setResult] = useState(null) // null | { correct, wrongSlots: number[] }
+  const silent = isSilent({ audio: word.audio, fallbackText: word.say || word.en }, useCanSpeak())
+  const tilesRef = useRef(null)
+  const checkRef = useRef(null)
+  // Where keyboard focus should go after the next render: 'tile' | 'check' | null.
+  // Used tiles become disabled, so without this focus would fall back to <body>.
+  const focusNext = useRef(null)
+
+  useEffect(() => {
+    const want = focusNext.current
+    focusNext.current = null
+    if (want === 'check') checkRef.current?.focus()
+    else if (want === 'tile') tilesRef.current?.querySelector('.ex-tile:not(:disabled)')?.focus()
+  }, [slots])
 
   const tileByKey = useMemo(() => Object.fromEntries(tiles.map((t) => [t.key, t])), [tiles])
   const used = new Set(slots.filter(Boolean))
@@ -80,6 +96,7 @@ export default function SpellTiles({ word, distractors = [], onResult, showMeani
     if (idx < 0) return
     const next = [...slots]
     next[idx] = tile.key
+    focusNext.current = next.every(Boolean) ? 'check' : 'tile'
     setSlots(next)
   }
 
@@ -87,6 +104,7 @@ export default function SpellTiles({ word, distractors = [], onResult, showMeani
     if (locked || !slots[i]) return
     const next = [...slots]
     next[i] = null
+    focusNext.current = 'tile'
     setSlots(next)
   }
 
@@ -101,12 +119,23 @@ export default function SpellTiles({ word, distractors = [], onResult, showMeani
   }
 
   function retry() {
+    focusNext.current = 'tile'
     setSlots(segs.map(() => null))
     setResult(null)
   }
 
   const firstWrong = result && !result.correct ? result.wrongSlots[0] : null
   const firstWrongPh = firstWrong != null ? phonemesById[segs[firstWrong].phonemeId] : null
+  const verdict = !result ? '' : result.correct ? `拼对了：${word.en}` : `不对。正确拼写是 ${word.en}。`
+
+  if (silent && !result) {
+    return (
+      <div className="ex ex-spell">
+        <p className="ex__prompt">听一听，用字母块拼出这个词。</p>
+        <NoVoiceNotice what="这道题" />
+      </div>
+    )
+  }
 
   return (
     <div className="ex ex-spell">
@@ -138,7 +167,7 @@ export default function SpellTiles({ word, distractors = [], onResult, showMeani
         })}
       </div>
 
-      <div className="ex-spell__tiles" aria-label="字母块">
+      <div className="ex-spell__tiles" aria-label="字母块" ref={tilesRef}>
         {tiles.map((t) => (
           <button
             type="button"
@@ -155,7 +184,7 @@ export default function SpellTiles({ word, distractors = [], onResult, showMeani
 
       {!result && (
         <div className="btn-row ex__actions">
-          <button type="button" className="btn btn--primary" onClick={check} disabled={!full}>
+          <button type="button" className="btn btn--primary" onClick={check} disabled={!full} ref={checkRef}>
             检查
           </button>
           <button type="button" className="btn btn--ghost" onClick={retry} disabled={!slots.some(Boolean)}>
@@ -164,8 +193,12 @@ export default function SpellTiles({ word, distractors = [], onResult, showMeani
         </div>
       )}
 
+      <p className="sr-only" role="status" aria-live="polite">
+        {verdict}
+      </p>
+
       {result?.correct && (
-        <div className="feedback feedback--ok ex__feedback" role="status">
+        <div className="feedback feedback--ok ex__feedback">
           <strong className="ex__word">{word.en}</strong>
           <span>{word.zh}</span>
           <IpaText ipa={word.ipa} ipaAlt={word.ipaAlt} />
@@ -174,7 +207,7 @@ export default function SpellTiles({ word, distractors = [], onResult, showMeani
       )}
 
       {result && !result.correct && (
-        <div className="feedback feedback--bad ex__feedback" role="status">
+        <div className="feedback feedback--bad ex__feedback">
           <div className="ex__feedback-line">
             正确拼写：
             <span className="ex-spell__answer">

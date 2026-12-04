@@ -72,7 +72,7 @@
   {
     "id": "letter_i", "upper": "I", "lower": "i", "name": "I", "nameIpa": "/aɪ/",
     "sound": "/ɪ/", "soundPhonemeId": "ph_i",
-    "example": { "en": "ink", "zh": "墨水", "ipa": "/ɪŋk/" },
+    "example": { "en": "it", "zh": "它", "ipa": "/ɪt/" },
     "pinyinNote": "拼音 i 读「衣」，又长又紧；英语字母音 /ɪ/ 短而放松，介于「衣」和「诶」之间。字母名读 /aɪ/，像「爱」。",
     "mouthTip": "嘴巴和舌头都放松，比「衣」张开一点，发得短。",
     "confusable": ["e"],
@@ -225,7 +225,7 @@
     "id": "letter_z", "upper": "Z", "lower": "z", "name": "Z", "nameIpa": "/ziː/",
     "sound": "/z/", "soundPhonemeId": "ph_z",
     "example": { "en": "zoo", "zh": "动物园", "ipa": "/zuː/" },
-    "pinyinNote": "拼音 z（资）带一个 t 的成分；英语 /z/ 是 s 加上喉咙振动，像蜜蜂的「嗡嗡」声。也不同于翘舌的 zh。字母名美式读 /ziː/，英式读 /zed/。",
+    "pinyinNote": "拼音 z（资）带一个 t 的成分；英语 /z/ 是 s 加上喉咙振动：先发长长的 s「嘶——」，舌头不动，再让喉咙振动，变成 zzz，开头不带 t。也不同于翘舌的 zh。字母名美式读 /ziː/，英式读 /zed/。",
     "mouthTip": "舌位和 s 一样，同时让喉咙振动。",
     "confusable": ["s"],
     "audioName": "letters/name/z.mp3", "audioSound": "letters/sound/z.mp3"

@@ -81,7 +81,7 @@ Recordings are tracked in `docs/audio-credits.md`.
 Word ids are global (`w_<word>`); a word appears in exactly one lesson's `words`, but other
 lessons may reference it in `optionIds`. ~8 new words per lesson.
 
-## pairs.json — 10 core minimal pairs
+## pairs.json — core minimal pairs (10 + they/day for /ð/)
 
 ```json
 {

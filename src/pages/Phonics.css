@@ -3,7 +3,7 @@
 .phonics-stars {
   font-family: var(--font-mono);
   letter-spacing: 0.08em;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 /* ---------- List ---------- */
@@ -173,7 +173,7 @@
 }
 
 .phonics-steps__item.is-done {
-  color: var(--ok);
+  color: var(--ok-ink);
   border-color: transparent;
   background: var(--ok-wash);
 }

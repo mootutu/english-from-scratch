@@ -47,7 +47,7 @@
 
 - 我能说出 26 个字母的名称和基本发音，并知道英语字母名、字母音、汉语拼音是三套不同的系统
 - 我能拼读短元音单词和带 sh/ch/th/ck/ng 的单词，如 cat, ship, fish, think, sing
-- 我能听辨 10 组核心最小对立词，如 ship/sheep, bed/bad, think/sink, very/wary, light/night
+- 我能听辨 10 组核心最小对立词，如 ship/sheep, bed/bad, think/sink, vest/west, light/night
 - 我能用 Hi / I'm Lee. / Thank you. / Sorry. / Goodbye. 打招呼、做一句话自我介绍，能说出 0–20
 - 听不懂时，我能用救命句应对：Sorry? / Again, please. / Slowly, please.
 
@@ -58,10 +58,10 @@
 - 拼读第1层：5 个短元音 a /æ/、e /e/、i /ɪ/、o /ɑː/（英式 /ɒ/）、u /ʌ/ 加单辅音，CVC 词族 -at -an -ig -op -ug -en，约 60 个可拼读词
 - 拼读第2层：二合字母 sh, ch, th（清 /θ/ think，浊 /ð/ this）, ck, ng, wh, ph, qu；词尾 -ll -ss -ff
 - 拼读第3层（只学 6 个）：bl, st, sp, tr, -nd, -st；专练两件事：辅音连缀中间不插 /ə/（street 不读 sə-treet），词尾辅音不吞、也不加尾音（book 不读 booka）
-- 最小对立词核心 10 组，之后按每个人的错误率动态扩充
-- 视觉词 30 个：the, a, I, you, is, are, to, of, my, this, it, and, said, was, have 等
+- 最小对立词核心 10 组，另加 1 组 /ð/–/d/（they/day），保证 8 个关键音标里的 /ð/ 也有听辨；之后按每个人的错误率动态扩充（候选：thin/thing 练 /n/–/ŋ/）
+- 视觉词 30 个：the, a, I, you, is, are, to, of, my, this, it, and, said, was, have 等（M1 暂未做：没有视觉词内容和页面，推迟到 M2，和 S0 关卡一起补上）
 - 生存语块约 40 条，分 6 个场景：问候告别、一句话自我介绍、礼貌用语（please / thank you / sorry / excuse me）、数字 0–20、救命句、Yes / No / OK / No, thanks
-- 不讲语法术语，把 I'm... / Can I have...? / Where is...? 当作整句模板来记
+- 不讲语法术语，把 I'm... / Can I have...? / Where is...? 当作整句模板来记（M1 里是语块 I'm Lee. / Can I have some water, please? / Where is the restroom?）
 - 音标：只认 8 个和中文差别大的符号 /æ/ /ɪ/ /iː/ /ʌ/ /θ/ /ð/ /v/ /ʃ/；完整 44 音素表放到 S1 当查阅参考
 - 词汇预算：12 节拼读课 × 8 词 + 6 节语块课 × 4 词 = 约 120 词；语块 6 课 × 约 7 条 = 40 条。累计约 120 词 + 40 语块
 - 音频：音素、字母名、字母音、拼读分段（c → a → t → cat）、对立词全部用静态录音；S0 的单词和 40 条语块另有构建期预生成的音频，作为没有英语 TTS 声音时的兜底

@@ -38,9 +38,9 @@ function ChunkCard({ chunk }) {
         <button
           type="button"
           className={`btn btn--sm chunks-card__enroll ${enrolled ? 'is-enrolled' : ''}`}
-          onClick={() => enrollItem(chunk.id, 'chunk')}
-          disabled={enrolled}
-          aria-pressed={enrolled}
+          // aria-disabled (not disabled) keeps keyboard focus on the button after it is used.
+          onClick={() => !enrolled && enrollItem(chunk.id, 'chunk')}
+          aria-disabled={enrolled}
         >
           {enrolled ? (
             <>
@@ -122,9 +122,9 @@ export default function Chunks() {
                 </div>
                 <button
                   type="button"
-                  className="btn btn--sm chunks-scene__enroll"
-                  onClick={() => enrollScene(s.id)}
-                  disabled={allIn}
+                  className={`btn btn--sm chunks-scene__enroll ${allIn ? 'is-enrolled' : ''}`}
+                  onClick={() => !allIn && enrollScene(s.id)}
+                  aria-disabled={allIn}
                 >
                   {allIn ? (
                     <>

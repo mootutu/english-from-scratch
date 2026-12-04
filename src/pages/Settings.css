@@ -45,6 +45,7 @@
 }
 
 .settings-seg button {
+  color: var(--text-soft);
   min-width: 44px;
   height: auto;
   min-height: 40px;

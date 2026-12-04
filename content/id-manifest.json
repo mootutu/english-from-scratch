@@ -2,6 +2,7 @@
   "ids": [
     "ch_again_please",
     "ch_bye",
+    "ch_can_i_have_water",
     "ch_excuse_me",
     "ch_good_morning",
     "ch_good_thanks_and_you",
@@ -37,6 +38,7 @@
     "ch_thank_you",
     "ch_what_does_this_mean",
     "ch_whats_your_name",
+    "ch_where_is_the_restroom",
     "ch_yes",
     "ch_yes_please",
     "ch_youre_welcome",
@@ -85,6 +87,7 @@
     "pair_light_right",
     "pair_man_men",
     "pair_ship_sheep",
+    "pair_they_day",
     "pair_think_sink",
     "pair_three_free",
     "pair_vest_west",

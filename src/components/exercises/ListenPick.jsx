@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
-import { playAudio, stopAll } from '../../lib/audio'
+import { isSilent, playAudio, stopAll } from '../../lib/audio'
+import { useCanSpeak } from '../../lib/capability'
 import AudioButton from '../AudioButton'
 import { IconSnail, IconSpeaker } from '../Icons'
+import NoVoiceNotice from '../NoVoiceNotice'
 import './exercises.css'
 
 /**
@@ -27,6 +29,8 @@ export default function ListenPick({
   const [picked, setPicked] = useState(null)
   const [playing, setPlaying] = useState(null)
   const text = target.say || target.en
+  // Nothing can be heard: don't let the learner guess (a guess would be graded).
+  const silent = isSilent({ audio: target.audio, fallbackText: text }, useCanSpeak())
 
   async function play(rate, which) {
     setPlaying(which)
@@ -61,6 +65,20 @@ export default function ListenPick({
   const correct = picked != null && picked === correctId
   const pickedOpt = options.find((o) => o.id === picked)
   const rightOpt = options.find((o) => o.id === correctId)
+  const verdict = !picked
+    ? ''
+    : correct
+      ? `听对了：${rightOpt?.label || ''}`
+      : `不对。你选的是 ${pickedOpt?.label || ''}，听到的是 ${rightOpt?.label || ''}。`
+
+  if (silent && !picked) {
+    return (
+      <div className="ex ex-pick">
+        <p className="ex__prompt">{prompt}</p>
+        <NoVoiceNotice what="这道题" />
+      </div>
+    )
+  }
 
   return (
     <div className="ex ex-pick">
@@ -84,6 +102,11 @@ export default function ListenPick({
           <span>慢速</span>
         </button>
       </div>
+
+      {/* Persistent live region: screen readers announce text added to it, not regions that appear already filled. */}
+      <p className="sr-only" role="status" aria-live="polite">
+        {verdict}
+      </p>
 
       <div className="ex-pick__options" role="group" aria-label="选项">
         {options.map((o) => {
@@ -110,7 +133,7 @@ export default function ListenPick({
       </div>
 
       {picked && correct && (
-        <div className="feedback feedback--ok ex__feedback" role="status">
+        <div className="feedback feedback--ok ex__feedback">
           <div className="ex__feedback-line">
             听对了：<strong className="ex__word">{rightOpt?.label}</strong>
             {rightOpt?.sub && <span className="ex__hint">{rightOpt.sub}</span>}
@@ -119,7 +142,7 @@ export default function ListenPick({
       )}
 
       {picked && !correct && (
-        <div className="feedback feedback--bad ex__feedback" role="status">
+        <div className="feedback feedback--bad ex__feedback">
           <p className="ex__feedback-text">
             你选的是 <strong>{pickedOpt?.label}</strong>，听到的是 <strong>{rightOpt?.label}</strong>。两个都听一听，比较哪里不一样。
           </p>

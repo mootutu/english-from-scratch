@@ -7,9 +7,13 @@ import { IconArrow } from '../components/Icons'
 import ListenPick from '../components/exercises/ListenPick'
 import SpellTiles from '../components/exercises/SpellTiles'
 import ReviewIllo from '../illustrations/ReviewIllo'
-import { FACES, chunks, itemById, letters, lettersById, wordsById } from '../content'
-import { hasRecording, playAudio, stopAll } from '../lib/audio'
+import NoVoiceNotice from '../components/NoVoiceNotice'
+import { FACES, chunks, itemById, lessons, lessonsById, wordsById } from '../content'
+import { hasRecording, isSilent, playAudio, stopAll } from '../lib/audio'
+import { canSpeakEnglish, useCanSpeak } from '../lib/capability'
 import { recordPairAnswer } from '../lib/learning'
+import { letterOptions as pickLetterOptions, letterSoundPrompt } from '../lib/letterQuiz'
+import { focusQuietly, scrollBehavior } from '../lib/motion'
 import {
   Rating,
   dueCards,
@@ -23,7 +27,7 @@ import './Review.css'
 
 const SESSION_CAP = 60
 
-const KIND_ZH = { letter: '字母', word: '单词', pair: '听辨', chunk: '短句' }
+const KIND_ZH = { letter: '字母', word: '单词', pair: '听辨', chunk: '语块' }
 
 const GRADES = [
   { rating: Rating.Again, zh: '忘了', tone: 'again' },
@@ -71,20 +75,17 @@ function formatClock(date) {
   }
 }
 
-const allGraphemes = [
-  ...new Set(
-    Object.values(wordsById).flatMap((w) => (w.segments || []).map((s) => s.g).filter(Boolean)),
-  ),
-]
+const lessonOrder = Object.fromEntries(lessons.map((l) => [l.id, l.order]))
+
+/** Every grapheme use in the phonics words: { g, phonemeId, order } (order = lesson where it is taught). */
+const graphemeUses = Object.values(wordsById).flatMap((w) =>
+  (w.segments || [])
+    .filter((s) => s.g)
+    .map((s) => ({ g: s.g, phonemeId: s.phonemeId, order: lessonOrder[w.lessonId] ?? Infinity })),
+)
 
 function letterOptions(letter) {
-  const confusable = (letter.confusable || [])
-    .map((c) => lettersById[`letter_${String(c).toLowerCase()}`])
-    .filter((l) => l && l.id !== letter.id)
-    .slice(0, 2)
-  const taken = new Set([letter.id, ...confusable.map((l) => l.id)])
-  const fill = shuffle(letters.filter((l) => !taken.has(l.id))).slice(0, 3 - confusable.length)
-  return shuffle([letter, ...confusable, ...fill]).map((l) => ({
+  return pickLetterOptions(letter).map((l) => ({
     id: l.id,
     label: `${l.upper} ${l.lower}`,
     sub: l.example?.en,
@@ -93,17 +94,39 @@ function letterOptions(letter) {
   }))
 }
 
+/**
+ * Two distractor tiles for spelling a word. Only graphemes the learner has been taught
+ * (lessons up to the word's own), and never one that can spell a sound of the answer
+ * (c / k / ck, s / ss, f / ff / ph): "kat" for /kæt/ must not be graded wrong.
+ * The lesson's own curated distractors come first.
+ */
 function wordDistractors(word) {
-  const own = new Set((word.segments || []).map((s) => s.g))
-  return shuffle(allGraphemes.filter((g) => !own.has(g))).slice(0, 2)
+  const segs = word.segments || []
+  const own = new Set(segs.map((s) => s.g))
+  const sounds = new Set(segs.map((s) => s.phonemeId))
+  const banned = new Set(graphemeUses.filter((u) => sounds.has(u.phonemeId)).map((u) => u.g))
+  const ok = (g) => !own.has(g) && !banned.has(g)
+  const curated = (lessonsById[word.lessonId]?.exercises || []).find(
+    (e) => e.type === 'spellTiles' && e.wordId === word.id,
+  )
+  const picked = [...new Set((curated?.distractors || []).filter(ok))].slice(0, 2)
+  if (picked.length >= 2) return picked
+  const order = lessonOrder[word.lessonId] ?? Infinity
+  const pool = [...new Set(graphemeUses.filter((u) => u.order <= order).map((u) => u.g))].filter(
+    (g) => ok(g) && !picked.includes(g),
+  )
+  return [...picked, ...shuffle(pool).slice(0, 2 - picked.length)]
 }
 
+/** Three meaning distractors, from other scenes first so near-synonyms (Hi / Hello) never compete. */
 function chunkOptions(chunk) {
   const seen = new Set([chunk.zh])
   const others = []
-  for (const c of shuffle(chunks)) {
+  const pool = shuffle(chunks.filter((c) => c.id !== chunk.id))
+  const ordered = [...pool.filter((c) => c.scene !== chunk.scene), ...pool.filter((c) => c.scene === chunk.scene)]
+  for (const c of ordered) {
     if (others.length >= 3) break
-    if (c.id === chunk.id || seen.has(c.zh)) continue
+    if (seen.has(c.zh)) continue
     seen.add(c.zh)
     others.push(c)
   }
@@ -114,6 +137,23 @@ function chunkOptions(chunk) {
     audio: c.audio,
     say: c.say || c.en,
   }))
+}
+
+/** The audio a listening face depends on, or null for faces that work without sound. */
+function listeningAudio(card) {
+  const { item } = card
+  switch (`${card.kind}:${card.face}`) {
+    case 'letter:sound':
+      return { audio: item.audioSound, fallbackText: item.example?.en }
+    case 'word:listen':
+      return { audio: item.audio, fallbackText: item.say || item.en }
+    case 'pair:discriminate':
+      return { audio: item[card.side].audio, fallbackText: item[card.side].en }
+    case 'chunk:listen':
+      return { audio: item.audio, fallbackText: item.say || item.en }
+    default:
+      return null
+  }
 }
 
 /**
@@ -161,13 +201,23 @@ function buildCard(due) {
 
 /** Footer after an auto-checked exercise: wrong → Again; right → Good, or Easy on request. */
 function ObjectiveFooter({ cardKey, correct, onGrade }) {
-  const preview = useMemo(() => previewIntervals(cardKey), [cardKey])
-  const iv = (r) => (preview ? formatInterval(preview[r]) : '')
+  // Grade with the same timestamp as the preview so the label matches what gets scheduled.
+  const [at] = useState(() => new Date())
+  const preview = useMemo(() => previewIntervals(cardKey, at), [cardKey, at])
+  const iv = (r) => (preview ? formatInterval(preview[r], at) : '')
+  const goRef = useRef(null)
+  // The answer buttons are now disabled; move focus to the next action.
+  useEffect(() => focusQuietly(goRef.current), [])
   if (!correct) {
     return (
       <div className="review-next">
         <p className="review-next__note muted">没关系，这张很快会再出现，{iv(Rating.Again)}后再见。</p>
-        <button type="button" className="btn btn--primary btn--block" onClick={() => onGrade(Rating.Again)}>
+        <button
+          type="button"
+          className="btn btn--primary btn--block"
+          onClick={() => onGrade(Rating.Again, at)}
+          ref={goRef}
+        >
           继续
           <IconArrow width={16} height={16} />
         </button>
@@ -177,11 +227,16 @@ function ObjectiveFooter({ cardKey, correct, onGrade }) {
   return (
     <div className="review-next">
       <div className="review-next__row">
-        <button type="button" className="btn btn--primary review-next__go" onClick={() => onGrade(Rating.Good)}>
+        <button
+          type="button"
+          className="btn btn--primary review-next__go"
+          onClick={() => onGrade(Rating.Good, at)}
+          ref={goRef}
+        >
           继续
           {preview && <span className="review-next__iv">{iv(Rating.Good)}后</span>}
         </button>
-        <button type="button" className="btn btn--sm review-next__easy" onClick={() => onGrade(Rating.Easy)}>
+        <button type="button" className="btn btn--sm review-next__easy" onClick={() => onGrade(Rating.Easy, at)}>
           太简单了
           {preview && <span className="review-next__iv">{iv(Rating.Easy)}后</span>}
         </button>
@@ -215,10 +270,12 @@ function LetterSoundCard({ card, onGrade }) {
         options={card.options}
         correctId={letter.id}
         onResult={(ok) => handle(ok)}
-        prompt={recorded ? '听字母音，选出是哪个字母。' : '听例词，它的第一个音是哪个字母？'}
+        prompt={letterSoundPrompt(letter, recorded)}
       />
-      {!recorded && <p className="review-card__note muted">暂时没有字母音录音，用例词代读。</p>}
-      {first !== null && <ObjectiveFooter cardKey={card.key} correct={first} onGrade={(r) => onGrade(r, first)} />}
+      {!recorded && (
+        <p className="review-card__note muted">暂时没有字母音录音，用例词 {letter.example.en} 代读。</p>
+      )}
+      {first !== null && <ObjectiveFooter cardKey={card.key} correct={first} onGrade={(r, at) => onGrade(r, first, at)} />}
     </>
   )
 }
@@ -228,7 +285,7 @@ function WordListenCard({ card, onGrade }) {
   return (
     <>
       <SpellTiles word={card.item} distractors={card.distractors} onResult={(ok) => handle(ok)} />
-      {first !== null && <ObjectiveFooter cardKey={card.key} correct={first} onGrade={(r) => onGrade(r, first)} />}
+      {first !== null && <ObjectiveFooter cardKey={card.key} correct={first} onGrade={(r, at) => onGrade(r, first, at)} />}
     </>
   )
 }
@@ -251,7 +308,7 @@ function PairCard({ card, onGrade }) {
           <p>{pair.contrastZh}</p>
         </div>
       )}
-      {first !== null && <ObjectiveFooter cardKey={card.key} correct={first} onGrade={(r) => onGrade(r, first)} />}
+      {first !== null && <ObjectiveFooter cardKey={card.key} correct={first} onGrade={(r, at) => onGrade(r, first, at)} />}
     </>
   )
 }
@@ -268,7 +325,7 @@ function ChunkListenCard({ card, onGrade }) {
         onResult={(ok) => handle(ok)}
         prompt="听一听，选出这句话的意思。"
       />
-      {first !== null && <ObjectiveFooter cardKey={card.key} correct={first} onGrade={(r) => onGrade(r, first)} />}
+      {first !== null && <ObjectiveFooter cardKey={card.key} correct={first} onGrade={(r, at) => onGrade(r, first, at)} />}
     </>
   )
 }
@@ -277,18 +334,25 @@ function ChunkListenCard({ card, onGrade }) {
 
 function SelfGradeCard({ card, prompt, front, back, onReveal, onGrade }) {
   const [revealed, setRevealed] = useState(false)
-  const [preview, setPreview] = useState(null)
+  const [preview, setPreview] = useState(null) // { at, due: { [rating]: Date } }
+  const backRef = useRef(null)
+
+  useEffect(() => {
+    // 显示答案 is gone: put focus on the answer so it is read out.
+    if (revealed) focusQuietly(backRef.current)
+  }, [revealed])
 
   function reveal() {
+    const at = new Date()
     setRevealed(true)
-    setPreview(previewIntervals(card.key))
+    setPreview({ at, due: previewIntervals(card.key, at) })
     onReveal?.()
   }
 
   function choose(rating) {
     const ok = rating !== Rating.Again
     if (!ok) recordMistake({ itemId: card.itemId, tag: 'review' })
-    onGrade(rating, ok)
+    onGrade(rating, ok, preview?.at)
   }
 
   return (
@@ -301,7 +365,9 @@ function SelfGradeCard({ card, prompt, front, back, onReveal, onGrade }) {
         </button>
       ) : (
         <>
-          <div className="review-self__back">{back}</div>
+          <div className="review-self__back" ref={backRef} tabIndex={-1}>
+            {back}
+          </div>
           <p className="review-self__ask muted">你记得怎么样？</p>
           <div className="review-grades" role="group" aria-label="自评">
             {GRADES.map((g) => (
@@ -312,7 +378,9 @@ function SelfGradeCard({ card, prompt, front, back, onReveal, onGrade }) {
                 onClick={() => choose(g.rating)}
               >
                 <span className="review-grade__label">{g.zh}</span>
-                {preview && <span className="review-grade__iv">{formatInterval(preview[g.rating])}</span>}
+                {preview?.due && (
+                  <span className="review-grade__iv">{formatInterval(preview.due[g.rating], preview.at)}</span>
+                )}
               </button>
             ))}
           </div>
@@ -414,7 +482,9 @@ export default function Review() {
   const [index, setIndex] = useState(0)
   const [results, setResults] = useState([]) // [{ key, correct }]
   const [skipped, setSkipped] = useState(0)
+  const [silentSkipped, setSilentSkipped] = useState(0)
   const panelRef = useRef(null)
+  const canSpeak = useCanSpeak()
   // "Now" as state so render stays pure; ticks so cards that become due show up.
   const [now, setNow] = useState(() => new Date())
 
@@ -435,7 +505,7 @@ export default function Review() {
       const el = panelRef.current
       if (!el) return
       const top = el.getBoundingClientRect().top
-      if (top < 0 || top > window.innerHeight * 0.6) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      if (top < 0 || top > window.innerHeight * 0.6) el.scrollIntoView({ behavior: scrollBehavior(), block: 'start' })
     })
   }
 
@@ -443,24 +513,29 @@ export default function Review() {
     const snapshot = dueCards().slice(0, SESSION_CAP)
     const built = []
     let skip = 0
+    let silent = 0
+    const speaks = canSpeakEnglish()
     for (const d of snapshot) {
       const card = buildCard(d)
-      if (card) built.push(card)
-      else skip += 1
+      if (!card) skip += 1
+      // No recording and no English voice: a listening card could only be guessed. Leave it due.
+      else if (listeningAudio(card) && isSilent(listeningAudio(card), speaks)) silent += 1
+      else built.push(card)
     }
     setQueue(built)
     setIndex(0)
     setResults([])
     setSkipped(skip)
+    setSilentSkipped(silent)
     setNow(new Date())
     setPhase(built.length ? 'session' : 'done')
     scrollToPanel()
   }
 
-  function onGrade(rating, correct) {
+  function onGrade(rating, correct, at) {
     const card = queue[index]
     stopAll()
-    grade(card.key, rating)
+    grade(card.key, rating, at || new Date())
     setResults((r) => [...r, { key: card.key, correct }])
     if (index + 1 >= queue.length) {
       setNow(new Date())
@@ -482,7 +557,7 @@ export default function Review() {
       due.length > SESSION_CAP ? `每轮最多 ${SESSION_CAP} 张，做完可以再来一轮。` : ''
     }`
   else if (hasCards) lead = '现在没有到期的卡片。按遗忘规律，快忘的时候再复习，记得最牢。'
-  else lead = '学过的字母、单词和短句会自动进入这里，按遗忘规律安排复习。'
+  else lead = '学过的字母、单词和语块会自动进入这里，按遗忘规律安排复习。'
 
   return (
     <>
@@ -501,6 +576,9 @@ export default function Review() {
         {phase === 'idle' && due.length === 0 && <EmptyState hasCards={hasCards} upcoming={upcoming} now={now} />}
 
         {phase === 'idle' && due.length > 0 && <DuePreview due={due} />}
+        {phase === 'idle' && due.length > 0 && canSpeak === false && (
+          <NoVoiceNotice what="听音选择和拼写的复习卡片" then="复习时会先跳过它们，留到有英语声音的设备上再做" />
+        )}
 
         {phase === 'session' && queue[index] && (
           <Session
@@ -516,6 +594,7 @@ export default function Review() {
           <DoneScreen
             results={results}
             skipped={skipped}
+            silentSkipped={silentSkipped}
             streakDays={streak(log)}
             moreDue={due.length}
             onAgain={start}
@@ -553,6 +632,9 @@ function DuePreview({ due }) {
 function Session({ card, index, total, onGrade, onStop }) {
   const View = CARD_VIEWS[`${card.kind}:${card.face}`]
   const pct = Math.round((index / total) * 100)
+  const cardRef = useRef(null)
+  // The button that led here (开始复习 / 继续 / a grade) has unmounted: focus the new card.
+  useEffect(() => focusQuietly(cardRef.current), [index])
   return (
     <div className="review-panel">
       <div className="review-top">
@@ -574,7 +656,7 @@ function Session({ card, index, total, onGrade, onStop }) {
       >
         <div className="progress__bar" style={{ width: `${pct}%` }} />
       </div>
-      <div className="card review-card">
+      <div className="card review-card" ref={cardRef} tabIndex={-1} role="group" aria-label={`第 ${index + 1} 张，共 ${total} 张`}>
         <View key={`${index}-${card.key}`} card={card} onGrade={onGrade} />
       </div>
     </div>
@@ -596,7 +678,7 @@ function EmptyState({ hasCards, upcoming, now }) {
         ) : (
           <>
             <h2 className="review-empty__title">还没有要复习的卡片</h2>
-            <p className="review-empty__text">先学一点新内容：认字母、上一节拼读课，或者学几句短句。学过的东西会自动排进复习。</p>
+            <p className="review-empty__text">先学一点新内容：认字母、上一节拼读课，或者学几句语块。学过的东西会自动排进复习。</p>
           </>
         )}
       </div>
@@ -630,7 +712,9 @@ function EmptyState({ hasCards, upcoming, now }) {
   )
 }
 
-function DoneScreen({ results, skipped, streakDays, moreDue, onAgain }) {
+function DoneScreen({ results, skipped, silentSkipped, streakDays, moreDue, onAgain }) {
+  const titleRef = useRef(null)
+  useEffect(() => focusQuietly(titleRef.current), [])
   const count = results.length
   const right = results.filter((r) => r.correct).length
   const accuracy = count ? Math.round((right / count) * 100) : 0
@@ -638,7 +722,8 @@ function DoneScreen({ results, skipped, streakDays, moreDue, onAgain }) {
     <div className="review-panel">
       <div className="card review-done">
         <div className="eyebrow">本轮结束</div>
-        <h2 className="review-done__title">{count ? `复习了 ${count} 张卡片` : '这一轮没有复习卡片'}</h2>
+        <h2 className="review-done__title" ref={titleRef} tabIndex={-1}>
+          {count ? `复习了 ${count} 张卡片` : '这一轮没有复习卡片'}</h2>
         <dl className="review-stats">
           <div className="review-stats__item">
             <dt>复习</dt>
@@ -664,6 +749,11 @@ function DoneScreen({ results, skipped, streakDays, moreDue, onAgain }) {
         )}
         {skipped > 0 && (
           <p className="review-done__text muted">有 {skipped} 张卡片对应的内容已更新，暂时跳过了。</p>
+        )}
+        {silentSkipped > 0 && (
+          <p className="review-done__text muted">
+            有 {silentSkipped} 张听力卡片需要英语发音，这台设备上听不到，先留着，换一台有英语声音的设备再复习。
+          </p>
         )}
         <div className="btn-row review-done__actions">
           <Link to="/" className="btn btn--primary">

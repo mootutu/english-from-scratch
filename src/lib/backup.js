@@ -1,6 +1,6 @@
 // Export / import of the learner's localStorage data (efs:v1).
 // The backup file is a small JSON wrapper: { app, version, exportedAt, data }.
-import { getState, STORAGE_KEY, todayKey, update } from './storage'
+import { getState, STORAGE_KEY, todayKey, UNREADABLE_PREFIX, update } from './storage'
 
 export const BACKUP_APP = 'english-from-scratch'
 
@@ -27,12 +27,15 @@ function readStored() {
 export function exportData({ mark = true } = {}) {
   const now = new Date()
   if (mark) markBackedUp(now)
+  const stored = readStored()
+  // The file itself is a backup: restoring it should not immediately nag for another one.
+  const data = { ...stored, settings: { ...stored.settings, lastBackupAt: now.toISOString() } }
   return JSON.stringify(
     {
       app: BACKUP_APP,
       version: 1,
       exportedAt: now.toISOString(),
-      data: readStored(),
+      data,
     },
     null,
     2,
@@ -92,6 +95,21 @@ export async function downloadBackup() {
   return 'downloaded'
 }
 
+/** Save a copy of stored data that could not be loaded (see storage.load). */
+export function downloadUnreadable(key) {
+  let raw = null
+  try {
+    raw = localStorage.getItem(key)
+  } catch {
+    /* ignore */
+  }
+  if (raw == null) return false
+  const stamp = Number(key.slice(UNREADABLE_PREFIX.length))
+  const name = `efs-unreadable-${Number.isFinite(stamp) ? todayKey(new Date(stamp)) : 'data'}.json`
+  saveWithLink(new Blob([raw], { type: 'application/json' }), name)
+  return true
+}
+
 /**
  * Check a backup file without writing anything.
  * @returns {{ok: true, data: object, exportedAt: string|null} | {ok: false, error: string}}
@@ -110,7 +128,17 @@ export function parseBackup(text) {
   if (!data || typeof data !== 'object' || data.version !== 1 || (parsed.version ?? 1) !== 1) {
     return { ok: false, error: '备份的版本和当前网站不兼容。' }
   }
-  if (typeof data.srs !== 'object' || typeof data.settings !== 'object') {
+  const isObj = (v) => Boolean(v) && typeof v === 'object' && !Array.isArray(v)
+  const optional = (v, ok) => v === undefined || ok(v)
+  if (
+    !isObj(data.srs) ||
+    !isObj(data.settings) ||
+    !optional(data.progress, (p) => isObj(p) && optional(p.lessons, isObj)) ||
+    !optional(data.pairs, isObj) ||
+    !optional(data.log, isObj) ||
+    !optional(data.mistakes, Array.isArray) ||
+    !Object.values(data.srs).every((e) => isObj(e) && isObj(e.card))
+  ) {
     return { ok: false, error: '备份文件缺少学习记录，可能已损坏。' }
   }
   return { ok: true, data, exportedAt: parsed.exportedAt || null }

@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import AudioButton from '../components/AudioButton'
 import IpaText from '../components/IpaText'
 import PageHero from '../components/PageHero'
-import { downloadBackup, importData, parseBackup } from '../lib/backup'
-import { englishVoices, hasSpeech, loadVoices } from '../lib/speech'
-import { requestPersistence, resetAll, update, useStore } from '../lib/storage'
+import { hasPregeneratedSpeech } from '../lib/audio'
+import { downloadBackup, downloadUnreadable, importData, parseBackup } from '../lib/backup'
+import { englishVoices, hasSpeech, loadVoices, subscribeVoices } from '../lib/speech'
+import { requestPersistence, resetAll, unreadableKeys, update, useStore } from '../lib/storage'
 import './Settings.css'
 
 const RATES = [
@@ -65,8 +66,13 @@ function VoiceSection({ settings }) {
     loadVoices().then((all) => {
       if (alive) setVoices(englishVoices(all))
     })
+    // Voices can arrive after the first check gave up (slow Android start).
+    const unsubscribe = subscribeVoices((all) => {
+      if (alive) setVoices(englishVoices(all))
+    })
     return () => {
       alive = false
+      unsubscribe()
     }
   }, [])
 
@@ -94,7 +100,9 @@ function VoiceSection({ settings }) {
               : voices === null
                 ? '正在读取设备上的声音…'
                 : voices.length === 0
-                  ? '这台设备上没有英语声音。单词和语块会改用预生成音频。'
+                  ? hasPregeneratedSpeech
+                    ? '这台设备上没有英语声音。单词和语块会改用预生成音频。'
+                    : '这台设备上没有英语声音，没有录音的单词和句子会无法播放。推荐用 iPhone 的 Safari 或电脑上的 Edge；安卓手机可以在系统设置里安装「英语（美国）」语音包。'
                   : savedMissing
                     ? '之前选的声音在这台设备上找不到，已改为自动选择。'
                     : `设备上有 ${voices.length} 个英语声音。自动选择会挑一个本地的美式或英式声音。`
@@ -143,6 +151,7 @@ function DataSection({ settings }) {
   const fileRef = useRef(null)
   const [message, setMessage] = useState(null)
   const [busy, setBusy] = useState(false)
+  const [unreadable, setUnreadable] = useState(unreadableKeys)
 
   async function onExport() {
     setBusy(true)
@@ -206,6 +215,17 @@ function DataSection({ settings }) {
 
   const last = formatDateTime(settings.lastBackupAt)
 
+  function onDeleteUnreadable(key) {
+    const sure = window.confirm('要删除这份读不出来的旧数据吗？删除后无法恢复。建议先下载保存。')
+    if (!sure) return
+    try {
+      localStorage.removeItem(key)
+    } catch {
+      /* ignore */
+    }
+    setUnreadable(unreadableKeys())
+  }
+
   return (
     <section className="section" aria-labelledby="settings-data">
       <div className="section__head">
@@ -219,6 +239,28 @@ function DataSection({ settings }) {
           到新设备上再导入就能接着学。
         </p>
       </div>
+      {unreadable.length > 0 && (
+        <div className="notice notice--warn">
+          <div>
+            <p>
+              这台设备上原来的学习记录读不出来（可能已损坏，或来自更新版本的网站），所以现在从头开始记录。旧数据没有删除，另存在浏览器里，
+              可以下载下来保存，需要时到 GitHub 反馈问题请人帮忙恢复。
+            </p>
+            <div className="btn-row">
+              {unreadable.map((key, i) => (
+                <span key={key} className="settings-inline">
+                  <button type="button" className="btn btn--sm" onClick={() => downloadUnreadable(key)}>
+                    下载旧数据{unreadable.length > 1 ? ` ${i + 1}` : ''}
+                  </button>
+                  <button type="button" className="btn btn--ghost btn--sm" onClick={() => onDeleteUnreadable(key)}>
+                    删除
+                  </button>
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
       <div className="card settings-card">
         <Row title="存储状态" hint={persisted.hint}>
           <div className="settings-inline">

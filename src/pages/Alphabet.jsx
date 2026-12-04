@@ -3,24 +3,32 @@ import PageHero from '../components/PageHero'
 import AudioButton from '../components/AudioButton'
 import IpaText from '../components/IpaText'
 import { IconArrow, IconBack } from '../components/Icons'
+import NoVoiceNotice from '../components/NoVoiceNotice'
 import AlphabetIllo from '../illustrations/AlphabetIllo'
 import { letters, phonemes, phonemesById } from '../content/index'
-import { playAudio } from '../lib/audio'
+import { hasRecording, playAudio } from '../lib/audio'
+import { useCanSpeak } from '../lib/capability'
 import { enrollItem } from '../lib/learning'
+import { letterOptions, letterSoundPrompt, soundKey } from '../lib/letterQuiz'
+import { focusQuietly } from '../lib/motion'
 import { recordMistake } from '../lib/storage'
 import './Alphabet.css'
 
 const byLower = Object.fromEntries(letters.map((l) => [l.lower, l]))
 const keyPhonemes = phonemes.filter((p) => p.key)
-
-function soundKey(letter) {
-  return letter.soundPhonemeId || letter.sound
-}
+const allSoundsRecorded = letters.every((l) => hasRecording(l.audioSound))
 
 export default function Alphabet() {
   const [openId, setOpenId] = useState(null)
+  const tileRefs = useRef({})
   const index = letters.findIndex((l) => l.id === openId)
   const current = index >= 0 ? letters[index] : null
+
+  // Return focus to the tile of the letter last viewed (it may differ from the one opened).
+  function closeSheet(lastId) {
+    setOpenId(null)
+    focusQuietly(tileRefs.current[lastId])
+  }
 
   return (
     <>
@@ -83,6 +91,9 @@ export default function Alphabet() {
                   type="button"
                   className={`alphabet-tile ${openId === l.id ? 'is-active' : ''}`}
                   onClick={() => setOpenId(l.id)}
+                  ref={(el) => {
+                    tileRefs.current[l.id] = el
+                  }}
                   aria-label={`字母 ${l.upper}，字母音 ${l.sound}`}
                   aria-haspopup="dialog"
                 >
@@ -103,7 +114,7 @@ export default function Alphabet() {
         prev={index > 0 ? letters[index - 1] : null}
         next={index >= 0 && index < letters.length - 1 ? letters[index + 1] : null}
         onGo={setOpenId}
-        onClose={() => setOpenId(null)}
+        onClose={closeSheet}
       />
 
       <section className="container section" aria-labelledby="alphabet-practice-title">
@@ -170,6 +181,9 @@ export default function Alphabet() {
 /** Modal detail panel: bottom sheet on mobile, centred card on wider screens. */
 function LetterSheet({ letter, prev, next, onGo, onClose }) {
   const ref = useRef(null)
+  const titleRef = useRef(null)
+  const prevRef = useRef(null)
+  const nextRef = useRef(null)
   const open = Boolean(letter)
 
   useEffect(() => {
@@ -187,12 +201,21 @@ function LetterSheet({ letter, prev, next, onGo, onClose }) {
 
   const letterId = letter?.id
   useEffect(() => {
-    if (letterId && ref.current) ref.current.scrollTop = 0
+    const dialog = ref.current
+    if (!letterId || !dialog) return
+    dialog.scrollTop = 0
+    if (!dialog.open) return
+    // 上一个 / 下一个 can disable itself (A, Z) and the confusable chips re-render:
+    // keep focus inside the dialog instead of letting it drop to <body>.
+    const active = document.activeElement
+    if (active === prevRef.current && active.disabled) focusQuietly(nextRef.current)
+    else if (active === nextRef.current && active.disabled) focusQuietly(prevRef.current)
+    else if (!dialog.contains(active) || active.disabled) focusQuietly(titleRef.current)
   }, [letterId])
 
   function handleClose() {
     document.body.classList.remove('alphabet-lock')
-    onClose()
+    onClose(letterId)
   }
 
   function handleBackdrop(e) {
@@ -224,7 +247,7 @@ function LetterSheet({ letter, prev, next, onGo, onClose }) {
           </div>
 
           <div className="alphabet-sheet__hero">
-            <h2 id="alphabet-sheet-title" className="alphabet-sheet__glyph">
+            <h2 id="alphabet-sheet-title" className="alphabet-sheet__glyph" ref={titleRef} tabIndex={-1}>
               <span>{letter.upper}</span>
               <span>{letter.lower}</span>
             </h2>
@@ -334,6 +357,7 @@ function LetterSheet({ letter, prev, next, onGo, onClose }) {
               type="button"
               className="btn btn--sm"
               disabled={!prev}
+              ref={prevRef}
               onClick={() => prev && onGo(prev.id)}
               aria-label={prev ? `上一个字母 ${prev.upper}` : '没有上一个字母'}
             >
@@ -344,6 +368,7 @@ function LetterSheet({ letter, prev, next, onGo, onClose }) {
               type="button"
               className="btn btn--sm"
               disabled={!next}
+              ref={nextRef}
               onClick={() => next && onGo(next.id)}
               aria-label={next ? `下一个字母 ${next.upper}` : '没有下一个字母'}
             >
@@ -357,27 +382,11 @@ function LetterSheet({ letter, prev, next, onGo, onClose }) {
   )
 }
 
-function shuffle(list) {
-  const a = [...list]
-  for (let i = a.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[a[i], a[j]] = [a[j], a[i]]
-  }
-  return a
-}
-
-/** Pick a target letter and 3 distractors that do not share its sound (c and k both say /k/). */
+/** Pick a target letter and 3 distractors that cannot also fit what is heard (see lib/letterQuiz). */
 function makeQuestion(prevId) {
   const pool = letters.filter((l) => l.id !== prevId)
   const target = pool[Math.floor(Math.random() * pool.length)]
-  const differs = (l) => l.id !== target.id && soundKey(l) !== soundKey(target)
-  const confusables = shuffle(
-    (target.confusable || []).map((c) => byLower[c]).filter((l) => l && differs(l)),
-  ).slice(0, 2)
-  const taken = new Set(confusables.map((l) => l.id))
-  const others = shuffle(letters.filter((l) => differs(l) && !taken.has(l.id)))
-  const options = shuffle([target, ...confusables, ...others.slice(0, 3 - confusables.length)])
-  return { target, options }
+  return { target, options: letterOptions(target) }
 }
 
 function playLetterSound(letter) {
@@ -389,6 +398,15 @@ function LetterPractice() {
   const [picked, setPicked] = useState(null)
   const [added, setAdded] = useState(false)
   const [score, setScore] = useState({ right: 0, total: 0 })
+  const optionsRef = useRef(null)
+  const silent = useCanSpeak() === false && !allSoundsRecorded
+
+  // 开始练习 / 下一题 unmount when a new question starts: move focus to the options.
+  const qTarget = q?.target.id
+  const qNonce = q?.nonce
+  useEffect(() => {
+    if (qNonce) focusQuietly(optionsRef.current)
+  }, [qNonce, qTarget])
 
   const distinctSounds = new Set(letters.map(soundKey)).size
   if (distinctSounds < 4) {
@@ -400,7 +418,7 @@ function LetterPractice() {
   }
 
   function nextQuestion() {
-    const nq = makeQuestion(q?.target.id)
+    const nq = { ...makeQuestion(q?.target.id), nonce: (q?.nonce || 0) + 1 }
     setQ(nq)
     setPicked(null)
     setAdded(false)
@@ -425,9 +443,13 @@ function LetterPractice() {
         <p>
           听一个字母音，从 4 个字母里选出它。还没有录音时，会用例词代读，听例词里这个字母发的音。
         </p>
-        <button type="button" className="btn btn--primary" onClick={nextQuestion}>
-          开始练习
-        </button>
+        {silent ? (
+          <NoVoiceNotice what="听音选字母" />
+        ) : (
+          <button type="button" className="btn btn--primary" onClick={nextQuestion}>
+            开始练习
+          </button>
+        )}
       </div>
     )
   }
@@ -450,7 +472,17 @@ function LetterPractice() {
         </span>
       </div>
 
-      <div className="alphabet-practice__options" role="group" aria-label="选一个字母">
+      <p className="muted alphabet-practice__prompt">
+        {letterSoundPrompt(target, hasRecording(target.audioSound))}
+      </p>
+
+      <div
+        className="alphabet-practice__options"
+        role="group"
+        aria-label="选一个字母"
+        ref={optionsRef}
+        tabIndex={-1}
+      >
         {options.map((l) => {
           let state = ''
           if (picked) {

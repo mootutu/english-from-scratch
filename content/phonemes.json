@@ -211,7 +211,7 @@
   {
     "id": "ph_z", "ipa": "/z/", "ipaAlt": null, "type": "consonant", "key": false,
     "example": "zoo", "exampleIpa": "/zuː/", "exampleZh": "动物园",
-    "mouthTip": "舌位和 s 一样，但喉咙振动，像蜜蜂的「嗡嗡」声。",
+    "mouthTip": "舌位和 s 一样：先发长长的 s「嘶——」，舌头不动，再让喉咙振动（摸喉咙有震感），变成 zzz。",
     "chineseTrap": "照拼音 z 读成「资」（带 t 的成分）：zoo 读成「租」；词尾 z（is, has）读成 s。",
     "audio": "phonemes/z.mp3"
   },

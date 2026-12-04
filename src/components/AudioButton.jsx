@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { audioSource, playAudio } from '../lib/audio'
+import { useCanSpeak } from '../lib/capability'
 import { IconSnail, IconSpeaker } from './Icons'
 
 /**
@@ -11,7 +12,11 @@ import { IconSnail, IconSpeaker } from './Icons'
  *  - slow: also render a 0.6× button
  *  - label: visible label; omit for icon-only (then pass ariaLabel)
  *  - fallbackNote: badge shown when TTS stands in for a missing recording, e.g. "例词代读"
+ *  - onPlay: called right before playback starts (e.g. to cancel another sequence)
+ * With no recording and no English TTS voice the buttons are disabled and say so.
  */
+const NO_VOICE = '这台设备没有英语发音'
+
 export default function AudioButton({
   audio,
   text,
@@ -21,12 +26,16 @@ export default function AudioButton({
   ariaLabel,
   fallbackNote,
   className = '',
+  onPlay,
   onPlayed,
 }) {
   const [playing, setPlaying] = useState(null)
-  const source = audioSource({ audio, fallbackText: text })
+  const canSpeak = useCanSpeak()
+  const source = audioSource({ audio, fallbackText: text }, canSpeak)
+  const noVoice = source === 'none' && Boolean(text)
 
   async function play(r, which) {
+    onPlay?.()
     setPlaying(which)
     const used = await playAudio({ audio, fallbackText: text, rate: r })
     setPlaying(null)
@@ -40,7 +49,8 @@ export default function AudioButton({
         type="button"
         className={`audio-btn ${iconOnly ? 'audio-btn--icon' : ''} ${playing === 'normal' ? 'is-playing' : ''} ${className}`}
         onClick={() => play(rate, 'normal')}
-        aria-label={ariaLabel || label || `播放 ${text || ''}`}
+        aria-label={`${ariaLabel || label || `播放 ${text || ''}`}${noVoice ? `（${NO_VOICE}）` : ''}`}
+        title={noVoice ? NO_VOICE : undefined}
         disabled={source === 'none'}
       >
         <IconSpeaker />
@@ -59,6 +69,11 @@ export default function AudioButton({
         </button>
       )}
       {source === 'tts' && fallbackNote && <span className="audio-btn__badge">{fallbackNote}</span>}
+      {noVoice && label && (
+        <span className="audio-btn__badge" aria-hidden="true">
+          {NO_VOICE}
+        </span>
+      )}
     </span>
   )
 }

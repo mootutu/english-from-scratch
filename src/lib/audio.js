@@ -8,6 +8,9 @@ import { speak, stopSpeaking } from './speech'
 const available = new Set(manifest.files)
 let current = null
 
+/** Pre-generated word / chunk audio exists (the fallback for devices without an English voice). */
+export const hasPregeneratedSpeech = manifest.files.some((f) => /^(words|chunks)\//.test(f))
+
 export function audioUrl(path) {
   return `${import.meta.env.BASE_URL}audio/${path}`
 }
@@ -53,9 +56,17 @@ export async function playAudio({ audio, fallbackText, rate }) {
   return 'none'
 }
 
-/** Which source would be used, for labelling. */
-export function audioSource({ audio, fallbackText }) {
+/**
+ * Which source would be used, for labelling and disabling.
+ * @param {boolean|null} canSpeak from useCanSpeak(): false means TTS has no English voice
+ */
+export function audioSource({ audio, fallbackText }, canSpeak = null) {
   if (hasRecording(audio)) return 'file'
-  if (fallbackText) return 'tts'
+  if (fallbackText && canSpeak !== false) return 'tts'
   return 'none'
+}
+
+/** True when nothing can be heard for this item on this device (no recording, no English voice). */
+export function isSilent({ audio, fallbackText }, canSpeak) {
+  return audioSource({ audio, fallbackText }, canSpeak) === 'none'
 }

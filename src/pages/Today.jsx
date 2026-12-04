@@ -1,11 +1,11 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import PageHero from '../components/PageHero'
 import { IconAbc, IconArrow, IconBlocks, IconChat, IconCheck, IconEar } from '../components/Icons'
 import HomeIllo from '../illustrations/HomeIllo'
 import { chunks, letters, pairs } from '../content'
 import { buildTodayPlan, isFirstVisit, learningStats, nextStep } from '../lib/today'
-import { streak, useStore } from '../lib/storage'
+import { streak, unreadableKeys, useStore } from '../lib/storage'
 import './Today.css'
 
 const BACKUP_NUDGE_DAYS = 14
@@ -143,7 +143,22 @@ function StageCard({ stage, stats }) {
 
 export default function Today() {
   const [state] = useStore()
-  const [now] = useState(() => new Date())
+  // "Now" ticks (and refreshes when the tab comes back) so a page left open overnight shows today's plan.
+  const [now, setNow] = useState(() => new Date())
+  const [unreadable] = useState(() => unreadableKeys().length > 0)
+
+  useEffect(() => {
+    const tick = () => setNow(new Date())
+    const t = setInterval(tick, 30000)
+    const onVisible = () => document.visibilityState === 'visible' && tick()
+    document.addEventListener('visibilitychange', onVisible)
+    window.addEventListener('focus', tick)
+    return () => {
+      clearInterval(t)
+      document.removeEventListener('visibilitychange', onVisible)
+      window.removeEventListener('focus', tick)
+    }
+  }, [])
 
   const steps = buildTodayPlan(state, now)
   const stats = learningStats(state, now)
@@ -211,6 +226,14 @@ export default function Today() {
                 <Link to="/settings" className="text-link">设置</Link> 里导出备份。
               </p>
             </div>
+          </div>
+        )}
+        {unreadable && (
+          <div className="notice notice--warn today-welcome">
+            <p>
+              这台设备上原来的学习记录读不出来（可能已损坏，或来自更新版本的网站）。旧数据没有删除，已经另存一份，可以在{' '}
+              <Link to="/settings" className="text-link">设置</Link> 里下载。
+            </p>
           </div>
         )}
         {needsBackup && (

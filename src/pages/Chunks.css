@@ -129,18 +129,18 @@
   padding-top: 12px;
 }
 
-.chunks-card__enroll.is-enrolled:disabled {
+.btn.chunks-card__enroll.is-enrolled {
   opacity: 1;
   cursor: default;
-  color: var(--ok);
+  color: var(--ok-ink);
   background: var(--ok-wash);
   border-color: transparent;
 }
 
-.chunks-scene__enroll:disabled {
+.btn.chunks-scene__enroll.is-enrolled {
   opacity: 1;
   cursor: default;
-  color: var(--ok);
+  color: var(--ok-ink);
   background: var(--ok-wash);
   border-color: transparent;
 }

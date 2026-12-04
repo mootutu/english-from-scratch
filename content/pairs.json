@@ -68,5 +68,12 @@
     "contrastZh": "three 的舌尖放在上下齿之间；free 的上齿轻碰下唇。两个音都只送气，声带不振动。",
     "a": { "en": "three", "zh": "三", "ipa": "/θriː/", "audio": "pairs/three.mp3" },
     "b": { "en": "free", "zh": "免费的；自由的", "ipa": "/friː/", "audio": "pairs/free.mp3" }
+  },
+  {
+    "id": "pair_they_day",
+    "focusZh": "/ð/ 和 /d/",
+    "contrastZh": "they 的舌尖轻轻伸到上下齿之间，喉咙振动，气流从舌尖和牙齿的缝里慢慢出来；day 的舌尖藏在上齿后面的牙龈上，一弹就放开，不伸出来。",
+    "a": { "en": "they", "zh": "他们", "ipa": "/ðeɪ/", "audio": "pairs/they.mp3" },
+    "b": { "en": "day", "zh": "天；白天", "ipa": "/deɪ/", "audio": "pairs/day.mp3" }
   }
 ]

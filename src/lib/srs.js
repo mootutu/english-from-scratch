@@ -1,6 +1,7 @@
 // Spaced repetition on top of ts-fsrs (docs/ROADMAP.md, 贯穿主线 → SRS).
 // Cards are keyed "itemId:face". One face per item per session.
 import { createEmptyCard, fsrs, generatorParameters, Rating, State } from 'ts-fsrs'
+import { FACES, itemById } from '../content'
 import { getState, update, logActivity } from './storage'
 
 export { Rating, State }
@@ -53,7 +54,17 @@ export function isEnrolled(itemId) {
   return Object.keys(getState().srs).some((k) => k.startsWith(prefix))
 }
 
-/** All due cards, at most one face per item, oldest due first. */
+/** Can this card still be shown? (its item exists in content and the face is known) */
+function isLive(itemId, face) {
+  const { kind, item } = itemById(itemId)
+  return Boolean(item) && Boolean(FACES[kind]?.includes(face))
+}
+
+/**
+ * All due cards, at most one face per item, oldest due first.
+ * Cards whose item no longer exists are left out (storage.load() also removes them),
+ * so they can never block the review step.
+ */
 export function dueCards(now = new Date(), srs = getState().srs) {
   const byItem = new Map()
   for (const [key, entry] of Object.entries(srs)) {
@@ -61,6 +72,7 @@ export function dueCards(now = new Date(), srs = getState().srs) {
     const due = new Date(entry.card.due)
     if (due > now) continue
     const itemId = key.slice(0, key.lastIndexOf(':'))
+    if (!isLive(itemId, key.slice(key.lastIndexOf(':') + 1))) continue
     const prev = byItem.get(itemId)
     if (!prev || due < prev.due) byItem.set(itemId, { key, itemId, face: key.slice(key.lastIndexOf(':') + 1), kind: entry.kind, due, state: entry.card.state })
   }
@@ -77,7 +89,11 @@ export function shouldThrottleNew(now = new Date()) {
   return estimateReviewMinutes(now) > dailyGoalMin * 0.5
 }
 
-/** Grade a card. rating: Rating.Again | Hard | Good | Easy */
+/**
+ * Grade a card. rating: Rating.Again | Hard | Good | Easy
+ * Pass the same `now` used for previewIntervals(): ts-fsrs fuzz depends on the review time,
+ * so grading at a different moment schedules a different interval than the label showed.
+ */
 export function grade(key, rating, now = new Date()) {
   update((s) => {
     const entry = s.srs[key]
@@ -89,7 +105,7 @@ export function grade(key, rating, now = new Date()) {
   logActivity({ reviews: 1, minutes: SECONDS_PER_REVIEW / 60 })
 }
 
-/** Preview the next interval for each rating, for button labels. */
+/** Preview the next due date for each rating, for button labels. Grade with the same `now`. */
 export function previewIntervals(key, now = new Date()) {
   const entry = getState().srs[key]
   if (!entry) return null

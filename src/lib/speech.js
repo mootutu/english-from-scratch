@@ -12,20 +12,45 @@ export function hasSpeech() {
   return Boolean(synth && typeof window.SpeechSynthesisUtterance === 'function')
 }
 
+const voiceSubscribers = new Set()
+let listening = false
+
+function handleVoicesChanged() {
+  voicesCache = synth.getVoices()
+  voiceSubscribers.forEach((fn) => fn(voicesCache))
+}
+
+/** Call fn(voices) whenever the browser reports a new voice list. Returns an unsubscribe function. */
+export function subscribeVoices(fn) {
+  if (hasSpeech() && !listening) {
+    synth.addEventListener?.('voiceschanged', handleVoicesChanged)
+    listening = true
+  }
+  voiceSubscribers.add(fn)
+  return () => voiceSubscribers.delete(fn)
+}
+
 export function loadVoices() {
   if (!hasSpeech()) return Promise.resolve([])
   if (voicesReady) return voicesReady
   voicesReady = new Promise((resolve) => {
-    const done = () => {
-      voicesCache = synth.getVoices()
-      if (voicesCache.length) resolve(voicesCache)
+    voicesCache = synth.getVoices()
+    if (voicesCache.length) {
+      resolve(voicesCache)
+      return
     }
-    done()
-    if (voicesCache.length) return
-    synth.addEventListener?.('voiceschanged', done)
-    // Some browsers never fire voiceschanged; give up after 2s.
-    setTimeout(() => {
+    let timer = null
+    const unsubscribe = subscribeVoices((voices) => {
+      if (!voices.length) return
+      unsubscribe()
+      clearTimeout(timer)
+      resolve(voices)
+    })
+    // Some browsers never fire voiceschanged; give up after 2s, but let a later call try again.
+    timer = setTimeout(() => {
+      unsubscribe()
       voicesCache = synth.getVoices()
+      if (!voicesCache.length) voicesReady = null
       resolve(voicesCache)
     }, 2000)
   })
@@ -75,7 +100,11 @@ export async function speak(text, { rate } = {}) {
   synth.cancel()
   return new Promise((resolve) => {
     const u = new SpeechSynthesisUtterance(text)
-    u.voice = voice
+    try {
+      u.voice = voice
+    } catch {
+      // Not a real SpeechSynthesisVoice (some WebViews): fall back to lang only.
+    }
     u.lang = voice.lang
     u.rate = rate ?? getState().settings.rate ?? 0.8
     u.onend = () => resolve(true)

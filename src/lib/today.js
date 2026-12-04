@@ -108,8 +108,9 @@ export function buildTodayPlan(state, now = new Date()) {
   }
   steps.push(lessonStep)
 
-  // ③ Minimal pairs
-  const pairsToday = Object.values(state.pairs).some((p) => isToday(p?.last, now))
+  // ③ Minimal pairs: done only after a real /pairs session today (Pairs logs pairsRounds when
+  // a round of enough questions ends). Single answers, e.g. a pair card in review, don't count.
+  const pairsToday = (today.pairsRounds || 0) > 0
   steps.push({
     id: 'pairs',
     title: '听辨',

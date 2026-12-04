@@ -7,8 +7,10 @@ import { IconArrow, IconBack } from '../components/Icons'
 import IpaText from '../components/IpaText'
 import PageHero from '../components/PageHero'
 import { lessons, lessonsById, phonemesById, wordsById } from '../content'
-import { hasRecording, playAudio, stopAll } from '../lib/audio'
+import { hasRecording, isSilent, playAudio, stopAll } from '../lib/audio'
+import { useCanSpeak } from '../lib/capability'
 import { completeLesson, isLessonUnlocked, nextLesson, startLesson } from '../lib/learning'
+import { focusQuietly, scrollBehavior } from '../lib/motion'
 import { logActivity, recordMistake, useStore } from '../lib/storage'
 import './Phonics.css'
 
@@ -107,11 +109,23 @@ function LessonFlow({ lesson }) {
   const [step, setStep] = useState(0)
   const [maxStep, setMaxStep] = useState(0)
   const [exIdx, setExIdx] = useState(0)
-  const [results, setResults] = useState([]) // first-attempt correctness per exercise
+  // first-attempt result per exercise: true | false | 'skipped' (no voice on this device)
+  const [results, setResults] = useState([])
   const [run, setRun] = useState(0) // bumps when practice restarts, to remount exercises
   const [final, setFinal] = useState(null) // { score, correct, total, missed: wordId[] }
   const [startedAt] = useState(() => Date.now())
   const lastLogRef = useRef(null)
+  const rootRef = useRef(null)
+  const mountedRef = useRef(false)
+
+  // The button that moved us on (下一步 / 下一题) is gone: focus the new step's heading.
+  useEffect(() => {
+    if (!mountedRef.current) {
+      mountedRef.current = true
+      return
+    }
+    focusQuietly(rootRef.current?.querySelector('.phonics-step__title'))
+  }, [step, exIdx])
 
   useEffect(() => {
     startLesson(lesson.id)
@@ -124,7 +138,7 @@ function LessonFlow({ lesson }) {
     stopAll()
     setStep(i)
     setMaxStep((m) => Math.max(m, i))
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    window.scrollTo({ top: 0, behavior: scrollBehavior() })
   }
 
   function handleResult(correct) {
@@ -135,6 +149,14 @@ function LessonFlow({ lesson }) {
     if (!correct) {
       recordMistake({ itemId: exercises[exIdx].wordId, tag: 'phonics', lessonId: lesson.id })
     }
+  }
+
+  /** No English voice and no recording: the learner can't hear the question. Not scored. */
+  function handleSkip() {
+    if (results[exIdx] !== undefined) return
+    const next = [...results]
+    next[exIdx] = 'skipped'
+    setResults(next)
   }
 
   function nextExercise() {
@@ -152,8 +174,11 @@ function LessonFlow({ lesson }) {
       goStep(SUMMARY)
       return
     }
-    const correct = results.filter(Boolean).length
-    const score = total ? correct / total : 1
+    const correct = results.filter((r) => r === true).length
+    const skipped = results.filter((r) => r === 'skipped').length
+    const scored = total - skipped
+    // All skipped (no voice): finish the lesson with 2 stars; redoing it with sound can raise them.
+    const score = scored ? correct / scored : total ? 0.7 : 1
     completeLesson(lesson.id, { score })
     const now = Date.now()
     const from = lastLogRef.current ?? startedAt
@@ -161,7 +186,7 @@ function LessonFlow({ lesson }) {
     const minutes = Math.min(30, (now - from) / 60000)
     logActivity({ minutes: Math.round(minutes * 10) / 10 })
     const missed = [...new Set(exercises.filter((_, i) => results[i] === false).map((e) => e.wordId))]
-    setFinal({ score, correct, total, missed })
+    setFinal({ score, correct, total: scored, skipped, missed })
     goStep(SUMMARY)
   }
 
@@ -179,7 +204,7 @@ function LessonFlow({ lesson }) {
 
   return (
     <div className="container phonics-lesson">
-      <div className="reading">
+      <div className="reading" ref={rootRef}>
         <div className="phonics-lesson__top">
           <Link to="/phonics" className="phonics-lesson__back">
             <IconBack width={18} height={18} />
@@ -238,6 +263,7 @@ function LessonFlow({ lesson }) {
             exIdx={exIdx}
             answered={results[exIdx] !== undefined}
             onResult={handleResult}
+            onSkip={handleSkip}
             onNext={nextExercise}
           />
         )}
@@ -251,10 +277,10 @@ function LessonFlow({ lesson }) {
 
 /* ------------------------------------------------------------------ */
 
-function StepNav({ label, onClick }) {
+function StepNav({ label, onClick, buttonRef }) {
   return (
     <div className="phonics-lesson__nav">
-      <button type="button" className="btn btn--primary btn--block" onClick={onClick}>
+      <button type="button" className="btn btn--primary btn--block" onClick={onClick} ref={buttonRef}>
         {label}
         <IconArrow width={18} height={18} />
       </button>
@@ -265,7 +291,7 @@ function StepNav({ label, onClick }) {
 function RuleStep({ lesson, onNext }) {
   return (
     <section className="phonics-step">
-      <h2 className="phonics-step__title">规则</h2>
+      <h2 className="phonics-step__title" tabIndex={-1}>规则</h2>
       <p className="phonics-rule__text">{lesson.ruleZh}</p>
 
       <ul className="phonics-graphemes">
@@ -335,7 +361,15 @@ function BlendStep({ lesson, onNext }) {
 
   const anyPhonemeRecording = word.segments.some((s) => hasRecording(phonemesById[s.phonemeId]?.audio))
 
+  /** Stop a running blend sequence (e.g. the learner taps 整词 while it plays). */
+  function cancelBlend() {
+    runRef.current += 1
+    setActive(null)
+    setRunning(false)
+  }
+
   async function blend() {
+    if (running) return
     runRef.current += 1
     const token = runRef.current
     const alive = () => runRef.current === token
@@ -352,9 +386,14 @@ function BlendStep({ lesson, onNext }) {
     }
     if (!alive()) return
     setActive('all')
-    if (hasRecording(word.blendAudio)) await playAudio({ audio: word.blendAudio })
-    else await playAudio({ audio: word.audio, fallbackText: wordText(word), rate: 0.6 })
-    if (!alive()) return
+    const slow = hasRecording(word.blendAudio)
+      ? await playAudio({ audio: word.blendAudio })
+      : await playAudio({ audio: word.audio, fallbackText: wordText(word), rate: 0.6 })
+    // 'none' also means the playback was cut off by another button: don't talk over it.
+    if (!alive() || slow === 'none') {
+      if (alive()) cancelBlend()
+      return
+    }
     await wait(300)
     if (!alive()) return
     await playAudio({ audio: word.audio, fallbackText: wordText(word), rate: 0.8 })
@@ -376,7 +415,7 @@ function BlendStep({ lesson, onNext }) {
   return (
     <section className="phonics-step">
       <div className="phonics-step__row">
-        <h2 className="phonics-step__title">拼读</h2>
+        <h2 className="phonics-step__title" tabIndex={-1}>拼读</h2>
         <span className="mono muted">
           {idx + 1} / {words.length}
         </span>
@@ -404,10 +443,11 @@ function BlendStep({ lesson, onNext }) {
         </div>
 
         <div className="btn-row phonics-blend__actions">
-          <button type="button" className="btn btn--primary" onClick={blend} disabled={running}>
+          {/* aria-disabled keeps focus on the button while the sequence runs */}
+          <button type="button" className="btn btn--primary" onClick={blend} aria-disabled={running}>
             {running ? '拼读中…' : '拼读'}
           </button>
-          <AudioButton audio={word.audio} text={wordText(word)} slow label="整词" />
+          <AudioButton audio={word.audio} text={wordText(word)} slow label="整词" onPlay={cancelBlend} />
         </div>
         {!anyPhonemeRecording && (
           <p className="phonics-blend__note muted">
@@ -460,7 +500,7 @@ function RimeWord({ en, rime }) {
 function FamilyStep({ lesson, onNext }) {
   return (
     <section className="phonics-step">
-      <h2 className="phonics-step__title">词族</h2>
+      <h2 className="phonics-step__title" tabIndex={-1}>词族</h2>
       <p className="muted phonics-step__lead">同一个词族结尾相同，只换开头的音。听一遍，再自己读一遍。</p>
 
       <div className="phonics-families">
@@ -499,11 +539,19 @@ function FamilyStep({ lesson, onNext }) {
 
 /* ------------------------------------------------------------------ */
 
-function PracticeStep({ lesson, exIdx, answered, onResult, onNext }) {
+function PracticeStep({ lesson, exIdx, answered, onResult, onSkip, onNext }) {
   const exercises = lesson.exercises || []
   const ex = exercises[exIdx]
   const word = ex ? wordsById[ex.wordId] : null
   const last = exIdx === exercises.length - 1
+  const navRef = useRef(null)
+  const canSpeak = useCanSpeak()
+  const silent = word ? isSilent({ audio: word.audio, fallbackText: wordText(word) }, canSpeak) : false
+
+  // The answer controls are now disabled: move focus to 下一题 / 看小结.
+  useEffect(() => {
+    if (answered) focusQuietly(navRef.current)
+  }, [answered])
 
   const options = useMemo(() => {
     if (!ex || ex.type !== 'listenPick') return []
@@ -526,7 +574,7 @@ function PracticeStep({ lesson, exIdx, answered, onResult, onNext }) {
   return (
     <section className="phonics-step">
       <div className="phonics-step__row">
-        <h2 className="phonics-step__title">练习</h2>
+        <h2 className="phonics-step__title" tabIndex={-1}>练习</h2>
         <span className="mono muted">
           第 {exIdx + 1} / {exercises.length} 题
         </span>
@@ -550,7 +598,15 @@ function PracticeStep({ lesson, exIdx, answered, onResult, onNext }) {
         )}
       </div>
 
-      {(answered || !word) && <StepNav label={last ? '看小结' : '下一题'} onClick={onNext} />}
+      {silent && !answered && (
+        <div className="btn-row" style={{ marginTop: 16 }}>
+          <button type="button" className="btn" onClick={onSkip}>
+            没有发音，跳过这题（不计分）
+          </button>
+        </div>
+      )}
+
+      {(answered || !word) && <StepNav label={last ? '看小结' : '下一题'} onClick={onNext} buttonRef={navRef} />}
     </section>
   )
 }
@@ -565,15 +621,22 @@ function SummaryStep({ lesson, final, onRestart }) {
 
   return (
     <section className="phonics-step">
-      <h2 className="phonics-step__title">小结</h2>
+      <h2 className="phonics-step__title" tabIndex={-1}>小结</h2>
       <div className="card phonics-summary">
-        <div className="phonics-stars phonics-summary__stars" aria-label={`${stars} 颗星`}>
+        <div className="phonics-stars phonics-summary__stars" role="img" aria-label={`${stars} 颗星`}>
           {starText(stars)}
         </div>
-        <p className="phonics-summary__score">
-          一次答对 <span className="mono">{final.correct}</span> / <span className="mono">{final.total}</span> 题
-          <span className="mono muted">（{pct}%）</span>
-        </p>
+        {final.total > 0 && (
+          <p className="phonics-summary__score">
+            一次答对 <span className="mono">{final.correct}</span> / <span className="mono">{final.total}</span> 题
+            <span className="mono muted">（{pct}%）</span>
+          </p>
+        )}
+        {final.skipped > 0 && (
+          <p className="muted">
+            有 {final.skipped} 题因为这台设备没有英语发音被跳过，不计分。换到有发音的浏览器后可以重做本课。
+          </p>
+        )}
         <p className="muted">
           本课 {lesson.words.length} 个词已经加入复习。之后它们会按记忆曲线出现在每天的复习里。
         </p>

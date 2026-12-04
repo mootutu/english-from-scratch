@@ -3,16 +3,22 @@ import PageHero from '../components/PageHero'
 import AudioButton from '../components/AudioButton'
 import IpaText from '../components/IpaText'
 import { IconCheck } from '../components/Icons'
+import NoVoiceNotice from '../components/NoVoiceNotice'
 import PairsIllo from '../illustrations/PairsIllo'
 import { pairs, pairsById } from '../content'
-import { playAudio, stopAll } from '../lib/audio'
+import { hasRecording, playAudio, stopAll } from '../lib/audio'
+import { useCanSpeak } from '../lib/capability'
 import { enrollItem, pairErrorRate, recordPairAnswer } from '../lib/learning'
+import { focusQuietly, scrollBehavior } from '../lib/motion'
 import { isEnrolled } from '../lib/srs'
 import { logActivity, recordMistake, useStore } from '../lib/storage'
 import './Pairs.css'
 
 const ROUNDS = 20
+/** Answers needed before a session counts as today's 听辨 step (an early finish can still count). */
+const ROUNDS_FOR_DONE = 10
 const MAX_SESSION_MINUTES = 30
+const allRecorded = pairs.every((p) => hasRecording(p.a.audio) && hasRecording(p.b.audio))
 
 /** Pick a pair weighted by its error rate (weaker pairs come up more), never the same pair twice in a row. */
 function pickRound(stats, prevId) {
@@ -70,8 +76,19 @@ export default function Pairs() {
   const [results, setResults] = useState([]) // [{ pairId, correct }]
   const startedAt = useRef(0)
   const panelRef = useRef(null)
+  const promptRef = useRef(null)
+  const nextRef = useRef(null)
+  const silent = useCanSpeak() === false && !allRecorded
 
   useEffect(() => () => stopAll(), [])
+
+  // Keep keyboard / screen-reader focus with the exercise: the button just used is disabled or gone.
+  useEffect(() => {
+    if (phase === 'session' && round && !chosen) focusQuietly(promptRef.current)
+  }, [phase, round, chosen])
+  useEffect(() => {
+    if (chosen) focusQuietly(nextRef.current)
+  }, [chosen])
 
   const pair = round ? pairsById[round.pairId] : null
   const targetWord = pair ? pair[round.target] : null
@@ -89,7 +106,7 @@ export default function Pairs() {
     setResults([])
     setPhase('session')
     beginRound(null)
-    panelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    panelRef.current?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' })
   }
 
   function choose(side) {
@@ -105,7 +122,7 @@ export default function Pairs() {
   function finish() {
     stopAll()
     const minutes = Math.min((Date.now() - startedAt.current) / 60000, MAX_SESSION_MINUTES)
-    if (results.length) logActivity({ minutes })
+    if (results.length) logActivity({ minutes, pairsRounds: results.length >= ROUNDS_FOR_DONE ? 1 : 0 })
     setPhase(results.length ? 'done' : 'intro')
     setRound(null)
     setChosen(null)
@@ -143,11 +160,15 @@ export default function Pairs() {
             <p>
               一组 {ROUNDS} 题，每题播放一个词，你选听到的是哪一个。错得多的组会更常出现。建议戴耳机。
             </p>
-            <div className="btn-row">
-              <button type="button" className="btn btn--primary" onClick={start}>
-                开始练习
-              </button>
-            </div>
+            {silent ? (
+              <NoVoiceNotice what="听辨练习" />
+            ) : (
+              <div className="btn-row">
+                <button type="button" className="btn btn--primary" onClick={start}>
+                  开始练习
+                </button>
+              </div>
+            )}
             <div className="notice pairs-notice">
               <p>目前没有真人录音时用设备的语音合成朗读，个别设备可能读不出细微差别。</p>
             </div>
@@ -176,7 +197,9 @@ export default function Pairs() {
             </div>
 
             <div className="pairs-round__prompt">
-              <p className="muted">{chosen ? pair.focusZh : '你听到的是哪一个？'}</p>
+              <p className="muted" ref={promptRef} tabIndex={-1}>
+                {chosen ? pair.focusZh : '你听到的是哪一个？'}
+              </p>
               <AudioButton
                 audio={targetWord.audio}
                 text={targetWord.en}
@@ -208,8 +231,9 @@ export default function Pairs() {
                     <IpaText ipa={w.ipa} className="pairs-option__ipa" />
                     {chosen && <span className="pairs-option__zh">{w.zh}</span>}
                     {chosen && side === round.target && (
-                      <span className="pairs-option__mark" aria-label="播放的是这个">
+                      <span className="pairs-option__mark">
                         <IconCheck />
+                        <span className="sr-only">（播放的是这个）</span>
                       </span>
                     )}
                   </button>
@@ -218,7 +242,7 @@ export default function Pairs() {
             </div>
 
             {chosen && (
-              <div className="pairs-feedback" aria-live="polite">
+              <div className="pairs-feedback">
                 <div className={`feedback ${chosen === round.target ? 'feedback--ok' : 'feedback--bad'}`}>
                   <p className="pairs-feedback__head">
                     {chosen === round.target ? (
@@ -238,7 +262,7 @@ export default function Pairs() {
                   <WordLine word={pair.b} />
                 </div>
                 <div className="btn-row">
-                  <button type="button" className="btn btn--primary pairs-next" onClick={next}>
+                  <button type="button" className="btn btn--primary pairs-next" onClick={next} ref={nextRef}>
                     {results.length >= ROUNDS ? '看结果' : '下一题'}
                   </button>
                 </div>
@@ -246,6 +270,17 @@ export default function Pairs() {
             )}
           </div>
         )}
+
+        {/* Persistent live region: announces each verdict and the final score. */}
+        <p className="sr-only" role="status" aria-live="polite">
+          {phase === 'session' && chosen && targetWord
+            ? chosen === round.target
+              ? `对，播放的是 ${targetWord.en}。`
+              : `不对，播放的是 ${targetWord.en}，不是 ${pair[chosen].en}。`
+            : phase === 'done' && results.length
+              ? `本组结束，答对 ${results.filter((x) => x.correct).length} / ${results.length}。`
+              : ''}
+        </p>
 
         {phase === 'done' && <Summary results={results} stats={stats} onAgain={start} />}
       </section>
@@ -290,13 +325,16 @@ function Summary({ results, stats, onAgain }) {
     .sort((x, y) => pairErrorRate(stats[y.id]) - pairErrorRate(stats[x.id]))
     .slice(0, 3)
 
+  const scoreRef = useRef(null)
+  useEffect(() => focusQuietly(scoreRef.current), [])
+
   let verdict = '大部分都听出来了。下面几组再多听几遍。'
   if (accuracy >= 90) verdict = '耳朵已经分得很清楚了。隔几天再来一组巩固。'
   else if (accuracy < 60) verdict = '这些区别对中文母语者本来就难，多听几次就会慢慢分开。先把下面几组反复对比着听。'
 
   return (
-    <div className="card pairs-summary" aria-live="polite">
-      <div className="pairs-summary__score">
+    <div className="card pairs-summary">
+      <div className="pairs-summary__score" ref={scoreRef} tabIndex={-1}>
         <span className="pairs-summary__num">{accuracy}%</span>
         <span className="muted">
           答对 {correct} / {results.length}

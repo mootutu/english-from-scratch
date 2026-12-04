@@ -14,8 +14,30 @@
   margin: 0 auto;
 }
 
+/* On phones the fixed tab bar covers the bottom of the page; the footer (last in flow) clears it. */
 .app-main {
-  padding-bottom: calc(var(--tabbar-h) + 48px + env(safe-area-inset-bottom));
+  padding-bottom: 48px;
+}
+
+.app-main:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 40;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
 }
 
 @media (min-width: 760px) {
@@ -108,6 +130,45 @@
 .nav__link.active {
   color: var(--text);
   background: var(--surface-strong);
+}
+
+.site-header__tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+@media (max-width: 759px) {
+  .site-header__inner {
+    gap: 8px;
+  }
+}
+
+/* Settings lives in .nav on wide screens; on phones (no .nav, tab bar is full) it gets an icon here. */
+.header-settings {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  color: var(--muted);
+}
+
+.header-settings svg {
+  width: 22px;
+  height: 22px;
+}
+
+.header-settings.active {
+  color: var(--accent-ink);
+  background: var(--surface-strong);
+}
+
+@media (min-width: 760px) {
+  .header-settings {
+    display: none;
+  }
 }
 
 /* ---------- Mobile tab bar ---------- */
@@ -322,7 +383,8 @@
   transform: scale(0.98);
 }
 
-.btn:disabled {
+.btn:disabled,
+.btn[aria-disabled='true'] {
   opacity: 0.45;
   cursor: not-allowed;
 }
@@ -380,7 +442,7 @@
 }
 
 .chip--ok {
-  color: var(--ok);
+  color: var(--ok-ink);
   background: var(--ok-wash);
   border-color: transparent;
 }
@@ -711,7 +773,14 @@ a.entry:hover {
 .site-footer {
   margin-top: 72px;
   padding: 28px 0;
+  padding-bottom: calc(28px + var(--tabbar-h) + env(safe-area-inset-bottom));
   border-top: 1px solid var(--line);
   font-size: 0.82rem;
   color: var(--muted);
+}
+
+@media (min-width: 760px) {
+  .site-footer {
+    padding-bottom: 28px;
+  }
 }

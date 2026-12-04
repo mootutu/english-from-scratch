@@ -1,8 +1,12 @@
 // Single versioned localStorage store for all learner data (docs/ROADMAP.md, 数据模型).
 // Usage in React: const [state, update] = useStore(); update(draft => { draft.x = 1 })
 import { useSyncExternalStore } from 'react'
+import idManifest from '../../content/id-manifest.json'
+import { FACES, itemById, lessonsById, pairsById } from '../content'
 
 export const STORAGE_KEY = 'efs:v1'
+/** Data that could not be read is copied here (with a timestamp) instead of being overwritten. */
+export const UNREADABLE_PREFIX = `${STORAGE_KEY}:unreadable:`
 
 export function defaultState() {
   return {
@@ -24,31 +28,148 @@ export function defaultState() {
     // pairs[pairId] = { seen, wrong, last }
     pairs: {},
     mistakes: [], // [{ itemId, tag, lessonId, ts }] newest last, capped at 500
-    // log['YYYY-MM-DD'] = { minutes, reviews, newItems }
+    // log['YYYY-MM-DD'] = { minutes, reviews, newItems, pairsRounds? }
     log: {},
   }
 }
 
-let state = load()
 const listeners = new Set()
 
-function load() {
+function isPlainObject(v) {
+  return Boolean(v) && typeof v === 'object' && !Array.isArray(v)
+}
+
+/** Keep the raw string of data we cannot use, so loading defaults never destroys it. */
+function keepUnreadable(raw) {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY)
-    if (!raw) return defaultState()
-    const parsed = JSON.parse(raw)
-    if (parsed?.version !== 1) return defaultState()
-    // Merge so that new top-level keys added later get defaults.
-    const base = defaultState()
-    return {
-      ...base,
-      ...parsed,
-      settings: { ...base.settings, ...parsed.settings },
-      progress: { ...base.progress, ...parsed.progress },
-    }
+    localStorage.setItem(`${UNREADABLE_PREFIX}${Date.now()}`, raw)
+  } catch {
+    /* storage full or blocked: nothing more we can do */
+  }
+}
+
+const redirects = idManifest.redirects || {}
+
+/** Follow id-manifest redirects (old id → new id), guarding against cycles. */
+export function resolveId(id) {
+  let cur = id
+  for (let i = 0; i < 10 && typeof redirects[cur] === 'string'; i += 1) cur = redirects[cur]
+  return cur
+}
+
+function validCard(entry) {
+  return isPlainObject(entry) && isPlainObject(entry.card) && !Number.isNaN(new Date(entry.card.due).getTime())
+}
+
+/**
+ * Bring stored data in line with the current content (docs/ROADMAP.md, 数据模型):
+ * rename ids through id-manifest redirects and drop data for ids that no longer exist,
+ * so removed items cannot stay "due" forever.
+ */
+function migrate(s) {
+  const srs = {}
+  for (const [key, entry] of Object.entries(s.srs)) {
+    const cut = key.lastIndexOf(':')
+    if (cut <= 0 || !validCard(entry)) continue
+    const itemId = resolveId(key.slice(0, cut))
+    const face = key.slice(cut + 1)
+    const { kind, item } = itemById(itemId)
+    if (!item || !FACES[kind]?.includes(face)) continue
+    const newKey = `${itemId}:${face}`
+    // A card already stored under the new id wins over one carried over from the old id.
+    if (srs[newKey] && newKey !== key) continue
+    srs[newKey] = { ...entry, kind }
+  }
+  s.srs = srs
+
+  const lessons = {}
+  for (const [id, rec] of Object.entries(s.progress.lessons)) {
+    const to = resolveId(id)
+    if (lessonsById[to] && isPlainObject(rec) && !lessons[to]) lessons[to] = rec
+  }
+  s.progress.lessons = lessons
+
+  const pairs = {}
+  for (const [id, stat] of Object.entries(s.pairs)) {
+    const to = resolveId(id)
+    if (pairsById[to] && isPlainObject(stat) && !pairs[to]) pairs[to] = stat
+  }
+  s.pairs = pairs
+
+  s.mistakes = s.mistakes
+    .filter(isPlainObject)
+    .map((m) => (typeof m.itemId === 'string' ? { ...m, itemId: resolveId(m.itemId) } : m))
+  return s
+}
+
+/** Merge stored data onto defaults, replacing any field that has the wrong type. */
+function normalize(parsed) {
+  const base = defaultState()
+  const obj = (v, d) => (isPlainObject(v) ? v : d)
+  const progress = obj(parsed.progress, base.progress)
+  return migrate({
+    ...base,
+    ...parsed,
+    version: 1,
+    settings: { ...base.settings, ...obj(parsed.settings, {}) },
+    srs: obj(parsed.srs, base.srs),
+    progress: { ...base.progress, ...progress, lessons: obj(progress.lessons, {}) },
+    pairs: obj(parsed.pairs, base.pairs),
+    mistakes: Array.isArray(parsed.mistakes) ? parsed.mistakes : [],
+    log: obj(parsed.log, base.log),
+  })
+}
+
+function load() {
+  let raw = null
+  try {
+    raw = localStorage.getItem(STORAGE_KEY)
   } catch {
     return defaultState()
   }
+  if (!raw) return defaultState()
+  let parsed
+  try {
+    parsed = JSON.parse(raw)
+  } catch {
+    parsed = null
+  }
+  if (!isPlainObject(parsed) || parsed.version !== 1) {
+    // Corrupt, or written by a newer version of the site: keep a copy before starting over.
+    keepUnreadable(raw)
+    return defaultState()
+  }
+  try {
+    return normalize(parsed)
+  } catch {
+    keepUnreadable(raw)
+    return defaultState()
+  }
+}
+
+let state = load()
+
+/** Keys of data copies that could not be loaded (newest last). */
+export function unreadableKeys() {
+  const keys = []
+  try {
+    for (let i = 0; i < localStorage.length; i += 1) {
+      const k = localStorage.key(i)
+      if (k && k.startsWith(UNREADABLE_PREFIX)) keys.push(k)
+    }
+  } catch {
+    /* ignore */
+  }
+  return keys.sort()
+}
+
+// Another tab wrote (or a backup was imported there): reload so this tab never saves stale data over it.
+if (typeof window !== 'undefined') {
+  window.addEventListener('storage', (e) => {
+    if (e.key !== STORAGE_KEY && e.key !== null) return
+    state = load()
+    listeners.forEach((l) => l())
+  })
 }
 
 function persist() {
@@ -96,13 +217,14 @@ export function todayKey(date = new Date()) {
 }
 
 /** Add to today's activity log (minutes may be fractional). */
-export function logActivity({ minutes = 0, reviews = 0, newItems = 0 } = {}) {
+export function logActivity({ minutes = 0, reviews = 0, newItems = 0, pairsRounds = 0 } = {}) {
   update((s) => {
     const k = todayKey()
     const day = s.log[k] || { minutes: 0, reviews: 0, newItems: 0 }
     day.minutes += minutes
     day.reviews += reviews
     day.newItems += newItems
+    if (pairsRounds) day.pairsRounds = (day.pairsRounds || 0) + pairsRounds
     s.log[k] = day
   })
 }

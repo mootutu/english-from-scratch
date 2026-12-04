@@ -314,7 +314,7 @@
 
 .review-stats dt {
   font-size: 0.78rem;
-  color: var(--muted);
+  color: var(--text-soft);
 }
 
 .review-stats dd {

@@ -92,3 +92,8 @@ svg {
     scroll-behavior: auto !important;
   }
 }
+
+/* Containers that receive focus from script (tabindex="-1") are not tab stops; no ring needed. */
+[tabindex='-1']:focus {
+  outline: none;
+}
