@@ -1,58 +1,47 @@
-import { useState } from 'react'
-import { words } from './data/words'
-import './App.css'
+import { useEffect } from 'react'
+import { Link, Route, Routes } from 'react-router-dom'
+import Layout from './components/Layout'
+import PageHero from './components/PageHero'
+import { requestPersistence } from './lib/storage'
+import { loadVoices } from './lib/speech'
+import Alphabet from './pages/Alphabet'
+import Chunks from './pages/Chunks'
+import Pairs from './pages/Pairs'
+import PhonicsLesson from './pages/PhonicsLesson'
+import PhonicsList from './pages/PhonicsList'
+import Review from './pages/Review'
+import Settings from './pages/Settings'
+import Today from './pages/Today'
 
-function speak(text) {
-  if (!('speechSynthesis' in window)) return
-  const u = new SpeechSynthesisUtterance(text)
-  u.lang = 'en-US'
-  window.speechSynthesis.cancel()
-  window.speechSynthesis.speak(u)
+function NotFound() {
+  return (
+    <PageHero eyebrow="404" title="找不到这个页面" lead="链接可能写错了。">
+      <Link to="/" className="btn btn--primary" style={{ marginTop: 20 }}>
+        回到今日任务
+      </Link>
+    </PageHero>
+  )
 }
 
 export default function App() {
-  const [index, setIndex] = useState(0)
-  const [flipped, setFlipped] = useState(false)
-  const word = words[index]
-
-  const go = (step) => {
-    setFlipped(false)
-    setIndex((i) => (i + step + words.length) % words.length)
-  }
+  useEffect(() => {
+    loadVoices()
+    requestPersistence()
+  }, [])
 
   return (
-    <main className="app">
-      <header>
-        <h1>English from Scratch</h1>
-        <p className="subtitle">从零开始学英语 · 单词卡</p>
-      </header>
-
-      <button
-        className={`card ${flipped ? 'flipped' : ''}`}
-        onClick={() => setFlipped((f) => !f)}
-        aria-label="点击翻转卡片"
-      >
-        {flipped ? (
-          <div className="back">
-            <p className="zh">{word.zh}</p>
-            <p className="example">{word.example}</p>
-          </div>
-        ) : (
-          <p className="en">{word.en}</p>
-        )}
-      </button>
-
-      <p className="hint">点击卡片查看释义</p>
-
-      <div className="controls">
-        <button onClick={() => go(-1)}>← 上一个</button>
-        <button onClick={() => speak(word.en)}>🔊 发音</button>
-        <button onClick={() => go(1)}>下一个 →</button>
-      </div>
-
-      <p className="progress">
-        {index + 1} / {words.length}
-      </p>
-    </main>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<Today />} />
+        <Route path="alphabet" element={<Alphabet />} />
+        <Route path="phonics" element={<PhonicsList />} />
+        <Route path="phonics/:id" element={<PhonicsLesson />} />
+        <Route path="pairs" element={<Pairs />} />
+        <Route path="chunks" element={<Chunks />} />
+        <Route path="review" element={<Review />} />
+        <Route path="settings" element={<Settings />} />
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
   )
 }
