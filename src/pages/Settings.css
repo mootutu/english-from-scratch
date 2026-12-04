@@ -1,0 +1,134 @@
+/* Settings (#/settings) */
+
+.settings-card {
+  padding: 4px 20px;
+}
+
+.settings-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.settings-row:last-child {
+  border-bottom: 0;
+}
+
+.settings-row__text {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.settings-row__title {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.settings-row__hint {
+  margin-top: 4px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.settings-row__control {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.settings-seg {
+  flex-wrap: wrap;
+}
+
+.settings-seg button {
+  min-width: 44px;
+  height: auto;
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: 0.88rem;
+}
+
+.settings-rate,
+.settings-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.settings-select {
+  width: 100%;
+  max-width: 320px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.92rem;
+}
+
+.settings-select:disabled {
+  opacity: 0.55;
+}
+
+.settings-mono {
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.settings-actions {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.settings-msg {
+  margin: 16px 0 0;
+}
+
+.settings-danger {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: 18px 0;
+}
+
+.settings-danger > div {
+  flex: 1 1 220px;
+}
+
+.settings-danger__btn {
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.settings-danger__btn:hover {
+  background: var(--accent-wash);
+  border-color: var(--accent-ink);
+}
+
+.settings-about {
+  padding: 20px;
+}
+
+.settings-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.settings-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+}

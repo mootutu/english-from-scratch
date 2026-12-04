@@ -1,0 +1,390 @@
+{
+  "id": "p12",
+  "order": 12,
+  "layer": 3,
+  "titleZh": "词尾 -nd 和 -st：不吞音，不加尾音",
+  "titleEn": "-nd and -st",
+  "ruleZh": "词尾两个辅音都要读出来，但发完就停：hand 结尾是 n-d，best 结尾是 s-t，后面不加元音。",
+  "focusPhonemes": [
+    "ph_n",
+    "ph_d",
+    "ph_s",
+    "ph_t"
+  ],
+  "graphemes": [
+    {
+      "g": "n",
+      "phonemeId": "ph_n"
+    },
+    {
+      "g": "d",
+      "phonemeId": "ph_d"
+    },
+    {
+      "g": "s",
+      "phonemeId": "ph_s"
+    },
+    {
+      "g": "t",
+      "phonemeId": "ph_t"
+    }
+  ],
+  "blends": [
+    {
+      "g": "nd",
+      "phonemeIds": [
+        "ph_n",
+        "ph_d"
+      ]
+    },
+    {
+      "g": "st",
+      "phonemeIds": [
+        "ph_s",
+        "ph_t"
+      ]
+    }
+  ],
+  "words": [
+    {
+      "id": "w_hand",
+      "en": "hand",
+      "zh": "手",
+      "ipa": "/hænd/",
+      "segments": [
+        {
+          "g": "h",
+          "phonemeId": "ph_h"
+        },
+        {
+          "g": "a",
+          "phonemeId": "ph_ae"
+        },
+        {
+          "g": "n",
+          "phonemeId": "ph_n"
+        },
+        {
+          "g": "d",
+          "phonemeId": "ph_d"
+        }
+      ],
+      "audio": "words/hand.mp3",
+      "blendAudio": "phonics/blend/hand.mp3"
+    },
+    {
+      "id": "w_sand",
+      "en": "sand",
+      "zh": "沙子",
+      "ipa": "/sænd/",
+      "segments": [
+        {
+          "g": "s",
+          "phonemeId": "ph_s"
+        },
+        {
+          "g": "a",
+          "phonemeId": "ph_ae"
+        },
+        {
+          "g": "n",
+          "phonemeId": "ph_n"
+        },
+        {
+          "g": "d",
+          "phonemeId": "ph_d"
+        }
+      ],
+      "audio": "words/sand.mp3",
+      "blendAudio": "phonics/blend/sand.mp3"
+    },
+    {
+      "id": "w_end",
+      "en": "end",
+      "zh": "结束；末尾",
+      "ipa": "/end/",
+      "segments": [
+        {
+          "g": "e",
+          "phonemeId": "ph_e"
+        },
+        {
+          "g": "n",
+          "phonemeId": "ph_n"
+        },
+        {
+          "g": "d",
+          "phonemeId": "ph_d"
+        }
+      ],
+      "audio": "words/end.mp3",
+      "blendAudio": "phonics/blend/end.mp3"
+    },
+    {
+      "id": "w_pond",
+      "en": "pond",
+      "zh": "池塘",
+      "ipa": "/pɑːnd/",
+      "ipaAlt": "/pɒnd/",
+      "segments": [
+        {
+          "g": "p",
+          "phonemeId": "ph_p"
+        },
+        {
+          "g": "o",
+          "phonemeId": "ph_o"
+        },
+        {
+          "g": "n",
+          "phonemeId": "ph_n"
+        },
+        {
+          "g": "d",
+          "phonemeId": "ph_d"
+        }
+      ],
+      "audio": "words/pond.mp3",
+      "blendAudio": "phonics/blend/pond.mp3"
+    },
+    {
+      "id": "w_best",
+      "en": "best",
+      "zh": "最好的",
+      "ipa": "/best/",
+      "segments": [
+        {
+          "g": "b",
+          "phonemeId": "ph_b"
+        },
+        {
+          "g": "e",
+          "phonemeId": "ph_e"
+        },
+        {
+          "g": "s",
+          "phonemeId": "ph_s"
+        },
+        {
+          "g": "t",
+          "phonemeId": "ph_t"
+        }
+      ],
+      "audio": "words/best.mp3",
+      "blendAudio": "phonics/blend/best.mp3"
+    },
+    {
+      "id": "w_nest",
+      "en": "nest",
+      "zh": "鸟窝",
+      "ipa": "/nest/",
+      "segments": [
+        {
+          "g": "n",
+          "phonemeId": "ph_n"
+        },
+        {
+          "g": "e",
+          "phonemeId": "ph_e"
+        },
+        {
+          "g": "s",
+          "phonemeId": "ph_s"
+        },
+        {
+          "g": "t",
+          "phonemeId": "ph_t"
+        }
+      ],
+      "audio": "words/nest.mp3",
+      "blendAudio": "phonics/blend/nest.mp3"
+    },
+    {
+      "id": "w_list",
+      "en": "list",
+      "zh": "清单",
+      "ipa": "/lɪst/",
+      "segments": [
+        {
+          "g": "l",
+          "phonemeId": "ph_l"
+        },
+        {
+          "g": "i",
+          "phonemeId": "ph_i"
+        },
+        {
+          "g": "s",
+          "phonemeId": "ph_s"
+        },
+        {
+          "g": "t",
+          "phonemeId": "ph_t"
+        }
+      ],
+      "audio": "words/list.mp3",
+      "blendAudio": "phonics/blend/list.mp3"
+    },
+    {
+      "id": "w_just",
+      "en": "just",
+      "zh": "刚刚；只是",
+      "ipa": "/dʒʌst/",
+      "segments": [
+        {
+          "g": "j",
+          "phonemeId": "ph_dzh"
+        },
+        {
+          "g": "u",
+          "phonemeId": "ph_u"
+        },
+        {
+          "g": "s",
+          "phonemeId": "ph_s"
+        },
+        {
+          "g": "t",
+          "phonemeId": "ph_t"
+        }
+      ],
+      "audio": "words/just.mp3",
+      "blendAudio": "phonics/blend/just.mp3"
+    },
+    {
+      "id": "w_stand",
+      "en": "stand",
+      "zh": "站立",
+      "ipa": "/stænd/",
+      "segments": [
+        {
+          "g": "s",
+          "phonemeId": "ph_s"
+        },
+        {
+          "g": "t",
+          "phonemeId": "ph_t"
+        },
+        {
+          "g": "a",
+          "phonemeId": "ph_ae"
+        },
+        {
+          "g": "n",
+          "phonemeId": "ph_n"
+        },
+        {
+          "g": "d",
+          "phonemeId": "ph_d"
+        }
+      ],
+      "audio": "words/stand.mp3",
+      "blendAudio": "phonics/blend/stand.mp3"
+    }
+  ],
+  "families": [
+    {
+      "rime": "-and",
+      "wordIds": [
+        "w_hand",
+        "w_sand",
+        "w_stand"
+      ]
+    },
+    {
+      "rime": "-est",
+      "wordIds": [
+        "w_best",
+        "w_nest"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "type": "spellTiles",
+      "wordId": "w_hand",
+      "distractors": [
+        "t",
+        "e"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_hand",
+      "optionIds": [
+        "w_hand",
+        "w_hat",
+        "w_man"
+      ]
+    },
+    {
+      "type": "spellTiles",
+      "wordId": "w_best",
+      "distractors": [
+        "d",
+        "a"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_best",
+      "optionIds": [
+        "w_best",
+        "w_bed",
+        "w_bell"
+      ]
+    },
+    {
+      "type": "spellTiles",
+      "wordId": "w_list",
+      "distractors": [
+        "e",
+        "z"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_end",
+      "optionIds": [
+        "w_end",
+        "w_ten",
+        "w_bed"
+      ]
+    },
+    {
+      "type": "spellTiles",
+      "wordId": "w_stand",
+      "distractors": [
+        "o",
+        "m"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_nest",
+      "optionIds": [
+        "w_nest",
+        "w_net",
+        "w_neck"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_pond",
+      "optionIds": [
+        "w_pond",
+        "w_top",
+        "w_not"
+      ]
+    },
+    {
+      "type": "spellTiles",
+      "wordId": "w_just",
+      "distractors": [
+        "ch",
+        "a"
+      ]
+    }
+  ],
+  "tipZh": "词尾辅音不要吞：best 不能读成 bes 或 bet，hand 不能读成 han。也不要加尾音：hand 不读 handa，best 不读 besta。发完最后一个音，嘴就停住。"
+}

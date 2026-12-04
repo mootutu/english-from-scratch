@@ -5,7 +5,10 @@ Simplified Chinese; English stays English. IPA is **General American**, written 
 Cambridge-style length marks (`/ʃiːp/`, `/hɑːt/`); British variants go in `ipaAlt`.
 
 **IDs are permanent.** Once published an `id` is never renamed or reused. Every id must be
-listed in `id-manifest.json`.
+listed in `id-manifest.json`. A retired id stays in `ids` and gets an entry in `redirects`
+(`"old_id": "new_id"`). Run `npm run check:content` after editing content; it checks
+cross-references, segments, ids and the manifest. `node scripts/check-content.mjs --write-manifest`
+appends newly added ids to the manifest.
 
 Audio paths are relative to `public/audio/`. A path only plays if it is listed in
 `audio-manifest.json`; otherwise the app speaks the item's TTS fallback and shows a badge.

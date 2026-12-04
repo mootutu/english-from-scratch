@@ -1,0 +1,297 @@
+{
+  "id": "p07",
+  "order": 7,
+  "layer": 2,
+  "titleZh": "二合字母 sh 和 ch",
+  "titleEn": "sh and ch",
+  "ruleZh": "两个字母合起来只读一个音：sh 读 /ʃ/，ch 读 /tʃ/。拼读时把它们当成一块。",
+  "focusPhonemes": [
+    "ph_sh",
+    "ph_ch"
+  ],
+  "graphemes": [
+    {
+      "g": "sh",
+      "phonemeId": "ph_sh"
+    },
+    {
+      "g": "ch",
+      "phonemeId": "ph_ch"
+    }
+  ],
+  "words": [
+    {
+      "id": "w_ship",
+      "en": "ship",
+      "zh": "船",
+      "ipa": "/ʃɪp/",
+      "segments": [
+        {
+          "g": "sh",
+          "phonemeId": "ph_sh"
+        },
+        {
+          "g": "i",
+          "phonemeId": "ph_i"
+        },
+        {
+          "g": "p",
+          "phonemeId": "ph_p"
+        }
+      ],
+      "audio": "words/ship.mp3",
+      "blendAudio": "phonics/blend/ship.mp3"
+    },
+    {
+      "id": "w_shop",
+      "en": "shop",
+      "zh": "商店",
+      "ipa": "/ʃɑːp/",
+      "ipaAlt": "/ʃɒp/",
+      "segments": [
+        {
+          "g": "sh",
+          "phonemeId": "ph_sh"
+        },
+        {
+          "g": "o",
+          "phonemeId": "ph_o"
+        },
+        {
+          "g": "p",
+          "phonemeId": "ph_p"
+        }
+      ],
+      "audio": "words/shop.mp3",
+      "blendAudio": "phonics/blend/shop.mp3"
+    },
+    {
+      "id": "w_fish",
+      "en": "fish",
+      "zh": "鱼",
+      "ipa": "/fɪʃ/",
+      "segments": [
+        {
+          "g": "f",
+          "phonemeId": "ph_f"
+        },
+        {
+          "g": "i",
+          "phonemeId": "ph_i"
+        },
+        {
+          "g": "sh",
+          "phonemeId": "ph_sh"
+        }
+      ],
+      "audio": "words/fish.mp3",
+      "blendAudio": "phonics/blend/fish.mp3"
+    },
+    {
+      "id": "w_dish",
+      "en": "dish",
+      "zh": "盘子；一道菜",
+      "ipa": "/dɪʃ/",
+      "segments": [
+        {
+          "g": "d",
+          "phonemeId": "ph_d"
+        },
+        {
+          "g": "i",
+          "phonemeId": "ph_i"
+        },
+        {
+          "g": "sh",
+          "phonemeId": "ph_sh"
+        }
+      ],
+      "audio": "words/dish.mp3",
+      "blendAudio": "phonics/blend/dish.mp3"
+    },
+    {
+      "id": "w_chin",
+      "en": "chin",
+      "zh": "下巴",
+      "ipa": "/tʃɪn/",
+      "segments": [
+        {
+          "g": "ch",
+          "phonemeId": "ph_ch"
+        },
+        {
+          "g": "i",
+          "phonemeId": "ph_i"
+        },
+        {
+          "g": "n",
+          "phonemeId": "ph_n"
+        }
+      ],
+      "audio": "words/chin.mp3",
+      "blendAudio": "phonics/blend/chin.mp3"
+    },
+    {
+      "id": "w_chip",
+      "en": "chip",
+      "zh": "薯片；芯片",
+      "ipa": "/tʃɪp/",
+      "segments": [
+        {
+          "g": "ch",
+          "phonemeId": "ph_ch"
+        },
+        {
+          "g": "i",
+          "phonemeId": "ph_i"
+        },
+        {
+          "g": "p",
+          "phonemeId": "ph_p"
+        }
+      ],
+      "audio": "words/chip.mp3",
+      "blendAudio": "phonics/blend/chip.mp3"
+    },
+    {
+      "id": "w_chop",
+      "en": "chop",
+      "zh": "切；剁",
+      "ipa": "/tʃɑːp/",
+      "ipaAlt": "/tʃɒp/",
+      "segments": [
+        {
+          "g": "ch",
+          "phonemeId": "ph_ch"
+        },
+        {
+          "g": "o",
+          "phonemeId": "ph_o"
+        },
+        {
+          "g": "p",
+          "phonemeId": "ph_p"
+        }
+      ],
+      "audio": "words/chop.mp3",
+      "blendAudio": "phonics/blend/chop.mp3"
+    },
+    {
+      "id": "w_rich",
+      "en": "rich",
+      "zh": "富有的",
+      "ipa": "/rɪtʃ/",
+      "segments": [
+        {
+          "g": "r",
+          "phonemeId": "ph_r"
+        },
+        {
+          "g": "i",
+          "phonemeId": "ph_i"
+        },
+        {
+          "g": "ch",
+          "phonemeId": "ph_ch"
+        }
+      ],
+      "audio": "words/rich.mp3",
+      "blendAudio": "phonics/blend/rich.mp3"
+    }
+  ],
+  "families": [
+    {
+      "rime": "-ip",
+      "wordIds": [
+        "w_ship",
+        "w_chip"
+      ]
+    },
+    {
+      "rime": "-op",
+      "wordIds": [
+        "w_shop",
+        "w_chop"
+      ]
+    },
+    {
+      "rime": "-ish",
+      "wordIds": [
+        "w_fish",
+        "w_dish"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "type": "spellTiles",
+      "wordId": "w_ship",
+      "distractors": [
+        "s",
+        "ch",
+        "e"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_ship",
+      "optionIds": [
+        "w_ship",
+        "w_chip",
+        "w_shop"
+      ]
+    },
+    {
+      "type": "spellTiles",
+      "wordId": "w_fish",
+      "distractors": [
+        "s",
+        "ch"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_chin",
+      "optionIds": [
+        "w_chin",
+        "w_chip",
+        "w_pin"
+      ]
+    },
+    {
+      "type": "spellTiles",
+      "wordId": "w_chop",
+      "distractors": [
+        "sh",
+        "a"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_dish",
+      "optionIds": [
+        "w_dish",
+        "w_fish",
+        "w_rich"
+      ]
+    },
+    {
+      "type": "spellTiles",
+      "wordId": "w_rich",
+      "distractors": [
+        "sh",
+        "e"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_chop",
+      "optionIds": [
+        "w_chop",
+        "w_shop",
+        "w_top"
+      ]
+    }
+  ],
+  "tipZh": "sh 嘴唇微微撅起、往前送气，不是拼音的 x「西」：ship 不读「西普」。ch 也要撅唇，不是拼音的 q「七」。fish、rich 结尾的 sh、ch 发完就停，不要加「一」读成 fishi。"
+}

@@ -1,0 +1,298 @@
+{
+  "id": "p04",
+  "order": 4,
+  "layer": 1,
+  "titleZh": "短元音 o /ɑː/：-op 和 -ot",
+  "titleEn": "Short o",
+  "ruleZh": "字母 o 在短词里，美式读 /ɑː/，嘴张大像「啊」；英式读 /ɒ/，嘴唇略圆。本站以美式为准。",
+  "focusPhonemes": [
+    "ph_o"
+  ],
+  "graphemes": [
+    {
+      "g": "o",
+      "phonemeId": "ph_o"
+    }
+  ],
+  "words": [
+    {
+      "id": "w_top",
+      "en": "top",
+      "zh": "顶部",
+      "ipa": "/tɑːp/",
+      "ipaAlt": "/tɒp/",
+      "segments": [
+        {
+          "g": "t",
+          "phonemeId": "ph_t"
+        },
+        {
+          "g": "o",
+          "phonemeId": "ph_o"
+        },
+        {
+          "g": "p",
+          "phonemeId": "ph_p"
+        }
+      ],
+      "audio": "words/top.mp3",
+      "blendAudio": "phonics/blend/top.mp3"
+    },
+    {
+      "id": "w_hop",
+      "en": "hop",
+      "zh": "单脚跳",
+      "ipa": "/hɑːp/",
+      "ipaAlt": "/hɒp/",
+      "segments": [
+        {
+          "g": "h",
+          "phonemeId": "ph_h"
+        },
+        {
+          "g": "o",
+          "phonemeId": "ph_o"
+        },
+        {
+          "g": "p",
+          "phonemeId": "ph_p"
+        }
+      ],
+      "audio": "words/hop.mp3",
+      "blendAudio": "phonics/blend/hop.mp3"
+    },
+    {
+      "id": "w_mop",
+      "en": "mop",
+      "zh": "拖把",
+      "ipa": "/mɑːp/",
+      "ipaAlt": "/mɒp/",
+      "segments": [
+        {
+          "g": "m",
+          "phonemeId": "ph_m"
+        },
+        {
+          "g": "o",
+          "phonemeId": "ph_o"
+        },
+        {
+          "g": "p",
+          "phonemeId": "ph_p"
+        }
+      ],
+      "audio": "words/mop.mp3",
+      "blendAudio": "phonics/blend/mop.mp3"
+    },
+    {
+      "id": "w_hot",
+      "en": "hot",
+      "zh": "热的",
+      "ipa": "/hɑːt/",
+      "ipaAlt": "/hɒt/",
+      "segments": [
+        {
+          "g": "h",
+          "phonemeId": "ph_h"
+        },
+        {
+          "g": "o",
+          "phonemeId": "ph_o"
+        },
+        {
+          "g": "t",
+          "phonemeId": "ph_t"
+        }
+      ],
+      "audio": "words/hot.mp3",
+      "blendAudio": "phonics/blend/hot.mp3"
+    },
+    {
+      "id": "w_not",
+      "en": "not",
+      "zh": "不",
+      "ipa": "/nɑːt/",
+      "ipaAlt": "/nɒt/",
+      "segments": [
+        {
+          "g": "n",
+          "phonemeId": "ph_n"
+        },
+        {
+          "g": "o",
+          "phonemeId": "ph_o"
+        },
+        {
+          "g": "t",
+          "phonemeId": "ph_t"
+        }
+      ],
+      "audio": "words/not.mp3",
+      "blendAudio": "phonics/blend/not.mp3"
+    },
+    {
+      "id": "w_dog",
+      "en": "dog",
+      "zh": "狗",
+      "ipa": "/dɑːɡ/",
+      "ipaAlt": "/dɒɡ/",
+      "segments": [
+        {
+          "g": "d",
+          "phonemeId": "ph_d"
+        },
+        {
+          "g": "o",
+          "phonemeId": "ph_o"
+        },
+        {
+          "g": "g",
+          "phonemeId": "ph_g"
+        }
+      ],
+      "audio": "words/dog.mp3",
+      "blendAudio": "phonics/blend/dog.mp3"
+    },
+    {
+      "id": "w_box",
+      "en": "box",
+      "zh": "盒子",
+      "ipa": "/bɑːks/",
+      "ipaAlt": "/bɒks/",
+      "segments": [
+        {
+          "g": "b",
+          "phonemeId": "ph_b"
+        },
+        {
+          "g": "o",
+          "phonemeId": "ph_o"
+        },
+        {
+          "g": "x",
+          "phonemeId": "ph_ks"
+        }
+      ],
+      "audio": "words/box.mp3",
+      "blendAudio": "phonics/blend/box.mp3"
+    },
+    {
+      "id": "w_fox",
+      "en": "fox",
+      "zh": "狐狸",
+      "ipa": "/fɑːks/",
+      "ipaAlt": "/fɒks/",
+      "segments": [
+        {
+          "g": "f",
+          "phonemeId": "ph_f"
+        },
+        {
+          "g": "o",
+          "phonemeId": "ph_o"
+        },
+        {
+          "g": "x",
+          "phonemeId": "ph_ks"
+        }
+      ],
+      "audio": "words/fox.mp3",
+      "blendAudio": "phonics/blend/fox.mp3"
+    }
+  ],
+  "families": [
+    {
+      "rime": "-op",
+      "wordIds": [
+        "w_top",
+        "w_hop",
+        "w_mop"
+      ]
+    },
+    {
+      "rime": "-ot",
+      "wordIds": [
+        "w_hot",
+        "w_not"
+      ]
+    },
+    {
+      "rime": "-ox",
+      "wordIds": [
+        "w_box",
+        "w_fox"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "type": "spellTiles",
+      "wordId": "w_hot",
+      "distractors": [
+        "a",
+        "d"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_hot",
+      "optionIds": [
+        "w_hot",
+        "w_hat",
+        "w_hit"
+      ]
+    },
+    {
+      "type": "spellTiles",
+      "wordId": "w_dog",
+      "distractors": [
+        "a",
+        "k"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_mop",
+      "optionIds": [
+        "w_mop",
+        "w_map",
+        "w_mat"
+      ]
+    },
+    {
+      "type": "spellTiles",
+      "wordId": "w_box",
+      "distractors": [
+        "u",
+        "s"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_not",
+      "optionIds": [
+        "w_not",
+        "w_net",
+        "w_hot"
+      ]
+    },
+    {
+      "type": "spellTiles",
+      "wordId": "w_fox",
+      "distractors": [
+        "v",
+        "a"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_top",
+      "optionIds": [
+        "w_top",
+        "w_hop",
+        "w_mop"
+      ]
+    }
+  ],
+  "tipZh": "美式 o /ɑː/ 嘴张大、舌头放低，不要读成拼音的 o「哦」：hot 不读成「或特」。box 的 x 是 /ks/ 两个音，结尾的 s 要轻轻发出来。"
+}

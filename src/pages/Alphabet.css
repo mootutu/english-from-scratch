@@ -1,0 +1,433 @@
+/* #/alphabet — page-specific styles. All classes are prefixed with `alphabet`. */
+
+.alphabet-hint {
+  font-size: 0.85rem;
+}
+
+.alphabet-intro {
+  max-width: 36em;
+  color: var(--text-soft);
+}
+
+.alphabet-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+/* ---------- Three systems ---------- */
+
+.alphabet-systems__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 640px) {
+  .alphabet-systems__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.alphabet-systems__list .card {
+  padding: 18px;
+}
+
+.alphabet-systems__list p:last-child {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.alphabet-systems__eg {
+  margin: 12px 0 6px;
+}
+
+.alphabet-systems__letter {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--text);
+}
+
+/* ---------- Letter grid ---------- */
+
+.alphabet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 760px) {
+  .alphabet-grid {
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 14px;
+  }
+}
+
+.alphabet-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  min-height: 72px;
+  padding: 8px 4px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.35s var(--ease), border-color 0.25s var(--ease),
+    box-shadow 0.35s var(--ease), background-color 0.25s var(--ease);
+}
+
+.alphabet-tile:hover {
+  transform: translateY(-3px);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow);
+}
+
+.alphabet-tile:active {
+  transform: scale(0.97);
+}
+
+.alphabet-tile.is-active {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+}
+
+.alphabet-tile__glyph {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 6vw, 2.1rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.alphabet-tile__sound {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+/* ---------- Detail sheet (native <dialog>) ---------- */
+
+body.alphabet-lock {
+  overflow: hidden;
+}
+
+.alphabet-sheet {
+  width: 100%;
+  max-width: 100%;
+  max-height: 88vh;
+  max-height: 88dvh;
+  margin: auto auto 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 20px 20px 0 0;
+  background: var(--surface);
+  color: var(--text-soft);
+  box-shadow: var(--shadow);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.alphabet-sheet[open] {
+  animation: alphabet-sheet-up 0.35s var(--ease);
+}
+
+.alphabet-sheet::backdrop {
+  background: rgba(20, 19, 17, 0.42);
+}
+
+@keyframes alphabet-sheet-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+
+@media (min-width: 760px) {
+  .alphabet-sheet {
+    max-width: 560px;
+    max-height: 86vh;
+    margin: auto;
+    border-bottom: 1px solid var(--line);
+    border-radius: 20px;
+  }
+}
+
+.alphabet-sheet__inner {
+  padding: 8px 20px calc(24px + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 760px) {
+  .alphabet-sheet__inner {
+    padding: 12px 28px 28px;
+  }
+}
+
+.alphabet-sheet__bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 52px;
+  margin: 0 -20px;
+  padding: 6px 20px;
+  background: var(--surface);
+}
+
+.alphabet-sheet__grip {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 40px;
+  height: 4px;
+  margin-left: -20px;
+  border-radius: 999px;
+  background: var(--line-strong);
+}
+
+@media (min-width: 760px) {
+  .alphabet-sheet__bar {
+    margin: 0 -28px;
+    padding: 6px 28px;
+  }
+
+  .alphabet-sheet__grip {
+    display: none;
+  }
+}
+
+.alphabet-sheet__close {
+  min-height: 40px;
+}
+
+.alphabet-sheet__hero {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+
+.alphabet-sheet__glyph {
+  display: flex;
+  gap: 12px;
+  font-size: clamp(3.5rem, 16vw, 4.5rem);
+  line-height: 1;
+}
+
+.alphabet-sheet__caption {
+  font-size: 0.85rem;
+}
+
+.alphabet-sheet__rows {
+  border-top: 1px solid var(--line);
+}
+
+.alphabet-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.alphabet-row > div {
+  min-width: 0;
+}
+
+.alphabet-row__value {
+  display: inline-block;
+  margin-right: 10px;
+  font-size: 1.25rem;
+  color: var(--text);
+}
+
+.alphabet-row__value .ipa {
+  color: var(--text);
+}
+
+.alphabet-row__word {
+  font-family: var(--font-serif);
+}
+
+.alphabet-row__note {
+  font-size: 0.85rem;
+}
+
+.alphabet-sheet__block {
+  margin-top: 18px;
+}
+
+.alphabet-sheet__block p {
+  margin: 0;
+}
+
+.alphabet-sheet__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.alphabet-chip {
+  min-height: 40px;
+  padding: 6px 14px;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+
+.alphabet-chip .ipa {
+  font-size: 0.78rem;
+}
+
+.alphabet-sheet__nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.alphabet-sheet__nav .btn {
+  min-width: 72px;
+  min-height: 40px;
+}
+
+/* ---------- Practice ---------- */
+
+.alphabet-practice {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: var(--reading);
+}
+
+.alphabet-practice > p {
+  margin: 0;
+}
+
+.alphabet-practice > .btn {
+  align-self: flex-start;
+}
+
+.alphabet-practice__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.alphabet-practice__score {
+  font-size: 0.85rem;
+}
+
+.alphabet-practice__options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.alphabet-option {
+  min-height: 64px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+
+.alphabet-option:hover {
+  border-color: var(--text);
+}
+
+.alphabet-option:active {
+  transform: scale(0.97);
+}
+
+.alphabet-option[aria-disabled='true'] {
+  cursor: default;
+}
+
+.alphabet-option[aria-disabled='true']:hover {
+  border-color: var(--line-strong);
+}
+
+.alphabet-option.is-right,
+.alphabet-option.is-right:hover {
+  border-color: var(--ok);
+  background: var(--ok-wash);
+}
+
+.alphabet-option.is-wrong,
+.alphabet-option.is-wrong:hover {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+}
+
+/* ---------- Key phonemes ---------- */
+
+.alphabet-phoneme {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.alphabet-phoneme p {
+  margin: 0;
+}
+
+.alphabet-phoneme__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.alphabet-phoneme__ipa {
+  font-size: 1.9rem;
+  color: var(--text);
+}
+
+.alphabet-phoneme__word {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--text);
+}
+
+.alphabet-phoneme__tip,
+.alphabet-phoneme__trap {
+  font-size: 0.9rem;
+}
+
+.alphabet-phoneme__trap {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--accent-wash);
+  color: var(--text-soft);
+}

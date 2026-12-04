@@ -1,0 +1,326 @@
+{
+  "id": "p09",
+  "order": 9,
+  "layer": 2,
+  "titleZh": "短元音后的双写：ck、-ll、-ss、-ff",
+  "titleEn": "ck, ll, ss, ff",
+  "ruleZh": "短元音后面，/k/ 常写成 ck，/l/ /s/ /f/ 常写成 ll、ss、ff。双写的字母只读一个音。",
+  "focusPhonemes": [
+    "ph_k",
+    "ph_l",
+    "ph_s",
+    "ph_f"
+  ],
+  "graphemes": [
+    {
+      "g": "ck",
+      "phonemeId": "ph_k"
+    },
+    {
+      "g": "ll",
+      "phonemeId": "ph_l"
+    },
+    {
+      "g": "ss",
+      "phonemeId": "ph_s"
+    },
+    {
+      "g": "ff",
+      "phonemeId": "ph_f"
+    }
+  ],
+  "words": [
+    {
+      "id": "w_back",
+      "en": "back",
+      "zh": "后面；背部",
+      "ipa": "/bæk/",
+      "segments": [
+        {
+          "g": "b",
+          "phonemeId": "ph_b"
+        },
+        {
+          "g": "a",
+          "phonemeId": "ph_ae"
+        },
+        {
+          "g": "ck",
+          "phonemeId": "ph_k"
+        }
+      ],
+      "audio": "words/back.mp3",
+      "blendAudio": "phonics/blend/back.mp3"
+    },
+    {
+      "id": "w_duck",
+      "en": "duck",
+      "zh": "鸭子",
+      "ipa": "/dʌk/",
+      "segments": [
+        {
+          "g": "d",
+          "phonemeId": "ph_d"
+        },
+        {
+          "g": "u",
+          "phonemeId": "ph_u"
+        },
+        {
+          "g": "ck",
+          "phonemeId": "ph_k"
+        }
+      ],
+      "audio": "words/duck.mp3",
+      "blendAudio": "phonics/blend/duck.mp3"
+    },
+    {
+      "id": "w_neck",
+      "en": "neck",
+      "zh": "脖子",
+      "ipa": "/nek/",
+      "segments": [
+        {
+          "g": "n",
+          "phonemeId": "ph_n"
+        },
+        {
+          "g": "e",
+          "phonemeId": "ph_e"
+        },
+        {
+          "g": "ck",
+          "phonemeId": "ph_k"
+        }
+      ],
+      "audio": "words/neck.mp3",
+      "blendAudio": "phonics/blend/neck.mp3"
+    },
+    {
+      "id": "w_sock",
+      "en": "sock",
+      "zh": "袜子",
+      "ipa": "/sɑːk/",
+      "ipaAlt": "/sɒk/",
+      "segments": [
+        {
+          "g": "s",
+          "phonemeId": "ph_s"
+        },
+        {
+          "g": "o",
+          "phonemeId": "ph_o"
+        },
+        {
+          "g": "ck",
+          "phonemeId": "ph_k"
+        }
+      ],
+      "audio": "words/sock.mp3",
+      "blendAudio": "phonics/blend/sock.mp3"
+    },
+    {
+      "id": "w_bell",
+      "en": "bell",
+      "zh": "铃；钟",
+      "ipa": "/bel/",
+      "segments": [
+        {
+          "g": "b",
+          "phonemeId": "ph_b"
+        },
+        {
+          "g": "e",
+          "phonemeId": "ph_e"
+        },
+        {
+          "g": "ll",
+          "phonemeId": "ph_l"
+        }
+      ],
+      "audio": "words/bell.mp3",
+      "blendAudio": "phonics/blend/bell.mp3"
+    },
+    {
+      "id": "w_hill",
+      "en": "hill",
+      "zh": "小山",
+      "ipa": "/hɪl/",
+      "segments": [
+        {
+          "g": "h",
+          "phonemeId": "ph_h"
+        },
+        {
+          "g": "i",
+          "phonemeId": "ph_i"
+        },
+        {
+          "g": "ll",
+          "phonemeId": "ph_l"
+        }
+      ],
+      "audio": "words/hill.mp3",
+      "blendAudio": "phonics/blend/hill.mp3"
+    },
+    {
+      "id": "w_miss",
+      "en": "miss",
+      "zh": "想念；错过",
+      "ipa": "/mɪs/",
+      "segments": [
+        {
+          "g": "m",
+          "phonemeId": "ph_m"
+        },
+        {
+          "g": "i",
+          "phonemeId": "ph_i"
+        },
+        {
+          "g": "ss",
+          "phonemeId": "ph_s"
+        }
+      ],
+      "audio": "words/miss.mp3",
+      "blendAudio": "phonics/blend/miss.mp3"
+    },
+    {
+      "id": "w_mess",
+      "en": "mess",
+      "zh": "乱七八糟",
+      "ipa": "/mes/",
+      "segments": [
+        {
+          "g": "m",
+          "phonemeId": "ph_m"
+        },
+        {
+          "g": "e",
+          "phonemeId": "ph_e"
+        },
+        {
+          "g": "ss",
+          "phonemeId": "ph_s"
+        }
+      ],
+      "audio": "words/mess.mp3",
+      "blendAudio": "phonics/blend/mess.mp3"
+    },
+    {
+      "id": "w_off",
+      "en": "off",
+      "zh": "关着的；离开",
+      "ipa": "/ɑːf/",
+      "ipaAlt": "/ɒf/",
+      "segments": [
+        {
+          "g": "o",
+          "phonemeId": "ph_o"
+        },
+        {
+          "g": "ff",
+          "phonemeId": "ph_f"
+        }
+      ],
+      "audio": "words/off.mp3",
+      "blendAudio": "phonics/blend/off.mp3"
+    }
+  ],
+  "families": [
+    {
+      "rime": "-ck",
+      "wordIds": [
+        "w_back",
+        "w_duck",
+        "w_neck",
+        "w_sock"
+      ]
+    },
+    {
+      "rime": "-ll",
+      "wordIds": [
+        "w_bell",
+        "w_hill"
+      ]
+    },
+    {
+      "rime": "-ss",
+      "wordIds": [
+        "w_miss",
+        "w_mess"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "type": "spellTiles",
+      "wordId": "w_duck",
+      "distractors": [
+        "k",
+        "o"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_back",
+      "optionIds": [
+        "w_back",
+        "w_bag",
+        "w_bath"
+      ]
+    },
+    {
+      "type": "spellTiles",
+      "wordId": "w_bell",
+      "distractors": [
+        "l",
+        "a"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_neck",
+      "optionIds": [
+        "w_neck",
+        "w_net",
+        "w_back"
+      ]
+    },
+    {
+      "type": "spellTiles",
+      "wordId": "w_miss",
+      "distractors": [
+        "s",
+        "e"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_mess",
+      "optionIds": [
+        "w_mess",
+        "w_miss",
+        "w_yes"
+      ]
+    },
+    {
+      "type": "spellTiles",
+      "wordId": "w_off",
+      "distractors": [
+        "f",
+        "u"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_hill",
+      "optionIds": [
+        "w_hill",
+        "w_bell",
+        "w_hit"
+      ]
+    }
+  ],
+  "tipZh": "词尾 ck 的 /k/ 要读出来，但不加「额」：back 不读成 backa，也不能吞掉变成「白」。词尾 ll 舌尖抵住上齿龈，bell 不要读成「贝欧」也不要漏掉。"
+}

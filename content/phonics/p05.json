@@ -1,0 +1,283 @@
+{
+  "id": "p05",
+  "order": 5,
+  "layer": 1,
+  "titleZh": "短元音 u /ʌ/：-ug 和 -un",
+  "titleEn": "Short u",
+  "ruleZh": "字母 u 在短词里常读 /ʌ/，短促的「阿」，嘴半开。它不是拼音的 u「乌」。",
+  "focusPhonemes": [
+    "ph_u"
+  ],
+  "graphemes": [
+    {
+      "g": "u",
+      "phonemeId": "ph_u"
+    }
+  ],
+  "words": [
+    {
+      "id": "w_bug",
+      "en": "bug",
+      "zh": "虫子",
+      "ipa": "/bʌɡ/",
+      "segments": [
+        {
+          "g": "b",
+          "phonemeId": "ph_b"
+        },
+        {
+          "g": "u",
+          "phonemeId": "ph_u"
+        },
+        {
+          "g": "g",
+          "phonemeId": "ph_g"
+        }
+      ],
+      "audio": "words/bug.mp3",
+      "blendAudio": "phonics/blend/bug.mp3"
+    },
+    {
+      "id": "w_hug",
+      "en": "hug",
+      "zh": "拥抱",
+      "ipa": "/hʌɡ/",
+      "segments": [
+        {
+          "g": "h",
+          "phonemeId": "ph_h"
+        },
+        {
+          "g": "u",
+          "phonemeId": "ph_u"
+        },
+        {
+          "g": "g",
+          "phonemeId": "ph_g"
+        }
+      ],
+      "audio": "words/hug.mp3",
+      "blendAudio": "phonics/blend/hug.mp3"
+    },
+    {
+      "id": "w_mug",
+      "en": "mug",
+      "zh": "马克杯",
+      "ipa": "/mʌɡ/",
+      "segments": [
+        {
+          "g": "m",
+          "phonemeId": "ph_m"
+        },
+        {
+          "g": "u",
+          "phonemeId": "ph_u"
+        },
+        {
+          "g": "g",
+          "phonemeId": "ph_g"
+        }
+      ],
+      "audio": "words/mug.mp3",
+      "blendAudio": "phonics/blend/mug.mp3"
+    },
+    {
+      "id": "w_cup",
+      "en": "cup",
+      "zh": "杯子",
+      "ipa": "/kʌp/",
+      "segments": [
+        {
+          "g": "c",
+          "phonemeId": "ph_k"
+        },
+        {
+          "g": "u",
+          "phonemeId": "ph_u"
+        },
+        {
+          "g": "p",
+          "phonemeId": "ph_p"
+        }
+      ],
+      "audio": "words/cup.mp3",
+      "blendAudio": "phonics/blend/cup.mp3"
+    },
+    {
+      "id": "w_sun",
+      "en": "sun",
+      "zh": "太阳",
+      "ipa": "/sʌn/",
+      "segments": [
+        {
+          "g": "s",
+          "phonemeId": "ph_s"
+        },
+        {
+          "g": "u",
+          "phonemeId": "ph_u"
+        },
+        {
+          "g": "n",
+          "phonemeId": "ph_n"
+        }
+      ],
+      "audio": "words/sun.mp3",
+      "blendAudio": "phonics/blend/sun.mp3"
+    },
+    {
+      "id": "w_fun",
+      "en": "fun",
+      "zh": "乐趣；好玩的",
+      "ipa": "/fʌn/",
+      "segments": [
+        {
+          "g": "f",
+          "phonemeId": "ph_f"
+        },
+        {
+          "g": "u",
+          "phonemeId": "ph_u"
+        },
+        {
+          "g": "n",
+          "phonemeId": "ph_n"
+        }
+      ],
+      "audio": "words/fun.mp3",
+      "blendAudio": "phonics/blend/fun.mp3"
+    },
+    {
+      "id": "w_bus",
+      "en": "bus",
+      "zh": "公共汽车",
+      "ipa": "/bʌs/",
+      "segments": [
+        {
+          "g": "b",
+          "phonemeId": "ph_b"
+        },
+        {
+          "g": "u",
+          "phonemeId": "ph_u"
+        },
+        {
+          "g": "s",
+          "phonemeId": "ph_s"
+        }
+      ],
+      "audio": "words/bus.mp3",
+      "blendAudio": "phonics/blend/bus.mp3"
+    },
+    {
+      "id": "w_nut",
+      "en": "nut",
+      "zh": "坚果",
+      "ipa": "/nʌt/",
+      "segments": [
+        {
+          "g": "n",
+          "phonemeId": "ph_n"
+        },
+        {
+          "g": "u",
+          "phonemeId": "ph_u"
+        },
+        {
+          "g": "t",
+          "phonemeId": "ph_t"
+        }
+      ],
+      "audio": "words/nut.mp3",
+      "blendAudio": "phonics/blend/nut.mp3"
+    }
+  ],
+  "families": [
+    {
+      "rime": "-ug",
+      "wordIds": [
+        "w_bug",
+        "w_hug",
+        "w_mug"
+      ]
+    },
+    {
+      "rime": "-un",
+      "wordIds": [
+        "w_sun",
+        "w_fun"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "type": "spellTiles",
+      "wordId": "w_cup",
+      "distractors": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_nut",
+      "optionIds": [
+        "w_nut",
+        "w_net",
+        "w_not"
+      ]
+    },
+    {
+      "type": "spellTiles",
+      "wordId": "w_bus",
+      "distractors": [
+        "a",
+        "z"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_fun",
+      "optionIds": [
+        "w_fun",
+        "w_fan",
+        "w_van"
+      ]
+    },
+    {
+      "type": "spellTiles",
+      "wordId": "w_mug",
+      "distractors": [
+        "a",
+        "k"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_bug",
+      "optionIds": [
+        "w_bug",
+        "w_big",
+        "w_dog"
+      ]
+    },
+    {
+      "type": "spellTiles",
+      "wordId": "w_sun",
+      "distractors": [
+        "a",
+        "m"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_hug",
+      "optionIds": [
+        "w_hug",
+        "w_mug",
+        "w_bug"
+      ]
+    }
+  ],
+  "tipZh": "/ʌ/ 嘴半开、短而轻，像轻声的「阿」。u 不按拼音读「乌」：bus 不读成「布斯」。fun 和 fan 要分开：fan 嘴角更往两边拉。"
+}

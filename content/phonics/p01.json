@@ -1,0 +1,285 @@
+{
+  "id": "p01",
+  "order": 1,
+  "layer": 1,
+  "titleZh": "短元音 a /æ/：-at 和 -an",
+  "titleEn": "Short a",
+  "ruleZh": "字母 a 在短词里常读 /æ/。把一个个字母音连起来，就能读出整个词：c → a → t → cat。",
+  "focusPhonemes": [
+    "ph_ae"
+  ],
+  "graphemes": [
+    {
+      "g": "a",
+      "phonemeId": "ph_ae"
+    }
+  ],
+  "words": [
+    {
+      "id": "w_cat",
+      "en": "cat",
+      "zh": "猫",
+      "ipa": "/kæt/",
+      "segments": [
+        {
+          "g": "c",
+          "phonemeId": "ph_k"
+        },
+        {
+          "g": "a",
+          "phonemeId": "ph_ae"
+        },
+        {
+          "g": "t",
+          "phonemeId": "ph_t"
+        }
+      ],
+      "audio": "words/cat.mp3",
+      "blendAudio": "phonics/blend/cat.mp3"
+    },
+    {
+      "id": "w_hat",
+      "en": "hat",
+      "zh": "帽子",
+      "ipa": "/hæt/",
+      "segments": [
+        {
+          "g": "h",
+          "phonemeId": "ph_h"
+        },
+        {
+          "g": "a",
+          "phonemeId": "ph_ae"
+        },
+        {
+          "g": "t",
+          "phonemeId": "ph_t"
+        }
+      ],
+      "audio": "words/hat.mp3",
+      "blendAudio": "phonics/blend/hat.mp3"
+    },
+    {
+      "id": "w_mat",
+      "en": "mat",
+      "zh": "垫子",
+      "ipa": "/mæt/",
+      "segments": [
+        {
+          "g": "m",
+          "phonemeId": "ph_m"
+        },
+        {
+          "g": "a",
+          "phonemeId": "ph_ae"
+        },
+        {
+          "g": "t",
+          "phonemeId": "ph_t"
+        }
+      ],
+      "audio": "words/mat.mp3",
+      "blendAudio": "phonics/blend/mat.mp3"
+    },
+    {
+      "id": "w_map",
+      "en": "map",
+      "zh": "地图",
+      "ipa": "/mæp/",
+      "segments": [
+        {
+          "g": "m",
+          "phonemeId": "ph_m"
+        },
+        {
+          "g": "a",
+          "phonemeId": "ph_ae"
+        },
+        {
+          "g": "p",
+          "phonemeId": "ph_p"
+        }
+      ],
+      "audio": "words/map.mp3",
+      "blendAudio": "phonics/blend/map.mp3"
+    },
+    {
+      "id": "w_man",
+      "en": "man",
+      "zh": "男人",
+      "ipa": "/mæn/",
+      "segments": [
+        {
+          "g": "m",
+          "phonemeId": "ph_m"
+        },
+        {
+          "g": "a",
+          "phonemeId": "ph_ae"
+        },
+        {
+          "g": "n",
+          "phonemeId": "ph_n"
+        }
+      ],
+      "audio": "words/man.mp3",
+      "blendAudio": "phonics/blend/man.mp3"
+    },
+    {
+      "id": "w_fan",
+      "en": "fan",
+      "zh": "风扇",
+      "ipa": "/fæn/",
+      "segments": [
+        {
+          "g": "f",
+          "phonemeId": "ph_f"
+        },
+        {
+          "g": "a",
+          "phonemeId": "ph_ae"
+        },
+        {
+          "g": "n",
+          "phonemeId": "ph_n"
+        }
+      ],
+      "audio": "words/fan.mp3",
+      "blendAudio": "phonics/blend/fan.mp3"
+    },
+    {
+      "id": "w_pan",
+      "en": "pan",
+      "zh": "平底锅",
+      "ipa": "/pæn/",
+      "segments": [
+        {
+          "g": "p",
+          "phonemeId": "ph_p"
+        },
+        {
+          "g": "a",
+          "phonemeId": "ph_ae"
+        },
+        {
+          "g": "n",
+          "phonemeId": "ph_n"
+        }
+      ],
+      "audio": "words/pan.mp3",
+      "blendAudio": "phonics/blend/pan.mp3"
+    },
+    {
+      "id": "w_van",
+      "en": "van",
+      "zh": "面包车",
+      "ipa": "/væn/",
+      "segments": [
+        {
+          "g": "v",
+          "phonemeId": "ph_v"
+        },
+        {
+          "g": "a",
+          "phonemeId": "ph_ae"
+        },
+        {
+          "g": "n",
+          "phonemeId": "ph_n"
+        }
+      ],
+      "audio": "words/van.mp3",
+      "blendAudio": "phonics/blend/van.mp3"
+    }
+  ],
+  "families": [
+    {
+      "rime": "-at",
+      "wordIds": [
+        "w_cat",
+        "w_hat",
+        "w_mat"
+      ]
+    },
+    {
+      "rime": "-an",
+      "wordIds": [
+        "w_man",
+        "w_fan",
+        "w_pan",
+        "w_van"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "type": "spellTiles",
+      "wordId": "w_cat",
+      "distractors": [
+        "e",
+        "d"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_hat",
+      "optionIds": [
+        "w_hat",
+        "w_cat",
+        "w_mat"
+      ]
+    },
+    {
+      "type": "spellTiles",
+      "wordId": "w_man",
+      "distractors": [
+        "e",
+        "b"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_man",
+      "optionIds": [
+        "w_man",
+        "w_mat",
+        "w_map"
+      ]
+    },
+    {
+      "type": "spellTiles",
+      "wordId": "w_van",
+      "distractors": [
+        "w",
+        "e"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_fan",
+      "optionIds": [
+        "w_fan",
+        "w_van",
+        "w_pan"
+      ]
+    },
+    {
+      "type": "spellTiles",
+      "wordId": "w_map",
+      "distractors": [
+        "b",
+        "e"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_mat",
+      "optionIds": [
+        "w_mat",
+        "w_map",
+        "w_man"
+      ]
+    }
+  ],
+  "tipZh": "/æ/ 下巴要放低、嘴角往两边拉，不是拼音的「啊」，也不是「诶」。词尾的 t、p、n 要轻轻读出来，cat 不读成「卡」，也不要加尾音读成「卡特」。v 要上齿轻碰下唇，van 不读成 wan。"
+}

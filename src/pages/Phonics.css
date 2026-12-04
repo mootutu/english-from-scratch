@@ -1,0 +1,528 @@
+/* Phonics list (#/phonics) and lesson (#/phonics/:id). Prefix: phonics- */
+
+.phonics-stars {
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+/* ---------- List ---------- */
+
+.phonics-list__summary {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 420px;
+  margin-top: 28px;
+}
+
+.phonics-list__summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.92rem;
+  color: var(--text-soft);
+}
+
+.phonics-list__cta {
+  align-self: flex-start;
+  margin-top: 10px;
+}
+
+.phonics-list__alldone {
+  margin: 6px 0 0;
+  font-size: 0.92rem;
+}
+
+.phonics-list__layer .section__head {
+  margin-bottom: 8px;
+}
+
+.phonics-list__desc {
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+}
+
+.phonics-list__count {
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.phonics-list__entry {
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  gap: 12px;
+  min-height: 64px;
+  padding: 14px 4px;
+}
+
+@media (min-width: 520px) {
+  .phonics-list__entry {
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+  }
+}
+
+.phonics-list__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.phonics-list__text .entry__title {
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.phonics-list__status {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.phonics-list__status .phonics-stars {
+  font-size: 0.8rem;
+}
+
+.phonics-list__entry.is-locked {
+  cursor: not-allowed;
+}
+
+.phonics-list__entry.is-locked .entry__index,
+.phonics-list__entry.is-locked .phonics-list__text {
+  opacity: 0.5;
+}
+
+/* ---------- Lesson shell ---------- */
+
+.phonics-lesson {
+  padding-top: 20px;
+}
+
+.phonics-lesson__hero-actions {
+  margin-top: 24px;
+}
+
+.phonics-lesson__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.phonics-lesson__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding-right: 8px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.phonics-lesson__back:hover {
+  color: var(--text);
+}
+
+.phonics-lesson__count {
+  font-size: 0.8rem;
+}
+
+.phonics-lesson__progress {
+  margin-top: 4px;
+}
+
+.phonics-steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.phonics-steps__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: 100%;
+  min-height: 44px;
+  padding: 4px 2px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.8rem;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.phonics-steps__item .mono {
+  font-size: 0.68rem;
+}
+
+.phonics-steps__item:disabled {
+  cursor: default;
+}
+
+.phonics-steps__item:disabled:not(.is-current):not(.is-done) {
+  opacity: 0.55;
+}
+
+.phonics-steps__item.is-done {
+  color: var(--ok);
+  border-color: transparent;
+  background: var(--ok-wash);
+}
+
+.phonics-steps__item.is-current {
+  color: var(--text);
+  border-color: var(--accent);
+  background: var(--accent-wash);
+}
+
+.phonics-lesson__head {
+  margin: 28px 0 8px;
+}
+
+.phonics-lesson__head .eyebrow {
+  margin-bottom: 10px;
+}
+
+.phonics-lesson__title {
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  line-height: 1.2;
+}
+
+.phonics-lesson__en {
+  margin: 6px 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+.phonics-lesson__nav {
+  margin-top: 28px;
+}
+
+/* ---------- Steps ---------- */
+
+.phonics-step {
+  margin-top: 24px;
+}
+
+.phonics-step__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.phonics-step__title {
+  margin: 0 0 10px;
+  font-size: 1.3rem;
+}
+
+.phonics-step__lead {
+  margin: 0 0 16px;
+  font-size: 0.92rem;
+}
+
+/* Rule */
+
+.phonics-rule__text {
+  font-size: 1.02rem;
+  color: var(--text-soft);
+}
+
+.phonics-graphemes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 14px;
+  margin: 20px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.phonics-grapheme {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.phonics-grapheme__top {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.phonics-grapheme__g {
+  font-family: var(--font-serif);
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--accent-ink);
+}
+
+.phonics-grapheme__arrow {
+  color: var(--muted);
+}
+
+.phonics-grapheme__ipa {
+  font-size: 1.4rem;
+  color: var(--text);
+}
+
+.phonics-grapheme__example,
+.phonics-grapheme__tip,
+.phonics-grapheme__trap {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.phonics-grapheme__example strong {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.phonics-rule__tip p {
+  margin: 0;
+}
+
+/* Blend */
+
+.phonics-blend {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding-top: 28px;
+  text-align: center;
+}
+
+.phonics-blend__segs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.phonics-blend__seg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 52px;
+  padding: 10px 8px 8px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease),
+    transform 0.25s var(--ease);
+}
+
+.phonics-blend__g {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 8vw, 2.4rem);
+  line-height: 1;
+  color: var(--text);
+}
+
+.phonics-blend__ipa {
+  font-size: 0.8rem;
+}
+
+.phonics-blend__seg.is-active {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+  transform: translateY(-4px);
+}
+
+.phonics-blend__seg.is-active .phonics-blend__g {
+  color: var(--accent-ink);
+}
+
+.phonics-blend__segs.is-all .phonics-blend__seg {
+  transform: none;
+  border-color: var(--ok);
+  background: var(--ok-wash);
+}
+
+.phonics-blend__segs.is-all .phonics-blend__g {
+  color: var(--text);
+}
+
+.phonics-blend__word {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.phonics-blend__en {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+}
+
+.phonics-blend__zh {
+  color: var(--text-soft);
+}
+
+.phonics-blend__actions {
+  justify-content: center;
+  align-items: center;
+}
+
+.phonics-blend__note {
+  margin: 0;
+  font-size: 0.8rem;
+  max-width: 30em;
+}
+
+.phonics-blend__pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.phonics-blend__dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.phonics-blend__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+
+.phonics-blend__dot.is-on {
+  background: var(--accent);
+}
+
+/* Families */
+
+.phonics-families {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.phonics-family__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.phonics-family__label {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  color: var(--accent-ink);
+}
+
+.phonics-family__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.phonics-family__item {
+  display: grid;
+  grid-template-columns: 40px minmax(0, auto) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+.phonics-family__item:first-child {
+  border-top: 0;
+}
+
+.phonics-family__en {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+}
+
+.phonics-family__rime {
+  color: var(--accent-ink);
+}
+
+.phonics-family__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 2px 10px;
+  font-size: 0.88rem;
+  text-align: right;
+}
+
+/* Practice */
+
+.phonics-practice {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.phonics-practice__type {
+  align-self: flex-start;
+}
+
+/* Summary */
+
+.phonics-summary {
+  text-align: center;
+}
+
+.phonics-summary__stars {
+  font-size: 2.2rem;
+  letter-spacing: 0.15em;
+}
+
+.phonics-summary__score {
+  margin: 10px 0 8px;
+  font-size: 1.1rem;
+}
+
+.phonics-summary__score .mono {
+  font-size: 0.95em;
+}
+
+.phonics-summary__missed {
+  margin-top: 24px;
+}
+
+.phonics-summary__subtitle {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+
+.phonics-summary__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phonics-blend__seg {
+    transition: none;
+  }
+
+  .phonics-blend__seg.is-active {
+    transform: none;
+  }
+}

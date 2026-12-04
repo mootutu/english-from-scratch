@@ -27,7 +27,7 @@ export function startLesson(lessonId) {
 }
 
 /**
- * Mark a phonics lesson done and enroll its words (and its focus letters) into SRS.
+ * Mark a phonics lesson done and enroll its words into SRS.
  * @param {string} lessonId
  * @param {{score: number}} result score in 0..1 from the end-of-lesson exercises
  */
@@ -37,7 +37,8 @@ export function completeLesson(lessonId, { score = 1 } = {}) {
   const stars = score >= 0.9 ? 3 : score >= 0.7 ? 2 : 1
   let added = 0
   for (const w of lesson.words) {
-    added += enroll({ itemId: w.id, kind: 'word', faces: FACES.word })
+    // Count new items (not faces), matching enrollItem's newItems accounting.
+    if (enroll({ itemId: w.id, kind: 'word', faces: FACES.word })) added += 1
   }
   update((s) => {
     const prev = s.progress.lessons[lessonId]

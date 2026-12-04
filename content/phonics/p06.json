@@ -1,0 +1,296 @@
+{
+  "id": "p06",
+  "order": 6,
+  "layer": 1,
+  "titleZh": "五个短元音复习：词尾辅音要读出来",
+  "titleEn": "Short vowel review",
+  "ruleZh": "五个短元音 a e i o u 都学完了。这一课混在一起练，并注意词尾 b、d、g 和 p、t、k 的区别。",
+  "focusPhonemes": [
+    "ph_ae",
+    "ph_e",
+    "ph_i",
+    "ph_o",
+    "ph_u"
+  ],
+  "graphemes": [
+    {
+      "g": "a",
+      "phonemeId": "ph_ae"
+    },
+    {
+      "g": "e",
+      "phonemeId": "ph_e"
+    },
+    {
+      "g": "i",
+      "phonemeId": "ph_i"
+    },
+    {
+      "g": "o",
+      "phonemeId": "ph_o"
+    },
+    {
+      "g": "u",
+      "phonemeId": "ph_u"
+    }
+  ],
+  "words": [
+    {
+      "id": "w_bag",
+      "en": "bag",
+      "zh": "包",
+      "ipa": "/bæɡ/",
+      "segments": [
+        {
+          "g": "b",
+          "phonemeId": "ph_b"
+        },
+        {
+          "g": "a",
+          "phonemeId": "ph_ae"
+        },
+        {
+          "g": "g",
+          "phonemeId": "ph_g"
+        }
+      ],
+      "audio": "words/bag.mp3",
+      "blendAudio": "phonics/blend/bag.mp3"
+    },
+    {
+      "id": "w_cap",
+      "en": "cap",
+      "zh": "鸭舌帽",
+      "ipa": "/kæp/",
+      "segments": [
+        {
+          "g": "c",
+          "phonemeId": "ph_k"
+        },
+        {
+          "g": "a",
+          "phonemeId": "ph_ae"
+        },
+        {
+          "g": "p",
+          "phonemeId": "ph_p"
+        }
+      ],
+      "audio": "words/cap.mp3",
+      "blendAudio": "phonics/blend/cap.mp3"
+    },
+    {
+      "id": "w_web",
+      "en": "web",
+      "zh": "网；网络",
+      "ipa": "/web/",
+      "segments": [
+        {
+          "g": "w",
+          "phonemeId": "ph_w"
+        },
+        {
+          "g": "e",
+          "phonemeId": "ph_e"
+        },
+        {
+          "g": "b",
+          "phonemeId": "ph_b"
+        }
+      ],
+      "audio": "words/web.mp3",
+      "blendAudio": "phonics/blend/web.mp3"
+    },
+    {
+      "id": "w_kid",
+      "en": "kid",
+      "zh": "小孩",
+      "ipa": "/kɪd/",
+      "segments": [
+        {
+          "g": "k",
+          "phonemeId": "ph_k"
+        },
+        {
+          "g": "i",
+          "phonemeId": "ph_i"
+        },
+        {
+          "g": "d",
+          "phonemeId": "ph_d"
+        }
+      ],
+      "audio": "words/kid.mp3",
+      "blendAudio": "phonics/blend/kid.mp3"
+    },
+    {
+      "id": "w_zip",
+      "en": "zip",
+      "zh": "拉链",
+      "ipa": "/zɪp/",
+      "segments": [
+        {
+          "g": "z",
+          "phonemeId": "ph_z"
+        },
+        {
+          "g": "i",
+          "phonemeId": "ph_i"
+        },
+        {
+          "g": "p",
+          "phonemeId": "ph_p"
+        }
+      ],
+      "audio": "words/zip.mp3",
+      "blendAudio": "phonics/blend/zip.mp3"
+    },
+    {
+      "id": "w_job",
+      "en": "job",
+      "zh": "工作",
+      "ipa": "/dʒɑːb/",
+      "ipaAlt": "/dʒɒb/",
+      "segments": [
+        {
+          "g": "j",
+          "phonemeId": "ph_dzh"
+        },
+        {
+          "g": "o",
+          "phonemeId": "ph_o"
+        },
+        {
+          "g": "b",
+          "phonemeId": "ph_b"
+        }
+      ],
+      "audio": "words/job.mp3",
+      "blendAudio": "phonics/blend/job.mp3"
+    },
+    {
+      "id": "w_mud",
+      "en": "mud",
+      "zh": "泥",
+      "ipa": "/mʌd/",
+      "segments": [
+        {
+          "g": "m",
+          "phonemeId": "ph_m"
+        },
+        {
+          "g": "u",
+          "phonemeId": "ph_u"
+        },
+        {
+          "g": "d",
+          "phonemeId": "ph_d"
+        }
+      ],
+      "audio": "words/mud.mp3",
+      "blendAudio": "phonics/blend/mud.mp3"
+    },
+    {
+      "id": "w_yes",
+      "en": "yes",
+      "zh": "是；对",
+      "ipa": "/jes/",
+      "segments": [
+        {
+          "g": "y",
+          "phonemeId": "ph_j"
+        },
+        {
+          "g": "e",
+          "phonemeId": "ph_e"
+        },
+        {
+          "g": "s",
+          "phonemeId": "ph_s"
+        }
+      ],
+      "audio": "words/yes.mp3",
+      "blendAudio": "phonics/blend/yes.mp3"
+    }
+  ],
+  "families": [],
+  "exercises": [
+    {
+      "type": "spellTiles",
+      "wordId": "w_bag",
+      "distractors": [
+        "e",
+        "k"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_bag",
+      "optionIds": [
+        "w_bag",
+        "w_big",
+        "w_bug"
+      ]
+    },
+    {
+      "type": "spellTiles",
+      "wordId": "w_web",
+      "distractors": [
+        "v",
+        "p"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_cap",
+      "optionIds": [
+        "w_cap",
+        "w_cup",
+        "w_cat"
+      ]
+    },
+    {
+      "type": "spellTiles",
+      "wordId": "w_kid",
+      "distractors": [
+        "e",
+        "t"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_mud",
+      "optionIds": [
+        "w_mud",
+        "w_mug",
+        "w_bug"
+      ]
+    },
+    {
+      "type": "spellTiles",
+      "wordId": "w_job",
+      "distractors": [
+        "u",
+        "p"
+      ]
+    },
+    {
+      "type": "listenPick",
+      "wordId": "w_zip",
+      "optionIds": [
+        "w_zip",
+        "w_lip",
+        "w_sit"
+      ]
+    },
+    {
+      "type": "spellTiles",
+      "wordId": "w_yes",
+      "distractors": [
+        "a",
+        "z"
+      ]
+    }
+  ],
+  "tipZh": "词尾辅音不能吞掉：bag 和 bat、mud 和 mug 只差最后一个音。也不要在结尾加「额」：job 不读成 jobu。z 要声带振动，像蜜蜂的「嗞」；j 读 /dʒ/，不是拼音的 j。"
+}

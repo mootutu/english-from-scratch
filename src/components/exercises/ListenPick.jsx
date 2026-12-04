@@ -1,0 +1,145 @@
+import { useEffect, useState } from 'react'
+import { playAudio, stopAll } from '../../lib/audio'
+import AudioButton from '../AudioButton'
+import { IconSnail, IconSpeaker } from '../Icons'
+import './exercises.css'
+
+/**
+ * Hear a word, pick what you heard. Good for minimal pairs.
+ * Props:
+ *  - target: { en, say?, audio? } what is played
+ *  - options: [{ id, label, sub?, audio?, say? }] (audio/say let the learner replay an option)
+ *  - correctId
+ *  - onResult(correct, pickedId)
+ *  - autoPlay: play the target once on mount
+ *  - prompt: instruction line (Chinese)
+ *  - showSubBefore: show option `sub` before answering (default: only after)
+ */
+export default function ListenPick({
+  target,
+  options,
+  correctId,
+  onResult,
+  autoPlay = true,
+  prompt = '听一听，选出你听到的词。',
+  showSubBefore = false,
+}) {
+  const [picked, setPicked] = useState(null)
+  const [playing, setPlaying] = useState(null)
+  const text = target.say || target.en
+
+  async function play(rate, which) {
+    setPlaying(which)
+    try {
+      await playAudio({ audio: target.audio, fallbackText: text, rate })
+    } catch {
+      /* autoplay blocked or no voice: the replay button still works */
+    }
+    setPlaying(null)
+  }
+
+  useEffect(() => {
+    if (!autoPlay) return undefined
+    let cancelled = false
+    const t = setTimeout(() => {
+      if (cancelled) return
+      playAudio({ audio: target.audio, fallbackText: target.say || target.en }).catch(() => {})
+    }, 250)
+    return () => {
+      cancelled = true
+      clearTimeout(t)
+      stopAll()
+    }
+  }, [autoPlay, target.audio, target.say, target.en])
+
+  function pick(id) {
+    if (picked) return
+    setPicked(id)
+    onResult?.(id === correctId, id)
+  }
+
+  const correct = picked != null && picked === correctId
+  const pickedOpt = options.find((o) => o.id === picked)
+  const rightOpt = options.find((o) => o.id === correctId)
+
+  return (
+    <div className="ex ex-pick">
+      <p className="ex__prompt">{prompt}</p>
+      <div className="ex-pick__play">
+        <button
+          type="button"
+          className={`ex-pick__big ${playing === 'normal' ? 'is-playing' : ''}`}
+          onClick={() => play(undefined, 'normal')}
+          aria-label="再听一遍"
+        >
+          <IconSpeaker />
+        </button>
+        <button
+          type="button"
+          className={`ex-pick__slow ${playing === 'slow' ? 'is-playing' : ''}`}
+          onClick={() => play(0.6, 'slow')}
+          aria-label="慢速再听"
+        >
+          <IconSnail />
+          <span>慢速</span>
+        </button>
+      </div>
+
+      <div className="ex-pick__options" role="group" aria-label="选项">
+        {options.map((o) => {
+          let state = ''
+          if (picked) {
+            if (o.id === correctId) state = 'is-right'
+            else if (o.id === picked) state = 'is-wrong'
+            else state = 'is-dim'
+          }
+          return (
+            <button
+              type="button"
+              key={o.id}
+              className={`ex-pick__option ${state}`}
+              onClick={() => pick(o.id)}
+              disabled={Boolean(picked)}
+              aria-pressed={picked === o.id}
+            >
+              <span className="ex-pick__label">{o.label}</span>
+              {o.sub && (picked || showSubBefore) && <span className="ex-pick__sub">{o.sub}</span>}
+            </button>
+          )
+        })}
+      </div>
+
+      {picked && correct && (
+        <div className="feedback feedback--ok ex__feedback" role="status">
+          <div className="ex__feedback-line">
+            听对了：<strong className="ex__word">{rightOpt?.label}</strong>
+            {rightOpt?.sub && <span className="ex__hint">{rightOpt.sub}</span>}
+          </div>
+        </div>
+      )}
+
+      {picked && !correct && (
+        <div className="feedback feedback--bad ex__feedback" role="status">
+          <p className="ex__feedback-text">
+            你选的是 <strong>{pickedOpt?.label}</strong>，听到的是 <strong>{rightOpt?.label}</strong>。两个都听一听，比较哪里不一样。
+          </p>
+          <div className="ex-pick__compare">
+            <span className="ex-pick__compare-item">
+              <AudioButton audio={target.audio} text={text} slow label={rightOpt?.label || '目标词'} />
+            </span>
+            {pickedOpt && (
+              <span className="ex-pick__compare-item">
+                <AudioButton
+                  audio={pickedOpt.audio}
+                  text={pickedOpt.say || pickedOpt.label}
+                  slow
+                  label={pickedOpt.label}
+                />
+              </span>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
