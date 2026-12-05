@@ -1,0 +1,43 @@
+{
+  "_note": "Wikimedia Commons sources for recordings. Run `npm run fetch:audio` to download MP3 transcodes into public/audio and regenerate audio-manifest.json, audio-credits.json and docs/audio-credits.md. Words default to File:En-us-<word>.ogg. Use \"authors\" to override an author when Commons metadata lacks one.",
+  "wordOverrides": {
+    "fan": "File:LL-Q1860 (eng)-Grendelkhan-fan.wav",
+    "black": "File:LL-Q1860 (eng)-Grendelkhan-black.wav",
+    "fool": "File:LL-Q1860 (eng)-Grendelkhan-fool.wav"
+  },
+  "phonemes": {
+    "ph_ae": "File:Near-open front unrounded vowel.ogg",
+    "ph_e": "File:Open-mid front unrounded vowel.ogg",
+    "ph_i": "File:Near-close near-front unrounded vowel.ogg",
+    "ph_o": "File:Open back unrounded vowel.ogg",
+    "ph_u": "File:Open-mid back unrounded vowel.ogg",
+    "ph_ee": "File:Close front unrounded vowel.ogg",
+    "ph_schwa": "File:Mid-central vowel.ogg",
+    "ph_b": "File:Voiced bilabial plosive.ogg",
+    "ph_k": "File:Voiceless velar plosive.ogg",
+    "ph_d": "File:Voiced alveolar plosive.ogg",
+    "ph_f": "File:Voiceless labiodental fricative.ogg",
+    "ph_g": "File:Voiced velar plosive.ogg",
+    "ph_h": "File:Voiceless glottal fricative.ogg",
+    "ph_dzh": "File:Voiced palato-alveolar affricate.ogg",
+    "ph_l": "File:Alveolar lateral approximant.ogg",
+    "ph_m": "File:Bilabial nasal.ogg",
+    "ph_n": "File:Alveolar nasal.ogg",
+    "ph_p": "File:Voiceless bilabial plosive.ogg",
+    "ph_r": "File:Alveolar approximant.ogg",
+    "ph_s": "File:Voiceless alveolar sibilant.ogg",
+    "ph_t": "File:Voiceless alveolar plosive.ogg",
+    "ph_v": "File:Voiced labiodental fricative.ogg",
+    "ph_w": "File:Voiced labio-velar approximant.ogg",
+    "ph_j": "File:Palatal approximant.ogg",
+    "ph_z": "File:Voiced alveolar sibilant.ogg",
+    "ph_sh": "File:Voiceless palato-alveolar sibilant.ogg",
+    "ph_ch": "File:Voiceless palato-alveolar affricate.ogg",
+    "ph_th": "File:Voiceless dental fricative.ogg",
+    "ph_dh": "File:Voiced dental fricative.ogg",
+    "ph_ng": "File:Velar nasal.ogg"
+  },
+  "authors": {
+    "File:Palatal approximant.ogg": "Peter Isotalo (User:Karmosin)"
+  }
+}

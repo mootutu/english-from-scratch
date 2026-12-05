@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import AudioButton from '../components/AudioButton'
 import IpaText from '../components/IpaText'
 import PageHero from '../components/PageHero'
-import { hasPregeneratedSpeech } from '../lib/audio'
+import { hasPregeneratedSpeech, hasRecordedWords } from '../lib/audio'
 import { downloadBackup, downloadUnreadable, importData, parseBackup } from '../lib/backup'
 import { englishVoices, hasSpeech, loadVoices, subscribeVoices } from '../lib/speech'
 import { requestPersistence, resetAll, unreadableKeys, update, useStore } from '../lib/storage'
@@ -100,9 +100,7 @@ function VoiceSection({ settings }) {
               : voices === null
                 ? '正在读取设备上的声音…'
                 : voices.length === 0
-                  ? hasPregeneratedSpeech
-                    ? '这台设备上没有英语声音。单词和语块会改用预生成音频。'
-                    : '这台设备上没有英语声音，没有录音的单词和句子会无法播放。推荐用 iPhone 的 Safari 或电脑上的 Edge；安卓手机可以在系统设置里安装「英语（美国）」语音包。'
+                  ? `这台设备上没有英语声音。${hasPregeneratedSpeech ? '单词和语块有录音，可以照常播放；' : hasRecordedWords ? '单词和对立词有录音，可以照常播放；语块、字母名和慢速拼读' : '没有录音的单词和句子'}${hasPregeneratedSpeech ? '字母名和慢速拼读仍然需要语音合成。' : '会无法播放。'}推荐用 iPhone 的 Safari 或电脑上的 Edge；安卓手机可以在系统设置里安装「英语（美国）」语音包。`
                   : savedMissing
                     ? '之前选的声音在这台设备上找不到，已改为自动选择。'
                     : `设备上有 ${voices.length} 个英语声音。自动选择会挑一个本地的美式或英式声音。`
@@ -358,6 +356,9 @@ export default function Settings() {
               <p>
                 English from Scratch 是一个免费、开源的英语自学网站，写给零基础的中文母语成年人，从 A0 学到 B1。
               </p>
+              <p className="muted">
+                单词和对立词的录音是 Wikimedia Commons 上的美式英语真人录音；音素和字母音用的是语音学的 IPA 标准音样本（按钮旁标着「IPA 示范音」）。大多数文件采用 CC BY-SA 许可，作者和许可证见下方「音频来源与许可证」。没有录音的内容用设备的语音合成朗读。
+              </p>
               <ul className="settings-links">
                 <li>
                   <a className="text-link" href={REPO} target="_blank" rel="noreferrer">
@@ -372,6 +373,11 @@ export default function Settings() {
                 <li>
                   <a className="text-link" href={`${REPO}/blob/main/docs/DESIGN.md`} target="_blank" rel="noreferrer">
                     视觉风格（DESIGN）
+                  </a>
+                </li>
+                <li>
+                  <a className="text-link" href={`${REPO}/blob/main/docs/audio-credits.md`} target="_blank" rel="noreferrer">
+                    音频来源与许可证
                   </a>
                 </li>
                 <li>

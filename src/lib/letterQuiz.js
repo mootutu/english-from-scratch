@@ -2,6 +2,7 @@
 // Without recordings the learner hears the example word, so a wrong option must not be
 // a letter that also fits what they hear.
 import { letters } from '../content'
+import { hasRecording } from './audio'
 
 const byLower = Object.fromEntries(letters.map((l) => [l.lower, l]))
 
@@ -42,7 +43,10 @@ export function isFairDistractor(target, other) {
 
 /** The target plus up to two confusable letters and random fill, all fair, shuffled. */
 export function letterOptions(target, count = 4) {
-  const fair = (l) => isFairDistractor(target, l)
+  // With a recorded target, a distractor without a recording would compare an IPA sample
+  // against a TTS example word (q /kw/ and x /ks/ have no sample), so leave those out.
+  const recorded = hasRecording(target.audioSound)
+  const fair = (l) => isFairDistractor(target, l) && (!recorded || hasRecording(l.audioSound))
   const confusables = shuffle(
     (target.confusable || []).map((c) => byLower[String(c).toLowerCase()]).filter((l) => l && fair(l)),
   ).slice(0, 2)

@@ -29,6 +29,13 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms))
 const pad = (n) => String(n).padStart(2, '0')
 const wordText = (w) => w.say || w.en
 
+/**
+ * Only vowel samples are a single clean sound. The consonant IPA samples present the sound in
+ * several syllables (about 2 s, see docs/audio-credits.md), which would garble c → a → t,
+ * so consonants are highlighted silently during blending.
+ */
+const canBlendWith = (ph) => Boolean(ph) && ph.type === 'vowel' && hasRecording(ph.audio)
+
 function starsFor(score) {
   return score >= 0.9 ? 3 : score >= 0.7 ? 2 : 1
 }
@@ -359,7 +366,7 @@ function BlendStep({ lesson, onNext }) {
     [],
   )
 
-  const anyPhonemeRecording = word.segments.some((s) => hasRecording(phonemesById[s.phonemeId]?.audio))
+  const anyPhonemeRecording = word.segments.some((s) => canBlendWith(phonemesById[s.phonemeId]))
 
   /** Stop a running blend sequence (e.g. the learner taps 整词 while it plays). */
   function cancelBlend() {
@@ -380,7 +387,7 @@ function BlendStep({ lesson, onNext }) {
       const ph = phonemesById[word.segments[i].phonemeId]
       const t0 = Date.now()
       // Isolated sounds only from recordings; TTS cannot say them, so otherwise just highlight.
-      if (hasRecording(ph?.audio)) await playAudio({ audio: ph.audio })
+      if (canBlendWith(ph)) await playAudio({ audio: ph.audio })
       const rest = SEGMENT_MS - (Date.now() - t0)
       if (rest > 0) await wait(rest)
     }

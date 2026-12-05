@@ -1,0 +1,238 @@
+// Download MP3 transcodes of Wikimedia Commons recordings for the content's audio paths,
+// then regenerate content/audio-manifest.json, content/audio-credits.json and docs/audio-credits.md.
+//   node scripts/fetch-commons-audio.mjs            # fetch missing files
+//   node scripts/fetch-commons-audio.mjs --refresh  # re-download everything
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+
+const ROOT = new URL('..', import.meta.url).pathname
+const C = join(ROOT, 'content')
+const AUDIO = join(ROOT, 'public', 'audio')
+const UA = 'english-from-scratch-audio-fetch/1.0 (https://github.com/mootutu/english-from-scratch)'
+const refresh = process.argv.includes('--refresh')
+
+const json = (p) => JSON.parse(readFileSync(join(C, p), 'utf8'))
+const sources = json('audio-sources.json')
+const letters = json('letters.json')
+const phonemes = json('phonemes.json')
+const pairs = json('pairs.json')
+const lessons = readdirSync(join(C, 'phonics')).filter((f) => f.endsWith('.json')).map((f) => json(`phonics/${f}`))
+
+/** target audio path → { title, kind } */
+const targets = new Map()
+const wordTitle = (en) => sources.wordOverrides[en] || `File:En-us-${en}.ogg`
+
+for (const lesson of lessons) for (const w of lesson.words) if (w.audio) targets.set(w.audio, { title: wordTitle(w.en), kind: 'word' })
+for (const p of pairs) for (const side of [p.a, p.b]) if (side.audio) targets.set(side.audio, { title: wordTitle(side.en), kind: 'word' })
+for (const ph of phonemes) {
+  const title = sources.phonemes[ph.id]
+  if (title && ph.audio) targets.set(ph.audio, { title, kind: 'ipa-sample' })
+}
+for (const l of letters) {
+  const ph = phonemes.find((p) => p.id === l.soundPhonemeId)
+  const title = ph && sources.phonemes[ph.id]
+  if (title && l.audioSound) targets.set(l.audioSound, { title, kind: 'ipa-sample' })
+}
+
+async function api(params) {
+  const url = 'https://commons.wikimedia.org/w/api.php?' + new URLSearchParams({ ...params, action: 'query', format: 'json' })
+  const res = await fetch(url, { headers: { 'User-Agent': UA } })
+  if (!res.ok) throw new Error(`API ${res.status}`)
+  return res.json()
+}
+
+const stripHtml = (s = '') => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
+
+/** Turn Commons boilerplate in the Artist field into a plain name. */
+function normalizeArtist(raw) {
+  const s = stripHtml(raw)
+  let m = s.match(/^No machine-readable author provided\.\s*(.+?) assumed/)
+  if (m) return m[1]
+  m = s.match(/^The original uploader was (.+?) at (.+?Wikipedia)/)
+  if (m) return `${m[1]} (${m[2]})`
+  return s
+}
+
+/** Author from the file page's wikitext, e.g. "Recorded by [[user:karmosin|Peter Isotalo]]". */
+async function authorFromWikitext(title) {
+  const data = await api({ titles: title, prop: 'revisions', rvprop: 'content', rvslots: 'main' })
+  const page = Object.values(data.query.pages)[0]
+  const text = page?.revisions?.[0]?.slots?.main?.['*'] || ''
+  const link = (x) => x.replace(/\[\[(?:[^|\]]*\|)?([^\]]+)\]\]/g, '$1').replace(/\{\{[^}]*\}\}/g, '').trim()
+  const recorded = text.match(/Recorded by\s+([^\n.]+)/i)
+  if (recorded) return link(recorded[1])
+  const author = text.match(/\|\s*[Aa]uthor\s*=\s*([^\n]+)/)
+  if (author && link(author[1])) return link(author[1])
+  return null
+}
+
+const NEEDS_ATTRIBUTION = (license) => /\bCC BY\b/i.test(license || '')
+const prevCredits = existsSync(join(C, 'audio-credits.json')) ? JSON.parse(readFileSync(join(C, 'audio-credits.json'), 'utf8')) : []
+const prevByPath = Object.fromEntries(prevCredits.map((c) => [c.path, c]))
+
+const titles = [...new Set([...targets.values()].map((t) => t.title))]
+const meta = new Map()
+for (let i = 0; i < titles.length; i += 40) {
+  const batch = titles.slice(i, i + 40)
+  const data = await api({
+    titles: batch.join('|'),
+    prop: 'videoinfo',
+    viprop: 'derivatives|url|extmetadata',
+    viextmetadatafilter: 'Artist|LicenseShortName|LicenseUrl',
+    redirects: 1,
+  })
+  const norm = Object.fromEntries((data.query.normalized || []).map((n) => [n.to, n.from]))
+  const redir = Object.fromEntries((data.query.redirects || []).map((r) => [r.to, norm[r.from] || r.from]))
+  for (const page of Object.values(data.query.pages)) {
+    const key = redir[page.title] || norm[page.title] || page.title
+    if (page.missing !== undefined || !page.videoinfo) {
+      meta.set(key, null)
+      continue
+    }
+    const vi = page.videoinfo[0]
+    const mp3 = (vi.derivatives || []).find((d) => d.type === 'audio/mpeg')
+    const md = vi.extmetadata || {}
+    meta.set(key, {
+      mp3: mp3?.src || null,
+      page: vi.descriptionurl,
+      artist: (sources.authors || {})[key] || normalizeArtist(md.Artist?.value) || null,
+      license: md.LicenseShortName?.value || 'unknown',
+      licenseUrl: md.LicenseUrl?.value || null,
+    })
+  }
+}
+
+// Fill in authors that extmetadata leaves out (e.g. the IPA samples by Peter Isotalo).
+for (const [title, m] of meta) {
+  if (m && !m.artist) {
+    m.artist = await authorFromWikitext(title)
+    if (!m.artist && !NEEDS_ATTRIBUTION(m.license)) m.artist = 'unknown'
+  }
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+
+/** GET with Wikimedia-friendly pacing: back off on 429/503, honouring Retry-After. */
+async function fetchPolitely(url, attempts = 6) {
+  let wait = 5000
+  for (let i = 0; ; i += 1) {
+    let res
+    try {
+      res = await fetch(url, { headers: { 'User-Agent': UA } })
+    } catch (err) {
+      // Network hiccup (DNS, reset): retry like a 503, then report as missing.
+      if (i >= attempts - 1) return { ok: false, status: `network: ${err.cause?.code || err.message}` }
+      console.log(`  network error (${err.cause?.code || err.message}), waiting ${Math.round(wait / 1000)}s`)
+      await sleep(wait)
+      wait = Math.min(wait * 2, 120000)
+      continue
+    }
+    if ((res.status !== 429 && res.status !== 503) || i >= attempts - 1) return res
+    const retryAfter = Number(res.headers.get('retry-after'))
+    const ms = Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter * 1000 : wait
+    console.log(`  ${res.status}, waiting ${Math.round(ms / 1000)}s`)
+    await sleep(ms)
+    wait = Math.min(wait * 2, 120000)
+  }
+}
+const downloaded = new Map() // title → local file already fetched this run
+const credits = []
+const missing = []
+
+/** Keep the previous credit for a file we still ship but could not refresh this run. */
+function keepPrevious(path, title, reason) {
+  const prev = prevByPath[path]
+  if (prev && prev.title === title && existsSync(join(AUDIO, path))) {
+    console.log(`  kept previous credit for ${path} (${reason})`)
+    credits.push(prev)
+    return
+  }
+  missing.push({ path, title, reason })
+}
+
+for (const [path, { title, kind }] of [...targets].sort()) {
+  const m = meta.get(title)
+  if (!m || !m.mp3) {
+    keepPrevious(path, title, m ? 'no mp3 transcode' : 'not on Commons')
+    continue
+  }
+  const dest = join(AUDIO, path)
+  mkdirSync(dirname(dest), { recursive: true })
+  // Re-download when the configured source changed since the file was fetched.
+  const sourceChanged = prevByPath[path] && prevByPath[path].title !== title
+  if (refresh || sourceChanged || !existsSync(dest)) {
+    if (downloaded.has(title)) {
+      copyFileSync(downloaded.get(title), dest)
+    } else {
+      const res = await fetchPolitely(m.mp3)
+      if (!res.ok) {
+        keepPrevious(path, title, `download ${res.status}`)
+        continue
+      }
+      writeFileSync(dest, Buffer.from(await res.arrayBuffer()))
+      await sleep(1500)
+    }
+  }
+  downloaded.set(title, dest)
+  credits.push({ path, kind, title, ...m })
+}
+
+// Every file we ship needs a credit; the manifest lists what is actually on disk.
+function walk(dir, base = '') {
+  if (!existsSync(dir)) return []
+  return readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? walk(join(dir, e.name), `${base}${e.name}/`) : [`${base}${e.name}`],
+  )
+}
+const onDisk = walk(AUDIO).filter((f) => /\.(mp3|m4a|ogg|wav)$/i.test(f)).sort()
+const credited = new Set(credits.map((c) => c.path))
+const uncredited = onDisk.filter((f) => !credited.has(f))
+const noAuthor = credits.filter((c) => NEEDS_ATTRIBUTION(c.license) && (!c.artist || c.artist === 'unknown'))
+if (uncredited.length || noAuthor.length) {
+  for (const f of uncredited) console.error(`  no credit for public/audio/${f} — add its source or delete it`)
+  for (const c of noAuthor) console.error(`  ${c.title} (${c.license}) has no author — add it to "authors" in content/audio-sources.json`)
+  console.error('Not writing manifest/credits: every shipped file needs an attribution.')
+  process.exit(1)
+}
+
+const files = onDisk
+writeFileSync(join(C, 'audio-manifest.json'), JSON.stringify({ files }, null, 2) + '\n')
+writeFileSync(
+  join(C, 'audio-credits.json'),
+  JSON.stringify(credits.map(({ path, kind, title, page, artist, license, licenseUrl }) => ({ path, kind, title, page, artist, license, licenseUrl })), null, 2) + '\n',
+)
+
+const byLicense = credits.reduce((acc, c) => ((acc[c.license] = (acc[c.license] || 0) + 1), acc), {})
+const row = (c) => `| \`${c.path}\` | [${c.title.replace(/^File:/, '')}](${c.page}) | ${c.artist.replace(/\|/g, '/')} | ${c.licenseUrl ? `[${c.license}](${c.licenseUrl})` : c.license} |`
+const md = `# 音频来源
+
+本站的录音来自 [Wikimedia Commons](https://commons.wikimedia.org/)，使用 Commons 提供的 MP3 转码版本，未做其他修改。各文件的作者和许可证见下表；CC BY-SA 许可的文件以同样的许可证再分发。
+
+本文件由 \`npm run fetch:audio\`（scripts/fetch-commons-audio.mjs）根据 \`content/audio-sources.json\` 自动生成，请不要手工修改。
+
+- 共 ${credits.length} 个文件：${Object.entries(byLicense).map(([k, v]) => `${k} ${v} 个`).join('，')}
+- **单词与对立词**：美式英语真人录音（Commons 上的 \`En-us-*\` 系列；fan、black、fool 用的是 Lingua Libre 的录音，文件信息里没有注明说话人的口音）。
+- **音素和字母音**：语音学的 IPA 标准音样本，用来示范单个音怎么发；不是美式英语母语者的录音，元音和美式实际发音略有差别。辅音样本约 2 秒，把这个辅音放在几个音节里示范，所以拼读步骤只播放元音样本，辅音只做高亮。双元音和 /kw/、/ks/ 还没有样本，继续用例词代读。
+- **字母名、语块、慢速拼读**：还没有录音，使用设备的语音合成（TTS）。
+
+## 还缺的录音
+
+${missing.length ? missing.map((m) => `- \`${m.path}\` ← ${m.title}（${m.reason}）`).join('\n') : '无'}
+
+## 单词与对立词
+
+| 文件 | 来源 | 作者 | 许可证 |
+|---|---|---|---|
+${credits.filter((c) => c.kind === 'word').map(row).join('\n')}
+
+## IPA 标准音样本（音素、字母音）
+
+| 文件 | 来源 | 作者 | 许可证 |
+|---|---|---|---|
+${credits.filter((c) => c.kind === 'ipa-sample').map(row).join('\n')}
+`
+writeFileSync(join(ROOT, 'docs', 'audio-credits.md'), md)
+
+console.log(`${credits.length} files ready, ${missing.length} missing.`)
+console.log(byLicense)
+for (const m of missing) console.log('  missing', m.path, '←', m.title, `(${m.reason})`)

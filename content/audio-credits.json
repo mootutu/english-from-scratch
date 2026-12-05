@@ -1,0 +1,1568 @@
+[
+  {
+    "path": "letters/sound/a.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Near-open front unrounded vowel.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Near-open_front_unrounded_vowel.ogg",
+    "artist": "Denelson83",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "letters/sound/b.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Voiced bilabial plosive.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Voiced_bilabial_plosive.ogg",
+    "artist": "Peter Isotalo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "letters/sound/c.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Voiceless velar plosive.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Voiceless_velar_plosive.ogg",
+    "artist": "Peter Isotalo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "letters/sound/d.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Voiced alveolar plosive.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Voiced_alveolar_plosive.ogg",
+    "artist": "Peter Isotalo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "letters/sound/e.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Open-mid front unrounded vowel.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Open-mid_front_unrounded_vowel.ogg",
+    "artist": "Denelson83",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "letters/sound/f.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Voiceless labiodental fricative.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Voiceless_labiodental_fricative.ogg",
+    "artist": "Peter Isotalo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "letters/sound/g.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Voiced velar plosive.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Voiced_velar_plosive.ogg",
+    "artist": "Peter Isotalo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "letters/sound/h.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Voiceless glottal fricative.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Voiceless_glottal_fricative.ogg",
+    "artist": "Peter Isotalo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "letters/sound/i.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Near-close near-front unrounded vowel.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Near-close_near-front_unrounded_vowel.ogg",
+    "artist": "Denelson83",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "letters/sound/j.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Voiced palato-alveolar affricate.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Voiced_palato-alveolar_affricate.ogg",
+    "artist": "Octane (English Wikipedia)",
+    "license": "Public domain",
+    "licenseUrl": null
+  },
+  {
+    "path": "letters/sound/k.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Voiceless velar plosive.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Voiceless_velar_plosive.ogg",
+    "artist": "Peter Isotalo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "letters/sound/l.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Alveolar lateral approximant.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Alveolar_lateral_approximant.ogg",
+    "artist": "Peter Isotalo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "letters/sound/m.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Bilabial nasal.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bilabial_nasal.ogg",
+    "artist": "Peter Isotalo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "letters/sound/n.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Alveolar nasal.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Alveolar_nasal.ogg",
+    "artist": "Peter Isotalo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "letters/sound/o.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Open back unrounded vowel.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Open_back_unrounded_vowel.ogg",
+    "artist": "Denelson83",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "letters/sound/p.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Voiceless bilabial plosive.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Voiceless_bilabial_plosive.ogg",
+    "artist": "Peter Isotalo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "letters/sound/r.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Alveolar approximant.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Alveolar_approximant.ogg",
+    "artist": "Erutuon",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "letters/sound/s.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Voiceless alveolar sibilant.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Voiceless_alveolar_sibilant.ogg",
+    "artist": "Peter Isotalo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "letters/sound/t.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Voiceless alveolar plosive.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Voiceless_alveolar_plosive.ogg",
+    "artist": "Peter Isotalo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "letters/sound/u.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Open-mid back unrounded vowel.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Open-mid_back_unrounded_vowel.ogg",
+    "artist": "Denelson83",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "letters/sound/v.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Voiced labiodental fricative.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Voiced_labiodental_fricative.ogg",
+    "artist": "Peter Isotalo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "letters/sound/w.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Voiced labio-velar approximant.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Voiced_labio-velar_approximant.ogg",
+    "artist": "Peter Isotalo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "letters/sound/y.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Palatal approximant.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Palatal_approximant.ogg",
+    "artist": "Peter Isotalo (User:Karmosin)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "letters/sound/z.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Voiced alveolar sibilant.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Voiced_alveolar_sibilant.ogg",
+    "artist": "Peter Isotalo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "pairs/bad.mp3",
+    "kind": "word",
+    "title": "File:En-us-bad.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-bad.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "pairs/bed.mp3",
+    "kind": "word",
+    "title": "File:En-us-bed.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-bed.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "pairs/cap.mp3",
+    "kind": "word",
+    "title": "File:En-us-cap.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-cap.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "pairs/cup.mp3",
+    "kind": "word",
+    "title": "File:En-us-cup.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-cup.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "pairs/day.mp3",
+    "kind": "word",
+    "title": "File:En-us-day.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-day.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "pairs/fool.mp3",
+    "kind": "word",
+    "title": "File:LL-Q1860 (eng)-Grendelkhan-fool.wav",
+    "page": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-fool.wav",
+    "artist": "Speaker: Grendelkhan Recorder: Grendelkhan",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+    "path": "pairs/free.mp3",
+    "kind": "word",
+    "title": "File:En-us-free.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-free.ogg",
+    "artist": "Dvortygirl, 13 August 2005",
+    "license": "Public domain",
+    "licenseUrl": null
+  },
+  {
+    "path": "pairs/full.mp3",
+    "kind": "word",
+    "title": "File:En-us-full.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-full.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "pairs/light.mp3",
+    "kind": "word",
+    "title": "File:En-us-light.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-light.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "pairs/man.mp3",
+    "kind": "word",
+    "title": "File:En-us-man.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-man.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "pairs/men.mp3",
+    "kind": "word",
+    "title": "File:En-us-men.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-men.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "pairs/night.mp3",
+    "kind": "word",
+    "title": "File:En-us-night.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-night.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "pairs/right.mp3",
+    "kind": "word",
+    "title": "File:En-us-right.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-right.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "pairs/sheep.mp3",
+    "kind": "word",
+    "title": "File:En-us-sheep.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-sheep.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "pairs/ship.mp3",
+    "kind": "word",
+    "title": "File:En-us-ship.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-ship.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "pairs/sink.mp3",
+    "kind": "word",
+    "title": "File:En-us-sink.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-sink.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "pairs/they.mp3",
+    "kind": "word",
+    "title": "File:En-us-they.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-they.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "pairs/think.mp3",
+    "kind": "word",
+    "title": "File:En-us-think.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-think.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "pairs/three.mp3",
+    "kind": "word",
+    "title": "File:En-us-three.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-three.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "pairs/vest.mp3",
+    "kind": "word",
+    "title": "File:En-us-vest.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-vest.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "pairs/west.mp3",
+    "kind": "word",
+    "title": "File:En-us-west.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-west.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "phonemes/ae.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Near-open front unrounded vowel.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Near-open_front_unrounded_vowel.ogg",
+    "artist": "Denelson83",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "phonemes/b.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Voiced bilabial plosive.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Voiced_bilabial_plosive.ogg",
+    "artist": "Peter Isotalo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "phonemes/ch.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Voiceless palato-alveolar affricate.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Voiceless_palato-alveolar_affricate.ogg",
+    "artist": "Peter Isotalo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "path": "phonemes/d.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Voiced alveolar plosive.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Voiced_alveolar_plosive.ogg",
+    "artist": "Peter Isotalo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "phonemes/dh.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Voiced dental fricative.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Voiced_dental_fricative.ogg",
+    "artist": "Peter Isotalo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "phonemes/dzh.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Voiced palato-alveolar affricate.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Voiced_palato-alveolar_affricate.ogg",
+    "artist": "Octane (English Wikipedia)",
+    "license": "Public domain",
+    "licenseUrl": null
+  },
+  {
+    "path": "phonemes/e.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Open-mid front unrounded vowel.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Open-mid_front_unrounded_vowel.ogg",
+    "artist": "Denelson83",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "phonemes/ee.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Close front unrounded vowel.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Close_front_unrounded_vowel.ogg",
+    "artist": "Denelson83",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "phonemes/f.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Voiceless labiodental fricative.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Voiceless_labiodental_fricative.ogg",
+    "artist": "Peter Isotalo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "phonemes/g.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Voiced velar plosive.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Voiced_velar_plosive.ogg",
+    "artist": "Peter Isotalo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "phonemes/h.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Voiceless glottal fricative.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Voiceless_glottal_fricative.ogg",
+    "artist": "Peter Isotalo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "phonemes/i.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Near-close near-front unrounded vowel.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Near-close_near-front_unrounded_vowel.ogg",
+    "artist": "Denelson83",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "phonemes/j.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Palatal approximant.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Palatal_approximant.ogg",
+    "artist": "Peter Isotalo (User:Karmosin)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "phonemes/k.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Voiceless velar plosive.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Voiceless_velar_plosive.ogg",
+    "artist": "Peter Isotalo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "phonemes/l.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Alveolar lateral approximant.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Alveolar_lateral_approximant.ogg",
+    "artist": "Peter Isotalo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "phonemes/m.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Bilabial nasal.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bilabial_nasal.ogg",
+    "artist": "Peter Isotalo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "phonemes/n.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Alveolar nasal.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Alveolar_nasal.ogg",
+    "artist": "Peter Isotalo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "phonemes/ng.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Velar nasal.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Velar_nasal.ogg",
+    "artist": "Peter Isotalo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "phonemes/o.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Open back unrounded vowel.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Open_back_unrounded_vowel.ogg",
+    "artist": "Denelson83",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "phonemes/p.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Voiceless bilabial plosive.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Voiceless_bilabial_plosive.ogg",
+    "artist": "Peter Isotalo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "phonemes/r.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Alveolar approximant.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Alveolar_approximant.ogg",
+    "artist": "Erutuon",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "phonemes/s.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Voiceless alveolar sibilant.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Voiceless_alveolar_sibilant.ogg",
+    "artist": "Peter Isotalo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "phonemes/schwa.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Mid-central vowel.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mid-central_vowel.ogg",
+    "artist": "Denelson83",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "phonemes/sh.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Voiceless palato-alveolar sibilant.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Voiceless_palato-alveolar_sibilant.ogg",
+    "artist": "Peter Isotalo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "phonemes/t.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Voiceless alveolar plosive.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Voiceless_alveolar_plosive.ogg",
+    "artist": "Peter Isotalo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "phonemes/th.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Voiceless dental fricative.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Voiceless_dental_fricative.ogg",
+    "artist": "Peter Isotalo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "phonemes/u.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Open-mid back unrounded vowel.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Open-mid_back_unrounded_vowel.ogg",
+    "artist": "Denelson83",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "phonemes/v.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Voiced labiodental fricative.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Voiced_labiodental_fricative.ogg",
+    "artist": "Peter Isotalo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "phonemes/w.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Voiced labio-velar approximant.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Voiced_labio-velar_approximant.ogg",
+    "artist": "Peter Isotalo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "phonemes/z.mp3",
+    "kind": "ipa-sample",
+    "title": "File:Voiced alveolar sibilant.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Voiced_alveolar_sibilant.ogg",
+    "artist": "Peter Isotalo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/back.mp3",
+    "kind": "word",
+    "title": "File:En-us-back.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-back.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/bag.mp3",
+    "kind": "word",
+    "title": "File:En-us-bag.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-bag.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/bath.mp3",
+    "kind": "word",
+    "title": "File:En-us-bath.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-bath.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/bed.mp3",
+    "kind": "word",
+    "title": "File:En-us-bed.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-bed.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/bell.mp3",
+    "kind": "word",
+    "title": "File:En-us-bell.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-bell.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/best.mp3",
+    "kind": "word",
+    "title": "File:En-us-best.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-best.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/big.mp3",
+    "kind": "word",
+    "title": "File:En-us-big.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-big.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/black.mp3",
+    "kind": "word",
+    "title": "File:LL-Q1860 (eng)-Grendelkhan-black.wav",
+    "page": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-black.wav",
+    "artist": "Speaker: Grendelkhan Recorder: Grendelkhan",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+    "path": "words/block.mp3",
+    "kind": "word",
+    "title": "File:En-us-block.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-block.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/box.mp3",
+    "kind": "word",
+    "title": "File:En-us-box.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-box.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/bug.mp3",
+    "kind": "word",
+    "title": "File:En-us-bug.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-bug.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/bus.mp3",
+    "kind": "word",
+    "title": "File:En-us-bus.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-bus.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/cap.mp3",
+    "kind": "word",
+    "title": "File:En-us-cap.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-cap.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/cat.mp3",
+    "kind": "word",
+    "title": "File:En-us-cat.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-cat.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/chin.mp3",
+    "kind": "word",
+    "title": "File:En-us-chin.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-chin.ogg",
+    "artist": "unknown",
+    "license": "Public domain",
+    "licenseUrl": null
+  },
+  {
+    "path": "words/chip.mp3",
+    "kind": "word",
+    "title": "File:En-us-chip.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-chip.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/chop.mp3",
+    "kind": "word",
+    "title": "File:En-us-chop.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-chop.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/cup.mp3",
+    "kind": "word",
+    "title": "File:En-us-cup.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-cup.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/dig.mp3",
+    "kind": "word",
+    "title": "File:En-us-dig.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-dig.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/dish.mp3",
+    "kind": "word",
+    "title": "File:En-us-dish.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-dish.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/dog.mp3",
+    "kind": "word",
+    "title": "File:En-us-dog.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-dog.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/dolphin.mp3",
+    "kind": "word",
+    "title": "File:En-us-dolphin.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-dolphin.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/duck.mp3",
+    "kind": "word",
+    "title": "File:En-us-duck.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-duck.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/end.mp3",
+    "kind": "word",
+    "title": "File:En-us-end.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-end.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/fan.mp3",
+    "kind": "word",
+    "title": "File:LL-Q1860 (eng)-Grendelkhan-fan.wav",
+    "page": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-fan.wav",
+    "artist": "Speaker: Grendelkhan Recorder: Grendelkhan",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+    "path": "words/fish.mp3",
+    "kind": "word",
+    "title": "File:En-us-fish.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-fish.ogg",
+    "artist": "Dvortygirl, 13 August 2005",
+    "license": "Public domain",
+    "licenseUrl": null
+  },
+  {
+    "path": "words/fox.mp3",
+    "kind": "word",
+    "title": "File:En-us-fox.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-fox.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/fun.mp3",
+    "kind": "word",
+    "title": "File:En-us-fun.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-fun.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/hand.mp3",
+    "kind": "word",
+    "title": "File:En-us-hand.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-hand.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/hat.mp3",
+    "kind": "word",
+    "title": "File:En-us-hat.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-hat.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/hen.mp3",
+    "kind": "word",
+    "title": "File:En-us-hen.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-hen.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/hill.mp3",
+    "kind": "word",
+    "title": "File:En-us-hill.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-hill.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/hit.mp3",
+    "kind": "word",
+    "title": "File:En-us-hit.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-hit.ogg",
+    "artist": "unknown",
+    "license": "Public domain",
+    "licenseUrl": null
+  },
+  {
+    "path": "words/hop.mp3",
+    "kind": "word",
+    "title": "File:En-us-hop.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-hop.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/hot.mp3",
+    "kind": "word",
+    "title": "File:En-us-hot.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-hot.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/hug.mp3",
+    "kind": "word",
+    "title": "File:En-us-hug.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-hug.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/job.mp3",
+    "kind": "word",
+    "title": "File:En-us-job.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-job.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/just.mp3",
+    "kind": "word",
+    "title": "File:En-us-just.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-just.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/kid.mp3",
+    "kind": "word",
+    "title": "File:En-us-kid.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-kid.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/leg.mp3",
+    "kind": "word",
+    "title": "File:En-us-leg.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-leg.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/lip.mp3",
+    "kind": "word",
+    "title": "File:En-us-lip.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-lip.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/list.mp3",
+    "kind": "word",
+    "title": "File:En-us-list.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-list.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/long.mp3",
+    "kind": "word",
+    "title": "File:En-us-long.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-long.ogg",
+    "artist": "unknown",
+    "license": "Public domain",
+    "licenseUrl": null
+  },
+  {
+    "path": "words/man.mp3",
+    "kind": "word",
+    "title": "File:En-us-man.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-man.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/map.mp3",
+    "kind": "word",
+    "title": "File:En-us-map.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-map.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/mat.mp3",
+    "kind": "word",
+    "title": "File:En-us-mat.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-mat.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/math.mp3",
+    "kind": "word",
+    "title": "File:En-us-math.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-math.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/mess.mp3",
+    "kind": "word",
+    "title": "File:En-us-mess.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-mess.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/miss.mp3",
+    "kind": "word",
+    "title": "File:En-us-miss.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-miss.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/mop.mp3",
+    "kind": "word",
+    "title": "File:En-us-mop.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-mop.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/moth.mp3",
+    "kind": "word",
+    "title": "File:En-us-moth.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-moth.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/mud.mp3",
+    "kind": "word",
+    "title": "File:En-us-mud.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-mud.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/mug.mp3",
+    "kind": "word",
+    "title": "File:En-us-mug.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-mug.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/neck.mp3",
+    "kind": "word",
+    "title": "File:En-us-neck.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-neck.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/nest.mp3",
+    "kind": "word",
+    "title": "File:En-us-nest.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-nest.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/net.mp3",
+    "kind": "word",
+    "title": "File:En-us-net.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-net.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/not.mp3",
+    "kind": "word",
+    "title": "File:En-us-not.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-not.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/nut.mp3",
+    "kind": "word",
+    "title": "File:En-us-nut.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-nut.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/off.mp3",
+    "kind": "word",
+    "title": "File:En-us-off.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-off.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/pan.mp3",
+    "kind": "word",
+    "title": "File:En-us-pan.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-pan.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/pen.mp3",
+    "kind": "word",
+    "title": "File:En-us-pen.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-pen.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/pig.mp3",
+    "kind": "word",
+    "title": "File:En-us-pig.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-pig.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/pin.mp3",
+    "kind": "word",
+    "title": "File:En-us-pin.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-pin.ogg",
+    "artist": "unknown",
+    "license": "Public domain",
+    "licenseUrl": null
+  },
+  {
+    "path": "words/pond.mp3",
+    "kind": "word",
+    "title": "File:En-us-pond.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-pond.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/quick.mp3",
+    "kind": "word",
+    "title": "File:En-us-quick.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-quick.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/quiz.mp3",
+    "kind": "word",
+    "title": "File:En-us-quiz.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-quiz.ogg",
+    "artist": "Sylvanmoon",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "path": "words/red.mp3",
+    "kind": "word",
+    "title": "File:En-us-red.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-red.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/rich.mp3",
+    "kind": "word",
+    "title": "File:En-us-rich.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-rich.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/sand.mp3",
+    "kind": "word",
+    "title": "File:En-us-sand.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-sand.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/ship.mp3",
+    "kind": "word",
+    "title": "File:En-us-ship.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-ship.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/shop.mp3",
+    "kind": "word",
+    "title": "File:En-us-shop.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-shop.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/sing.mp3",
+    "kind": "word",
+    "title": "File:En-us-sing.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-sing.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/sit.mp3",
+    "kind": "word",
+    "title": "File:En-us-sit.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-sit.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/six.mp3",
+    "kind": "word",
+    "title": "File:En-us-six.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-six.ogg",
+    "artist": "TheDaveRoss",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/sock.mp3",
+    "kind": "word",
+    "title": "File:En-us-sock.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-sock.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/spell.mp3",
+    "kind": "word",
+    "title": "File:En-us-spell.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-spell.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/spin.mp3",
+    "kind": "word",
+    "title": "File:En-us-spin.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-spin.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/stand.mp3",
+    "kind": "word",
+    "title": "File:En-us-stand.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-stand.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/step.mp3",
+    "kind": "word",
+    "title": "File:En-us-step.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-step.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/stop.mp3",
+    "kind": "word",
+    "title": "File:En-us-stop.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-stop.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/sun.mp3",
+    "kind": "word",
+    "title": "File:En-us-sun.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-Sun.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/ten.mp3",
+    "kind": "word",
+    "title": "File:En-us-ten.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-ten.ogg",
+    "artist": "TheDaveRoss",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/that.mp3",
+    "kind": "word",
+    "title": "File:En-us-that.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-that.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/them.mp3",
+    "kind": "word",
+    "title": "File:En-us-them.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-them.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/then.mp3",
+    "kind": "word",
+    "title": "File:En-us-then.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-then.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/thin.mp3",
+    "kind": "word",
+    "title": "File:En-us-thin.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-thin.ogg",
+    "artist": "unknown",
+    "license": "Public domain",
+    "licenseUrl": null
+  },
+  {
+    "path": "words/thing.mp3",
+    "kind": "word",
+    "title": "File:En-us-thing.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-thing.ogg",
+    "artist": "unknown",
+    "license": "Public domain",
+    "licenseUrl": null
+  },
+  {
+    "path": "words/think.mp3",
+    "kind": "word",
+    "title": "File:En-us-think.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-think.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/this.mp3",
+    "kind": "word",
+    "title": "File:En-us-this.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-this.ogg",
+    "artist": "unknown",
+    "license": "Public domain",
+    "licenseUrl": null
+  },
+  {
+    "path": "words/top.mp3",
+    "kind": "word",
+    "title": "File:En-us-top.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-top.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/trip.mp3",
+    "kind": "word",
+    "title": "File:En-us-trip.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-trip.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/truck.mp3",
+    "kind": "word",
+    "title": "File:En-us-truck.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-truck.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/van.mp3",
+    "kind": "word",
+    "title": "File:En-us-van.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-van.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/web.mp3",
+    "kind": "word",
+    "title": "File:En-us-web.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-web.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/wet.mp3",
+    "kind": "word",
+    "title": "File:En-us-wet.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-wet.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/when.mp3",
+    "kind": "word",
+    "title": "File:En-us-when.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-when.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/which.mp3",
+    "kind": "word",
+    "title": "File:En-us-which.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-which.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/yes.mp3",
+    "kind": "word",
+    "title": "File:En-us-yes.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-yes.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/zip.mp3",
+    "kind": "word",
+    "title": "File:En-us-zip.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-zip.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  }
+]

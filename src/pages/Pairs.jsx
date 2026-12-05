@@ -169,9 +169,11 @@ export default function Pairs() {
                 </button>
               </div>
             )}
-            <div className="notice pairs-notice">
-              <p>目前没有真人录音时用设备的语音合成朗读，个别设备可能读不出细微差别。</p>
-            </div>
+            {!allRecorded && (
+              <div className="notice pairs-notice">
+                <p>部分词还没有真人录音，会用设备的语音合成朗读，个别设备可能读不出细微差别。</p>
+              </div>
+            )}
           </div>
         )}
 

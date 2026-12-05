@@ -16,7 +16,7 @@ import './Alphabet.css'
 
 const byLower = Object.fromEntries(letters.map((l) => [l.lower, l]))
 const keyPhonemes = phonemes.filter((p) => p.key)
-const allSoundsRecorded = letters.every((l) => hasRecording(l.audioSound))
+const anySoundRecorded = letters.some((l) => hasRecording(l.audioSound))
 
 export default function Alphabet() {
   const [openId, setOpenId] = useState(null)
@@ -149,7 +149,7 @@ export default function Alphabet() {
                     audio={p.audio}
                     text={p.example}
                     fallbackNote="例词代读"
-                    ariaLabel={`播放 ${p.ipa}（例词 ${p.example}）`}
+                    ariaLabel={hasRecording(p.audio) ? `播放 ${p.ipa}（IPA 示范音）` : `播放 ${p.ipa}（例词 ${p.example}）`}
                   />
                 </div>
                 <p className="alphabet-phoneme__eg">
@@ -383,8 +383,9 @@ function LetterSheet({ letter, prev, next, onGo, onClose }) {
 }
 
 /** Pick a target letter and 3 distractors that cannot also fit what is heard (see lib/letterQuiz). */
-function makeQuestion(prevId) {
-  const pool = letters.filter((l) => l.id !== prevId)
+function makeQuestion(prevId, recordedOnly = false) {
+  // Without an English voice only letters with a recording can be asked.
+  const pool = letters.filter((l) => l.id !== prevId && (!recordedOnly || hasRecording(l.audioSound)))
   const target = pool[Math.floor(Math.random() * pool.length)]
   return { target, options: letterOptions(target) }
 }
@@ -399,7 +400,8 @@ function LetterPractice() {
   const [added, setAdded] = useState(false)
   const [score, setScore] = useState({ right: 0, total: 0 })
   const optionsRef = useRef(null)
-  const silent = useCanSpeak() === false && !allSoundsRecorded
+  const noVoice = useCanSpeak() === false
+  const silent = noVoice && !anySoundRecorded
 
   // 开始练习 / 下一题 unmount when a new question starts: move focus to the options.
   const qTarget = q?.target.id
@@ -418,7 +420,7 @@ function LetterPractice() {
   }
 
   function nextQuestion() {
-    const nq = { ...makeQuestion(q?.target.id), nonce: (q?.nonce || 0) + 1 }
+    const nq = { ...makeQuestion(q?.target.id, noVoice), nonce: (q?.nonce || 0) + 1 }
     setQ(nq)
     setPicked(null)
     setAdded(false)
@@ -441,7 +443,7 @@ function LetterPractice() {
     return (
       <div className="card alphabet-practice">
         <p>
-          听一个字母音，从 4 个字母里选出它。还没有录音时，会用例词代读，听例词里这个字母发的音。
+          听一个字母音，从 4 个字母里选出它。有 IPA 示范音的字母直接播放这个音；还没有录音的，会用例词代读，听例词里这个字母发的音。
         </p>
         {silent ? (
           <NoVoiceNotice what="听音选字母" />
