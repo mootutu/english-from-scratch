@@ -1,19 +1,67 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import { s1Unlocked } from '../lib/learning'
 import { focusQuietly } from '../lib/motion'
+import { useStore } from '../lib/storage'
+import { courseTarget } from '../lib/today'
 import CapabilityNotice from './CapabilityNotice'
 import ErrorBoundary from './ErrorBoundary'
 import ThemeToggle from './ThemeToggle'
-import { IconAbc, IconBlocks, IconCards, IconChat, IconEar, IconGear, IconHome } from './Icons'
+import { IconBlocks, IconCards, IconChat, IconEar, IconGear, IconHome } from './Icons'
 
-const NAV = [
-  { to: '/', label: '今日', icon: IconHome, end: true },
-  { to: '/alphabet', label: '字母', icon: IconAbc },
-  { to: '/phonics', label: '拼读', icon: IconBlocks },
-  { to: '/pairs', label: '听辨', icon: IconEar },
-  { to: '/chunks', label: '语块', icon: IconChat },
-  { to: '/review', label: '复习', icon: IconCards },
-]
+const IconMap = (p) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={1.6}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...p}
+  >
+    <path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z" />
+    <path d="M9 4v13.5M15 6.5V20" />
+  </svg>
+)
+
+const IconBook = (p) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={1.6}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...p}
+  >
+    <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z" />
+    <path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z" />
+  </svg>
+)
+
+/** Paths that belong to the "课程" tab (its link target changes with progress). */
+const COURSE_PREFIXES = ['/phonics', '/lesson/', '/test/']
+const isCoursePath = (pathname) => COURSE_PREFIXES.some((p) => pathname === p || pathname.startsWith(p.endsWith('/') ? p : `${p}/`))
+
+/**
+ * Navigation. `tab`: shown in the mobile tab bar (keep ≤ 6). `wide`: header nav only from 1024px
+ * (760–1023px shows the core set). `course`: link target and active state computed from progress.
+ */
+function navItems(inS1, coursePath) {
+  return [
+    { to: '/', label: '今日', icon: IconHome, end: true, tab: true },
+    { to: coursePath, label: '课程', icon: IconBlocks, tab: true, course: true },
+    { to: '/map', label: '地图', icon: IconMap, tab: true },
+    { to: '/alphabet', label: '字母', wide: true },
+    { to: '/pairs', label: '听辨', icon: IconEar, tab: true },
+    // The 6th tab follows the stage: S0 survival chunks, then the S1 grammar cards.
+    { to: '/chunks', label: '语块', icon: IconChat, tab: !inS1, wide: true },
+    { to: '/grammar', label: '语法', icon: IconBook, tab: inS1, wide: true },
+    { to: '/review', label: '复习', icon: IconCards, tab: true },
+  ]
+}
 
 const SITE = 'English from Scratch'
 const TITLES = {
@@ -24,11 +72,44 @@ const TITLES = {
   '/chunks': '语块',
   '/review': '复习',
   '/settings': '设置',
+  '/map': '学习地图',
+  '/grammar': '语法速查',
+  '/sight-words': '视觉词',
+  '/sounds': '单音',
+  '/me': '我的名片',
+}
+
+const PREFIX_TITLES = [
+  ['/phonics/', '拼读课'],
+  ['/lesson/', '课程'],
+  ['/grammar/', '语法卡'],
+  ['/test/', '关卡'],
+]
+
+function pageZh(pathname) {
+  return TITLES[pathname] || PREFIX_TITLES.find(([p]) => pathname.startsWith(p))?.[1] || null
 }
 
 function pageTitle(pathname) {
-  const zh = TITLES[pathname] || (pathname.startsWith('/phonics/') ? '拼读课' : null)
+  const zh = pageZh(pathname)
   return zh ? `${zh} · ${SITE}` : SITE
+}
+
+/** NavLink, but the course item is active on every course page, whatever its current target. */
+function NavItem({ item, pathname, className, children }) {
+  if (item.course) {
+    const active = isCoursePath(pathname)
+    return (
+      <Link to={item.to} className={`${className} ${active ? 'active' : ''}`} aria-current={active ? 'page' : undefined}>
+        {children}
+      </Link>
+    )
+  }
+  return (
+    <NavLink to={item.to} end={item.end} className={className}>
+      {children}
+    </NavLink>
+  )
 }
 
 /** Hidden SVG defs shared by all illustrations (hand-drawn wobble filter). */
@@ -47,6 +128,8 @@ function SvgDefs() {
 
 export default function Layout() {
   const { pathname } = useLocation()
+  const [progress] = useStore((st) => st.progress)
+  const nav = navItems(s1Unlocked(progress), courseTarget(progress))
   const [scrolled, setScrolled] = useState(false)
   const mainRef = useRef(null)
   const firstRoute = useRef(true)
@@ -90,10 +173,15 @@ export default function Layout() {
             English from Scratch
           </Link>
           <nav className="nav" aria-label="主导航">
-            {NAV.map((n) => (
-              <NavLink key={n.to} to={n.to} end={n.end} className="nav__link">
+            {nav.map((n) => (
+              <NavItem
+                key={n.label}
+                item={n}
+                pathname={pathname}
+                className={`nav__link ${n.wide ? 'nav__link--wide' : ''}`}
+              >
                 {n.label}
-              </NavLink>
+              </NavItem>
             ))}
             <NavLink to="/settings" className="nav__link">
               设置
@@ -108,7 +196,7 @@ export default function Layout() {
         </div>
       </header>
 
-      <main className="app-main" id="main" ref={mainRef} tabIndex={-1} aria-label={TITLES[pathname] || undefined}>
+      <main className="app-main" id="main" ref={mainRef} tabIndex={-1} aria-label={pageZh(pathname) || undefined}>
         <div className="container">
           <CapabilityNotice />
         </div>
@@ -129,12 +217,14 @@ export default function Layout() {
       </footer>
 
       <nav className="tabbar" aria-label="底部导航">
-        {NAV.map((n) => (
-          <NavLink key={n.to} to={n.to} end={n.end} className="tabbar__link">
-            <n.icon />
-            <span>{n.label}</span>
-          </NavLink>
-        ))}
+        {nav
+          .filter((n) => n.tab)
+          .map((n) => (
+            <NavItem key={n.label} item={n} pathname={pathname} className="tabbar__link">
+              <n.icon />
+              <span>{n.label}</span>
+            </NavItem>
+          ))}
       </nav>
     </>
   )

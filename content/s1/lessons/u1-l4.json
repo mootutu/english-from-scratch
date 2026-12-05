@@ -1,0 +1,107 @@
+{
+  "id": "s1-u1-l4",
+  "stage": 1,
+  "unit": 1,
+  "order": 4,
+  "titleZh": "这是我的家人",
+  "titleEn": "This is my family",
+  "canDo": [
+    "我能用 This is my … 介绍家人。",
+    "我能分清 he / she 和 his / her，说出家人的名字和职业。"
+  ],
+  "dialogue": {
+    "titleZh": "看家人的照片",
+    "lines": [
+      { "speaker": "A", "name": "Lee", "en": "Look, this is my family.", "zh": "你看，这是我的家人。", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "Oh, nice. Who's this?", "zh": "哦，真好。这是谁？", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "This is my mother. She's a nurse.", "zh": "这是我妈妈。她是护士。", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "And is this your father?", "zh": "那这是你爸爸吗？", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Yes, it is. He's a driver. And this is my brother.", "zh": "是的。他是司机。这是我弟弟。", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "What's his name?", "zh": "他叫什么名字？", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "His name is Jack. And this is my sister. Her name is Lily.", "zh": "他叫 Jack。这是我妹妹，她叫 Lily。", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "Jack and Lily. You have a nice family.", "zh": "Jack 和 Lily。你的家人真好。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_this_is_my_family", "ch_whos_this", "lx_look", "lx_family", "lx_mother", "lx_father", "lx_who", "lx_parents"],
+    "B": ["ch_whats_his_name", "ch_whats_her_name", "ch_you_have_a_nice_family", "lx_brother", "lx_sister", "lx_his", "lx_her", "lx_photo"]
+  },
+  "grammarCardId": "g_pronouns_possessives",
+  "pron": {
+    "titleZh": "th 的浊音 /ð/，he 和 she 不混",
+    "pointsZh": [
+      "this, that, mother, father, brother 里的 th 都是浊音 /ð/：舌尖轻轻放在上下牙之间，声带振动。不要读成 z 或 d。",
+      "he /hiː/ 和 she /ʃiː/ 只差开头：h 是轻轻呼一口气；sh 嘴唇往前撅，像让人安静的「嘘」。",
+      "his /hɪz/ 短促，结尾是 z 的音；her /hɝː/ 舌头往后卷。说之前先想：这个人是男是女？"
+    ],
+    "examples": [
+      { "en": "This is my mother.", "ipa": "/ðɪs ɪz maɪ ˈmʌðər/" },
+      { "en": "He's my brother.", "ipa": "/hiːz maɪ ˈbrʌðər/" },
+      { "en": "She's my sister.", "ipa": "/ʃiːz maɪ ˈsɪstər/" },
+      { "en": "His name is Jack. Her name is Lily.", "ipa": null }
+    ]
+  },
+  "exercises": [
+    { "id": "s1-u1-l4-e1", "day": "A", "type": "listenPick", "itemId": "ch_whos_this", "optionIds": ["ch_whos_this", "ch_this_is_my_family", "ch_whats_your_name", "ch_where_are_you_from"], "tag": "listening" },
+    { "id": "s1-u1-l4-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "family", "right": "家人" },
+      { "left": "mother", "right": "妈妈" },
+      { "left": "father", "right": "爸爸" },
+      { "left": "parents", "right": "父母" }
+    ], "tag": "vocab" },
+    { "id": "s1-u1-l4-e3", "day": "A", "type": "choice", "prompt": "指着照片里的人，问「这是谁？」，你说：", "options": ["Who's this?", "What's this?", "Where's this?"], "answer": 0, "explainZh": "问人用 who：Who's this? 问东西才用 what。", "tag": "chunk" },
+    { "id": "s1-u1-l4-e4", "day": "A", "type": "builder", "zh": "这是我的家人。", "words": ["This", "is", "my", "family."], "extra": ["are", "he"], "explainZh": "This is my family. 用来介绍照片里的家人。", "tag": "word-order" },
+
+    { "id": "s1-u1-l4-e5", "day": "B", "type": "choice", "prompt": "This is my mother. ___ is a nurse.", "options": ["He", "She", "Her"], "answer": 1, "explainZh": "mother 是女性，做主语用 She。Her 是「她的」，后面要跟名词。", "tag": "he-she" },
+    { "id": "s1-u1-l4-e6", "day": "B", "type": "cloze", "sentence": "This is my brother. ___ name is Jack.", "answers": ["His"], "options": ["He", "His", "Her"], "explainZh": "brother 是男性，「他的名字」用 His name。", "tag": "he-she" },
+    { "id": "s1-u1-l4-e7", "day": "B", "type": "cloze", "sentence": "My sister is a student. ___ name is Lily.", "answers": ["Her"], "hintZh": "「她的」怎么说？句首大写。", "explainZh": "sister 是女性，「她的名字」用 Her name。", "tag": "he-she" },
+    { "id": "s1-u1-l4-e8", "day": "B", "type": "builder", "zh": "他叫什么名字？", "words": ["What's", "his", "name?"], "extra": ["he", "her"], "explainZh": "「他的名字」是 his name，不是 he name。", "tag": "he-she" },
+    { "id": "s1-u1-l4-e9", "day": "B", "type": "listenPick", "itemId": "lx_her", "optionIds": ["lx_her", "lx_his", "lx_she", "lx_he"], "explainZh": "her /hɝː/ 带卷舌；his /hɪz/ 短，结尾是 z 的音。", "tag": "he-she" },
+    { "id": "s1-u1-l4-e10", "day": "B", "type": "matching", "promptZh": "把「我 / 你 / 他 / 她」和「我的 / 你的 / 他的 / 她的」配成对。", "pairs": [
+      { "left": "I", "right": "my" },
+      { "left": "you", "right": "your" },
+      { "left": "he", "right": "his" },
+      { "left": "she", "right": "her" }
+    ], "tag": "he-she" },
+    { "id": "s1-u1-l4-e11", "day": "B", "type": "choice", "prompt": "「这是 Lily，她是我妹妹。」用英语说：", "options": ["This is Lily. She's my sister.", "This is Lily. He's my sister.", "This is Lily. Her my sister."], "answer": 0, "explainZh": "Lily 是女性用 she；Her my sister 少了 be 动词，而且 her 不能做主语。", "tag": "he-she" },
+
+    { "id": "s1-u1-l4-e12", "day": "C", "type": "dictation", "text": "This is my mother.", "hintZh": "四个词，注意 th 的拼写。", "tag": "dictation" },
+    { "id": "s1-u1-l4-e13", "day": "C", "type": "dictation", "text": "His name is Jack.", "hintZh": "四个词，Jack 是名字，首字母大写。", "tag": "dictation" },
+    { "id": "s1-u1-l4-e14", "day": "C", "type": "cloze", "sentence": "This is my father. ___ is a driver.", "answers": ["He"], "hintZh": "father 是男性，做主语用哪个词？", "explainZh": "说爸爸用 He：He is a driver.", "tag": "he-she" },
+    { "id": "s1-u1-l4-e15", "day": "C", "type": "choice", "prompt": "读物里，Lily 是谁？", "options": ["Lee 的妹妹", "Lee 的妈妈", "Lee 的弟弟"], "answer": 0, "explainZh": "读物里说：This is my sister. Her name is Lily.", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "My family",
+    "titleZh": "我的家人",
+    "sentences": [
+      { "en": "This is a photo of my family.", "zh": "这是我家人的照片。" },
+      { "en": "This is my mother.", "zh": "这是我妈妈。" },
+      { "en": "She is a nurse.", "zh": "她是护士。" },
+      { "en": "This is my father.", "zh": "这是我爸爸。" },
+      { "en": "He is a driver.", "zh": "他是司机。" },
+      { "en": "My parents are from Chengdu.", "zh": "我爸妈是成都人。" },
+      { "en": "This is my brother, Jack.", "zh": "这是我弟弟 Jack。" },
+      { "en": "He is ten, and he is a student.", "zh": "他十岁，是个学生。" },
+      { "en": "This is my sister.", "zh": "这是我妹妹。" },
+      { "en": "Her name is Lily.", "zh": "她叫 Lily。" },
+      { "en": "She is six.", "zh": "她六岁。" },
+      { "en": "And this is Max, a big black dog.", "zh": "这是 Max，一只大黑狗。" },
+      { "en": "My family is great.", "zh": "我的家人很棒。" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 4–5 句话介绍你的家人。可以对着一张家庭照片写。",
+    "templates": ["This is my ___.", "He's / She's a / an ___.", "His / Her name is ___.", "My parents are from ___."],
+    "checklistZh": [
+      "男性用 he / his，女性用 she / her",
+      "名字首字母大写",
+      "职业前有 a 或 an",
+      "每句都有 be 动词（is / are）"
+    ],
+    "anchors": {
+      "fail": { "en": "This is my mother. He is nurse. His name is Lin.", "noteZh": "说妈妈要用 she 和 her：She is a nurse. Her name is Lin. nurse 前面还少了 a。" },
+      "pass": { "en": "This is my mother. She's a nurse. This is my father. He's a driver.", "noteZh": "达标：he / she 分得清楚，a 也没漏。可以再加上家人的名字。" },
+      "good": { "en": "This is my family. This is my mother. She's a nurse. This is my father. He's a driver. My sister is a student. Her name is Lily.", "noteZh": "优秀：he / she / her 都用对了，信息完整，句子有变化。" }
+    }
+  }
+}

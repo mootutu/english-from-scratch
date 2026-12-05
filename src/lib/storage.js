@@ -25,7 +25,7 @@ export function defaultState() {
     srs: {},
     progress: {
       // lessons[lessonId] = { status: 'started' | 'done', stars, doneAt }
-      //   S1 lessons also keep daysDone: ['A','B','C'] (see learning.completeS1Day)
+      //   S1 lessons also keep daysDone: ['A','B','C'] and dayDoneAt: { A: iso, … } (see learning.completeS1Day)
       lessons: {},
       // tests[testId] = { attempts, best, lastScore, subs: {sectionId: 0..1}, lastAt, passedAt,
       //                   retestAt, softUnlocked, seenItemIds: [] }   (see lib/gates.js)

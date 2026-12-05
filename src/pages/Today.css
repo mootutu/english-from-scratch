@@ -114,34 +114,117 @@
   color: var(--muted);
 }
 
-/* Stage map */
+/* Install prompt slot (the card renders nothing once installed or dismissed) */
+
+.today-install {
+  margin-top: 32px;
+}
+
+.today-install:empty {
+  display: none;
+}
+
+/* Progress: compact map card + study calendar */
 
 .today-map__hint {
-  font-size: 0.82rem;
+  font-size: 0.85rem;
   text-align: right;
 }
 
-.today-stage--active {
-  border-color: var(--accent);
+.today-progress {
+  display: grid;
+  gap: 16px;
 }
 
-.today-stage__now {
-  margin-left: 10px;
-  font-family: var(--font-sans);
+@media (min-width: 860px) {
+  .today-progress {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
 }
 
-.today-stage__progress {
-  margin-bottom: 14px;
+.today-mapcard {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  color: var(--text);
+  transition: border-color 0.3s var(--ease), box-shadow 0.45s var(--ease);
 }
 
-.today-stage--locked {
-  background: transparent;
-  border-style: dashed;
+.today-mapcard:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow);
 }
 
-.today-stage--locked .topic-card__title,
-.today-stage--locked .topic-card__index {
+.today-mapcard__row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.today-mapcard__stage {
+  font-size: 0.75rem;
+  color: var(--accent-ink);
+}
+
+.today-mapcard__name {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+}
+
+.today-mapcard__meta {
+  grid-column: 1 / -1;
+  font-size: 0.85rem;
   color: var(--muted);
+}
+
+.today-mapcard__bar {
+  display: block;
+  grid-column: 1 / -1;
+  margin-top: 4px;
+}
+
+.today-mapcard__bar .progress__bar {
+  display: block;
+}
+
+.today-mapcard__row--locked .today-mapcard__stage,
+.today-mapcard__row--locked .today-mapcard__name {
+  color: var(--muted);
+}
+
+.today-mapcard__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-top: auto;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.today-mapcard__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+}
+
+.today-cal {
+  min-width: 0;
+}
+
+.today-cal__title {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .today-mapcard {
+    transition: none;
+  }
 }
 
 /* Quick links */

@@ -1,0 +1,594 @@
+/* #/test/:id — stage gate. Also .test-gate-card, used on the phonics list. */
+
+.test-hero__status {
+  margin: 4px 0 18px;
+}
+
+.test-status {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  font-size: 0.9rem;
+}
+
+.test-actions {
+  margin-top: 4px;
+}
+
+.test-note {
+  margin: 12px 0 0;
+  font-size: 0.9rem;
+  color: var(--ok-ink);
+}
+
+.test-block {
+  margin-bottom: 18px;
+}
+
+.test-block p {
+  margin: 0;
+}
+
+/* ---------- Intro ---------- */
+
+.test-intro__sections,
+.test-intro__rules {
+  margin: 0;
+  padding: 0;
+}
+
+.test-intro__sections {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.test-intro__section {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 2px 10px;
+  align-items: baseline;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.test-intro__index {
+  grid-row: span 2;
+  color: var(--accent-ink);
+}
+
+.test-intro__name {
+  font-weight: 500;
+}
+
+.test-intro__meta {
+  font-size: 0.85rem;
+}
+
+.test-intro__rules {
+  padding-left: 1.2em;
+  display: grid;
+  gap: 8px;
+  color: var(--text-soft);
+}
+
+/* ---------- Run ---------- */
+
+.test-run {
+  padding-top: 20px;
+  padding-bottom: calc(var(--tabbar-h) + 32px);
+}
+
+.test-run__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.test-run__quit {
+  margin-left: -12px;
+  min-height: 40px;
+}
+
+.test-run__progress {
+  margin-bottom: 14px;
+}
+
+.test-run__sections {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.test-run__section {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.test-run__section-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.test-run__section.is-done {
+  background: var(--surface-strong);
+}
+
+.test-run__section.is-current {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+  color: var(--accent-ink);
+}
+
+.test-run__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 12px;
+}
+
+.test-run__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.test-run__title:focus {
+  outline: none;
+}
+
+.test-run__count {
+  font-size: 0.85rem;
+}
+
+.test-run__answered {
+  min-height: 1.6em;
+  margin: 12px 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.test-run__answered.is-on {
+  color: var(--text-soft);
+}
+
+.test-run__nav {
+  margin-top: 12px;
+}
+
+.test-run__skipped {
+  margin: 10px 0 0;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* ---------- Question ---------- */
+
+.test-q {
+  display: grid;
+  gap: 16px;
+}
+
+.test-q__type {
+  justify-self: start;
+}
+
+.test-q__prompt {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.test-q__play {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.test-q__big,
+.test-q__slow,
+.test-q__abc-play,
+.test-q__option {
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.test-q__big {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+}
+
+.test-q__big svg {
+  width: 30px;
+  height: 30px;
+}
+
+.test-q__slow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+}
+
+.test-q__slow svg {
+  width: 18px;
+  height: 18px;
+}
+
+.test-q__big.is-playing,
+.test-q__slow.is-playing,
+.test-q__abc-play.is-playing {
+  border-color: var(--info);
+  background: var(--info-wash);
+}
+
+.test-q__big:active,
+.test-q__abc-play:active,
+.test-q__option:active {
+  transform: scale(0.97);
+}
+
+.test-q__options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
+  gap: 10px;
+}
+
+.test-q__options--zh {
+  grid-template-columns: 1fr;
+}
+
+.test-q__option {
+  min-height: 56px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  line-height: 1.3;
+}
+
+.test-q__options--zh .test-q__option {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  text-align: left;
+}
+
+.test-q__option:hover {
+  border-color: var(--text);
+}
+
+/* Picked: a neutral "selected" look, never right/wrong colours. */
+.test-q__option.is-picked,
+.test-q__abc-item.is-picked {
+  border-color: var(--text);
+  background: var(--surface-strong);
+  box-shadow: inset 0 0 0 1px var(--text);
+}
+
+.test-q__word {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 2.6rem;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.test-q__abc {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.test-q__abc-item {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  padding: 12px 6px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.test-q__abc-play {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  font-size: 0.85rem;
+}
+
+.test-q__abc-play svg {
+  width: 22px;
+  height: 22px;
+}
+
+.test-q__abc-pick {
+  min-height: 40px;
+  width: 100%;
+  padding-left: 6px;
+  padding-right: 6px;
+}
+
+.test-q__spelled {
+  margin: 12px 0 0;
+}
+
+.test-q__skip {
+  margin-top: -4px;
+}
+
+/*
+ * SpellTiles shows right/wrong on 检查. During the test only "已作答" is shown, so its
+ * feedback, live verdict and slot colours are hidden here.
+ */
+.test-mask .feedback,
+.test-mask [role='status'] {
+  display: none;
+}
+
+.test-mask .ex-spell__slot.is-right,
+.test-mask .ex-spell__slot.is-wrong {
+  border-color: var(--text);
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* ---------- Result ---------- */
+
+.test-result {
+  padding-top: 28px;
+  padding-bottom: calc(var(--tabbar-h) + 32px);
+}
+
+.test-result__title {
+  margin: 4px 0 18px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.test-result__title:focus {
+  outline: none;
+}
+
+.test-result__score {
+  display: grid;
+  gap: 6px;
+}
+
+.test-result__total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.test-result__pct {
+  font-size: 2.4rem;
+  line-height: 1;
+  color: var(--text);
+}
+
+.test-result__count,
+.test-result__skipped {
+  margin: 0;
+}
+
+.test-result__list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.test-result__row {
+  display: grid;
+  gap: 6px;
+}
+
+.test-result__row-head,
+.test-result__row-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 10px;
+}
+
+.test-result__name {
+  font-weight: 500;
+}
+
+.test-result__row-foot {
+  font-size: 0.82rem;
+}
+
+.test-meter {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-strong);
+}
+
+.test-meter__bar {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+.test-meter__bar.is-ok {
+  background: var(--ok);
+}
+
+.test-meter__mark {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--text);
+}
+
+.test-result__reasons {
+  margin: 8px 0 0;
+  padding-left: 1.2em;
+  display: grid;
+  gap: 6px;
+}
+
+.test-result__actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.test-weak {
+  margin-top: 12px;
+  padding: 16px;
+}
+
+.test-weak__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.test-weak__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.test-weak__list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.test-weak__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  min-height: 40px;
+}
+
+.test-weak__pair {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.test-weak__label {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+}
+
+.test-weak__zh {
+  font-size: 0.85rem;
+}
+
+.test-weak__more {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+}
+
+/* ---------- Gate card on the phonics list ---------- */
+
+.test-gate-card {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.test-gate-card--main {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+}
+
+.test-gate-card__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+.test-gate-card__desc {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+
+.test-gate-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+@media (max-width: 380px) {
+  .test-run__section {
+    padding: 6px;
+  }
+
+  .test-q__word {
+    font-size: 2.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .test-q__big,
+  .test-q__slow,
+  .test-q__abc-play,
+  .test-q__option,
+  .test-q__abc-item {
+    transition: none;
+  }
+
+  .test-q__big:active,
+  .test-q__abc-play:active,
+  .test-q__option:active {
+    transform: none;
+  }
+}

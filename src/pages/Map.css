@@ -1,0 +1,322 @@
+/* 学习地图 (#/map) */
+
+.map-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.map-jump .chip {
+  min-height: 40px;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  color: var(--text-soft);
+}
+
+.map-jump .chip:hover {
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+
+.map-hint {
+  font-size: 0.82rem;
+  text-align: right;
+}
+
+/* ---------- Stage ---------- */
+
+.map-stage,
+#later {
+  scroll-margin-top: 80px;
+}
+
+.map-stage:focus,
+#later:focus {
+  outline: none;
+}
+
+.map-stage__head {
+  margin-bottom: 20px;
+}
+
+.map-stage__index {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+  color: var(--accent-ink);
+}
+
+.map-stage__chip {
+  font-family: var(--font-sans);
+}
+
+.map-stage__title {
+  margin: 10px 0 6px;
+}
+
+.map-stage__desc {
+  margin: 0 0 14px;
+  font-size: 0.92rem;
+}
+
+.map-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 420px;
+}
+
+.map-progress .progress {
+  flex: 1;
+}
+
+.map-progress__text {
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+/* ---------- Units & lessons ---------- */
+
+.map-units {
+  display: grid;
+  gap: 28px;
+}
+
+@media (min-width: 960px) {
+  .map-units {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    column-gap: 32px;
+  }
+}
+
+.map-unit__title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+}
+
+.map-unit__count {
+  font-size: 0.75rem;
+}
+
+.map-lesson {
+  min-height: 64px;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 14px 4px;
+}
+
+.map-lesson__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.map-lesson__text .entry__title {
+  font-size: 1.05rem;
+}
+
+.map-lesson__status {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.map-lesson .chip {
+  white-space: nowrap;
+}
+
+.map-lesson.is-locked {
+  cursor: not-allowed;
+}
+
+.map-lesson.is-locked .entry__index,
+.map-lesson.is-locked .map-lesson__text {
+  opacity: 0.55;
+}
+
+.map-stars {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--accent-ink);
+}
+
+/* A / B / C day dots */
+.map-days {
+  display: inline-flex;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.map-days__dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--muted);
+}
+
+.map-days__dot.is-done {
+  border-color: transparent;
+  background: var(--ok-wash);
+  color: var(--ok-ink);
+}
+
+/* ---------- S0 gate ---------- */
+
+.map-gate {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.map-gate--main {
+  border-color: var(--accent);
+}
+
+.map-gate__title {
+  margin: 10px 0 6px;
+  font-size: 1.2rem;
+}
+
+.map-gate__desc {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.map-gate__note {
+  margin: 10px 0 0;
+  font-size: 0.88rem;
+  color: var(--text-soft);
+}
+
+.map-gate__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.map-gate__foot .btn {
+  min-height: 40px;
+}
+
+/* ---------- Tools ---------- */
+
+.map-tools__title {
+  margin-top: 32px;
+}
+
+.map-tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.map-tool {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  height: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text);
+  transition: border-color 0.3s var(--ease);
+}
+
+.map-tool:hover {
+  border-color: var(--line-strong);
+}
+
+.map-tool__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent-wash);
+  color: var(--accent-ink);
+}
+
+.map-tool__icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.map-tool__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.map-tool__title {
+  font-weight: 500;
+}
+
+.map-tool__foot {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* ---------- S1 notes ---------- */
+
+.map-notice {
+  margin-bottom: 20px;
+}
+
+.map-notice p {
+  margin: 0;
+}
+
+.map-coming {
+  margin: 18px 0 0;
+  font-size: 0.88rem;
+}
+
+.map-links {
+  margin: 12px 0 0;
+  font-size: 0.9rem;
+}
+
+/* ---------- Later stages ---------- */
+
+.map-later {
+  min-height: 0;
+  background: transparent;
+  border-style: dashed;
+}
+
+.map-later .topic-card__title,
+.map-later .topic-card__index {
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-tool {
+    transition: none;
+  }
+}

@@ -1,0 +1,164 @@
+/* 学习日历 heatmap (StudyCalendar.jsx) */
+
+.study-cal {
+  --study-cal-cell: 18px;
+  --study-cal-gap: 4px;
+}
+
+@media (min-width: 520px) {
+  .study-cal {
+    --study-cal-cell: 20px;
+  }
+}
+
+.study-cal--compact {
+  --study-cal-cell: 16px;
+  --study-cal-gap: 3px;
+}
+
+.study-cal__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 20px;
+}
+
+.study-cal__stat {
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.study-cal__stat dt {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.study-cal__stat dd {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.study-cal__num {
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 4.5vw, 1.6rem);
+  line-height: 1.1;
+  color: var(--text);
+}
+
+/* Fits at 375px; scrolls inside itself (never the page) if a larger `weeks` is passed. */
+.study-cal__scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 3px;
+  margin: -3px;
+}
+
+.study-cal__frame {
+  display: grid;
+  grid-template-columns: auto max-content;
+  grid-template-areas:
+    '. months'
+    'days grid';
+  column-gap: 6px;
+  row-gap: 4px;
+  width: max-content;
+}
+
+.study-cal__months {
+  grid-area: months;
+  display: grid;
+  grid-template-columns: repeat(var(--study-cal-weeks), var(--study-cal-cell));
+  gap: var(--study-cal-gap);
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.study-cal__month {
+  white-space: nowrap;
+  overflow: visible;
+}
+
+.study-cal__weekdays {
+  grid-area: days;
+  display: grid;
+  grid-template-rows: repeat(7, var(--study-cal-cell));
+  gap: var(--study-cal-gap);
+  font-size: 0.68rem;
+  line-height: var(--study-cal-cell);
+  color: var(--muted);
+}
+
+.study-cal__grid {
+  grid-area: grid;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, var(--study-cal-cell));
+  grid-auto-columns: var(--study-cal-cell);
+  gap: var(--study-cal-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.study-cal__cell {
+  display: block;
+  width: var(--study-cal-cell);
+  height: var(--study-cal-cell);
+  border-radius: 4px;
+  background: var(--surface-strong);
+}
+
+.study-cal__cell--l1 {
+  background: color-mix(in srgb, var(--accent) 28%, var(--surface-strong));
+}
+
+.study-cal__cell--l2 {
+  background: color-mix(in srgb, var(--accent) 50%, var(--surface-strong));
+}
+
+.study-cal__cell--l3 {
+  background: color-mix(in srgb, var(--accent) 74%, var(--surface-strong));
+}
+
+.study-cal__cell--l4 {
+  background: var(--accent);
+}
+
+.study-cal__cell--future {
+  background: transparent;
+}
+
+.study-cal__cell--today {
+  outline: 2px solid var(--text);
+  outline-offset: 1px;
+}
+
+.study-cal__legend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 12px;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.study-cal__legend .study-cal__cell {
+  --study-cal-cell: 12px;
+  border-radius: 3px;
+}
+
+.study-cal__legend span:first-child {
+  margin-right: 4px;
+}
+
+.study-cal__legend span:last-child {
+  margin-left: 4px;
+}
+
+.study-cal__summary {
+  margin: 12px 0 0;
+  font-size: 0.82rem;
+}

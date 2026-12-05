@@ -1,23 +1,26 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import InstallPrompt from '../components/InstallPrompt'
 import PageHero from '../components/PageHero'
+import StudyCalendar from '../components/StudyCalendar'
 import { IconAbc, IconArrow, IconBlocks, IconChat, IconCheck, IconEar } from '../components/Icons'
 import HomeIllo from '../illustrations/HomeIllo'
-import { chunks, letters, pairs } from '../content'
-import { buildTodayPlan, isFirstVisit, learningStats, nextStep } from '../lib/today'
+import { chunks, grammarCards, letters, pairs, testsById } from '../content'
+import { testStatus } from '../lib/gates'
+import {
+  buildTodayPlan,
+  courseTarget,
+  formatShortDate,
+  isFirstVisit,
+  learningStats,
+  nextStep,
+  S0_GATE_ID,
+  S1_PLANNED_LESSONS,
+} from '../lib/today'
 import { streak, unreadableKeys, useStore } from '../lib/storage'
 import './Today.css'
 
 const BACKUP_NUDGE_DAYS = 14
-
-const STAGES = [
-  { id: 'S0', name: '发音地基与开口第一句', cefr: 'Pre-A1', desc: '字母、拼读、最小对立词和 40 条生存语块，开口说第一句。', weeks: '约 6 周' },
-  { id: 'S1', name: '我和我的身边', cefr: 'A1.1', desc: '介绍自己和家人，问简单问题，在小店买东西。', weeks: '12–13 周' },
-  { id: 'S2', name: '日常生活与讲过去', cefr: 'A1.2', desc: '点餐、问路、描述日常，讲昨天做了什么。', weeks: '14–15 周' },
-  { id: 'S3', name: '计划、比较与办事', cefr: 'A2.1', desc: '说计划和安排，比较选择，提建议，写短邮件。', weeks: '16–17 周' },
-  { id: 'S4', name: '经历与连贯表达', cefr: 'A2.2', desc: '谈经历，用连接词把句子连成一段。', weeks: '16–17 周' },
-  { id: 'S5', name: '独立使用者', cefr: 'B1', desc: '就熟悉话题表达观点，处理生活中的意外情况。', weeks: '20–22 周' },
-]
 
 function pad(n) {
   return String(n).padStart(2, '0')
@@ -90,54 +93,68 @@ function Stat({ value, unit, label }) {
   )
 }
 
-function StageCard({ stage, stats }) {
-  if (stage.id !== 'S0') {
-    return (
-      <li>
-        <div className="topic-card today-stage--locked" aria-disabled="true">
-          <span className="topic-card__index">
-            {stage.id} · {stage.cefr}
-          </span>
-          <h3 className="topic-card__title">{stage.name}</h3>
-          <p className="topic-card__desc">{stage.desc}</p>
-          <div className="topic-card__foot">
-            <span>{stage.weeks}</span>
-            <span className="chip">未解锁</span>
-          </div>
-        </div>
-      </li>
-    )
-  }
-  const pct = stats.lessonsTotal ? Math.round((stats.lessonsDone / stats.lessonsTotal) * 100) : 0
+/** One line per stage for the compact map card. */
+function gateText(progress) {
+  if (!testsById[S0_GATE_ID]) return ''
+  const st = testStatus(S0_GATE_ID, progress)
+  if (st.passed) return '关卡已通过'
+  if (st.softUnlocked) return '已选择先进入 S1'
+  if (!st.attempts) return '关卡未参加'
+  if (st.canRetestAt) return `${formatShortDate(st.canRetestAt)} 起可重测`
+  return '关卡可以重测'
+}
+
+function MapSummary({ stats, progress }) {
+  const s0Pct = stats.lessonsTotal ? Math.round((stats.lessonsDone / stats.lessonsTotal) * 100) : 0
+  const s1Pct = Math.round((stats.s1Done / S1_PLANNED_LESSONS) * 100)
   return (
-    <li>
-      <Link to="/phonics" className="topic-card today-stage--active">
-        <span className="topic-card__index">
-          {stage.id} · {stage.cefr}
-          <span className="chip chip--accent today-stage__now">进行中</span>
+    <Link to="/map" className="card today-mapcard">
+      <span className="today-mapcard__row">
+        <span className="today-mapcard__stage mono">S0 · Pre-A1</span>
+        <span className="today-mapcard__name">发音地基</span>
+        <span className="today-mapcard__meta">
+          拼读 {stats.lessonsDone} / {stats.lessonsTotal} 课 · {gateText(progress)}
         </span>
-        <h3 className="topic-card__title">{stage.name}</h3>
-        <p className="topic-card__desc">{stage.desc}</p>
-        <div
-          className="progress today-stage__progress"
+        <span
+          className="progress today-mapcard__bar"
           role="progressbar"
           aria-valuemin={0}
           aria-valuemax={stats.lessonsTotal}
           aria-valuenow={stats.lessonsDone}
           aria-label="S0 拼读课进度"
         >
-          <div className="progress__bar" style={{ width: `${pct}%` }} />
-        </div>
-        <div className="topic-card__foot">
-          <span>
-            {stats.lessonsTotal} 课 · 已完成 {stats.lessonsDone}
+          <span className="progress__bar" style={{ width: `${s0Pct}%` }} />
+        </span>
+      </span>
+      <span className={`today-mapcard__row ${stats.s1Unlocked ? '' : 'today-mapcard__row--locked'}`}>
+        <span className="today-mapcard__stage mono">S1 · A1.1</span>
+        <span className="today-mapcard__name">我和我的身边</span>
+        <span className="today-mapcard__meta">
+          {stats.s1Unlocked ? `已完成 ${stats.s1Done} / ${S1_PLANNED_LESSONS} 课` : '通过 S0 关卡后打开'}
+        </span>
+        {stats.s1Unlocked && (
+          <span
+            className="progress today-mapcard__bar"
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={S1_PLANNED_LESSONS}
+            aria-valuenow={stats.s1Done}
+            aria-label="S1 课程进度"
+          >
+            <span className="progress__bar" style={{ width: `${s1Pct}%` }} />
           </span>
+        )}
+      </span>
+      <span className="today-mapcard__foot">
+        <span>S2–S5 · A1.2 → B1，学完一段开一段</span>
+        <span className="today-mapcard__go">
+          看完整地图
           <span className="arrow-btn" aria-hidden="true">
             <IconArrow width={16} height={16} />
           </span>
-        </div>
-      </Link>
-    </li>
+        </span>
+      </span>
+    </Link>
   )
 }
 
@@ -166,7 +183,9 @@ export default function Today() {
   const target = nextStep(steps)
   const totalMinutes = steps.reduce((sum, s) => sum + (s.done || s.blocked ? 0 : s.minutes), 0)
   const days = streak(state.log, now)
-  const coreDone = steps.filter((s) => !s.optional).every((s) => s.done || !s.to)
+  // A blocked step (review backlog, waiting for a retest) can't be done today, so it doesn't hold this back.
+  const coreDone = steps.filter((s) => !s.optional).every((s) => s.done || s.blocked || !s.to)
+  const inS1 = stats.s1Unlocked
 
   const lastBackup = state.settings.lastBackupAt ? new Date(state.settings.lastBackupAt) : null
   const needsBackup =
@@ -176,7 +195,9 @@ export default function Today() {
 
   const quick = [
     { to: '/alphabet', title: '字母表', Icon: IconAbc, desc: '26 个字母的名称和字母音，附拼音不同点。', foot: `已学 ${stats.letters} / ${letters.length}` },
-    { to: '/phonics', title: '拼读', Icon: IconBlocks, desc: '把字母音连起来读：c → a → t → cat。', foot: `已完成 ${stats.lessonsDone} / ${stats.lessonsTotal} 课` },
+    inS1
+      ? { to: '/grammar', title: '语法', Icon: IconBlocks, desc: '学过的语法卡，随时查、随时练。', foot: `共 ${grammarCards.length} 张` }
+      : { to: '/phonics', title: '拼读', Icon: IconBlocks, desc: '把字母音连起来读：c → a → t → cat。', foot: `已完成 ${stats.lessonsDone} / ${stats.lessonsTotal} 课` },
     { to: '/pairs', title: '听辨', Icon: IconEar, desc: 'ship 还是 sheep？练耳朵分清相近的音。', foot: `已练 ${stats.pairs} / ${pairs.length} 组` },
     { to: '/chunks', title: '语块', Icon: IconChat, desc: '问候、数字、救命句，整句记、整句说。', foot: `已学 ${stats.chunks} / ${chunks.length} 条` },
   ]
@@ -184,10 +205,14 @@ export default function Today() {
   return (
     <>
       <PageHero
-        eyebrow="Stage 0 · 发音地基"
+        eyebrow={inS1 ? 'Stage 1 · 我和我的身边' : 'Stage 0 · 发音地基'}
         title="English from Scratch"
         titleZh="从零开始学英语"
-        lead="写给零基础的中文母语者。先把发音和拼读打牢，再开口说第一句英语。每天按「复习 → 新课 → 听辨」走一遍就好。"
+        lead={
+          inS1
+            ? '写给零基础的中文母语者。现在进入 S1：每课分 A、B、C 三天，学对话、语块和一点语法。每天按「复习 → 今天的课」走一遍就好。'
+            : '写给零基础的中文母语者。先把发音和拼读打牢，再开口说第一句英语。每天按「复习 → 新课 → 听辨」走一遍就好。'
+        }
         art={<HomeIllo />}
       >
         <div className="today-cta">
@@ -267,18 +292,26 @@ export default function Today() {
           </div>
         </section>
 
+        <div className="today-install">
+          <InstallPrompt />
+        </div>
+
         <section className="section" aria-labelledby="today-map">
           <div className="section__head">
             <h2 className="section__title" id="today-map">
-              阶段地图
+              我的进度
             </h2>
-            <span className="muted today-map__hint">A0 → B1，约 20–24 个月</span>
+            <Link to={courseTarget(state.progress)} className="text-link today-map__hint">
+              {inS1 ? '去 S1 课程' : '去拼读课'}
+            </Link>
           </div>
-          <ul className="card-grid">
-            {STAGES.map((stage) => (
-              <StageCard key={stage.id} stage={stage} stats={stats} />
-            ))}
-          </ul>
+          <div className="today-progress">
+            <MapSummary stats={stats} progress={state.progress} />
+            <div className="card today-cal">
+              <h3 className="today-cal__title">学习日历</h3>
+              <StudyCalendar log={state.log} now={now} goal={state.settings.dailyGoalMin || 45} compact />
+            </div>
+          </div>
         </section>
 
         <section className="section" aria-labelledby="today-quick">

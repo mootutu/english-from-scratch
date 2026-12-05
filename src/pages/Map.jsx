@@ -1,6 +1,430 @@
+// #/map 学习地图: stage → unit → lesson, with lock / in-progress / done states and stars.
+import { useEffect } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import PageHero from '../components/PageHero'
+import StudyCalendar from '../components/StudyCalendar'
+import { IconAbc, IconArrow, IconCards, IconChat, IconEar, IconSpeaker } from '../components/Icons'
+import { chunks, letters, lessons, pairs, s1Lessons, sightWords, testsById } from '../content'
+import { testStatus } from '../lib/gates'
+import { isLessonUnlocked, isS1LessonUnlocked, nextLesson, nextS1Lesson, s1Unlocked } from '../lib/learning'
+import { focusQuietly, scrollBehavior } from '../lib/motion'
+import { useStore } from '../lib/storage'
+import { formatShortDate, learningStats, S0_GATE_ID, S1_PLANNED_LESSONS } from '../lib/today'
+import './Map.css'
 
-// Placeholder — implemented in M2a.
-export default function Map() {
-  return <PageHero eyebrow="M2a" title="Map" titleZh="施工中" />
+const LATER_STAGES = [
+  { id: 'S2', name: '日常生活与讲过去', cefr: 'A1.2', desc: '点餐、问路、描述日常，讲昨天做了什么。', weeks: '14–15 周' },
+  { id: 'S3', name: '计划、比较与办事', cefr: 'A2.1', desc: '说计划和安排，比较选择，提建议，写短邮件。', weeks: '16–17 周' },
+  { id: 'S4', name: '经历与连贯表达', cefr: 'A2.2', desc: '谈经历，用连接词把句子连成一段。', weeks: '16–17 周' },
+  { id: 'S5', name: '独立使用者', cefr: 'B1', desc: '就熟悉话题表达观点，处理生活中的意外情况。', weeks: '20–22 周' },
+]
+
+const LAYERS = [
+  { layer: 1, zh: '第 1 层 · 短元音' },
+  { layer: 2, zh: '第 2 层 · 二合字母' },
+  { layer: 3, zh: '第 3 层 · 辅音连缀' },
+]
+
+const pad = (n) => String(n).padStart(2, '0')
+
+function Stars({ stars = 0 }) {
+  return (
+    <span className="map-stars" role="img" aria-label={`${stars} 颗星`}>
+      {'★'.repeat(stars) + '☆'.repeat(Math.max(0, 3 - stars))}
+    </span>
+  )
+}
+
+function LessonStatus({ rec, unlocked, current }) {
+  if (rec?.status === 'done') {
+    return (
+      <span className="map-lesson__status">
+        <span className="chip chip--ok">已完成</span>
+        <Stars stars={rec.stars || 0} />
+      </span>
+    )
+  }
+  if (!unlocked) return <span className="chip">未解锁</span>
+  if (rec?.status === 'started') return <span className="chip chip--accent">进行中</span>
+  return <span className="chip chip--accent">{current ? '下一课' : '可以开始'}</span>
+}
+
+/** A / B / C day dots for an S1 lesson. */
+function DayDots({ rec }) {
+  const done = rec?.status === 'done' ? ['A', 'B', 'C'] : rec?.daysDone || []
+  const label = done.length ? `已学完 ${done.join('、')} 日` : '还没开始'
+  return (
+    <span className="map-days" role="img" aria-label={label}>
+      {['A', 'B', 'C'].map((d) => (
+        <span key={d} className={`map-days__dot ${done.includes(d) ? 'is-done' : ''}`} aria-hidden="true">
+          {d}
+        </span>
+      ))}
+    </span>
+  )
+}
+
+function LessonRow({ to, unlocked, index, title, meta, extra, status }) {
+  const body = (
+    <>
+      <span className="entry__index">{index}</span>
+      <span className="map-lesson__text">
+        <span className="entry__title">{title}</span>
+        <span className="entry__meta">{meta}</span>
+        {extra}
+      </span>
+      {status}
+    </>
+  )
+  return (
+    <li>
+      {unlocked ? (
+        <Link to={to} className="entry map-lesson">
+          {body}
+        </Link>
+      ) : (
+        <div className="entry map-lesson is-locked" aria-disabled="true">
+          {body}
+        </div>
+      )}
+    </li>
+  )
+}
+
+function StageHead({ id, name, cefr, status, children }) {
+  return (
+    <div className="map-stage__head">
+      <div className="map-stage__index mono">
+        {id} · {cefr}
+        {status}
+      </div>
+      <h2 className="section__title map-stage__title" id={`map-${id.toLowerCase()}-title`}>
+        {name}
+      </h2>
+      {children}
+    </div>
+  )
+}
+
+function Progress({ done, total, label }) {
+  const pct = total ? Math.round((done / total) * 100) : 0
+  return (
+    <div className="map-progress">
+      <div
+        className="progress"
+        role="progressbar"
+        aria-valuemin={0}
+        aria-valuemax={total}
+        aria-valuenow={done}
+        aria-label={label}
+      >
+        <div className="progress__bar" style={{ width: `${pct}%` }} />
+      </div>
+      <span className="mono muted map-progress__text">
+        {done} / {total}
+      </span>
+    </div>
+  )
+}
+
+function GateCard({ progress }) {
+  const test = testsById[S0_GATE_ID]
+  if (!test) return null
+  const st = testStatus(S0_GATE_ID, progress)
+  const allDone = !nextLesson(progress)
+  const best = st.best > 0 ? `最好成绩 ${Math.round(st.best * 100)}%` : ''
+  let chip
+  let note
+  if (st.passed) chip = <span className="chip chip--ok">已通过{best ? ` · ${best}` : ''}</span>
+  else if (st.softUnlocked) {
+    chip = <span className="chip chip--accent">已选择先进入 S1</span>
+    note = '关卡还没通过。想再测时随时可以回来。'
+  } else if (!st.attempts) chip = <span className="chip">{allDone ? '可以参加' : '学完 12 课后参加'}</span>
+  else if (st.canRetestAt) {
+    chip = <span className="chip chip--accent">{best || '等待重测'}</span>
+    note = `${formatShortDate(st.canRetestAt)} 起可以重测。这几天先做复习和听辨。`
+  } else {
+    chip = <span className="chip chip--accent">{best ? `${best} · ` : ''}可以重测</span>
+  }
+  if (st.canSoftUnlock) note = `${note ? `${note} ` : ''}你也可以选择先进入 S1，在关卡页里操作。`
+  const main = allDone && !st.passed && !st.softUnlocked
+  return (
+    <div className={`card map-gate ${main ? 'map-gate--main' : ''}`}>
+      <div className="map-gate__body">
+        <div className="eyebrow">S0 关卡</div>
+        <h3 className="map-gate__title">{test.titleZh || 'S0 关卡'}</h3>
+        <p className="map-gate__desc muted">
+          约 {test.minutes} 分钟：听音选字母、拼读、最小对立词、问候语。总分 ≥80% 且对立词 ≥70% 就能进入 S1。
+        </p>
+        {note && <p className="map-gate__note">{note}</p>}
+      </div>
+      <div className="map-gate__foot">
+        {chip}
+        <Link to={`/test/${S0_GATE_ID}`} className={`btn ${main ? 'btn--primary' : 'btn--sm'}`}>
+          {st.passed ? '查看关卡' : allDone ? '去关卡' : '先看看'}
+          <IconArrow width={16} height={16} />
+        </Link>
+      </div>
+    </div>
+  )
+}
+
+export default function MapPage() {
+  const [state] = useStore()
+  const { hash } = useLocation()
+  const progress = state.progress
+  const stats = learningStats(state)
+  const inS1 = s1Unlocked(progress)
+  const nextS0 = nextLesson(progress)
+  const nextS1 = inS1 ? nextS1Lesson(progress) : null
+  // S0 counts as finished once the gate is passed (or every lesson is done and S1 was opened anyway).
+  const s0Done =
+    testStatus(S0_GATE_ID, progress).passed || (inS1 && stats.lessonsDone === stats.lessonsTotal)
+
+  // #/map#s1 → scroll to that stage after Layout's own scroll-to-top on route change.
+  useEffect(() => {
+    if (!hash) return undefined
+    const id = hash.slice(1)
+    const raf = requestAnimationFrame(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' })
+    })
+    return () => cancelAnimationFrame(raf)
+  }, [hash])
+
+  const tools = [
+    { to: '/alphabet', title: '字母表', Icon: IconAbc, foot: `已学 ${stats.letters} / ${letters.length}` },
+    { to: '/sounds', title: '单音', Icon: IconSpeaker, foot: '字母音和音素，点一下就听' },
+    { to: '/pairs', title: '听辨', Icon: IconEar, foot: `已练 ${stats.pairs} / ${pairs.length} 组` },
+    { to: '/chunks', title: '语块', Icon: IconChat, foot: `已学 ${stats.chunks} / ${chunks.length} 条` },
+    {
+      to: '/sight-words',
+      title: '视觉词',
+      Icon: IconCards,
+      foot: sightWords.length ? `${sightWords.length} 个高频词，整体认读` : '高频词，整体认读',
+    },
+  ]
+
+  const units = [...new Set(s1Lessons.map((l) => l.unit))].sort((a, b) => a - b)
+
+  return (
+    <>
+      <PageHero
+        eyebrow="LEARNING MAP"
+        title="Learning Map"
+        titleZh="学习地图"
+        lead="从 S0 到 S5，A0 → B1，约 20–24 个月。每个阶段学完、通过关卡，下一阶段就会打开。"
+      >
+        <div className="map-jump">
+          <a href="#/map#s0" className="chip" onClick={(e) => jump(e, 's0')}>
+            S0 · 发音地基
+          </a>
+          <a href="#/map#s1" className="chip" onClick={(e) => jump(e, 's1')}>
+            S1 · 我和我的身边
+          </a>
+          <a href="#/map#later" className="chip" onClick={(e) => jump(e, 'later')}>
+            S2–S5
+          </a>
+        </div>
+      </PageHero>
+
+      <div className="container">
+        <section className="section" aria-labelledby="map-cal-title">
+          <div className="section__head">
+            <h2 className="section__title" id="map-cal-title">
+              学习日历
+            </h2>
+            <span className="muted map-hint">只做 5 分钟复习也算打卡</span>
+          </div>
+          <StudyCalendar log={state.log} goal={state.settings.dailyGoalMin || 45} />
+        </section>
+
+        {/* ---------------------------------------------------------------- S0 */}
+        <section className="section map-stage" id="s0" aria-labelledby="map-s0-title" tabIndex={-1}>
+          <StageHead
+            id="S0"
+            name="发音地基与开口第一句"
+            cefr="Pre-A1"
+            status={
+              s0Done ? (
+                <span className="chip chip--ok map-stage__chip">已完成</span>
+              ) : (
+                <span className="chip chip--accent map-stage__chip">进行中</span>
+              )
+            }
+          >
+            <p className="muted map-stage__desc">字母、拼读、最小对立词和生存语块，约 6 周。</p>
+            <Progress done={stats.lessonsDone} total={stats.lessonsTotal} label="S0 拼读课进度" />
+          </StageHead>
+
+          <div className="map-units">
+            {LAYERS.map(({ layer, zh }) => {
+              const group = lessons.filter((l) => l.layer === layer)
+              if (!group.length) return null
+              return (
+                <div className="map-unit" key={layer}>
+                  <h3 className="map-unit__title">
+                    {zh}
+                    <span className="mono muted map-unit__count">{group.length} 课</span>
+                  </h3>
+                  <ul className="entry-list">
+                    {group.map((l) => (
+                      <LessonRow
+                        key={l.id}
+                        to={`/phonics/${l.id}`}
+                        unlocked={isLessonUnlocked(l.id, progress)}
+                        index={pad(l.order)}
+                        title={l.titleZh}
+                        meta={`${l.titleEn} · ${l.words.length} 个词`}
+                        status={
+                          <LessonStatus
+                            rec={progress.lessons[l.id]}
+                            unlocked={isLessonUnlocked(l.id, progress)}
+                            current={nextS0?.id === l.id}
+                          />
+                        }
+                      />
+                    ))}
+                  </ul>
+                </div>
+              )
+            })}
+          </div>
+
+          <GateCard progress={progress} />
+
+          <h3 className="map-unit__title map-tools__title">随时练习</h3>
+          <ul className="map-tools">
+            {tools.map(({ to, title, Icon, foot }) => (
+              <li key={to}>
+                <Link to={to} className="map-tool">
+                  <span className="map-tool__icon" aria-hidden="true">
+                    <Icon />
+                  </span>
+                  <span className="map-tool__text">
+                    <span className="map-tool__title">{title}</span>
+                    <span className="map-tool__foot">{foot}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* ---------------------------------------------------------------- S1 */}
+        <section className="section map-stage" id="s1" aria-labelledby="map-s1-title" tabIndex={-1}>
+          <StageHead
+            id="S1"
+            name="我和我的身边"
+            cefr="A1.1"
+            status={
+              inS1 ? (
+                <span className="chip chip--accent map-stage__chip">进行中</span>
+              ) : (
+                <span className="chip map-stage__chip">未解锁</span>
+              )
+            }
+          >
+            <p className="muted map-stage__desc">
+              介绍自己和家人，问简单问题，在小店买东西。共 {S1_PLANNED_LESSONS} 课，每课分 A、B、C 三天。
+            </p>
+            {inS1 && <Progress done={stats.s1Done} total={S1_PLANNED_LESSONS} label="S1 课程进度" />}
+          </StageHead>
+
+          {!inS1 && (
+            <div className="notice map-notice">
+              <p>
+                通过 S0 关卡后，S1 就会打开。下面可以先看看要学什么。
+                {stats.lessonsDone < stats.lessonsTotal && ` 先把剩下的 ${stats.lessonsTotal - stats.lessonsDone} 节拼读课学完。`}
+              </p>
+            </div>
+          )}
+
+          <div className="map-units">
+            {units.map((u) => {
+              const group = s1Lessons.filter((l) => l.unit === u)
+              return (
+                <div className="map-unit" key={u}>
+                  <h3 className="map-unit__title">
+                    第 {u} 单元
+                    <span className="mono muted map-unit__count">Unit {u}</span>
+                  </h3>
+                  <ul className="entry-list">
+                    {group.map((l) => {
+                      const unlocked = isS1LessonUnlocked(l.id, progress)
+                      const rec = progress.lessons[l.id]
+                      return (
+                        <LessonRow
+                          key={l.id}
+                          to={`/lesson/${l.id}`}
+                          unlocked={unlocked}
+                          index={`S1·${pad(l.order)}`}
+                          title={l.titleZh}
+                          meta={l.titleEn}
+                          extra={<DayDots rec={rec} />}
+                          status={<LessonStatus rec={rec} unlocked={unlocked} current={nextS1?.id === l.id} />}
+                        />
+                      )
+                    })}
+                  </ul>
+                </div>
+              )
+            })}
+          </div>
+          {s1Lessons.length < S1_PLANNED_LESSONS && (
+            <p className="muted map-coming">
+              S1 先上线前 {s1Lessons.length} 课试点。其余 {S1_PLANNED_LESSONS - s1Lessons.length}{' '}
+              课正在制作，做好后会出现在这里。
+            </p>
+          )}
+          {inS1 && (
+            <p className="map-links">
+              <Link to="/grammar" className="text-link">
+                语法速查
+              </Link>
+              {' · '}
+              <Link to="/me" className="text-link">
+                我的名片
+              </Link>
+            </p>
+          )}
+        </section>
+
+        {/* ---------------------------------------------------------------- S2–S5 */}
+        <section className="section" id="later" aria-labelledby="map-later-title" tabIndex={-1}>
+          <div className="section__head">
+            <h2 className="section__title" id="map-later-title">
+              后面的阶段
+            </h2>
+            <span className="muted map-hint">A1.2 → B1</span>
+          </div>
+          <ul className="card-grid">
+            {LATER_STAGES.map((s) => (
+              <li key={s.id}>
+                <div className="topic-card map-later" aria-disabled="true">
+                  <span className="topic-card__index">
+                    {s.id} · {s.cefr}
+                  </span>
+                  <h3 className="topic-card__title">{s.name}</h3>
+                  <p className="topic-card__desc">{s.desc}</p>
+                  <div className="topic-card__foot">
+                    <span>{s.weeks}</span>
+                    <span className="chip">未解锁</span>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    </>
+  )
+}
+
+/** In-page jump links: HashRouter owns the hash, so scroll and focus by hand. */
+function jump(e, id) {
+  e.preventDefault()
+  const el = document.getElementById(id)
+  if (!el) return
+  el.scrollIntoView({ behavior: scrollBehavior(), block: 'start' })
+  focusQuietly(el)
 }

@@ -1,0 +1,158 @@
+/* Grammar reference (#/grammar, #/grammar/:id). Prefix: grammar- (the card itself: grammar-card) */
+
+.grammar-list {
+  padding-bottom: 40px;
+}
+
+.grammar-list__summary {
+  margin: 18px 0 0;
+  font-size: 0.92rem;
+}
+
+.grammar-list__search {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 24px;
+}
+
+.grammar-list__label {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.grammar-list__input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.grammar-list__input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.grammar-list__empty {
+  margin: 0 0 24px;
+}
+
+.grammar-list__stage + .grammar-list__stage {
+  margin-top: 32px;
+}
+
+.grammar-list__stage-title {
+  margin: 0 0 10px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.grammar-list__entry {
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  gap: 12px;
+  min-height: 64px;
+  padding: 14px 4px;
+}
+
+.grammar-list__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.grammar-list__title {
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.grammar-list__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.grammar-list__meta [lang='en'] {
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+.grammar-list__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+}
+
+.grammar-list__entry.is-later .entry__index,
+.grammar-list__entry.is-later .grammar-list__text {
+  opacity: 0.55;
+}
+
+/* Detail */
+
+.grammar-detail {
+  padding-top: 20px;
+  padding-bottom: 40px;
+}
+
+.grammar-detail__actions {
+  margin-top: 24px;
+}
+
+.grammar-detail__top {
+  min-height: 44px;
+}
+
+.grammar-detail__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding-right: 8px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.grammar-detail__back:hover {
+  color: var(--text);
+}
+
+.grammar-detail__eyebrow {
+  margin: 16px 0 8px;
+}
+
+.grammar-detail__intro {
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+}
+
+.grammar-detail__card .grammar-card__title {
+  font-size: clamp(1.4rem, 4.5vw, 1.9rem);
+}
+
+.grammar-detail__pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.grammar-detail__pager-link {
+  min-width: 0;
+  max-width: 48%;
+}
+
+.grammar-detail__pager-link span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

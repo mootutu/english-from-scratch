@@ -107,7 +107,8 @@ export function nextS1Day(lessonId, progress = getState().progress) {
   return ['A', 'B', 'C'].find((d) => !done.includes(d)) || null
 }
 
-const kindFor = (itemId) => (itemId.startsWith('ch_') ? 'chunk' : itemId.startsWith('lx_') ? 'lex' : null)
+const kindFor = (itemId) =>
+  itemId.startsWith('ch_') ? 'chunk' : itemId.startsWith('lx_') ? 'lex' : itemId.startsWith('sw_') ? 'sight' : null
 
 /**
  * Finish one day of an S1 lesson: enroll that day's new items (A/B) into SRS, record the day,
@@ -124,7 +125,9 @@ export function completeS1Day(lessonId, day, { score = 1, minutes = 0 } = {}) {
   update((s) => {
     const prev = s.progress.lessons[lessonId] || { status: 'started', stars: 0, doneAt: null }
     const daysDone = [...new Set([...(prev.daysDone || []), day])]
-    const rec = { ...prev, daysDone, status: prev.status === 'done' ? 'done' : 'started' }
+    // dayDoneAt: when each day was last finished (lets the home page tell "finished today").
+    const dayDoneAt = { ...(prev.dayDoneAt || {}), [day]: new Date().toISOString() }
+    const rec = { ...prev, daysDone, dayDoneAt, status: prev.status === 'done' ? 'done' : 'started' }
     if (day === 'C') {
       const stars = score >= 0.9 ? 3 : score >= 0.7 ? 2 : 1
       rec.status = 'done'

@@ -1,0 +1,30 @@
+{
+  "id": "g_pronouns_possessives",
+  "stage": 1,
+  "titleZh": "he / she 和 his / her",
+  "titleEn": "he, she, his, her",
+  "explainZh": [
+    "中文「他」「她」读音一样，英语必须分开：男性用 he，女性用 she。",
+    "「他的」用 his，「她的」用 her，后面直接接名词：his name, her mother。",
+    "介绍别人或指照片上的人，用 This is …：This is my sister. She's a student."
+  ],
+  "table": {
+    "head": ["", "男性", "女性"],
+    "rows": [
+      ["他 / 她", "he", "she"],
+      ["他的 / 她的", "his", "her"],
+      ["例子", "He's my brother. His name is Jack.", "She's my sister. Her name is Lily."]
+    ]
+  },
+  "examples": [
+    { "en": "This is my father. He's a driver.", "zh": "这是我爸爸。他是司机。" },
+    { "en": "This is my mother. She's a nurse.", "zh": "这是我妈妈。她是护士。" },
+    { "en": "His name is Jack.", "zh": "他叫 Jack。" },
+    { "en": "Her name is Lily.", "zh": "她叫 Lily。" }
+  ],
+  "pitfallZh": "中文母语者开口说英语时最常见的错误之一，就是 he / she 混用：明明在说妈妈，却说成 he。说之前先想一想这个人是男是女。还要注意，his / her 看的是「谁的」，不看后面的名词：Jack 的妈妈是 his mother，不是 her mother。",
+  "quick": [
+    { "type": "choice", "prompt": "This is my sister. ___ is a student.", "options": ["He", "She", "Her"], "answer": 1, "explainZh": "sister 是女性，做主语用 She。" },
+    { "type": "choice", "prompt": "This is my brother. ___ name is Jack.", "options": ["He", "His", "Her"], "answer": 1, "explainZh": "「他的名字」用 His name。" }
+  ]
+}

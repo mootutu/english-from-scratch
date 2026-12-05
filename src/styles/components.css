@@ -784,3 +784,19 @@ a.entry:hover {
     padding-bottom: 28px;
   }
 }
+
+/* ---------- Nav (M2a): extra header links only on wide screens ---------- */
+
+.nav__link {
+  white-space: nowrap;
+}
+
+.nav__link--wide {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .nav__link--wide {
+    display: inline;
+  }
+}

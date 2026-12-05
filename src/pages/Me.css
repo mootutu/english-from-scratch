@@ -1,0 +1,239 @@
+/* 我的名片 (#/me) */
+
+.me {
+  max-width: calc(var(--reading) + 2 * var(--gutter));
+}
+
+.me-section:first-child {
+  margin-top: 8px;
+}
+
+.me-saved {
+  font-size: 0.8rem;
+}
+
+.me .section__head {
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+
+/* ---------- form ---------- */
+
+.me-form {
+  display: grid;
+  gap: 18px;
+}
+
+@media (min-width: 640px) {
+  .me-form {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 20px;
+  }
+}
+
+.me-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.me-field__label {
+  font-weight: 500;
+  color: var(--text);
+  font-size: 0.92rem;
+}
+
+.me-field__input {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+}
+
+.me-field__input::placeholder {
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+.me-field__input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-wash);
+}
+
+.me-field__input[aria-invalid='true'] {
+  border-color: var(--accent);
+}
+
+.me-field__hint {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.me-field__hint--warn {
+  color: var(--accent-ink);
+}
+
+/* ---------- introduction ---------- */
+
+.me-intro {
+  display: grid;
+  gap: 14px;
+}
+
+.me-intro__note {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.me-intro__lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.me-intro__line {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 8px 10px;
+  margin: 0 -10px;
+  border-radius: 12px;
+  transition: background-color 0.2s var(--ease);
+}
+
+.me-intro__line.is-active {
+  background: var(--info-wash);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .me-intro__line {
+    transition: none;
+  }
+}
+
+.me-intro__text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  padding-top: 6px;
+}
+
+.me-intro__en {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.me-intro__zh {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.me-intro__actions {
+  gap: 10px;
+}
+
+.me-btn {
+  min-height: 44px;
+}
+
+.me-intro__copy {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ok-ink);
+}
+
+.me-intro__copy:empty {
+  margin: -14px 0 0;
+}
+
+.me-intro__grammar {
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 0.82rem;
+}
+
+/* ---------- practice ---------- */
+
+.me-practice__lead {
+  margin: 0 0 12px;
+  color: var(--text-soft);
+  font-size: 0.92rem;
+}
+
+.me-practice__picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.me-pick {
+  min-height: 40px;
+  max-width: 100%;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text-soft);
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.me-pick--all {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+}
+
+.me-pick.is-on {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg);
+}
+
+.me-practice__record {
+  display: grid;
+  gap: 12px;
+}
+
+.me-practice__target {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- device check ---------- */
+
+.me-device {
+  padding: 0;
+}
+
+.me-device__summary {
+  min-height: 48px;
+  padding: 14px 20px;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.me-device__body {
+  padding: 0 20px 18px;
+}
