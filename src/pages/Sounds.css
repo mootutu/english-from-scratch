@@ -1,0 +1,43 @@
+.sounds-summary {
+  margin-top: 16px;
+  font-size: 0.9rem;
+}
+
+.sounds-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sounds-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+}
+
+.sounds-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sounds-card__ipa {
+  white-space: nowrap;
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  color: var(--text);
+}
+
+.sounds-card__example {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.sounds-card .chip {
+  align-self: flex-start;
+}

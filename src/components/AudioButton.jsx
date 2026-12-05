@@ -13,6 +13,7 @@ import { IconSnail, IconSpeaker } from './Icons'
  *  - label: visible label; omit for icon-only (then pass ariaLabel)
  *  - fallbackNote: badge shown when TTS stands in for a missing recording, e.g. "例词代读"
  *  - onPlay: called right before playback starts (e.g. to cancel another sequence)
+ *  - hideBadge: don't show the source badge (when the page labels the source itself)
  * With no recording and no English TTS voice the buttons are disabled and say so.
  */
 const NO_VOICE = '这台设备没有英语发音'
@@ -30,6 +31,7 @@ export default function AudioButton({
   fallbackNote,
   className = '',
   onPlay,
+  hideBadge = false,
   onPlayed,
 }) {
   const [playing, setPlaying] = useState(null)
@@ -71,8 +73,8 @@ export default function AudioButton({
           <IconSnail />
         </button>
       )}
-      {source === 'tts' && fallbackNote && <span className="audio-btn__badge">{fallbackNote}</span>}
-      {source === 'file' && isIpaSample(audio) && (
+      {!hideBadge && source === 'tts' && fallbackNote && <span className="audio-btn__badge">{fallbackNote}</span>}
+      {!hideBadge && source === 'file' && isIpaSample(audio) && (
         <span className="audio-btn__badge" title="语音学的 IPA 标准音样本，不是美式英语录音">
           IPA 示范音
         </span>

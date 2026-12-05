@@ -4,42 +4,42 @@
     "example": "cat", "exampleIpa": "/kæt/", "exampleZh": "猫",
     "mouthTip": "下巴放低，嘴角往两边拉开，舌尖轻抵下门牙。嘴要张得比「诶」大。",
     "chineseTrap": "嘴张得不够大，读成 /e/：bad 变成 bed，man 变成 men。也不要照拼音读成「啊」。",
-    "audio": "phonemes/ae.mp3"
+    "audio": "sounds/ae.wav"
   },
   {
     "id": "ph_e", "ipa": "/e/", "ipaAlt": null, "type": "vowel", "key": false,
     "example": "bed", "exampleIpa": "/bed/", "exampleZh": "床",
     "mouthTip": "嘴半开，嘴角略向两边，像短促的「诶」。舌头不动，不要滑向「一」。",
     "chineseTrap": "和 /æ/ 分不清：bed 和 bad 要分开。也不要拖成「诶一」。",
-    "audio": "phonemes/e.mp3"
+    "audio": "sounds/e.wav"
   },
   {
     "id": "ph_i", "ipa": "/ɪ/", "ipaAlt": null, "type": "vowel", "key": true,
     "example": "pig", "exampleIpa": "/pɪɡ/", "exampleZh": "猪",
     "mouthTip": "嘴巴和舌头都放松，比「衣」张开一点，发得短。",
     "chineseTrap": "读成又长又紧的「衣」/iː/：ship 变成 sheep，sit 变成 seat。",
-    "audio": "phonemes/i.mp3"
+    "audio": "sounds/i.wav"
   },
   {
     "id": "ph_o", "ipa": "/ɑː/", "ipaAlt": "/ɒ/", "type": "vowel", "key": false,
     "example": "hot", "exampleIpa": "/hɑːt/", "exampleZh": "热的",
     "mouthTip": "美式：下巴放低，嘴张大，嘴唇放松不撮圆，接近「啊」。英式 /ɒ/ 更短，嘴唇略圆。",
     "chineseTrap": "照拼音 o 读成「喔」，嘴唇撮圆：hot 听起来像「火特」。",
-    "audio": "phonemes/o.mp3"
+    "audio": "sounds/o.wav"
   },
   {
     "id": "ph_u", "ipa": "/ʌ/", "ipaAlt": null, "type": "vowel", "key": true,
     "example": "cup", "exampleIpa": "/kʌp/", "exampleZh": "杯子",
     "mouthTip": "嘴半开，嘴唇不圆，全身放松，短短地发，像轻声的「啊」。",
     "chineseTrap": "照拼音 u 读成「乌」：cup 变成「库普」。也容易和 /ɑː/ 混：cup 和 cop 不同。",
-    "audio": "phonemes/u.mp3"
+    "audio": "sounds/u.wav"
   },
   {
     "id": "ph_ee", "ipa": "/iː/", "ipaAlt": null, "type": "vowel", "key": true,
     "example": "bee", "exampleIpa": "/biː/", "exampleZh": "蜜蜂",
     "mouthTip": "嘴角往两边拉，像微笑，舌头抬高、绷紧，声音拉长。",
     "chineseTrap": "拉得不够长，和 /ɪ/ 分不清：sheep 变成 ship，seat 变成 sit。",
-    "audio": "phonemes/ee.mp3"
+    "audio": "sounds/ee.wav"
   },
   {
     "id": "ph_schwa", "ipa": "/ə/", "ipaAlt": null, "type": "vowel", "key": false,
@@ -80,154 +80,154 @@
     "example": "bus", "exampleIpa": "/bʌs/", "exampleZh": "公共汽车",
     "mouthTip": "双唇合上，再轻轻弹开，喉咙有振动。不加元音。",
     "chineseTrap": "单独发时加上「o」读成「玻」；词尾 b（cab, job）吞掉或多加一个「呃」。",
-    "audio": "phonemes/b.mp3"
+    "audio": "sounds/b.wav"
   },
   {
     "id": "ph_k", "ipa": "/k/", "ipaAlt": null, "type": "consonant", "key": false,
     "example": "key", "exampleIpa": "/kiː/", "exampleZh": "钥匙",
     "mouthTip": "舌根抬起抵住上颚后部，突然放开，吐出一小股气。",
     "chineseTrap": "词尾 k 后面多加元音：book 读成 booka；或者干脆吞掉。",
-    "audio": "phonemes/k.mp3"
+    "audio": "sounds/k.wav"
   },
   {
     "id": "ph_d", "ipa": "/d/", "ipaAlt": null, "type": "consonant", "key": false,
     "example": "duck", "exampleIpa": "/dʌk/", "exampleZh": "鸭子",
     "mouthTip": "舌尖抵在上门牙后面的牙龈上，弹开，喉咙振动。",
     "chineseTrap": "词尾 d 吞掉：good 读成 goo，bed 读成 be；或加「e」读成「得」。",
-    "audio": "phonemes/d.mp3"
+    "audio": "sounds/d.wav"
   },
   {
     "id": "ph_f", "ipa": "/f/", "ipaAlt": null, "type": "consonant", "key": false,
     "example": "fish", "exampleIpa": "/fɪʃ/", "exampleZh": "鱼",
     "mouthTip": "上门牙轻贴下唇，往外吹气，喉咙不振动。",
     "chineseTrap": "部分方言区 f 和 h 混用：fat 和 hat 要分开。",
-    "audio": "phonemes/f.mp3"
+    "audio": "sounds/f.wav"
   },
   {
     "id": "ph_g", "ipa": "/ɡ/", "ipaAlt": null, "type": "consonant", "key": false,
     "example": "gift", "exampleIpa": "/ɡɪft/", "exampleZh": "礼物",
     "mouthTip": "舌根抵住上颚后部，放开时喉咙振动。",
     "chineseTrap": "词尾 g 吞掉或加元音：big 读成 bigga；也别和 -ng 混在一起。",
-    "audio": "phonemes/g.mp3"
+    "audio": "sounds/g.wav"
   },
   {
     "id": "ph_h", "ipa": "/h/", "ipaAlt": null, "type": "consonant", "key": false,
     "example": "hat", "exampleIpa": "/hæt/", "exampleZh": "帽子",
     "mouthTip": "嘴先摆成后面元音的样子，轻轻哈一口气，像对着镜子哈雾。",
     "chineseTrap": "读成拼音 h 那样喉咙里有明显摩擦的「喝」，听起来太粗。",
-    "audio": "phonemes/h.mp3"
+    "audio": "sounds/h.wav"
   },
   {
     "id": "ph_dzh", "ipa": "/dʒ/", "ipaAlt": null, "type": "consonant", "key": false,
     "example": "jam", "exampleIpa": "/dʒæm/", "exampleZh": "果酱",
     "mouthTip": "嘴唇稍往前噘，舌尖抵上牙龈后方，再滑开，喉咙振动。",
     "chineseTrap": "读成拼音 j「鸡」（嘴角扁平）或 zh「知」（舌尖翘起）。英语这个音嘴唇更圆、更浊。",
-    "audio": "phonemes/dzh.mp3"
+    "audio": "sounds/dzh.wav"
   },
   {
     "id": "ph_l", "ipa": "/l/", "ipaAlt": null, "type": "consonant", "key": false,
     "example": "leg", "exampleIpa": "/leɡ/", "exampleZh": "腿",
     "mouthTip": "舌尖抵住上门牙后的牙龈，气流从舌头两侧出去。词尾 l 舌尖也要抵住。",
     "chineseTrap": "部分方言区 l/n 或 l/r 不分：light 和 night、light 和 right 不同。词尾 l 常被读成「欧」或丢掉：ball 读成「波」。",
-    "audio": "phonemes/l.mp3"
+    "audio": "sounds/l.wav"
   },
   {
     "id": "ph_m", "ipa": "/m/", "ipaAlt": null, "type": "consonant", "key": false,
     "example": "map", "exampleIpa": "/mæp/", "exampleZh": "地图",
     "mouthTip": "双唇闭合，用鼻子出声。词尾 m 嘴唇最后一定要合上。",
     "chineseTrap": "普通话没有以 m 结尾的音节，词尾 m 容易读成 n：ham 读成 han。",
-    "audio": "phonemes/m.mp3"
+    "audio": "sounds/m.wav"
   },
   {
     "id": "ph_n", "ipa": "/n/", "ipaAlt": null, "type": "consonant", "key": false,
     "example": "nose", "exampleIpa": "/noʊz/", "exampleZh": "鼻子",
     "mouthTip": "舌尖抵住上牙龈，气流从鼻子出来。",
     "chineseTrap": "部分方言区 n/l 不分：night 和 light 不同。词尾 n 和 ng 混：thin 和 thing 不同。",
-    "audio": "phonemes/n.mp3"
+    "audio": "sounds/n.wav"
   },
   {
     "id": "ph_p", "ipa": "/p/", "ipaAlt": null, "type": "consonant", "key": false,
     "example": "pen", "exampleIpa": "/pen/", "exampleZh": "笔",
     "mouthTip": "双唇闭紧，突然张开吐一口气，能吹动面前的纸片。",
     "chineseTrap": "单独发时加「o」读成「坡」；词尾 p 吞掉或加元音：cup 读成 cuppa。",
-    "audio": "phonemes/p.mp3"
+    "audio": "sounds/p.wav"
   },
   {
     "id": "ph_kw", "ipa": "/kw/", "ipaAlt": null, "type": "consonant", "key": false,
     "example": "queen", "exampleIpa": "/kwiːn/", "exampleZh": "女王",
     "mouthTip": "先摆好 /k/ 的舌位，嘴唇同时撮圆，放开时直接滑到 /w/。",
     "chineseTrap": "照拼音 q 读成「七」：queen 读成「七恩」。",
-    "audio": "phonemes/kw.mp3"
+    "audio": "sounds/kw.wav"
   },
   {
     "id": "ph_r", "ipa": "/r/", "ipaAlt": null, "type": "consonant", "key": false,
     "example": "red", "exampleIpa": "/red/", "exampleZh": "红色",
     "mouthTip": "嘴唇稍微噘圆，舌尖往后卷，但不碰到任何地方，没有摩擦声。",
     "chineseTrap": "读成拼音 r「日」，有摩擦声；部分方言区 r/l 不分：right 和 light 不同。",
-    "audio": "phonemes/r.mp3"
+    "audio": "sounds/r.wav"
   },
   {
     "id": "ph_s", "ipa": "/s/", "ipaAlt": null, "type": "consonant", "key": false,
     "example": "sun", "exampleIpa": "/sʌn/", "exampleZh": "太阳",
     "mouthTip": "上下牙轻轻合拢，舌尖靠近上牙龈，送出「嘶」的气流，喉咙不振动。",
     "chineseTrap": "单独发时带上「i」读成「思」；词尾 s（bus, yes）丢掉。",
-    "audio": "phonemes/s.mp3"
+    "audio": "sounds/s.wav"
   },
   {
     "id": "ph_t", "ipa": "/t/", "ipaAlt": null, "type": "consonant", "key": false,
     "example": "ten", "exampleIpa": "/ten/", "exampleZh": "十",
     "mouthTip": "舌尖抵住上牙龈，弹开吐气。",
     "chineseTrap": "词尾 t 吞掉，或加「e」读成「特」：hat 不读「哈特」。",
-    "audio": "phonemes/t.mp3"
+    "audio": "sounds/t.wav"
   },
   {
     "id": "ph_v", "ipa": "/v/", "ipaAlt": null, "type": "consonant", "key": true,
     "example": "van", "exampleIpa": "/væn/", "exampleZh": "面包车",
     "mouthTip": "上门牙轻贴下唇，像发 f，但喉咙要振动。嘴唇不撮圆。",
     "chineseTrap": "普通话没有这个音，常读成 w：very 读成 wery，van 读成 wan。也别读成清音 f。",
-    "audio": "phonemes/v.mp3"
+    "audio": "sounds/v.wav"
   },
   {
     "id": "ph_w", "ipa": "/w/", "ipaAlt": null, "type": "consonant", "key": false,
     "example": "window", "exampleIpa": "/ˈwɪndoʊ/", "exampleZh": "窗户",
     "mouthTip": "嘴唇撮圆往前噘，再迅速张开。牙齿不碰嘴唇。",
     "chineseTrap": "上齿碰到下唇，读成 v：wet 听起来像 vet。",
-    "audio": "phonemes/w.mp3"
+    "audio": "sounds/w.wav"
   },
   {
     "id": "ph_ks", "ipa": "/ks/", "ipaAlt": null, "type": "consonant", "key": false,
     "example": "box", "exampleIpa": "/bɑːks/", "exampleZh": "盒子",
     "mouthTip": "先 /k/，紧接着 /s/，两个音连在一起，中间不加元音。",
     "chineseTrap": "照拼音 x 读成「希」；或者在中间加元音：box 读成「波克斯」。",
-    "audio": "phonemes/ks.mp3"
+    "audio": "sounds/ks.wav"
   },
   {
     "id": "ph_j", "ipa": "/j/", "ipaAlt": null, "type": "consonant", "key": false,
     "example": "yes", "exampleIpa": "/jes/", "exampleZh": "是",
     "mouthTip": "舌面抬近上颚，像要说「衣」，再迅速滑到后面的元音。",
     "chineseTrap": "音标 /j/ 是拼音 y 开头的音，不是拼音 j。year 开头要有 /j/，别读成 ear。",
-    "audio": "phonemes/j.mp3"
+    "audio": "sounds/j.wav"
   },
   {
     "id": "ph_z", "ipa": "/z/", "ipaAlt": null, "type": "consonant", "key": false,
     "example": "zoo", "exampleIpa": "/zuː/", "exampleZh": "动物园",
     "mouthTip": "舌位和 s 一样：先发长长的 s「嘶——」，舌头不动，再让喉咙振动（摸喉咙有震感），变成 zzz。",
     "chineseTrap": "照拼音 z 读成「资」（带 t 的成分）：zoo 读成「租」；词尾 z（is, has）读成 s。",
-    "audio": "phonemes/z.mp3"
+    "audio": "sounds/z.wav"
   },
   {
     "id": "ph_sh", "ipa": "/ʃ/", "ipaAlt": null, "type": "consonant", "key": true,
     "example": "ship", "exampleIpa": "/ʃɪp/", "exampleZh": "船",
     "mouthTip": "嘴唇往前噘圆，舌身抬起但舌尖不卷，送出「嘘——」让人安静的气流。",
     "chineseTrap": "读成拼音 x「希」（嘴角扁）或 sh「诗」（舌尖翘起）：she 读成「西」。",
-    "audio": "phonemes/sh.mp3"
+    "audio": "sounds/sh.wav"
   },
   {
     "id": "ph_ch", "ipa": "/tʃ/", "ipaAlt": null, "type": "consonant", "key": false,
     "example": "cheese", "exampleIpa": "/tʃiːz/", "exampleZh": "奶酪",
     "mouthTip": "嘴唇往前噘圆，舌尖先抵上牙龈后方，再放开送气，是「嘘」前面加一个 t。",
     "chineseTrap": "读成拼音 q「七」（嘴角扁）或 ch「吃」（舌尖翘起）。",
-    "audio": "phonemes/ch.mp3"
+    "audio": "sounds/ch.wav"
   },
   {
     "id": "ph_th", "ipa": "/θ/", "ipaAlt": null, "type": "consonant", "key": true,

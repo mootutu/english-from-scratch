@@ -11,6 +11,7 @@ import PhonicsLesson from './pages/PhonicsLesson'
 import PhonicsList from './pages/PhonicsList'
 import Review from './pages/Review'
 import Settings from './pages/Settings'
+import Sounds from './pages/Sounds'
 import Today from './pages/Today'
 
 function NotFound() {
@@ -40,6 +41,7 @@ export default function App() {
         <Route path="chunks" element={<Chunks />} />
         <Route path="review" element={<Review />} />
         <Route path="settings" element={<Settings />} />
+        <Route path="sounds" element={<Sounds />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

@@ -9,6 +9,7 @@ import PageHero from '../components/PageHero'
 import { lessons, lessonsById, phonemesById, wordsById } from '../content'
 import { hasRecording, isSilent, playAudio, stopAll } from '../lib/audio'
 import { useCanSpeak } from '../lib/capability'
+import { hasIsolatedSound } from '../lib/phonics'
 import { completeLesson, isLessonUnlocked, nextLesson, startLesson } from '../lib/learning'
 import { focusQuietly, scrollBehavior } from '../lib/motion'
 import { logActivity, recordMistake, useStore } from '../lib/storage'
@@ -29,12 +30,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms))
 const pad = (n) => String(n).padStart(2, '0')
 const wordText = (w) => w.say || w.en
 
-/**
- * Only vowel samples are a single clean sound. The consonant IPA samples present the sound in
- * several syllables (about 2 s, see docs/audio-credits.md), which would garble c → a → t,
- * so consonants are highlighted silently during blending.
- */
-const canBlendWith = (ph) => Boolean(ph) && ph.type === 'vowel' && hasRecording(ph.audio)
+/** Blend only with isolated sounds (see lib/phonics); others are highlighted silently. */
+const canBlendWith = hasIsolatedSound
 
 function starsFor(score) {
   return score >= 0.9 ? 3 : score >= 0.7 ? 2 : 1
