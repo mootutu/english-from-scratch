@@ -17,6 +17,9 @@ import { IconSnail, IconSpeaker } from './Icons'
  */
 const NO_VOICE = '这台设备没有英语发音'
 
+/** Phoneme / letter-sound files are generic IPA samples (docs/audio-credits.md), not GA speech. */
+const isIpaSample = (path) => /^(phonemes|letters\/sound)\//.test(path || '')
+
 export default function AudioButton({
   audio,
   text,
@@ -69,6 +72,11 @@ export default function AudioButton({
         </button>
       )}
       {source === 'tts' && fallbackNote && <span className="audio-btn__badge">{fallbackNote}</span>}
+      {source === 'file' && isIpaSample(audio) && (
+        <span className="audio-btn__badge" title="语音学的 IPA 标准音样本，不是美式英语录音">
+          IPA 示范音
+        </span>
+      )}
       {noVoice && label && (
         <span className="audio-btn__badge" aria-hidden="true">
           {NO_VOICE}

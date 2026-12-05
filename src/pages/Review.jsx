@@ -491,6 +491,15 @@ export default function Review() {
   const due = useMemo(() => dueCards(now, srs), [now, srs])
   const minutes = useMemo(() => estimateReviewMinutes(now, srs), [now, srs])
   const upcoming = useMemo(() => nextDue(srs), [srs])
+  // Due listening cards that can't be heard here (no recording, no English voice); start() skips them.
+  const silentDue = useMemo(() => {
+    if (canSpeak !== false) return 0
+    return due.filter((d) => {
+      const card = buildCard(d)
+      const audio = card && listeningAudio(card)
+      return Boolean(audio) && isSilent(audio, false)
+    }).length
+  }, [due, canSpeak])
   const hasCards = Object.keys(srs).length > 0
 
   useEffect(() => () => stopAll(), [])
@@ -576,8 +585,11 @@ export default function Review() {
         {phase === 'idle' && due.length === 0 && <EmptyState hasCards={hasCards} upcoming={upcoming} now={now} />}
 
         {phase === 'idle' && due.length > 0 && <DuePreview due={due} />}
-        {phase === 'idle' && due.length > 0 && canSpeak === false && (
-          <NoVoiceNotice what="听音选择和拼写的复习卡片" then="复习时会先跳过它们，留到有英语声音的设备上再做" />
+        {phase === 'idle' && silentDue > 0 && (
+          <NoVoiceNotice
+            what={`${silentDue} 张没有录音的听音卡片`}
+            then="复习时会先跳过它们，留到有英语声音的设备上再做"
+          />
         )}
 
         {phase === 'session' && queue[index] && (

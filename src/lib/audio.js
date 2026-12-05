@@ -7,9 +7,13 @@ import { speak, stopSpeaking } from './speech'
 
 const available = new Set(manifest.files)
 let current = null
+let settleCurrent = null // resolves the pending playFile() promise when playback is cut off
 
 /** Pre-generated word / chunk audio exists (the fallback for devices without an English voice). */
-export const hasPregeneratedSpeech = manifest.files.some((f) => /^(words|chunks)\//.test(f))
+/** Recorded (or pre-generated) audio for the phonics words. */
+export const hasRecordedWords = manifest.files.some((f) => f.startsWith('words/'))
+/** Chunks have audio too, so a device without TTS can play both words and chunks. */
+export const hasPregeneratedSpeech = hasRecordedWords && manifest.files.some((f) => f.startsWith('chunks/'))
 
 export function audioUrl(path) {
   return `${import.meta.env.BASE_URL}audio/${path}`
@@ -24,6 +28,10 @@ export function stopAll() {
     current.pause()
     current = null
   }
+  if (settleCurrent) {
+    settleCurrent('stopped')
+    settleCurrent = null
+  }
   stopSpeaking()
 }
 
@@ -33,9 +41,14 @@ function playFile(path, rate = 1) {
     const a = new Audio(audioUrl(path))
     a.playbackRate = rate
     current = a
-    a.onended = () => resolve(true)
-    a.onerror = () => resolve(false)
-    a.play().catch(() => resolve(false))
+    const settle = (ok) => {
+      if (settleCurrent === settle) settleCurrent = null
+      resolve(ok)
+    }
+    settleCurrent = settle
+    a.onended = () => settle(true)
+    a.onerror = () => settle(false)
+    a.play().catch(() => settle(false))
   })
 }
 
@@ -45,8 +58,10 @@ function playFile(path, rate = 1) {
  */
 export async function playAudio({ audio, fallbackText, rate }) {
   if (hasRecording(audio)) {
-    const ok = await playFile(audio, rate && rate < 1 ? Math.max(rate, 0.6) : 1)
-    if (ok) return 'file'
+    const result = await playFile(audio, rate && rate < 1 ? Math.max(rate, 0.6) : 1)
+    if (result === true) return 'file'
+    // Cut off by another sound: don't fall back to TTS (its stopAll() would kill the new sound).
+    if (result === 'stopped') return 'none'
   }
   if (fallbackText) {
     stopAll()
