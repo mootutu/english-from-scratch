@@ -71,9 +71,10 @@ export const FACES = {
   //  sight:   'read'   see the sight word → read it aloud, reveal audio + meaning, self-grade
   //           'listen' hear it → pick it among other sight words
   sight: ['read', 'listen'],
-  //  lex:     'listen' hear an S1 word → pick its Chinese meaning
-  //           'zh2en'  see Chinese → recall the English, reveal + self-grade
-  lex: ['listen', 'zh2en'],
+  //  lex:     'zh2en'  see Chinese → recall the English, reveal + self-grade
+  //           'listen' hear an S1 word → pick its Chinese meaning
+  //  (zh2en first, like chunk: when both faces are due at once it wins the tie and needs no sound)
+  lex: ['zh2en', 'listen'],
 }
 
 /** Look up any SRS item by id prefix. */

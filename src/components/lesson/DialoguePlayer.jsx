@@ -65,6 +65,19 @@ export default function DialoguePlayer({ dialogue, onDone }) {
   }
 
   const info = PASSES[pass - 1]
+  // One button whose label and action follow the pass: the same DOM node keeps keyboard focus.
+  const next =
+    pass === 1
+      ? { label: silent ? '显示中文提示' : '第二遍：看中文提示再听', run: () => goPass(2, true) }
+      : pass === 2
+        ? { label: '第三遍：看原文', run: () => goPass(3) }
+        : {
+            label: '下一步：新词和语块',
+            run: () => {
+              seq.stop()
+              onDone()
+            },
+          }
 
   return (
     <div className="lesson-dialogue">
@@ -116,7 +129,8 @@ export default function DialoguePlayer({ dialogue, onDone }) {
             >
               <span className="lesson-line__who">{who}</span>
               {pass === 1 && (
-                <span className="lesson-line__bubble lesson-line__bubble--blank" aria-label={`${who} 说的第 ${i + 1} 句`}>
+                <span className="lesson-line__bubble lesson-line__bubble--blank">
+                  <span className="sr-only">{`说的第 ${i + 1} 句${current ? '，正在说' : ''}`}</span>
                   <span aria-hidden="true" className="lesson-line__dots">
                     {current ? '正在说…' : '· · ·'}
                   </span>
@@ -150,17 +164,7 @@ export default function DialoguePlayer({ dialogue, onDone }) {
         })}
       </ol>
 
-      {pass === 1 && <NextButton label={silent ? '显示中文提示' : '第二遍：看中文提示再听'} onClick={() => goPass(2, true)} />}
-      {pass === 2 && <NextButton label="第三遍：看原文" onClick={() => goPass(3)} />}
-      {pass === 3 && (
-        <NextButton
-          label="下一步：新词和语块"
-          onClick={() => {
-            seq.stop()
-            onDone()
-          }}
-        />
-      )}
+      <NextButton label={next.label} onClick={next.run} />
     </div>
   )
 }

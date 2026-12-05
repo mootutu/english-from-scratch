@@ -1,9 +1,10 @@
 name: CI
 
+# Once per commit: pull requests, and main itself (deploy.yml also checks before publishing).
 on:
   pull_request:
   push:
-    branches-ignore: [main]
+    branches: [main]
 
 permissions:
   contents: read

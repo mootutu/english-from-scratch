@@ -28,6 +28,7 @@ const PROBE_TEXT = {
   network: '连不上识别服务。在中国大陆，Chrome 的语音识别依赖谷歌服务器，通常用不了。可以换 iPhone 的 Safari 或电脑上的 Edge 再测一次；不换也没关系，口语练习会改成录音对比。',
   denied: '没有拿到麦克风权限，没法测试。可以在浏览器设置里允许这个网站使用麦克风，再测一次。',
   unsupported: '这个浏览器不支持语音识别。口语练习会改成录音后和原音对比。',
+  unknown: '没测出来，请再试一次。如果弹出麦克风权限，请点「允许」。',
 }
 
 function Banner() {
@@ -119,14 +120,17 @@ function Detail() {
               ? '微信里不能录音，请在系统浏览器中打开。'
               : '这个浏览器不能录音。推荐 iPhone 的 Safari，或电脑上的 Edge、Chrome。'}
         </Row>
-        <Row title="语音识别" ok={probe ? probe === 'ok' : recognitionApi ? null : false}>
+        <Row
+          title="语音识别"
+          ok={probe ? (probe === 'unknown' ? null : probe === 'ok') : recognitionApi ? null : false}
+        >
           {!recognitionApi ? (
             PROBE_TEXT.unsupported
           ) : (
             <>
               <p style={{ margin: '0 0 8px' }}>
                 {chrome ? 'Chrome 的语音识别要连谷歌服务器，在中国大陆通常用不了。' : '浏览器有语音识别功能，但要实测一次才知道能不能用。'}
-                测试需要用麦克风，约 4 秒，可以说一句 hello。
+                测试需要用麦克风，几秒钟，可以说一句 hello。
               </p>
               <button
                 type="button"

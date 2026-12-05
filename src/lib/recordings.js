@@ -66,23 +66,30 @@ async function run(mode, makeRequest, fallback) {
 }
 
 /**
- * Save a take. Stored as { blob, type, savedAt } so the type survives browsers that drop it.
+ * Save a take. Stored as { blob, type, savedAt, text } so the type survives browsers that drop it,
+ * and so a take is only shown again for the text it was recorded for (keys stay few and stable).
+ * @param {string} [text] what was read aloud
  * @returns {Promise<boolean>} whether it was saved
  */
-export function put(key, blob) {
+export function put(key, blob, text = null) {
   if (!key || !blob) return Promise.resolve(false)
-  return run('readwrite', (store) => store.put({ blob, type: blob.type || '', savedAt: Date.now() }, key), false)
+  return run('readwrite', (store) => store.put({ blob, type: blob.type || '', savedAt: Date.now(), text }, key), false)
+}
+
+/** @returns {Promise<{blob: Blob, text: string|null}|null>} */
+export async function getTake(key) {
+  if (!key) return null
+  const rec = await run('readonly', (store) => store.get(key), null)
+  if (!rec) return null
+  let blob = rec.blob instanceof Blob ? rec.blob : rec instanceof Blob ? rec : null
+  if (!blob) return null
+  if (!blob.type && rec.type) blob = new Blob([blob], { type: rec.type })
+  return { blob, text: typeof rec.text === 'string' ? rec.text : null }
 }
 
 /** @returns {Promise<Blob|null>} */
 export async function get(key) {
-  if (!key) return null
-  const rec = await run('readonly', (store) => store.get(key), null)
-  if (!rec) return null
-  const blob = rec.blob instanceof Blob ? rec.blob : rec instanceof Blob ? rec : null
-  if (!blob) return null
-  if (!blob.type && rec.type) return new Blob([blob], { type: rec.type })
-  return blob
+  return (await getTake(key))?.blob || null
 }
 
 /** @returns {Promise<boolean>} */

@@ -682,8 +682,8 @@ export default function Review() {
   // "Now" as state so render stays pure; ticks so cards that become due show up.
   const [now, setNow] = useState(() => new Date())
 
-  const due = useMemo(() => dueCards(now, srs), [now, srs])
-  const minutes = useMemo(() => estimateReviewMinutes(now, srs), [now, srs])
+  const due = useMemo(() => dueCards(now, srs, canSpeak), [now, srs, canSpeak])
+  const minutes = useMemo(() => estimateReviewMinutes(now, srs, canSpeak), [now, srs, canSpeak])
   const upcoming = useMemo(() => nextDue(srs), [srs])
   // Due listening cards that can't be heard here (no recording, no English voice); start() skips them.
   const silentDue = useMemo(() => {
@@ -713,11 +713,11 @@ export default function Review() {
   }
 
   function start() {
-    const snapshot = dueCards().slice(0, SESSION_CAP)
+    const speaks = canSpeakEnglish()
+    const snapshot = dueCards(new Date(), undefined, speaks).slice(0, SESSION_CAP)
     const built = []
     let skip = 0
     let silent = 0
-    const speaks = canSpeakEnglish()
     for (const d of snapshot) {
       const card = buildCard(d)
       if (!card) skip += 1

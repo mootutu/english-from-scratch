@@ -72,10 +72,13 @@ export function lastRecognitionProbe() {
  * Start a real English recognition session for a few seconds to see whether it works here.
  * Chrome sends audio to Google's servers, which usually fails in mainland China ("network").
  * Asks for the microphone, so only call it from a button the learner pressed.
- * @param {{timeoutMs?: number, lang?: string}} opts
- * @returns {Promise<'ok'|'network'|'unsupported'|'denied'>}
+ * Only a result, or no-speech / a normal end after the microphone started, counts as 'ok'.
+ * The listening timer starts when audio capture starts (not while the permission prompt is open):
+ * no answer by then means the service hangs ('network'). Never getting that far is 'unknown'.
+ * @param {{timeoutMs?: number, startTimeoutMs?: number, lang?: string}} opts
+ * @returns {Promise<'ok'|'network'|'unsupported'|'denied'|'unknown'>}
  */
-export function probeRecognition({ timeoutMs = 4000, lang = 'en-US' } = {}) {
+export function probeRecognition({ timeoutMs = 8000, startTimeoutMs = 20000, lang = 'en-US' } = {}) {
   const SR = recognitionClass()
   if (!SR) {
     lastProbe = 'unsupported'
@@ -91,7 +94,7 @@ export function probeRecognition({ timeoutMs = 4000, lang = 'en-US' } = {}) {
       clearTimeout(timer)
       lastProbe = result
       try {
-        rec.onresult = rec.onerror = rec.onend = null
+        rec.onresult = rec.onerror = rec.onend = rec.onaudiostart = null
         rec.abort()
       } catch {
         /* ignore */
@@ -109,6 +112,13 @@ export function probeRecognition({ timeoutMs = 4000, lang = 'en-US' } = {}) {
       resolve(lastProbe)
       return
     }
+    let listening = false
+    rec.onaudiostart = () => {
+      listening = true
+      clearTimeout(timer)
+      // Listening now: a working service answers (result or no-speech) well within this.
+      timer = setTimeout(() => finish('network'), timeoutMs)
+    }
     rec.onresult = () => finish('ok')
     rec.onerror = (e) => {
       const code = e?.error
@@ -116,13 +126,15 @@ export function probeRecognition({ timeoutMs = 4000, lang = 'en-US' } = {}) {
       else if (code === 'not-allowed' || code === 'audio-capture') finish('denied')
       // Chrome reports a blocked or unreachable service as service-not-allowed.
       else if (code === 'service-not-allowed') finish('network')
-      // Silence means the service answered: recognition works.
-      else if (code === 'no-speech' || code === 'aborted') finish('ok')
+      // Silence after the microphone started means the service answered: recognition works.
+      else if (code === 'no-speech') finish(listening ? 'ok' : 'unknown')
+      else if (code === 'aborted') finish('unknown')
       else finish('unsupported')
     }
-    // Ending on its own without an error means the service answered.
-    rec.onend = () => finish('ok')
-    timer = setTimeout(() => finish('ok'), timeoutMs)
+    // Ending on its own after listening, without an error, means the service answered.
+    rec.onend = () => finish(listening ? 'ok' : 'unknown')
+    // Permission prompt still open, or the session never started: no verdict.
+    timer = setTimeout(() => finish('unknown'), startTimeoutMs)
     try {
       rec.start()
     } catch {

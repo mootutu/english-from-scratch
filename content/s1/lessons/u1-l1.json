@@ -7,7 +7,7 @@
   "titleEn": "Nice to meet you",
   "canDo": [
     "我能说出自己的名字，并问别人叫什么。",
-    "我能用 he / she / they 介绍身边的朋友。"
+    "我能介绍身边的朋友，并用 he / she 说说他们。"
   ],
   "dialogue": {
     "titleZh": "在语言交换活动上",
@@ -16,9 +16,9 @@
       { "speaker": "A", "name": "Lee", "en": "Hello, Anna. I'm Lee.", "zh": "你好，Anna。我是 Lee。", "say": null },
       { "speaker": "B", "name": "Anna", "en": "Lee? How do you spell that?", "zh": "Lee？怎么拼？", "say": null },
       { "speaker": "A", "name": "Lee", "en": "L-E-E.", "zh": "L-E-E。", "say": "L, E, E." },
-      { "speaker": "B", "name": "Anna", "en": "Nice to meet you, Lee. Welcome.", "zh": "很高兴认识你，Lee。欢迎。", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "Nice to meet you, Lee.", "zh": "很高兴认识你，Lee。", "say": null },
       { "speaker": "A", "name": "Lee", "en": "Nice to meet you, too. I'm new here.", "zh": "我也很高兴认识你。我是新来的。", "say": null },
-      { "speaker": "B", "name": "Anna", "en": "Me, too. Oh, my friends are here. He's Ben, and she's Mia.", "zh": "我也是。哦，我的朋友们来了。他是 Ben，她是 Mia。", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "Me, too. Oh, my friends are here. This is Ben, and this is Mia.", "zh": "我也是。哦，我的朋友们来了。这是 Ben，这是 Mia。", "say": null },
       { "speaker": "A", "name": "Lee", "en": "Hi, Ben. Hi, Mia. Nice to meet you.", "zh": "你好，Ben。你好，Mia。很高兴认识你们。", "say": null }
     ]
   },
@@ -52,6 +52,7 @@
     { "id": "s1-u1-l1-e3", "day": "A", "type": "choice", "prompt": "Anna 说：I'm new here. 你也是新来的，可以回答：", "options": ["Me, too.", "Welcome.", "How do you spell that?"], "answer": 0, "explainZh": "Me, too. 意思是「我也是」。", "tag": "chunk" },
     { "id": "s1-u1-l1-e4", "day": "A", "type": "choice", "prompt": "听一听，选出你听到的句子。", "promptAudio": { "text": "How do you spell that?" }, "options": ["How do you spell that?", "What's your name?", "Nice to meet you."], "answer": 0, "explainZh": "How do you spell that? 是请对方把名字拼出来。", "tag": "listening" },
     { "id": "s1-u1-l1-e5", "day": "A", "type": "builder", "zh": "我是新来的。", "words": ["I'm", "new", "here."], "extra": ["is", "name"], "explainZh": "I'm new here. 三个词，I'm 是 I am 的缩写。", "tag": "word-order" },
+    { "id": "s1-u1-l1-e16", "day": "A", "type": "choice", "prompt": "你是这里的老成员，来了一位新人。你对新人说：", "options": ["Welcome.", "Me, too.", "I'm new here."], "answer": 0, "explainZh": "Welcome. 是老成员、主人对新来的人说的「欢迎」。新来的人自己不说 Welcome.", "tag": "chunk" },
 
     { "id": "s1-u1-l1-e6", "day": "B", "type": "choice", "prompt": "Mia ___ my friend.", "options": ["am", "is", "are"], "answer": 1, "explainZh": "Mia 是一个人，相当于 she，用 is。", "tag": "be" },
     { "id": "s1-u1-l1-e7", "day": "B", "type": "cloze", "sentence": "We ___ friends.", "answers": ["are"], "options": ["am", "is", "are"], "explainZh": "we 后面用 are。", "tag": "be" },
@@ -78,7 +79,7 @@
       { "en": "Anna is new here, too.", "zh": "Anna 也是新来的。" },
       { "en": "She is great.", "zh": "她人很好。" },
       { "en": "Ben and Mia are here, too.", "zh": "Ben 和 Mia 也在这里。" },
-      { "en": "He is Ben, and she is Mia.", "zh": "他是 Ben，她是 Mia。" },
+      { "en": "Ben is my friend, and Mia is my friend, too.", "zh": "Ben 是我的朋友，Mia 也是。" },
       { "en": "They are friends.", "zh": "他们是朋友。" },
       { "en": "Mia is nice, and Ben is nice, too.", "zh": "Mia 人很好，Ben 也很好。" },
       { "en": "We are new friends.", "zh": "我们是新朋友。" },

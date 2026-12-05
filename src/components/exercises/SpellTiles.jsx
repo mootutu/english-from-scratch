@@ -66,8 +66,11 @@ function buildTiles(word, distractors) {
  *  - distractors: extra grapheme tiles
  *  - onResult(correct, attempt): called on every 检查
  *  - showMeaning: show the Chinese meaning before answering
+ *  - testMode: for stage tests: no right/wrong and no lock. The slots stay editable, and
+ *    onResult(null, attempt | null, confirmed) reports the current spelling on every change
+ *    (null while a slot is empty); the 选好了 button reports it with confirmed = true.
  */
-export default function SpellTiles({ word, distractors = [], onResult, showMeaning = true }) {
+export default function SpellTiles({ word, distractors = [], onResult, showMeaning = true, testMode = false }) {
   const segs = useMemo(() => word.segments || [], [word])
   const tiles = useMemo(() => buildTiles(word, distractors), [word, distractors])
   const [slots, setSlots] = useState(() => segs.map(() => null))
@@ -91,6 +94,13 @@ export default function SpellTiles({ word, distractors = [], onResult, showMeani
   const full = slots.every(Boolean)
   const locked = Boolean(result)
 
+  const spelled = (list) => list.map((k) => tileByKey[k].g).join('')
+
+  /** testMode: tell the test what is spelled now (null until every slot is filled). */
+  function report(next) {
+    if (testMode) onResult?.(null, next.every(Boolean) ? spelled(next) : null, false)
+  }
+
   function place(tile) {
     if (locked || used.has(tile.key)) return
     const idx = slots.indexOf(null)
@@ -99,6 +109,7 @@ export default function SpellTiles({ word, distractors = [], onResult, showMeani
     next[idx] = tile.key
     focusNext.current = next.every(Boolean) ? 'check' : 'tile'
     setSlots(next)
+    report(next)
     // Say the tile's sound (not its letter name); see playTileSound.
     if (tile.phonemeId) playTileSound(tile.phonemeId)
   }
@@ -109,10 +120,15 @@ export default function SpellTiles({ word, distractors = [], onResult, showMeani
     next[i] = null
     focusNext.current = 'tile'
     setSlots(next)
+    report(next)
   }
 
   function check() {
     if (!full || locked) return
+    if (testMode) {
+      onResult?.(null, spelled(slots), true)
+      return
+    }
     const graphemes = slots.map((k) => tileByKey[k].g)
     const attempt = graphemes.join('')
     const wrongSlots = graphemes.map((g, i) => (g === segs[i].g ? -1 : i)).filter((i) => i >= 0)
@@ -123,8 +139,10 @@ export default function SpellTiles({ word, distractors = [], onResult, showMeani
 
   function retry() {
     focusNext.current = 'tile'
-    setSlots(segs.map(() => null))
+    const next = segs.map(() => null)
+    setSlots(next)
     setResult(null)
+    report(next)
   }
 
   const firstWrong = result && !result.correct ? result.wrongSlots[0] : null
@@ -188,7 +206,7 @@ export default function SpellTiles({ word, distractors = [], onResult, showMeani
       {!result && (
         <div className="btn-row ex__actions">
           <button type="button" className="btn btn--primary" onClick={check} disabled={!full} ref={checkRef}>
-            检查
+            {testMode ? '选好了' : '检查'}
           </button>
           <button type="button" className="btn btn--ghost" onClick={retry} disabled={!slots.some(Boolean)}>
             清空

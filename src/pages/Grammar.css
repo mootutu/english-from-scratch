@@ -92,9 +92,11 @@
   color: var(--muted);
 }
 
+/* 还没学到: still links the lead invites to open, so dim by colour (keeps AA contrast), not opacity.
+   The 还没学到 chip carries the meaning. */
 .grammar-list__entry.is-later .entry__index,
-.grammar-list__entry.is-later .grammar-list__text {
-  opacity: 0.55;
+.grammar-list__entry.is-later .grammar-list__title {
+  color: var(--muted);
 }
 
 /* Detail */

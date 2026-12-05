@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import { useUpdateReady } from '../lib/appUpdate'
 import { s1Unlocked } from '../lib/learning'
 import { focusQuietly } from '../lib/motion'
 import { useStore } from '../lib/storage'
@@ -57,8 +58,9 @@ function navItems(inS1, coursePath) {
     { to: '/alphabet', label: '字母', wide: true },
     { to: '/pairs', label: '听辨', icon: IconEar, tab: true },
     // The 6th tab follows the stage: S0 survival chunks, then the S1 grammar cards.
-    { to: '/chunks', label: '语块', icon: IconChat, tab: !inS1, wide: true },
-    { to: '/grammar', label: '语法', icon: IconBook, tab: inS1, wide: true },
+    // The current stage's one is part of the core set at 760–1023px too (not `wide`).
+    { to: '/chunks', label: '语块', icon: IconChat, tab: !inS1, wide: inS1 },
+    { to: '/grammar', label: '语法', icon: IconBook, tab: inS1, wide: !inS1 },
     { to: '/review', label: '复习', icon: IconCards, tab: true },
   ]
 }
@@ -133,6 +135,12 @@ export default function Layout() {
   const [scrolled, setScrolled] = useState(false)
   const mainRef = useRef(null)
   const firstRoute = useRef(true)
+  const updateReady = useUpdateReady()
+
+  // A new version is active: switch to it when the learner arrives somewhere with nothing in progress.
+  useEffect(() => {
+    if (updateReady && (pathname === '/' || pathname === '/map')) window.location.reload()
+  }, [updateReady, pathname])
 
   useEffect(() => {
     // Jump, don't animate from the old page's scroll position.
@@ -198,6 +206,14 @@ export default function Layout() {
 
       <main className="app-main" id="main" ref={mainRef} tabIndex={-1} aria-label={pageZh(pathname) || undefined}>
         <div className="container">
+          {updateReady && (
+            <div className="notice update-notice" role="status">
+              <p>有新版本了。学完手上这一步，再点「更新」；回到今日任务时也会自动更新。</p>
+              <button type="button" className="btn btn--sm" onClick={() => window.location.reload()}>
+                更新
+              </button>
+            </div>
+          )}
           <CapabilityNotice />
         </div>
         <ErrorBoundary resetKey={pathname}>

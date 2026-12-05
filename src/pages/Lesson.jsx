@@ -151,16 +151,43 @@ export default function Lesson() {
 
 const freshDay = () => ({ step: 0, maxStep: 0, exIdx: 0, run: 0, finished: false, final: null })
 
+// The visit's progress (day, steps, answers, draft) is kept in sessionStorage so that leaving the
+// lesson for a moment (语法 link, a tab, a reload) and coming back picks up where the learner was.
+const visitKey = (lessonId) => `efs:lesson:${lessonId}`
+
+function loadVisit(lessonId) {
+  try {
+    const raw = sessionStorage.getItem(visitKey(lessonId))
+    const v = raw ? JSON.parse(raw) : null
+    if (!v || v.v !== 1 || !DAYS.includes(v.day) || !v.days) return null
+    return v
+  } catch {
+    return null
+  }
+}
+
+function saveVisit(lessonId, visit) {
+  try {
+    if (visit) sessionStorage.setItem(visitKey(lessonId), JSON.stringify({ v: 1, ...visit }))
+    else sessionStorage.removeItem(visitKey(lessonId))
+  } catch {
+    /* private mode / quota: the visit just won't survive leaving the page */
+  }
+}
+
 function LessonPlayer({ lesson, progress }) {
   const rec = progress.lessons[lesson.id]
   const daysDone = rec?.daysDone || []
   const lessonDone = rec?.status === 'done'
-  const [day, setDay] = useState(() => nextS1Day(lesson.id, progress) || 'A')
-  const [days, setDays] = useState(() => ({ A: freshDay(), B: freshDay(), C: freshDay() }))
-  // First-attempt results of this visit: { [exerciseId]: true | false | 'skipped' }
-  const [results, setResults] = useState({})
-  const [outputText, setOutputText] = useState('')
-  const [finishedHere, setFinishedHere] = useState([]) // days completed during this visit
+  const [saved] = useState(() => loadVisit(lesson.id))
+  const [day, setDay] = useState(() => saved?.day || nextS1Day(lesson.id, progress) || 'A')
+  const [days, setDays] = useState(() => ({ A: freshDay(), B: freshDay(), C: freshDay(), ...saved?.days }))
+  // Answers shown in the exercises right now (cleared by 再练一遍): { [exerciseId]: true | false | 'skipped' }
+  const [results, setResults] = useState(() => saved?.results || {})
+  // First-attempt results of this visit, used for scoring; a practice re-run never overwrites them.
+  const [firstResults, setFirstResults] = useState(() => saved?.firstResults || {})
+  const [outputText, setOutputText] = useState(() => saved?.outputText || '')
+  const [finishedHere, setFinishedHere] = useState(() => saved?.finishedHere || []) // days completed during this visit
   const [startedAt] = useState(() => Date.now())
   const sinceRef = useRef(null) // last time minutes were logged
   const rootRef = useRef(null)
@@ -174,6 +201,23 @@ function LessonPlayer({ lesson, progress }) {
   useEffect(() => {
     startLesson(lesson.id)
   }, [lesson.id])
+
+  // Keep the visit until the lesson is finished (then the summary is the end of it).
+  useEffect(() => {
+    saveVisit(lesson.id, days.C.finished ? null : { day, days, results, firstResults, outputText, finishedHere })
+  }, [lesson.id, day, days, results, firstResults, outputText, finishedHere])
+
+  // An unsent paragraph in 写一写: ask before the tab is closed or reloaded.
+  const draftAtRisk = Boolean(outputText.trim()) && !days.C.finished
+  useEffect(() => {
+    if (!draftAtRisk) return undefined
+    const onBeforeUnload = (e) => {
+      e.preventDefault()
+      e.returnValue = ''
+    }
+    window.addEventListener('beforeunload', onBeforeUnload)
+    return () => window.removeEventListener('beforeunload', onBeforeUnload)
+  }, [draftAtRisk])
 
   // The button that moved us on is gone: put focus on the new step's heading.
   useEffect(() => {
@@ -216,13 +260,16 @@ function LessonPlayer({ lesson, progress }) {
   function handleResult(ex, value) {
     if (results[ex.id] !== undefined) return
     setResults((r) => ({ ...r, [ex.id]: value }))
+    if (firstResults[ex.id] !== undefined) return
+    setFirstResults((r) => ({ ...r, [ex.id]: value }))
     if (value === false) {
       recordMistake({ itemId: ex.itemId || ex.id, tag: ex.tag || ex.type, lessonId: lesson.id })
     }
   }
 
+  /** Scores always come from first attempts (firstResults), never from a practice re-run. */
   function tally(list) {
-    const vals = list.map((e) => results[e.id]).filter((v) => v !== undefined)
+    const vals = list.map((e) => firstResults[e.id]).filter((v) => v !== undefined)
     const correct = vals.filter((v) => v === true).length
     const skipped = vals.filter((v) => v === 'skipped').length
     const scored = vals.length - skipped
@@ -245,10 +292,11 @@ function LessonPlayer({ lesson, progress }) {
     let final = { ...own, total: dayExercises.length }
     if (d === 'C') {
       // Score over every exercise answered during this visit (all days done now, or only C).
-      const answeredHere = (lesson.exercises || []).filter((e) => results[e.id] !== undefined)
+      const answeredHere = (lesson.exercises || []).filter((e) => firstResults[e.id] !== undefined)
       const all = tally(answeredHere)
-      const score = all.scored ? all.correct / all.scored : all.answered ? 0.7 : 1
-      const missed = answeredHere.filter((e) => results[e.id] === false)
+      // Nothing answered on this visit (e.g. only the writing was redone): keep the earlier stars.
+      const score = all.scored ? all.correct / all.scored : all.answered ? 0.7 : null
+      const missed = answeredHere.filter((e) => firstResults[e.id] === false)
       const dayList = [...new Set(answeredHere.map((e) => e.day))].sort()
       final = { ...all, total: answeredHere.length, score, missed, days: dayList }
       completeS1Day(lesson.id, 'C', { score, minutes })
@@ -282,9 +330,9 @@ function LessonPlayer({ lesson, progress }) {
   let dayNote = null
   if (prevDay && !lessonDone && !daysDone.includes(day)) {
     if (!daysDone.includes(prevDay)) {
-      dayNote = `${prevDay} 日还没学完。可以先看看，但建议按 A → B → C 的顺序，隔天学一天，记得更牢。`
+      dayNote = `${prevDay} 日还没学完。可以先看看，但建议按 A → B → C 的顺序，每天学一日，记得更牢。`
     } else if (finishedHere.includes(prevDay)) {
-      dayNote = `你今天已经学完 ${prevDay} 日。建议隔天再学 ${day} 日，中间睡一觉，记得更牢；想现在继续也可以。`
+      dayNote = `你今天已经学完 ${prevDay} 日。建议明天再学 ${day} 日，中间睡一觉，记得更牢；想现在继续也可以。`
     }
   }
 
@@ -292,7 +340,13 @@ function LessonPlayer({ lesson, progress }) {
     stepId === 'practice' && dayExercises.length
       ? (ds.step + ds.exIdx / dayExercises.length) / (steps.length - 1)
       : Math.min(1, ds.step / (steps.length - 1))
-  const dayDoneMark = (d) => daysDone.includes(d) || lessonDone
+  const dayDoneMark = (d) => daysDone.includes(d)
+  // The lesson can only be finished (day C) once A and B are done: their new items join SRS then.
+  const missingDays = ['A', 'B'].filter((d) => !daysDone.includes(d))
+  const finishBlockedNote =
+    day === 'C' && missingDays.length
+      ? `先学完 ${missingDays.join('、')} 日，才能完成本课：${missingDays.join('、')} 日的新词要先学过，才会加入复习。`
+      : null
 
   return (
     <div className="container lesson">
@@ -451,7 +505,13 @@ function LessonPlayer({ lesson, progress }) {
           )}
 
           {stepId === 'output' && (
-            <OutputTask lesson={lesson} text={outputText} onText={setOutputText} onDone={finishDay} />
+            <OutputTask
+              lesson={lesson}
+              text={outputText}
+              onText={setOutputText}
+              onDone={finishDay}
+              blockedNote={finishBlockedNote}
+            />
           )}
 
           {stepId === 'summary' && ds.final && day !== 'C' && (
@@ -464,7 +524,12 @@ function LessonPlayer({ lesson, progress }) {
             />
           )}
           {stepId === 'summary' && ds.final && day === 'C' && (
-            <LessonSummary lesson={lesson} final={ds.final} onRestart={restartPractice} />
+            <LessonSummary
+              lesson={lesson}
+              final={ds.final}
+              stars={ds.final.score == null ? rec?.stars || 1 : starsFor(ds.final.score)}
+              onRestart={restartPractice}
+            />
           )}
         </section>
       </div>
@@ -507,7 +572,7 @@ function DaySummary({ lesson, day, final, onNextDay, onRestart }) {
             今天的 {added} 个新词和语块已经加入复习，之后会按记忆曲线出现在每天的复习里。
           </p>
         )}
-        {nextDay && <p className="muted">{nextDay} 日建议明天再学。隔一天，先复习，再学新的，记得更牢。</p>}
+        {nextDay && <p className="muted">{nextDay} 日建议明天再学：中间睡一觉，先复习，再学新的，记得更牢。</p>}
       </div>
       <div className="lesson-summary__actions">
         <Link to="/" className="btn btn--primary btn--block">
@@ -526,8 +591,7 @@ function DaySummary({ lesson, day, final, onNextDay, onRestart }) {
   )
 }
 
-function LessonSummary({ lesson, final, onRestart }) {
-  const stars = starsFor(final.score)
+function LessonSummary({ lesson, final, stars, onRestart }) {
   const idx = s1Lessons.findIndex((l) => l.id === lesson.id)
   const after = s1Lessons[idx + 1]
   const onlyC = final.days?.length === 1 && final.days[0] === 'C'
@@ -542,7 +606,7 @@ function LessonSummary({ lesson, final, onRestart }) {
         {onlyC && final.scored > 0 && <p className="muted">A、B 日是在之前学的，这次的分数只算 C 日的练习。</p>}
         <SkippedLine final={final} />
         {final.missed?.length > 0 && (
-          <p className="muted">错的 {final.missed.length} 题已经记进错题本，之后会在复习里再出现。</p>
+          <p className="muted">错的 {final.missed.length} 题，可以回到那一天的练习里再练一遍。</p>
         )}
         {(lesson.canDo || []).length > 0 && (
           <div className="lesson-summary__cando">

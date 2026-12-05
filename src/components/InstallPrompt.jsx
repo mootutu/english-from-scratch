@@ -89,6 +89,10 @@ export default function InstallPrompt() {
 
         {showSteps && (
           <ol className="install-prompt__steps" ref={stepsRef} tabIndex={-1}>
+            {/* iOS keeps the home-screen app's data apart from the browser's: carry it over by backup. */}
+            <li>
+              主屏幕上的图标和浏览器的学习记录不互通。先到「设置」导出备份；加到主屏幕后从图标打开，再到「设置」导入这份备份，学习记录就接上了。
+            </li>
             {iosSafari ? (
               <>
                 <li>

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { isSilent, playAudio, stopAll } from '../lib/audio'
 import { canRecord, isIOS, isWeChat, useCanSpeak } from '../lib/capability'
 import { focusQuietly } from '../lib/motion'
-import { del, get, put } from '../lib/recordings'
+import { del, getTake, put } from '../lib/recordings'
 import { IconSpeaker } from './Icons'
 import './RecordCompare.css'
 
@@ -12,7 +12,8 @@ import './RecordCompare.css'
  *  - text: the sentence(s) to read; also what TTS says when there is no recording
  *  - say: TTS override for numbers, prices, abbreviations (optional)
  *  - audio: path under public/audio for a model recording (optional)
- *  - storageKey: keep the last take in IndexedDB under this key (optional)
+ *  - storageKey: keep the last take in IndexedDB under this key (optional); a saved take is only
+ *    shown again while `text` is the same as when it was recorded
  *  - checks: self-check questions shown after a take (optional; generic ones by default)
  * Recording stays on this device. Without MediaRecorder / microphone it explains why in Chinese
  * and still lets the learner listen to the model.
@@ -117,17 +118,19 @@ export default function RecordCompare({ text, say, audio, storageKey, checks = D
     setPlaying(null)
   }
 
-  // Load the last saved take for this key.
+  // Load the last saved take for this key, if it was recorded for this text.
   useEffect(() => {
     if (!storageKey) return undefined
     let alive = true
-    get(storageKey).then((blob) => {
-      if (alive && blob && !urlRef.current) showTake(blob)
+    getTake(storageKey).then((saved) => {
+      if (!alive || !saved || urlRef.current) return
+      if (saved.text != null && saved.text !== text) return
+      showTake(saved.blob)
     })
     return () => {
       alive = false
     }
-  }, [storageKey, showTake])
+  }, [storageKey, text, showTake])
 
   // Clean up everything when leaving the page.
   useEffect(() => {
@@ -205,6 +208,10 @@ export default function RecordCompare({ text, say, audio, storageKey, checks = D
       if (e.data && e.data.size > 0) chunks.push(e.data)
     }
     rec.onerror = () => {
+      // A stop event follows the error: don't turn the partial recording into a take
+      // (or save it over the last good one).
+      rec.onstop = null
+      recorderRef.current = null
       clearTimers()
       stopTracks()
       if (!mountedRef.current) return
@@ -228,7 +235,7 @@ export default function RecordCompare({ text, say, audio, storageKey, checks = D
       }
       focusMineRef.current = true
       showTake(blob, ms)
-      const saved = storageKey ? await put(storageKey, blob) : false
+      const saved = storageKey ? await put(storageKey, blob, text) : false
       if (!mountedRef.current) return
       const keep = storageKey && !saved ? '这台设备不能保存录音，离开页面后会消失。' : ''
       const next = modelSilent ? '点「播放我的」听一听。' : '点「交替播放」，先听原音，再听你自己。'

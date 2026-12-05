@@ -18,7 +18,9 @@
       { "speaker": "B", "name": "Anna", "en": "And is this your father?", "zh": "那这是你爸爸吗？", "say": null },
       { "speaker": "A", "name": "Lee", "en": "Yes, it is. He's a driver. And this is my brother.", "zh": "是的。他是司机。这是我弟弟。", "say": null },
       { "speaker": "B", "name": "Anna", "en": "What's his name?", "zh": "他叫什么名字？", "say": null },
-      { "speaker": "A", "name": "Lee", "en": "His name is Jack. And this is my sister. Her name is Lily.", "zh": "他叫 Jack。这是我妹妹，她叫 Lily。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "His name is Jack. And this is my sister.", "zh": "他叫 Jack。这是我妹妹。", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "What's her name?", "zh": "她叫什么名字？", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Her name is Lily.", "zh": "她叫 Lily。", "say": null },
       { "speaker": "B", "name": "Anna", "en": "Jack and Lily. You have a nice family.", "zh": "Jack 和 Lily。你的家人真好。", "say": null }
     ]
   },
@@ -101,7 +103,7 @@
     "anchors": {
       "fail": { "en": "This is my mother. He is nurse. His name is Lin.", "noteZh": "说妈妈要用 she 和 her：She is a nurse. Her name is Lin. nurse 前面还少了 a。" },
       "pass": { "en": "This is my mother. She's a nurse. This is my father. He's a driver.", "noteZh": "达标：he / she 分得清楚，a 也没漏。可以再加上家人的名字。" },
-      "good": { "en": "This is my family. This is my mother. She's a nurse. This is my father. He's a driver. My sister is a student. Her name is Lily.", "noteZh": "优秀：he / she / her 都用对了，信息完整，句子有变化。" }
+      "good": { "en": "This is my family. My mother is a nurse, and my father is a driver. My parents are from Chengdu. This is my sister. Her name is Lily, and she is a student.", "noteZh": "优秀：4–5 句，用 and 连句，用了 my parents 和 her，he / she / her 都对，不是每句都用 This is。" }
     }
   }
 }

@@ -201,17 +201,33 @@
   align-items: center;
   justify-content: center;
   gap: 2px;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--muted);
 }
 
 .tabbar__link svg {
   width: 22px;
   height: 22px;
+  box-sizing: content-box;
+  padding: 2px 12px;
+  border-radius: 999px;
 }
 
+/* Not colour alone: the current tab also gets a pill behind its icon and a bolder label. */
 .tabbar__link.active {
   color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.tabbar__link.active svg {
+  background: var(--accent-wash);
+}
+
+/* During a stage test (Test.jsx sets this class) the tab bar and header links are hidden,
+   so a mis-tap next to 下一题 can't leave the test. */
+.is-test-running .tabbar,
+.is-test-running .site-header .nav {
+  display: none;
 }
 
 /* ---------- Theme toggle (segmented) ---------- */
@@ -600,6 +616,17 @@ a.entry:hover {
 
 .notice p:last-child {
   margin-bottom: 0;
+}
+
+/* Layout: a new app version is ready (lib/appUpdate) */
+.update-notice {
+  margin-top: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.update-notice .btn {
+  flex: none;
 }
 
 .feedback {

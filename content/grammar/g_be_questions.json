@@ -18,11 +18,11 @@
   },
   "examples": [
     { "en": "I'm not British.", "zh": "我不是英国人。" },
-    { "en": "Are you from China? Yes, I am.", "zh": "你是中国人吗？是的。" },
+    { "en": "Are you from China? Yes, I am.", "zh": "你来自中国吗？是的。" },
     { "en": "Is she Canadian? No, she isn't.", "zh": "她是加拿大人吗？不是。" },
     { "en": "They aren't American.", "zh": "他们不是美国人。" }
   ],
-  "pitfallZh": "中文问句只在句末加「吗」，语序不变；英语要把 be 提到主语前面：Are you Chinese?（不说 You are Chinese?）回答时也别只说 Yes 或 No，后面加上 I am / I'm not 更自然、更礼貌。",
+  "pitfallZh": "中文问句只在句末加「吗」，语序不变；英语要把 be 提到主语前面：Are you Chinese?（不说 You are Chinese?）回答时只说 Yes / No 也可以；加上 I am / I'm not 更完整，考试和正式场合更好。",
   "quick": [
     { "type": "choice", "prompt": "___ she from Canada?", "options": ["Am", "Is", "Are"], "answer": 1, "explainZh": "she 用 is，提到句首就是 Is she …?" },
     { "type": "choice", "prompt": "Are you American? Yes, ___", "options": ["I am.", "I'm.", "I'm not."], "answer": 0, "explainZh": "肯定的简短回答不缩写：Yes, I am." }

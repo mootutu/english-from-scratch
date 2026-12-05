@@ -54,12 +54,39 @@ export default function Test() {
   return <Gate key={test.id} test={test} />
 }
 
+// A run in progress is kept in sessionStorage, so a mis-tap on a link, a reload or iOS reloading
+// a background tab doesn't throw away the answers: the intro then offers to continue.
+const runKey = (testId) => `efs:test-run:${testId}`
+
+function loadRun(testId) {
+  try {
+    const raw = sessionStorage.getItem(runKey(testId))
+    const run = raw ? JSON.parse(raw) : null
+    if (!run || run.v !== 1 || !run.built?.sections?.length) return null
+    const total = run.built.sections.reduce((n, s) => n + (s.questions?.length || 0), 0)
+    if (!total || !(run.idx >= 0 && run.idx < total)) return null
+    return { ...run, total }
+  } catch {
+    return null
+  }
+}
+
+function saveRun(testId, run) {
+  try {
+    if (run) sessionStorage.setItem(runKey(testId), JSON.stringify({ v: 1, ...run }))
+    else sessionStorage.removeItem(runKey(testId))
+  } catch {
+    /* private mode / quota: the run just won't survive leaving the page */
+  }
+}
+
 function Gate({ test }) {
   const [phase, setPhase] = useState('intro') // 'intro' | 'run' | 'result'
   const [built, setBuilt] = useState(null)
   const [answers, setAnswers] = useState({})
   const [idx, setIdx] = useState(0)
   const [result, setResult] = useState(null)
+  const [savedRun, setSavedRun] = useState(() => loadRun(test.id))
   const startedRef = useRef(0)
   const rootRef = useRef(null)
   const mountedRef = useRef(false)
@@ -76,6 +103,25 @@ function Gate({ test }) {
 
   useEffect(() => () => stopAll(), [])
 
+  // While running: keep the run, hide the tab bar (Layout CSS), and ask before closing the tab.
+  useEffect(() => {
+    if (phase === 'run' && built) saveRun(test.id, { built, answers, idx, startedAt: startedRef.current })
+  }, [phase, built, answers, idx, test.id])
+
+  useEffect(() => {
+    if (phase !== 'run') return undefined
+    document.body.classList.add('is-test-running')
+    const onBeforeUnload = (e) => {
+      e.preventDefault()
+      e.returnValue = ''
+    }
+    window.addEventListener('beforeunload', onBeforeUnload)
+    return () => {
+      document.body.classList.remove('is-test-running')
+      window.removeEventListener('beforeunload', onBeforeUnload)
+    }
+  }, [phase])
+
   // The button that moved us on is gone: go to the top and focus the new heading.
   useEffect(() => {
     if (!mountedRef.current) {
@@ -91,6 +137,8 @@ function Gate({ test }) {
 
   function start() {
     stopAll()
+    saveRun(test.id, null)
+    setSavedRun(null)
     setBuilt(buildTest(test.id, getState()))
     setAnswers({})
     setIdx(0)
@@ -99,14 +147,28 @@ function Gate({ test }) {
     setPhase('run')
   }
 
+  function resume() {
+    if (!savedRun) return
+    stopAll()
+    setBuilt(savedRun.built)
+    setAnswers(savedRun.answers || {})
+    setIdx(savedRun.idx)
+    setResult(null)
+    startedRef.current = savedRun.startedAt || Date.now()
+    setSavedRun(null)
+    setPhase('run')
+  }
+
   function quit() {
     if (!window.confirm('退出后，这次的作答不会保存。确定退出吗？')) return
     stopAll()
+    saveRun(test.id, null)
     setBuilt(null)
     setPhase('intro')
   }
 
   function finish(finalAnswers) {
+    saveRun(test.id, null)
     const r = scoreTest(test.id, built, finalAnswers)
     recordAttempt(test.id, r)
     const minutes = Math.min(40, (Date.now() - startedRef.current) / 60000)
@@ -123,14 +185,24 @@ function Gate({ test }) {
 
   return (
     <div ref={rootRef}>
-      {phase === 'intro' && <Intro test={test} status={status} progress={progress} onStart={start} />}
+      {phase === 'intro' && (
+        <Intro test={test} status={status} progress={progress} onStart={start} savedRun={savedRun} onResume={resume} />
+      )}
       {phase === 'run' && flat.length > 0 && (
         <Run
           built={built}
           flat={flat}
           idx={idx}
           answers={answers}
-          onAnswer={(qid, value) => setAnswers((a) => ({ ...a, [qid]: { value } }))}
+          onAnswer={(qid, value) =>
+            setAnswers((a) => {
+              const next = { ...a }
+              // null: the answer was taken back (a spelling slot emptied again).
+              if (value == null) delete next[qid]
+              else next[qid] = { value }
+              return next
+            })
+          }
           onSkip={(qid) => setAnswers((a) => ({ ...a, [qid]: { skipped: true } }))}
           onNext={next}
           onQuit={quit}
@@ -153,16 +225,34 @@ function Gate({ test }) {
 
 /* ------------------------------------------------------------------ intro */
 
-function GateActions({ test, status, onStart }) {
+function GateActions({ test, status, onStart, savedRun, onResume }) {
   const firstS1 = s1Lessons[0]
   const [unlockNote, setUnlockNote] = useState('')
   const rowRef = useRef(null)
   return (
     <>
       <div className="btn-row test-actions" ref={rowRef}>
+        {savedRun && (
+          <button type="button" className="btn btn--primary" onClick={onResume}>
+            继续上次的测试（第 {savedRun.idx + 1} / {savedRun.total} 题）
+            <IconArrow width={18} height={18} />
+          </button>
+        )}
         {status.canRetestAt ? (
-          <button type="button" className="btn btn--primary" disabled>
-            {formatGateDate(status.canRetestAt)} 起可以重测
+          !savedRun && (
+            <button type="button" className="btn btn--primary" disabled>
+              {formatGateDate(status.canRetestAt)} 起可以重测
+            </button>
+          )
+        ) : savedRun ? (
+          <button
+            type="button"
+            className="btn"
+            onClick={() => {
+              if (window.confirm('重新开始后，上次没做完的作答会丢掉。确定重新开始吗？')) onStart()
+            }}
+          >
+            重新开始
           </button>
         ) : (
           <button type="button" className="btn btn--primary" onClick={onStart}>
@@ -216,7 +306,7 @@ function StatusLine({ status }) {
   )
 }
 
-function Intro({ test, status, progress, onStart }) {
+function Intro({ test, status, progress, onStart, savedRun, onResume }) {
   const canSpeak = useCanSpeak()
   const totalQ = test.sections.reduce((n, s) => n + s.count, 0)
   const phonicsDone = lessons.every((l) => progress.lessons[l.id]?.status === 'done')
@@ -232,7 +322,7 @@ function Intro({ test, status, progress, onStart }) {
         <div className="test-hero__status">
           <StatusLine status={status} />
         </div>
-        <GateActions test={test} status={status} onStart={onStart} />
+        <GateActions test={test} status={status} onStart={onStart} savedRun={savedRun} onResume={onResume} />
       </PageHero>
 
       <div className="container">
@@ -356,8 +446,12 @@ function Run({ built, flat, idx, answers, onAnswer, onSkip, onNext, onQuit }) {
         <div className="test-run__head">
           <h2 className="test-run__title" tabIndex={-1} data-focus-title>
             第 {si + 1} 部分：{section.titleZh}
+            {/* Focused on every question: say which question it is, not only the section. */}
+            <span className="sr-only">
+              ，第 {qi + 1} / {section.questions.length} 题
+            </span>
           </h2>
-          <span className="mono muted test-run__count">
+          <span className="mono muted test-run__count" aria-hidden="true">
             第 {qi + 1} / {section.questions.length} 题
           </span>
         </div>
@@ -423,10 +517,11 @@ function QuestionCard({ q, answer, onAnswer, onSkip }) {
     if (used === 'none' && count) setFailedPlays((n) => n + 1)
   }
 
-  // Play the sound once when a listening question opens.
+  // Play the sound once when a listening question opens, after the screen reader has had time
+  // to announce the newly focused heading (the big button replays it any time).
   useEffect(() => {
     if (q.type !== 'listen-pick' || silent) return undefined
-    const t = setTimeout(() => play(q.listen, undefined, 'normal', { count: false }), 250)
+    const t = setTimeout(() => play(q.listen, undefined, 'normal', { count: false }), 900)
     return () => {
       clearTimeout(t)
       tokenRef.current += 1
@@ -541,15 +636,14 @@ function QuestionCard({ q, answer, onAnswer, onSkip }) {
       )}
 
       {q.type === 'spell' && (
-        // The test shows no right/wrong: Test.css hides SpellTiles' own feedback inside .test-mask.
-        <div className="test-mask">
+        // The test shows no right/wrong: testMode keeps the spelling editable until 下一题.
+        <div className="test-spell">
           <SpellTiles
             word={q.word}
             distractors={q.distractors}
             showMeaning
-            onResult={(_correct, attempt) => {
-              if (!answer) onAnswer(attempt, true)
-            }}
+            testMode
+            onResult={(_correct, attempt, confirmed) => onAnswer(attempt, confirmed)}
           />
           {answer && (
             <p className="muted test-q__spelled">

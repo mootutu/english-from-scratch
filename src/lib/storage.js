@@ -212,6 +212,12 @@ export function useStore(selector = (s) => s) {
 export function resetAll() {
   state = defaultState()
   persist()
+  // In-progress lesson visits / test runs kept for this tab (efs:lesson:*, efs:test-run:*).
+  try {
+    for (const k of Object.keys(sessionStorage)) if (k.startsWith('efs:')) sessionStorage.removeItem(k)
+  } catch {
+    /* ignore */
+  }
   listeners.forEach((l) => l())
 }
 

@@ -113,25 +113,35 @@ const kindFor = (itemId) =>
 /**
  * Finish one day of an S1 lesson: enroll that day's new items (A/B) into SRS, record the day,
  * and on day C mark the lesson done with stars from the score (0..1).
+ * Day C also enrolls the A and B items and records those days, so a lesson can never end up
+ * done with new items that never reached SRS (enroll() skips cards that already exist).
+ * score null (nothing answered on this visit) keeps the earlier stars, or 1 star on a first finish.
  */
 export function completeS1Day(lessonId, day, { score = 1, minutes = 0 } = {}) {
   const lesson = s1Lessons.find((l) => l.id === lessonId)
   if (!lesson) return
+  const enrollDays = day === 'C' ? ['A', 'B', 'C'] : [day]
   let added = 0
-  for (const itemId of lesson.newItems?.[day] || []) {
-    const kind = kindFor(itemId)
-    if (kind) added += enroll({ itemId, kind, faces: FACES[kind] }) ? 1 : 0
+  for (const d of enrollDays) {
+    for (const itemId of lesson.newItems?.[d] || []) {
+      const kind = kindFor(itemId)
+      if (kind) added += enroll({ itemId, kind, faces: FACES[kind] }) ? 1 : 0
+    }
   }
   update((s) => {
     const prev = s.progress.lessons[lessonId] || { status: 'started', stars: 0, doneAt: null }
-    const daysDone = [...new Set([...(prev.daysDone || []), day])]
-    // dayDoneAt: when each day was last finished (lets the home page tell "finished today").
-    const dayDoneAt = { ...(prev.dayDoneAt || {}), [day]: new Date().toISOString() }
+    const prevDays = prev.daysDone || []
+    const daysDone = [...new Set([...prevDays, ...enrollDays])]
+    // dayDoneAt: when each day was first finished (lets the home page tell "finished today").
+    // Redoing a day, or any day of a lesson that is already done, keeps the old time, so practising
+    // an old lesson never counts as today's new lesson day.
+    const dayDoneAt = { ...(prev.dayDoneAt || {}) }
+    if (prev.status !== 'done' && !prevDays.includes(day)) dayDoneAt[day] = new Date().toISOString()
     const rec = { ...prev, daysDone, dayDoneAt, status: prev.status === 'done' ? 'done' : 'started' }
     if (day === 'C') {
-      const stars = score >= 0.9 ? 3 : score >= 0.7 ? 2 : 1
+      const stars = score == null ? 0 : score >= 0.9 ? 3 : score >= 0.7 ? 2 : 1
       rec.status = 'done'
-      rec.stars = Math.max(stars, prev.stars || 0)
+      rec.stars = Math.max(stars, prev.stars || 0) || 1
       rec.doneAt = prev.doneAt || new Date().toISOString()
     }
     s.progress.lessons[lessonId] = rec

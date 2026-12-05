@@ -27,6 +27,11 @@ export default function Cloze({ sentence, answers = [], options, hintZh, explain
   const correct = answered && answersMatch(given, answers)
   const main = answers[0] || ''
   const full = after == null ? `${before} ${main}` : `${before}${main}${after}`
+  // Accepted regardless of case, but say so when the capitals were missed (Canadian, Her …).
+  const caseFix =
+    correct && !tapMode && !answers.includes(given)
+      ? answers.find((a) => /[A-Z]/.test(a) && a.toLowerCase() === given.toLowerCase()) || null
+      : null
 
   useEffect(() => {
     if (answered) focusQuietly(feedbackRef.current)
@@ -41,7 +46,11 @@ export default function Cloze({ sentence, answers = [], options, hintZh, explain
   }
 
   const fill = answered ? given : tapMode ? '' : typed.trim()
-  const verdict = !answered ? '' : correct ? `填对了：${full}` : `这里应该填 ${main}。`
+  const verdict = !answered
+    ? ''
+    : correct
+      ? `填对了：${full}${caseFix ? `。注意大小写：应该写 ${caseFix}。` : ''}`
+      : `这里应该填 ${main}。`
 
   return (
     <div className="ex ex-cloze">
@@ -115,6 +124,11 @@ export default function Cloze({ sentence, answers = [], options, hintZh, explain
           className={`feedback ${correct ? 'feedback--ok' : 'feedback--bad'} ex__feedback`}
         >
           {correct && <p className="ex__feedback-text">填对了。</p>}
+          {caseFix && (
+            <p className="ex__feedback-text">
+              注意大小写：应该写 <strong lang="en">{caseFix}</strong>。
+            </p>
+          )}
           {!correct && (
             <p className="ex__feedback-text">
               你填的是 <strong lang="en">{given}</strong>，这里应该填 <strong lang="en">{main}</strong>。

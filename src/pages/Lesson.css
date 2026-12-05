@@ -917,3 +917,8 @@
     transition: none;
   }
 }
+
+/* 完成本课 is held back until days A and B are done (OutputTask blockedNote) */
+.lesson-output__blocked {
+  margin-top: 20px;
+}

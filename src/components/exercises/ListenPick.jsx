@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { isSilent, playAudio, stopAll } from '../../lib/audio'
 import { useCanSpeak } from '../../lib/capability'
+import { focusQuietly } from '../../lib/motion'
 import AudioButton from '../AudioButton'
 import { IconSnail, IconSpeaker } from '../Icons'
 import NoVoiceNotice from '../NoVoiceNotice'
@@ -28,6 +29,7 @@ export default function ListenPick({
 }) {
   const [picked, setPicked] = useState(null)
   const [playing, setPlaying] = useState(null)
+  const feedbackRef = useRef(null)
   const text = target.say || target.en
   // Nothing can be heard: don't let the learner guess (a guess would be graded).
   const silent = isSilent({ audio: target.audio, fallbackText: text }, useCanSpeak())
@@ -55,6 +57,11 @@ export default function ListenPick({
       stopAll()
     }
   }, [autoPlay, target.audio, target.say, target.en])
+
+  // The options are disabled now: move focus to the feedback so it is read (callers may move it on).
+  useEffect(() => {
+    if (picked != null) focusQuietly(feedbackRef.current)
+  }, [picked])
 
   function pick(id) {
     if (picked) return
@@ -133,7 +140,7 @@ export default function ListenPick({
       </div>
 
       {picked && correct && (
-        <div className="feedback feedback--ok ex__feedback">
+        <div className="feedback feedback--ok ex__feedback" ref={feedbackRef} tabIndex={-1}>
           <div className="ex__feedback-line">
             听对了：<strong className="ex__word">{rightOpt?.label}</strong>
             {rightOpt?.sub && <span className="ex__hint">{rightOpt.sub}</span>}
@@ -142,7 +149,7 @@ export default function ListenPick({
       )}
 
       {picked && !correct && (
-        <div className="feedback feedback--bad ex__feedback">
+        <div className="feedback feedback--bad ex__feedback" ref={feedbackRef} tabIndex={-1}>
           <p className="ex__feedback-text">
             你选的是 <strong>{pickedOpt?.label}</strong>，听到的是 <strong>{rightOpt?.label}</strong>。两个都听一听，比较哪里不一样。
           </p>

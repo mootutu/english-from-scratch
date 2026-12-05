@@ -254,6 +254,13 @@ function pairQuestions(section) {
   })
 }
 
+/** English with case and punctuation stripped: "Sorry?" and "Sorry." sound alike in TTS. */
+const soundKey = (s) =>
+  String(s || '')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N} ]/gu, '')
+    .trim()
+
 function chunkQuestions(section, seen) {
   const pool = chunks.filter((c) => CHUNK_SCENES.includes(c.scene))
   return pickFresh(pool, section.count, seen, (c) => c.id, `${section.id} (chunks)`).map((c, i) => {
@@ -262,6 +269,8 @@ function chunkQuestions(section, seen) {
     for (const o of shuffle(chunks.filter((x) => x.scene !== c.scene))) {
       if (others.length >= 3) break
       if (used.has(o.zh)) continue
+      // Differs only in intonation / punctuation: a correct hearing couldn't tell them apart.
+      if (soundKey(o.en) === soundKey(c.en)) continue
       used.add(o.zh)
       others.push(o)
     }

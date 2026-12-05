@@ -455,7 +455,7 @@ export default function Me() {
             <RecordCompare
               key={practiceText}
               text={practiceText}
-              storageKey={isSample ? undefined : `me-intro:${practiceText}`}
+              storageKey={isSample ? undefined : `me-intro:${practiceIndex}`}
             />
           </div>
         </section>

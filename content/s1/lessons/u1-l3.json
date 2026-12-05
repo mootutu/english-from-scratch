@@ -13,7 +13,7 @@
     "titleZh": "聊聊工作",
     "lines": [
       { "speaker": "A", "name": "Lee", "en": "So, Anna, what do you do?", "zh": "那么，Anna，你是做什么工作的？", "say": null },
-      { "speaker": "B", "name": "Anna", "en": "I'm a teacher. I teach English. What about you?", "zh": "我是老师，教英语。你呢？", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "I'm a teacher. I work here. I teach English. What about you?", "zh": "我是老师，在这里工作，教英语。你呢？", "say": null },
       { "speaker": "A", "name": "Lee", "en": "I'm an engineer.", "zh": "我是工程师。", "say": null },
       { "speaker": "B", "name": "Anna", "en": "Oh, an engineer. That's cool.", "zh": "哦，工程师。挺不错的。", "say": null },
       { "speaker": "A", "name": "Lee", "en": "Is Ben a teacher, too?", "zh": "Ben 也是老师吗？", "say": null },
@@ -79,6 +79,7 @@
       { "en": "She is an English teacher.", "zh": "她是英语老师。" },
       { "en": "She is a great teacher.", "zh": "她是一位很好的老师。" },
       { "en": "Lee is from China, and Lee is an engineer.", "zh": "Lee 来自中国，是工程师。" },
+      { "en": "Lee and Anna work in Chengdu.", "zh": "Lee 和 Anna 在成都工作。" },
       { "en": "Ben is from Canada.", "zh": "Ben 来自加拿大。" },
       { "en": "He is not a teacher.", "zh": "他不是老师。" },
       { "en": "He is a doctor.", "zh": "他是医生。" },

@@ -76,7 +76,9 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // App shell. Content JSON is bundled into the JS; audio is cached on first play (below).
+        // App shell. Content JSON is bundled into the JS. Audio is not precached here: the precache
+        // route can't answer <audio>'s byte-range requests. src/lib/audioCache.js fills efs-audio
+        // with full files instead, and the route below slices ranges from them.
         globPatterns: ['**/*.{js,css,html,svg,png,json}'], // the plugin adds manifest.webmanifest itself
         globIgnores: ['audio/**'],
         navigateFallback: 'index.html',
@@ -87,6 +89,8 @@ export default defineConfig({
         runtimeCaching: [
           {
             // Recordings and pre-generated speech under public/audio/: immutable, so cache first.
+            // Ranged requests that miss go to the network (206, not cached); full copies come from
+            // warmAudioCache(), so keep cacheName in sync with AUDIO_CACHE there.
             urlPattern: /\/audio\/.+\.(?:mp3|m4a|aac|ogg|opus|wav|webm)$/i,
             handler: 'CacheFirst',
             options: {

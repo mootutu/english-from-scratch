@@ -6,6 +6,7 @@ import StudyCalendar from '../components/StudyCalendar'
 import { IconAbc, IconArrow, IconBlocks, IconChat, IconCheck, IconEar } from '../components/Icons'
 import HomeIllo from '../illustrations/HomeIllo'
 import { chunks, grammarCards, letters, pairs, testsById } from '../content'
+import { useCanSpeak } from '../lib/capability'
 import { testStatus } from '../lib/gates'
 import {
   buildTodayPlan,
@@ -177,7 +178,8 @@ export default function Today() {
     }
   }, [])
 
-  const steps = buildTodayPlan(state, now)
+  const canSpeak = useCanSpeak()
+  const steps = buildTodayPlan(state, now, canSpeak)
   const stats = learningStats(state, now)
   const first = isFirstVisit(state)
   const target = nextStep(steps)

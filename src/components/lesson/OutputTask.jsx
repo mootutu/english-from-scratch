@@ -13,9 +13,10 @@ const ANCHOR_ORDER = [
 /**
  * C 日 output: write a few sentences from templates → mechanical check (with fixes) →
  * self-check list → compare with three anchor texts → optionally read it aloud and record.
- * Props: lesson, text, onText(text) (kept by the parent so leaving the step keeps the draft), onDone()
+ * Props: lesson, text, onText(text) (kept by the parent, which also saves it for the visit), onDone(),
+ *  blockedNote: when set, the lesson can't be finished yet (A/B not done): shown instead of 完成本课
  */
-export default function OutputTask({ lesson, text, onText, onDone }) {
+export default function OutputTask({ lesson, text, onText, onDone, blockedNote = null }) {
   const output = lesson.output || {}
   const [checked, setChecked] = useState(false)
   const [reviewOpen, setReviewOpen] = useState(false)
@@ -235,13 +236,19 @@ export default function OutputTask({ lesson, text, onText, onDone }) {
               </button>
               {speakOpen && (
                 <div className="lesson-output__record">
-                  <RecordCompare text={text.trim()} storageKey={`lesson-output:${lesson.id}`} />
+                  <RecordCompare key={text.trim()} text={text.trim()} storageKey={`lesson-output:${lesson.id}`} />
                 </div>
               )}
             </div>
           )}
 
-          <NextButton label="完成本课，看小结" onClick={onDone} />
+          {blockedNote ? (
+            <div className="notice notice--warn lesson-output__blocked">
+              <p>{blockedNote}</p>
+            </div>
+          ) : (
+            <NextButton label="完成本课，看小结" onClick={onDone} />
+          )}
         </div>
       )}
     </div>

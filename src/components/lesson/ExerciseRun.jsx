@@ -45,16 +45,21 @@ function listeningSource(ex) {
 export default function ExerciseRun({ exercises, idx, results, onResult, onIndex, onDone, doneLabel, run = 0 }) {
   const ex = exercises[idx]
   const navRef = useRef(null)
+  const answeredAtRef = useRef(0)
   const canSpeak = useCanSpeak()
   const answered = ex ? results[ex.id] !== undefined : false
   const source = listeningSource(ex)
   const silent = source ? isSilent(source, canSpeak) : false
   const last = idx >= exercises.length - 1
 
-  // The answer controls are now disabled: move focus to 下一题.
+  // After an answer each exercise moves focus to its own feedback (verdict, explanation, diff),
+  // and 下一题 comes right after the card, so the next Tab reaches it. A skipped exercise shows
+  // no feedback (its skip button is gone), so focus goes to 下一题 then.
+  const skipped = ex ? results[ex.id] === 'skipped' : false
   useEffect(() => {
-    if (answered) focusQuietly(navRef.current)
-  }, [answered])
+    if (answered) answeredAtRef.current = Date.now()
+    if (skipped) focusQuietly(navRef.current)
+  }, [answered, skipped])
 
   if (!exercises.length) {
     return (
@@ -77,6 +82,8 @@ export default function ExerciseRun({ exercises, idx, results, onResult, onIndex
   }
 
   function next() {
+    // A held or double-pressed key right after answering must not skip past the feedback.
+    if (Date.now() - answeredAtRef.current < 300) return
     stopAll()
     if (last) onDone()
     else onIndex(idx + 1)
@@ -102,6 +109,8 @@ export default function ExerciseRun({ exercises, idx, results, onResult, onIndex
         <ExerciseRenderer key={`${ex.id}:${run}`} exercise={ex} onResult={handleResult} onSkip={handleSkip} />
       </div>
 
+      {answered && <NextButton label={last ? doneLabel : '下一题'} onClick={next} buttonRef={navRef} />}
+
       {results[ex.id] === 'skipped' && (
         <p className="muted lesson-practice__skipped">这题跳过了，不计分。</p>
       )}
@@ -113,8 +122,6 @@ export default function ExerciseRun({ exercises, idx, results, onResult, onIndex
           </button>
         </div>
       )}
-
-      {answered && <NextButton label={last ? doneLabel : '下一题'} onClick={next} buttonRef={navRef} />}
     </div>
   )
 }

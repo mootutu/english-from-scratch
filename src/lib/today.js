@@ -63,9 +63,9 @@ export function courseTarget(progress) {
 
 /**
  * Was a day of this S1 lesson finished today? Returns 'A' | 'B' | 'C' or null.
- * Day C sets doneAt. Days A/B leave no timestamp in progress (learning.completeS1Day), so we also
- * accept optional per-day timestamps if a later version stores them, and otherwise look for that
- * day's new items enrolled into SRS today and not reviewed yet (the best signal available).
+ * Day C sets doneAt; days A/B set dayDoneAt[day] the first time they are finished (never again
+ * once the lesson is done, see learning.completeS1Day). Records from before dayDoneAt existed fall
+ * back to that day's new items enrolled into SRS today and not reviewed yet.
  */
 export function s1DayDoneToday(lesson, state, now = new Date()) {
   const rec = state.progress.lessons[lesson.id]
@@ -129,16 +129,18 @@ export function isFirstVisit(state) {
 /**
  * @param {object} state learner state from storage.js
  * @param {Date} now
+ * @param {boolean|null} canSpeak from useCanSpeak(): when false, listening cards that would be silent
+ *   here don't count as review backlog (Review leaves them due for a device with sound)
  * @returns {Array<{id: string, title: string, detail: string, to: string|null, done: boolean,
  *   minutes: number, blocked?: boolean, reason?: string, optional?: boolean}>}
  */
-export function buildTodayPlan(state, now = new Date()) {
+export function buildTodayPlan(state, now = new Date(), canSpeak = null) {
   const steps = []
   const progress = state.progress
   const today = state.log[todayKey(now)] || { minutes: 0, reviews: 0, newItems: 0 }
 
   // ① Review
-  const due = dueCards(now, state.srs)
+  const due = dueCards(now, state.srs, canSpeak).filter((d) => !d.silent)
   const reviewMinutes = (due.length * SECONDS_PER_REVIEW) / 60
   steps.push({
     id: 'review',
