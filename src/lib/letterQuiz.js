@@ -43,8 +43,9 @@ export function isFairDistractor(target, other) {
 
 /** The target plus up to two confusable letters and random fill, all fair, shuffled. */
 export function letterOptions(target, count = 4) {
-  // With a recorded target, a distractor without a recording would compare an IPA sample
-  // against a TTS example word (q /kw/ and x /ks/ have no sample), so leave those out.
+  // With a recorded target, a distractor without a recording would compare a recording against
+  // a TTS example word, so leave those out. Every letter has an isolated sound today; this
+  // guard only matters if one is removed.
   const recorded = hasRecording(target.audioSound)
   const fair = (l) => isFairDistractor(target, l) && (!recorded || hasRecording(l.audioSound))
   const confusables = shuffle(

@@ -1,5 +1,5 @@
-// Download MP3 transcodes of Wikimedia Commons recordings for the content's audio paths,
-// then regenerate content/audio-manifest.json, content/audio-credits.json and docs/audio-credits.md.
+// Download audio for the content's audio paths: MP3 transcodes of Wikimedia Commons recordings
+// and isolated phonics sounds from Feed the Monster (GitHub, pinned commit); then regenerate content/audio-manifest.json, content/audio-credits.json and docs/audio-credits.md.
 //   node scripts/fetch-commons-audio.mjs            # fetch missing files
 //   node scripts/fetch-commons-audio.mjs --refresh  # re-download everything
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
@@ -24,14 +24,21 @@ const wordTitle = (en) => sources.wordOverrides[en] || `File:En-us-${en}.ogg`
 
 for (const lesson of lessons) for (const w of lesson.words) if (w.audio) targets.set(w.audio, { title: wordTitle(w.en), kind: 'word' })
 for (const p of pairs) for (const side of [p.a, p.b]) if (side.audio) targets.set(side.audio, { title: wordTitle(side.en), kind: 'word' })
+const iso = sources.isolatedSounds
+const isoTitle = (phonemeId) => iso?.files[phonemeId] && `FTM:${iso.files[phonemeId]}`
+/** Isolated sound if Feed the Monster has one, otherwise the Commons IPA sample. */
+function phonemeSource(phonemeId, path) {
+  if (path?.startsWith('sounds/') && isoTitle(phonemeId)) return { title: isoTitle(phonemeId), kind: 'phonics-sound' }
+  const title = sources.phonemes[phonemeId]
+  return title ? { title, kind: 'ipa-sample' } : null
+}
 for (const ph of phonemes) {
-  const title = sources.phonemes[ph.id]
-  if (title && ph.audio) targets.set(ph.audio, { title, kind: 'ipa-sample' })
+  const src = ph.audio && phonemeSource(ph.id, ph.audio)
+  if (src) targets.set(ph.audio, src)
 }
 for (const l of letters) {
-  const ph = phonemes.find((p) => p.id === l.soundPhonemeId)
-  const title = ph && sources.phonemes[ph.id]
-  if (title && l.audioSound) targets.set(l.audioSound, { title, kind: 'ipa-sample' })
+  const src = l.audioSound && phonemeSource(l.soundPhonemeId, l.audioSound)
+  if (src) targets.set(l.audioSound, src)
 }
 
 async function api(params) {
@@ -70,8 +77,21 @@ const NEEDS_ATTRIBUTION = (license) => /\bCC BY\b/i.test(license || '')
 const prevCredits = existsSync(join(C, 'audio-credits.json')) ? JSON.parse(readFileSync(join(C, 'audio-credits.json'), 'utf8')) : []
 const prevByPath = Object.fromEntries(prevCredits.map((c) => [c.path, c]))
 
-const titles = [...new Set([...targets.values()].map((t) => t.title))]
+const titles = [...new Set([...targets.values()].map((t) => t.title))].filter((t) => t.startsWith('File:'))
 const meta = new Map()
+
+// Feed the Monster files: fixed attribution from the repo's LICENSE, URLs pinned to a commit.
+for (const t of new Set([...targets.values()].map((x) => x.title).filter((x) => x.startsWith('FTM:')))) {
+  const file = t.slice(4)
+  const repoPath = `${iso.dir}/${file}`.split('/').map(encodeURIComponent).join('/')
+  meta.set(t, {
+    mp3: `https://raw.githubusercontent.com/${iso.repo}/${iso.ref}/${repoPath}`,
+    page: `https://github.com/${iso.repo}/blob/${iso.ref}/${repoPath}`,
+    artist: iso.author,
+    license: iso.license,
+    licenseUrl: iso.licenseUrl,
+  })
+}
 for (let i = 0; i < titles.length; i += 40) {
   const batch = titles.slice(i, i + 40)
   const data = await api({
@@ -203,16 +223,17 @@ writeFileSync(
 )
 
 const byLicense = credits.reduce((acc, c) => ((acc[c.license] = (acc[c.license] || 0) + 1), acc), {})
-const row = (c) => `| \`${c.path}\` | [${c.title.replace(/^File:/, '')}](${c.page}) | ${c.artist.replace(/\|/g, '/')} | ${c.licenseUrl ? `[${c.license}](${c.licenseUrl})` : c.license} |`
+const row = (c) => `| \`${c.path}\` | [${c.title.replace(/^File:/, '').replace(/^FTM:/, 'Feed the Monster · ')}](${c.page}) | ${c.artist.replace(/\|/g, '/')} | ${c.licenseUrl ? `[${c.license}](${c.licenseUrl})` : c.license} |`
 const md = `# 音频来源
 
-本站的录音来自 [Wikimedia Commons](https://commons.wikimedia.org/)，使用 Commons 提供的 MP3 转码版本，未做其他修改。各文件的作者和许可证见下表；CC BY-SA 许可的文件以同样的许可证再分发。
+本站的录音来自 [Wikimedia Commons](https://commons.wikimedia.org/)（使用 Commons 提供的 MP3 转码版本）和开源识字游戏 [Feed the Monster](https://github.com/curiouslearning/FeedTheMonster)（原始 WAV 文件），都未做其他修改。各文件的作者和许可证见下表；CC BY-SA 许可的文件以同样的许可证再分发。
 
 本文件由 \`npm run fetch:audio\`（scripts/fetch-commons-audio.mjs）根据 \`content/audio-sources.json\` 自动生成，请不要手工修改。
 
 - 共 ${credits.length} 个文件：${Object.entries(byLicense).map(([k, v]) => `${k} ${v} 个`).join('，')}
 - **单词与对立词**：美式英语真人录音（Commons 上的 \`En-us-*\` 系列；fan、black、fool 用的是 Lingua Libre 的录音，文件信息里没有注明说话人的口音）。
-- **音素和字母音**：语音学的 IPA 标准音样本，用来示范单个音怎么发；不是美式英语母语者的录音，元音和美式实际发音略有差别。辅音样本约 2 秒，把这个辅音放在几个音节里示范，所以拼读步骤只播放元音样本，辅音只做高亮。双元音和 /kw/、/ks/ 还没有样本，继续用例词代读。
+- **音素和字母音**：美式英语的单音录音（每个文件只有一个音，来自 Feed the Monster，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，许可声明见其 [LICENSE](https://github.com/${iso.repo}/blob/${iso.ref}/LICENSE)），用于字母音、拼读和拼写题。
+- **/θ/、/ð/、/ŋ/、/ə/**：Feed the Monster 没有这几个音，暂用语音学的 IPA 标准音样本（不是美式英语录音；辅音样本约 2 秒，把这个辅音放在几个音节里示范，所以拼读时这三个辅音只高亮、不发声）。双元音还没有样本，继续用例词代读。
 - **字母名、语块、慢速拼读**：还没有录音，使用设备的语音合成（TTS）。
 
 ## 还缺的录音
@@ -225,7 +246,13 @@ ${missing.length ? missing.map((m) => `- \`${m.path}\` ← ${m.title}（${m.reas
 |---|---|---|---|
 ${credits.filter((c) => c.kind === 'word').map(row).join('\n')}
 
-## IPA 标准音样本（音素、字母音）
+## 单音录音（Feed the Monster，音素和字母音）
+
+| 文件 | 来源 | 作者 | 许可证 |
+|---|---|---|---|
+${credits.filter((c) => c.kind === 'phonics-sound').map(row).join('\n')}
+
+## IPA 标准音样本（/θ/、/ð/、/ŋ/、/ə/）
 
 | 文件 | 来源 | 作者 | 许可证 |
 |---|---|---|---|

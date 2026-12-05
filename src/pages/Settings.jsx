@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import AudioButton from '../components/AudioButton'
 import IpaText from '../components/IpaText'
 import PageHero from '../components/PageHero'
@@ -357,7 +358,7 @@ export default function Settings() {
                 English from Scratch 是一个免费、开源的英语自学网站，写给零基础的中文母语成年人，从 A0 学到 B1。
               </p>
               <p className="muted">
-                单词和对立词的录音是 Wikimedia Commons 上的美式英语真人录音；音素和字母音用的是语音学的 IPA 标准音样本（按钮旁标着「IPA 示范音」）。大多数文件采用 CC BY-SA 许可，作者和许可证见下方「音频来源与许可证」。没有录音的内容用设备的语音合成朗读。
+                单词和对立词的录音是 Wikimedia Commons 上的美式英语真人录音（CC BY-SA 等）；字母音和单个音素来自开源识字游戏 Feed the Monster 的美式单音录音（CC BY 4.0）；/θ/、/ð/、/ŋ/、/ə/ 暂用语音学的 IPA 标准音样本（按钮旁标着「IPA 示范音」）。作者和许可证见下方「音频来源与许可证」。没有录音的内容用设备的语音合成朗读。
               </p>
               <ul className="settings-links">
                 <li>
@@ -379,6 +380,11 @@ export default function Settings() {
                   <a className="text-link" href={`${REPO}/blob/main/docs/audio-credits.md`} target="_blank" rel="noreferrer">
                     音频来源与许可证
                   </a>
+                </li>
+                <li>
+                  <Link className="text-link" to="/sounds">
+                    单音试听
+                  </Link>
                 </li>
                 <li>
                   <a className="text-link" href={`${REPO}/issues`} target="_blank" rel="noreferrer">

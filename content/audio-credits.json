@@ -1,221 +1,5 @@
 [
   {
-    "path": "letters/sound/a.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Near-open front unrounded vowel.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Near-open_front_unrounded_vowel.ogg",
-    "artist": "Denelson83",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "path": "letters/sound/b.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Voiced bilabial plosive.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Voiced_bilabial_plosive.ogg",
-    "artist": "Peter Isotalo",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "path": "letters/sound/c.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Voiceless velar plosive.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Voiceless_velar_plosive.ogg",
-    "artist": "Peter Isotalo",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "path": "letters/sound/d.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Voiced alveolar plosive.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Voiced_alveolar_plosive.ogg",
-    "artist": "Peter Isotalo",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "path": "letters/sound/e.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Open-mid front unrounded vowel.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Open-mid_front_unrounded_vowel.ogg",
-    "artist": "Denelson83",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "path": "letters/sound/f.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Voiceless labiodental fricative.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Voiceless_labiodental_fricative.ogg",
-    "artist": "Peter Isotalo",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "path": "letters/sound/g.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Voiced velar plosive.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Voiced_velar_plosive.ogg",
-    "artist": "Peter Isotalo",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "path": "letters/sound/h.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Voiceless glottal fricative.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Voiceless_glottal_fricative.ogg",
-    "artist": "Peter Isotalo",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "path": "letters/sound/i.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Near-close near-front unrounded vowel.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Near-close_near-front_unrounded_vowel.ogg",
-    "artist": "Denelson83",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "path": "letters/sound/j.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Voiced palato-alveolar affricate.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Voiced_palato-alveolar_affricate.ogg",
-    "artist": "Octane (English Wikipedia)",
-    "license": "Public domain",
-    "licenseUrl": null
-  },
-  {
-    "path": "letters/sound/k.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Voiceless velar plosive.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Voiceless_velar_plosive.ogg",
-    "artist": "Peter Isotalo",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "path": "letters/sound/l.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Alveolar lateral approximant.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Alveolar_lateral_approximant.ogg",
-    "artist": "Peter Isotalo",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "path": "letters/sound/m.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Bilabial nasal.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Bilabial_nasal.ogg",
-    "artist": "Peter Isotalo",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "path": "letters/sound/n.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Alveolar nasal.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Alveolar_nasal.ogg",
-    "artist": "Peter Isotalo",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "path": "letters/sound/o.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Open back unrounded vowel.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Open_back_unrounded_vowel.ogg",
-    "artist": "Denelson83",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "path": "letters/sound/p.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Voiceless bilabial plosive.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Voiceless_bilabial_plosive.ogg",
-    "artist": "Peter Isotalo",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "path": "letters/sound/r.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Alveolar approximant.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Alveolar_approximant.ogg",
-    "artist": "Erutuon",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "path": "letters/sound/s.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Voiceless alveolar sibilant.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Voiceless_alveolar_sibilant.ogg",
-    "artist": "Peter Isotalo",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "path": "letters/sound/t.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Voiceless alveolar plosive.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Voiceless_alveolar_plosive.ogg",
-    "artist": "Peter Isotalo",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "path": "letters/sound/u.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Open-mid back unrounded vowel.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Open-mid_back_unrounded_vowel.ogg",
-    "artist": "Denelson83",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "path": "letters/sound/v.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Voiced labiodental fricative.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Voiced_labiodental_fricative.ogg",
-    "artist": "Peter Isotalo",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "path": "letters/sound/w.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Voiced labio-velar approximant.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Voiced_labio-velar_approximant.ogg",
-    "artist": "Peter Isotalo",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "path": "letters/sound/y.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Palatal approximant.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Palatal_approximant.ogg",
-    "artist": "Peter Isotalo (User:Karmosin)",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "path": "letters/sound/z.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Voiced alveolar sibilant.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Voiced_alveolar_sibilant.ogg",
-    "artist": "Peter Isotalo",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
     "path": "pairs/bad.mp3",
     "kind": "word",
     "title": "File:En-us-bad.ogg",
@@ -405,154 +189,10 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
-    "path": "phonemes/ae.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Near-open front unrounded vowel.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Near-open_front_unrounded_vowel.ogg",
-    "artist": "Denelson83",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "path": "phonemes/b.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Voiced bilabial plosive.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Voiced_bilabial_plosive.ogg",
-    "artist": "Peter Isotalo",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "path": "phonemes/ch.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Voiceless palato-alveolar affricate.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Voiceless_palato-alveolar_affricate.ogg",
-    "artist": "Peter Isotalo",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
-  },
-  {
-    "path": "phonemes/d.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Voiced alveolar plosive.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Voiced_alveolar_plosive.ogg",
-    "artist": "Peter Isotalo",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
     "path": "phonemes/dh.mp3",
     "kind": "ipa-sample",
     "title": "File:Voiced dental fricative.ogg",
     "page": "https://commons.wikimedia.org/wiki/File:Voiced_dental_fricative.ogg",
-    "artist": "Peter Isotalo",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "path": "phonemes/dzh.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Voiced palato-alveolar affricate.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Voiced_palato-alveolar_affricate.ogg",
-    "artist": "Octane (English Wikipedia)",
-    "license": "Public domain",
-    "licenseUrl": null
-  },
-  {
-    "path": "phonemes/e.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Open-mid front unrounded vowel.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Open-mid_front_unrounded_vowel.ogg",
-    "artist": "Denelson83",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "path": "phonemes/ee.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Close front unrounded vowel.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Close_front_unrounded_vowel.ogg",
-    "artist": "Denelson83",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "path": "phonemes/f.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Voiceless labiodental fricative.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Voiceless_labiodental_fricative.ogg",
-    "artist": "Peter Isotalo",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "path": "phonemes/g.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Voiced velar plosive.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Voiced_velar_plosive.ogg",
-    "artist": "Peter Isotalo",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "path": "phonemes/h.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Voiceless glottal fricative.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Voiceless_glottal_fricative.ogg",
-    "artist": "Peter Isotalo",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "path": "phonemes/i.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Near-close near-front unrounded vowel.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Near-close_near-front_unrounded_vowel.ogg",
-    "artist": "Denelson83",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "path": "phonemes/j.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Palatal approximant.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Palatal_approximant.ogg",
-    "artist": "Peter Isotalo (User:Karmosin)",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "path": "phonemes/k.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Voiceless velar plosive.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Voiceless_velar_plosive.ogg",
-    "artist": "Peter Isotalo",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "path": "phonemes/l.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Alveolar lateral approximant.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Alveolar_lateral_approximant.ogg",
-    "artist": "Peter Isotalo",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "path": "phonemes/m.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Bilabial nasal.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Bilabial_nasal.ogg",
-    "artist": "Peter Isotalo",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "path": "phonemes/n.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Alveolar nasal.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Alveolar_nasal.ogg",
     "artist": "Peter Isotalo",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
@@ -567,65 +207,11 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
-    "path": "phonemes/o.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Open back unrounded vowel.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Open_back_unrounded_vowel.ogg",
-    "artist": "Denelson83",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "path": "phonemes/p.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Voiceless bilabial plosive.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Voiceless_bilabial_plosive.ogg",
-    "artist": "Peter Isotalo",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "path": "phonemes/r.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Alveolar approximant.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Alveolar_approximant.ogg",
-    "artist": "Erutuon",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "path": "phonemes/s.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Voiceless alveolar sibilant.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Voiceless_alveolar_sibilant.ogg",
-    "artist": "Peter Isotalo",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
     "path": "phonemes/schwa.mp3",
     "kind": "ipa-sample",
     "title": "File:Mid-central vowel.ogg",
     "page": "https://commons.wikimedia.org/wiki/File:Mid-central_vowel.ogg",
     "artist": "Denelson83",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "path": "phonemes/sh.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Voiceless palato-alveolar sibilant.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Voiceless_palato-alveolar_sibilant.ogg",
-    "artist": "Peter Isotalo",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "path": "phonemes/t.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Voiceless alveolar plosive.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Voiceless_alveolar_plosive.ogg",
-    "artist": "Peter Isotalo",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
@@ -639,40 +225,256 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
-    "path": "phonemes/u.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Open-mid back unrounded vowel.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Open-mid_back_unrounded_vowel.ogg",
-    "artist": "Denelson83",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    "path": "sounds/ae.wav",
+    "kind": "phonics-sound",
+    "title": "FTM:a.WAV",
+    "page": "https://github.com/curiouslearning/FeedTheMonster/blob/60ab8c058026a2543c8187bdd59e4218358db6b6/Feed%20the%20Monster/Assets/Resources/Sounds/Voice/Letters/a.WAV",
+    "artist": "Feed the Monster — Apps Factory consortium (2016); English version © 2017–2022 Curious Learning",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
   },
   {
-    "path": "phonemes/v.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Voiced labiodental fricative.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Voiced_labiodental_fricative.ogg",
-    "artist": "Peter Isotalo",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    "path": "sounds/b.wav",
+    "kind": "phonics-sound",
+    "title": "FTM:b.WAV",
+    "page": "https://github.com/curiouslearning/FeedTheMonster/blob/60ab8c058026a2543c8187bdd59e4218358db6b6/Feed%20the%20Monster/Assets/Resources/Sounds/Voice/Letters/b.WAV",
+    "artist": "Feed the Monster — Apps Factory consortium (2016); English version © 2017–2022 Curious Learning",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
   },
   {
-    "path": "phonemes/w.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Voiced labio-velar approximant.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Voiced_labio-velar_approximant.ogg",
-    "artist": "Peter Isotalo",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    "path": "sounds/ch.wav",
+    "kind": "phonics-sound",
+    "title": "FTM:ch.wav",
+    "page": "https://github.com/curiouslearning/FeedTheMonster/blob/60ab8c058026a2543c8187bdd59e4218358db6b6/Feed%20the%20Monster/Assets/Resources/Sounds/Voice/Letters/ch.wav",
+    "artist": "Feed the Monster — Apps Factory consortium (2016); English version © 2017–2022 Curious Learning",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
   },
   {
-    "path": "phonemes/z.mp3",
-    "kind": "ipa-sample",
-    "title": "File:Voiced alveolar sibilant.ogg",
-    "page": "https://commons.wikimedia.org/wiki/File:Voiced_alveolar_sibilant.ogg",
-    "artist": "Peter Isotalo",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    "path": "sounds/d.wav",
+    "kind": "phonics-sound",
+    "title": "FTM:d.WAV",
+    "page": "https://github.com/curiouslearning/FeedTheMonster/blob/60ab8c058026a2543c8187bdd59e4218358db6b6/Feed%20the%20Monster/Assets/Resources/Sounds/Voice/Letters/d.WAV",
+    "artist": "Feed the Monster — Apps Factory consortium (2016); English version © 2017–2022 Curious Learning",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "path": "sounds/dzh.wav",
+    "kind": "phonics-sound",
+    "title": "FTM:j.WAV",
+    "page": "https://github.com/curiouslearning/FeedTheMonster/blob/60ab8c058026a2543c8187bdd59e4218358db6b6/Feed%20the%20Monster/Assets/Resources/Sounds/Voice/Letters/j.WAV",
+    "artist": "Feed the Monster — Apps Factory consortium (2016); English version © 2017–2022 Curious Learning",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "path": "sounds/e.wav",
+    "kind": "phonics-sound",
+    "title": "FTM:e.WAV",
+    "page": "https://github.com/curiouslearning/FeedTheMonster/blob/60ab8c058026a2543c8187bdd59e4218358db6b6/Feed%20the%20Monster/Assets/Resources/Sounds/Voice/Letters/e.WAV",
+    "artist": "Feed the Monster — Apps Factory consortium (2016); English version © 2017–2022 Curious Learning",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "path": "sounds/ee.wav",
+    "kind": "phonics-sound",
+    "title": "FTM:ee.wav",
+    "page": "https://github.com/curiouslearning/FeedTheMonster/blob/60ab8c058026a2543c8187bdd59e4218358db6b6/Feed%20the%20Monster/Assets/Resources/Sounds/Voice/Letters/ee.wav",
+    "artist": "Feed the Monster — Apps Factory consortium (2016); English version © 2017–2022 Curious Learning",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "path": "sounds/f.wav",
+    "kind": "phonics-sound",
+    "title": "FTM:f.WAV",
+    "page": "https://github.com/curiouslearning/FeedTheMonster/blob/60ab8c058026a2543c8187bdd59e4218358db6b6/Feed%20the%20Monster/Assets/Resources/Sounds/Voice/Letters/f.WAV",
+    "artist": "Feed the Monster — Apps Factory consortium (2016); English version © 2017–2022 Curious Learning",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "path": "sounds/g.wav",
+    "kind": "phonics-sound",
+    "title": "FTM:g.WAV",
+    "page": "https://github.com/curiouslearning/FeedTheMonster/blob/60ab8c058026a2543c8187bdd59e4218358db6b6/Feed%20the%20Monster/Assets/Resources/Sounds/Voice/Letters/g.WAV",
+    "artist": "Feed the Monster — Apps Factory consortium (2016); English version © 2017–2022 Curious Learning",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "path": "sounds/h.wav",
+    "kind": "phonics-sound",
+    "title": "FTM:h.WAV",
+    "page": "https://github.com/curiouslearning/FeedTheMonster/blob/60ab8c058026a2543c8187bdd59e4218358db6b6/Feed%20the%20Monster/Assets/Resources/Sounds/Voice/Letters/h.WAV",
+    "artist": "Feed the Monster — Apps Factory consortium (2016); English version © 2017–2022 Curious Learning",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "path": "sounds/i.wav",
+    "kind": "phonics-sound",
+    "title": "FTM:i.WAV",
+    "page": "https://github.com/curiouslearning/FeedTheMonster/blob/60ab8c058026a2543c8187bdd59e4218358db6b6/Feed%20the%20Monster/Assets/Resources/Sounds/Voice/Letters/i.WAV",
+    "artist": "Feed the Monster — Apps Factory consortium (2016); English version © 2017–2022 Curious Learning",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "path": "sounds/j.wav",
+    "kind": "phonics-sound",
+    "title": "FTM:y.WAV",
+    "page": "https://github.com/curiouslearning/FeedTheMonster/blob/60ab8c058026a2543c8187bdd59e4218358db6b6/Feed%20the%20Monster/Assets/Resources/Sounds/Voice/Letters/y.WAV",
+    "artist": "Feed the Monster — Apps Factory consortium (2016); English version © 2017–2022 Curious Learning",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "path": "sounds/k.wav",
+    "kind": "phonics-sound",
+    "title": "FTM:k.WAV",
+    "page": "https://github.com/curiouslearning/FeedTheMonster/blob/60ab8c058026a2543c8187bdd59e4218358db6b6/Feed%20the%20Monster/Assets/Resources/Sounds/Voice/Letters/k.WAV",
+    "artist": "Feed the Monster — Apps Factory consortium (2016); English version © 2017–2022 Curious Learning",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "path": "sounds/ks.wav",
+    "kind": "phonics-sound",
+    "title": "FTM:x.WAV",
+    "page": "https://github.com/curiouslearning/FeedTheMonster/blob/60ab8c058026a2543c8187bdd59e4218358db6b6/Feed%20the%20Monster/Assets/Resources/Sounds/Voice/Letters/x.WAV",
+    "artist": "Feed the Monster — Apps Factory consortium (2016); English version © 2017–2022 Curious Learning",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "path": "sounds/kw.wav",
+    "kind": "phonics-sound",
+    "title": "FTM:qu.WAV",
+    "page": "https://github.com/curiouslearning/FeedTheMonster/blob/60ab8c058026a2543c8187bdd59e4218358db6b6/Feed%20the%20Monster/Assets/Resources/Sounds/Voice/Letters/qu.WAV",
+    "artist": "Feed the Monster — Apps Factory consortium (2016); English version © 2017–2022 Curious Learning",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "path": "sounds/l.wav",
+    "kind": "phonics-sound",
+    "title": "FTM:l.WAV",
+    "page": "https://github.com/curiouslearning/FeedTheMonster/blob/60ab8c058026a2543c8187bdd59e4218358db6b6/Feed%20the%20Monster/Assets/Resources/Sounds/Voice/Letters/l.WAV",
+    "artist": "Feed the Monster — Apps Factory consortium (2016); English version © 2017–2022 Curious Learning",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "path": "sounds/m.wav",
+    "kind": "phonics-sound",
+    "title": "FTM:m.WAV",
+    "page": "https://github.com/curiouslearning/FeedTheMonster/blob/60ab8c058026a2543c8187bdd59e4218358db6b6/Feed%20the%20Monster/Assets/Resources/Sounds/Voice/Letters/m.WAV",
+    "artist": "Feed the Monster — Apps Factory consortium (2016); English version © 2017–2022 Curious Learning",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "path": "sounds/n.wav",
+    "kind": "phonics-sound",
+    "title": "FTM:n.WAV",
+    "page": "https://github.com/curiouslearning/FeedTheMonster/blob/60ab8c058026a2543c8187bdd59e4218358db6b6/Feed%20the%20Monster/Assets/Resources/Sounds/Voice/Letters/n.WAV",
+    "artist": "Feed the Monster — Apps Factory consortium (2016); English version © 2017–2022 Curious Learning",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "path": "sounds/o.wav",
+    "kind": "phonics-sound",
+    "title": "FTM:o.WAV",
+    "page": "https://github.com/curiouslearning/FeedTheMonster/blob/60ab8c058026a2543c8187bdd59e4218358db6b6/Feed%20the%20Monster/Assets/Resources/Sounds/Voice/Letters/o.WAV",
+    "artist": "Feed the Monster — Apps Factory consortium (2016); English version © 2017–2022 Curious Learning",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "path": "sounds/p.wav",
+    "kind": "phonics-sound",
+    "title": "FTM:p.WAV",
+    "page": "https://github.com/curiouslearning/FeedTheMonster/blob/60ab8c058026a2543c8187bdd59e4218358db6b6/Feed%20the%20Monster/Assets/Resources/Sounds/Voice/Letters/p.WAV",
+    "artist": "Feed the Monster — Apps Factory consortium (2016); English version © 2017–2022 Curious Learning",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "path": "sounds/r.wav",
+    "kind": "phonics-sound",
+    "title": "FTM:r.WAV",
+    "page": "https://github.com/curiouslearning/FeedTheMonster/blob/60ab8c058026a2543c8187bdd59e4218358db6b6/Feed%20the%20Monster/Assets/Resources/Sounds/Voice/Letters/r.WAV",
+    "artist": "Feed the Monster — Apps Factory consortium (2016); English version © 2017–2022 Curious Learning",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "path": "sounds/s.wav",
+    "kind": "phonics-sound",
+    "title": "FTM:s.WAV",
+    "page": "https://github.com/curiouslearning/FeedTheMonster/blob/60ab8c058026a2543c8187bdd59e4218358db6b6/Feed%20the%20Monster/Assets/Resources/Sounds/Voice/Letters/s.WAV",
+    "artist": "Feed the Monster — Apps Factory consortium (2016); English version © 2017–2022 Curious Learning",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "path": "sounds/sh.wav",
+    "kind": "phonics-sound",
+    "title": "FTM:sh.wav",
+    "page": "https://github.com/curiouslearning/FeedTheMonster/blob/60ab8c058026a2543c8187bdd59e4218358db6b6/Feed%20the%20Monster/Assets/Resources/Sounds/Voice/Letters/sh.wav",
+    "artist": "Feed the Monster — Apps Factory consortium (2016); English version © 2017–2022 Curious Learning",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "path": "sounds/t.wav",
+    "kind": "phonics-sound",
+    "title": "FTM:t.WAV",
+    "page": "https://github.com/curiouslearning/FeedTheMonster/blob/60ab8c058026a2543c8187bdd59e4218358db6b6/Feed%20the%20Monster/Assets/Resources/Sounds/Voice/Letters/t.WAV",
+    "artist": "Feed the Monster — Apps Factory consortium (2016); English version © 2017–2022 Curious Learning",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "path": "sounds/u.wav",
+    "kind": "phonics-sound",
+    "title": "FTM:u.WAV",
+    "page": "https://github.com/curiouslearning/FeedTheMonster/blob/60ab8c058026a2543c8187bdd59e4218358db6b6/Feed%20the%20Monster/Assets/Resources/Sounds/Voice/Letters/u.WAV",
+    "artist": "Feed the Monster — Apps Factory consortium (2016); English version © 2017–2022 Curious Learning",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "path": "sounds/v.wav",
+    "kind": "phonics-sound",
+    "title": "FTM:v.WAV",
+    "page": "https://github.com/curiouslearning/FeedTheMonster/blob/60ab8c058026a2543c8187bdd59e4218358db6b6/Feed%20the%20Monster/Assets/Resources/Sounds/Voice/Letters/v.WAV",
+    "artist": "Feed the Monster — Apps Factory consortium (2016); English version © 2017–2022 Curious Learning",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "path": "sounds/w.wav",
+    "kind": "phonics-sound",
+    "title": "FTM:w.WAV",
+    "page": "https://github.com/curiouslearning/FeedTheMonster/blob/60ab8c058026a2543c8187bdd59e4218358db6b6/Feed%20the%20Monster/Assets/Resources/Sounds/Voice/Letters/w.WAV",
+    "artist": "Feed the Monster — Apps Factory consortium (2016); English version © 2017–2022 Curious Learning",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "path": "sounds/z.wav",
+    "kind": "phonics-sound",
+    "title": "FTM:z.WAV",
+    "page": "https://github.com/curiouslearning/FeedTheMonster/blob/60ab8c058026a2543c8187bdd59e4218358db6b6/Feed%20the%20Monster/Assets/Resources/Sounds/Voice/Letters/z.WAV",
+    "artist": "Feed the Monster — Apps Factory consortium (2016); English version © 2017–2022 Curious Learning",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
   },
   {
     "path": "words/back.mp3",

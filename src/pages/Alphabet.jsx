@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { phonemeAudioKind } from '../lib/phonics'
 import PageHero from '../components/PageHero'
 import AudioButton from '../components/AudioButton'
 import IpaText from '../components/IpaText'
@@ -133,7 +135,11 @@ export default function Alphabet() {
           </h2>
         </div>
         <p className="alphabet-intro">
-          S0 只认这 8 个和中文差别最大的符号。完整音标表留到下一阶段再查。
+          S0 只认这 8 个和中文差别最大的符号。完整音标表留到下一阶段再查。想把每个音单独听一遍，去{' '}
+          <Link to="/sounds" className="text-link">
+            单音试听
+          </Link>
+          。
         </p>
         {keyPhonemes.length === 0 ? (
           <div className="notice">
@@ -149,7 +155,13 @@ export default function Alphabet() {
                     audio={p.audio}
                     text={p.example}
                     fallbackNote="例词代读"
-                    ariaLabel={hasRecording(p.audio) ? `播放 ${p.ipa}（IPA 示范音）` : `播放 ${p.ipa}（例词 ${p.example}）`}
+                    ariaLabel={
+                      phonemeAudioKind(p) === 'isolated'
+                        ? `播放 ${p.ipa}`
+                        : phonemeAudioKind(p) === 'ipa-sample'
+                          ? `播放 ${p.ipa}（IPA 示范音）`
+                          : `播放 ${p.ipa}（例词 ${p.example}）`
+                    }
                   />
                 </div>
                 <p className="alphabet-phoneme__eg">
@@ -443,7 +455,7 @@ function LetterPractice() {
     return (
       <div className="card alphabet-practice">
         <p>
-          听一个字母音，从 4 个字母里选出它。有 IPA 示范音的字母直接播放这个音；还没有录音的，会用例词代读，听例词里这个字母发的音。
+          听一个字母音（这个字母单独发的音，不是字母名），从 4 个字母里选出它。
         </p>
         {silent ? (
           <NoVoiceNotice what="听音选字母" />

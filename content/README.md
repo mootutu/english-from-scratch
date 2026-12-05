@@ -12,7 +12,8 @@ appends newly added ids to the manifest.
 
 Audio paths are relative to `public/audio/`. A path only plays if it is listed in
 `audio-manifest.json`; otherwise the app speaks the item's TTS fallback and shows a badge.
-Recordings are tracked in `docs/audio-credits.md`.
+Recordings are tracked in `docs/audio-credits.md`; sources are configured in `audio-sources.json`
+and fetched with `npm run fetch:audio` (Wikimedia Commons + Feed the Monster isolated sounds).
 
 ## letters.json — 26 entries, A–Z order
 
@@ -29,7 +30,7 @@ Recordings are tracked in `docs/audio-credits.md`.
   "mouthTip": "下巴放低，嘴角往两边拉。",
   "confusable": ["e"],            // optional, lowercase letters often mixed up
   "audioName": "letters/name/a.mp3",
-  "audioSound": "letters/sound/a.mp3"
+  "audioSound": "sounds/ae.wav"        // isolated sound of soundPhonemeId (Feed the Monster)
 }
 ```
 
@@ -43,7 +44,7 @@ Recordings are tracked in `docs/audio-credits.md`.
   "example": "cat",
   "mouthTip": "…",
   "chineseTrap": "…",             // optional: typical Chinese-speaker substitution
-  "audio": "phonemes/ae.mp3"
+  "audio": "sounds/ae.wav"           // sounds/<key>.wav = isolated sound; phonemes/<key>.mp3 = Commons IPA sample
 }
 ```
 

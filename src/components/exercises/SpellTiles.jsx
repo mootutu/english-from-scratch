@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { phonemesById } from '../../content'
 import { isSilent } from '../../lib/audio'
 import { useCanSpeak } from '../../lib/capability'
+import { graphemePhoneme, playTileSound } from '../../lib/phonics'
 import AudioButton from '../AudioButton'
 import IpaText from '../IpaText'
 import NoVoiceNotice from '../NoVoiceNotice'
@@ -29,8 +30,8 @@ function seeded(str) {
 function buildTiles(word, distractors) {
   const segs = word.segments || []
   const tiles = [
-    ...segs.map((s, i) => ({ key: `s${i}`, g: s.g, answer: i })),
-    ...distractors.map((g, i) => ({ key: `d${i}`, g, answer: -1 })),
+    ...segs.map((s, i) => ({ key: `s${i}`, g: s.g, answer: i, phonemeId: s.phonemeId })),
+    ...distractors.map((g, i) => ({ key: `d${i}`, g, answer: -1, phonemeId: graphemePhoneme[g.toLowerCase()] })),
   ]
   const rand = seeded(`${word.en}|${distractors.join(',')}`)
   for (let i = tiles.length - 1; i > 0; i -= 1) {
@@ -98,6 +99,8 @@ export default function SpellTiles({ word, distractors = [], onResult, showMeani
     next[idx] = tile.key
     focusNext.current = next.every(Boolean) ? 'check' : 'tile'
     setSlots(next)
+    // Say the tile's sound (not its letter name); see playTileSound.
+    if (tile.phonemeId) playTileSound(tile.phonemeId)
   }
 
   function removeAt(i) {
