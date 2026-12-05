@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Link, Route, Routes } from 'react-router-dom'
+import { Link, Navigate, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import PageHero from './components/PageHero'
 import { requestPersistence } from './lib/storage'
@@ -13,6 +13,12 @@ import Review from './pages/Review'
 import Settings from './pages/Settings'
 import Sounds from './pages/Sounds'
 import Today from './pages/Today'
+import Lesson from './pages/Lesson'
+import Grammar from './pages/Grammar'
+import MapPage from './pages/Map'
+import Test from './pages/Test'
+import SightWords from './pages/SightWords'
+import Me from './pages/Me'
 
 function NotFound() {
   return (
@@ -42,6 +48,14 @@ export default function App() {
         <Route path="review" element={<Review />} />
         <Route path="settings" element={<Settings />} />
         <Route path="sounds" element={<Sounds />} />
+        <Route path="ipa" element={<Navigate to="/sounds" replace />} />
+        <Route path="lesson/:id" element={<Lesson />} />
+        <Route path="grammar" element={<Grammar />} />
+        <Route path="grammar/:id" element={<Grammar />} />
+        <Route path="map" element={<MapPage />} />
+        <Route path="test/:id" element={<Test />} />
+        <Route path="sight-words" element={<SightWords />} />
+        <Route path="me" element={<Me />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

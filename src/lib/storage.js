@@ -2,7 +2,7 @@
 // Usage in React: const [state, update] = useStore(); update(draft => { draft.x = 1 })
 import { useSyncExternalStore } from 'react'
 import idManifest from '../../content/id-manifest.json'
-import { FACES, itemById, lessonsById, pairsById } from '../content'
+import { FACES, allLessonsById, itemById, pairsById } from '../content'
 
 export const STORAGE_KEY = 'efs:v1'
 /** Data that could not be read is copied here (with a timestamp) instead of being overwritten. */
@@ -18,12 +18,18 @@ export function defaultState() {
       dailyGoalMin: 45,
       lastBackupAt: null,
       persisted: null,
+      // 我的名片 (#/me): { name, from, city, job, family, like } — all optional strings
+      profile: {},
     },
     // srs['itemId:face'] = { kind, card: <ts-fsrs Card with ISO dates>, retired? }
     srs: {},
     progress: {
       // lessons[lessonId] = { status: 'started' | 'done', stars, doneAt }
+      //   S1 lessons also keep daysDone: ['A','B','C'] (see learning.completeS1Day)
       lessons: {},
+      // tests[testId] = { attempts, best, lastScore, subs: {sectionId: 0..1}, lastAt, passedAt,
+      //                   retestAt, softUnlocked, seenItemIds: [] }   (see lib/gates.js)
+      tests: {},
     },
     // pairs[pairId] = { seen, wrong, last }
     pairs: {},
@@ -85,7 +91,7 @@ function migrate(s) {
   const lessons = {}
   for (const [id, rec] of Object.entries(s.progress.lessons)) {
     const to = resolveId(id)
-    if (lessonsById[to] && isPlainObject(rec) && !lessons[to]) lessons[to] = rec
+    if (allLessonsById[to] && isPlainObject(rec) && !lessons[to]) lessons[to] = rec
   }
   s.progress.lessons = lessons
 
@@ -113,7 +119,7 @@ function normalize(parsed) {
     version: 1,
     settings: { ...base.settings, ...obj(parsed.settings, {}) },
     srs: obj(parsed.srs, base.srs),
-    progress: { ...base.progress, ...progress, lessons: obj(progress.lessons, {}) },
+    progress: { ...base.progress, ...progress, lessons: obj(progress.lessons, {}), tests: obj(progress.tests, {}) },
     pairs: obj(parsed.pairs, base.pairs),
     mistakes: Array.isArray(parsed.mistakes) ? parsed.mistakes : [],
     log: obj(parsed.log, base.log),

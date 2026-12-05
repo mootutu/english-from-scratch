@@ -1,0 +1,15 @@
+{
+  "id": "test_s0",
+  "stage": 0,
+  "titleZh": "S0 关卡：发音地基",
+  "minutes": 15,
+  "passTotal": 0.8,
+  "retestDays": 3,
+  "softUnlock": { "fails": 2, "days": 7 },
+  "sections": [
+    { "id": "letters", "titleZh": "听音选字母", "skill": "letter-sound", "count": 10 },
+    { "id": "phonics", "titleZh": "看词选读音 / 听音拼词", "skill": "phonics", "count": 20 },
+    { "id": "pairs", "titleZh": "最小对立词听辨", "skill": "pairs", "count": 20, "passSub": 0.7 },
+    { "id": "chunks", "titleZh": "问候语和救命句：听音选意思", "skill": "chunk-meaning", "count": 10 }
+  ]
+}

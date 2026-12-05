@@ -105,3 +105,97 @@ lessons may reference it in `optionIds`. ~8 new words per lesson.
 
 Scenes: `greet` 问候告别 · `intro` 自我介绍 · `polite` 礼貌用语 · `numbers` 数字 0–20 ·
 `rescue` 救命句 · `yesno` 是/否/好的.
+
+---
+
+# M2a additions (Stage S1 pilot)
+
+## sight-words.json — 30 S0 sight words (`sw_` ids)
+
+```json
+{
+  "id": "sw_the", "en": "the", "ipa": "/ðə/", "ipaAlt": null,
+  "zh": "这个；那个（特指）", "noteZh": "元音前读 /ði/。",
+  "example": { "en": "The cat is big.", "zh": "这只猫很大。" },
+  "audio": "words/the.mp3"
+}
+```
+
+## s1/lexicon.json — S1 words (`lx_` ids, one entry per sense)
+
+```json
+{
+  "id": "lx_name", "en": "name", "pos": "n", "zh": "名字", "ipa": "/neɪm/", "ipaAlt": null,
+  "say": null, "audio": "words/name.mp3", "lessonId": "s1-u1-l1", "theme": "personal"
+}
+```
+
+## s1/chunks.json — S1 chunks (`ch_` ids, same shape as chunks.json plus `lessonId`)
+
+```json
+{ "id": "ch_whats_your_name", "en": "What's your name?", "zh": "你叫什么名字？", "say": null,
+  "noteZh": null, "audio": "chunks/whats_your_name.mp3", "lessonId": "s1-u1-l1" }
+```
+
+## s1/lessons/uU-lL.json — standard lessons (id `s1-uU-lL`)
+
+```json
+{
+  "id": "s1-u1-l1", "stage": 1, "unit": 1, "order": 1,
+  "titleZh": "认识新朋友", "titleEn": "Nice to meet you",
+  "canDo": ["我能说出自己的名字，并问别人叫什么。"],
+  "dialogue": {
+    "titleZh": "在语言交换活动上",
+    "lines": [ { "speaker": "A", "name": "Lee", "en": "Hi, I'm Lee.", "zh": "你好，我是 Lee。", "say": null } ]
+  },
+  "newItems": { "A": ["lx_name", "ch_whats_your_name"], "B": ["lx_teacher"] },
+  "grammarCardId": "g_be_present",
+  "pron": { "titleZh": "陈述句降调", "pointsZh": ["…"], "examples": [ { "en": "I'm Lee.", "ipa": null } ] },
+  "exercises": [ { "id": "s1-u1-l1-e1", "day": "A", "type": "choice", "...": "see below" } ],
+  "reader": { "titleEn": "My name is Lee", "titleZh": "我叫 Lee", "sentences": [ { "en": "…", "zh": "…" } ] },
+  "output": {
+    "promptZh": "写 3 句话介绍你自己。", "templates": ["Hi, I'm ___.", "I'm from ___."],
+    "checklistZh": ["句首大写", "用了 I'm"],
+    "anchors": {
+      "fail": { "en": "…", "noteZh": "…" },
+      "pass": { "en": "…", "noteZh": "…" },
+      "good": { "en": "…", "noteZh": "…" }
+    }
+  }
+}
+```
+
+Lesson flow (LessonPlayer): **A 日** 对话（只听 → 中文提示 → 原文）→ newItems.A → day A 练习；
+**B 日** newItems.B → 语法卡 → 发音点 → day B 练习；**C 日** 读物 → day C 练习（含听写）→ 输出 → 小结。
+≤16 new items per lesson, ≤8 per day.
+
+### Exercise types (`exercises[]`, every one has `id`, `day`, `type`, optional `explainZh`, `tag`)
+
+| type | fields |
+|---|---|
+| `choice` | `prompt`, `promptAudio?` (`{ text, say? }`), `options: string[]`, `answer` (index) |
+| `cloze` | `sentence` with one `___`, `answers: string[]` (accepted), `options?: string[]` (tap mode; otherwise typed), `hintZh?` |
+| `builder` | `zh`, `words: string[]` in correct order, `extra?: string[]` (distractors), `alternatives?: string[]` (other accepted full sentences) |
+| `matching` | `promptZh`, `pairs: [{ left, right }]` (3–5) |
+| `dictation` | `text`, `say?`, `hintZh?` — listen and type; compared word by word |
+| `listenPick` | `itemId` (lx_/ch_), `optionIds: string[]` — hear the item, pick its meaning |
+
+## grammar/g_*.json — grammar cards
+
+```json
+{
+  "id": "g_be_present", "stage": 1, "titleZh": "be 动词：am / is / are", "titleEn": "be: am, is, are",
+  "explainZh": ["…", "…", "…"],
+  "table": { "head": ["主语", "be"], "rows": [["I", "am"], ["he / she / it", "is"]] },
+  "examples": [ { "en": "I am a teacher.", "zh": "我是老师。" } ],
+  "pitfallZh": "中文「我是」后面直接接形容词时，英语也要 be：She is busy.",
+  "quick": [ { "type": "choice", "prompt": "She ___ my sister.", "options": ["am", "is", "are"], "answer": 1 } ]
+}
+```
+
+## tests/s0.json — S0 gate
+
+Sections draw questions from content at run time (no fixed items): `letter-sound`, `phonics`,
+`pairs`, `chunk-meaning`. `passTotal` overall and `passSub` per section; failed → targeted review,
+retest after `retestDays`; after `softUnlock.fails` fails and `softUnlock.days` days the learner may
+continue anyway (with a reminder).
