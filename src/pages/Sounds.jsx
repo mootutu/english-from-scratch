@@ -50,7 +50,7 @@ export default function Sounds() {
         eyebrow="STAGE 0 · SOUNDS"
         title="Sounds"
         titleZh="单音试听"
-        lead="每个音单独发出来。拼读课和拼写题里点字母块时，听到的就是这些音。注意它们是「音」，不是字母名：c 发 /k/，不读 see。"
+        lead="每个音单独发出来。拼读和拼写题里点字母块时，标着「单音录音」的音就是你听到的声音；/θ/、/ð/、/ŋ/ 暂时只有 IPA 示范音，拼写题会播放示范音，拼读时只高亮。注意它们是「音」，不是字母名：c 发 /k/，不读 see。"
       >
         <p className="muted sounds-summary">
           {counts.isolated} 个是美式单音录音，{counts['ipa-sample']} 个暂用 IPA 示范音，{counts.example} 个还没有录音、用例词代读。

@@ -22,7 +22,7 @@
     "author": "Feed the Monster — Apps Factory consortium (2016); English version © 2017–2022 Curious Learning",
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "licenseSource": "https://github.com/curiouslearning/FeedTheMonster/blob/master/LICENSE",
+    "licenseSource": "https://github.com/curiouslearning/FeedTheMonster/blob/60ab8c058026a2543c8187bdd59e4218358db6b6/LICENSE",
     "files": {
       "ph_ae": "a.WAV",
       "ph_e": "e.WAV",

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { phonemesById } from '../../content'
 import { isSilent } from '../../lib/audio'
 import { useCanSpeak } from '../../lib/capability'
-import { graphemePhoneme, playPhoneme } from '../../lib/phonics'
+import { graphemePhoneme, playTileSound } from '../../lib/phonics'
 import AudioButton from '../AudioButton'
 import IpaText from '../IpaText'
 import NoVoiceNotice from '../NoVoiceNotice'
@@ -99,8 +99,8 @@ export default function SpellTiles({ word, distractors = [], onResult, showMeani
     next[idx] = tile.key
     focusNext.current = next.every(Boolean) ? 'check' : 'tile'
     setSlots(next)
-    // Say the tile's sound (not its letter name) when there is an isolated recording.
-    if (tile.phonemeId) playPhoneme(tile.phonemeId)
+    // Say the tile's sound (not its letter name); see playTileSound.
+    if (tile.phonemeId) playTileSound(tile.phonemeId)
   }
 
   function removeAt(i) {

@@ -6,7 +6,7 @@
 
 - 共 152 个文件：CC BY-SA 3.0 111 个，CC0 3 个，Public domain 9 个，CC BY 4.0 28 个，CC BY-SA 4.0 1 个
 - **单词与对立词**：美式英语真人录音（Commons 上的 `En-us-*` 系列；fan、black、fool 用的是 Lingua Libre 的录音，文件信息里没有注明说话人的口音）。
-- **音素和字母音**：美式英语的单音录音（每个文件只有一个音，来自 Feed the Monster，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，许可声明见其 [LICENSE](https://github.com/curiouslearning/FeedTheMonster/blob/master/LICENSE)），用于字母音、拼读和拼写题。
+- **音素和字母音**：美式英语的单音录音（每个文件只有一个音，来自 Feed the Monster，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，许可声明见其 [LICENSE](https://github.com/curiouslearning/FeedTheMonster/blob/60ab8c058026a2543c8187bdd59e4218358db6b6/LICENSE)），用于字母音、拼读和拼写题。
 - **/θ/、/ð/、/ŋ/、/ə/**：Feed the Monster 没有这几个音，暂用语音学的 IPA 标准音样本（不是美式英语录音；辅音样本约 2 秒，把这个辅音放在几个音节里示范，所以拼读时这三个辅音只高亮、不发声）。双元音还没有样本，继续用例词代读。
 - **字母名、语块、慢速拼读**：还没有录音，使用设备的语音合成（TTS）。
 

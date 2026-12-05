@@ -37,6 +37,17 @@ export const graphemePhoneme = (() => {
   )
 })()
 
+/**
+ * Sound for a spelling tile. Every tile should make a sound, otherwise the silent tile gives the
+ * answer away (th in p08, ng in p10): use the isolated sound, else the IPA sample.
+ */
+export function playTileSound(phonemeId) {
+  const ph = phonemesById[phonemeId]
+  if (hasIsolatedSound(ph)) return playAudio({ audio: ph.audio })
+  if (ph?.audio && hasRecording(ph.audio)) return playAudio({ audio: ph.audio })
+  return Promise.resolve('none')
+}
+
 /** Play a phoneme's isolated sound; resolves 'none' when there isn't one. */
 export function playPhoneme(phonemeId) {
   const ph = phonemesById[phonemeId]

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { phonemeAudioKind } from '../lib/phonics'
 import PageHero from '../components/PageHero'
 import AudioButton from '../components/AudioButton'
 import IpaText from '../components/IpaText'
@@ -154,7 +155,13 @@ export default function Alphabet() {
                     audio={p.audio}
                     text={p.example}
                     fallbackNote="例词代读"
-                    ariaLabel={hasRecording(p.audio) ? `播放 ${p.ipa}（IPA 示范音）` : `播放 ${p.ipa}（例词 ${p.example}）`}
+                    ariaLabel={
+                      phonemeAudioKind(p) === 'isolated'
+                        ? `播放 ${p.ipa}`
+                        : phonemeAudioKind(p) === 'ipa-sample'
+                          ? `播放 ${p.ipa}（IPA 示范音）`
+                          : `播放 ${p.ipa}（例词 ${p.example}）`
+                    }
                   />
                 </div>
                 <p className="alphabet-phoneme__eg">
