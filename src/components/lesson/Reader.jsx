@@ -7,9 +7,10 @@ import usePlaySequence from './usePlaySequence'
 
 /**
  * Short lesson reader (C 日): tap a sentence to hear it, play the whole text, show / hide Chinese.
- * Props: reader {titleEn, titleZh, sentences:[{en, zh, say?, audio?}]}
+ * Chinese starts hidden (S2 scaffolding: 中文提示默认收起，可以点开); the toggle shows it under each sentence.
+ * Props: reader {titleEn, titleZh, sentences:[{en, zh, say?, audio?}]}, stage? (1 or 2, changes the tip)
  */
-export default function Reader({ reader }) {
+export default function Reader({ reader, stage = 1 }) {
   const sentences = reader?.sentences || []
   const [showZh, setShowZh] = useState(false)
   const canSpeak = useCanSpeak()
@@ -64,7 +65,11 @@ export default function Reader({ reader }) {
           </li>
         ))}
       </ol>
-      <p className="muted lesson-reader__tip">点任意一句单独听。先不看中文读一遍，再打开中文核对。</p>
+      <p className="muted lesson-reader__tip">
+        {stage >= 2
+          ? '点任意一句单独听。先只看英文读一遍，猜一猜意思；实在读不懂的地方，再打开中文看一眼。'
+          : '点任意一句单独听。先不看中文读一遍，再打开中文核对。'}
+      </p>
     </div>
   )
 }

@@ -1,0 +1,111 @@
+{
+  "id": "s2-u1-l4",
+  "stage": 2,
+  "unit": 1,
+  "order": 4,
+  "titleZh": "大家在干什么",
+  "titleEn": "What's everyone doing?",
+  "canDo": [
+    "我能用 Are you …ing? 和 What are you doing? 提问，并用 Yes, I am. / No, I'm not. 回答。",
+    "我能用 4–6 句话描述一张照片里的人正在做什么。"
+  ],
+  "dialogue": {
+    "titleZh": "星期天下午的视频电话",
+    "lines": [
+      { "speaker": "B", "name": "Ben", "en": "Hi, Lee. Are you busy?", "zh": "嗨，Lee。你在忙吗？", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "No, I'm not. I'm just watching TV. Where are you?", "zh": "不忙，我就是在看电视。你在哪儿？", "say": null },
+      { "speaker": "B", "name": "Ben", "en": "I'm at the park with some friends. We're having a picnic together.", "zh": "我和几个朋友在公园，我们在一起野餐。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Nice. Are you having fun?", "zh": "不错啊。玩得开心吗？", "say": null },
+      { "speaker": "B", "name": "Ben", "en": "Yes, we are. Look, Mia is taking photos, and two of my friends are playing cards.", "zh": "开心。你看，Mia 在拍照，我的两个朋友在打牌。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Is Anna there, too?", "zh": "Anna 也在吗？", "say": null },
+      { "speaker": "B", "name": "Ben", "en": "Yes, she is. Everyone is here. Why don't you come?", "zh": "在。大家都在。你也来吧？", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Sounds good. Wait for me. I'm on my way.", "zh": "好啊。等等我，我这就过去。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_are_you_having_fun", "ch_why_dont_you_come", "ch_sounds_good", "lx_picnic", "lx_take_photos", "lx_play_cards", "lx_everyone", "lx_together"],
+    "B": ["ch_wait_for_me", "lx_smile", "lx_wave", "lx_hold", "lx_fly_a_kite", "lx_tree", "lx_lake", "lx_boat"]
+  },
+  "grammarCardId": "g_continuous_questions",
+  "pron": {
+    "titleZh": "一般疑问句升调，简短回答重读",
+    "pointsZh": [
+      "用 yes / no 回答的问句，句末语调往上扬 ↗：Are you busy? ↗ Is Anna there? ↗",
+      "What、Where、Who 开头的问句一般降调 ↘：What are you doing? ↘ 不要每个问句都往上扬。",
+      "简短回答的 am / is / are 在句末，要读完整、读重：Yes, I AM. /æm/，Yes, she IS. 这时不能缩读成 Yes, I'm."
+    ],
+    "examples": [
+      { "en": "Are you having fun?", "ipa": "/ər jə ˈhævɪŋ ˈfʌn/" },
+      { "en": "What's everyone doing?", "ipa": "/ˈwʌts ˈevriwʌn ˈduːɪŋ/" },
+      { "en": "Yes, I am.", "ipa": "/ˈjes aɪ ˈæm/" },
+      { "en": "No, she isn't.", "ipa": "/ˈnoʊ ʃi ˈɪzənt/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s2-u1-l4-e1", "day": "A", "type": "listenPick", "itemId": "ch_why_dont_you_come", "optionIds": ["ch_why_dont_you_come", "ch_are_you_having_fun", "ch_sounds_good", "ch_lets_go"], "tag": "listening" },
+    { "id": "s2-u1-l4-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "picnic", "right": "野餐" },
+      { "left": "take photos", "right": "拍照" },
+      { "left": "play cards", "right": "打牌" },
+      { "left": "together", "right": "一起" }
+    ], "tag": "vocab" },
+    { "id": "s2-u1-l4-e3", "day": "A", "type": "choice", "prompt": "朋友说：We're having a picnic. Why don't you come? 你想去。你说：", "options": ["Sounds good.", "Not really.", "Lucky you."], "answer": 0, "explainZh": "Sounds good. 是「好啊」，答应别人的邀请。Why don't you come? 不是问为什么，是邀请你一起来。", "tag": "chunk" },
+    { "id": "s2-u1-l4-e4", "day": "A", "type": "choice", "prompt": "Everyone ___ here.", "options": ["is", "are", "am"], "answer": 0, "explainZh": "everyone 说的是很多人，但当单数用，后面用 is。", "tag": "be" },
+    { "id": "s2-u1-l4-e5", "day": "A", "type": "builder", "zh": "我们正在一起野餐。", "words": ["We're", "having", "a", "picnic", "together."], "extra": ["have", "with"], "explainZh": "「野餐」说 have a picnic，正在野餐是 We're having a picnic。together 放在句末。", "tag": "tense" },
+
+    { "id": "s2-u1-l4-e6", "day": "B", "type": "choice", "prompt": "Are you watching TV? — ___", "options": ["Yes, I am.", "Yes, I do.", "Yes, I'm."], "answer": 0, "explainZh": "问句用 Are，回答也用 be：Yes, I am. 肯定的简短回答不能缩写成 I'm。", "tag": "tense" },
+    { "id": "s2-u1-l4-e7", "day": "B", "type": "cloze", "sentence": "___ Mia taking photos?", "answers": ["Is"], "options": ["Is", "Does", "Are"], "explainZh": "进行时的问句把 be 放在句首。Mia 是一个人，用 Is。Does 不和 -ing 一起用。", "tag": "tense" },
+    { "id": "s2-u1-l4-e8", "day": "B", "type": "choice", "prompt": "哪一句是对的？", "options": ["I know her.", "I'm knowing her.", "I am know her."], "answer": 0, "explainZh": "know（知道；认识）一般不用 -ing，也不在前面加 am：I know her.", "tag": "tense" },
+    { "id": "s2-u1-l4-e9", "day": "B", "type": "transform", "from": "They are playing cards.", "instructionZh": "改成一般疑问句：他们在打牌吗？", "answers": ["Are they playing cards?"], "hintZh": "把 are 放到句首", "explainZh": "进行时的问句把 are 放到 they 前面，句末用问号。不用 do。", "tag": "tense" },
+    { "id": "s2-u1-l4-e10", "day": "B", "type": "transform", "from": "Ben is flying a kite.", "instructionZh": "用 What 提问：Ben 在做什么？", "answers": ["What is Ben doing?", "What's Ben doing?"], "hintZh": "疑问词 + is + 主语 + doing？", "explainZh": "问「在做什么」：What + is + 主语 + doing？flying a kite 换成 doing。", "tag": "wh" },
+    { "id": "s2-u1-l4-e11", "day": "B", "type": "matching", "promptZh": "在公园里，把英文和中文配成对。", "pairs": [
+      { "left": "smile", "right": "微笑" },
+      { "left": "wave", "right": "挥手" },
+      { "left": "hold", "right": "拿着；握着" },
+      { "left": "tree", "right": "树" },
+      { "left": "lake", "right": "湖" }
+    ], "explainZh": "smile 和 wave 的 e 不发音；进行时去掉 e：smiling, waving。", "tag": "vocab" },
+    { "id": "s2-u1-l4-e12", "day": "B", "type": "listenPick", "itemId": "lx_boat", "optionIds": ["lx_boat", "lx_lake", "lx_tree", "lx_fly_a_kite"], "explainZh": "boat /boʊt/ 的 oa 读 /oʊ/，和 S1 学过的 phone 元音一样，结尾的 t 要轻轻发出来。", "tag": "listening" },
+    { "id": "s2-u1-l4-e13", "day": "B", "type": "choice", "prompt": "你出门晚了，想让朋友们等你一下。你说：", "options": ["Wait for me.", "Sounds good.", "Talk to you later."], "answer": 0, "explainZh": "Wait for me. 是「等等我」，for 不能少。", "tag": "chunk" },
+
+    { "id": "s2-u1-l4-e14", "day": "C", "type": "dictation", "text": "Are you having fun?", "hintZh": "四个词，问对方玩得开不开心。", "explainZh": "Are you 连得很紧，听起来像 /ər jə/；having 的 v 要咬下唇。", "tag": "dictation" },
+    { "id": "s2-u1-l4-e15", "day": "C", "type": "dictation", "text": "Two kids are flying a kite.", "hintZh": "六个词，说孩子们在做什么。", "explainZh": "fly 加 -ing 直接写 flying，y 不变。kids 是复数，用 are。", "tag": "dictation" },
+    { "id": "s2-u1-l4-e16", "day": "C", "type": "transform", "from": "Lee is working today.", "instructionZh": "改成否定句：Lee 今天没在工作。", "answers": ["Lee isn't working today.", "Lee is not working today.", "Lee's not working today."], "hintZh": "在 is 后面加 not", "explainZh": "进行时的否定：is not（isn't）+ working。不用 doesn't。", "tag": "tense" },
+    { "id": "s2-u1-l4-e17", "day": "C", "type": "cloze", "sentence": "Are Ben's friends playing cards? — Yes, they ___.", "answers": ["are"], "options": ["are", "do", "is"], "explainZh": "问句用 Are，简短回答也用 are：Yes, they are.", "tag": "tense" },
+    { "id": "s2-u1-l4-e18", "day": "C", "type": "choice", "prompt": "读物里，是谁在拍这张照片？", "options": ["Anna", "Mia", "Lee"], "answer": 0, "explainZh": "读物里说：Who is taking the photo? It's Anna. Mia 拿着茶在笑，Lee 在对着相机挥手。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "A photo from Sunday",
+    "titleZh": "星期天的一张照片",
+    "sentences": [
+      { "en": "This is a photo from Sunday afternoon.", "zh": "这是星期天下午拍的一张照片。" },
+      { "en": "Ben and his friends are at the park.", "zh": "Ben 和朋友们在公园里。" },
+      { "en": "They are having a picnic under a big tree.", "zh": "他们在一棵大树下野餐。" },
+      { "en": "Mia is holding a cup of tea, and she is smiling.", "zh": "Mia 端着一杯茶，在微笑。" },
+      { "en": "Two of Ben's friends are playing cards.", "zh": "Ben 的两个朋友在打牌。" },
+      { "en": "Next to the lake, two kids are flying a kite.", "zh": "湖边，两个孩子在放风筝。" },
+      { "en": "On the lake, a man and a woman are sitting in a small boat.", "zh": "湖上，一男一女坐在一条小船里。" },
+      { "en": "Lee is in the photo, too.", "zh": "Lee 也在照片里。" },
+      { "en": "He is waving at the camera.", "zh": "他在对着相机挥手。" },
+      { "en": "Who is taking the photo?", "zh": "是谁在拍照呢？" },
+      { "en": "It's Anna. She isn't in the photo, but she is having fun, too.", "zh": "是 Anna。她不在照片里，不过她也玩得很开心。" },
+      { "en": "Everyone is together, and it's a great day.", "zh": "大家都在一起，这一天真不错。" }
+    ]
+  },
+  "output": {
+    "promptZh": "找一张你手机里的照片（或者想象一张），写 4–6 句话：照片里有谁、在哪里、每个人正在做什么。最后写一个问句并自己回答。空格里写完整的 -ing 形式：playing, sitting, running。",
+    "templates": ["This is a photo from ___.", "___ is / are ___.", "Next to ___, ___ is ___.", "Everyone is ___.", "Who is ___? — ___ is."],
+    "checklistZh": [
+      "照片里的动作用 is / are + -ing",
+      "问句把 is / are 放在主语前面，句末用问号",
+      "简短回答用 be：Yes, she is. / No, they aren't.",
+      "everyone 后面用 is",
+      "句首大写，人名首字母大写"
+    ],
+    "anchors": {
+      "fail": { "en": "This is photo from my birthday. My friends is eat cake. Everyone are happy. My sister she taking photos.", "noteZh": "photo 前面少了 a；my friends 是复数，用 are，eat 要改成 eating；everyone 当单数，用 is；My sister she 重复了主语，改成 My sister is taking photos。" },
+      "pass": { "en": "This is a photo from my birthday. My friends are eating cake. My sister is taking photos. Everyone is happy.", "noteZh": "达标：每句都有 be + -ing，everyone 用了 is。可以再加一个问句，比如 Who is taking the photo?" },
+      "good": { "en": "This is a photo from a family picnic. We're sitting under a big tree. My father is holding a cup of tea and smiling. My brother and his son are flying a kite next to the lake. Who is taking the photo? My mother is.", "noteZh": "优秀：人物、地点都清楚；用了 holding、smiling、flying 三个 -ing 动作；最后自问自答了一个 Who 问句，简短回答 My mother is. 用得很地道。" }
+    }
+  }
+}

@@ -306,6 +306,7 @@ Same schema and A/B/C flow as S1 lessons (see "M2a additions"), with these diffe
 
 Use these `tag` values so the mistakes book (#/mistakes) can group them:
 `third-person-s`, `tense` (any tense choice/form), `past` (past forms, did), `article`, `word-order`, `prep`, `plural`, `pron` (pronunciation, pairs), `vocab`, `chunk`, `listening`, `dictation`, `reading`, plus the S1 grammar tags (`be`, `do-does`, `there-be`, `can`, `a-an`, `this-that`, `have-has`, `wh`, `imperative`). `a-an` counts as article in the book.
+S1 lessons also use older tags from before this list (`he-she`, `time`, `present-simple`, `frequency`, `some-any`, `adjective`, `and-but`); lib/mistakes.js maps them, and they are accepted for S1 only. New lessons use the list above.
 
 ## s2/lexicon/uN.json — S2 words (`lx_` ids, same shape as S1 plus `forms`)
 
@@ -332,6 +333,11 @@ Use these `tag` values so the mistakes book (#/mistakes) can group them:
 ```
 - Grouped by sound/spelling pattern (`group` id + `groupZh` explanation), 5–10 groups.
 - `sayPast` when TTS would misread the past form (read → "red").
+- `example.say` (optional): what TTS reads for the example sentence when it would misread it (`"I red a good book last week."`).
+- `audioPast` may equal `audio` only when both forms sound the same (put, cut); otherwise use its own file or null (TTS then reads `sayPast || past`). check-content enforces this.
+  A past form spelt like its base but said differently (read) uses its own file, `words/read_past.mp3`,
+  mapped to its Commons recording in content/audio-sources.json `pathOverrides` (audio path → Commons file).
+- `lessonId` stays null until the lesson that lists the verb in newItems exists (content/s2/SYLLABUS.md plans s2-u4-l4 … s2-u7-l3); check-content errors when the two disagree.
 - `lessonId`: the S2 lesson that introduces it in newItems, or null (then it is only learnt from #/irregular).
 - SRS faces (content/index.js FACES.irr): `spell` (see base + zh, type the past), `listen` (hear the past, pick the verb), `sentence` (see the example's Chinese, say/write the English with the past form, then reveal and self-grade). One face per session, rotating.
 
@@ -353,6 +359,11 @@ Every glossary word of an S1 reader or S2 story is an SRS item the learner may a
 ("加入复习"). id = `rw_` + lowercase word with non-alphanumerics as `_` (content/index.js `readerWordsById`;
 the first reader that glosses a word owns it). Faces as lex: `zh2en`, `listen`. Never enrolled automatically.
 
+Twins: when a glossary word is also a course item with the same English (rw_busy and lx_busy;
+content/index.js `readerWordTwins` / `readerWordOfCourseItem`), 加入复习 treats it as already in review once
+either id is enrolled, and enrolling the lx_/ch_ item (srs.enroll) takes over the rw_ cards and exposure,
+keeping their schedule.
+
 ## Exposure
 
 When a reader/story is finished, every token in it that maps (via lib/lemma.js) to an SRS item the learner has
@@ -372,6 +383,10 @@ enrolled (lx_, iv_, rw_, sw_, w_) counts one exposure: `exposure[itemId] += 1` (
 ```
 - Task ids start with `wt_` (not `w_`, which is phonics words). They are not SRS items.
 - `feedbackFocusZh` feeds the 导出求反馈 prompt.
+- Optional `steps[].starters`: English sentence starters the page can insert at the cursor (`___` marks the blank it selects); `hintZh` stays a Chinese hint.
+- Optional `minSentences` / `maxSentences`: a sentence range shown next to the word range.
+- The learner's work: `drafts[taskId] = { text, updatedAt, entryId?, selfLevel? }` (entryId: the portfolio entry being edited) and `portfolio: [{ id, taskId, title, text, words, selfLevel, createdAt, updatedAt }]` (lib/portfolio.js).
+- `stage` + `afterLessonId` decide when a task opens; check-content warns when an anchor's word count is outside minWords..maxWords.
 
 ## links.json — external resources (#/links)
 

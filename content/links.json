@@ -1,1 +1,248 @@
-[]
+[
+  {
+    "id": "global-storybooks-en",
+    "titleEn": "Multilingual English Storybooks",
+    "titleZh": "多语种英语故事书",
+    "url": "https://global-asp.github.io/storybooks-english/",
+    "kind": "both",
+    "levels": [
+      "S2",
+      "S3"
+    ],
+    "cnAccess": "unknown",
+    "free": true,
+    "license": "CC BY 4.0",
+    "noteZh": "40 本带插图的短故事，分 5 级，每本都有英语朗读。先读 Level 1 和 Level 2，一边听一边用手指跟着读。语言可以切换成 Mandarin，看不懂时对照中文。"
+  },
+  {
+    "id": "storyweaver",
+    "titleEn": "StoryWeaver",
+    "titleZh": "StoryWeaver 故事书库",
+    "url": "https://storyweaver.org.in/",
+    "kind": "read",
+    "levels": [
+      "S2",
+      "S3"
+    ],
+    "cnAccess": "unknown",
+    "free": true,
+    "license": "CC BY 4.0",
+    "noteZh": "数千本免费绘本，按难度分 Level 1 到 4。语言选 English，从 Level 1 读起，一本几分钟。原本是给孩子的书，句子短、图多，正适合现在的你。"
+  },
+  {
+    "id": "african-storybook",
+    "titleEn": "African Storybook",
+    "titleZh": "非洲故事书",
+    "url": "https://www.africanstorybook.org/",
+    "kind": "read",
+    "levels": [
+      "S2",
+      "S3"
+    ],
+    "cnAccess": "unknown",
+    "free": true,
+    "license": "CC BY 4.0",
+    "noteZh": "几百本短篇绘本，有英语版，按阅读级别分好。选最低的一两级，一页一两句，适合练习不查词往下读。"
+  },
+  {
+    "id": "unite-for-literacy",
+    "titleEn": "Unite for Literacy",
+    "titleZh": "有声图画书",
+    "url": "https://www.uniteforliteracy.com/",
+    "kind": "both",
+    "levels": [
+      "S2"
+    ],
+    "cnAccess": "unknown",
+    "free": true,
+    "license": null,
+    "noteZh": "每页一张图配一两句英语，可以打开朗读。内容很浅，适合 S2 刚开始时练「看图听句子」，读几本就可以换更长的故事。"
+  },
+  {
+    "id": "eslfast",
+    "titleEn": "ESL Fast",
+    "titleZh": "ESL Fast 短文和对话",
+    "url": "https://www.eslfast.com/",
+    "kind": "both",
+    "levels": [
+      "S2",
+      "S3"
+    ],
+    "cnAccess": "unknown",
+    "free": true,
+    "license": null,
+    "noteZh": "几百篇日常生活小短文和对话，大多配音频，题材是购物、上班、吃饭这些。先读 Super Easy Reading 和 Easy Reading，读完再听一遍。页面广告较多。"
+  },
+  {
+    "id": "voa-le",
+    "titleEn": "VOA Learning English",
+    "titleZh": "美国之音慢速英语",
+    "url": "https://learningenglish.voanews.com/",
+    "kind": "both",
+    "levels": [
+      "S2",
+      "S3",
+      "S4"
+    ],
+    "cnAccess": "blocked",
+    "free": true,
+    "license": "Public domain",
+    "noteZh": "美式发音的慢速新闻和分级课程，都配文字稿。S2 先看 Let's Learn English 第一级的视频课，S3 起再听慢速新闻。"
+  },
+  {
+    "id": "news-in-levels",
+    "titleEn": "News in Levels",
+    "titleZh": "分级新闻",
+    "url": "https://www.newsinlevels.com/",
+    "kind": "both",
+    "levels": [
+      "S2",
+      "S3",
+      "S4"
+    ],
+    "cnAccess": "unknown",
+    "free": true,
+    "license": null,
+    "noteZh": "同一条新闻写成 3 个难度，每篇都有音频。S2 只读 Level 1，几句话讲完一件事；能轻松读懂后再看 Level 2。"
+  },
+  {
+    "id": "breaking-news-english",
+    "titleEn": "Breaking News English",
+    "titleZh": "分级新闻课",
+    "url": "https://breakingnewsenglish.com/",
+    "kind": "both",
+    "levels": [
+      "S3",
+      "S4"
+    ],
+    "cnAccess": "unknown",
+    "free": true,
+    "license": null,
+    "noteZh": "每条新闻分 0 到 6 级，配音频和练习。S3 起从 Level 0 或 1 开始。练习很多，挑一两个做就够了。"
+  },
+  {
+    "id": "listen-a-minute",
+    "titleEn": "Listen A Minute",
+    "titleZh": "一分钟听力",
+    "url": "https://listenaminute.com/",
+    "kind": "listen",
+    "levels": [
+      "S3",
+      "S4"
+    ],
+    "cnAccess": "unknown",
+    "free": true,
+    "license": null,
+    "noteZh": "每段约一分钟，按话题排列，有文字稿。先不看文字听两遍，再对照文字听一遍。语速接近正常，S3 起再用。"
+  },
+  {
+    "id": "elllo",
+    "titleEn": "ELLLO",
+    "titleZh": "真人对话听力库",
+    "url": "https://www.elllo.org/",
+    "kind": "listen",
+    "levels": [
+      "S3",
+      "S4",
+      "S5"
+    ],
+    "cnAccess": "unknown",
+    "free": true,
+    "license": null,
+    "noteZh": "来自不同国家的人用英语聊日常话题，配文字稿、词汇讲解和小测验。口音多样，不只美式。先选 Beginner (A1)，S3 起每周听几段。"
+  },
+  {
+    "id": "easy-stories-in-english",
+    "titleEn": "Easy Stories in English",
+    "titleZh": "简单英语故事播客",
+    "url": "https://easystoriesinenglish.com/",
+    "kind": "listen",
+    "levels": [
+      "S3",
+      "S4"
+    ],
+    "cnAccess": "unknown",
+    "free": true,
+    "license": null,
+    "noteZh": "用简单英语讲故事的播客，每集标了难度，L1 是 Beginner。网站有付费会员，播客本身免费。适合 S3 起通勤时听。"
+  },
+  {
+    "id": "bbc-le",
+    "titleEn": "BBC Learning English",
+    "titleZh": "BBC 英语教学",
+    "url": "https://www.bbc.co.uk/learningenglish/",
+    "kind": "both",
+    "levels": [
+      "S3",
+      "S4",
+      "S5"
+    ],
+    "cnAccess": "blocked",
+    "free": true,
+    "license": null,
+    "noteZh": "英国广播公司的免费课程，6 Minute English 这类短节目配文字稿。发音以英式为主，和本站的美式不同，S3 起当作补充听。"
+  },
+  {
+    "id": "language-guide",
+    "titleEn": "LanguageGuide.org",
+    "titleZh": "看图听词",
+    "url": "https://www.languageguide.org/english/vocabulary/",
+    "kind": "both",
+    "levels": [
+      "S2",
+      "S3"
+    ],
+    "cnAccess": "unknown",
+    "free": true,
+    "license": null,
+    "noteZh": "按主题排的图画词典：厨房、衣服、身体等。点一下图（电脑上鼠标移上去）就读出这个词。适合复习本阶段的日常词。"
+  },
+  {
+    "id": "cambridge-dictionary",
+    "titleEn": "Cambridge Dictionary (English–Chinese)",
+    "titleZh": "剑桥英汉词典",
+    "url": "https://dictionary.cambridge.org/dictionary/english-chinese-simplified/",
+    "kind": "both",
+    "levels": [
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+    ],
+    "cnAccess": "unknown",
+    "free": true,
+    "license": null,
+    "noteZh": "英汉词典，有美式（US）和英式（UK）真人发音，例句简单。读站外材料遇到卡住理解的词时查一下，不必每个生词都查。"
+  },
+  {
+    "id": "tatoeba",
+    "titleEn": "Tatoeba",
+    "titleZh": "例句库",
+    "url": "https://tatoeba.org/en/",
+    "kind": "both",
+    "levels": [
+      "S3",
+      "S4",
+      "S5"
+    ],
+    "cnAccess": "unknown",
+    "free": true,
+    "license": "CC BY 2.0 FR",
+    "noteZh": "志愿者整理的多语种例句库，很多英语句子有中文翻译，部分有真人录音。搜一个学过的词，看它在短句里怎么用。"
+  },
+  {
+    "id": "simple-wikipedia",
+    "titleEn": "Simple English Wikipedia",
+    "titleZh": "简明英语维基百科",
+    "url": "https://simple.wikipedia.org/wiki/Main_Page",
+    "kind": "read",
+    "levels": [
+      "S4",
+      "S5"
+    ],
+    "cnAccess": "blocked",
+    "free": true,
+    "license": "CC BY-SA 4.0",
+    "noteZh": "用基础词汇和短句写的百科。S4 起读你熟悉的话题，比如家乡或喜欢的运动。现在读会偏难，先收藏。"
+  }
+]

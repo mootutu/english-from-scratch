@@ -11,7 +11,10 @@ import './exercises.css'
  * Hear a word, pick what you heard. Good for minimal pairs.
  * Props:
  *  - target: { en, say?, audio? } what is played
- *  - options: [{ id, label, sub?, audio?, say? }] (audio/say let the learner replay an option)
+ *  - options: [{ id, label, sub?, audio?, say?, heard?, heardNote? }] (audio/say let the learner replay
+ *    an option). heard: what the option sounds like when it differs from its label (irregular verbs:
+ *    label "bring", heard "brought", heardNote "bring 的过去式"); the feedback and the compare
+ *    buttons then name what was really played.
  *  - correctId
  *  - onResult(correct, pickedId)
  *  - autoPlay: play the target once on mount
@@ -72,11 +75,14 @@ export default function ListenPick({
   const correct = picked != null && picked === correctId
   const pickedOpt = options.find((o) => o.id === picked)
   const rightOpt = options.find((o) => o.id === correctId)
+  // What an option sounds like: its label, or (heard set) the form that was played.
+  const heardText = (o) => (!o ? '' : o.heard ? `${o.heard}${o.heardNote ? `（${o.heardNote}）` : ''}` : o.label)
+  const soundLabel = (o) => o?.heard || o?.label || ''
   const verdict = !picked
     ? ''
     : correct
-      ? `听对了：${rightOpt?.label || ''}`
-      : `不对。你选的是 ${pickedOpt?.label || ''}，听到的是 ${rightOpt?.label || ''}。`
+      ? `听对了：${heardText(rightOpt)}`
+      : `不对。你选的是 ${pickedOpt?.label || ''}，听到的是 ${heardText(rightOpt)}。`
 
   if (silent && !picked) {
     return (
@@ -142,7 +148,8 @@ export default function ListenPick({
       {picked && correct && (
         <div className="feedback feedback--ok ex__feedback" ref={feedbackRef} tabIndex={-1}>
           <div className="ex__feedback-line">
-            听对了：<strong className="ex__word">{rightOpt?.label}</strong>
+            听对了：<strong className="ex__word">{soundLabel(rightOpt)}</strong>
+            {rightOpt?.heard && rightOpt.heardNote && <span className="ex__hint">{rightOpt.heardNote}</span>}
             {rightOpt?.sub && <span className="ex__hint">{rightOpt.sub}</span>}
           </div>
         </div>
@@ -151,19 +158,20 @@ export default function ListenPick({
       {picked && !correct && (
         <div className="feedback feedback--bad ex__feedback" ref={feedbackRef} tabIndex={-1}>
           <p className="ex__feedback-text">
-            你选的是 <strong>{pickedOpt?.label}</strong>，听到的是 <strong>{rightOpt?.label}</strong>。两个都听一听，比较哪里不一样。
+            你选的是 <strong>{pickedOpt?.label}</strong>，听到的是 <strong>{soundLabel(rightOpt)}</strong>
+            {rightOpt?.heard && rightOpt.heardNote ? `（${rightOpt.heardNote}）` : ''}。两个都听一听，比较哪里不一样。
           </p>
           <div className="ex-pick__compare">
             <span className="ex-pick__compare-item">
-              <AudioButton audio={target.audio} text={text} slow label={rightOpt?.label || '目标词'} />
+              <AudioButton audio={target.audio} text={text} slow label={soundLabel(rightOpt) || '目标词'} />
             </span>
             {pickedOpt && (
               <span className="ex-pick__compare-item">
                 <AudioButton
                   audio={pickedOpt.audio}
-                  text={pickedOpt.say || pickedOpt.label}
+                  text={pickedOpt.say || pickedOpt.heard || pickedOpt.label}
                   slow
-                  label={pickedOpt.label}
+                  label={soundLabel(pickedOpt)}
                 />
               </span>
             )}

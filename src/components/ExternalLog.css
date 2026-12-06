@@ -1,0 +1,263 @@
+/* 记录站外分钟 — ExternalLog (used on #/links, later embedded on Today). */
+
+.extlog {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.extlog__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+
+.extlog__title {
+  font-size: clamp(1.25rem, 2.6vw, 1.5rem);
+}
+
+.extlog__title:focus {
+  outline: none;
+}
+
+.extlog__title:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.extlog__today {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.extlog__num {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--text);
+}
+
+.extlog__hint {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+
+.extlog__row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.extlog__label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* ---------- Kind (听 / 读 / 说) ---------- */
+
+.extlog__kinds {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.extlog__kind {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 64px;
+  padding: 8px 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.extlog__kind:hover {
+  border-color: var(--text);
+}
+
+.extlog__kind[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+}
+
+.extlog__kind:focus-visible,
+.extlog__min:focus-visible,
+.extlog__select:focus-visible,
+.extlog__input:focus-visible,
+.extlog__undo:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.extlog__kind-zh {
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.extlog__kind[aria-pressed='true'] .extlog__kind-zh {
+  color: var(--accent-ink);
+}
+
+.extlog__kind-hint {
+  font-size: 0.72rem;
+  line-height: 1.3;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ---------- Resource picker ---------- */
+
+.extlog__select {
+  width: 100%;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.92rem;
+}
+
+/* ---------- Minutes ---------- */
+
+.extlog__minutes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.extlog__min {
+  min-width: 72px;
+  min-height: 44px;
+  font-family: var(--font-mono);
+}
+
+.extlog__min-unit {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.extlog__min--custom {
+  font-family: var(--font-sans);
+  border-color: var(--line-strong);
+}
+
+.extlog__custom {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.extlog__custom-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.extlog__input {
+  width: 96px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+}
+
+.extlog__input[aria-invalid='true'] {
+  border-color: var(--warn);
+}
+
+.extlog__input-unit {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.extlog__error {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--accent-ink);
+}
+
+/* ---------- Confirmation and totals ---------- */
+
+/* Kept in the layout (not display: none) so screen readers announce the first message. */
+.extlog__status:empty {
+  margin-top: -16px;
+}
+
+.extlog__done {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--ok-wash);
+  color: var(--ok-ink);
+  font-size: 0.9rem;
+}
+
+.extlog__done--undone {
+  background: var(--surface-strong);
+  color: var(--text-soft);
+}
+
+.extlog__undo {
+  align-self: flex-start;
+  margin-top: -8px;
+  color: var(--muted);
+}
+
+.extlog__undo:hover {
+  color: var(--text);
+}
+
+.extlog__totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
+}
+
+.extlog__totals > div {
+  display: flex;
+  gap: 8px;
+}
+
+.extlog__totals dt {
+  color: var(--muted);
+}
+
+.extlog__totals dd {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .extlog__kind {
+    transition: none;
+  }
+}

@@ -157,3 +157,172 @@
   gap: 4px;
   font-size: 0.92rem;
 }
+
+/* ---------- Timeline (static SVG + legend) ---------- */
+
+.grammar-timeline {
+  --gt-past-ink: #4a6e93; /* --info darkened to ≥4.5:1 on --surface for the small number */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 14px 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+html.dark-mode .grammar-timeline {
+  --gt-past-ink: var(--info);
+}
+
+.grammar-timeline__svg {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.grammar-timeline .gt-axis {
+  stroke: var(--text-soft);
+  stroke-width: 1.6;
+}
+
+.grammar-timeline .gt-arrow {
+  fill: none;
+  stroke: var(--text-soft);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.grammar-timeline .gt-now-tick {
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  stroke-dasharray: 3 3;
+}
+
+.grammar-timeline .gt-now-point {
+  fill: var(--accent);
+}
+
+.grammar-timeline .gt-now path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.grammar-timeline .gt-habit {
+  fill: var(--ok);
+}
+
+.grammar-timeline .gt-past {
+  fill: var(--info);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+.grammar-timeline .gt-future {
+  fill: var(--surface);
+  stroke: var(--muted);
+  stroke-width: 2;
+  stroke-dasharray: 3 2;
+}
+
+.grammar-timeline .gt-badge circle {
+  fill: var(--surface);
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+
+.grammar-timeline .gt-badge text {
+  fill: currentColor;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.grammar-timeline .gt-label {
+  fill: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 13px;
+}
+
+.grammar-timeline .gt-label--now {
+  fill: var(--accent-ink);
+  font-weight: 600;
+}
+
+.gt-badge--habit,
+.grammar-timeline__item--habit .grammar-timeline__num {
+  color: var(--ok-ink);
+}
+
+.gt-badge--now,
+.grammar-timeline__item--now .grammar-timeline__num {
+  color: var(--accent-ink);
+}
+
+.gt-badge--past,
+.grammar-timeline__item--past .grammar-timeline__num {
+  color: var(--gt-past-ink);
+}
+
+.gt-badge--future,
+.gt-badge--other,
+.grammar-timeline__item--future .grammar-timeline__num,
+.grammar-timeline__item--other .grammar-timeline__num {
+  color: var(--muted);
+}
+
+.grammar-timeline__legend {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 0 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.grammar-timeline__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.grammar-timeline__num {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.grammar-timeline__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.grammar-timeline__en {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.grammar-timeline__zh {
+  font-size: 0.86rem;
+  color: var(--muted);
+}

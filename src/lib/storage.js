@@ -18,6 +18,8 @@ export function defaultState() {
       dailyGoalMin: 45,
       lastBackupAt: null,
       persisted: null,
+      // 错题本: when lib/mistakes.pushDueMistakes last pushed recent mistakes back into review (ISO), at most every 3 days
+      mistakesPushedAt: null,
       // 我的名片 (#/me): { name, from, city, job, family, like } — all optional strings
       profile: {},
     },
@@ -37,12 +39,13 @@ export function defaultState() {
     exposure: {},
     // portfolio: [{ id, taskId, title, text, words, selfLevel, createdAt, updatedAt }] newest last (#/portfolio)
     portfolio: [],
-    // drafts[taskId] = { text, updatedAt }  unsent writing drafts (#/write)
+    // drafts[taskId] = { text, updatedAt, entryId?, selfLevel? }  unsaved writing drafts (#/write);
+    //   entryId: the portfolio entry being edited (lib/portfolio.js)
     drafts: {},
     // pairs[pairId] = { seen, wrong, last }
     pairs: {},
-    mistakes: [], // [{ itemId, tag, lessonId, ts }] newest last, capped at 500
-    // log['YYYY-MM-DD'] = { minutes, reviews, newItems, pairsRounds?, external?: { listen, read, speak } (minutes, also counted in minutes) }
+    mistakes: [], // [{ itemId, tag, lessonId, ts, clearedAt? }] newest last, capped at 500 (lib/mistakes.js)
+    // log['YYYY-MM-DD'] = { minutes, reviews, newItems, pairsRounds?, external?: { listen, read, speak } (minutes, also counted in minutes), externalLinks?: { linkId: minutes } }
     log: {},
   }
 }

@@ -1,0 +1,41 @@
+{
+  "id": "g_simple_vs_continuous",
+  "stage": 2,
+  "titleZh": "一般现在时和现在进行时：平时 vs 此刻",
+  "titleEn": "Present simple vs present continuous",
+  "explainZh": [
+    "一般现在时说平时、经常、总是这样的事，也就是习惯和规律：I usually work in the office. 常和 usually、every day、on Mondays 一起用。",
+    "现在进行时说此刻正在发生的事，或者这几天暂时这样的事：I'm working from home this week. 常和 now、at the moment、today、this week 一起用。",
+    "一句话里常常把两者放在一起对比：I usually wear a shirt, but today I'm wearing a T-shirt. 前半句是平时，后半句是今天的例外。",
+    "like、know、want、need、understand 这类表示喜欢、知道、想要的动词，一般不用 -ing：I like this coffee shop.（不说 I'm liking this coffee shop.）I know.（不说 I'm knowing.）"
+  ],
+  "table": {
+    "head": ["", "一般现在时", "现在进行时"],
+    "rows": [
+      ["说什么", "平时、习惯、规律", "此刻；这几天暂时这样"],
+      ["形式", "I work. / She works.", "I'm working. / She's working."],
+      ["常见时间词", "usually, every day, on Mondays", "now, at the moment, today, this week"],
+      ["例子", "Anna usually takes the bus.", "Today she's walking to work."]
+    ]
+  },
+  "timeline": {
+    "now": "现在",
+    "marks": [
+      { "label": "I usually work in the office.", "kind": "habit", "zh": "平时：一次又一次，是习惯" },
+      { "label": "I'm working from home this week.", "kind": "now", "zh": "这周：围着「现在」，暂时这样" }
+    ]
+  },
+  "examples": [
+    { "en": "I usually take the bus, but today I'm walking.", "zh": "我平时坐公交，但今天是走路。" },
+    { "en": "Lee works in an office. This week he's working from home.", "zh": "Lee 在办公室上班。这周他在家办公。" },
+    { "en": "Anna doesn't usually take a nap, but she's taking one now.", "zh": "Anna 平时不午睡，但她现在正在睡。" },
+    { "en": "What do you do? — I'm an engineer.", "zh": "你做什么工作？——我是工程师。" },
+    { "en": "What are you doing? — I'm answering emails.", "zh": "你在干什么？——我在回邮件。" }
+  ],
+  "pitfallZh": "中文的「我上班」和「我在上班」只差一个「在」，动词本身不变，所以容易把平时的习惯也说成进行时：I'm usually working in the office. 平时的事用一般现在时：I usually work in the office. 还要分清两个问句：What do you do? 问职业，What are you doing? 问此刻在干什么。",
+  "quick": [
+    { "type": "choice", "prompt": "I usually ___ the bus, but today I'm walking.", "options": ["take", "am taking", "taking"], "answer": 0, "explainZh": "usually 说的是平时的习惯，用一般现在时 take。后半句 today 才用进行时。" },
+    { "type": "choice", "prompt": "Look! Anna ___ a nap.", "options": ["is taking", "takes", "take"], "answer": 0, "explainZh": "Look! 说明就在此刻，用 is taking。" },
+    { "type": "choice", "prompt": "哪一句是对的？", "options": ["I like this coffee shop.", "I'm liking this coffee shop.", "I am like this coffee shop."], "answer": 0, "explainZh": "like 表示喜欢，一般不用 -ing；也不在前面加 am。" }
+  ]
+}

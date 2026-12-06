@@ -1,0 +1,73 @@
+{
+  "id": "s2-st03",
+  "stage": 2,
+  "unit": 1,
+  "order": 3,
+  "afterLessonId": "s2-u1-l4",
+  "titleEn": "A call from Seattle",
+  "titleZh": "西雅图打来的电话",
+  "episode": 3,
+  "sentences": [
+    { "en": "It's Monday morning in Chengdu.", "zh": "成都，星期一早上。", "say": null },
+    { "en": "Mei is getting dressed, and her brother Tao calls.", "zh": "陈美正在穿衣服，弟弟 Tao 打来了电话。", "say": null },
+    { "en": "Tao works in Seattle. His wife, Jenny, is American.", "zh": "Tao 在西雅图工作，他的妻子 Jenny 是美国人。", "say": null },
+    { "en": "They have a daughter, Lily. She is five.", "zh": "他们有一个女儿，叫 Lily，五岁了。", "say": null },
+    { "en": "\"Hi, Mei! What are you doing?\" Tao asks.", "zh": "「嗨，姐！你在干什么呢？」Tao 问。", "say": null },
+    { "en": "\"I'm getting dressed for work. Where are you?\"", "zh": "「我在换衣服，准备去上班。你们在哪儿？」", "say": null },
+    { "en": "\"In Seattle, it's still Sunday. We're at the park.\"", "zh": "「西雅图这边还是星期天，我们在公园呢。」", "say": null },
+    { "en": "\"Are you having fun? Is Jenny there, too?\"", "zh": "「玩得开心吗？Jenny 也在吗？」", "say": null },
+    { "en": "\"Yes, she is. Look!\" Tao turns his phone around.", "zh": "「在。你看！」Tao 把手机转过去。", "say": null },
+    { "en": "Jenny is sitting under a tree, and she is taking photos.", "zh": "Jenny 坐在一棵树下拍照。", "say": null },
+    { "en": "Lily is running near the lake. She is flying a kite.", "zh": "Lily 在湖边跑来跑去，正在放风筝。", "say": null },
+    { "en": "\"Hi, Auntie Mei!\" Lily smiles and waves.", "zh": "「嗨，姑姑！」Lily 笑着挥手。", "say": null },
+    { "en": "Then she talks very quickly, and Mei doesn't understand.", "zh": "接着她说了一串英语，说得很快，陈美听不懂。", "say": null },
+    { "en": "\"Lily, can you speak Chinese?\" \"Just a little!\"", "zh": "「Lily，你会说中文吗？」「会一点点！」", "say": null },
+    { "en": "\"Why don't you come next summer?\" Tao asks.", "zh": "「你明年夏天来我们这儿玩吧？」Tao 说。", "say": null },
+    { "en": "\"Sounds good!\" Mei says.", "zh": "「好啊！」陈美说。", "say": null },
+    { "en": "After the call, Mei writes in her notebook: \"English every day!\"", "zh": "挂了电话，陈美在笔记本上写下：「每天学英语！」", "say": null },
+    { "en": "Tofu is sleeping on her notebook again.", "zh": "Tofu 又在她的笔记本上睡着了。", "say": null }
+  ],
+  "glossary": [
+    { "en": "wife", "zh": "妻子", "ipa": "/waɪf/", "noteZh": "「丈夫」是 husband。复数是 wives。" },
+    { "en": "daughter", "zh": "女儿", "ipa": "/ˈdɑːtər/", "noteZh": "gh 不发音，读 DAU-ter。美式里中间的 t 很轻，像轻轻的 d。" },
+    { "en": "auntie", "zh": "姑姑；阿姨（小孩的亲昵叫法）", "ipa": "/ˈænti/", "noteZh": "aunt 的亲昵说法，小孩常用。英语不分姑姑、姨妈、舅妈，都叫 aunt，后面可以加名字：Auntie Mei。" },
+    { "en": "next summer", "zh": "明年夏天", "ipa": "/ˌnekst ˈsʌmər/", "noteZh": "next 是「下一个」，前面不加 in：说 next summer，不说 in next summer。" }
+  ],
+  "questions": [
+    {
+      "id": "s2-st03-q1",
+      "prompt": "What is Mei doing when Tao calls?",
+      "options": ["She is having breakfast.", "She is getting dressed for work.", "She is studying English."],
+      "answer": 1,
+      "explainZh": "看这一句：\"Mei is getting dressed, and her brother Tao calls.\"。get dressed 是「穿衣服」，她正准备去上班。"
+    },
+    {
+      "id": "s2-st03-q2",
+      "prompt": "What day is it in Seattle?",
+      "options": ["Monday", "Saturday", "Sunday"],
+      "answer": 2,
+      "explainZh": "看这一句：\"In Seattle, it's still Sunday.\"。成都已经是星期一早上，西雅图那边还是星期天。"
+    },
+    {
+      "id": "s2-st03-q3",
+      "prompt": "What is Jenny doing?",
+      "options": ["She is taking photos.", "She is flying a kite.", "She is running near the lake."],
+      "answer": 0,
+      "explainZh": "看这一句：\"Jenny is sitting under a tree, and she is taking photos.\"。在湖边跑、放风筝的是 Lily。"
+    },
+    {
+      "id": "s2-st03-q4",
+      "prompt": "Can Lily speak Chinese?",
+      "options": ["Yes, very well.", "Just a little.", "No, she can't."],
+      "answer": 1,
+      "explainZh": "看这一句：\"Just a little!\"。Mei 问她会不会说中文，Lily 说只会一点点。"
+    },
+    {
+      "id": "s2-st03-q5",
+      "prompt": "What does Tao ask Mei to do?",
+      "options": ["call Tao every day", "come to Seattle next summer", "teach Lily Chinese"],
+      "answer": 1,
+      "explainZh": "看这一句：\"Why don't you come next summer?\"。Why don't you come? 是邀请对方「来吧」，陈美说 Sounds good!"
+    }
+  ]
+}

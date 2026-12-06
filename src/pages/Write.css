@@ -1,0 +1,512 @@
+/* #/write and #/write/:taskId — 写作 */
+
+.write {
+  max-width: calc(var(--reading) + 2 * var(--gutter));
+}
+
+.write-hero__actions {
+  margin-top: 18px;
+}
+
+.write__notice {
+  margin-bottom: 16px;
+}
+
+.write__hint {
+  margin: 8px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.write__privacy {
+  margin-top: 32px;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+/* ---------- List ---------- */
+
+.write-stage + .write-stage {
+  margin-top: 40px;
+}
+
+.write-stage__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 0 0 14px;
+  font-size: 1.25rem;
+}
+
+.write-stage__cefr {
+  font-size: 0.78rem;
+  font-weight: 400;
+}
+
+.write-row {
+  min-height: 64px;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 14px 4px;
+}
+
+.write-row__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.write-row .entry__title {
+  overflow-wrap: anywhere;
+}
+
+.write-row__lock,
+.write-row__state {
+  margin-top: 2px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.write-row__state {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  color: var(--text-soft);
+}
+
+.write-row__chip {
+  white-space: nowrap;
+}
+
+.write-row.is-locked .entry__index,
+.write-row.is-locked .entry__title {
+  color: var(--muted);
+}
+
+/* ---------- One task: head ---------- */
+
+.write-page {
+  padding-top: 20px;
+  padding-bottom: 32px;
+}
+
+.write-page__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding-right: 8px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.write-page__back:hover {
+  color: var(--text);
+}
+
+.write-page__head {
+  margin: 16px 0 10px;
+}
+
+.write-page__head .eyebrow {
+  margin-bottom: 10px;
+}
+
+.write-page__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 5vw, 2.1rem);
+  line-height: 1.25;
+}
+
+.write-page__title-en {
+  font-size: 0.6em;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.write-page__prompt {
+  margin: 0 0 18px;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: var(--text-soft);
+}
+
+.write-page__done {
+  margin: 0 0 16px;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.write-page__locked-actions {
+  margin-top: 8px;
+}
+
+/* ---------- Sections ---------- */
+
+.write-section {
+  margin-top: 26px;
+}
+
+.write-section__title {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+}
+
+.write-section__title:focus {
+  outline: none;
+}
+
+.write-section__title label {
+  cursor: pointer;
+}
+
+/* ---------- Steps ---------- */
+
+.write-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.write-step {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.write-step__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.write-step__no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--accent-wash);
+  color: var(--accent-ink);
+  font-size: 0.8rem;
+}
+
+.write-step__label {
+  font-size: 1rem;
+}
+
+.write-step__arrow {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.write-step__hint {
+  margin: 6px 0 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
+.write-step__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.write-chip {
+  min-height: 40px;
+  max-width: 100%;
+  padding: 6px 14px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.2s var(--ease);
+}
+
+.write-chip:hover {
+  border-color: var(--accent);
+}
+
+/* ---------- Text ---------- */
+
+.write-area {
+  display: block;
+  width: 100%;
+  min-height: 200px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.write-area:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.write-area::placeholder {
+  color: var(--muted);
+}
+
+.write-count {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.write-count--ok .write-count__note {
+  color: var(--ok-ink);
+}
+
+.write-count--long .write-count__note {
+  color: var(--accent-ink);
+}
+
+.write-draft {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+}
+
+.write-actions {
+  align-items: center;
+  margin-top: 14px;
+}
+
+.write-status {
+  min-height: 1.5em;
+  margin: 10px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
+.write-status .text-link {
+  margin-left: 8px;
+}
+
+/* ---------- Mechanical check ---------- */
+
+.write-issues {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.write-issues__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.write-issue {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: var(--warn-wash);
+}
+
+.write-issue__head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.write-issue__detail {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
+.write-issue__sample {
+  max-width: 100%;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* ---------- Review ---------- */
+
+.write-review {
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.write-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.write-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 4px 0;
+  line-height: 1.5;
+  color: var(--text-soft);
+  cursor: pointer;
+}
+
+.write-check input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+}
+
+.write-mine {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 16px;
+  border-color: var(--accent);
+}
+
+.write-mine__text,
+.write-anchor__en {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.write-anchors {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.write-anchor {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px;
+}
+
+.write-anchor__note {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ---------- Self level ---------- */
+
+.write-level {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.write-level__legend {
+  margin-bottom: 10px;
+  padding: 0;
+  font-weight: 600;
+}
+
+.write-level__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.write-level__option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-soft);
+  font-size: 0.95rem;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.write-level__option input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.write-level__option:hover {
+  border-color: var(--text);
+}
+
+.write-level__option.is-on {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg);
+}
+
+.write-level__option:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.write-save {
+  margin-top: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .write-chip,
+  .write-level__option {
+    transition: none;
+  }
+}

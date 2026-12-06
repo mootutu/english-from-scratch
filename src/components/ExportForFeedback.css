@@ -1,0 +1,89 @@
+/* 导出求反馈 (components/ExportForFeedback.jsx) */
+
+.feedback-export {
+  margin-top: 24px;
+  padding: 18px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.feedback-export--compact {
+  margin-top: 14px;
+  padding: 14px;
+  background: transparent;
+}
+
+.feedback-export__title {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+
+.feedback-export--compact .feedback-export__title {
+  font-size: 0.95rem;
+}
+
+.feedback-export__lead {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
+.feedback-export__privacy {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--ok-wash);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.feedback-export__actions .btn {
+  min-height: 40px;
+}
+
+.feedback-export__empty {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+}
+
+.feedback-export__status {
+  min-height: 1.4em;
+  margin: 8px 0 0;
+  font-size: 0.88rem;
+  color: var(--text-soft);
+}
+
+.feedback-export__status:empty {
+  min-height: 0;
+  margin: 0;
+}
+
+.feedback-export__preview {
+  margin-top: 10px;
+}
+
+.feedback-export__text {
+  display: block;
+  width: 100%;
+  min-height: 200px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  resize: vertical;
+  white-space: pre-wrap;
+}
+
+.feedback-export__text:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}

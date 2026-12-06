@@ -1,0 +1,191 @@
+/* #/portfolio — 我的作品集 */
+
+.portfolio {
+  max-width: calc(var(--reading) + 2 * var(--gutter));
+  padding-bottom: 32px;
+}
+
+.portfolio-hero__actions {
+  margin-top: 18px;
+}
+
+.portfolio__status {
+  margin: 10px 0 0;
+  font-size: 0.88rem;
+  color: var(--text-soft);
+}
+
+.portfolio__status:empty,
+.portfolio__removed:empty {
+  margin: 0;
+}
+
+.portfolio__removed {
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+
+.portfolio__removed:focus {
+  outline: none;
+}
+
+.portfolio__summary {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+}
+
+.portfolio__privacy {
+  margin-top: 32px;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+/* ---------- Empty ---------- */
+
+.portfolio-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.portfolio-empty__title {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.portfolio-empty p {
+  margin: 0 0 12px;
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+/* ---------- Months ---------- */
+
+.portfolio-month {
+  margin-top: 28px;
+}
+
+.portfolio-month__title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+}
+
+.portfolio-month__count {
+  font-size: 0.78rem;
+  font-weight: 400;
+}
+
+.portfolio-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- Entry ---------- */
+
+.portfolio-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 16px;
+}
+
+.portfolio-entry__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+
+.portfolio-entry__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.portfolio-entry__title-en {
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.portfolio-entry__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.portfolio-entry__preview,
+.portfolio-entry__text {
+  margin: 4px 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.portfolio-entry__preview {
+  color: var(--text-soft);
+}
+
+.portfolio-entry__text {
+  white-space: pre-wrap;
+}
+
+.portfolio-entry__actions {
+  align-items: center;
+  margin-top: 6px;
+}
+
+.portfolio-entry__actions .btn {
+  min-height: 40px;
+}
+
+.portfolio-entry__delete {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.portfolio-entry__gone {
+  font-size: 0.8rem;
+}
+
+.portfolio-entry__confirm {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--warn-wash);
+}
+
+.portfolio-entry__confirm p {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+}
+
+.portfolio-entry__confirm p:focus {
+  outline: none;
+}
+
+.portfolio-entry__really {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.portfolio-entry__confirm .btn {
+  min-height: 40px;
+}

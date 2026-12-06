@@ -1,0 +1,193 @@
+/* #/irregular — irregular verbs grouped by pattern. Prefix: irr- */
+
+.irr-hero__meta {
+  margin: 16px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.irr-page {
+  display: grid;
+  gap: 40px;
+  max-width: 860px;
+}
+
+.irr-tip p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.irr-empty p {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+/* ---------- Group ---------- */
+
+.irr-group {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.irr-group + .irr-group {
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.irr-group__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 16px;
+}
+
+.irr-group__text {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.irr-group__index {
+  font-size: 0.75rem;
+  color: var(--accent-ink);
+}
+
+.irr-group__title {
+  margin: 6px 0 6px;
+  overflow-wrap: anywhere;
+}
+
+.irr-group__note {
+  margin: 0 0 6px;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--text-soft);
+}
+
+.irr-group__meta {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.irr-group__enroll {
+  min-height: 44px;
+}
+
+.irr-group__enroll svg {
+  width: 16px;
+  height: 16px;
+}
+
+.btn.irr-group__enroll.is-enrolled {
+  opacity: 1;
+  cursor: default;
+  color: var(--ok-ink);
+  background: var(--ok-wash);
+  border-color: transparent;
+}
+
+/* ---------- Rows ---------- */
+
+.irr-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.irr-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px 16px;
+  padding: 14px 16px;
+  min-width: 0;
+}
+
+.irr-row + .irr-row {
+  border-top: 1px solid var(--line);
+}
+
+@media (min-width: 640px) {
+  .irr-row {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+    align-items: center;
+  }
+}
+
+.irr-row__forms {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  min-width: 0;
+}
+
+.irr-row__form {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 6px;
+  min-width: 0;
+}
+
+.irr-row__word {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.irr-row__word--past {
+  color: var(--accent-ink);
+}
+
+.irr-row__ipa {
+  font-size: 0.85rem;
+}
+
+.irr-row__arrow {
+  color: var(--muted);
+}
+
+.irr-row__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  min-width: 0;
+}
+
+.irr-row__zh {
+  font-size: 0.95rem;
+  color: var(--text-soft);
+}
+
+.irr-row__in {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  color: var(--ok-ink);
+}
+
+.irr-row__play {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.irr-row__play .audio-btn {
+  min-height: 40px;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+}
+
+.irr-foot {
+  justify-content: flex-start;
+}

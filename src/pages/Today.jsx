@@ -1,13 +1,16 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import ExternalLog from '../components/ExternalLog'
 import InstallPrompt from '../components/InstallPrompt'
 import PageHero from '../components/PageHero'
 import StudyCalendar from '../components/StudyCalendar'
 import { IconAbc, IconArrow, IconBlocks, IconChat, IconCheck, IconEar } from '../components/Icons'
+import { IconMistakes, IconPen, IconVerb } from '../components/lesson/toolIcons'
 import HomeIllo from '../illustrations/HomeIllo'
-import { chunks, grammarCards, letters, pairs, testsById } from '../content'
+import { chunks, grammarCards, irregularVerbs, letters, links, pairs, testsById } from '../content'
 import { useCanSpeak } from '../lib/capability'
 import { testStatus } from '../lib/gates'
+import { pushDueMistakes } from '../lib/mistakes'
 import {
   buildTodayPlan,
   courseTarget,
@@ -16,10 +19,12 @@ import {
   learningStats,
   nextStep,
   s1AllDone,
-  s1Finished,
+  s2AllDone,
   S0_GATE_ID,
   S1_GATE_ID,
   S1_PLANNED_LESSONS,
+  S2_GATE_ID,
+  S2_PLANNED_LESSONS,
 } from '../lib/today'
 import { streak, unreadableKeys, useStore } from '../lib/storage'
 import './Today.css'
@@ -111,8 +116,10 @@ function gateText(progress, testId = S0_GATE_ID) {
 function MapSummary({ stats, progress }) {
   const s0Pct = stats.lessonsTotal ? Math.round((stats.lessonsDone / stats.lessonsTotal) * 100) : 0
   const s1Pct = Math.round((stats.s1Done / S1_PLANNED_LESSONS) * 100)
-  const s1Gate = stats.s1Unlocked && s1AllDone(progress) ? gateText(progress, S1_GATE_ID) : ''
-  const s2Making = stats.s1Unlocked && s1Finished(progress)
+  const s1Gate = stats.s1Unlocked && (s1AllDone(progress) || stats.s2Unlocked) ? gateText(progress, S1_GATE_ID) : ''
+  const s2Pct = Math.round((stats.s2Done / S2_PLANNED_LESSONS) * 100)
+  const s2Gate = stats.s2Unlocked && s2AllDone(progress) ? gateText(progress, S2_GATE_ID) : ''
+  const s2Pilot = stats.s2Total < S2_PLANNED_LESSONS ? ` · 已上线 ${stats.s2Total} 课` : ''
   return (
     <Link to="/map" className="card today-mapcard">
       <span className="today-mapcard__row">
@@ -153,8 +160,28 @@ function MapSummary({ stats, progress }) {
           </span>
         )}
       </span>
+      {stats.s2Unlocked && (
+        <span className="today-mapcard__row">
+          <span className="today-mapcard__stage mono">S2 · A1.2</span>
+          <span className="today-mapcard__name">日常生活与讲过去</span>
+          <span className="today-mapcard__meta">
+            已完成 {stats.s2Done} / {S2_PLANNED_LESSONS} 课{s2Pilot}
+            {s2Gate ? ` · ${s2Gate}` : ''}
+          </span>
+          <span
+            className="progress today-mapcard__bar"
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={S2_PLANNED_LESSONS}
+            aria-valuenow={stats.s2Done}
+            aria-label="S2 课程进度"
+          >
+            <span className="progress__bar" style={{ width: `${s2Pct}%` }} />
+          </span>
+        </span>
+      )}
       <span className="today-mapcard__foot">
-        <span>{s2Making ? 'S2 · A1.2 正在制作，做好后会在地图上打开' : 'S2–S5 · A1.2 → B1，学完一段开一段'}</span>
+        <span>{stats.s2Unlocked ? 'S3–S5 · A2.1 → B1，学完一段开一段' : 'S2–S5 · A1.2 → B1，学完一段开一段'}</span>
         <span className="today-mapcard__go">
           看完整地图
           <span className="arrow-btn" aria-hidden="true">
@@ -171,6 +198,15 @@ export default function Today() {
   // "Now" ticks (and refreshes when the tab comes back) so a page left open overnight shows today's plan.
   const [now, setNow] = useState(() => new Date())
   const [unreadable] = useState(() => unreadableKeys().length > 0)
+
+  // 错题本 定期推回: at most once every 3 days, cards with recent mistakes become due again.
+  useEffect(() => {
+    try {
+      pushDueMistakes(new Date())
+    } catch {
+      /* the mistakes book must never break the home page */
+    }
+  }, [])
 
   useEffect(() => {
     const tick = () => setNow(new Date())
@@ -195,6 +231,11 @@ export default function Today() {
   // A blocked step (review backlog, waiting for a retest) can't be done today, so it doesn't hold this back.
   const coreDone = steps.filter((s) => !s.optional).every((s) => s.done || s.blocked || !s.to)
   const inS1 = stats.s1Unlocked
+  const inS2 = stats.s2Unlocked
+  const openMistakes = (state.mistakes || []).filter((m) => m && !m.clearedAt).length
+  const written = (state.portfolio || []).length
+  // 站外资源 for this stage first (links.json levels), the rest after.
+  const stageLinks = [...links].sort((a, b) => Number((b.levels || []).includes('S2')) - Number((a.levels || []).includes('S2')))
 
   const lastBackup = state.settings.lastBackupAt ? new Date(state.settings.lastBackupAt) : null
   const needsBackup =
@@ -202,25 +243,46 @@ export default function Today() {
     stats.lessonsDone > 0 &&
     (!lastBackup || now - lastBackup > BACKUP_NUDGE_DAYS * 24 * 3600 * 1000)
 
-  const quick = [
-    { to: '/alphabet', title: '字母表', Icon: IconAbc, desc: '26 个字母的名称和字母音，附拼音不同点。', foot: `已学 ${stats.letters} / ${letters.length}` },
-    inS1
-      ? { to: '/grammar', title: '语法', Icon: IconBlocks, desc: '学过的语法卡，随时查、随时练。', foot: `共 ${grammarCards.length} 张` }
-      : { to: '/phonics', title: '拼读', Icon: IconBlocks, desc: '把字母音连起来读：c → a → t → cat。', foot: `已完成 ${stats.lessonsDone} / ${stats.lessonsTotal} 课` },
-    { to: '/pairs', title: '听辨', Icon: IconEar, desc: 'ship 还是 sheep？练耳朵分清相近的音。', foot: `已练 ${stats.pairs} / ${pairs.length} 组` },
-    { to: '/chunks', title: '语块', Icon: IconChat, desc: '问候、数字、救命句，整句记、整句说。', foot: `已学 ${stats.chunks} / ${chunks.length} 条` },
-  ]
+  const quick = inS2
+    ? [
+        { to: '/grammar', title: '语法', Icon: IconBlocks, desc: '学过的语法卡，现在、正在、过去放在一起对比。', foot: `共 ${grammarCards.length} 张` },
+        {
+          to: '/irregular',
+          title: '不规则动词',
+          Icon: IconVerb,
+          desc: 'go → went，buy → bought。按读音分组记，听、拼、造句轮着练。',
+          foot: `已学 ${stats.irr} / ${irregularVerbs.length}`,
+        },
+        {
+          to: '/mistakes',
+          title: '错题本',
+          Icon: IconMistakes,
+          desc: '做错的题按三单、时态、冠词、语序等分好类，定期推回复习。',
+          foot: openMistakes ? `${openMistakes} 道还没清理` : '目前没有待清理的错题',
+        },
+        { to: '/write', title: '写作', Icon: IconPen, desc: '按「时间 → 事件 → 感受」写日记，写完存进作品集。', foot: written ? `已写 ${written} 篇` : '还没写过' },
+      ]
+    : [
+        { to: '/alphabet', title: '字母表', Icon: IconAbc, desc: '26 个字母的名称和字母音，附拼音不同点。', foot: `已学 ${stats.letters} / ${letters.length}` },
+        inS1
+          ? { to: '/grammar', title: '语法', Icon: IconBlocks, desc: '学过的语法卡，随时查、随时练。', foot: `共 ${grammarCards.length} 张` }
+          : { to: '/phonics', title: '拼读', Icon: IconBlocks, desc: '把字母音连起来读：c → a → t → cat。', foot: `已完成 ${stats.lessonsDone} / ${stats.lessonsTotal} 课` },
+        { to: '/pairs', title: '听辨', Icon: IconEar, desc: 'ship 还是 sheep？练耳朵分清相近的音。', foot: `已练 ${stats.pairs} / ${pairs.length} 组` },
+        { to: '/chunks', title: '语块', Icon: IconChat, desc: '问候、数字、救命句，整句记、整句说。', foot: `已学 ${stats.chunks} / ${chunks.length} 条` },
+      ]
 
   return (
     <>
       <PageHero
-        eyebrow={inS1 ? 'Stage 1 · 我和我的身边' : 'Stage 0 · 发音地基'}
+        eyebrow={inS2 ? 'Stage 2 · 日常生活与讲过去' : inS1 ? 'Stage 1 · 我和我的身边' : 'Stage 0 · 发音地基'}
         title="English from Scratch"
         titleZh="从零开始学英语"
         lead={
-          inS1
-            ? '写给零基础的中文母语者。现在进入 S1：每课分 A、B、C 三天，学对话、语块和一点语法。每天按「复习 → 今天的课」走一遍就好。'
-            : '写给零基础的中文母语者。先把发音和拼读打牢，再开口说第一句英语。每天按「复习 → 新课 → 听辨」走一遍就好。'
+          inS2
+            ? '写给零基础的中文母语者。现在进入 S2：讲日常，也讲过去。课文里的中文默认收起，需要时点开。每天按「复习 → 今天的课 → 读故事」走一遍就好。'
+            : inS1
+              ? '写给零基础的中文母语者。现在进入 S1：每课分 A、B、C 三天，学对话、语块和一点语法。每天按「复习 → 今天的课」走一遍就好。'
+              : '写给零基础的中文母语者。先把发音和拼读打牢，再开口说第一句英语。每天按「复习 → 新课 → 听辨」走一遍就好。'
         }
         art={<HomeIllo />}
       >
@@ -293,6 +355,21 @@ export default function Today() {
             ))}
           </ol>
 
+          {inS2 && (
+            <details className="card today-ext">
+              <summary className="today-ext__summary">
+                <span className="today-ext__title">站外学习</span>
+                <span className="muted today-ext__hint">听慢速英语、读分级读物，用了多少分钟记在这里</span>
+              </summary>
+              <div className="today-ext__body">
+                <ExternalLog title="记录站外分钟" headingLevel={3} links={stageLinks} showWeek />
+                <Link to="/links" className="text-link today-ext__more">
+                  看站外资源推荐
+                </Link>
+              </div>
+            </details>
+          )}
+
           <div className="today-stats">
             <Stat value={days} unit="天" label="连续打卡" />
             <Stat value={formatMinutes(stats.todayMinutes)} unit="分钟" label={`今日 · 目标 ${state.settings.dailyGoalMin}`} />
@@ -311,7 +388,7 @@ export default function Today() {
               我的进度
             </h2>
             <Link to={courseTarget(state.progress)} className="text-link today-map__hint">
-              {inS1 ? '去 S1 课程' : '去拼读课'}
+              {inS2 ? '去 S2 课程' : inS1 ? '去 S1 课程' : '去拼读课'}
             </Link>
           </div>
           <div className="today-progress">

@@ -59,9 +59,15 @@ export const allReadersById = { ...s1ReadersById, ...s2StoriesById }
  * readers is one item; the first reader (S1 readers, then S2 stories, in order) wins.
  */
 export const readerWordsById = {}
+/** rw_ id of a glossary word: rw_ + the English, lowercased, non-letters → _. */
+export const readerWordIdOf = (en) =>
+  `rw_${String(en || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_|_$/g, '')}`
 for (const r of [...s1Readers, ...s2Stories]) {
   for (const g of r.glossary || []) {
-    const id = `rw_${g.en.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '')}`
+    const id = readerWordIdOf(g.en)
     if (!readerWordsById[id]) readerWordsById[id] = { ...g, id, readerId: r.id }
   }
 }
@@ -95,6 +101,34 @@ export const exercisesById = Object.fromEntries(
 export const wordsById = Object.fromEntries(
   lessons.flatMap((lesson) => lesson.words.map((w) => [w.id, { ...w, lessonId: lesson.id }])),
 )
+
+/**
+ * Glossary words that are also course items with the same English (an S1 reader glosses "busy",
+ * S2 teaches lx_busy): rw_busy → ['lx_busy'], and back: lx_busy → 'rw_busy'. Enrolling one counts as
+ * enrolling the word, so the learner never gets two sets of cards for it (lib/srs.js enroll,
+ * components/reader/AddToReview.jsx).
+ */
+export const readerWordTwins = {}
+export const readerWordOfCourseItem = {}
+{
+  const byEn = new Map()
+  const add = (en, id) => {
+    const k = String(en || '').trim().toLowerCase()
+    if (!k) return
+    byEn.set(k, [...(byEn.get(k) || []), id])
+  }
+  for (const w of Object.values(lexById)) add(w.en, w.id)
+  for (const c of Object.values(chunksById)) add(c.en, c.id)
+  for (const w of sightWords) add(w.en, w.id)
+  for (const w of Object.values(wordsById)) add(w.en, w.id)
+  for (const v of irregularVerbs) add(v.base, v.id)
+  for (const [id, g] of Object.entries(readerWordsById)) {
+    const twins = byEn.get(g.en.trim().toLowerCase())
+    if (!twins) continue
+    readerWordTwins[id] = twins
+    for (const t of twins) readerWordOfCourseItem[t] = id
+  }
+}
 
 export const CHUNK_SCENES = [
   { id: 'greet', zh: '问候告别' },

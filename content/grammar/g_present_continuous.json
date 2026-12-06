@@ -1,0 +1,33 @@
+{
+  "id": "g_present_continuous",
+  "stage": 2,
+  "titleZh": "现在进行时：am / is / are + 动词-ing",
+  "titleEn": "Present continuous",
+  "explainZh": [
+    "说「此刻正在做」的事，用现在进行时：主语 + am / is / are + 动词-ing。I'm cooking. She's sleeping. They're talking. 常和 now、right now、Look!、Listen! 一起出现。",
+    "be 和 -ing 是一对，两个都不能少。中文「我在做饭」只有一个「在」，英语要写 I'm cooking，不写 I cooking，也不写 I am cook。",
+    "-ing 的拼写：一般直接加（work → working, look → looking）；词尾不发音的 e 去掉再加（make → making, write → writing）；一个元音 + 一个辅音结尾的短词，先双写最后的辅音（run → running, sit → sitting, shop → shopping）；但 w、x、y 结尾不双写（play → playing, relax → relaxing）。",
+    "否定句在 be 后面加 not：I'm not working. He isn't sleeping. They aren't talking. 不用 don't / doesn't。"
+  ],
+  "table": {
+    "head": ["主语", "be", "动词-ing", "否定"],
+    "rows": [
+      ["I", "am ('m)", "cooking", "I'm not cooking."],
+      ["he / she / it", "is ('s)", "sleeping", "She isn't sleeping."],
+      ["you / we / they", "are ('re)", "talking", "They aren't talking."]
+    ]
+  },
+  "examples": [
+    { "en": "I'm looking for my keys.", "zh": "我在找我的钥匙。" },
+    { "en": "Ben is making coffee.", "zh": "Ben 在煮咖啡。" },
+    { "en": "We're waiting for the bus.", "zh": "我们在等公交车。" },
+    { "en": "The baby isn't crying now.", "zh": "宝宝现在没在哭。" },
+    { "en": "Two men are running in the park.", "zh": "两个男人在公园里跑步。" }
+  ],
+  "pitfallZh": "最常见的两个错：漏掉 be（I waiting for the bus.），和 be 后面直接用原形（She is cook.）。记住「be + -ing」一起出现：I'm waiting. She is cooking. 拼写上也容易错：make 不写成 makeing，run 不写成 runing。",
+  "quick": [
+    { "type": "choice", "prompt": "Listen! The baby ___.", "options": ["is crying", "crying", "cries"], "answer": 0, "explainZh": "Listen! 说明就在此刻，用 is crying。只写 crying 少了 is。" },
+    { "type": "choice", "prompt": "run 加 -ing，正确的拼写是：", "options": ["running", "runing", "runeing"], "answer": 0, "explainZh": "run 是「一个元音 + 一个辅音」结尾的短词，双写 n 再加 -ing。" },
+    { "type": "choice", "prompt": "哪一句是对的？", "options": ["I'm waiting for Ben.", "I waiting for Ben.", "I'm wait for Ben."], "answer": 0, "explainZh": "现在进行时要 be + -ing 两样都有：I'm waiting。" }
+  ]
+}

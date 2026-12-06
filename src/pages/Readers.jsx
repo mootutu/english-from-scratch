@@ -1,5 +1,6 @@
-// #/reader (list of S1 graded readers by unit) and #/reader/:id (read one, then 3 questions).
-// Content: content/s1/readers/rNN.json (content/README.md, M2b additions). Progress: lib/readers.js.
+// #/reader (S1 graded readers and S2 series stories, by stage and unit) and #/reader/:id (read one,
+// then the comprehension questions). Content: content/s1/readers/rNN.json, content/s2/stories/stNN.json
+// (content/README.md, M2b and M3a additions). Progress and exposure: lib/readers.js.
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { IconBack } from '../components/Icons'
@@ -7,27 +8,33 @@ import PageHero from '../components/PageHero'
 import NextButton from '../components/lesson/NextButton'
 import ReaderQuiz from '../components/reader/ReaderQuiz'
 import ReaderText from '../components/reader/ReaderText'
-import { s1LessonsById, s1Readers, s1ReadersById } from '../content'
+import { allLessonsById, allReadersById, s2Stories } from '../content'
 import { stopAll } from '../lib/audio'
-import { s1Unlocked } from '../lib/learning'
 import { focusQuietly, scrollBehavior } from '../lib/motion'
-import { completeReader, readerStatus } from '../lib/readers'
+import { completeReader, readerStage, readerStageOpen, readersForStage, readerStatus } from '../lib/readers'
 import { useStore } from '../lib/storage'
 import './Readers.css'
 
-/** "01" from s1-r01 (falls back to the order). */
+/** "01" from s1-r01 / s2-st01 (falls back to the order). */
 function readerNo(r) {
-  const m = /r(\d+)$/.exec(r.id)
+  const m = /(?:r|st)(\d+)$/.exec(r.id)
   return m ? m[1] : String(r.order).padStart(2, '0')
 }
 
+/** 读物 for S1 readers, 故事 for S2 stories. */
+const noun = (r) => (readerStage(r) === 2 ? '故事' : '读物')
+
 function lessonTitle(r) {
-  return s1LessonsById[r.afterLessonId]?.titleZh || null
+  return allLessonsById[r.afterLessonId]?.titleZh || null
 }
 
-function lockedText(r) {
+/** What opens a locked reader: the stage gate (when still closed) and its lesson. */
+function lockedText(r, progress) {
   const t = lessonTitle(r)
-  return t ? `学完《${t}》后打开` : '学完对应的课后打开'
+  const lesson = t ? `学完《${t}》` : '学完对应的课'
+  const stage = readerStage(r)
+  if (progress && !readerStageOpen(r, progress)) return `通过 S${stage - 1} 关卡、${lesson}后打开`
+  return `${lesson}后打开`
 }
 
 const wordCount = (r) => (r.sentences || []).reduce((n, s) => n + String(s.en || '').trim().split(/\s+/).filter(Boolean).length, 0)
@@ -41,65 +48,111 @@ function scoreFraction(score, total) {
 export default function Readers() {
   const { id } = useParams()
   if (id === undefined) return <ReaderList />
-  const reader = s1ReadersById[id]
+  const reader = allReadersById[id]
   if (!reader) return <ReaderNotFound />
   return <ReaderPage key={reader.id} reader={reader} />
 }
 
 /* ------------------------------------------------------------------ list */
 
+const STAGES = [
+  {
+    stage: 1,
+    title: 'S1 读物',
+    en: 'Readers',
+    gate: '通过 S0 关卡后，读物会跟着 S1 的课一篇篇打开。下面可以先看看有哪些。',
+  },
+  {
+    stage: 2,
+    title: 'S2 连载故事',
+    en: 'Stories',
+    gate: '通过 S1 关卡后，故事会跟着 S2 的课一集集打开。下面可以先看看有哪些。',
+  },
+]
+
 function ReaderList() {
   const [progress] = useStore((s) => s.progress)
-  const units = [...new Set(s1Readers.map((r) => r.unit))].sort((a, b) => a - b)
-  const done = s1Readers.filter((r) => readerStatus(r.id, progress) === 'done').length
+  const hasS2 = s2Stories.length > 0
+  const stages = STAGES.filter((st) => readersForStage(st.stage).length > 0)
 
   return (
     <>
       <PageHero
-        eyebrow="S1 · READERS"
+        eyebrow={hasS2 ? 'S1 – S2 · READERS' : 'S1 · READERS'}
         title="Readers"
         titleZh="读物"
-        lead="每个单元两篇小短文，用你学过的词写成，只有几个新词。学完对应的课就会打开，读完做 3 道小题。"
+        lead={
+          hasS2
+            ? '用你学过的词写成的短文，只有几个新词。S1 每个单元两篇小短文，S2 是一个连续的故事。学完对应的课就会打开，读完做几道小题。'
+            : '每个单元两篇小短文，用你学过的词写成，只有几个新词。学完对应的课就会打开，读完做 3 道小题。'
+        }
       />
       <div className="container readers">
-        {!s1Unlocked(progress) && s1Readers.length > 0 && (
-          <div className="notice readers__notice">
-            <p>通过 S0 关卡后，读物会跟着 S1 的课一篇篇打开。下面可以先看看有哪些。</p>
-          </div>
-        )}
-
-        {s1Readers.length === 0 ? (
+        {stages.length === 0 ? (
           <p className="muted">读物正在制作，做好后会出现在这里。</p>
         ) : (
-          <>
-            <p className="mono muted readers__count">
-              已读 {done} / {s1Readers.length} 篇
-            </p>
-            <div className="readers__units">
-              {units.map((u) => (
-                <section className="readers-unit" key={u} aria-labelledby={`readers-unit-${u}`}>
-                  <h2 className="readers-unit__title" id={`readers-unit-${u}`}>
-                    第 {u} 单元
-                    <span className="mono muted readers-unit__count">Unit {u}</span>
-                  </h2>
-                  <ul className="entry-list">
-                    {s1Readers
-                      .filter((r) => r.unit === u)
-                      .map((r) => (
-                        <ReaderRow key={r.id} reader={r} status={readerStatus(r.id, progress)} rec={progress.readers?.[r.id]} />
-                      ))}
-                  </ul>
-                </section>
-              ))}
-            </div>
-          </>
+          stages.map((st) => (
+            <StageSection key={st.stage} meta={st} progress={progress} showHeading={stages.length > 1} />
+          ))
         )}
       </div>
     </>
   )
 }
 
-function ReaderRow({ reader: r, status, rec }) {
+function StageSection({ meta, progress, showHeading }) {
+  const list = readersForStage(meta.stage)
+  const units = [...new Set(list.map((r) => r.unit))].sort((a, b) => a - b)
+  const done = list.filter((r) => readerStatus(r.id, progress) === 'done').length
+  const open = list.length > 0 && readerStageOpen(list[0], progress)
+  const headingId = `readers-stage-${meta.stage}`
+  const UnitTitle = showHeading ? 'h3' : 'h2'
+  const unitNoun = meta.stage === 2 ? '集' : '篇'
+
+  return (
+    <section className="readers-stage" aria-labelledby={showHeading ? headingId : undefined}>
+      {showHeading && (
+        <h2 className="readers-stage__title" id={headingId}>
+          {meta.title}
+          <span className="mono muted readers-stage__en">{meta.en}</span>
+        </h2>
+      )}
+      {!open && (
+        <div className="notice readers__notice">
+          <p>{meta.gate}</p>
+        </div>
+      )}
+      <p className="mono muted readers__count">
+        已读 {done} / {list.length} {unitNoun}
+      </p>
+      <div className="readers__units">
+        {units.map((u) => (
+          <section className="readers-unit" key={u} aria-labelledby={`readers-unit-${meta.stage}-${u}`}>
+            <UnitTitle className="readers-unit__title" id={`readers-unit-${meta.stage}-${u}`}>
+              {showHeading ? `S${meta.stage} ` : ''}第 {u} 单元
+              <span className="mono muted readers-unit__count">Unit {u}</span>
+            </UnitTitle>
+            <ul className="entry-list">
+              {list
+                .filter((r) => r.unit === u)
+                .map((r) => (
+                  <ReaderRow
+                    key={r.id}
+                    reader={r}
+                    status={readerStatus(r.id, progress)}
+                    rec={progress.readers?.[r.id]}
+                    progress={progress}
+                  />
+                ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function ReaderRow({ reader: r, status, rec, progress }) {
   const total = (r.questions || []).length
   const frac = scoreFraction(rec?.score, total)
   return (
@@ -110,8 +163,11 @@ function ReaderRow({ reader: r, status, rec }) {
           <span className="entry__title" lang="en">
             {r.titleEn}
           </span>
-          <span className="entry__meta">{r.titleZh}</span>
-          {status === 'locked' && <span className="readers-row__lock">{lockedText(r)}</span>}
+          <span className="entry__meta">
+            {r.episode ? `第 ${r.episode} 集 · ` : ''}
+            {r.titleZh}
+          </span>
+          {status === 'locked' && <span className="readers-row__lock">{lockedText(r, progress)}</span>}
         </span>
         {status === 'done' && <span className="chip chip--ok readers-row__chip">{frac ? `已读 · ${frac}` : '已读'}</span>}
         {status === 'open' && <span className="chip chip--accent readers-row__chip">可以读</span>}
@@ -125,7 +181,7 @@ function ReaderRow({ reader: r, status, rec }) {
 
 function ReaderNotFound() {
   return (
-    <PageHero eyebrow="S1 · 读物" title="找不到这篇读物" lead="链接里的编号可能写错了。可以从读物列表里找。">
+    <PageHero eyebrow="读物" title="找不到这篇读物" lead="链接里的编号可能写错了。可以从读物列表里找。">
       <div className="btn-row readers-hero__actions">
         <Link to="/reader" className="btn btn--primary">
           看全部读物
@@ -143,6 +199,7 @@ function ReaderNotFound() {
 function ReaderHead({ reader, rec }) {
   const total = (reader.questions || []).length
   const frac = scoreFraction(rec?.score, total)
+  const stage = readerStage(reader)
   return (
     <>
       <div className="reader-page__top">
@@ -153,7 +210,10 @@ function ReaderHead({ reader, rec }) {
         {rec?.doneAt && <span className="chip chip--ok">{frac ? `已读 · 最好 ${frac}` : '已读'}</span>}
       </div>
       <header className="reader-page__head">
-        <div className="eyebrow">S1 · 读物 {readerNo(reader)}</div>
+        <div className="eyebrow">
+          S{stage} · {noun(reader)} {readerNo(reader)}
+          {reader.episode ? ` · 第 ${reader.episode} 集` : ''}
+        </div>
         <h1 className="reader-page__title" lang="en">
           {reader.titleEn}
         </h1>
@@ -169,24 +229,25 @@ function ReaderPage({ reader }) {
   const rec = progress.readers?.[reader.id]
 
   if (status === 'locked') {
-    const lesson = s1LessonsById[reader.afterLessonId]
-    const gate = !s1Unlocked(progress)
+    const lesson = allLessonsById[reader.afterLessonId]
+    const stage = readerStage(reader)
+    const gate = !readerStageOpen(reader, progress)
     return (
       <div className="container reader-page">
         <div className="reading">
           <ReaderHead reader={reader} rec={rec} />
           <div className="notice reader-page__locked">
             <p>
-              这篇读物{lockedText(reader)}。
+              这篇{noun(reader)}{lockedText(reader, progress)}。
               {gate
-                ? '先通过 S0 关卡，S1 的课会按顺序打开。'
+                ? `先通过 S${stage - 1} 关卡，S${stage} 的课会按顺序打开。`
                 : '它用的是那一课和之前学过的词，先学完再读，会轻松很多。'}
             </p>
           </div>
           <div className="btn-row readers-hero__actions">
             {gate ? (
-              <Link to="/test/test_s0" className="btn btn--primary">
-                去做 S0 关卡
+              <Link to={`/test/test_s${stage - 1}`} className="btn btn--primary">
+                去做 S{stage - 1} 关卡
               </Link>
             ) : (
               lesson && (
@@ -209,11 +270,13 @@ function ReaderPage({ reader }) {
 
 function ReaderRun({ reader, rec, progress }) {
   const questions = reader.questions || []
+  const stage = readerStage(reader)
   const [phase, setPhase] = useState('read') // 'read' | 'quiz' | 'done'
   const [run, setRun] = useState(0) // bump to answer the questions again
-  const [result, setResult] = useState(null) // { correct, total, prevBest }
+  const [result, setResult] = useState(null) // { correct, total, prevBest, exposed }
   const [startedAt] = useState(() => Date.now())
   const sinceRef = useRef(null) // last time minutes were logged
+  const exposedRef = useRef(null) // words whose items got an exposure on this visit (counted once per reading)
   const quizHeadRef = useRef(null)
   const doneHeadRef = useRef(null)
   const firstRef = useRef(true)
@@ -253,8 +316,11 @@ function ReaderRun({ reader, rec, progress }) {
     const minutes = Math.round(Math.min(60, (now - (sinceRef.current ?? startedAt)) / 60000) * 10) / 10
     sinceRef.current = now
     const prevBest = progress.readers?.[reader.id]?.score ?? null
-    completeReader(reader.id, { score: total ? correct / total : null, minutes })
-    setResult({ correct, total, prevBest })
+    // Answering the questions again on this visit is not a new reading: exposure counts once.
+    const first = exposedRef.current == null
+    const res = completeReader(reader.id, { score: total ? correct / total : null, minutes, countExposure: first })
+    if (first) exposedRef.current = res?.exposedWords || 0
+    setResult({ correct, total, prevBest, exposed: exposedRef.current })
     setPhase('done')
   }
 
@@ -266,7 +332,7 @@ function ReaderRun({ reader, rec, progress }) {
   }
 
   const words = wordCount(reader)
-  const lesson = s1LessonsById[reader.afterLessonId]
+  const lesson = allLessonsById[reader.afterLessonId]
 
   return (
     <div className="container reader-page">
@@ -287,8 +353,12 @@ function ReaderRun({ reader, rec, progress }) {
           <h2 className="reader-section__title" id="reader-text-title">
             读一读
           </h2>
-          <p className="muted reader-section__lead">先听一遍或自己读一遍，不懂的新词点一下。中文可以先藏起来，读完再对。</p>
-          <ReaderText reader={reader} defaultZh stopRef={textStopRef} />
+          <p className="muted reader-section__lead">
+            {stage === 2
+              ? '先听一遍或自己读一遍。中文默认藏起来，先试着只看英文，实在卡住再打开。不认识的词点一下。'
+              : '先听一遍或自己读一遍，不懂的词点一下。中文可以先藏起来，读完再对。'}
+          </p>
+          <ReaderText reader={reader} defaultZh={stage !== 2} stopRef={textStopRef} />
         </section>
 
         {phase === 'read' && (
@@ -314,12 +384,14 @@ function ReaderRun({ reader, rec, progress }) {
 }
 
 function ReaderFinish({ reader, result, progress, headRef, onAgain }) {
-  const idx = s1Readers.findIndex((r) => r.id === reader.id)
-  const next = s1Readers[idx + 1] || null
+  const list = readersForStage(readerStage(reader))
+  const idx = list.findIndex((r) => r.id === reader.id)
+  const next = list[idx + 1] || null
   const nextStatus = next ? readerStatus(next.id, progress) : null
-  const { correct, total, prevBest } = result
+  const { correct, total, prevBest, exposed } = result
   const prevFrac = scoreFraction(prevBest, total)
   const improvedOrSame = prevBest == null || correct / total >= prevBest
+  const kind = noun(reader)
 
   return (
     <section className="reader-section reader-finish" aria-labelledby="reader-finish-title">
@@ -336,15 +408,20 @@ function ReaderFinish({ reader, result, progress, headRef, onAgain }) {
             </p>
             <p className="muted">
               {correct === total
-                ? '全部答对，这篇你读懂了。'
+                ? `全部答对，这篇${kind}你读懂了。`
                 : '没答对的题，回到上面的短文里找一找对应的那一句，再读一遍。'}
             </p>
             {!improvedOrSame && prevFrac && <p className="muted">之前最好是 {prevFrac}，记录里保留最好的那次。</p>}
           </>
         )}
+        {exposed > 0 && (
+          <p className="muted">
+            这篇里有 <span className="mono">{exposed}</span> 个你在复习的词，这次各记一次「在文章里见过」。
+          </p>
+        )}
         {next && nextStatus === 'locked' && (
           <p className="muted">
-            下一篇《{next.titleZh}》{lockedText(next)}。
+            下一篇《{next.titleZh}》{lockedText(next, progress)}。
           </p>
         )}
       </div>
