@@ -1,15 +1,27 @@
 // #/test/:id — stage gate (content/tests/*.json, lib/gates.js).
 // Intro → one question at a time (no right/wrong shown, only 已作答) → result.
+// test_s0 and test_s1 share the flow; texts that differ per stage come from gateCopy().
+// S1 question bodies and result pieces live in components/test/.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import AudioButton from '../components/AudioButton'
 import SpellTiles from '../components/exercises/SpellTiles'
 import { IconArrow, IconBack, IconSnail, IconSpeaker } from '../components/Icons'
 import PageHero from '../components/PageHero'
+import { GrammarReview, MissedQuestions, WritingSummary } from '../components/test/S1Result'
+import {
+  ChoiceQuestion,
+  ClozeQuestion,
+  ReadingPassage,
+  ReadingQuestion,
+  TypeWordQuestion,
+} from '../components/test/S1Questions'
+import WritingQuestion from '../components/test/WritingQuestion'
 import { itemById, lessons, s1Lessons, testsById } from '../content'
 import { isSilent, playAudio, stopAll } from '../lib/audio'
 import { useCanSpeak } from '../lib/capability'
-import { buildTest, formatGateDate, recordAttempt, scoreTest, softUnlock, testStatus } from '../lib/gates'
+import { buildTest, formatGateDate, recordAttempt, scoreTest, scoreWriting, softUnlock, testStatus } from '../lib/gates'
+import { s1Unlocked } from '../lib/learning'
 import { focusQuietly, scrollBehavior } from '../lib/motion'
 import { getState, logActivity, useStore } from '../lib/storage'
 import './Test.css'
@@ -24,12 +36,87 @@ function passRuleText(test) {
 }
 
 function typeLabel(q) {
+  if (q.type === 'type-word') return '看中文写单词'
+  if (q.type === 'choice' || q.type === 'cloze') return '语法'
+  if (q.type === 'reading') return '阅读'
+  if (q.type === 'writing') return '写作'
+  if (q.skill === 'vocab') return '听音选意思'
   if (q.type === 'read-abc') return '看词选读音'
   if (q.type === 'spell') return '听音拼词'
   if (q.skill === 'letter-sound') return '听音选字母'
   if (q.skill === 'pairs') return '最小对立词'
   if (q.skill === 'chunk-meaning') return '听音选意思'
   return '听力'
+}
+
+/** Sections whose questions are S1-style (missed questions are listed on the result). */
+const S1_SKILLS = new Set(['grammar', 'listening', 'reading'])
+
+/** Number of questions, counting a writing section as its sentences. */
+function questionCount(test) {
+  const objective = test.sections.filter((s) => s.skill !== 'writing').reduce((n, s) => n + s.count, 0)
+  const writing = test.sections.filter((s) => s.skill === 'writing').reduce((n, s) => n + s.count, 0)
+  return { objective, writing, total: objective + writing }
+}
+
+/** Texts that differ between the stage gates. S0 keeps its original wording. */
+function gateCopy(test) {
+  if (test.stage === 0) {
+    const totalQ = questionCount(test).total
+    return {
+      lead: `约 ${test.minutes} 分钟，共 ${totalQ} 题。看看字母音、拼读、最小对立词和问候语是不是已经稳了。通过后进入 S1。`,
+      nextLesson: s1Lessons[0] || null,
+      nextLessonShort: '去 S1 第 1 课',
+      statusSoft: '已先进入 S1',
+      softButton: '先继续学 S1（以后再来重测）',
+      softNoteIntro: 'S1 已经打开。记得以后回来重测。',
+      softNoteResult: 'S1 已经打开。以后记得回来重测。',
+      softRule: '可以选择先继续学 S1',
+      noVoice:
+        '这台设备没有英语发音。有录音的题照常做；需要语音合成的题（比如问候语）会跳过，不计分。换到 iPhone 的 Safari 或电脑上的 Edge 可以做全部题目。',
+      remedyRule: `没通过也没关系：没答对的字母、词和对立词会马上加入复习，${test.retestDays} 天后可以重测。`,
+      passedNote: '字母音、拼读和最小对立词的地基已经打好。S1 课程已经打开：从认识新朋友开始，每课分三天学完。',
+      alreadyPassed: '你之前已经通过了这个关卡，S1 照常开放。这次的结果只用来找出要复习的内容。',
+      weakReviewed: (n) => (
+        <>
+          没答对的 <span className="mono">{n}</span> 项内容（字母、词、对立词、句子）已经加入复习，现在就可以练。
+        </>
+      ),
+      extraRules: [],
+    }
+  }
+  const { objective, writing } = questionCount(test)
+  // A pass means the total and the sections with their own pass line (passSub) made it; the
+  // other sections only have a reference line, so the note doesn't claim them.
+  const subNames = test.sections
+    .filter((s) => s.passSub != null)
+    .map((s) => `「${s.titleZh}」`)
+    .join('、')
+  return {
+    lead: `约 ${test.minutes} 分钟，${test.sections.length} 个部分，共 ${objective} 题${writing ? `，再写 ${writing} 句话` : ''}。看看 S${test.stage} 学过的词、语法、听力、阅读和写作是不是已经稳了。`,
+    nextLesson: null,
+    nextLessonShort: '',
+    statusSoft: '已选择先往下学',
+    softButton: '先往下学（以后再来重测）',
+    softNoteIntro: '已记下。记得以后回来重测。',
+    softNoteResult: '已记下。以后记得回来重测。',
+    softRule: '可以选择先往下学',
+    noVoice:
+      '这台设备没有英语发音。有录音的词照常做；听力题和没有录音的词需要语音合成，会跳过，不计分。换到 iPhone 的 Safari 或电脑上的 Edge 可以做全部题目。',
+    remedyRule: `没通过也没关系：没答对的词和语块会马上加入复习，错得多的语法点会列出对应的语法卡和课，${test.retestDays} 天后可以重测。`,
+    passedNote: `${subNames ? `总分和${subNames}部分都过了通过线。` : '总分过了通过线。'}上面各部分里没到参考线的，复习时多练一练。下一阶段还在准备中，这段时间每天做完复习，再读读学过的读物。`,
+    alreadyPassed: '你之前已经通过了这个关卡。这次的结果只用来找出要复习的内容。',
+    weakReviewed: (n) => (
+      <>
+        没答对的 <span className="mono">{n}</span> 个词和语块已经加入复习，现在就可以练。
+      </>
+    ),
+    extraRules: [
+      test.sections.some((s) => s.skill === 'reading') && '阅读部分：短文一直显示在题目上方，可以边看边答。',
+      test.sections.some((s) => s.skill === 'writing') &&
+        '写作部分：每句通过格式检查（句首大写、I 大写、半角标点、句末有标点）得 1 分。写完后对照 3 篇范文给自己评一级，自评不计分，只记下来。',
+    ].filter(Boolean),
+  }
 }
 
 /* ------------------------------------------------------------------ page */
@@ -51,7 +138,32 @@ export default function Test() {
       </PageHero>
     )
   }
-  return <Gate key={test.id} test={test} />
+  return <GateOrLock key={test.id} test={test} />
+}
+
+/** S1 and later: open once the stage itself is open (S0 passed or soft-unlocked). */
+function GateOrLock({ test }) {
+  const [progress] = useStore((s) => s.progress)
+  if (test.stage === 1 && !s1Unlocked(progress)) {
+    return (
+      <PageHero
+        eyebrow={`GATE · STAGE ${test.stage}`}
+        title={test.titleZh}
+        lead="这个关卡在 S1 打开以后才能参加。先通过 S0 关卡，再学 S1 的课。"
+      >
+        <div className="btn-row test-hero__actions">
+          <Link to="/test/test_s0" className="btn btn--primary">
+            去 S0 关卡
+            <IconArrow width={18} height={18} />
+          </Link>
+          <Link to="/" className="btn">
+            回到今日任务
+          </Link>
+        </div>
+      </PageHero>
+    )
+  }
+  return <Gate test={test} />
 }
 
 // A run in progress is kept in sessionStorage, so a mis-tap on a link, a reload or iOS reloading
@@ -204,6 +316,7 @@ function Gate({ test }) {
             })
           }
           onSkip={(qid) => setAnswers((a) => ({ ...a, [qid]: { skipped: true } }))}
+          onDraft={(qid, draft) => setAnswers((a) => ({ ...a, [qid]: { draft } }))}
           onNext={next}
           onQuit={quit}
         />
@@ -218,7 +331,9 @@ function Gate({ test }) {
           </div>
         </div>
       )}
-      {phase === 'result' && result && <Result test={test} result={result} status={status} onAgain={start} />}
+      {phase === 'result' && result && (
+        <Result test={test} result={result} status={status} onAgain={start} built={built} answers={answers} />
+      )}
     </div>
   )
 }
@@ -226,9 +341,11 @@ function Gate({ test }) {
 /* ------------------------------------------------------------------ intro */
 
 function GateActions({ test, status, onStart, savedRun, onResume }) {
-  const firstS1 = s1Lessons[0]
+  const copy = gateCopy(test)
+  const firstS1 = copy.nextLesson
   const [unlockNote, setUnlockNote] = useState('')
   const rowRef = useRef(null)
+  const noteRef = useRef(null)
   return (
     <>
       <div className="btn-row test-actions" ref={rowRef}>
@@ -266,36 +383,49 @@ function GateActions({ test, status, onStart, savedRun, onResume }) {
             className="btn"
             onClick={() => {
               if (!softUnlock(test.id)) return
-              setUnlockNote('S1 已经打开。记得以后回来重测。')
-              // The button is gone: focus the new 去 S1 link.
-              setTimeout(() => focusQuietly(rowRef.current?.querySelector('a')), 0)
+              setUnlockNote(copy.softNoteIntro)
+              // The button is gone: focus the new 去 S1 link, else the first button left, else the note
+              // (S1 has no link, and a retest that is still blocked leaves only a disabled button).
+              setTimeout(
+                () =>
+                  focusQuietly(
+                    rowRef.current?.querySelector('a') ||
+                      rowRef.current?.querySelector('button:not([disabled])') ||
+                      noteRef.current,
+                  ),
+                0,
+              )
             }}
           >
-            先继续学 S1（以后再来重测）
+            {copy.softButton}
           </button>
         )}
         {(status.passed || status.softUnlocked) && firstS1 && (
           <Link to={`/lesson/${firstS1.id}`} className="btn">
-            去 S1 第 1 课
+            {copy.nextLessonShort}
           </Link>
         )}
       </div>
       <p className="sr-only" role="status" aria-live="polite">
         {unlockNote}
       </p>
-      {unlockNote && <p className="test-note">{unlockNote}</p>}
+      {unlockNote && (
+        <p className="test-note" ref={noteRef} tabIndex={-1}>
+          {unlockNote}
+        </p>
+      )}
     </>
   )
 }
 
-function StatusLine({ status }) {
+function StatusLine({ status, copy }) {
   if (!status.attempts) return <span className="chip">未参加</span>
   return (
     <span className="test-status">
       {status.passed ? (
         <span className="chip chip--ok">已通过 · {formatGateDate(status.passedAt)}</span>
       ) : status.softUnlocked ? (
-        <span className="chip chip--accent">已先进入 S1</span>
+        <span className="chip chip--accent">{copy.statusSoft}</span>
       ) : (
         <span className="chip chip--accent">还没通过</span>
       )}
@@ -308,8 +438,9 @@ function StatusLine({ status }) {
 
 function Intro({ test, status, progress, onStart, savedRun, onResume }) {
   const canSpeak = useCanSpeak()
-  const totalQ = test.sections.reduce((n, s) => n + s.count, 0)
+  const copy = gateCopy(test)
   const phonicsDone = lessons.every((l) => progress.lessons[l.id]?.status === 'done')
+  const s1Left = s1Lessons.filter((l) => progress.lessons[l.id]?.status !== 'done').length
   const rule = test.softUnlock
 
   return (
@@ -317,27 +448,31 @@ function Intro({ test, status, progress, onStart, savedRun, onResume }) {
       <PageHero
         eyebrow={`GATE · STAGE ${test.stage}`}
         title={test.titleZh}
-        lead={`约 ${test.minutes} 分钟，共 ${totalQ} 题。看看字母音、拼读、最小对立词和问候语是不是已经稳了。通过后进入 S1。`}
+        lead={copy.lead}
       >
         <div className="test-hero__status">
-          <StatusLine status={status} />
+          <StatusLine status={status} copy={copy} />
         </div>
         <GateActions test={test} status={status} onStart={onStart} savedRun={savedRun} onResume={onResume} />
       </PageHero>
 
       <div className="container">
         <div className="reading">
-          {!phonicsDone && !status.attempts && (
+          {test.stage === 0 && !phonicsDone && !status.attempts && (
             <div className="notice test-block">
               <p>建议先学完 12 节拼读课再来。你也可以现在就试一试，看看哪里还要加强。</p>
             </div>
           )}
+          {test.stage === 1 && s1Left > 0 && !status.passed && (
+            <div className="notice test-block">
+              <p>
+                S1 还有 {s1Left} 节课没学完。建议先学完全部 {s1Lessons.length} 节课再来。你也可以现在就试一试，看看哪里还要加强。
+              </p>
+            </div>
+          )}
           {canSpeak === false && (
             <div className="notice notice--warn test-block">
-              <p>
-                这台设备没有英语发音。有录音的题照常做；需要语音合成的题（比如问候语）会跳过，不计分。换到 iPhone 的
-                Safari 或电脑上的 Edge 可以做全部题目。
-              </p>
+              <p>{copy.noVoice}</p>
             </div>
           )}
 
@@ -352,7 +487,8 @@ function Intro({ test, status, progress, onStart, savedRun, onResume }) {
                   <span className="mono test-intro__index">{i + 1}</span>
                   <span className="test-intro__name">{s.titleZh}</span>
                   <span className="muted test-intro__meta">
-                    {s.count} 题{s.passSub != null ? ` · 需要 ≥ ${pct(s.passSub)}%` : ''}
+                    {s.skill === 'writing' ? `写 ${s.count} 句` : `${s.count} 题`}
+                    {s.passSub != null ? ` · 需要 ≥ ${pct(s.passSub)}%` : ''}
                     {status.subs?.[s.id] != null ? ` · 上次 ${pct(status.subs[s.id])}%` : ''}
                   </span>
                 </li>
@@ -367,13 +503,14 @@ function Intro({ test, status, progress, onStart, savedRun, onResume }) {
             <ul className="test-intro__rules">
               <li>通过标准：{passRuleText(test)}。</li>
               <li>一题一题做。做题时不显示对错，只显示「已作答」。声音可以重听。</li>
+              {copy.extraRules.map((r) => (
+                <li key={r}>{r}</li>
+              ))}
               <li>这台设备放不出声音的题会跳过，不计分。</li>
-              <li>
-                没通过也没关系：没答对的字母、词和对立词会马上加入复习，{test.retestDays} 天后可以重测。
-              </li>
+              <li>{copy.remedyRule}</li>
               {rule && (
                 <li>
-                  参加满 {rule.fails} 次、并且离第一次满 {rule.days} 天还没通过，可以选择先继续学 S1，以后再来重测。
+                  参加满 {rule.fails} 次、并且离第一次满 {rule.days} 天还没通过，{copy.softRule}，以后再来重测。
                 </li>
               )}
               <li>成绩只保存在这台设备的浏览器里，不会上传。</li>
@@ -386,8 +523,8 @@ function Intro({ test, status, progress, onStart, savedRun, onResume }) {
             {!status.passed && !status.softUnlocked && !status.canSoftUnlock && status.fails > 0 && status.softUnlockAt && rule && (
               <p className="muted">
                 {status.fails >= rule.fails
-                  ? `${formatGateDate(status.softUnlockAt)} 以后，如果还没通过，可以选择先继续学 S1。`
-                  : `再参加 ${rule.fails - status.fails} 次、并且到 ${formatGateDate(status.softUnlockAt)} 以后，如果还没通过，可以选择先继续学 S1。`}
+                  ? `${formatGateDate(status.softUnlockAt)} 以后，如果还没通过，${copy.softRule}。`
+                  : `再参加 ${rule.fails - status.fails} 次、并且到 ${formatGateDate(status.softUnlockAt)} 以后，如果还没通过，${copy.softRule}。`}
               </p>
             )}
           </section>
@@ -399,9 +536,11 @@ function Intro({ test, status, progress, onStart, savedRun, onResume }) {
 
 /* ------------------------------------------------------------------ run */
 
-function Run({ built, flat, idx, answers, onAnswer, onSkip, onNext, onQuit }) {
+function Run({ built, flat, idx, answers, onAnswer, onSkip, onDraft, onNext, onQuit }) {
   const { q, si, qi, section } = flat[idx]
   const answer = answers[q.id]
+  // A draft (writing not finished yet) is not an answer.
+  const answered = Boolean(answer && (answer.skipped || answer.value != null))
   const nextRef = useRef(null)
   const last = idx === flat.length - 1
   const fraction = idx / flat.length
@@ -430,7 +569,10 @@ function Run({ built, flat, idx, answers, onAnswer, onSkip, onNext, onQuit }) {
           <div className="progress__bar" style={{ width: `${Math.max(3, fraction * 100)}%` }} />
         </div>
 
-        <ol className="test-run__sections" aria-label="测试部分">
+        <ol
+          className={built.sections.length > 4 ? 'test-run__sections test-run__sections--many' : 'test-run__sections'}
+          aria-label="测试部分"
+        >
           {built.sections.map((s, i) => (
             <li
               key={s.id}
@@ -456,10 +598,13 @@ function Run({ built, flat, idx, answers, onAnswer, onSkip, onNext, onQuit }) {
           </span>
         </div>
 
+        {section.passage && <ReadingPassage passage={section.passage} />}
+
         <QuestionCard
           key={q.id}
           q={q}
           answer={answer}
+          onDraft={(draft) => onDraft(q.id, draft)}
           onAnswer={(value, moveFocus) => {
             onAnswer(q.id, value)
             if (moveFocus) setTimeout(() => focusQuietly(nextRef.current), 0)
@@ -470,8 +615,8 @@ function Run({ built, flat, idx, answers, onAnswer, onSkip, onNext, onQuit }) {
           }}
         />
 
-        <p className={`test-run__answered ${answer ? 'is-on' : ''}`} role="status" aria-live="polite">
-          {answer ? (answer.skipped ? '这题已跳过，不计分。' : '已作答') : ''}
+        <p className={`test-run__answered ${answered ? 'is-on' : ''}`} role="status" aria-live="polite">
+          {answered ? (answer.skipped ? '这题已跳过，不计分。' : '已作答') : ''}
         </p>
 
         <div className="test-run__nav">
@@ -479,7 +624,7 @@ function Run({ built, flat, idx, answers, onAnswer, onSkip, onNext, onQuit }) {
             type="button"
             className="btn btn--primary btn--block"
             onClick={onNext}
-            disabled={!answer}
+            disabled={!answered}
             ref={nextRef}
           >
             {last ? '交卷，看结果' : '下一题'}
@@ -494,7 +639,7 @@ function Run({ built, flat, idx, answers, onAnswer, onSkip, onNext, onQuit }) {
   )
 }
 
-function QuestionCard({ q, answer, onAnswer, onSkip }) {
+function QuestionCard({ q, answer, onAnswer, onSkip, onDraft }) {
   const canSpeak = useCanSpeak()
   const silent = q.sounds.some((s) => isSilent(s, canSpeak))
   const [playing, setPlaying] = useState(null)
@@ -532,6 +677,8 @@ function QuestionCard({ q, answer, onAnswer, onSkip }) {
   }, [q.id])
 
   const picked = answer && !answer.skipped ? answer.value : null
+  const answered = Boolean(answer && (answer.skipped || answer.value != null))
+  const zhOptions = q.skill === 'chunk-meaning' || Boolean(q.optionsZh)
 
   if (answer?.skipped) {
     return (
@@ -542,7 +689,7 @@ function QuestionCard({ q, answer, onAnswer, onSkip }) {
     )
   }
 
-  if (silent && !answer) {
+  if (silent && !answered) {
     return (
       <div className="card test-q">
         <span className="chip test-q__type">{typeLabel(q)}</span>
@@ -585,7 +732,7 @@ function QuestionCard({ q, answer, onAnswer, onSkip }) {
               <span>慢速</span>
             </button>
           </div>
-          <div className={`test-q__options ${q.skill === 'chunk-meaning' ? 'test-q__options--zh' : ''}`} role="group" aria-label="选项">
+          <div className={`test-q__options ${zhOptions ? 'test-q__options--zh' : ''}`} role="group" aria-label="选项">
             {q.options.map((o) => (
               <button
                 type="button"
@@ -593,7 +740,7 @@ function QuestionCard({ q, answer, onAnswer, onSkip }) {
                 className={`test-q__option ${picked === o.id ? 'is-picked' : ''}`}
                 onClick={() => onAnswer(o.id, false)}
                 aria-pressed={picked === o.id}
-                lang={q.skill === 'chunk-meaning' ? undefined : 'en'}
+                lang={zhOptions ? undefined : 'en'}
               >
                 {o.label}
               </button>
@@ -653,7 +800,13 @@ function QuestionCard({ q, answer, onAnswer, onSkip }) {
         </div>
       )}
 
-      {failedPlays > 0 && !answer && (
+      {q.type === 'type-word' && <TypeWordQuestion q={q} answer={answer} onAnswer={onAnswer} />}
+      {q.type === 'choice' && <ChoiceQuestion q={q} answer={answer} onAnswer={onAnswer} />}
+      {q.type === 'cloze' && <ClozeQuestion q={q} answer={answer} onAnswer={onAnswer} />}
+      {q.type === 'reading' && <ReadingQuestion q={q} answer={answer} onAnswer={onAnswer} />}
+      {q.type === 'writing' && <WritingQuestion q={q} answer={answer} onAnswer={onAnswer} onDraft={onDraft} />}
+
+      {failedPlays > 0 && !answered && (
         <div className="btn-row test-q__skip">
           <button type="button" className="btn btn--ghost btn--sm" onClick={onSkip}>
             听不到声音？跳过这题（不计分）
@@ -683,7 +836,9 @@ function WeakItem({ itemId }) {
         <AudioButton audio={item.audioSound} text={item.example?.en} ariaLabel={`播放字母 ${item.lower} 的音`} />
       )}
       {kind === 'word' && <AudioButton audio={item.audio} text={item.say || item.en} ariaLabel={`播放 ${item.en}`} />}
-      {kind === 'chunk' && <AudioButton audio={item.audio} text={item.say || item.en} ariaLabel={`播放 ${item.en}`} />}
+      {(kind === 'chunk' || kind === 'lex') && (
+        <AudioButton audio={item.audio} text={item.say || item.en} ariaLabel={`播放 ${item.en}`} />
+      )}
       {kind === 'pair' && (
         <span className="test-weak__pair">
           <AudioButton audio={item.a.audio} text={item.a.en} ariaLabel={`播放 ${item.a.en}`} />
@@ -700,9 +855,28 @@ function WeakItem({ itemId }) {
   )
 }
 
-function Result({ test, result, status, onAgain }) {
-  const firstS1 = s1Lessons[0]
+function Result({ test, result, status, onAgain, built, answers = {} }) {
+  const copy = gateCopy(test)
+  const firstS1 = copy.nextLesson
   const passed = result.passed
+  const questionsById = Object.fromEntries((built?.sections || []).flatMap((s) => s.questions.map((q) => [q.id, q])))
+  const missedQuestions = (sectionId) =>
+    result.details
+      .filter((d) => d.sectionId === sectionId && d.status !== 'ok' && d.status !== 'skipped')
+      .map((d) => questionsById[d.questionId])
+      .filter(Boolean)
+  const writingQ = result.writing ? questionsById[result.writing.questionId] : null
+  const writingSentences = result.writing
+    ? scoreWriting(result.writing.text, result.writing.max).sentences.slice(0, result.writing.max)
+    : []
+  const weighted = result.maxPoints != null && result.maxPoints !== result.scored
+  // S1: the grammar to review and the writing (shown whether passed or not).
+  const extras = (
+    <>
+      {result.weakTags?.length > 0 && <GrammarReview testId={test.id} weakTags={result.weakTags} />}
+      {writingQ && <WritingSummary writing={result.writing} sentences={writingSentences} />}
+    </>
+  )
   const markOf = (s) => (s.passSub != null ? s.passSub : test.passTotal)
   const weakest = [...result.sections]
     .filter((s) => s.score != null)
@@ -727,7 +901,7 @@ function Result({ test, result, status, onAgain }) {
       <div className="reading">
         <div className="eyebrow">{test.titleZh}</div>
         <h1 className="test-result__title" tabIndex={-1} data-focus-title>
-          {passed ? '你通过了 S0 关卡' : '这次还没通过'}
+          {passed ? `你通过了 S${test.stage} 关卡` : '这次还没通过'}
         </h1>
 
         <div className="card test-result__score">
@@ -735,9 +909,16 @@ function Result({ test, result, status, onAgain }) {
             <span className="test-result__pct mono">{pct(result.total)}%</span>
             <span className="muted">总分 · 通过线 {pct(test.passTotal)}%</span>
           </div>
-          <p className="test-result__count">
-            答对 <span className="mono">{result.correct}</span> / <span className="mono">{result.scored}</span> 题
-          </p>
+          {weighted ? (
+            <p className="test-result__count">
+              得分 <span className="mono">{result.points}</span> / <span className="mono">{result.maxPoints}</span>
+              （写作按句计分）
+            </p>
+          ) : (
+            <p className="test-result__count">
+              答对 <span className="mono">{result.correct}</span> / <span className="mono">{result.scored}</span> 题
+            </p>
+          )}
           {result.skipped > 0 && (
             <p className="muted test-result__skipped">
               有 {result.skipped} 题因为这台设备放不出声音被跳过，不计分。
@@ -764,7 +945,10 @@ function Result({ test, result, status, onAgain }) {
                   <div className="test-result__row-foot muted">
                     <span>
                       {s.passSub != null ? `通过线 ${pct(mark)}%` : `参考线 ${pct(mark)}%`}
-                      {s.scored > 0 && ` · 答对 ${s.correct} / ${s.scored}`}
+                      {s.scored > 0 &&
+                        (s.maxPoints != null && s.maxPoints !== s.scored
+                          ? ` · 得分 ${s.points} / ${s.maxPoints}`
+                          : ` · 答对 ${s.correct} / ${s.scored}`)}
                       {s.skipped > 0 && ` · 跳过 ${s.skipped}`}
                     </span>
                     {s.passSub != null && s.score != null && (
@@ -778,29 +962,35 @@ function Result({ test, result, status, onAgain }) {
         </section>
 
         {passed ? (
-          <section className="section">
-            <div className="notice test-block">
-              <p>
-                字母音、拼读和最小对立词的地基已经打好。S1 课程已经打开：从认识新朋友开始，每课分三天学完。
-              </p>
-            </div>
-            <div className="test-result__actions">
-              {firstS1 && (
-                <Link to={`/lesson/${firstS1.id}`} className="btn btn--primary btn--block">
-                  开始 S1 第 1 课：{firstS1.titleZh}
-                  <IconArrow width={18} height={18} />
+          <>
+            <section className="section">
+              <div className="notice test-block">
+                <p>{copy.passedNote}</p>
+              </div>
+              <div className="test-result__actions">
+                {firstS1 && (
+                  <Link to={`/lesson/${firstS1.id}`} className="btn btn--primary btn--block">
+                    开始 S1 第 1 课：{firstS1.titleZh}
+                    <IconArrow width={18} height={18} />
+                  </Link>
+                )}
+                <Link to="/map" className={firstS1 ? 'btn btn--block' : 'btn btn--primary btn--block'}>
+                  看学习地图
                 </Link>
-              )}
-              <Link to="/map" className="btn btn--block">
-                看学习地图
-              </Link>
-            </div>
-          </section>
+                {!firstS1 && (
+                  <Link to="/" className="btn btn--ghost btn--block">
+                    回到今日任务
+                  </Link>
+                )}
+              </div>
+            </section>
+            {extras}
+          </>
         ) : (
           <>
             {status.passed && (
               <div className="notice test-block">
-                <p>你之前已经通过了这个关卡，S1 照常开放。这次的结果只用来找出要复习的内容。</p>
+                <p>{copy.alreadyPassed}</p>
               </div>
             )}
             <section className="section">
@@ -816,6 +1006,23 @@ function Result({ test, result, status, onAgain }) {
               <section className="section">
                 <h2 className="section__title">最需要加强的 {weakest.length} 个部分</h2>
                 {weakest.map((s) => {
+                  if (S1_SKILLS.has(s.skill) || s.skill === 'writing') {
+                    return (
+                      <div key={s.id} className="card test-weak">
+                        <div className="test-weak__head">
+                          <h3 className="test-weak__title">{s.titleZh}</h3>
+                          <span className="mono muted">{pct(s.score)}%</span>
+                        </div>
+                        {s.skill === 'writing' ? (
+                          <p className="muted">
+                            格式得分 {s.points} / {s.maxPoints}。每句话怎么改，看下面的「你的写作」。
+                          </p>
+                        ) : (
+                          <MissedQuestions questions={missedQuestions(s.id)} answers={answers} />
+                        )}
+                      </div>
+                    )
+                  }
                   const items = wrongBySection(s.id)
                   return (
                     <div key={s.id} className="card test-weak">
@@ -839,13 +1046,11 @@ function Result({ test, result, status, onAgain }) {
               </section>
             )}
 
+            {extras}
+
             <section className="section">
               <h2 className="section__title">接下来</h2>
-              {result.weakItemIds.length > 0 && (
-                <p>
-                  没答对的 <span className="mono">{result.weakItemIds.length}</span> 项内容（字母、词、对立词、句子）已经加入复习，现在就可以练。
-                </p>
-              )}
+              {result.weakItemIds.length > 0 && <p>{copy.weakReviewed(result.weakItemIds.length)}</p>}
               {status.canRetestAt && <p className="muted">{formatGateDate(status.canRetestAt)} 起可以重测。这几天每天做完复习就好。</p>}
               <div className="test-result__actions" ref={actionsRef}>
                 <Link to="/review" className="btn btn--primary btn--block">
@@ -869,11 +1074,14 @@ function Result({ test, result, status, onAgain }) {
                     className="btn btn--block"
                     onClick={() => {
                       if (!softUnlock(test.id)) return
-                      setUnlockNote('S1 已经打开。以后记得回来重测。')
-                      setTimeout(() => focusQuietly(actionsRef.current?.querySelector('a[href*="lesson"]')), 0)
+                      setUnlockNote(copy.softNoteResult)
+                      setTimeout(
+                        () => focusQuietly(actionsRef.current?.querySelector('a[href*="lesson"]') || actionsRef.current?.querySelector('a')),
+                        0,
+                      )
                     }}
                   >
-                    先继续学 S1（以后再来重测）
+                    {copy.softButton}
                   </button>
                 )}
                 {(status.softUnlocked || status.passed) && firstS1 && (

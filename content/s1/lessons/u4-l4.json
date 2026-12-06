@@ -1,0 +1,110 @@
+{
+  "id": "s1-u4-l4",
+  "stage": 1,
+  "unit": 4,
+  "order": 16,
+  "titleZh": "周末和爱好",
+  "titleEn": "Weekends and hobbies",
+  "canDo": [
+    "我能说出自己周末常做和不做的事。",
+    "我能用 always / usually / sometimes / never 说做事的频率，用 don't / doesn't 说否定。"
+  ],
+  "dialogue": {
+    "titleZh": "星期五下班前",
+    "lines": [
+      { "speaker": "B", "name": "Anna", "en": "It's Friday! What do you do on the weekend, Lee?", "zh": "星期五啦！Lee，你周末一般做什么？", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "I usually stay home. I read and listen to music.", "zh": "我一般待在家，看看书，听听音乐。", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "Do you go out?", "zh": "你出去玩吗？", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Not really. I don't go out on Saturday. I sometimes see Ben on Sunday.", "zh": "不怎么出去。星期六我不出门，星期天有时候和 Ben 见见面。", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "I never stay home on the weekend. Mia and I always go out on Saturday.", "zh": "我周末从来不在家待着。星期六我总是和 Mia 出去。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Mia? She works at night.", "zh": "Mia？她不是晚上要工作吗？", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "She doesn't work on the weekend. We often go out and sing.", "zh": "她周末不工作。我们常常出去唱歌。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Sounds fun. Have a good weekend!", "zh": "听起来很好玩。周末愉快！", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_what_do_you_do_on_the_weekend", "ch_not_really", "ch_sounds_fun", "ch_have_a_good_weekend", "lx_weekend", "lx_stay_home", "lx_read", "lx_listen_to_music"],
+    "B": ["ch_i_dont_know", "lx_go_out", "lx_hobby", "lx_always", "lx_usually", "lx_often", "lx_sometimes", "lx_never"]
+  },
+  "grammarCardId": "g_present_negative",
+  "pron": {
+    "titleZh": "don't / doesn't 里的 t",
+    "pointsZh": [
+      "don't 后面接辅音开头的词时，t 常常不爆破：舌尖顶住上牙后面停一下，不把气放出来。I don't go 听起来像 I don' go。",
+      "t 可以轻，但 don't 和 do 的元音不一样：don't /doʊnt/ 是「欧」，do /duː/ 是「乌」。doesn't /ˈdʌzənt/ 有两个音节，别读成 does。",
+      "否定词要重读：I DON'T go out. She DOESN'T work. 听别人说话时抓住 don't / doesn't，就知道是否定。"
+    ],
+    "examples": [
+      { "en": "I don't go out.", "ipa": "/aɪ ˈdoʊnt ɡoʊ ˈaʊt/" },
+      { "en": "I don't know.", "ipa": "/aɪ ˈdoʊnt ˈnoʊ/" },
+      { "en": "She doesn't work on Sunday.", "ipa": "/ʃi ˈdʌzənt ˈwɝːk ɑːn ˈsʌndeɪ/" },
+      { "en": "They don't play video games.", "ipa": "/ðeɪ ˈdoʊnt ˈpleɪ ˈvɪdioʊ ɡeɪmz/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s1-u4-l4-e1", "day": "A", "type": "listenPick", "itemId": "ch_have_a_good_weekend", "optionIds": ["ch_have_a_good_weekend", "ch_have_a_nice_day", "ch_happy_birthday", "ch_see_you"], "tag": "listening" },
+    { "id": "s1-u4-l4-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "weekend", "right": "周末" },
+      { "left": "stay home", "right": "待在家" },
+      { "left": "read", "right": "读；看（书）" },
+      { "left": "listen to music", "right": "听音乐" }
+    ], "tag": "vocab" },
+    { "id": "s1-u4-l4-e3", "day": "A", "type": "choice", "prompt": "朋友说：We sing on Saturday. 你觉得很有意思，你说：", "options": ["Sounds fun.", "Not really.", "I'm late."], "answer": 0, "explainZh": "Sounds fun. 是「听起来很好玩」，对别人的计划表示有兴趣。", "tag": "chunk" },
+    { "id": "s1-u4-l4-e4", "day": "A", "type": "choice", "prompt": "Anna 问：Do you go out on the weekend? 你不怎么出去。你说：", "options": ["Not really.", "Sounds fun.", "Have a good weekend."], "answer": 0, "explainZh": "Not really. 是「不怎么」，比直接说 No. 柔和。", "tag": "chunk" },
+    { "id": "s1-u4-l4-e5", "day": "A", "type": "builder", "zh": "你周末一般做什么？", "words": ["What", "do", "you", "do", "on", "the", "weekend?"], "extra": ["are", "in"], "explainZh": "第一个 do 帮助提问，第二个 do 是「做」。美式说 on the weekend。", "tag": "word-order" },
+
+    { "id": "s1-u4-l4-e6", "day": "B", "type": "choice", "prompt": "She ___ work on Sunday.", "options": ["don't", "doesn't", "isn't"], "answer": 1, "explainZh": "she 用 doesn't，后面接原形 work。isn't 不能放在普通动词前。", "tag": "do-does" },
+    { "id": "s1-u4-l4-e7", "day": "B", "type": "cloze", "sentence": "I ___ go out on Saturday.", "answers": ["don't"], "options": ["don't", "doesn't", "not"], "explainZh": "I 用 don't（do not）。英语不能只在动词前放 not。", "tag": "do-does" },
+    { "id": "s1-u4-l4-e8", "day": "B", "type": "cloze", "sentence": "Ben doesn't ___ video games.", "answers": ["play"], "options": ["play", "plays", "playing"], "explainZh": "doesn't 已经带了 -s，后面的动词用原形 play。", "tag": "do-does" },
+    { "id": "s1-u4-l4-e9", "day": "B", "type": "builder", "zh": "我周末从来不待在家。", "words": ["I", "never", "stay", "home", "on", "the", "weekend."], "extra": ["don't", "am"], "alternatives": ["On the weekend I never stay home."], "explainZh": "never 本身就是「从不」，不再加 don't；never 放在动词 stay 前面。", "tag": "frequency" },
+    { "id": "s1-u4-l4-e10", "day": "B", "type": "choice", "prompt": "「我常常听音乐。」英语怎么说？", "options": ["I often listen to music.", "I listen often to music.", "Often I listen music."], "answer": 0, "explainZh": "often 放在动词 listen 前面；「听音乐」是 listen to music，to 不能少。", "tag": "frequency" },
+    { "id": "s1-u4-l4-e11", "day": "B", "type": "listenPick", "itemId": "lx_sometimes", "optionIds": ["lx_sometimes", "lx_always", "lx_never", "lx_usually"], "explainZh": "sometimes /ˈsʌmtaɪmz/ 是 some 加 times，重音在前面。", "tag": "listening" },
+    { "id": "s1-u4-l4-e12", "day": "B", "type": "matching", "promptZh": "从「总是」到「从不」，把频率词和中文配成对。", "pairs": [
+      { "left": "always", "right": "总是" },
+      { "left": "usually", "right": "通常；一般" },
+      { "left": "often", "right": "常常；经常" },
+      { "left": "sometimes", "right": "有时候" },
+      { "left": "never", "right": "从不" }
+    ], "explainZh": "从多到少：always > usually > often > sometimes > never。", "tag": "frequency" },
+    { "id": "s1-u4-l4-e13", "day": "B", "type": "choice", "prompt": "Lee 问：Does Mia go out on Sunday? 你不清楚。你说：", "options": ["I don't know.", "Not really.", "No, she doesn't."], "answer": 0, "explainZh": "不清楚就说 I don't know.（我不知道。）No, she doesn't. 表示你知道她不出去。", "tag": "chunk" },
+
+    { "id": "s1-u4-l4-e14", "day": "C", "type": "dictation", "text": "I don't go out on Saturday.", "hintZh": "六个词，星期几首字母大写。", "explainZh": "don't 的 t 听起来很轻，但写的时候不能漏，撇号 ' 也要写上。", "tag": "dictation" },
+    { "id": "s1-u4-l4-e15", "day": "C", "type": "dictation", "text": "She never stays home.", "hintZh": "四个词，注意动词结尾。", "explainZh": "never 后面的动词照常变化：she 后面用 stays。", "tag": "dictation" },
+    { "id": "s1-u4-l4-e16", "day": "C", "type": "cloze", "sentence": "What's your ___? — I listen to music.", "answers": ["hobby"], "hintZh": "「爱好」怎么说？", "explainZh": "hobby 是「爱好」。What's your hobby? 问的是你平时喜欢做什么。", "tag": "vocab" },
+    { "id": "s1-u4-l4-e17", "day": "C", "type": "choice", "prompt": "读物里，Anna 星期六做什么？", "options": ["和 Mia 出去玩", "待在家看书", "给爸妈打电话"], "answer": 0, "explainZh": "读物里说：On Saturday, Anna and Mia always go out. 待在家看书、给爸妈打电话的是 Lee。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Two weekends",
+    "titleZh": "两种周末",
+    "sentences": [
+      { "en": "Lee doesn't work on the weekend.", "zh": "Lee 周末不上班。" },
+      { "en": "On Saturday, he usually gets up at nine.", "zh": "星期六他一般九点起床。" },
+      { "en": "He doesn't go out.", "zh": "他不出门。" },
+      { "en": "He stays home, reads a book and listens to music.", "zh": "他待在家，看看书，听听音乐。" },
+      { "en": "He sometimes calls his parents.", "zh": "他有时候给爸妈打电话。" },
+      { "en": "On Sunday, he sometimes sees Ben.", "zh": "星期天他有时候和 Ben 见面。" },
+      { "en": "Anna never stays home on the weekend.", "zh": "Anna 周末从来不在家待着。" },
+      { "en": "On Saturday, Anna and Mia always go out.", "zh": "星期六，Anna 和 Mia 总是出去玩。" },
+      { "en": "They sing, and they go to bed late.", "zh": "她们去唱歌，很晚才睡。" },
+      { "en": "Anna doesn't get up early on Sunday.", "zh": "Anna 星期天不早起。" },
+      { "en": "She gets up at eleven!", "zh": "她十一点才起床！" },
+      { "en": "What about you?", "zh": "你呢？" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 4–5 句话说说你的周末：常做什么、不做什么，用上 always / usually / sometimes / never 和 don't。也可以写一句家人或朋友的周末。",
+    "templates": ["On the weekend, I usually ___.", "I sometimes ___.", "I don't ___ on Saturday.", "I never ___.", "My ___ doesn't ___."],
+    "checklistZh": [
+      "否定用 don't / doesn't，不只写 not",
+      "doesn't 后面的动词用原形：doesn't work",
+      "never 本身是否定，不再加 don't",
+      "always / usually / sometimes / never 放在动词前面",
+      "句首大写，星期几首字母大写"
+    ],
+    "anchors": {
+      "fail": { "en": "on the weekend I not go out. I always am stay home. My sister don't stays home.", "noteZh": "句首 on 要大写；I not go out 要写成 I don't go out；I always am stay home 多了 am，写 I always stay home；my sister 用 doesn't，后面是原形：My sister doesn't stay home." },
+      "pass": { "en": "I usually stay home on the weekend. I read and listen to music. I don't go out on Saturday.", "noteZh": "达标：频率词位置对，don't 用对了。可以再写一句别人的周末，练习 doesn't。" },
+      "good": { "en": "On the weekend, I usually stay home. I read and listen to music, and I sometimes call my parents. I don't go out on Saturday. My sister never stays home. She always goes out on Saturday.", "noteZh": "优秀：用了四个频率词，don't 和 never 都对；写姐姐时记得 stays、goes 加 -s。" }
+    }
+  }
+}

@@ -11,6 +11,7 @@ import NoVoiceNotice from '../components/NoVoiceNotice'
 import { FACES, chunks, itemById, lessons, lessonsById, s1Chunks, s1Lexicon, sightWords, wordsById } from '../content'
 import { hasRecording, isSilent, playAudio, stopAll } from '../lib/audio'
 import { canSpeakEnglish, useCanSpeak } from '../lib/capability'
+import { meaningZh } from '../lib/compare'
 import { recordPairAnswer } from '../lib/learning'
 import { letterOptions as pickLetterOptions, letterSoundPrompt } from '../lib/letterQuiz'
 import { focusQuietly, scrollBehavior } from '../lib/motion'
@@ -201,9 +202,10 @@ function lexOptions(word) {
     seen.push(w.zh)
     others.push(w)
   }
+  // Notes with English in them (学习（三单 studies）) would name the word just heard.
   return shuffle([word, ...others]).map((w) => ({
     id: w.id,
-    label: w.zh,
+    label: meaningZh(w.zh),
     sub: w.en,
     audio: w.audio,
     say: w.say || w.en,
@@ -635,7 +637,7 @@ function LexZhCard({ card, onGrade }) {
       card={card}
       onGrade={onGrade}
       prompt="这个意思的英语单词是什么？先说出来，再看答案。"
-      front={<div className="review-zh">{w.zh}</div>}
+      front={<div className="review-zh">{meaningZh(w.zh)}</div>}
       onReveal={() => playAudio({ audio: w.audio, fallbackText: text }).catch(() => {})}
       back={
         <div className="review-answer review-answer--stack">
@@ -646,6 +648,7 @@ function LexZhCard({ card, onGrade }) {
             <AudioButton audio={w.audio} text={text} slow label="再听一遍" />
             <IpaText ipa={w.ipa} ipaAlt={w.ipaAlt} className="review-answer__ipa" />
           </div>
+          {meaningZh(w.zh) !== w.zh && <p className="review-answer__note muted">{w.zh}</p>}
         </div>
       }
     />

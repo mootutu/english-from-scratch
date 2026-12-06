@@ -1,0 +1,33 @@
+{
+  "id": "g_plurals",
+  "stage": 1,
+  "titleZh": "名词复数：-s、-es 和特殊变化",
+  "titleEn": "Plural nouns",
+  "explainZh": [
+    "两个或更多的人或东西，名词要变成复数。大多数名词直接加 -s：friend → friends, girl → girls, boy → boys。",
+    "以 s, x, sh, ch 结尾的加 -es：bus → buses, box → boxes。以「辅音 + y」结尾的，把 y 变成 i 再加 -es：baby → babies（boy 的 y 前面是元音 o，直接加 s：boys）。",
+    "几个常用词不加 -s，要单独记：man → men, woman → women, child → children, person → people。How many 后面总是跟复数名词：How many children?"
+  ],
+  "table": {
+    "head": ["变化", "单数", "复数"],
+    "rows": [
+      ["加 -s", "girl, boy, cat", "girls, boys, cats"],
+      ["加 -es", "bus, box, dish", "buses, boxes, dishes"],
+      ["y 变 i 加 -es", "baby", "babies"],
+      ["特殊变化", "man, woman, child, person", "men, women, children, people"]
+    ]
+  },
+  "examples": [
+    { "en": "Four boys and two girls.", "zh": "四个男孩和两个女孩。" },
+    { "en": "The two men are my brothers.", "zh": "那两个男人是我的兄弟。" },
+    { "en": "How many children are in the photo?", "zh": "照片里有几个孩子？" },
+    { "en": "One person, two people.", "zh": "一个人，两个人。" },
+    { "en": "Two buses and three boxes.", "zh": "两辆公交车和三个盒子。" }
+  ],
+  "pitfallZh": "中文靠量词表示数量（三个孩子、两本书），名词本身不变；英语没有量词，但名词本身要变：three children，不说 three child，也不说 three childs。people 本身已经是复数，不再加 s：five people，不说 five peoples。数量是 1 时用单数：one boy, just one。",
+  "quick": [
+    { "type": "choice", "prompt": "two ___", "options": ["box", "boxs", "boxes"], "answer": 2, "explainZh": "box 以 x 结尾，加 -es：boxes。" },
+    { "type": "choice", "prompt": "Three ___ are in the photo.", "options": ["woman", "women", "womans"], "answer": 1, "explainZh": "woman 的复数是 women，不加 s。" },
+    { "type": "choice", "prompt": "How many ___ are in your family?", "options": ["people", "person", "peoples"], "answer": 0, "explainZh": "How many 后面用复数；person 的复数是 people，people 不再加 s。" }
+  ]
+}

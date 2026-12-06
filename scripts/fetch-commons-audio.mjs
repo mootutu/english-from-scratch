@@ -24,6 +24,30 @@ const wordTitle = (en) => sources.wordOverrides[en] || `File:En-us-${en}.ogg`
 
 for (const lesson of lessons) for (const w of lesson.words) if (w.audio) targets.set(w.audio, { title: wordTitle(w.en), kind: 'word' })
 for (const p of pairs) for (const side of [p.a, p.b]) if (side.audio) targets.set(side.audio, { title: wordTitle(side.en), kind: 'word' })
+
+// S0 sight words and S1 lexicon: single words only. Multi-word entries (audio null, or a space in
+// the spoken form) stay on TTS, and so do the words listed in "ttsOnly" (no trustworthy US recording).
+const sightWords = existsSync(join(C, 'sight-words.json')) ? json('sight-words.json') : []
+const lexDir = join(C, 's1', 'lexicon')
+const lexicon = existsSync(lexDir)
+  ? readdirSync(lexDir).filter((f) => f.endsWith('.json')).sort().flatMap((f) => json(`s1/lexicon/${f}`))
+  : []
+const ttsOnly = sources.ttsOnly || {}
+const ttsWords = new Map() // spoken word → reason it stays on TTS
+const multiWord = new Set() // entries that are not a single word
+for (const e of [...sightWords, ...lexicon]) {
+  const word = e.say || e.en
+  if (!e.audio || !/^[A-Za-z][A-Za-z'-]*$/.test(word)) {
+    multiWord.add(e.en) // multi-word, digits, punctuation → TTS
+    continue
+  }
+  if (ttsOnly[word]) {
+    ttsWords.set(word, ttsOnly[word])
+    continue
+  }
+  // A path shared with a phonics word keeps that entry (same word, same recording).
+  if (!targets.has(e.audio)) targets.set(e.audio, { title: wordTitle(word), kind: 'vocab' })
+}
 const iso = sources.isolatedSounds
 const isoTitle = (phonemeId) => iso?.files[phonemeId] && `FTM:${iso.files[phonemeId]}`
 /** Isolated sound if Feed the Monster has one, otherwise the Commons IPA sample. */
@@ -50,14 +74,30 @@ async function api(params) {
 
 const stripHtml = (s = '') => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
 
-/** Turn Commons boilerplate in the Artist field into a plain name. */
+/**
+ * Turn Commons boilerplate in the Artist field into a plain name:
+ *   "No machine-readable author provided. X assumed …"   → X
+ *   "The original uploader was X at English Wikipedia"  → X (English Wikipedia)
+ *   "Speaker: X Recorder: X" (Lingua Libre)              → X;  different names → X (recorded by Y)
+ *   "recorded by X" → X;  "X, 13 August 2005" → X
+ */
 function normalizeArtist(raw) {
-  const s = stripHtml(raw)
+  let s = stripHtml(raw)
   let m = s.match(/^No machine-readable author provided\.\s*(.+?) assumed/)
   if (m) return m[1]
   m = s.match(/^The original uploader was (.+?) at (.+?Wikipedia)/)
   if (m) return `${m[1]} (${m[2]})`
+  m = s.match(/^Speaker:\s*(.+?)\s+Recorder:\s*(.+)$/i)
+  if (m) return m[1].toLowerCase() === m[2].toLowerCase() ? m[1] : `${m[1]} (recorded by ${m[2]})`
+  s = s.replace(/^recorded by\s+/i, '')
+  s = s.replace(/,\s*(?:\d{1,2} [A-Z][a-z]+ \d{4}|[A-Z][a-z]+ \d{1,2},? \d{4}|\d{4}-\d{2}-\d{2})$/, '')
   return s
+}
+
+/** The word of a default En-us-<word> title ("File:En-us-Sun.ogg" → "sun"), or null. */
+const enUsWord = (title) => {
+  const m = /^File:En-us-(.+)\.[a-z0-9]+$/i.exec(title)
+  return m ? m[1].replace(/_/g, ' ').toLowerCase() : null
 }
 
 /** Author from the file page's wikitext, e.g. "Recorded by [[user:karmosin|Peter Isotalo]]". */
@@ -70,6 +110,13 @@ async function authorFromWikitext(title) {
   if (recorded) return link(recorded[1])
   const author = text.match(/\|\s*[Aa]uthor\s*=\s*([^\n]+)/)
   if (author && link(author[1])) return link(author[1])
+  // {{PD-self}} / {{self|…}}: the uploader released their own recording, so the first uploader is the author.
+  if (/\{\{\s*(PD-self|self\s*\|)/i.test(text)) {
+    const info = await api({ titles: title, prop: 'imageinfo', iiprop: 'user', iilimit: 50 })
+    const versions = Object.values(info.query.pages)[0]?.imageinfo || []
+    const uploader = versions.at(-1)?.user
+    if (uploader) return `${uploader} (User:${uploader})`
+  }
   return null
 }
 
@@ -79,6 +126,7 @@ const prevByPath = Object.fromEntries(prevCredits.map((c) => [c.path, c]))
 
 const titles = [...new Set([...targets.values()].map((t) => t.title))].filter((t) => t.startsWith('File:'))
 const meta = new Map()
+const rejected = new Map() // title → why it is not used
 
 // Feed the Monster files: fixed attribution from the repo's LICENSE, URLs pinned to a commit.
 for (const t of new Set([...targets.values()].map((x) => x.title).filter((x) => x.startsWith('FTM:')))) {
@@ -107,6 +155,18 @@ for (let i = 0; i < titles.length; i += 40) {
     const key = redir[page.title] || norm[page.title] || page.title
     if (page.missing !== undefined || !page.videoinfo) {
       meta.set(key, null)
+      continue
+    }
+    // A default En-us-<word> title that redirects to another accent (e.g. En-ca-) is not a US recording;
+    // one that redirects to another word's En-us file (a renamed misidentified recording) is not this word.
+    if (key.startsWith('File:En-us-') && !page.title.startsWith('File:En-us-')) {
+      meta.set(key, null)
+      rejected.set(key, `redirects to ${page.title}, not a US recording`)
+      continue
+    }
+    if (key.startsWith('File:En-us-') && enUsWord(key) !== enUsWord(page.title)) {
+      meta.set(key, null)
+      rejected.set(key, `redirects to ${page.title}, a different word`)
       continue
     }
     const vi = page.videoinfo[0]
@@ -164,7 +224,7 @@ function keepPrevious(path, title, reason) {
   const prev = prevByPath[path]
   if (prev && prev.title === title && existsSync(join(AUDIO, path))) {
     console.log(`  kept previous credit for ${path} (${reason})`)
-    credits.push(prev)
+    credits.push({ ...prev, artist: (sources.authors || {})[title] || normalizeArtist(prev.artist) })
     return
   }
   missing.push({ path, title, reason })
@@ -173,7 +233,7 @@ function keepPrevious(path, title, reason) {
 for (const [path, { title, kind }] of [...targets].sort()) {
   const m = meta.get(title)
   if (!m || !m.mp3) {
-    keepPrevious(path, title, m ? 'no mp3 transcode' : 'not on Commons')
+    keepPrevious(path, title, m ? 'no mp3 transcode' : rejected.get(title) || 'not on Commons')
     continue
   }
   const dest = join(AUDIO, path)
@@ -224,6 +284,23 @@ writeFileSync(
 
 const byLicense = credits.reduce((acc, c) => ((acc[c.license] = (acc[c.license] || 0) + 1), acc), {})
 const row = (c) => `| \`${c.path}\` | [${c.title.replace(/^File:/, '').replace(/^FTM:/, 'Feed the Monster · ')}](${c.page}) | ${c.artist.replace(/\|/g, '/')} | ${c.licenseUrl ? `[${c.license}](${c.licenseUrl})` : c.license} |`
+// Lingua Libre recordings, grouped by speaker, with the speaker's accent from audio-sources.json.
+const llBySpeaker = {}
+for (const c of credits.filter((x) => x.kind === 'word' || x.kind === 'vocab')) {
+  // The word comes from the path (words may contain hyphens, e.g. T-shirt), the speaker is what lies between.
+  const word = c.path.replace(/^.*\//, '').replace(/\.mp3$/, '')
+  const m = c.title.match(/^File:LL-Q\d+ \([a-z]+\)-(.+)\.wav$/)
+  if (m && m[1].toLowerCase().endsWith(`-${word.toLowerCase()}`)) {
+    ;(llBySpeaker[m[1].slice(0, -(word.length + 1))] ||= new Set()).add(word)
+  }
+}
+const llNote = Object.entries(llBySpeaker)
+  .map(([speaker, words]) => `；${[...words].sort().join('、')} 是 Lingua Libre 上 ${speaker} 的录音${sources.speakers?.[speaker] ? `，${sources.speakers[speaker]}` : ''}`)
+  .join('')
+const ttsList = [
+  ...[...ttsWords].map(([w, why]) => `- **${w}**：${why}`),
+  ...(multiWord.size ? [`- 多词词条（${[...multiWord].join('、')}）：只有单词有录音，多词词条一律用 TTS。`] : []),
+].join('\n') || '无'
 const md = `# 音频来源
 
 本站的录音来自 [Wikimedia Commons](https://commons.wikimedia.org/)（使用 Commons 提供的 MP3 转码版本）和开源识字游戏 [Feed the Monster](https://github.com/curiouslearning/FeedTheMonster)（原始 WAV 文件），都未做其他修改。各文件的作者和许可证见下表；CC BY-SA 许可的文件以同样的许可证再分发。
@@ -231,20 +308,31 @@ const md = `# 音频来源
 本文件由 \`npm run fetch:audio\`（scripts/fetch-commons-audio.mjs）根据 \`content/audio-sources.json\` 自动生成，请不要手工修改。
 
 - 共 ${credits.length} 个文件：${Object.entries(byLicense).map(([k, v]) => `${k} ${v} 个`).join('，')}
-- **单词与对立词**：美式英语真人录音（Commons 上的 \`En-us-*\` 系列；fan、black、fool 用的是 Lingua Libre 的录音，文件信息里没有注明说话人的口音）。
+- **单词**（S0 拼读词、对立词、高频词和 S1 词汇）：美式英语真人录音，默认用 Commons 上的 \`En-us-<单词>\` 系列。没有 En-us 录音或录音有问题的词，改用其他美式录音（见 \`content/audio-sources.json\` 的 \`wordOverrides\`）${llNote}。
+- **the、a**：用弱读录音（En-us-the-unstressed /ðə/、En-us-a-unstressed /ə/），和高频词页面上的音标一致。
 - **音素和字母音**：美式英语的单音录音（每个文件只有一个音，来自 Feed the Monster，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，许可声明见其 [LICENSE](https://github.com/${iso.repo}/blob/${iso.ref}/LICENSE)），用于字母音、拼读和拼写题。
 - **/θ/、/ð/、/ŋ/、/ə/**：Feed the Monster 没有这几个音，暂用语音学的 IPA 标准音样本（不是美式英语录音；辅音样本约 2 秒，把这个辅音放在几个音节里示范，所以拼读时这三个辅音只高亮、不发声）。双元音还没有样本，继续用例词代读。
-- **字母名、语块、慢速拼读**：还没有录音，使用设备的语音合成（TTS）。
+- **字母名、语块、慢速拼读、多词词条**：还没有录音，使用设备的语音合成（TTS）。
 
 ## 还缺的录音
 
 ${missing.length ? missing.map((m) => `- \`${m.path}\` ← ${m.title}（${m.reason}）`).join('\n') : '无'}
 
-## 单词与对立词
+## 留给语音合成（TTS）的单词
+
+${ttsList}
+
+## 单词与对立词（S0 拼读）
 
 | 文件 | 来源 | 作者 | 许可证 |
 |---|---|---|---|
 ${credits.filter((c) => c.kind === 'word').map(row).join('\n')}
+
+## 高频词与 S1 词汇
+
+| 文件 | 来源 | 作者 | 许可证 |
+|---|---|---|---|
+${credits.filter((c) => c.kind === 'vocab').map(row).join('\n')}
 
 ## 单音录音（Feed the Monster，音素和字母音）
 

@@ -125,3 +125,29 @@ export function splitGap(sentence) {
   if (!m) return [s, null]
   return [s.slice(0, m.index), s.slice(m.index + m[0].length)]
 }
+
+/**
+ * The sentence with its gap filled in, as a model answer: a hint in brackets right after the gap
+ * ("She ___ (work) in a hospital.") is dropped, so it reads "She works in a hospital."
+ */
+export function fillGap(sentence, word) {
+  const [before, after] = splitGap(sentence)
+  if (after == null) return `${before} ${word}`
+  return `${before}${word}${after.replace(/^[ \t]*[(（][^)）]*[)）]/, '')}`
+}
+
+/**
+ * A Chinese meaning shown as a question ("which word means …?"): notes in brackets that contain
+ * English are dropped, since they often give the answer away (学习（三单 studies） → 学习,
+ * 很多；（how many）多少 → 很多；多少). Falls back to the full text if nothing would be left.
+ */
+export function meaningZh(zh) {
+  const full = String(zh ?? '')
+  const short = full
+    .replace(/[(（][^)）]*[A-Za-z][^)）]*[)）]/g, '')
+    .replace(/[ \t]+/g, ' ')
+    .replace(/；{2,}/g, '；')
+    .replace(/^[；\s]+|[；\s]+$/g, '')
+    .trim()
+  return /[㐀-鿿]/.test(short) ? short : full
+}

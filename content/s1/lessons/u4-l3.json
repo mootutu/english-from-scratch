@@ -1,0 +1,109 @@
+{
+  "id": "s1-u4-l3",
+  "stage": 1,
+  "unit": 4,
+  "order": 15,
+  "titleZh": "你……吗",
+  "titleEn": "Do you…?",
+  "canDo": [
+    "我能用 Do you …? / Does he …? 问别人的习惯。",
+    "我能用 Yes, I do. / No, she doesn't. 这样的简短回答来回答。"
+  ],
+  "dialogue": {
+    "titleZh": "语言交换活动上的问答游戏",
+    "lines": [
+      { "speaker": "B", "name": "Kate", "en": "OK, Lee, your turn. Question one: do you get up early?", "zh": "好，Lee，轮到你了。第一题：你起得早吗？", "say": "Okay, Lee, your turn. Question one: do you get up early?" },
+      { "speaker": "A", "name": "Lee", "en": "Yes, I do. I get up at six every day.", "zh": "早。我每天六点起床。", "say": null },
+      { "speaker": "B", "name": "Kate", "en": "Question two: do you play video games?", "zh": "第二题：你玩电子游戏吗？", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "No, I don't. My brother Jack does.", "zh": "我不玩。我弟弟 Jack 玩。", "say": null },
+      { "speaker": "B", "name": "Kate", "en": "Does he play every day?", "zh": "他每天都玩吗？", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Yes, he does. He plays in the evening.", "zh": "是的，他晚上玩。", "say": null },
+      { "speaker": "B", "name": "Kate", "en": "Does your mother know?", "zh": "你妈妈知道吗？", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "No, she doesn't!", "zh": "她不知道！", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_your_turn", "ch_yes_i_do", "ch_no_i_dont", "ch_yes_he_does", "ch_no_she_doesnt", "lx_question", "lx_play", "lx_video_game"],
+    "B": ["lx_know", "lx_speak", "lx_call", "lx_help", "lx_need", "lx_ask", "lx_answer", "lx_understand"]
+  },
+  "grammarCardId": "g_do_does",
+  "pron": {
+    "titleZh": "Do you…? 用升调",
+    "pointsZh": [
+      "用 Do / Does 开头、可以用 yes / no 回答的问句，句尾音调往上扬 ↗：Do you cook? ↗",
+      "do you 读得又轻又快，连成 /də jə/，听起来像 d'you；重音落在后面的动作上：Do you COOK? Does he PLAY?",
+      "回答 Yes, I do. 用降调 ↘。What time do you get up? 这种用 what / where / when 开头的问句也用降调，不要升。"
+    ],
+    "examples": [
+      { "en": "Do you cook?", "ipa": "/də jə ˈkʊk/" },
+      { "en": "Do you play video games?", "ipa": "/də jə ˈpleɪ ˈvɪdioʊ ɡeɪmz/" },
+      { "en": "Does he speak Chinese?", "ipa": "/dʌz hi ˈspiːk tʃaɪˈniːz/" },
+      { "en": "Yes, I do.", "ipa": "/ˈjes aɪ ˈduː/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s1-u4-l3-e1", "day": "A", "type": "listenPick", "itemId": "ch_your_turn", "optionIds": ["ch_your_turn", "ch_me_too", "ch_lets_go", "ch_lucky_you"], "tag": "listening" },
+    { "id": "s1-u4-l3-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "question", "right": "问题" },
+      { "left": "play", "right": "玩" },
+      { "left": "video game", "right": "电子游戏" },
+      { "left": "Your turn.", "right": "轮到你了。" }
+    ], "tag": "vocab" },
+    { "id": "s1-u4-l3-e3", "day": "A", "type": "choice", "prompt": "Kate 问：Do you get up early? 你每天五点起床。你回答：", "options": ["Yes, I do.", "Yes, I am.", "Yes, I get."], "answer": 0, "explainZh": "用 Do you…? 问，就用 do 回答：Yes, I do. 不说 Yes, I am.", "tag": "chunk" },
+    { "id": "s1-u4-l3-e4", "day": "A", "type": "choice", "prompt": "Kate 问：Does your mother play video games? 你妈妈不玩。你回答：", "options": ["No, she doesn't.", "No, I don't.", "Yes, he does."], "answer": 0, "explainZh": "问的是妈妈（she），所以回答 No, she doesn't. No, I don't. 说的是你自己。", "tag": "chunk" },
+    { "id": "s1-u4-l3-e5", "day": "A", "type": "builder", "zh": "你玩电子游戏吗？", "words": ["Do", "you", "play", "video", "games?"], "extra": ["Are", "plays"], "explainZh": "问句以 Do 开头，后面是 you 和动词原形 play。", "tag": "word-order" },
+
+    { "id": "s1-u4-l3-e6", "day": "B", "type": "choice", "prompt": "___ your brother play video games?", "options": ["Do", "Does", "Is"], "answer": 1, "explainZh": "your brother 是一个人，相当于 he，用 Does。", "tag": "do-does" },
+    { "id": "s1-u4-l3-e7", "day": "B", "type": "cloze", "sentence": "Does she ___ Chinese?", "answers": ["speak"], "options": ["speak", "speaks", "speaking"], "explainZh": "Does 已经带了三单的 -s，后面的动词用原形 speak。", "tag": "do-does" },
+    { "id": "s1-u4-l3-e8", "day": "B", "type": "cloze", "sentence": "Kate asks: Do you cook? Lee answers: No, I ___.", "answers": ["don't", "do not"], "hintZh": "Do you…? 的否定简短回答。", "explainZh": "用 do 问，用 don't 回答：No, I don't. 口语里一般用缩写 don't。", "tag": "do-does" },
+    { "id": "s1-u4-l3-e9", "day": "B", "type": "builder", "zh": "他每天给他妈妈打电话吗？", "words": ["Does", "he", "call", "his", "mother", "every", "day?"], "extra": ["calls", "Do"], "explainZh": "主语 he 用 Does，后面的动词用原形 call，不用 calls。", "tag": "do-does" },
+    { "id": "s1-u4-l3-e10", "day": "B", "type": "choice", "prompt": "Lee asks: Does Ben know Anna? 他认识。Kate answers:", "options": ["Yes, he does.", "Yes, he is.", "Yes, he do."], "answer": 0, "explainZh": "Does he…? 的肯定回答是 Yes, he does. he 后面不能用 do，也不能用 is。", "tag": "do-does" },
+    { "id": "s1-u4-l3-e11", "day": "B", "type": "listenPick", "itemId": "lx_understand", "optionIds": ["lx_understand", "lx_know", "lx_need", "lx_help"], "explainZh": "understand /ˌʌndərˈstænd/ 有三个音节，重音在最后的 stand 上。", "tag": "listening" },
+    { "id": "s1-u4-l3-e12", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "ask", "right": "问" },
+      { "left": "answer", "right": "回答" },
+      { "left": "need", "right": "需要" },
+      { "left": "help", "right": "帮助；帮忙" },
+      { "left": "speak", "right": "说（某种语言）" }
+    ], "explainZh": "ask 问，answer 答，正好一对。speak 后面接语言：speak English, speak Chinese。", "tag": "vocab" },
+    { "id": "s1-u4-l3-e13", "day": "B", "type": "choice", "prompt": "哪一句是对的？", "options": ["Does she speaks English?", "Does she speak English?", "Do she speak English?"], "answer": 1, "explainZh": "she 用 Does，Does 后面的动词用原形：Does she speak English?", "tag": "do-does" },
+
+    { "id": "s1-u4-l3-e14", "day": "C", "type": "dictation", "text": "Do you need help?", "hintZh": "四个词，问对方要不要帮忙。", "explainZh": "Do you + 动词原形？这里的动词是 need。", "tag": "dictation" },
+    { "id": "s1-u4-l3-e15", "day": "C", "type": "dictation", "text": "Does he speak Chinese?", "hintZh": "四个词，Chinese 首字母大写。", "explainZh": "Does 后面用原形 speak，不写 speaks。", "tag": "dictation" },
+    { "id": "s1-u4-l3-e16", "day": "C", "type": "cloze", "sentence": "___ your parents understand English?", "answers": ["Do"], "hintZh": "填 Do 还是 Does？your parents 是几个人？", "explainZh": "your parents 是两个人，相当于 they，用 Do。", "tag": "do-does" },
+    { "id": "s1-u4-l3-e17", "day": "C", "type": "choice", "prompt": "读物里，Ben 星期天做什么？", "options": ["给妈妈打电话", "玩电子游戏", "去加拿大"], "answer": 0, "explainZh": "读物里说：On Sunday, Ben calls his mother. 他妈妈在加拿大。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Questions about Ben",
+    "titleZh": "关于 Ben 的问题",
+    "sentences": [
+      { "en": "Do you know Ben?", "zh": "你认识 Ben 吗？" },
+      { "en": "He is a doctor, and he is from Canada.", "zh": "他是医生，来自加拿大。" },
+      { "en": "Does he speak Chinese?", "zh": "他会说中文吗？" },
+      { "en": "Yes, he does. He speaks Chinese and English.", "zh": "会。他说中文和英语。" },
+      { "en": "Does he get up early?", "zh": "他起得早吗？" },
+      { "en": "No, he doesn't. He gets up at eight.", "zh": "不早。他八点起床。" },
+      { "en": "Does he cook?", "zh": "他做饭吗？" },
+      { "en": "Yes, he does. He cooks in the evening.", "zh": "做。他晚上做饭。" },
+      { "en": "Do Ben and his friends play video games?", "zh": "Ben 和他的朋友们玩电子游戏吗？" },
+      { "en": "No, they don't. They watch TV.", "zh": "不玩。他们看电视。", "say": "No, they don't. They watch T.V." },
+      { "en": "On Sunday, Ben calls his mother.", "zh": "星期天，Ben 给他妈妈打电话。" },
+      { "en": "She is in Canada.", "zh": "她在加拿大。" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 4 个问题，问一位朋友和他 / 她的家人每天做什么。每个问题后面写一个简短回答。",
+    "templates": ["Do you ___? — Yes, I do. / No, I don't.", "Does your ___ ___? — Yes, he / she does.", "Does your ___ ___? — No, he / she doesn't."],
+    "checklistZh": [
+      "问句以 Do 或 Does 开头，句末用英文问号 ?",
+      "he / she 和一个人用 Does，Does 后面的动词用原形",
+      "回答用 do / does / don't / doesn't，不用 am / is",
+      "男性用 he，女性用 she"
+    ],
+    "anchors": {
+      "fail": { "en": "You cook? Yes, I am. Does your brother plays video games? Yes, he is.", "noteZh": "You cook? 要在句首加 Do：Do you cook?；回答 Do 问句用 do：Yes, I do.；Does 后面用原形 play，不用 plays；回答用 Yes, he does." },
+      "pass": { "en": "Do you cook? Yes, I do. Does your brother play video games? No, he doesn't.", "noteZh": "达标：Do / Does 用对了，Does 后面是原形，简短回答也对。可以再问两个问题。" },
+      "good": { "en": "Do you get up early? — Yes, I do. Do you speak English at work? — No, I don't. Does your sister play video games? — Yes, she does. Does your father cook? — No, he doesn't.", "noteZh": "优秀：四个问题都对，Do 和 Does 分得清，回答里的 he / she 也和问题对得上。" }
+    }
+  }
+}

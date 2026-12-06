@@ -1,0 +1,32 @@
+{
+  "id": "g_there_be",
+  "stage": 1,
+  "titleZh": "There is / There are：某个地方有……",
+  "titleEn": "there is, there are",
+  "explainZh": [
+    "说「某个地方有什么东西」，英语用 There is / There are，不用 have：There's a sofa. 中文这个「有」不能直接翻成 have。",
+    "后面的东西是一个，用 There is，口语里缩成 There's；两个或更多，用 There are：There are two chairs. There are 一般不缩写。",
+    "说好几样东西时，be 动词跟着紧挨着的第一样走：There's a bed and a desk. 地点放在句子最后：There's a sofa in the living room."
+  ],
+  "table": {
+    "head": ["后面的东西", "用", "例子"],
+    "rows": [
+      ["一个", "There is / There's", "There's a big window."],
+      ["两个或更多", "There are", "There are two chairs."],
+      ["几样东西", "看第一样", "There's a bed and a desk."]
+    ]
+  },
+  "examples": [
+    { "en": "There's a big window.", "zh": "有一扇大窗户。" },
+    { "en": "There are two chairs.", "zh": "有两把椅子。" },
+    { "en": "There's a bed and a desk.", "zh": "有一张床和一张书桌。" },
+    { "en": "There are four rooms in my apartment.", "zh": "我的公寓有四个房间。" },
+    { "en": "There's a sofa in the living room.", "zh": "客厅里有一张沙发。" }
+  ],
+  "pitfallZh": "中文说「客厅有一张沙发」，很多人会说成 There have a sofa. 或 In the living room have a sofa. 这两种英语都不说。「某地有某物」用 There is / There are：There's a sofa in the living room. 记住：There 后面只接 is 或 are，不接 have 或 has。My room has a desk. 这样以「房间」做主语的句子是对的，这种用 has 的说法在第 3 单元第 4 课学。",
+  "quick": [
+    { "type": "choice", "prompt": "There ___ a sofa.", "options": ["is", "are", "have"], "answer": 0, "explainZh": "a sofa 是一个，用 There is。" },
+    { "type": "choice", "prompt": "There ___ two windows.", "options": ["is", "are", "has"], "answer": 1, "explainZh": "two windows 是两个，用 There are。" },
+    { "type": "choice", "prompt": "「有一张书桌。」哪一句是对的？", "options": ["There have a desk.", "There is a desk.", "There are a desk."], "answer": 1, "explainZh": "There 后面不接 have；a desk 是一个，用 is。" }
+  ]
+}

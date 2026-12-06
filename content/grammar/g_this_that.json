@@ -1,0 +1,32 @@
+{
+  "id": "g_this_that",
+  "stage": 1,
+  "titleZh": "this / that / these / those",
+  "titleEn": "this, that, these, those",
+  "explainZh": [
+    "中文的「这」「那」只分远近，英语还要分一个和多个：近处的一个用 this（这个），远处的一个用 that（那个），近处的多个用 these（这些），远处的多个用 those（那些）。",
+    "this / that 后面用 is，these / those 后面用 are，名词也要跟着变成复数：This is a key. → These are keys. 口语里 that is 常缩成 that's，this is 不缩写。",
+    "回答 What's this? / What's that? 用 It's …；回答 What are these? / What are those? 用 They're …，不用再重复 this 或 these：What are these? — They're my keys."
+  ],
+  "table": {
+    "head": ["", "一个", "多个"],
+    "rows": [
+      ["近（这）", "this is …", "these are …"],
+      ["远（那）", "that is … / that's …", "those are …"],
+      ["怎么回答", "It's a book.", "They're books."]
+    ]
+  },
+  "examples": [
+    { "en": "This is my phone.", "zh": "这是我的手机。" },
+    { "en": "That's my umbrella.", "zh": "那是我的雨伞。" },
+    { "en": "These are my keys.", "zh": "这些是我的钥匙。" },
+    { "en": "Those are my books.", "zh": "那些是我的书。" },
+    { "en": "What are these? — They're pencils.", "zh": "这些是什么？——是铅笔。" }
+  ],
+  "pitfallZh": "中文说「这些钥匙」「那些书」，名词本身不变，所以很多人会说 This is my keys. 或 These is my key. 英语里 these / those 要配 are，后面的名词也要加 -s：These are my keys. 另外，glasses（眼镜）在英语里永远是复数：These are my glasses.，不说 This is my glasses.",
+  "quick": [
+    { "type": "choice", "prompt": "___ are my keys.", "options": ["This", "These", "That"], "answer": 1, "explainZh": "are 和 keys 都是复数，只有 These 是「这些」。" },
+    { "type": "choice", "prompt": "What's that? — ___ my umbrella.", "options": ["It's", "They're", "These are"], "answer": 0, "explainZh": "问的是一个东西，用 It's 回答。" },
+    { "type": "choice", "prompt": "Those ___ my books.", "options": ["is", "are", "am"], "answer": 1, "explainZh": "those 是「那些」，后面用 are。" }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "s1-r06",
+  "stage": 1,
+  "unit": 3,
+  "order": 6,
+  "afterLessonId": "s1-u3-l4",
+  "titleEn": "Coco and her things",
+  "titleZh": "Coco 和它的东西",
+  "sentences": [
+    { "en": "I have a cat.", "zh": "我有一只猫。", "say": null },
+    { "en": "Its name is Coco.", "zh": "它叫 Coco。", "say": null },
+    { "en": "She is small and black, and she has a long tail.", "zh": "它个子小小的，全身黑色，有一条长尾巴。", "say": null },
+    { "en": "Coco has a lot of things.", "zh": "Coco 的东西可不少。", "say": null },
+    { "en": "Her bed is a basket next to the sofa.", "zh": "它的床是沙发旁边的一个篮子。", "say": null },
+    { "en": "Her bowl is in the kitchen.", "zh": "它的碗在厨房里。", "say": null },
+    { "en": "She has a toy mouse and two balls.", "zh": "它有一只玩具老鼠和两个球。", "say": null },
+    { "en": "They are under the sofa now.", "zh": "现在它们都在沙发底下。", "say": null },
+    { "en": "Coco has a box, too.", "zh": "Coco 还有一个箱子。", "say": null },
+    { "en": "It's her favorite thing.", "zh": "那是它最喜欢的东西。", "say": null },
+    { "en": "Look, Coco is in the box, and her tail is on the floor.", "zh": "你看，Coco 钻进了箱子，尾巴却垂在地板上。", "say": null },
+    { "en": "How cute!", "zh": "真可爱！", "say": null }
+  ],
+  "glossary": [
+    { "en": "basket", "zh": "篮子；筐", "ipa": "/ˈbæskɪt/", "noteZh": "重音在前：BAS-ket。美式读音里 a 读 /æ/。" },
+    { "en": "bowl", "zh": "碗", "ipa": "/boʊl/", "noteZh": "ow 在这里读 /oʊ/，和 no 的元音一样，不读 how 里的 /aʊ/。" },
+    { "en": "toy", "zh": "玩具", "ipa": "/tɔɪ/", "noteZh": "a toy mouse 是「玩具老鼠」：toy 放在名词前面，说明它是玩具。" },
+    { "en": "mouse", "zh": "老鼠", "ipa": "/maʊs/", "noteZh": "复数不加 s，是 mice，就像 man → men。" },
+    { "en": "ball", "zh": "球", "ipa": "/bɑːl/", "noteZh": "文中是复数 balls。a 在这里读 /ɑː/。" },
+    { "en": "favorite", "zh": "最喜欢的", "ipa": "/ˈfeɪvərɪt/", "noteZh": "重音在前：FA-vo-rite。这是美式拼法，英式写作 favourite。" }
+  ],
+  "questions": [
+    {
+      "id": "s1-r06-q1",
+      "prompt": "What is Coco's bed?",
+      "options": ["a box", "a basket", "the sofa"],
+      "answer": 1,
+      "explainZh": "看这一句：\"Her bed is a basket next to the sofa.\"。篮子在沙发旁边，沙发本身不是它的床。"
+    },
+    {
+      "id": "s1-r06-q2",
+      "prompt": "Where are Coco's toys now?",
+      "options": ["in the kitchen", "in the box", "under the sofa"],
+      "answer": 2,
+      "explainZh": "文中先说 \"She has a toy mouse and two balls.\"，接着说 \"They are under the sofa now.\"。they 指的就是这些玩具。"
+    },
+    {
+      "id": "s1-r06-q3",
+      "prompt": "What is Coco's favorite thing?",
+      "options": ["her box", "her bowl", "her toy mouse"],
+      "answer": 0,
+      "explainZh": "文中说 \"Coco has a box, too.\"，然后说 \"It's her favorite thing.\"。it 指前一句的 box。"
+    }
+  ]
+}

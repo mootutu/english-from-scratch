@@ -1,0 +1,55 @@
+{
+  "id": "s1-r09",
+  "stage": 1,
+  "unit": 5,
+  "order": 9,
+  "afterLessonId": "s1-u5-l2",
+  "titleEn": "My family's breakfast",
+  "titleZh": "我家的早餐",
+  "sentences": [
+    { "en": "It's seven in the morning.", "zh": "现在是早上七点。", "say": null },
+    { "en": "My family has breakfast together in the kitchen.", "zh": "我们一家人在厨房里一起吃早饭。", "say": null },
+    { "en": "My father likes Chinese food.", "zh": "我爸爸喜欢中餐。", "say": null },
+    { "en": "He eats rice porridge and an egg.", "zh": "他吃白粥和一个鸡蛋。", "say": null },
+    { "en": "He drinks hot tea, too.", "zh": "他还喝热茶。", "say": null },
+    { "en": "My mother has toast and coffee.", "zh": "我妈妈吃吐司，喝咖啡。", "say": null },
+    { "en": "There is some milk in her coffee.", "zh": "她的咖啡里加了点牛奶。", "say": null },
+    { "en": "My brother Tom eats cereal and a banana.", "zh": "我弟弟 Tom 吃麦片和一根香蕉。", "say": null },
+    { "en": "He doesn't like eggs.", "zh": "他不喜欢吃鸡蛋。", "say": null },
+    { "en": "I like fruit and juice.", "zh": "我喜欢水果和果汁。", "say": null },
+    { "en": "Is there any juice today?", "zh": "今天有果汁吗？", "say": null },
+    { "en": "No, there isn't.", "zh": "没有。", "say": null },
+    { "en": "So I have some water and a pear.", "zh": "所以我喝了点水，吃了一个梨。", "say": null }
+  ],
+  "glossary": [
+    { "en": "together", "zh": "一起", "ipa": "/təˈɡeðər/", "noteZh": "常放在动词短语后面：have breakfast together（一起吃早饭）。重音在中间：to-GE-ther。" },
+    { "en": "porridge", "zh": "粥", "ipa": "/ˈpɔːrɪdʒ/", "noteZh": "rice porridge 就是中式早餐常见的白粥。和 rice 一样不能数，不加 -s。" },
+    { "en": "toast", "zh": "吐司；烤面包片", "ipa": "/toʊst/", "noteZh": "和 bread 一样不能数，文中直接说 toast，前面不加 a。oa 读 /oʊ/，和 no 的元音一样。" },
+    { "en": "cereal", "zh": "麦片（谷物早餐）", "ipa": "/ˈsɪriəl/", "noteZh": "美国人早餐常吃的麦片，一般倒上牛奶吃。c 在 e 前面读 /s/。" },
+    { "en": "banana", "zh": "香蕉", "ipa": "/bəˈnænə/", "noteZh": "重音在中间：ba-NA-na。美式读音里中间的 a 读 /æ/。" },
+    { "en": "pear", "zh": "梨", "ipa": "/per/", "noteZh": "读音和 pair（一双）一样。" }
+  ],
+  "questions": [
+    {
+      "id": "s1-r09-q1",
+      "prompt": "What does the father eat?",
+      "options": ["toast and coffee", "rice porridge and an egg", "cereal and a banana"],
+      "answer": 1,
+      "explainZh": "看这一句：\"He eats rice porridge and an egg.\"。前一句说的是 \"My father likes Chinese food.\"，所以 he 指爸爸。吐司是妈妈吃的，麦片和香蕉是 Tom 吃的。"
+    },
+    {
+      "id": "s1-r09-q2",
+      "prompt": "Who doesn't like eggs?",
+      "options": ["the father", "the mother", "Tom"],
+      "answer": 2,
+      "explainZh": "文中先说 \"My brother Tom eats cereal and a banana.\"，接着说 \"He doesn't like eggs.\"。这里的 he 指 Tom。爸爸早饭就吃了一个鸡蛋。"
+    },
+    {
+      "id": "s1-r09-q3",
+      "prompt": "Is there any juice today?",
+      "options": ["Yes, there is.", "No, there isn't.", "Yes, there's a lot."],
+      "answer": 1,
+      "explainZh": "文中问 \"Is there any juice today?\"，回答是 \"No, there isn't.\"。所以「我」只好喝水，吃了一个梨。"
+    }
+  ]
+}

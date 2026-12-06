@@ -1,0 +1,25 @@
+[
+  { "id": "ch_what_can_i_get_you", "scene": "cafe", "en": "What can I get you?", "zh": "您要点什么？", "say": null, "noteZh": "咖啡店、快餐店的店员最常这样问。也会听到 What would you like?", "audio": "chunks/what_can_i_get_you.mp3", "lessonId": "s1-u5-l1" },
+  { "id": "ch_can_i_have_a_coffee", "scene": "cafe", "en": "Can I have a coffee, please?", "zh": "可以给我一杯咖啡吗？", "say": null, "noteZh": "点单万能句：把 a coffee 换成你要的东西就行，比如 a tea, a bottle of water。点饮料时 a coffee 就是「一杯咖啡」。", "audio": "chunks/can_i_have_a_coffee.mp3", "lessonId": "s1-u5-l1" },
+  { "id": "ch_anything_else", "scene": "cafe", "en": "Anything else?", "zh": "还要别的吗？", "say": null, "noteZh": "店员确认你点完了没有。不要了就说 That's all, thanks.", "audio": "chunks/anything_else.mp3", "lessonId": "s1-u5-l1" },
+  { "id": "ch_thats_all_thanks", "scene": "cafe", "en": "That's all, thanks.", "zh": "就这些，谢谢。", "say": null, "noteZh": "回答 Anything else? 的常用说法。", "audio": "chunks/thats_all_thanks.mp3", "lessonId": "s1-u5-l1" },
+  { "id": "ch_for_here_or_to_go", "scene": "cafe", "en": "For here or to go?", "zh": "在这儿吃喝还是带走？", "say": null, "noteZh": "美式说法。在店里吃喝说 For here, please.，带走说 To go, please.", "audio": "chunks/for_here_or_to_go.mp3", "lessonId": "s1-u5-l1" },
+
+  { "id": "ch_im_hungry", "scene": "food", "en": "I'm hungry.", "zh": "我饿了。", "say": null, "noteZh": "hungry 是形容词，前面要有 be：I'm hungry，不说 I hungry。", "audio": "chunks/im_hungry.mp3", "lessonId": "s1-u5-l2" },
+  { "id": "ch_what_food_do_you_like", "scene": "food", "en": "What food do you like?", "zh": "你喜欢吃什么？", "say": null, "noteZh": "回答用 I like … ：I like noodles.", "audio": "chunks/what_food_do_you_like.mp3", "lessonId": "s1-u5-l2" },
+  { "id": "ch_lets_eat", "scene": "food", "en": "Let's eat.", "zh": "我们开吃吧。", "say": null, "noteZh": "Let's = let us，招呼大家一起做某事。", "audio": "chunks/lets_eat.mp3", "lessonId": "s1-u5-l2" },
+  { "id": "ch_is_there_any_milk", "scene": "food", "en": "Is there any milk?", "zh": "有牛奶吗？", "say": null, "noteZh": "问有没有某样东西用 Is there any …? milk 换成 bread, rice, water 都可以。", "audio": "chunks/is_there_any_milk.mp3", "lessonId": "s1-u5-l2" },
+  { "id": "ch_help_yourself", "scene": "food", "en": "Help yourself.", "zh": "随便吃，别客气。", "say": null, "noteZh": "请客人自己拿吃的、喝的时说。", "audio": "chunks/help_yourself.mp3", "lessonId": "s1-u5-l2" },
+
+  { "id": "ch_how_much_is_it", "scene": "shopping", "en": "How much is it?", "zh": "多少钱？", "say": null, "noteZh": "问一件东西的价格。也可以说 How much is this?", "audio": "chunks/how_much_is_it.mp3", "lessonId": "s1-u5-l3" },
+  { "id": "ch_its_three_fifty", "scene": "shopping", "en": "It's $3.50.", "zh": "三块五（3.50 美元）。", "say": "It's three fifty.", "noteZh": "美国人报价格常常不说 dollars 和 cents，把小数点两边分开读：three fifty。", "audio": "chunks/its_three_fifty.mp3", "lessonId": "s1-u5-l3" },
+  { "id": "ch_cash_or_card", "scene": "shopping", "en": "Cash or card?", "zh": "付现金还是刷卡？", "say": null, "noteZh": "回答 Cash, please. 或 Card, please.", "audio": "chunks/cash_or_card.mp3", "lessonId": "s1-u5-l3" },
+  { "id": "ch_how_much_are_they", "scene": "shopping", "en": "How much are they?", "zh": "这些多少钱？", "say": null, "noteZh": "问两件或更多东西的价格，用 are：How much are the cookies?", "audio": "chunks/how_much_are_they.mp3", "lessonId": "s1-u5-l3" },
+  { "id": "ch_heres_your_change", "scene": "shopping", "en": "Here's your change.", "zh": "这是找您的零钱。", "say": null, "noteZh": "change 在这里是「找的零钱」。", "audio": "chunks/heres_your_change.mp3", "lessonId": "s1-u5-l3" },
+
+  { "id": "ch_can_i_help_you", "scene": "clothes", "en": "Can I help you?", "zh": "有什么可以帮您？", "say": null, "noteZh": "店员主动招呼你。只是看看可以说 Just looking, thanks.", "audio": "chunks/can_i_help_you.mp3", "lessonId": "s1-u5-l4" },
+  { "id": "ch_can_i_try_it_on", "scene": "clothes", "en": "Can I try it on?", "zh": "我可以试穿一下吗？", "say": null, "noteZh": "it 放在 try 和 on 中间：try it on。说鞋子用 them：Can I try them on?", "audio": "chunks/can_i_try_it_on.mp3", "lessonId": "s1-u5-l4" },
+  { "id": "ch_its_too_big", "scene": "clothes", "en": "It's too big.", "zh": "太大了。", "say": null, "noteZh": "too + 形容词 =「太……（不合适）」。小了说 It's too small.", "audio": "chunks/its_too_big.mp3", "lessonId": "s1-u5-l4" },
+  { "id": "ch_do_you_have_it_in_small", "scene": "clothes", "en": "Do you have it in small?", "zh": "这件有小号的吗？", "say": null, "noteZh": "in + 尺码或颜色：in medium（中号的）, in blue（蓝色的）。", "audio": "chunks/do_you_have_it_in_small.mp3", "lessonId": "s1-u5-l4" },
+  { "id": "ch_ill_take_it", "scene": "clothes", "en": "I'll take it.", "zh": "我就买这个了。", "say": null, "noteZh": "决定买下时说。买两件或一双鞋说 I'll take them.", "audio": "chunks/ill_take_it.mp3", "lessonId": "s1-u5-l4" }
+]

@@ -1,0 +1,25 @@
+[
+  { "id": "ch_whats_this", "scene": "object", "en": "What's this?", "zh": "这是什么？", "say": null, "noteZh": "拿在手里或就在身边的一个东西，用 this。回答用 It's …：It's my laptop.", "audio": "chunks/whats_this.mp3", "lessonId": "s1-u3-l1" },
+  { "id": "ch_what_are_these", "scene": "object", "en": "What are these?", "zh": "这些是什么？", "say": null, "noteZh": "近处的好几个东西用 these，be 动词用 are。回答用 They're …：They're my keys.", "audio": "chunks/what_are_these.mp3", "lessonId": "s1-u3-l1" },
+  { "id": "ch_is_that_your_phone", "scene": "object", "en": "Is that your phone?", "zh": "那是你的手机吗？", "say": null, "noteZh": "换一个词就能问别的东西：Is this your bag? Is that your umbrella?", "audio": "chunks/is_that_your_phone.mp3", "lessonId": "s1-u3-l1" },
+  { "id": "ch_whats_that", "scene": "object", "en": "What's that?", "zh": "那是什么？", "say": null, "noteZh": "离你远一点的东西用 that。What's = What is。", "audio": "chunks/whats_that.mp3", "lessonId": "s1-u3-l1" },
+  { "id": "ch_here_you_are", "scene": "object", "en": "Here you are.", "zh": "给你。", "say": null, "noteZh": "把东西递给别人时说。对方一般回答 Thanks.", "audio": "chunks/here_you_are.mp3", "lessonId": "s1-u3-l1" },
+
+  { "id": "ch_come_in", "scene": "home", "en": "Come in.", "zh": "请进。", "say": null, "noteZh": "朋友来家里、同事来办公室时说，语气友好。", "audio": "chunks/come_in.mp3", "lessonId": "s1-u3-l2" },
+  { "id": "ch_its_really_nice", "scene": "home", "en": "It's really nice.", "zh": "真不错。", "say": null, "noteZh": "去别人家做客，夸一句房子很自然。really 让语气更强。", "audio": "chunks/its_really_nice.mp3", "lessonId": "s1-u3-l2" },
+  { "id": "ch_let_me_show_you", "scene": "home", "en": "Let me show you.", "zh": "我带你看看。", "say": null, "noteZh": "带客人参观房子，或者给人演示怎么做时都能用。", "audio": "chunks/let_me_show_you.mp3", "lessonId": "s1-u3-l2" },
+  { "id": "ch_this_way", "scene": "home", "en": "This way.", "zh": "这边走。", "say": null, "noteZh": "带路时说，可以加 please：This way, please.", "audio": "chunks/this_way.mp3", "lessonId": "s1-u3-l2" },
+  { "id": "ch_have_a_seat", "scene": "home", "en": "Have a seat.", "zh": "请坐。", "say": null, "noteZh": "比 Sit down. 客气得多，招呼客人时用这一句。", "audio": "chunks/have_a_seat.mp3", "lessonId": "s1-u3-l2" },
+
+  { "id": "ch_wheres_my_phone", "scene": "home", "en": "Where's my phone?", "zh": "我的手机在哪儿？", "say": null, "noteZh": "Where's = Where is。找一个东西时用。", "audio": "chunks/wheres_my_phone.mp3", "lessonId": "s1-u3-l3" },
+  { "id": "ch_where_are_my_keys", "scene": "home", "en": "Where are my keys?", "zh": "我的钥匙在哪儿？", "say": null, "noteZh": "keys 是复数，所以用 are。书面上 Where are 不缩写。", "audio": "chunks/where_are_my_keys.mp3", "lessonId": "s1-u3-l3" },
+  { "id": "ch_here_it_is", "scene": "home", "en": "Here it is.", "zh": "在这儿呢。", "say": null, "noteZh": "找到一个东西时说。找到好几个东西说 Here they are. 递东西给别人则说 Here you are.", "audio": "chunks/here_it_is.mp3", "lessonId": "s1-u3-l3" },
+  { "id": "ch_over_there", "scene": "home", "en": "Over there.", "zh": "在那边。", "say": null, "noteZh": "一边说一边用手指一下。也可以说 It's over there.", "audio": "chunks/over_there.mp3", "lessonId": "s1-u3-l3" },
+  { "id": "ch_its_on_the_table", "scene": "home", "en": "It's on the table.", "zh": "在桌子上。", "say": null, "noteZh": "on 放在 the table 前面，顺序和中文「桌子上」相反。", "audio": "chunks/its_on_the_table.mp3", "lessonId": "s1-u3-l3" },
+
+  { "id": "ch_do_you_have_a_pet", "scene": "pet", "en": "Do you have a pet?", "zh": "你养宠物吗？", "say": null, "noteZh": "回答：Yes, I do. 或 No, I don't. 第四单元会细讲 Do you …? 这种问句。", "audio": "chunks/do_you_have_a_pet.mp3", "lessonId": "s1-u3-l4" },
+  { "id": "ch_look_at_this", "scene": "pet", "en": "Look at this.", "zh": "你看这个。", "say": null, "noteZh": "look 后面要先加 at，才能接要看的东西：Look at this photo.", "audio": "chunks/look_at_this.mp3", "lessonId": "s1-u3-l4" },
+  { "id": "ch_how_cute", "scene": "pet", "en": "How cute!", "zh": "真可爱！", "say": null, "noteZh": "看到可爱的小猫小狗、小宝宝时说。", "audio": "chunks/how_cute.mp3", "lessonId": "s1-u3-l4" },
+  { "id": "ch_whats_its_name", "scene": "pet", "en": "What's its name?", "zh": "它叫什么名字？", "say": null, "noteZh": "its 是「它的」，没有撇号；it's 是 it is。知道是公是母时，也常说 What's his name? / What's her name?", "audio": "chunks/whats_its_name.mp3", "lessonId": "s1-u3-l4" },
+  { "id": "ch_i_have_a_cat", "scene": "pet", "en": "I have a cat.", "zh": "我有一只猫。", "say": null, "noteZh": "换一个词就能说别的：I have a dog. I have a rabbit.", "audio": "chunks/i_have_a_cat.mp3", "lessonId": "s1-u3-l4" }
+]

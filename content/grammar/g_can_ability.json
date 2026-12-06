@@ -1,0 +1,32 @@
+{
+  "id": "g_can_ability",
+  "stage": 1,
+  "titleZh": "can：我会……，我能……",
+  "titleEn": "can for ability",
+  "explainZh": [
+    "说「会做某事、能做某事」，用 can，后面直接跟动词原形：I can swim. can 后面不加 to，动词也不加 -s。",
+    "can 不跟着主语变：I can, she can, they can 都一样，没有 cans 这种写法。否定是 can't（= cannot）：I can't drive.",
+    "问别人会不会，把 can 放到句首：Can you swim? 简短回答也用 can：Yes, I can. / No, I can't. 不用 do 或 am。"
+  ],
+  "table": {
+    "head": ["主语", "肯定", "否定", "问句"],
+    "rows": [
+      ["I / you / we / they", "I can swim.", "I can't swim.", "Can you swim?"],
+      ["he / she / it", "She can swim.", "She can't swim.", "Can she swim?"],
+      ["简短回答", "Yes, I can.", "No, I can't.", "用 can 回答"]
+    ]
+  },
+  "examples": [
+    { "en": "I can swim very well.", "zh": "我游泳游得很好。" },
+    { "en": "She can play the guitar.", "zh": "她会弹吉他。" },
+    { "en": "He can't drive.", "zh": "他不会开车。" },
+    { "en": "Can you ride a bike? — Yes, I can.", "zh": "你会骑自行车吗？——会。" },
+    { "en": "My parents can't dance.", "zh": "我爸妈不会跳舞。" }
+  ],
+  "pitfallZh": "中文动词从来不变，所以很多人会写出 She can swims. 或 I can to swim. 记住：can 后面永远是动词原形，She can swim. 另外，中文「我会英语」里没有动词，英语却一定要有：I can speak English.，不说 I can English. 还有，中文的「会」也能表示将来（明天会下雨），那个「会」不用 can。",
+  "quick": [
+    { "type": "choice", "prompt": "He can ___ very well.", "options": ["swim", "swims", "to swim"], "answer": 0, "explainZh": "can 后面用动词原形，不加 -s，也不加 to。" },
+    { "type": "choice", "prompt": "Can you drive? — No, I ___.", "options": ["don't", "can't", "am not"], "answer": 1, "explainZh": "用 can 问，就用 can 回答：No, I can't." },
+    { "type": "choice", "prompt": "「她会弹钢琴。」哪一句是对的？", "options": ["She cans play the piano.", "She can plays the piano.", "She can play the piano."], "answer": 2, "explainZh": "can 不加 -s，后面的 play 也不加 -s。" }
+  ]
+}

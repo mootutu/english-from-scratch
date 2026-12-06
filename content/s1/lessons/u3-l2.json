@@ -1,0 +1,110 @@
+{
+  "id": "s1-u3-l2",
+  "stage": 1,
+  "unit": 3,
+  "order": 10,
+  "titleZh": "我的房间",
+  "titleEn": "My room",
+  "canDo": [
+    "我能用 There is / There are 说出一个房间里有什么。",
+    "我能说出家里的房间和家具，带朋友参观我的家。"
+  ],
+  "dialogue": {
+    "titleZh": "参观 Anna 的新公寓",
+    "lines": [
+      { "speaker": "B", "name": "Anna", "en": "Hi, Lee. Come in. Welcome to my new apartment.", "zh": "你好，Lee。快请进。欢迎来我的新公寓。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Thanks, Anna. Oh, it's really nice.", "zh": "谢谢，Anna。哦，真不错。", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "Let me show you. This is the living room. There's a sofa, and there are two chairs.", "zh": "我带你看看。这是客厅。有一张沙发，还有两把椅子。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Is that the kitchen?", "zh": "那是厨房吗？", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "Yes. It isn't big, and there's one window. This way, Lee. This is my bedroom.", "zh": "对。厨房不大，有一扇窗户。这边走，Lee。这是我的卧室。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Wow, there are ten boxes here.", "zh": "哇，这里有十个箱子。", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "Ha, yes. And there's a bed and a desk. Have a seat, Lee.", "zh": "哈哈，是啊。还有一张床和一张书桌。请坐，Lee。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Thanks. It's a great apartment, Anna.", "zh": "谢谢。这套公寓真棒，Anna。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_come_in", "ch_its_really_nice", "ch_let_me_show_you", "lx_apartment", "lx_living_room", "lx_sofa", "lx_chair", "lx_kitchen"],
+    "B": ["ch_this_way", "ch_have_a_seat", "lx_room", "lx_bedroom", "lx_bathroom", "lx_table", "lx_desk", "lx_window"]
+  },
+  "grammarCardId": "g_there_be",
+  "pron": {
+    "titleZh": "双音节词的重音：TAble, SOfa",
+    "pointsZh": [
+      "大多数两个音节的名词，重音在第一个音节：TAble, SOfa, KITchen, WINdow。重读的音节更响、更长、音调更高。",
+      "中文每个字都读得一样重，英语不是：不重读的音节要读得又轻又短。table 读 /ˈteɪbəl/，后半截轻轻带过，不要读成「忒-包」两个一样重的字。",
+      "两个词合成的房间名，重音落在前一半：BEDroom, BATHroom, LIVing room。apartment 是三个音节，重音在中间：aPARTment。"
+    ],
+    "examples": [
+      { "en": "table", "ipa": "/ˈteɪbəl/" },
+      { "en": "sofa", "ipa": "/ˈsoʊfə/" },
+      { "en": "kitchen", "ipa": "/ˈkɪtʃən/" },
+      { "en": "There's a big window.", "ipa": "/ðerz ə bɪɡ ˈwɪndoʊ/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s1-u3-l2-e1", "day": "A", "type": "listenPick", "itemId": "ch_let_me_show_you", "optionIds": ["ch_let_me_show_you", "ch_come_in", "ch_its_really_nice", "ch_let_me_see"], "explainZh": "Let me show you. 是「我带你看看」，主人带客人参观；Let me see. 是「我看看」，自己看。", "tag": "listening" },
+    { "id": "s1-u3-l2-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "apartment", "right": "公寓" },
+      { "left": "living room", "right": "客厅" },
+      { "left": "sofa", "right": "沙发" },
+      { "left": "chair", "right": "椅子" },
+      { "left": "kitchen", "right": "厨房" }
+    ], "tag": "vocab" },
+    { "id": "s1-u3-l2-e3", "day": "A", "type": "choice", "prompt": "朋友来你家，你打开门，说：", "options": ["Come in.", "Here you are.", "Let me see."], "answer": 0, "explainZh": "Come in. 是「请进」。Here you are. 是递东西时说的，Let me see. 是「我看看」。", "tag": "chunk" },
+    { "id": "s1-u3-l2-e4", "day": "A", "type": "builder", "zh": "真不错。", "words": ["It's", "really", "nice."], "extra": ["are", "is"], "explainZh": "It's really nice. 去别人家做客时，夸一句房子。", "tag": "word-order" },
+
+    { "id": "s1-u3-l2-e5", "day": "B", "type": "choice", "prompt": "There ___ a sofa in the living room.", "options": ["is", "are", "have"], "answer": 0, "explainZh": "a sofa 是一个，用 There is。There 后面不接 have。", "tag": "there-be" },
+    { "id": "s1-u3-l2-e6", "day": "B", "type": "cloze", "sentence": "There ___ two chairs.", "answers": ["are"], "options": ["is", "are", "have"], "explainZh": "two chairs 是两个，用 There are。", "tag": "there-be" },
+    { "id": "s1-u3-l2-e7", "day": "B", "type": "cloze", "sentence": "___ a big window.", "answers": ["There's", "There is"], "hintZh": "「有一扇大窗户。」用 There 加 be 动词，可以缩写。", "explainZh": "一个东西用 There is，口语里常缩成 There's。", "tag": "there-be" },
+    { "id": "s1-u3-l2-e8", "day": "B", "type": "builder", "zh": "有一张床和一张书桌。", "words": ["There's", "a", "bed", "and", "a", "desk."], "extra": ["have", "are"], "alternatives": ["There's a desk and a bed."], "explainZh": "说几样东西时，看第一样：a bed 是一个，用 There's。", "tag": "there-be" },
+    { "id": "s1-u3-l2-e9", "day": "B", "type": "choice", "prompt": "「有两把椅子。」哪一句是对的？", "options": ["There have two chairs.", "There are two chairs.", "There is two chairs."], "answer": 1, "explainZh": "中文的「有」在这里不能翻成 have。两把椅子是复数，用 There are。", "tag": "there-be" },
+    { "id": "s1-u3-l2-e10", "day": "B", "type": "listenPick", "itemId": "lx_bathroom", "optionIds": ["lx_bathroom", "lx_bedroom", "lx_kitchen", "lx_living_room"], "explainZh": "bathroom /ˈbæθruːm/ 开头是 bath，有 th 的音；bedroom 开头是 bed。", "tag": "listening" },
+    { "id": "s1-u3-l2-e11", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "room", "right": "房间" },
+      { "left": "bedroom", "right": "卧室" },
+      { "left": "table", "right": "桌子；餐桌" },
+      { "left": "desk", "right": "书桌；办公桌" },
+      { "left": "window", "right": "窗户" }
+    ], "explainZh": "table 是吃饭、放东西的桌子；desk 是写字、用电脑的书桌。", "tag": "vocab" },
+    { "id": "s1-u3-l2-e12", "day": "B", "type": "choice", "prompt": "朋友进了客厅，你请他坐下，说：", "options": ["Have a seat.", "This way.", "Come in."], "answer": 0, "explainZh": "Have a seat. 是「请坐」；This way. 是「这边走」；Come in. 是「请进」。", "tag": "chunk" },
+
+    { "id": "s1-u3-l2-e13", "day": "C", "type": "dictation", "text": "There are two chairs.", "hintZh": "四个词，There 开头。", "explainZh": "两把椅子用 There are，chairs 结尾有 s。", "tag": "dictation" },
+    { "id": "s1-u3-l2-e14", "day": "C", "type": "dictation", "text": "This is the kitchen.", "hintZh": "四个词，介绍一个房间。", "explainZh": "kitchen 里有 tch 三个字母，读 /tʃ/。", "tag": "dictation" },
+    { "id": "s1-u3-l2-e15", "day": "C", "type": "cloze", "sentence": "My apartment isn't big. There ___ two rooms.", "answers": ["are"], "hintZh": "two rooms 是一个还是几个？", "explainZh": "两个房间是复数，用 There are。", "tag": "there-be" },
+    { "id": "s1-u3-l2-e16", "day": "C", "type": "choice", "prompt": "读物里，Ben 的公寓有几个房间？", "options": ["四个", "三个", "两个"], "answer": 0, "explainZh": "读物里说：There are four rooms. 客厅、厨房、卧室和浴室。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "My new apartment",
+    "titleZh": "我的新公寓",
+    "sentences": [
+      { "en": "My name is Ben.", "zh": "我叫 Ben。" },
+      { "en": "This is my new apartment.", "zh": "这是我的新公寓。" },
+      { "en": "There are four rooms.", "zh": "有四个房间。" },
+      { "en": "There is a living room, a kitchen, a bedroom and a bathroom.", "zh": "有一个客厅、一个厨房、一个卧室和一个浴室。" },
+      { "en": "The living room is big.", "zh": "客厅很大。" },
+      { "en": "There is a big sofa and a table.", "zh": "有一张大沙发和一张桌子。" },
+      { "en": "The kitchen isn't big, and there is one window.", "zh": "厨房不大，有一扇窗户。" },
+      { "en": "This is my bedroom.", "zh": "这是我的卧室。" },
+      { "en": "There is a bed and a desk.", "zh": "有一张床和一张书桌。" },
+      { "en": "There are two chairs, too.", "zh": "还有两把椅子。" },
+      { "en": "My laptop and my books are here.", "zh": "我的笔记本电脑和书都在这里。" },
+      { "en": "It is a great apartment.", "zh": "这是一套很棒的公寓。" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 4–5 句话，介绍你的家或你的房间里有什么。用 There is / There are。",
+    "templates": ["This is my ___.", "There's a ___.", "There are two ___.", "The ___ is big / nice."],
+    "checklistZh": [
+      "一个东西用 There is（There's），两个以上用 There are",
+      "There 后面不用 have / has",
+      "There are 后面的名词加 -s",
+      "一个东西前面有 a 或 an",
+      "每句话开头字母大写，句末用英文句号"
+    ],
+    "anchors": {
+      "fail": { "en": "My room have a bed. There have two chair. There is a desk.", "noteZh": "my room 是一个东西，要用 has（本单元第 4 课会学）；「某地有」更常说 There's a bed.；There have 要改成 There are；two 后面 chair 要加 s：two chairs。最后一句是对的。" },
+      "pass": { "en": "This is my room. There's a bed and a desk. There are two windows.", "noteZh": "达标：There's 和 There are 分得清，windows 加了 s。可以再说说房间是大是小。" },
+      "good": { "en": "This is my apartment. There are three rooms. The living room is big. There's a sofa, and there are two chairs. My bedroom is nice, and there's a desk.", "noteZh": "优秀：5 句，There's / There are 交替使用，用 and 连句，还用 big / nice 描述了房间。" }
+    }
+  }
+}

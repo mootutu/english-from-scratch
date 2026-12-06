@@ -1,0 +1,54 @@
+{
+  "id": "s1-r03",
+  "stage": 1,
+  "unit": 2,
+  "order": 3,
+  "afterLessonId": "s1-u2-l2",
+  "titleEn": "Mia's birthday party",
+  "titleZh": "Mia 的生日聚会",
+  "sentences": [
+    { "en": "It's Mia's birthday party.", "zh": "这是 Mia 的生日聚会。", "say": null },
+    { "en": "She is thirty years old.", "zh": "她三十岁了。", "say": null },
+    { "en": "How many people are here?", "zh": "这里有多少人？", "say": null },
+    { "en": "Let me see... twelve: five men, four women and three children.", "zh": "我数数……十二个：五个男人、四个女人和三个孩子。", "say": null },
+    { "en": "Her mother is sixty, and her father is sixty-two.", "zh": "她妈妈六十岁，她爸爸六十二岁。", "say": null },
+    { "en": "Her grandma and grandpa are here, too.", "zh": "她的爷爷奶奶也来了。", "say": null },
+    { "en": "She is eighty-nine!", "zh": "她八十九岁了！", "say": null },
+    { "en": "Two of the children are boys, and one is a baby girl.", "zh": "孩子里有两个男孩，还有一个是女婴。", "say": null },
+    { "en": "She is only one.", "zh": "她才一岁。", "say": null },
+    { "en": "Look, a big cake with thirty candles.", "zh": "看，一个大蛋糕，上面插着三十根蜡烛。", "say": null },
+    { "en": "That's a lot!", "zh": "真多啊！", "say": null },
+    { "en": "We sing Happy Birthday, and Mia is happy.", "zh": "我们唱生日歌，Mia 很开心。", "say": null }
+  ],
+  "glossary": [
+    { "en": "party", "zh": "聚会；派对", "ipa": "/ˈpɑːrti/", "noteZh": "birthday party 是「生日聚会」。美式读音里 t 很轻，听起来像 PAR-di。" },
+    { "en": "grandma", "zh": "奶奶；外婆", "ipa": "/ˈɡrænmɑː/", "noteZh": "英语不分奶奶和外婆，都叫 grandma。" },
+    { "en": "cake", "zh": "蛋糕", "ipa": "/keɪk/", "noteZh": "a 读字母本身的音 /eɪ/，词尾的 e 不发音。" },
+    { "en": "with", "zh": "带着；有", "ipa": "/wɪð/", "noteZh": "a cake with candles：带蜡烛的蛋糕。with 放在名词后面，说明它带着什么。" },
+    { "en": "candle", "zh": "蜡烛", "ipa": "/ˈkændəl/", "noteZh": "文中是复数 candles：thirty candles。" },
+    { "en": "grandpa", "zh": "爷爷；外公", "ipa": "/ˈɡrænpɑː/", "noteZh": "和 grandma 一样，英语不分爷爷和外公。" }
+  ],
+  "questions": [
+    {
+      "id": "s1-r03-q1",
+      "prompt": "How old is Mia?",
+      "options": ["thirteen", "thirty", "sixty"],
+      "answer": 1,
+      "explainZh": "文中说 \"She is thirty years old.\"。thirty 重音在前：THIR-ty；thirteen 重音在后：thir-TEEN。"
+    },
+    {
+      "id": "s1-r03-q2",
+      "prompt": "Who is eighty-nine?",
+      "options": ["Mia's mother", "Mia's father", "Mia's grandma"],
+      "answer": 2,
+      "explainZh": "文中说 \"Her grandma and grandpa are here, too.\"，接着说 \"She is eighty-nine!\"。she 是女性，指奶奶。Mia 的妈妈六十岁，爸爸六十二岁。"
+    },
+    {
+      "id": "s1-r03-q3",
+      "prompt": "How many children are here?",
+      "options": ["two", "three", "twelve"],
+      "answer": 1,
+      "explainZh": "看这一句：\"Let me see... twelve: five men, four women and three children.\"。twelve 是所有人加起来的数，孩子是 three。"
+    }
+  ]
+}

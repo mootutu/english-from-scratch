@@ -520,6 +520,427 @@
   font-size: 0.85rem;
 }
 
+/* ---------- S1 question types (components/test/) ---------- */
+
+/* Six sections (S1): three per row, so the names stay readable at 375px. */
+.test-run__sections--many {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.test-q__sentence {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.test-q__hint {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* English options that are words or short phrases (grammar, reading, listening). */
+.test-q__options--text .test-q__option {
+  font-size: 1.15rem;
+}
+
+.test-cloze__gap {
+  display: inline-block;
+  min-width: 3.5em;
+  margin: 0 0.15em;
+  padding: 0 0.3em;
+  border-bottom: 2px solid var(--line-strong);
+  text-align: center;
+  line-height: 1.2;
+}
+
+.test-cloze__gap.is-filled {
+  border-bottom-color: var(--text);
+}
+
+.test-type {
+  display: grid;
+  gap: 12px;
+}
+
+.test-type__zh {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  font-size: 1.6rem;
+  line-height: 1.3;
+}
+
+.test-type__pos {
+  font-size: 0.85rem;
+}
+
+.test-type__hint {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  font-size: 0.9rem;
+}
+
+.test-type__slots {
+  font-size: 1.15rem;
+  letter-spacing: 0.05em;
+  color: var(--text-soft);
+}
+
+.test-type__form {
+  margin: 0;
+}
+
+.test-passage {
+  margin-bottom: 14px;
+  padding: 16px;
+  background: var(--surface-strong);
+}
+
+.test-passage__title {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.test-passage__text {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- S1 writing ---------- */
+
+.test-write {
+  display: grid;
+  gap: 12px;
+}
+
+.test-write__checklist {
+  margin: 0;
+  padding-left: 1.2em;
+  display: grid;
+  gap: 4px;
+  color: var(--text-soft);
+  font-size: 0.92rem;
+}
+
+.test-write__rule,
+.test-write__note,
+.test-write__more {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.test-write__label {
+  font-weight: 500;
+  font-size: 0.92rem;
+}
+
+.test-write__area {
+  display: block;
+  width: 100%;
+  min-height: 170px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.test-write__area:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-wash);
+}
+
+.test-write__count {
+  margin: -4px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: right;
+}
+
+.test-write__actions {
+  margin: 0;
+}
+
+.test-write__status {
+  margin: 0;
+  min-height: 1.4em;
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+
+.test-write__check {
+  display: grid;
+  gap: 10px;
+}
+
+.test-write__sentences {
+  margin: 0;
+  padding-left: 1.4em;
+  display: grid;
+  gap: 8px;
+}
+
+.test-write__sentence {
+  padding-left: 2px;
+}
+
+.test-write__sentence-text {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.test-write__sentence-note {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.test-write__sentence.is-ok .test-write__sentence-note {
+  color: var(--ok-ink);
+}
+
+.test-write__sentence.is-issue .test-write__sentence-note {
+  color: var(--accent-ink);
+}
+
+.test-write__problems {
+  margin: 0;
+  padding: 12px 14px 12px 2em;
+  display: grid;
+  gap: 6px;
+  border-radius: var(--radius);
+  background: var(--accent-wash);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.test-write__assess {
+  display: grid;
+  gap: 12px;
+}
+
+.test-write__subtitle {
+  margin: 4px 0 0;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.test-write__subtitle:focus {
+  outline: none;
+}
+
+.test-write__mine {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 16px;
+  border-color: var(--accent);
+}
+
+.test-write__mine-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.test-write__mine-text,
+.test-write__anchor-en {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.test-write__mine-meta {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.test-write__mine .test-write__sentences {
+  justify-self: stretch;
+}
+
+.test-write__anchors {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.test-write__anchor {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 16px;
+}
+
+.test-write__anchor-note {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.test-write__self {
+  margin: 4px 0 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.test-write__legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.test-write__self-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.test-write__self-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 8px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.test-write__self-option input {
+  accent-color: var(--text);
+  margin: 0;
+}
+
+.test-write__self-option.is-picked {
+  border-color: var(--text);
+  background: var(--surface-strong);
+  box-shadow: inset 0 0 0 1px var(--text);
+}
+
+.test-write__self-option:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- S1 result ---------- */
+
+.test-miss__list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.test-miss {
+  display: grid;
+  gap: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.test-miss:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.test-miss__sentence {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.test-miss__listen {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.test-miss__answer {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+
+.test-miss__given {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.test-miss__right {
+  font-weight: 600;
+  color: var(--accent-ink);
+}
+
+.test-miss__explain {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--accent-ink);
+}
+
+.test-grammar__list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.test-grammar {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+}
+
+.test-grammar p {
+  margin: 0;
+}
+
+.test-grammar__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.test-grammar__links .btn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+}
+
 /* ---------- Gate card on the phonics list ---------- */
 
 .test-gate-card {
@@ -557,6 +978,19 @@
 @media (max-width: 380px) {
   .test-run__section {
     padding: 6px;
+  }
+
+  .test-q__sentence {
+    font-size: 1.15rem;
+  }
+
+  .test-type__zh {
+    font-size: 1.4rem;
+  }
+
+  .test-write__self-option {
+    padding: 8px 4px;
+    font-size: 0.92rem;
   }
 
   .test-q__word {

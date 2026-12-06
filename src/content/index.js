@@ -4,12 +4,17 @@ import phonemes from '../../content/phonemes.json'
 import pairs from '../../content/pairs.json'
 import chunks from '../../content/chunks.json'
 import sightWords from '../../content/sight-words.json'
-import s1Lexicon from '../../content/s1/lexicon.json'
-import s1Chunks from '../../content/s1/chunks.json'
 import testS0 from '../../content/tests/s0.json'
+import testS1 from '../../content/tests/s1.json'
+import s1TestBank from '../../content/tests/s1-bank.json'
 
 const phonicsModules = import.meta.glob('../../content/phonics/p*.json', { eager: true, import: 'default' })
 const s1LessonModules = import.meta.glob('../../content/s1/lessons/*.json', { eager: true, import: 'default' })
+// S1 words / chunks are split per unit (content/s1/lexicon/uN.json, content/s1/chunks/uN.json).
+const byFile = (mods) => Object.keys(mods).sort().flatMap((k) => mods[k])
+const s1Lexicon = byFile(import.meta.glob('../../content/s1/lexicon/*.json', { eager: true, import: 'default' }))
+const s1Chunks = byFile(import.meta.glob('../../content/s1/chunks/*.json', { eager: true, import: 'default' }))
+const s1ReaderModules = import.meta.glob('../../content/s1/readers/*.json', { eager: true, import: 'default' })
 const grammarModules = import.meta.glob('../../content/grammar/*.json', { eager: true, import: 'default' })
 
 /** `chunks` = S0 survival chunks (the Chunks page); S1 lesson chunks are `s1Chunks`. */
@@ -19,6 +24,13 @@ export { letters, phonemes, pairs, chunks, sightWords, s1Lexicon, s1Chunks }
 export const s1Lessons = Object.values(s1LessonModules).sort((a, b) => a.order - b.order)
 export const s1LessonsById = Object.fromEntries(s1Lessons.map((l) => [l.id, l]))
 
+/** Stage S1 graded readers in order (ids `s1-rNN`); each opens after its `afterLessonId` is done. */
+export const s1Readers = Object.values(s1ReaderModules).sort((a, b) => a.order - b.order)
+export const s1ReadersById = Object.fromEntries(s1Readers.map((r) => [r.id, r]))
+
+/** Question bank for the S1 gate (content/tests/s1-bank.json; see content/README.md). */
+export { s1TestBank }
+
 export const grammarCards = Object.values(grammarModules).sort((a, b) => (a.stage - b.stage) || a.id.localeCompare(b.id))
 export const grammarById = Object.fromEntries(grammarCards.map((g) => [g.id, g]))
 
@@ -26,7 +38,7 @@ export const sightWordsById = Object.fromEntries(sightWords.map((w) => [w.id, w]
 export const lexById = Object.fromEntries(s1Lexicon.map((w) => [w.id, w]))
 
 /** Gate tests by id. */
-export const testsById = { [testS0.id]: testS0 }
+export const testsById = { [testS0.id]: testS0, [testS1.id]: testS1 }
 
 export const lessons = Object.values(phonicsModules).sort((a, b) => a.order - b.order)
 

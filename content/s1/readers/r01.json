@@ -1,0 +1,55 @@
+{
+  "id": "s1-r01",
+  "stage": 1,
+  "unit": 1,
+  "order": 1,
+  "afterLessonId": "s1-u1-l2",
+  "titleEn": "Friends from four countries",
+  "titleZh": "来自四个国家的朋友",
+  "sentences": [
+    { "en": "Hi, my name is Mei.", "zh": "你好，我叫 Mei。", "say": null },
+    { "en": "I'm Chinese.", "zh": "我是中国人。", "say": null },
+    { "en": "I'm from Shanghai, a big city in China.", "zh": "我来自上海，中国的一个大城市。", "say": null },
+    { "en": "This is my new English class.", "zh": "这是我的新英语班。", "say": null },
+    { "en": "We are from four different countries.", "zh": "我们来自四个不同的国家。", "say": null },
+    { "en": "Sam is from London.", "zh": "Sam 来自伦敦。", "say": null },
+    { "en": "Is he American?", "zh": "他是美国人吗？", "say": null },
+    { "en": "No, he isn't. He's British.", "zh": "不，他不是。他是英国人。", "say": null },
+    { "en": "Kate and Dan are from Canada.", "zh": "Kate 和 Dan 来自加拿大。", "say": null },
+    { "en": "They are Canadian, and they are funny.", "zh": "他们是加拿大人，人很有趣。", "say": null },
+    { "en": "Rosa is from the US.", "zh": "Rosa 来自美国。", "say": null },
+    { "en": "She is American, and she is quiet.", "zh": "她是美国人，话不多。", "say": null },
+    { "en": "We are all new here.", "zh": "我们都是新来的。", "say": null },
+    { "en": "We are new friends, and my class is great.", "zh": "我们是新朋友，我的班很棒。", "say": null }
+  ],
+  "glossary": [
+    { "en": "class", "zh": "班；课", "ipa": "/klæs/", "noteZh": "English class 是「英语班」或「英语课」。" },
+    { "en": "different", "zh": "不同的", "ipa": "/ˈdɪfərənt/", "noteZh": "重音在第一个音节：DIF-ferent。" },
+    { "en": "funny", "zh": "有趣的；好笑的", "ipa": "/ˈfʌni/", "noteZh": "和拼读课学过的 fun 是一家：fun → funny。" },
+    { "en": "quiet", "zh": "安静的；话不多的", "ipa": "/ˈkwaɪət/", "noteZh": "两个音节 QUI-et，别和 quite 混淆。" },
+    { "en": "all", "zh": "都；全部", "ipa": "/ɑːl/", "noteZh": "We are all … 是「我们都……」，all 放在 are 后面。" }
+  ],
+  "questions": [
+    {
+      "id": "s1-r01-q1",
+      "prompt": "Where is Sam from?",
+      "options": ["the UK", "the US", "Canada"],
+      "answer": 0,
+      "explainZh": "文中说 \"Sam is from London.\"，又说 \"He's British.\"。伦敦在英国，British 就是英国人。"
+    },
+    {
+      "id": "s1-r01-q2",
+      "prompt": "Are Kate and Dan American?",
+      "options": ["Yes, they are.", "No, they aren't. They're Canadian.", "No, they aren't. They're British."],
+      "answer": 1,
+      "explainZh": "文中说 \"Kate and Dan are from Canada.\" 和 \"They are Canadian\"。他们是加拿大人，不是美国人。"
+    },
+    {
+      "id": "s1-r01-q3",
+      "prompt": "Is Rosa British?",
+      "options": ["Yes, she is.", "No, she isn't. She's Canadian.", "No, she isn't. She's American."],
+      "answer": 2,
+      "explainZh": "文中说 \"Rosa is from the US.\" 和 \"She is American, and she is quiet.\"，所以她不是英国人，是美国人。"
+    }
+  ]
+}

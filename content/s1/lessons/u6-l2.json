@@ -1,0 +1,106 @@
+{
+  "id": "s1-u6-l2",
+  "stage": 1,
+  "unit": 6,
+  "order": 22,
+  "titleZh": "哪里不舒服",
+  "titleEn": "What's wrong?",
+  "canDo": [
+    "我能说出哪里不舒服：I have a headache. My stomach hurts.",
+    "我能用祈使句给别人简单的建议：Go home and rest. Don't work late."
+  ],
+  "dialogue": {
+    "titleZh": "朋友不舒服",
+    "lines": [
+      { "speaker": "A", "name": "Anna", "en": "Ben, what's wrong? Are you OK?", "zh": "Ben，你怎么了？还好吗？", "say": null },
+      { "speaker": "B", "name": "Ben", "en": "I don't feel well. I have a headache, and my stomach hurts.", "zh": "我不太舒服。我头疼，肚子也疼。", "say": null },
+      { "speaker": "A", "name": "Anna", "en": "Oh no. You're sick. Go home and rest.", "zh": "哎呀，你生病了。回家休息吧。", "say": null },
+      { "speaker": "B", "name": "Ben", "en": "I can't. I need to finish this.", "zh": "不行，我得把这个做完。", "say": null },
+      { "speaker": "A", "name": "Anna", "en": "Don't worry. I can help. Here, take this medicine and drink some water.", "zh": "别担心，我来帮你。给，把这个药吃了，再喝点水。", "say": null },
+      { "speaker": "B", "name": "Ben", "en": "OK. Thanks, Anna.", "zh": "好的。谢谢你，Anna。", "say": null },
+      { "speaker": "A", "name": "Anna", "en": "And don't work late. Take it easy, OK? Feel better soon.", "zh": "还有，别工作到太晚。别太累了，好吗？早日康复。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_whats_wrong", "ch_i_dont_feel_well", "ch_i_have_a_headache", "lx_headache", "lx_head", "lx_stomach", "lx_hurt", "lx_sick"],
+    "B": ["ch_take_it_easy", "ch_feel_better_soon", "lx_rest", "lx_medicine", "lx_eye", "lx_arm", "lx_foot", "lx_tired"]
+  },
+  "grammarCardId": "g_imperatives",
+  "pron": {
+    "titleZh": "祈使句用降调",
+    "pointsZh": [
+      "祈使句像陈述句一样，句末语调往下降：Go home and REST. ↘ 降调听起来清楚、肯定，是真心的建议。",
+      "重音放在动词和最重要的名词上，and, some, this 这些小词读轻：DRINK some WAter. and 轻读成 /ən/，Go home and rest 连成一口气。",
+      "Don't 要读重，后面的动词也重：DON'T WORK LATE. 美式口语里 don't 的 t 常常很轻，但元音 /oʊ/ 要饱满。"
+    ],
+    "examples": [
+      { "en": "Go home and rest.", "ipa": "/ɡoʊ hoʊm ən rest/" },
+      { "en": "Drink some water.", "ipa": "/drɪŋk səm ˈwɑːtər/" },
+      { "en": "Don't work late.", "ipa": "/doʊnt wɝːk leɪt/" },
+      { "en": "Take it easy.", "ipa": "/teɪk ɪt ˈiːzi/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s1-u6-l2-e1", "day": "A", "type": "listenPick", "itemId": "ch_whats_wrong", "optionIds": ["ch_whats_wrong", "ch_whats_your_name", "ch_what_do_you_do", "ch_how_are_you"], "tag": "listening" },
+    { "id": "s1-u6-l2-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "head", "right": "头" },
+      { "left": "headache", "right": "头疼" },
+      { "left": "stomach", "right": "肚子；胃" },
+      { "left": "sick", "right": "生病的" }
+    ], "tag": "vocab" },
+    { "id": "s1-u6-l2-e3", "day": "A", "type": "choice", "prompt": "朋友看起来很不舒服，你想关心地问「你怎么了？」，你说：", "options": ["What's wrong?", "What's this?", "What do you do?"], "answer": 0, "explainZh": "What's wrong? 是问「你怎么了」的固定说法，语气是关心。", "tag": "chunk" },
+    { "id": "s1-u6-l2-e4", "day": "A", "type": "builder", "zh": "我头疼。", "words": ["I", "have", "a", "headache."], "extra": ["am", "has"], "explainZh": "英语说「我有一个头疼」：I have a headache. 不说 I am headache。", "tag": "have-has" },
+
+    { "id": "s1-u6-l2-e5", "day": "B", "type": "choice", "prompt": "朋友生病了，你建议他「回家休息」：", "options": ["Go home and rest.", "You go home rest.", "Going home and rest."], "answer": 0, "explainZh": "给建议用动词原形开头，不加 you：Go home and rest. 两个动作之间用 and 连起来。", "tag": "imperative" },
+    { "id": "s1-u6-l2-e6", "day": "B", "type": "cloze", "sentence": "___ work late today.", "answers": ["Don't", "Do not"], "hintZh": "「别……」怎么说？句首大写。", "explainZh": "叫别人不要做某事，用 Don't + 动词原形：Don't work late today.", "tag": "imperative" },
+    { "id": "s1-u6-l2-e7", "day": "B", "type": "choice", "prompt": "「别迟到。」哪一句是对的？", "options": ["Don't late.", "Don't be late.", "No late."], "answer": 1, "explainZh": "late 是形容词，前面要有 be：Don't be late. 「别……」不用 No。", "tag": "imperative" },
+    { "id": "s1-u6-l2-e8", "day": "B", "type": "builder", "zh": "把这个药吃了，再喝点水。", "words": ["Take", "this", "medicine", "and", "drink", "some", "water."], "extra": ["Takes", "you"], "explainZh": "祈使句用动词原形开头，不加 you，也不加 -s。「吃药」英语说 take medicine，不用 eat。", "tag": "imperative" },
+    { "id": "s1-u6-l2-e9", "day": "B", "type": "listenPick", "itemId": "lx_medicine", "optionIds": ["lx_medicine", "lx_rest", "lx_tired", "lx_eye"], "explainZh": "medicine /ˈmedɪsən/ 三个音节，重音在第一个。", "tag": "listening" },
+    { "id": "s1-u6-l2-e10", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "eye", "right": "眼睛" },
+      { "left": "arm", "right": "胳膊" },
+      { "left": "foot", "right": "脚" },
+      { "left": "tired", "right": "累的" },
+      { "left": "rest", "right": "休息" }
+    ], "explainZh": "foot 的复数不加 -s，是 feet：My feet hurt.", "tag": "vocab" },
+    { "id": "s1-u6-l2-e11", "day": "B", "type": "cloze", "sentence": "My eyes ___.", "answers": ["hurt"], "options": ["hurt", "hurts"], "explainZh": "eyes 是复数，动词不加 -s：My eyes hurt. 一个部位才加 -s：My stomach hurts.", "tag": "third-person-s" },
+
+    { "id": "s1-u6-l2-e12", "day": "C", "type": "dictation", "text": "I don't feel well.", "hintZh": "四个词，说自己不太舒服。", "explainZh": "don't 有撇号；well 是两个 l。", "tag": "dictation" },
+    { "id": "s1-u6-l2-e13", "day": "C", "type": "dictation", "text": "Don't work late today.", "hintZh": "四个词，一句建议。", "explainZh": "祈使句用 Don't 开头，句首大写。", "tag": "dictation" },
+    { "id": "s1-u6-l2-e14", "day": "C", "type": "cloze", "sentence": "You're sick. Go home and ___.", "answers": ["rest"], "options": ["rest", "hurt", "work"], "explainZh": "生病了就回家休息：Go home and rest.", "tag": "imperative" },
+    { "id": "s1-u6-l2-e15", "day": "C", "type": "choice", "prompt": "读物里，Ben 让 Mia 今天不要做什么？", "options": ["喝咖啡", "喝水", "早点睡觉"], "answer": 0, "explainZh": "读物里 Ben 说：Don't drink coffee today. 他让 Mia 喝水、早点睡。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Mia is sick",
+    "titleZh": "Mia 生病了",
+    "sentences": [
+      { "en": "Mia is sick today.", "zh": "Mia 今天生病了。" },
+      { "en": "She has a headache, and her stomach hurts.", "zh": "她头疼，肚子也疼。" },
+      { "en": "She is very tired, too.", "zh": "她也很累。" },
+      { "en": "She calls Ben. He is a doctor.", "zh": "她给 Ben 打电话。Ben 是医生。" },
+      { "en": "Ben says, \"Don't go to work today.\"", "zh": "Ben 说：「今天别去上班了。」" },
+      { "en": "\"Stay home and rest.\"", "zh": "「待在家里休息。」" },
+      { "en": "\"Take this medicine, and drink some water.\"", "zh": "「吃这个药，再喝点水。」" },
+      { "en": "\"Don't drink coffee today.\"", "zh": "「今天别喝咖啡。」" },
+      { "en": "\"Go to bed early.\"", "zh": "「早点睡觉。」" },
+      { "en": "Mia stays home, and she sleeps a lot.", "zh": "Mia 待在家里，睡了很久。" },
+      { "en": "She doesn't work, and she doesn't watch TV.", "zh": "她不工作，也不看电视。" },
+      { "en": "Now she feels better.", "zh": "现在她感觉好多了。" }
+    ]
+  },
+  "output": {
+    "promptZh": "你的朋友生病了。写 4–5 句话：先问他怎么了，再用祈使句给他建议，最后祝他早日康复。",
+    "templates": ["What's wrong?", "Go home and ___.", "Take ___. / Drink ___.", "Don't ___.", "Feel better soon."],
+    "checklistZh": [
+      "建议用动词原形开头，不加 you",
+      "「别……」用 Don't + 动词原形",
+      "形容词前面要加 be：Don't be late.",
+      "句首大写，问句用问号"
+    ],
+    "anchors": {
+      "fail": { "en": "You don't work. No drink coffee. Don't tired. Eat medicine.", "noteZh": "祈使句不加 you，「别工作」是 Don't work.；「别喝咖啡」是 Don't drink coffee.，不用 No；tired 是形容词，Don't 后面不能直接接形容词，想让他别太累，可以说 Go to bed early.；「吃药」是 take medicine。" },
+      "pass": { "en": "Go home and rest. Drink some water. Don't drink coffee.", "noteZh": "达标：三句都是正确的祈使句，Don't 用得对。可以在前面加一句 What's wrong?，最后加上 Feel better soon." },
+      "good": { "en": "What's wrong? You're sick. Go home and rest. Take this medicine, and don't work late. Feel better soon.", "noteZh": "优秀：先问情况，再给建议，肯定和否定的祈使句都有，最后有一句关心的话，顺序自然。" }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "s1-r08",
+  "stage": 1,
+  "unit": 4,
+  "order": 8,
+  "afterLessonId": "s1-u4-l4",
+  "titleEn": "Two friends, two weekends",
+  "titleZh": "两个朋友的周末",
+  "sentences": [
+    { "en": "Amy and Leo are friends from work.", "zh": "Amy 和 Leo 是同事，也是朋友。", "say": null },
+    { "en": "On the weekend, Amy usually stays home.", "zh": "周末 Amy 通常待在家里。", "say": null },
+    { "en": "She gets up late, reads a novel and listens to music.", "zh": "她起得很晚，看看小说，听听音乐。", "say": null },
+    { "en": "She doesn't go out on Saturday night.", "zh": "周六晚上她不出门。", "say": null },
+    { "en": "Leo is different.", "zh": "Leo 就不一样了。", "say": null },
+    { "en": "He never stays home on the weekend.", "zh": "他周末从来不待在家里。", "say": null },
+    { "en": "On Saturday, he sees a movie with his friends.", "zh": "周六他和朋友们去看电影。", "say": null },
+    { "en": "On Sunday, he has lunch with Ben at a restaurant.", "zh": "周日他和 Ben 去饭馆吃午饭。", "say": null },
+    { "en": "Leo often calls Amy.", "zh": "Leo 常常给 Amy 打电话。", "say": null },
+    { "en": "\"Let's go out!\" he says.", "zh": "「我们出去玩吧！」他说。", "say": null },
+    { "en": "Amy sometimes says yes, and they go out together.", "zh": "Amy 有时会答应，两个人就一起出去。", "say": null }
+  ],
+  "glossary": [
+    { "en": "different", "zh": "不同的；不一样的", "ipa": "/ˈdɪfərənt/", "noteZh": "重音在第一个音节：DIF-ferent。Leo is different. 是「Leo 不一样」。" },
+    { "en": "movie", "zh": "电影", "ipa": "/ˈmuːvi/", "noteZh": "see a movie 是「看电影」。英式英语常说 film。" },
+    { "en": "with", "zh": "和……一起", "ipa": "/wɪð/", "noteZh": "with 后面接人：with his friends（和他的朋友们）、with Ben（和 Ben）。" },
+    { "en": "together", "zh": "一起", "ipa": "/təˈɡeðər/", "noteZh": "放在句末：they go out together（他们一起出去）。重音在中间：to-GE-ther。" },
+    { "en": "restaurant", "zh": "饭馆；餐厅", "ipa": "/ˈrestərɑːnt/", "noteZh": "重音在第一个音节：RES-ter-ahnt。中间的 ta 读得很轻，有时几乎听不到。" },
+    { "en": "novel", "zh": "小说", "ipa": "/ˈnɑːvəl/", "noteZh": null }
+  ],
+  "questions": [
+    {
+      "id": "s1-r08-q1",
+      "prompt": "What does Amy usually do on the weekend?",
+      "options": ["She stays home.", "She sees a movie.", "She has lunch with Ben."],
+      "answer": 0,
+      "explainZh": "文中说 \"On the weekend, Amy usually stays home.\"。看电影、和 Ben 去饭馆吃午饭的都是 Leo。"
+    },
+    {
+      "id": "s1-r08-q2",
+      "prompt": "Does Amy go out on Saturday night?",
+      "options": ["Yes, she does.", "No, she doesn't.", "Yes, she always does."],
+      "answer": 1,
+      "explainZh": "文中说 \"She doesn't go out on Saturday night.\"。用 Does 问，否定回答就是 No, she doesn't."
+    },
+    {
+      "id": "s1-r08-q3",
+      "prompt": "Leo ___ stays home on the weekend.",
+      "options": ["always", "sometimes", "never"],
+      "answer": 2,
+      "explainZh": "看这一句：\"He never stays home on the weekend.\"。never 是「从不」，所以周末 Leo 总是出门。"
+    }
+  ]
+}

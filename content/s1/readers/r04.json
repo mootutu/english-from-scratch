@@ -1,0 +1,51 @@
+{
+  "id": "s1-r04",
+  "stage": 1,
+  "unit": 2,
+  "order": 4,
+  "afterLessonId": "s1-u2-l4",
+  "titleEn": "Anna's week",
+  "titleZh": "Anna 的一周",
+  "sentences": [
+    { "en": "Hi, I'm Anna, an English teacher.", "zh": "你好，我是 Anna，一名英语老师。", "say": null },
+    { "en": "On Monday, Wednesday and Friday, my class is at 9:00 in the morning.", "zh": "周一、周三和周五，我的课在早上九点。", "say": "On Monday, Wednesday and Friday, my class is at nine o'clock in the morning." },
+    { "en": "On Tuesday and Thursday, I teach in the evening, from 6:30 to 8:30.", "zh": "周二和周四，我晚上上课，从六点半到八点半。", "say": "On Tuesday and Thursday, I teach in the evening, from six thirty to eight thirty." },
+    { "en": "My evening students are adults: doctors, lawyers and engineers.", "zh": "我晚上的学生都是成年人：有医生、律师，也有工程师。", "say": null },
+    { "en": "They are busy, and some are late.", "zh": "他们工作忙，有的人会迟到。", "say": null },
+    { "en": "On Saturday, I'm a student, too.", "zh": "周六，我也是学生。", "say": null },
+    { "en": "My Chinese class is at 10:00.", "zh": "我的中文课在十点。", "say": "My Chinese class is at ten o'clock." },
+    { "en": "On Sunday, I'm free, and I see my family.", "zh": "周日我有空，会去看看家人。", "say": null },
+    { "en": "Today is Sunday, and tomorrow is Monday.", "zh": "今天是周日，明天是周一。", "say": null },
+    { "en": "A new week!", "zh": "新的一周开始了！", "say": null }
+  ],
+  "glossary": [
+    { "en": "class", "zh": "课；班", "ipa": "/klæs/", "noteZh": "my class 在这里是「我上的课」。Chinese class 就是「中文课」。" },
+    { "en": "busy", "zh": "忙的", "ipa": "/ˈbɪzi/", "noteZh": "u 在这里读 /ɪ/，s 读 /z/：BIZ-ee。" },
+    { "en": "adult", "zh": "成年人", "ipa": "/əˈdʌlt/", "noteZh": "文中是复数 adults。美式常把重音放在后面：a-DULT。" },
+    { "en": "free", "zh": "有空的", "ipa": "/friː/", "noteZh": "I'm free. 是「我有空」，和 busy（忙）意思相反。" },
+    { "en": "lawyer", "zh": "律师", "ipa": "/ˈlɔɪər/", "noteZh": null }
+  ],
+  "questions": [
+    {
+      "id": "s1-r04-q1",
+      "prompt": "What time is Anna's Chinese class?",
+      "options": ["9:00", "10:00", "6:30"],
+      "answer": 1,
+      "explainZh": "文中说 \"My Chinese class is at 10:00.\"，读作 ten o'clock。9:00 是她周一、周三、周五教课的时间。"
+    },
+    {
+      "id": "s1-r04-q2",
+      "prompt": "What days are Anna's evening classes?",
+      "options": ["Monday and Friday", "Tuesday and Thursday", "Saturday and Sunday"],
+      "answer": 1,
+      "explainZh": "看这一句：\"On Tuesday and Thursday, I teach in the evening, from 6:30 to 8:30.\"。"
+    },
+    {
+      "id": "s1-r04-q3",
+      "prompt": "Is Anna a student, too?",
+      "options": ["Yes, she is.", "No, she isn't. She's a doctor.", "No, she isn't. She's a nurse."],
+      "answer": 0,
+      "explainZh": "文中说 \"On Saturday, I'm a student, too.\"。Anna 周六去上中文课，所以她既是老师，也是学生。"
+    }
+  ]
+}

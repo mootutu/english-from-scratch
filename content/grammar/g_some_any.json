@@ -1,0 +1,33 @@
+{
+  "id": "g_some_any",
+  "stage": 1,
+  "titleZh": "some 和 any：有一些、有没有",
+  "titleEn": "some and any",
+  "explainZh": [
+    "some 和 any 都表示「一些」，用在复数名词（eggs, apples）或不能数的东西（rice, bread, milk, water）前面。",
+    "肯定句用 some：There are some eggs. 否定句和疑问句用 any：There isn't any bread. Is there any milk?",
+    "rice, bread, milk, water, fruit 这些词不能数：不加 -s，前面不用 a，动词用 is：There is some rice. 想要东西或请别人吃喝时，问句里用 some：Can I have some water?"
+  ],
+  "table": {
+    "head": ["句子", "用", "例子"],
+    "rows": [
+      ["肯定句", "some", "There are some apples. There is some milk."],
+      ["否定句", "any", "There aren't any eggs. There isn't any bread."],
+      ["疑问句", "any", "Are there any eggs? Is there any rice?"],
+      ["请求、要东西", "some", "Can I have some water, please?"]
+    ]
+  },
+  "examples": [
+    { "en": "There are some eggs and some rice.", "zh": "有一些鸡蛋和米饭。" },
+    { "en": "Sorry, there isn't any bread.", "zh": "不好意思，没有面包。" },
+    { "en": "Is there any milk? — Yes, there's some milk.", "zh": "有牛奶吗？——有，有一些牛奶。" },
+    { "en": "Are there any apples? — No, there aren't.", "zh": "有苹果吗？——没有。" },
+    { "en": "Can I have some water, please?", "zh": "可以给我一些水吗？" }
+  ],
+  "pitfallZh": "中文的「一些」「有没有」不分肯定和否定，所以很多人会说 There isn't some milk. 英语的否定句和疑问句要换成 any：There isn't any milk. 另外，中文可以说「一个面包」「两个米饭」，英语的 bread 和 rice 不能数：不说 a bread, two rices，说 some bread, some rice，要数的时候用 a bottle of water, a cup of tea 这样的说法。",
+  "quick": [
+    { "type": "choice", "prompt": "There are ___ apples on the table.", "options": ["some", "any", "a"], "answer": 0, "explainZh": "肯定句用 some。apples 是复数，不能用 a。" },
+    { "type": "choice", "prompt": "Sorry, there isn't ___ milk.", "options": ["some", "any", "a"], "answer": 1, "explainZh": "否定句（isn't）用 any。" },
+    { "type": "choice", "prompt": "哪一句是对的？", "options": ["There is some rice.", "There are some rices.", "There is a rice."], "answer": 0, "explainZh": "rice 不能数，不加 -s，前面不用 a，动词用 is。" }
+  ]
+}

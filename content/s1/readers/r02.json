@@ -1,0 +1,55 @@
+{
+  "id": "s1-r02",
+  "stage": 1,
+  "unit": 1,
+  "order": 2,
+  "afterLessonId": "s1-u1-l4",
+  "titleEn": "A family photo",
+  "titleZh": "一张全家福",
+  "sentences": [
+    { "en": "Look, this is a photo of my family.", "zh": "你看，这是我家人的照片。", "say": null },
+    { "en": "This is my grandma.", "zh": "这是我奶奶。", "say": null },
+    { "en": "Her name is Rose, and she is 80.", "zh": "她叫 Rose，今年八十岁。", "say": "Her name is Rose, and she is eighty." },
+    { "en": "She is from the UK.", "zh": "她来自英国。", "say": null },
+    { "en": "My mother is a dentist, and my father is an artist.", "zh": "我妈妈是牙医，我爸爸是艺术家。", "say": null },
+    { "en": "This is my uncle, Mark, and my aunt, Sue.", "zh": "这是我叔叔 Mark 和我阿姨 Sue。", "say": null },
+    { "en": "He is a manager, and she is a teacher.", "zh": "他是经理，她是老师。", "say": null },
+    { "en": "Who is this?", "zh": "这是谁？", "say": null },
+    { "en": "It's me, Emma.", "zh": "是我，Emma。", "say": null },
+    { "en": "I'm a student.", "zh": "我是学生。", "say": null },
+    { "en": "My brother isn't in this photo.", "zh": "我哥哥不在这张照片里。", "say": null },
+    { "en": "He is a pilot in London.", "zh": "他在伦敦当飞行员。", "say": null },
+    { "en": "We are a happy family.", "zh": "我们是幸福的一家人。", "say": null }
+  ],
+  "glossary": [
+    { "en": "grandma", "zh": "奶奶；外婆", "ipa": "/ˈɡrænmɑː/", "noteZh": "英语不分奶奶和外婆，都叫 grandma。正式一点说 grandmother。" },
+    { "en": "uncle", "zh": "叔叔；舅舅；伯伯", "ipa": "/ˈʌŋkəl/", "noteZh": "爸爸或妈妈的兄弟都叫 uncle。" },
+    { "en": "aunt", "zh": "阿姨；姑姑；舅妈", "ipa": "/ænt/", "noteZh": "爸爸或妈妈的姐妹都叫 aunt。美式读音和 ant（蚂蚁）一样。" },
+    { "en": "happy", "zh": "幸福的；开心的", "ipa": "/ˈhæpi/", "noteZh": null },
+    { "en": "dentist", "zh": "牙医", "ipa": "/ˈdentɪst/", "noteZh": "看牙的医生。一般的医生是 doctor。" },
+    { "en": "pilot", "zh": "飞行员", "ipa": "/ˈpaɪlət/", "noteZh": null }
+  ],
+  "questions": [
+    {
+      "id": "s1-r02-q1",
+      "prompt": "Where is Rose from?",
+      "options": ["the US", "the UK", "Canada"],
+      "answer": 1,
+      "explainZh": "Rose 是奶奶。文中说 \"Her name is Rose, and she is 80.\"，接着说 \"She is from the UK.\"。"
+    },
+    {
+      "id": "s1-r02-q2",
+      "prompt": "Who is a manager?",
+      "options": ["Mark", "Sue", "Rose"],
+      "answer": 0,
+      "explainZh": "文中说 \"He is a manager, and she is a teacher.\"。这里的 he 指上一句的叔叔 Mark，she 指阿姨 Sue。"
+    },
+    {
+      "id": "s1-r02-q3",
+      "prompt": "Is Emma a teacher?",
+      "options": ["Yes, she is.", "No, she isn't. She's a student.", "No, she isn't. She's a dentist."],
+      "answer": 1,
+      "explainZh": "文中说 \"It's me, Emma.\" 和 \"I'm a student.\"。Emma 是学生；当老师的是阿姨 Sue。"
+    }
+  ]
+}

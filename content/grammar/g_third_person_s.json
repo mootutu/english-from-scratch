@@ -1,0 +1,33 @@
+{
+  "id": "g_third_person_s",
+  "stage": 1,
+  "titleZh": "三单 -s：he / she / it 后面的动词加 -s",
+  "titleEn": "Present simple: he, she, it + -s",
+  "explainZh": [
+    "主语是 he / she / it，或者是一个人、一样东西（Mia、my mother、the bus）时，一般现在时的动词要加 -s：She works at night. 这叫「第三人称单数」，简称三单。",
+    "拼写：大多数动词直接加 -s（works, gets up, sleeps）；以 s, sh, ch, x, o 结尾的加 -es（watches, washes, goes）；辅音字母加 y 结尾的，把 y 变成 i 再加 -es（study → studies）。有两个特殊的：have → has，do → does。",
+    "I / you / we / they 和两个以上的人（Ben and Mia）后面不加 -s：Ben and Mia work here. 只有「一个别人」才加。"
+  ],
+  "table": {
+    "head": ["原形", "he / she / it", "规则"],
+    "rows": [
+      ["work, get up, sleep", "works, gets up, sleeps", "加 -s"],
+      ["watch, wash, go", "watches, washes, goes", "s / sh / ch / x / o 结尾加 -es"],
+      ["study", "studies", "辅音 + y：变 y 为 i 加 -es"],
+      ["have, do", "has, does", "特殊变化"]
+    ]
+  },
+  "examples": [
+    { "en": "She works at night.", "zh": "她晚上工作。" },
+    { "en": "Mia goes to bed at four.", "zh": "Mia 凌晨四点睡觉。" },
+    { "en": "He washes the dishes after dinner.", "zh": "他晚饭后洗碗。" },
+    { "en": "My sister studies English.", "zh": "我妹妹学英语。" },
+    { "en": "Anna has lunch at twelve.", "zh": "Anna 十二点吃午饭。" }
+  ],
+  "pitfallZh": "中文的动词从来不变：我工作、她工作、他们工作，「工作」都一样。所以中文母语者最常漏掉三单 -s：She work at night. 这个错误很顽固，学到很高的水平还会出现。每次主语是「一个别人」时，停一下检查动词。另外别加过头：I works、They works 都不对，-s 只跟 he / she / it。",
+  "quick": [
+    { "type": "choice", "prompt": "My mother ___ at night.", "options": ["work", "works", "is work"], "answer": 1, "explainZh": "my mother 是一个人，相当于 she，动词加 -s。" },
+    { "type": "choice", "prompt": "She ___ the dishes after dinner.", "options": ["washs", "washes", "wash"], "answer": 1, "explainZh": "wash 以 sh 结尾，加 -es：washes。" },
+    { "type": "choice", "prompt": "Ben and Mia ___ at seven.", "options": ["gets up", "get up", "is get up"], "answer": 1, "explainZh": "Ben and Mia 是两个人，相当于 they，动词用原形。" }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "id": "s1-u6-l4",
+  "stage": 1,
+  "unit": 6,
+  "order": 24,
+  "titleZh": "介绍我自己",
+  "titleEn": "Tell me about yourself",
+  "canDo": [
+    "我能用 5–8 句话介绍自己：名字、国家和城市、工作、家人、爱好。",
+    "我能用 and 和 but 把两句话连起来，让自我介绍更顺。"
+  ],
+  "dialogue": {
+    "titleZh": "和新语伴第一次见面",
+    "lines": [
+      { "speaker": "A", "name": "Nina", "en": "Hi, I'm Nina. Nice to meet you. So, tell me about yourself.", "zh": "你好，我是 Nina。很高兴认识你。那么，跟我说说你自己吧。", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Sure. I'm Lee, and I'm from China. I live in Chengdu, and I'm an engineer.", "zh": "好的。我叫 Lee，来自中国。我住在成都，是一名工程师。", "say": null },
+      { "speaker": "A", "name": "Nina", "en": "Do you have a big family?", "zh": "你家人多吗？", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Not really. I have a brother and a sister. My parents live in Chengdu, too.", "zh": "不算多。我有一个弟弟和一个妹妹。我爸妈也住在成都。", "say": null },
+      { "speaker": "A", "name": "Nina", "en": "What do you do in your free time?", "zh": "你有空的时候做什么？", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "In my free time, I play basketball and badminton. I can't swim, but my friend Anna can teach me.", "zh": "有空的时候，我打篮球和羽毛球。我不会游泳，不过我的朋友 Anna 可以教我。", "say": null },
+      { "speaker": "A", "name": "Nina", "en": "Cool. Your English is really good.", "zh": "真不错。你的英语真好。", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Thanks. I'm still learning. I can read English, but I can't write it very well.", "zh": "谢谢。我还在学。我能看懂英语，但是写得不太好。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_tell_me_about_yourself", "ch_i_live_in_chengdu", "ch_in_my_free_time", "ch_your_english_is_really_good", "ch_im_still_learning", "lx_live", "lx_badminton", "lx_gym"],
+    "B": ["lx_but", "lx_learn", "lx_write", "lx_run", "lx_ping_pong", "lx_library", "lx_school", "lx_healthy"]
+  },
+  "grammarCardId": "g_and_but",
+  "pron": {
+    "titleZh": "长句的意群和降调",
+    "pointsZh": [
+      "长句子按意思切成几小段（意群），在逗号和 and / but 前面稍微停一下：I'm from China, | and I live in Chengdu. 不要一个词一个词地停。",
+      "and 和 but 读得很轻：and 读 /ən/，but 读 /bət/，和后面的词连在一起，重音留给后面的关键词：but I CAN'T SWIM.",
+      "前面的意群语调可以略微上扬，表示「还没说完」；整句话最后一段要降下来 ↘，告诉对方「这句说完了」。"
+    ],
+    "examples": [
+      { "en": "I can swim, but I can't dance.", "ipa": "/aɪ kən swɪm bət aɪ kænt dæns/" },
+      { "en": "I play basketball and badminton.", "ipa": "/aɪ pleɪ ˈbæskətbɑːl ən ˈbædmɪntən/" },
+      { "en": "I can read English, but I can't write it.", "ipa": "/aɪ kən riːd ˈɪŋɡlɪʃ bət aɪ kænt raɪt ɪt/" },
+      { "en": "I'm from China, and I live in Chengdu.", "ipa": null }
+    ]
+  },
+  "exercises": [
+    { "id": "s1-u6-l4-e1", "day": "A", "type": "listenPick", "itemId": "ch_tell_me_about_yourself", "optionIds": ["ch_tell_me_about_yourself", "ch_what_about_you", "ch_nice_to_meet_you", "ch_whats_your_name"], "tag": "listening" },
+    { "id": "s1-u6-l4-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "live", "right": "住；居住" },
+      { "left": "badminton", "right": "羽毛球" },
+      { "left": "gym", "right": "健身房" },
+      { "left": "in my free time", "right": "我有空的时候" }
+    ], "tag": "vocab" },
+    { "id": "s1-u6-l4-e3", "day": "A", "type": "choice", "prompt": "对方夸你：Your English is really good. 最自然的回答是：", "options": ["Thanks. I'm still learning.", "Yes, I can.", "You're welcome."], "answer": 0, "explainZh": "英语里被夸，先说 Thanks，再谦虚地补一句 I'm still learning. You're welcome. 是回答别人的感谢。", "tag": "chunk" },
+    { "id": "s1-u6-l4-e4", "day": "A", "type": "builder", "zh": "我住在成都。", "words": ["I", "live", "in", "Chengdu."], "extra": ["am", "at"], "explainZh": "「住在」用 live，城市前面用 in：I live in Chengdu. 不说 I am live in Chengdu。", "tag": "word-order" },
+
+    { "id": "s1-u6-l4-e5", "day": "B", "type": "choice", "prompt": "I can play ping-pong, ___ I can't play it very well.", "options": ["and", "but", "so"], "answer": 1, "explainZh": "前面说「会」，后面说「打得不好」，意思转折，用 but。", "tag": "and-but" },
+    { "id": "s1-u6-l4-e6", "day": "B", "type": "choice", "prompt": "I'm from China, ___ I live in Chengdu.", "options": ["and", "but"], "answer": 0, "explainZh": "成都就在中国，后半句是补充，不是转折，用 and。", "tag": "and-but" },
+    { "id": "s1-u6-l4-e7", "day": "B", "type": "cloze", "sentence": "I can read English, ___ I can't write it very well.", "answers": ["but"], "hintZh": "前后意思相反。", "explainZh": "「能看懂」和「写不好」意思相反，用 but。", "tag": "and-but" },
+    { "id": "s1-u6-l4-e8", "day": "B", "type": "builder", "zh": "我会打羽毛球，但是我不会游泳。", "words": ["I", "can", "play", "badminton,", "but", "I", "can't", "swim."], "extra": ["and", "cans"], "explainZh": "两个完整的句子用 but 连起来，but 前面加逗号。can 后面用动词原形。", "tag": "and-but" },
+    { "id": "s1-u6-l4-e9", "day": "B", "type": "listenPick", "itemId": "lx_write", "optionIds": ["lx_write", "lx_read", "lx_learn", "lx_run"], "explainZh": "write /raɪt/ 开头的 w 不发音，听起来和 right 一样。", "tag": "listening" },
+    { "id": "s1-u6-l4-e10", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "library", "right": "图书馆" },
+      { "left": "school", "right": "学校" },
+      { "left": "run", "right": "跑步" },
+      { "left": "healthy", "right": "健康的" },
+      { "left": "ping-pong", "right": "乒乓球" }
+    ], "explainZh": "ping-pong 在美国也常叫 table tennis。", "tag": "vocab" },
+    { "id": "s1-u6-l4-e11", "day": "B", "type": "choice", "prompt": "哪一句是对的？", "options": ["Although I like tea, but I don't like coffee.", "I like tea, and but I don't like coffee.", "I like tea, but I don't like coffee."], "answer": 2, "explainZh": "中文说「虽然……但是……」，英语只用一个 but 就够了，不和 although 或 and 一起用。", "tag": "and-but" },
+
+    { "id": "s1-u6-l4-e12", "day": "C", "type": "dictation", "text": "Tell me about yourself.", "hintZh": "四个词，请对方介绍自己。", "explainZh": "yourself 是一个词，中间没有空格。", "tag": "dictation" },
+    { "id": "s1-u6-l4-e13", "day": "C", "type": "dictation", "text": "I play badminton, but I can't swim.", "hintZh": "七个词，中间有一个 but。", "explainZh": "but 读得很轻，前面有逗号。can't 有撇号。", "tag": "dictation" },
+    { "id": "s1-u6-l4-e14", "day": "C", "type": "cloze", "sentence": "Ben is a doctor, ___ he works at a big hospital.", "answers": ["and"], "options": ["and", "but"], "explainZh": "医生在医院工作，后半句是补充，没有转折，用 and。", "tag": "and-but" },
+    { "id": "s1-u6-l4-e15", "day": "C", "type": "choice", "prompt": "读物里，哪一句是对的？", "options": ["Ben can speak Chinese a little.", "Ben can write Chinese.", "Ben lives in Canada."], "answer": 0, "explainZh": "读物里说：I can speak Chinese a little, but I can't write it. 他来自加拿大，但现在住在成都。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Hi, I'm Ben",
+    "titleZh": "我是 Ben",
+    "sentences": [
+      { "en": "Hi, my name is Ben.", "zh": "你好，我叫 Ben。" },
+      { "en": "I'm from Canada, but I live in Chengdu now.", "zh": "我来自加拿大，但现在住在成都。" },
+      { "en": "I'm a doctor, and I work at a big hospital.", "zh": "我是医生，在一家大医院工作。" },
+      { "en": "I get up early, and I run in the park.", "zh": "我起得很早，在公园里跑步。" },
+      { "en": "On Saturday, I go to the gym.", "zh": "周六我去健身房。" },
+      { "en": "I can play ping-pong, but I can't play it very well.", "zh": "我会打乒乓球，但是打得不太好。" },
+      { "en": "I like Chinese food, and I can cook a little.", "zh": "我喜欢中国菜，也会做一点饭。" },
+      { "en": "I learn Chinese at a school near my home.", "zh": "我在家附近的一所学校学中文。" },
+      { "en": "I can speak Chinese a little, but I can't write it.", "zh": "我会说一点中文，但是不会写。" },
+      { "en": "In my free time, I read books in the library.", "zh": "有空的时候，我在图书馆看书。" },
+      { "en": "I'm healthy, and I'm happy in Chengdu.", "zh": "我身体健康，在成都过得很开心。" },
+      { "en": "Nice to meet you.", "zh": "很高兴认识你。" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 5–8 句话介绍你自己：名字、国家和城市、工作、家人、爱好，再说一件你会做和一件你不会做的事。至少用一次 and 和一次 but。",
+    "templates": ["My name is ___.", "I'm from ___, and I live in ___.", "I'm a / an ___.", "I have ___.", "In my free time, I ___.", "I can ___, but I can't ___."],
+    "checklistZh": [
+      "写够 5–8 句，每句句首大写，I 永远大写",
+      "职业前有 a / an；he / she 后面的动词加 -s",
+      "can / can't 后面是动词原形",
+      "至少用一次 and、一次 but，连两句话时前面加逗号"
+    ],
+    "anchors": {
+      "fail": { "en": "my name is Lin. I from China, I live in Chengdu. I am teacher. I can swimming but I no can dance.", "noteZh": "my 要大写；I from China 少了 am；两句话之间要用 and 连起来，不能只用逗号；teacher 前少了 a；can 后面用动词原形 swim；「不会」是 can't，不是 no can。" },
+      "pass": { "en": "My name is Lin. I'm from China, and I live in Chengdu. I'm a teacher. I have a sister. In my free time, I read books.", "noteZh": "达标：5 句话，大小写和 a / an 都对，用了 and。可以再加一句带 but 的话，比如 I can swim, but I can't dance." },
+      "good": { "en": "Hi, my name is Lin. I'm from China, and I live in Chengdu. I'm a nurse, and I work at a big hospital. I have a brother, but I don't have a sister. In my free time, I run in the park and play badminton. I can swim, but I can't dance. I'm still learning English.", "noteZh": "优秀：7 句话，内容覆盖名字、城市、工作、家人和爱好；and 和 but 用得准确，逗号位置对；can't 和 don't 都用对了。" }
+    }
+  }
+}

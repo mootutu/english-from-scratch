@@ -1,0 +1,33 @@
+{
+  "id": "g_have_has",
+  "stage": 1,
+  "titleZh": "have / has：我有…… 她有……",
+  "titleEn": "have and has",
+  "explainZh": [
+    "说「某人有某物」用 have 或 has：I have a cat. 主语是 he / she / it，或者一个人的名字时，用 has：She has two brothers. Mia has a rabbit.",
+    "I / you / we / they 和复数的人（my parents, Ben and Mia）用 have：My parents have a dog. has 是 have 跟 he / she / it 搭配时的形式，第四单元会学到更多这样的变化。",
+    "have / has 本身就是动词，前面不再加 be 动词：不说 I am have a cat. 说自己的宠物时，英语常用 he / she 代替 it：I have a cat. She's cute."
+  ],
+  "table": {
+    "head": ["主语", "用", "例子"],
+    "rows": [
+      ["I / you / we / they", "have", "I have a dog."],
+      ["he / she / it", "has", "She has a cat."],
+      ["一个人的名字", "has", "Ben has a camera."],
+      ["两个人或更多", "have", "My parents have a turtle."]
+    ]
+  },
+  "examples": [
+    { "en": "I have a cat.", "zh": "我有一只猫。" },
+    { "en": "She has two brothers.", "zh": "她有两个兄弟。" },
+    { "en": "We have a small apartment.", "zh": "我们有一套小公寓。" },
+    { "en": "Ben has a camera.", "zh": "Ben 有一台相机。" },
+    { "en": "My parents have a dog.", "zh": "我爸妈养了一只狗。" }
+  ],
+  "pitfallZh": "中文的「有」不分人称，所以很多人会说 She have a cat. 主语是 he / she / it 或一个人名时，一定要用 has：She has a cat. 还要分清两种「有」：「某人拥有」用 have / has（I have a desk.），「某个地方有」用 There is / are（There's a desk in my room.），不说 There have a desk.",
+  "quick": [
+    { "type": "choice", "prompt": "Mia ___ two rabbits.", "options": ["have", "has", "is"], "answer": 1, "explainZh": "Mia 是一个人，相当于 she，用 has。" },
+    { "type": "choice", "prompt": "My parents ___ a dog.", "options": ["has", "have", "is"], "answer": 1, "explainZh": "my parents 是两个人，相当于 they，用 have。" },
+    { "type": "choice", "prompt": "「我有一只猫。」哪一句是对的？", "options": ["I have a cat.", "I has a cat.", "I am have a cat."], "answer": 0, "explainZh": "I 用 have，前面不加 am。" }
+  ]
+}

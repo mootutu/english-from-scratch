@@ -1,19 +1,25 @@
 // Builds the ordered daily plan shown on #/ (docs/ROADMAP.md, 每日学习流程):
 // ① 复习 → ② 新课 → ③ 听辨, plus an optional 语块 step once a few lessons are done.
 // The ② slot follows the learner through the course:
-//   S0 phonics lessons → the S0 gate (test_s0) → S1 lessons, one day (A/B/C) at a time.
+//   S0 phonics lessons → the S0 gate (test_s0) → S1 lessons, one day (A/B/C) at a time
+//   → the S1 gate (test_s1) once all 24 lessons are done → "S2 is being made".
+// In S1 an optional 读物 step follows when a graded reader is open and not read yet.
 // Pure function of (state, now) so the home page can render it from useStore().
-import { FACES, chunks, lessons, s1Lessons, testsById } from '../content'
+import { FACES, chunks, lessons, s1Lessons, s1Readers, testsById } from '../content'
 
 const S0_CHUNK_IDS = new Set(chunks.map((c) => c.id))
 import { testStatus } from './gates'
 import { nextS1Day, nextS1Lesson, s1Unlocked } from './learning'
+import { nextReader, readerStatus } from './readers'
 import { dueCards, SECONDS_PER_REVIEW } from './srs'
 import { todayKey } from './storage'
 
 export const S0_GATE_ID = 'test_s0'
-/** Planned S1 lessons (docs/ROADMAP.md); only the pilot ones exist as content so far. */
+export const S1_GATE_ID = 'test_s1'
+/** Planned S1 lessons (docs/ROADMAP.md). The S1 gate opens once all of them exist and are done. */
 export const S1_PLANNED_LESSONS = 24
+
+const READER_MINUTES = 5
 
 const LESSON_MINUTES = 15
 const S1_DAY_MINUTES = 20
@@ -51,14 +57,38 @@ export function phonicsAllDone(progress) {
   return lessons.every((l) => progress.lessons[l.id]?.status === 'done')
 }
 
+/** Every planned S1 lesson exists as content and is done (the S1 gate is open). */
+export function s1AllDone(progress) {
+  return (
+    s1Lessons.length >= S1_PLANNED_LESSONS && s1Lessons.every((l) => progress.lessons[l.id]?.status === 'done')
+  )
+}
+
+/** S1 gate passed, or the learner chose to go on without passing. */
+export function s1GateCleared(progress, now = new Date()) {
+  if (!testsById[S1_GATE_ID]) return false
+  const st = testStatus(S1_GATE_ID, progress, now)
+  return st.passed || st.softUnlocked
+}
+
+/**
+ * S1 is finished: every lesson done and the gate passed or soft-unlocked. The gate can be taken
+ * (and passed, or soft-unlocked) before the lessons are done; that alone doesn't finish S1.
+ */
+export function s1Finished(progress, now = new Date()) {
+  return s1AllDone(progress) && s1GateCleared(progress, now)
+}
+
 /**
  * Where the "课程" tab / button should go right now:
- * phonics while S1 is locked, else the next S1 lesson, else the S1 part of the map.
+ * phonics while S1 is locked, else the next S1 lesson, else the S1 gate, else the S1 part of the map.
  */
 export function courseTarget(progress) {
   if (!s1Unlocked(progress)) return '/phonics'
   const next = nextS1Lesson(progress)
-  return next ? `/lesson/${next.id}` : '/map#s1'
+  if (next) return `/lesson/${next.id}`
+  if (s1AllDone(progress) && testsById[S1_GATE_ID] && !s1GateCleared(progress)) return `/test/${S1_GATE_ID}`
+  return '/map#s1'
 }
 
 /**
@@ -159,8 +189,17 @@ export function buildTodayPlan(state, now = new Date(), canSpeak = null) {
   //    phonics lesson → S0 gate → S1 lesson day.
   const throttled = reviewMinutes > (state.settings.dailyGoalMin || 45) * 0.5
   const inS1 = s1Unlocked(progress)
-  if (inS1) steps.push(s1LessonStep(state, now, throttled))
-  else if (phonicsAllDone(progress) && !phonicsDoneToday(progress, now)) steps.push(gateStep(progress, now))
+  if (inS1) {
+    // S1 lesson days → the S1 gate once every lesson is done (not on the day the last one was finished)
+    // → "S2 is being made" once the gate is passed or soft-unlocked.
+    const s1Done = s1AllDone(progress) && testsById[S1_GATE_ID]
+    if (s1Finished(progress, now)) steps.push(s2Step(progress, now))
+    else if (s1Done && !s1LessonDoneToday(state, now)) steps.push(gateStep(S1_GATE_ID, progress, now))
+    else steps.push(s1LessonStep(state, now, throttled))
+    // Optional reader: one that is open (its lesson done) and not read yet; never blocks the lesson.
+    const reader = readerStep(progress, now)
+    if (reader) steps.push(reader)
+  } else if (phonicsAllDone(progress) && !phonicsDoneToday(progress, now)) steps.push(gateStep(S0_GATE_ID, progress, now))
   else steps.push(phonicsStep(progress, now, throttled))
 
   // ③ Minimal pairs: done only after a real /pairs session today (Pairs logs pairsRounds when
@@ -238,40 +277,114 @@ function phonicsStep(progress, now, throttled) {
   return step
 }
 
-/** All phonics done, S1 still locked: take (or wait to retake) the S0 gate. */
-function gateStep(progress, now) {
-  const test = testsById[S0_GATE_ID]
-  const st = testStatus(S0_GATE_ID, progress, now)
+/** Texts that differ between the S0 and the S1 gate step. */
+const GATE_TEXT = {
+  [S0_GATE_ID]: {
+    title: 'S0 关卡',
+    minutes: 15,
+    first: (m) => `12 课拼读都学完了。测字母音、拼读、对立词和问候语，约 ${m} 分钟`,
+    soft: '也可以选择先进入 S1，同时继续复习薄弱的音',
+    takenToday: '错得多的词已经放进复习',
+    waiting: '这几天先做复习和听辨，把错得多的音练熟',
+  },
+  [S1_GATE_ID]: {
+    title: 'S1 关卡',
+    minutes: 25,
+    first: (m) => `${S1_PLANNED_LESSONS} 课都学完了。测词汇、语法、听力、阅读和写作，约 ${m} 分钟`,
+    soft: '也可以选择先往下走，同时继续复习薄弱的语法',
+    takenToday: '错的词和语块已经放进复习',
+    waiting: '这几天先做复习，把关卡结果里提到的语法卡再看一遍',
+  },
+}
+
+/** Take (or wait to retake) a stage gate: S0 when all phonics is done, S1 when all S1 lessons are. */
+function gateStep(testId, progress, now) {
+  const test = testsById[testId]
+  const text = GATE_TEXT[testId]
+  const st = testStatus(testId, progress, now)
   const step = {
     id: 'gate',
-    title: 'S0 关卡',
+    title: text.title,
     detail: '',
-    to: `/test/${S0_GATE_ID}`,
+    to: `/test/${testId}`,
     done: false,
-    minutes: test?.minutes || 15,
+    minutes: test?.minutes || text.minutes,
   }
   const takenToday = isToday(st.lastAt, now)
   if (!st.attempts) {
-    step.detail = `12 课拼读都学完了。测字母音、拼读、对立词和问候语，约 ${step.minutes} 分钟`
+    step.detail = text.first(step.minutes)
   } else if (st.canSoftUnlock) {
     step.detail = st.canRetestAt
-      ? `${formatShortDate(st.canRetestAt)} 起可以重测；也可以选择先进入 S1，同时继续复习薄弱的音`
-      : '可以再测一次，也可以选择先进入 S1，同时继续复习薄弱的音'
+      ? `${formatShortDate(st.canRetestAt)} 起可以重测；${text.soft}`
+      : `可以再测一次，${text.soft}`
   } else if (st.canRetestAt) {
     const when = formatShortDate(st.canRetestAt)
     step.minutes = 0
     if (takenToday) {
       step.done = true
-      step.detail = `今天参加了关卡，${when} 起可以重测。错得多的词已经放进复习`
+      step.detail = `今天参加了关卡，${when} 起可以重测。${text.takenToday}`
     } else {
       step.blocked = true
       step.reason = '等待重测'
-      step.detail = `${when} 起可以重测。这几天先做复习和听辨，把错得多的音练熟`
+      step.detail = `${when} 起可以重测。${text.waiting}`
     }
   } else {
     step.detail = '可以重测了。题目会重新抽，不和上次重复'
   }
   return step
+}
+
+/** S1 gate passed (or soft-unlocked): nothing new to learn until S2 ships. */
+function s2Step(progress, now) {
+  const st = testStatus(S1_GATE_ID, progress, now)
+  const head = st.passed
+    ? isToday(st.passedAt, now)
+      ? '今天通过了 S1 关卡。'
+      : 'S1 关卡已通过。'
+    : '你选择了先往下走，S1 关卡随时可以再测。'
+  return {
+    id: 'lesson',
+    title: 'S2 正在制作',
+    detail: `${head}S2「日常生活与讲过去」正在制作，这段时间每天做复习，重读学过的读物`,
+    to: '/map#later',
+    done: true,
+    minutes: 0,
+  }
+}
+
+/** Was a day of any S1 lesson finished today? (The gate waits until the next day, like S0.) */
+function s1LessonDoneToday(state, now) {
+  return s1Lessons.some((lesson) => s1DayDoneToday(lesson, state, now))
+}
+
+/** Optional 读物 step: the first open reader not read yet, or the one read today. */
+function readerStep(progress, now) {
+  const open = nextReader(progress)
+  if (open) {
+    const lesson = s1Lessons.find((l) => l.id === open.afterLessonId)
+    return {
+      id: 'reader',
+      title: '读物',
+      detail: `「${open.titleEn}」${open.titleZh ? `· ${open.titleZh}` : ''}${lesson ? `，第 ${lesson.order} 课之后的短文` : ''}`,
+      to: `/reader/${open.id}`,
+      done: false,
+      minutes: READER_MINUTES,
+      optional: true,
+    }
+  }
+  const readToday = s1Readers.find(
+    (r) => readerStatus(r.id, progress) === 'done' && isToday(progress.readers?.[r.id]?.doneAt, now),
+  )
+  if (!readToday) return null
+  return {
+    id: 'reader',
+    title: '读物',
+    detail: `今天读了「${readToday.titleEn}」`,
+    to: `/reader/${readToday.id}`,
+    done: true,
+    minutes: 0,
+    optional: true,
+  }
 }
 
 /** S1: the next day (A/B/C) of the next S1 lesson, or "done for today". */
@@ -294,10 +407,11 @@ function s1LessonStep(state, now, throttled) {
     step.done = true
     step.title = '今天已学完'
     const what = `第 ${finished.lesson.order} 课 · ${finished.day} 日「${finished.lesson.titleZh}」`
-    step.detail =
-      next && day
-        ? `今天学完了${what}。第 ${next.order} 课 · ${day} 日可以明天再学`
-        : `今天学完了${what}`
+    if (next && day) step.detail = `今天学完了${what}。第 ${next.order} 课 · ${day} 日可以明天再学`
+    else if (s1AllDone(progress) && testsById[S1_GATE_ID]) {
+      step.detail = `今天学完了最后一课：${what}。明天可以参加 S1 关卡`
+      step.to = `/test/${S1_GATE_ID}`
+    } else step.detail = `今天学完了${what}`
   } else if (!next || !day) {
     step.done = true
     step.detail =

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { itemById } from '../../content'
-import { seededShuffle } from '../../lib/compare'
+import { meaningZh, seededShuffle } from '../../lib/compare'
 import Choice from './Choice'
 import Cloze from './Cloze'
 import Dictation from './Dictation'
@@ -9,7 +9,10 @@ import Matching from './Matching'
 import SentenceBuilder from './SentenceBuilder'
 import './exercises.css'
 
-/** listenPick: hear an S1 word / chunk, pick its Chinese meaning (options shuffled per exercise). */
+/**
+ * listenPick: hear an S1 word / chunk, pick its Chinese meaning (options shuffled per exercise).
+ * A word's notes with English in them (洗（三单 washes）) are left out of its label: they would name the word.
+ */
 function LessonListenPick({ exercise, onResult, onSkip }) {
   const [answered, setAnswered] = useState(false)
   const target = itemById(exercise.itemId || '').item
@@ -18,7 +21,13 @@ function LessonListenPick({ exercise, onResult, onSkip }) {
       seededShuffle(exercise.optionIds || [], exercise.id)
         .map((id) => ({ id, item: itemById(id).item }))
         .filter((o) => o.item)
-        .map(({ id, item }) => ({ id, label: item.zh, sub: item.en, audio: item.audio, say: item.say || item.en })),
+        .map(({ id, item }) => ({
+          id,
+          label: id.startsWith('lx_') ? meaningZh(item.zh) : item.zh,
+          sub: item.en,
+          audio: item.audio,
+          say: item.say || item.en,
+        })),
     [exercise.optionIds, exercise.id],
   )
   if (!target || options.length < 2) return <Unsupported onSkip={onSkip} />
@@ -41,6 +50,20 @@ function LessonListenPick({ exercise, onResult, onSkip }) {
 
 function ExplainAfter({ text }) {
   return <p className="ex__hint ex-render__explain">{text}</p>
+}
+
+/** For exercise types whose component has no explainZh slot (matching, dictation): show it after the result. */
+function WithExplain({ text, onResult, render }) {
+  const [answered, setAnswered] = useState(false)
+  return (
+    <>
+      {render((...args) => {
+        setAnswered(true)
+        onResult(...args)
+      })}
+      {answered && text && <ExplainAfter text={text} />}
+    </>
+  )
 }
 
 function Unsupported({ onSkip }) {
@@ -102,9 +125,21 @@ export default function ExerciseRenderer({ exercise, onResult, onSkip }) {
         />
       )
     case 'matching':
-      return <Matching promptZh={ex.promptZh} pairs={ex.pairs || []} onResult={report} />
+      return (
+        <WithExplain
+          text={ex.explainZh}
+          onResult={report}
+          render={(onRes) => <Matching promptZh={ex.promptZh} pairs={ex.pairs || []} onResult={onRes} />}
+        />
+      )
     case 'dictation':
-      return <Dictation text={ex.text} say={ex.say} audio={ex.audio} hintZh={ex.hintZh} onResult={report} />
+      return (
+        <WithExplain
+          text={ex.explainZh}
+          onResult={report}
+          render={(onRes) => <Dictation text={ex.text} say={ex.say} audio={ex.audio} hintZh={ex.hintZh} onResult={onRes} />}
+        />
+      )
     case 'listenPick':
       return <LessonListenPick exercise={ex} onResult={report} onSkip={onSkip} />
     default:

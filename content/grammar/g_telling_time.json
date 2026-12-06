@@ -1,0 +1,33 @@
+{
+  "id": "g_telling_time",
+  "stage": 1,
+  "titleZh": "说时间：It's seven forty-five.",
+  "titleEn": "Telling the time",
+  "explainZh": [
+    "问时间说 What time is it? 回答用 It's + 时间。这里的 it 不是「它」，只是说时间用的主语，不能省略。",
+    "整点说「数字 + o'clock」：7:00 → seven o'clock。几点几分最简单的说法是先说点、再说分，直接读两个数字：7:45 → seven forty-five，6:30 → six thirty。",
+    "1–9 分钟在前面加 oh：9:05 → nine oh five。要分清早上还是晚上，在后面加 in the morning / in the afternoon / in the evening，或者 at night。"
+  ],
+  "table": {
+    "head": ["写法", "读法"],
+    "rows": [
+      ["7:00", "seven o'clock"],
+      ["7:05", "seven oh five"],
+      ["7:15", "seven fifteen"],
+      ["7:30", "seven thirty"],
+      ["7:45", "seven forty-five"]
+    ]
+  },
+  "examples": [
+    { "en": "What time is it? It's 8:00.", "say": "What time is it? It's eight o'clock.", "zh": "现在几点？八点。" },
+    { "en": "It's 10:30.", "say": "It's ten thirty.", "zh": "十点半。" },
+    { "en": "It's 6:05 in the morning.", "say": "It's six oh five in the morning.", "zh": "早上六点零五分。" },
+    { "en": "It's 9:45 at night.", "say": "It's nine forty-five at night.", "zh": "晚上九点四十五。" }
+  ],
+  "pitfallZh": "中文说「七点四十五分」，有「点」也有「分」；英语没有对应的词，直接读两个数字：seven forty-five，不说 seven point forty-five，也不说 seven hour forty-five minute。o'clock 只用在整点：seven o'clock，不说 seven forty-five o'clock。中文「现在七点」可以没有主语，英语一定要说 It's seven. 你也可能听到 half past seven（七点半），先能听懂就好。",
+  "quick": [
+    { "type": "choice", "prompt": "3:00 怎么说？", "options": ["It's three o'clock.", "It's three hour.", "It's three clock."], "answer": 0, "explainZh": "整点说 It's + 数字 + o'clock。" },
+    { "type": "choice", "prompt": "8:15 怎么说？", "options": ["eight fifteen", "eight fifty", "fifteen eight"], "answer": 0, "explainZh": "先说点，再说分。15 是 fifteen，50 才是 fifty。" },
+    { "type": "choice", "prompt": "4:05 怎么说？", "options": ["four oh five", "four o'clock five", "five four"], "answer": 0, "explainZh": "1–9 分钟前面加 oh：four oh five。" }
+  ]
+}

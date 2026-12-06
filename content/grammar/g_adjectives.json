@@ -1,0 +1,33 @@
+{
+  "id": "g_adjectives",
+  "stage": 1,
+  "titleZh": "形容词：a red dress, It's too big.",
+  "titleEn": "Adjectives",
+  "explainZh": [
+    "形容词（颜色、大小、新旧等）放在名词前面：a red dress, a big bag, two white shirts。中间不加「的」，也不能放到名词后面（不说 a dress red）。",
+    "形容词也可以放在 be 后面：The dress is red. My shoes are black. 这时 be 不能省：不说 It too big，要说 It's too big.",
+    "形容词没有单复数变化：two blue shirts，不说 two blues shirts。a / an 看紧挨着的那个词：a green jacket, an old T-shirt。too + 形容词表示「太……（不合适）」：It's too big."
+  ],
+  "table": {
+    "head": ["用法", "例子", "中文"],
+    "rows": [
+      ["a / an + 形容词 + 名词", "a red dress, an old jacket", "一条红色连衣裙，一件旧夹克"],
+      ["复数：形容词不变", "two white shirts", "两件白衬衫"],
+      ["be + 形容词", "The shoes are blue.", "这双鞋是蓝色的。"],
+      ["too + 形容词", "It's too big.", "太大了。"]
+    ]
+  },
+  "examples": [
+    { "en": "I like this red dress.", "zh": "我喜欢这条红色连衣裙。" },
+    { "en": "Ben has a green jacket.", "zh": "Ben 有一件绿色夹克。" },
+    { "en": "My shoes are white.", "zh": "我的鞋是白色的。" },
+    { "en": "It's an old T-shirt.", "zh": "这是一件旧 T 恤。" },
+    { "en": "It's too big. Do you have it in small?", "zh": "太大了。这件有小号的吗？" }
+  ],
+  "pitfallZh": "中文说「红色的裙子」「这件衣服太大了」，英语里没有「的」，也不需要量词：a red dress。中文形容词前常常不用「是」（「衣服太大」），英语一定要有 be：It's too big. 还要注意，中文「太好了」是夸奖，英语 too 有「过头、不合适」的意思：It's too big. 是在说不合身；夸衣服好看说 It's really nice. 另外 clothes 和 shoes 总是复数：My clothes are new.",
+  "quick": [
+    { "type": "choice", "prompt": "「一件蓝色衬衫」用英语说：", "options": ["a blue shirt", "a shirt blue", "a blues shirt"], "answer": 0, "explainZh": "形容词放在名词前面，而且不加 -s。" },
+    { "type": "choice", "prompt": "My shoes ___ black.", "options": ["is", "are", "am"], "answer": 1, "explainZh": "shoes 是复数，用 are。" },
+    { "type": "choice", "prompt": "「太小了。」哪一句是对的？", "options": ["It too small.", "It's too small.", "It's small too."], "answer": 1, "explainZh": "be 不能省，too 放在形容词前面：It's too small. 放在句末的 too 是「也」。" }
+  ]
+}

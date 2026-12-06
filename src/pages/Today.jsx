@@ -15,7 +15,10 @@ import {
   isFirstVisit,
   learningStats,
   nextStep,
+  s1AllDone,
+  s1Finished,
   S0_GATE_ID,
+  S1_GATE_ID,
   S1_PLANNED_LESSONS,
 } from '../lib/today'
 import { streak, unreadableKeys, useStore } from '../lib/storage'
@@ -95,12 +98,12 @@ function Stat({ value, unit, label }) {
 }
 
 /** One line per stage for the compact map card. */
-function gateText(progress) {
-  if (!testsById[S0_GATE_ID]) return ''
-  const st = testStatus(S0_GATE_ID, progress)
+function gateText(progress, testId = S0_GATE_ID) {
+  if (!testsById[testId]) return ''
+  const st = testStatus(testId, progress)
   if (st.passed) return '关卡已通过'
-  if (st.softUnlocked) return '已选择先进入 S1'
-  if (!st.attempts) return '关卡未参加'
+  if (st.softUnlocked) return testId === S0_GATE_ID ? '已选择先进入 S1' : '已选择先往下走'
+  if (!st.attempts) return testId === S0_GATE_ID ? '关卡未参加' : '可以参加关卡'
   if (st.canRetestAt) return `${formatShortDate(st.canRetestAt)} 起可重测`
   return '关卡可以重测'
 }
@@ -108,6 +111,8 @@ function gateText(progress) {
 function MapSummary({ stats, progress }) {
   const s0Pct = stats.lessonsTotal ? Math.round((stats.lessonsDone / stats.lessonsTotal) * 100) : 0
   const s1Pct = Math.round((stats.s1Done / S1_PLANNED_LESSONS) * 100)
+  const s1Gate = stats.s1Unlocked && s1AllDone(progress) ? gateText(progress, S1_GATE_ID) : ''
+  const s2Making = stats.s1Unlocked && s1Finished(progress)
   return (
     <Link to="/map" className="card today-mapcard">
       <span className="today-mapcard__row">
@@ -131,7 +136,9 @@ function MapSummary({ stats, progress }) {
         <span className="today-mapcard__stage mono">S1 · A1.1</span>
         <span className="today-mapcard__name">我和我的身边</span>
         <span className="today-mapcard__meta">
-          {stats.s1Unlocked ? `已完成 ${stats.s1Done} / ${S1_PLANNED_LESSONS} 课` : '通过 S0 关卡后打开'}
+          {stats.s1Unlocked
+            ? `已完成 ${stats.s1Done} / ${S1_PLANNED_LESSONS} 课${s1Gate ? ` · ${s1Gate}` : ''}`
+            : '通过 S0 关卡后打开'}
         </span>
         {stats.s1Unlocked && (
           <span
@@ -147,7 +154,7 @@ function MapSummary({ stats, progress }) {
         )}
       </span>
       <span className="today-mapcard__foot">
-        <span>S2–S5 · A1.2 → B1，学完一段开一段</span>
+        <span>{s2Making ? 'S2 · A1.2 正在制作，做好后会在地图上打开' : 'S2–S5 · A1.2 → B1，学完一段开一段'}</span>
         <span className="today-mapcard__go">
           看完整地图
           <span className="arrow-btn" aria-hidden="true">

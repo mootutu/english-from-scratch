@@ -1,0 +1,34 @@
+{
+  "id": "g_can_requests",
+  "stage": 1,
+  "titleZh": "Can I have …? 礼貌地要东西",
+  "titleEn": "Requests with Can I have",
+  "explainZh": [
+    "在咖啡店、商店或朋友家想要什么东西，最常用 Can I have + 东西？字面是「我可以拥有……吗」，实际意思就是「请给我……」：Can I have a coffee?",
+    "语序固定：Can 放在句首，后面是 I，再接 have 原形。不说 Can I has …?，也不说 Can I to have …? 句尾加 please（前面加逗号），听起来更客气。",
+    "东西前面要有 a / an 或 some：a tea, a bottle of water, some water。点饮料时 a coffee 就是「一杯咖啡」。对方答应时常说 Sure. / OK. / Here you are.，不说 Yes, you can."
+  ],
+  "table": {
+    "head": ["你想要", "怎么说"],
+    "rows": [
+      ["一杯饮料", "Can I have a tea, please?"],
+      ["一瓶 / 一杯（cup）", "Can I have a bottle of water / a cup of tea?"],
+      ["一些（水、牛奶等）", "Can I have some water, please?"],
+      ["说大小", "Can I have a large coffee, please?"],
+      ["对方的回答", "Sure. / OK. / Here you are."]
+    ]
+  },
+  "examples": [
+    { "en": "Can I have a coffee, please?", "zh": "可以给我一杯咖啡吗？" },
+    { "en": "Can I have a medium tea, please?", "zh": "可以给我一杯中杯茶吗？" },
+    { "en": "Can I have a bottle of water?", "zh": "可以给我一瓶水吗？" },
+    { "en": "Can I have some milk, please? — Sure. Here you are.", "zh": "可以给我一些牛奶吗？——好的，给你。" },
+    { "en": "Can I have a sandwich and two cookies, please?", "zh": "可以给我一个三明治和两块饼干吗？" }
+  ],
+  "pitfallZh": "中文说「给我一杯咖啡」「我要一杯咖啡」很自然，直译成 Give me a coffee. 或 I want a coffee. 在英语里听起来像命令，有点不客气。换成 Can I have a coffee, please? 就礼貌得多。另外，can 后面的动词永远用原形，不管主语是谁：Can I have…? Can she have…?（不说 Can I has / Can she has）。",
+  "quick": [
+    { "type": "choice", "prompt": "___ I have a tea, please?", "options": ["Can", "Am", "Do"], "answer": 0, "explainZh": "礼貌地要东西：Can I have …? can 放在句首。" },
+    { "type": "choice", "prompt": "你想要一杯咖啡，哪一句最礼貌？", "options": ["Give me a coffee.", "Can I have a coffee, please?", "Coffee."], "answer": 1, "explainZh": "Give me … 听起来像命令。Can I have …, please? 最礼貌。" },
+    { "type": "choice", "prompt": "顾客说 Can I have some water? 店员答应，最自然的回答是：", "options": ["Sure. Here you are.", "Yes, you can have.", "No, I can't."], "answer": 0, "explainZh": "答应别人的请求说 Sure. / OK.，递东西时说 Here you are." }
+  ]
+}

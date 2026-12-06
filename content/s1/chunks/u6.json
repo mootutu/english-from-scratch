@@ -1,0 +1,25 @@
+[
+  { "id": "ch_can_you_swim", "scene": "ability", "en": "Can you swim?", "zh": "你会游泳吗？", "say": null, "noteZh": "把 swim 换成别的动词，就能问别人会不会做别的事：Can you drive? Can you dance?", "audio": "chunks/can_you_swim.mp3", "lessonId": "s1-u6-l1" },
+  { "id": "ch_yes_i_can", "scene": "ability", "en": "Yes, I can.", "zh": "会。（回答 Can you…?）", "say": null, "noteZh": "简短回答里的 can 要读完整、读重：/kæn/。", "audio": "chunks/yes_i_can.mp3", "lessonId": "s1-u6-l1" },
+  { "id": "ch_no_i_cant", "scene": "ability", "en": "No, I can't.", "zh": "不会。（回答 Can you…?）", "say": null, "noteZh": "can't 读重音，美式读 /kænt/，词尾的 t 常常很轻，听的时候要注意元音更长、更重。", "audio": "chunks/no_i_cant.mp3", "lessonId": "s1-u6-l1" },
+  { "id": "ch_just_a_little", "scene": "ability", "en": "Just a little.", "zh": "只会一点点。", "say": null, "noteZh": "回答 Can you…? 时，会一点但不太会，就这样说。", "audio": "chunks/just_a_little.mp3", "lessonId": "s1-u6-l1" },
+  { "id": "ch_not_very_well", "scene": "ability", "en": "Not very well.", "zh": "不太好。（做得不太好）", "say": null, "noteZh": "说自己某件事做得不太好，比直接说 No 更委婉。", "audio": "chunks/not_very_well.mp3", "lessonId": "s1-u6-l1" },
+
+  { "id": "ch_whats_wrong", "scene": "health", "en": "What's wrong?", "zh": "你怎么了？", "say": null, "noteZh": "看到别人不舒服或不开心时问。语气要关心，不是「哪里错了」的意思。", "audio": "chunks/whats_wrong.mp3", "lessonId": "s1-u6-l2" },
+  { "id": "ch_i_dont_feel_well", "scene": "health", "en": "I don't feel well.", "zh": "我不太舒服。", "say": null, "noteZh": null, "audio": "chunks/i_dont_feel_well.mp3", "lessonId": "s1-u6-l2" },
+  { "id": "ch_i_have_a_headache", "scene": "health", "en": "I have a headache.", "zh": "我头疼。", "say": null, "noteZh": "英语说「有一个头疼」：have a headache，不说 My head is pain。", "audio": "chunks/i_have_a_headache.mp3", "lessonId": "s1-u6-l2" },
+  { "id": "ch_take_it_easy", "scene": "health", "en": "Take it easy.", "zh": "别太累了，放松点。", "say": null, "noteZh": "劝别人休息、别着急时说。朋友之间道别时也常用。", "audio": "chunks/take_it_easy.mp3", "lessonId": "s1-u6-l2" },
+  { "id": "ch_feel_better_soon", "scene": "health", "en": "Feel better soon.", "zh": "早日康复。", "say": null, "noteZh": "对生病的人说，口语里很自然，比 Get well soon. 更随意。", "audio": "chunks/feel_better_soon.mp3", "lessonId": "s1-u6-l2" },
+
+  { "id": "ch_is_there_a_bank_near_here", "scene": "direction", "en": "Is there a bank near here?", "zh": "这附近有银行吗？", "say": null, "noteZh": "把 bank 换成别的地方就能问路：Is there a drugstore near here? 前面先说 Excuse me.", "audio": "chunks/is_there_a_bank_near_here.mp3", "lessonId": "s1-u6-l3" },
+  { "id": "ch_how_do_i_get_there", "scene": "direction", "en": "How do I get there?", "zh": "我怎么去那里？", "say": null, "noteZh": null, "audio": "chunks/how_do_i_get_there.mp3", "lessonId": "s1-u6-l3" },
+  { "id": "ch_go_straight", "scene": "direction", "en": "Go straight.", "zh": "一直往前走。", "say": null, "noteZh": "指路时最常用的一句，后面常接 and turn left / right。", "audio": "chunks/go_straight.mp3", "lessonId": "s1-u6-l3" },
+  { "id": "ch_its_on_your_left", "scene": "direction", "en": "It's on your left.", "zh": "在你的左手边。", "say": null, "noteZh": "右手边是 on your right。", "audio": "chunks/its_on_your_left.mp3", "lessonId": "s1-u6-l3" },
+  { "id": "ch_its_not_far", "scene": "direction", "en": "It's not far.", "zh": "不远。", "say": null, "noteZh": null, "audio": "chunks/its_not_far.mp3", "lessonId": "s1-u6-l3" },
+
+  { "id": "ch_tell_me_about_yourself", "scene": "intro", "en": "Tell me about yourself.", "zh": "跟我说说你自己吧。", "say": null, "noteZh": "认识新朋友、面试时常听到。可以按「名字 → 国家和城市 → 工作 → 家人 → 爱好」的顺序回答。", "audio": "chunks/tell_me_about_yourself.mp3", "lessonId": "s1-u6-l4" },
+  { "id": "ch_i_live_in_chengdu", "scene": "intro", "en": "I live in Chengdu.", "zh": "我住在成都。", "say": null, "noteZh": "城市前面用 in。把 Chengdu 换成你住的城市。", "audio": "chunks/i_live_in_chengdu.mp3", "lessonId": "s1-u6-l4" },
+  { "id": "ch_in_my_free_time", "scene": "intro", "en": "In my free time,", "zh": "我有空的时候，", "say": null, "noteZh": "用来开始讲爱好：In my free time, I play badminton.", "audio": "chunks/in_my_free_time.mp3", "lessonId": "s1-u6-l4" },
+  { "id": "ch_your_english_is_really_good", "scene": "intro", "en": "Your English is really good.", "zh": "你的英语真好。", "say": null, "noteZh": null, "audio": "chunks/your_english_is_really_good.mp3", "lessonId": "s1-u6-l4" },
+  { "id": "ch_im_still_learning", "scene": "intro", "en": "I'm still learning.", "zh": "我还在学。", "say": null, "noteZh": "被夸的时候，英语习惯先说 Thanks，再谦虚地补一句。不必说「哪里哪里」。", "audio": "chunks/im_still_learning.mp3", "lessonId": "s1-u6-l4" }
+]

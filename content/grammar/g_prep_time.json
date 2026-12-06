@@ -1,0 +1,33 @@
+{
+  "id": "g_prep_time",
+  "stage": 1,
+  "titleZh": "时间介词：at / on / in",
+  "titleEn": "at, on, in for time",
+  "explainZh": [
+    "at 用在具体的钟点前：at six, at 7:30。「夜里」也用 at：at night。",
+    "on 用在星期几和具体的某一天前：on Monday, on Friday evening, on my birthday。",
+    "in 用在月份、年份和一天中的时段前：in May, in the morning, in the evening。today、tomorrow、this week 前面什么介词都不加。"
+  ],
+  "table": {
+    "head": ["介词", "用在", "例子"],
+    "rows": [
+      ["at", "钟点；night", "at six, at seven thirty, at night"],
+      ["on", "星期几、某一天", "on Monday, on Sunday morning"],
+      ["in", "月份、年份、早上 / 下午 / 晚上", "in May, in the morning"],
+      ["（不加）", "today, tomorrow, this week", "See you tomorrow."]
+    ]
+  },
+  "examples": [
+    { "en": "See you on Friday.", "zh": "星期五见。" },
+    { "en": "My birthday is in May.", "zh": "我的生日在五月。" },
+    { "en": "Let's meet at six in the evening.", "zh": "我们晚上六点见吧。" },
+    { "en": "I'm at work at nine in the morning.", "zh": "我早上九点在公司。" },
+    { "en": "See you tomorrow.", "zh": "明天见。" }
+  ],
+  "pitfallZh": "中文一个「在」字管所有时间（在星期一、在五月、在六点），而且常常省略；英语要按时间的「大小」选介词：钟点用 at，某一天用 on，比一天长的月份、年份用 in。有两处特别容易错：「明天见」是 See you tomorrow.，不说 See you on tomorrow.；「晚上」说 in the evening，「夜里」却说 at night。",
+  "quick": [
+    { "type": "choice", "prompt": "My birthday is ___ June.", "options": ["at", "on", "in"], "answer": 2, "explainZh": "月份前用 in：in June。" },
+    { "type": "choice", "prompt": "See you ___ Sunday.", "options": ["at", "on", "in"], "answer": 1, "explainZh": "星期几前用 on：on Sunday。" },
+    { "type": "choice", "prompt": "Let's meet ___ seven.", "options": ["at", "on", "in"], "answer": 0, "explainZh": "钟点前用 at：at seven。" }
+  ]
+}

@@ -19,6 +19,7 @@ import MapPage from './pages/Map'
 import Test from './pages/Test'
 import SightWords from './pages/SightWords'
 import Me from './pages/Me'
+import Readers from './pages/Readers'
 
 function NotFound() {
   return (
@@ -56,6 +57,8 @@ export default function App() {
         <Route path="test/:id" element={<Test />} />
         <Route path="sight-words" element={<SightWords />} />
         <Route path="me" element={<Me />} />
+        <Route path="reader" element={<Readers />} />
+        <Route path="reader/:id" element={<Readers />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

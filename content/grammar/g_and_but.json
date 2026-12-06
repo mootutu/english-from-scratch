@@ -1,0 +1,32 @@
+{
+  "id": "g_and_but",
+  "stage": 1,
+  "titleZh": "and 和 but：把两句话连起来",
+  "titleEn": "and, but",
+  "explainZh": [
+    "and 表示「而且、还有」，用来补充意思差不多的内容：I'm from China, and I live in Chengdu. 它不只连名词（tea and coffee），也能把两个完整的句子连起来。",
+    "but 表示「但是」，前后意思相反，或者后半句出人意料：I can swim, but I can't dance. 一句话里有一个 but 就够了。",
+    "and / but 连两个完整的句子时，前面一般加逗号：I can read English, but I can't write it. 只连两个词时不加逗号：basketball and badminton."
+  ],
+  "table": {
+    "head": ["连词", "意思", "例子"],
+    "rows": [
+      ["and", "而且；还有（补充）", "I'm a doctor, and I work at a hospital."],
+      ["but", "但是（转折）", "I like tea, but I don't like coffee."],
+      ["连两个词", "不加逗号", "basketball and badminton"]
+    ]
+  },
+  "examples": [
+    { "en": "I'm from Canada, but I live in Chengdu.", "zh": "我来自加拿大，但是住在成都。" },
+    { "en": "I play basketball and badminton.", "zh": "我打篮球和羽毛球。" },
+    { "en": "She can play the guitar, and she can sing.", "zh": "她会弹吉他，还会唱歌。" },
+    { "en": "I can read English, but I can't write it very well.", "zh": "我能看懂英语，但是写得不太好。" },
+    { "en": "He's tired, but he can't go home.", "zh": "他很累，可是还不能回家。" }
+  ],
+  "pitfallZh": "中文常说「虽然……但是……」，所以很多人会写 Although I can swim, but I can't dance. 英语里 although（虽然）和 but 只能用一个，最简单的是只用 but：I can swim, but I can't dance. 另外，中文的「和」只连名词（我和你），不连两句话；英语的 and 可以：I'm a nurse, and my sister is a teacher.",
+  "quick": [
+    { "type": "choice", "prompt": "I like tea, ___ I don't like coffee.", "options": ["and", "but"], "answer": 1, "explainZh": "前面喜欢、后面不喜欢，意思相反，用 but。" },
+    { "type": "choice", "prompt": "I'm a doctor, ___ I work at a hospital.", "options": ["and", "but"], "answer": 0, "explainZh": "后半句是补充，没有转折，用 and。" },
+    { "type": "choice", "prompt": "哪一句是对的？", "options": ["Although I can swim, but I can't dance.", "I can swim, but I can't dance.", "I can swim, and but I can't dance."], "answer": 1, "explainZh": "一句话里只用一个 but，不和 although 或 and 一起用。" }
+  ]
+}

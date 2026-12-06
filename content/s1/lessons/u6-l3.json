@@ -1,0 +1,109 @@
+{
+  "id": "s1-u6-l3",
+  "stage": 1,
+  "unit": 6,
+  "order": 23,
+  "titleZh": "问路",
+  "titleEn": "Is there a bank near here?",
+  "canDo": [
+    "我能用 Is there a … near here? 问附近有没有某个地方，并听懂 Yes, there is. / No, there isn't.",
+    "我能听懂并说出简单的方向：Go straight. Turn left. It's on your right."
+  ],
+  "dialogue": {
+    "titleZh": "在街上问路",
+    "lines": [
+      { "speaker": "A", "name": "Mia", "en": "Excuse me. Is there a bank near here?", "zh": "打扰一下，这附近有银行吗？", "say": null },
+      { "speaker": "B", "name": "Tom", "en": "A bank? Yes, there is. It's on Green Street.", "zh": "银行？有的，在 Green Street 上。", "say": null },
+      { "speaker": "A", "name": "Mia", "en": "How do I get there?", "zh": "我怎么过去？", "say": null },
+      { "speaker": "B", "name": "Tom", "en": "Go straight and turn left on Green Street. It's on your left, next to the supermarket.", "zh": "一直往前走，到 Green Street 左转。银行在你的左手边，在超市旁边。", "say": null },
+      { "speaker": "A", "name": "Mia", "en": "Is it far?", "zh": "远吗？", "say": null },
+      { "speaker": "B", "name": "Tom", "en": "No, it's not far. Just five minutes.", "zh": "不远，就五分钟。", "say": null },
+      { "speaker": "A", "name": "Mia", "en": "Thanks. And is there a drugstore near here, too?", "zh": "谢谢。那这附近有药店吗？", "say": null },
+      { "speaker": "B", "name": "Tom", "en": "No, there isn't. There's one near the station.", "zh": "这附近没有。车站附近有一家。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_is_there_a_bank_near_here", "ch_how_do_i_get_there", "lx_near", "lx_bank", "lx_street", "lx_supermarket", "lx_drugstore", "lx_station"],
+    "B": ["ch_go_straight", "ch_its_on_your_left", "ch_its_not_far", "lx_turn", "lx_left", "lx_right", "lx_hospital", "lx_park"]
+  },
+  "grammarCardId": "g_there_be_questions",
+  "pron": {
+    "titleZh": "Is there …? 用升调",
+    "pointsZh": [
+      "Is there …? 是一般疑问句，句末语调往上扬：Is there a bank near here? ↗ 回答 Yes, there is. 和 No, there isn't. 用降调 ↘。",
+      "Is there 连在一起读：is 的 /z/ 直接滑到 there 的 /ð/ 上，中间不停顿，听起来像 iz-there。there 的 th 舌尖要放在上下牙之间，不读成 z。",
+      "问路的句子里，地点名词和方向词读得最重：Is there a BANK near here? Turn LEFT. Go STRAIGHT."
+    ],
+    "examples": [
+      { "en": "Is there a bank near here?", "ipa": "/ɪz ðer ə bæŋk nɪr hɪr/" },
+      { "en": "Yes, there is.", "ipa": "/jes ðer ɪz/" },
+      { "en": "No, there isn't.", "ipa": "/noʊ ðer ˈɪzənt/" },
+      { "en": "Are there any parks?", "ipa": "/ɑːr ðer ˈeni pɑːrks/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s1-u6-l3-e1", "day": "A", "type": "listenPick", "itemId": "ch_is_there_a_bank_near_here", "optionIds": ["ch_is_there_a_bank_near_here", "ch_where_is_the_restroom", "ch_where_are_you_from", "ch_how_do_you_spell_that"], "tag": "listening" },
+    { "id": "s1-u6-l3-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "bank", "right": "银行" },
+      { "left": "supermarket", "right": "超市" },
+      { "left": "drugstore", "right": "药店" },
+      { "left": "station", "right": "车站" },
+      { "left": "street", "right": "街道" }
+    ], "tag": "vocab" },
+    { "id": "s1-u6-l3-e3", "day": "A", "type": "choice", "prompt": "对方告诉你附近有银行，你想问「我怎么过去？」，你说：", "options": ["How do I get there?", "Where are you from?", "What time is it?"], "answer": 0, "explainZh": "How do I get there? 是问路线的固定说法，there 指「那个地方」。", "tag": "chunk" },
+    { "id": "s1-u6-l3-e4", "day": "A", "type": "builder", "zh": "这附近有超市吗？", "words": ["Is", "there", "a", "supermarket", "near", "here?"], "extra": ["have", "are"], "explainZh": "问「有没有」用 Is there，「这附近」near here 放在句末。", "tag": "there-be" },
+
+    { "id": "s1-u6-l3-e5", "day": "B", "type": "choice", "prompt": "___ there a bank near here?", "options": ["Is", "Are", "Have"], "answer": 0, "explainZh": "a bank 是一个，用 Is there。问「有没有」不用 have。", "tag": "there-be" },
+    { "id": "s1-u6-l3-e6", "day": "B", "type": "cloze", "sentence": "Is there a park near here? — Yes, there ___.", "answers": ["is"], "options": ["is", "are", "has"], "explainZh": "用 Is there 问，就用 Yes, there is. 回答。简短回答里不能缩写成 there's。", "tag": "there-be" },
+    { "id": "s1-u6-l3-e7", "day": "B", "type": "cloze", "sentence": "Is there a hospital near here? — No, there ___.", "answers": ["isn't", "is not"], "hintZh": "is 的否定形式。", "explainZh": "否定的简短回答：No, there isn't.（= No, there is not.）", "tag": "there-be" },
+    { "id": "s1-u6-l3-e8", "day": "B", "type": "choice", "prompt": "「这附近有药店吗？」哪一句是对的？", "options": ["Have a drugstore near here?", "Is there a drugstore near here?", "Is have a drugstore near here?"], "answer": 1, "explainZh": "中文的「有」在这里不能说成 have。问某地有没有某物，用 Is there …?", "tag": "there-be" },
+    { "id": "s1-u6-l3-e9", "day": "B", "type": "choice", "prompt": "___ there any parks near here?", "options": ["Is", "Are", "Do"], "answer": 1, "explainZh": "parks 是复数，用 Are there。any 常用在这种问句里。", "tag": "there-be" },
+    { "id": "s1-u6-l3-e10", "day": "B", "type": "builder", "zh": "一直往前走，然后左转。", "words": ["Go", "straight", "and", "turn", "left."], "extra": ["right", "goes"], "explainZh": "指路用祈使句：Go straight and turn left. 左是 left，右是 right。", "tag": "imperative" },
+    { "id": "s1-u6-l3-e11", "day": "B", "type": "listenPick", "itemId": "lx_right", "optionIds": ["lx_right", "lx_left", "lx_turn", "lx_near"], "explainZh": "right /raɪt/ 开头是 r，嘴唇先撅起来；left /left/ 开头是 l，舌尖抵住上牙后面。", "tag": "listening" },
+    { "id": "s1-u6-l3-e12", "day": "B", "type": "matching", "promptZh": "把指路的句子和中文配成对。", "pairs": [
+      { "left": "Go straight.", "right": "一直往前走。" },
+      { "left": "Turn left.", "right": "左转。" },
+      { "left": "Turn right.", "right": "右转。" },
+      { "left": "It's on your left.", "right": "在你的左手边。" },
+      { "left": "It's not far.", "right": "不远。" }
+    ], "explainZh": "turn left 是「往左拐」，on your left 是「在你左边」。", "tag": "chunk" },
+
+    { "id": "s1-u6-l3-e13", "day": "C", "type": "dictation", "text": "Is there a bank near here?", "hintZh": "六个词，问附近有没有银行。", "explainZh": "Is 放在 there 前面，句末是问号。", "tag": "dictation" },
+    { "id": "s1-u6-l3-e14", "day": "C", "type": "dictation", "text": "Go straight and turn right.", "hintZh": "五个词，一句指路的话。", "explainZh": "straight 的拼写要注意 aigh，right 也有不发音的 gh。", "tag": "dictation" },
+    { "id": "s1-u6-l3-e15", "day": "C", "type": "cloze", "sentence": "___ there any supermarkets near the station?", "answers": ["Are"], "hintZh": "supermarkets 是复数。句首大写。", "explainZh": "复数名词用 Are there …?", "tag": "there-be" },
+    { "id": "s1-u6-l3-e16", "day": "C", "type": "choice", "prompt": "读物里，医院在哪里？", "options": ["在车站附近", "在 Green Street 上", "在超市旁边"], "answer": 0, "explainZh": "读物里说 Green Street 上没有医院：The hospital is near the station.", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Green Street",
+    "titleZh": "Green Street 这条街",
+    "sentences": [
+      { "en": "This is Green Street.", "zh": "这是 Green Street。" },
+      { "en": "There is a big supermarket on Green Street.", "zh": "Green Street 上有一家大超市。" },
+      { "en": "There is a bank next to the supermarket.", "zh": "超市旁边有一家银行。" },
+      { "en": "Is there a drugstore? Yes, there is.", "zh": "有药店吗？有。" },
+      { "en": "It's behind the bank.", "zh": "它在银行后面。" },
+      { "en": "There are two coffee shops, too.", "zh": "还有两家咖啡店。" },
+      { "en": "Is there a hospital on Green Street?", "zh": "Green Street 上有医院吗？" },
+      { "en": "No, there isn't.", "zh": "没有。" },
+      { "en": "The hospital is near the station.", "zh": "医院在车站附近。" },
+      { "en": "From the station, go straight and turn left.", "zh": "从车站出来，一直往前走，然后左转。" },
+      { "en": "The hospital is on your right.", "zh": "医院就在你的右手边。" },
+      { "en": "There is a small park next to the hospital.", "zh": "医院旁边有一个小公园。" }
+    ]
+  },
+  "output": {
+    "promptZh": "一位外国朋友来你家附近玩。写 4–5 句话告诉他：附近有什么地方，怎么走到其中一个地方。",
+    "templates": ["There's a ___ near here.", "Is there a ___? Yes, there is. / No, there isn't.", "Go straight and turn left / right.", "It's on your left / right.", "It's next to the ___."],
+    "checklistZh": [
+      "问「有没有」用 Is there / Are there，不用 have",
+      "简短回答：Yes, there is. / No, there isn't.",
+      "指路用动词原形开头：Go straight. Turn left.",
+      "句首大写，问句用问号"
+    ],
+    "anchors": {
+      "fail": { "en": "Have a bank near here? Yes, there's. You go straight, left turn.", "noteZh": "问「有没有」要说 Is there a bank near here?；肯定的简短回答不能缩写，要写 Yes, there is.；指路不加 you，「左转」是 turn left，不是 left turn。" },
+      "pass": { "en": "There's a bank near here. Go straight and turn left. It's on your right.", "noteZh": "达标：There's 和指路的祈使句都用对了。可以再加一个 Is there …? 的问答，或者说说旁边有什么。" },
+      "good": { "en": "There's a supermarket near my home, and there's a bank next to it. Is there a drugstore? Yes, there is. Go straight and turn right on Green Street. It's on your left. It's not far.", "noteZh": "优秀：有陈述、有问答、有路线，next to it 和 on your left 让位置很清楚，最后用 It's not far. 收尾很自然。" }
+    }
+  }
+}

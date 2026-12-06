@@ -1,9 +1,56 @@
 {
-  "_note": "Wikimedia Commons sources for recordings. Run `npm run fetch:audio` to download MP3 transcodes into public/audio and regenerate audio-manifest.json, audio-credits.json and docs/audio-credits.md. Words default to File:En-us-<word>.ogg. Use \"authors\" to override an author when Commons metadata lacks one.",
+  "_note": "Wikimedia Commons sources for recordings. Run `npm run fetch:audio` to download MP3 transcodes into public/audio and regenerate audio-manifest.json, audio-credits.json and docs/audio-credits.md. Words (phonics words, pairs, sight words and single-word S1 lexicon entries) default to File:En-us-<word>.ogg; \"wordOverrides\" picks another US recording when there is no En-us file or it is faulty. \"ttsOnly\" lists words with no trustworthy US recording (they stay on TTS, with the reason shown in docs/audio-credits.md). \"speakers\" notes the accent of Lingua Libre speakers. Use \"authors\" to override an author when Commons metadata lacks one.",
   "wordOverrides": {
     "fan": "File:LL-Q1860 (eng)-Grendelkhan-fan.wav",
     "black": "File:LL-Q1860 (eng)-Grendelkhan-black.wav",
-    "fool": "File:LL-Q1860 (eng)-Grendelkhan-fool.wav"
+    "fool": "File:LL-Q1860 (eng)-Grendelkhan-fool.wav",
+    "the": "File:En-us-the-unstressed.ogg",
+    "a": "File:En-us-a-unstressed.ogg",
+    "do": "File:En-us-do-verb.ogg",
+    "does": "File:En-us-does-todo.ogg",
+    "to": "File:LL-Q1860 (eng)-Grendelkhan-to.wav",
+    "come": "File:LL-Q1860 (eng)-Grendelkhan-come.wav",
+    "look": "File:LL-Q1860 (eng)-Grendelkhan-look.wav",
+    "American": "File:LL-Q1860 (eng)-Grendelkhan-American.wav",
+    "evening": "File:En-us-evening (noun).ogg",
+    "live": "File:En-us-live-verb.ogg",
+    "minute": "File:En-us-minute-noun.ogg",
+    "cheap": "File:LL-Q1860 (eng)-Grendelkhan-cheap.wav",
+    "food": "File:LL-Q1860 (eng)-Grendelkhan-food.wav",
+    "glasses": "File:LL-Q1860 (eng)-Grendelkhan-glasses.wav",
+    "gym": "File:LL-Q1860 (eng)-Grendelkhan-gym.wav",
+    "piano": "File:LL-Q1860 (eng)-Grendelkhan-piano.wav",
+    "school": "File:LL-Q1860 (eng)-Grendelkhan-school.wav",
+    "wallet": "File:LL-Q1860 (eng)-Grendelkhan-wallet.wav",
+    "T-shirt": "File:LL-Q1860 (eng)-Persent101-T-shirt.wav",
+    "cookie": "File:LL-Q1860 (eng)-Simplificationalizer-cookie.wav",
+    "supermarket": "File:LL-Q1860 (eng)-Simplificationalizer-supermarket.wav",
+    "shelf": "File:LL-Q1860 (eng)-Naomi Persephone Amethyst (NaomiAmethyst)-shelf.wav",
+    "soccer": "File:LL-Q1860 (eng)-StalJosA-Soccer.wav"
+  },
+  "_overrideNotes": {
+    "the": "En-us-the.ogg does not exist; the unstressed /ðə/ matches the sight-word IPA.",
+    "a": "En-us-a.ogg is the letter name (Category: U.S. English pronunciation of letters); the unstressed /ə/ matches the sight-word IPA.",
+    "do": "En-us-do.ogg does not exist; En-us-do-verb.ogg is the verb (not the music note).",
+    "does": "En-us-does.ogg does not exist; En-us-does-todo.ogg is the verb /dʌz/ (En-us-does-deer.ogg is the plural of doe).",
+    "come": "En-us-come.ogg is described as faulty (initial /t/ instead of /k/).",
+    "evening": "En-us-evening.ogg does not exist; En-us-evening (noun).ogg is the noun /ˈiːvnɪŋ/ (not the participle of \"to even\").",
+    "live": "En-us-live.ogg does not exist; S1 teaches the verb /lɪv/ (En-us-live-adj.ogg is /laɪv/).",
+    "minute": "En-us-minute.ogg does not exist; S1 teaches the noun /ˈmɪnɪt/ (En-us-minute-adjective.ogg is /maɪˈnuːt/).",
+    "to, look, American, cheap, food, glasses, gym, piano, school, wallet, T-shirt, cookie, supermarket, shelf, soccer": "No En-us file on Commons; a Lingua Libre recording by a US speaker (see \"speakers\")."
+  },
+  "ttsOnly": {
+    "Canadian": "Commons 只有加拿大口音的录音（En-ca-Canadian.oga，En-us-Canadian.ogg 只是跳转到它），没有美式录音。",
+    "drugstore": "Commons 上只有英式录音（En-uk-drugstore.ogg），没有美式录音。",
+    "hobby": "Commons 上只有英国口音的 Lingua Libre 录音，没有美式录音。",
+    "notebook": "Commons 上只有英格兰南部口音的 Lingua Libre 录音（Vealhurl），没有美式录音。"
+  },
+  "speakers": {
+    "Grendelkhan": "美国 Connecticut 口音（据 Wiktionary 对其录音的口音标注）",
+    "Persent101": "美国口音（据 Wiktionary 对其录音的口音标注）",
+    "Simplificationalizer": "美国 New Jersey 口音（据 Wiktionary 对其录音的口音标注）",
+    "Naomi Persephone Amethyst (NaomiAmethyst)": "美国通用口音（General American，据 Wiktionary 对其录音的口音标注）",
+    "StalJosA": "美国通用口音（General American，据 Wiktionary 对其录音的口音标注）"
   },
   "phonemes": {
     "ph_schwa": "File:Mid-central vowel.ogg",
@@ -12,7 +59,20 @@
     "ph_ng": "File:Velar nasal.ogg"
   },
   "authors": {
-    "File:Palatal approximant.ogg": "Peter Isotalo (User:Karmosin)"
+    "File:Palatal approximant.ogg": "Peter Isotalo (User:Karmosin)",
+    "File:En-us-I.ogg": "Muke Tever (User:Muke)",
+    "File:En-us-city.ogg": "Muke Tever (User:Muke)",
+    "File:En-us-this.ogg": "Muke Tever (User:Muke)",
+    "File:En-us-chin.ogg": "Muke Tever (User:Muke)",
+    "File:En-us-hit.ogg": "Muke Tever (User:Muke)",
+    "File:En-us-long.ogg": "Muke Tever (User:Muke)",
+    "File:En-us-pin.ogg": "Muke Tever (User:Muke)",
+    "File:En-us-thin.ogg": "Muke Tever (User:Muke)",
+    "File:En-us-thing.ogg": "Muke Tever (User:Muke)",
+    "File:En-us-Chinese.ogg": "Muke Tever (User:Muke)",
+    "File:En-us-English.ogg": "Muke Tever (User:Muke)",
+    "File:En-us-eye.ogg": "Muke Tever (User:Muke)",
+    "File:En-us-evening (noun).ogg": "Muke Tever (User:Muke)"
   },
   "isolatedSounds": {
     "_note": "Isolated phonics sounds (one sound per file) used for phonemes and letter sounds. Files are copied unmodified.",

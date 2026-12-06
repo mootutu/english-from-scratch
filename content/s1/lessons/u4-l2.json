@@ -1,0 +1,114 @@
+{
+  "id": "s1-u4-l2",
+  "stage": 1,
+  "unit": 4,
+  "order": 14,
+  "titleZh": "她的一天",
+  "titleEn": "Her day",
+  "canDo": [
+    "我能用 he / she 说别人每天做什么，动词记得加 -s。",
+    "我能读出 works, goes, watches 里 -s / -es 的三种读音。"
+  ],
+  "dialogue": {
+    "titleZh": "Mia 今天怎么没来",
+    "lines": [
+      { "speaker": "A", "name": "Lee", "en": "Where's Mia today? Is she OK?", "zh": "Mia 今天去哪儿了？她还好吗？", "say": "Where's Mia today? Is she okay?" },
+      { "speaker": "B", "name": "Anna", "en": "Yes, she's at home. She works at night now.", "zh": "她挺好，在家呢。她现在晚上工作。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "At night? What does she do?", "zh": "晚上？她晚上做什么？", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "She paints. She paints from ten at night to four in the morning.", "zh": "画画。她从晚上十点一直画到凌晨四点。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Four in the morning? That's late.", "zh": "凌晨四点？那太晚了。", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "Yes. She goes to bed at four and gets up at twelve. After that, she has lunch and studies Chinese.", "zh": "是啊。她四点睡觉，十二点起床。之后吃午饭、学中文。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "She sleeps in the morning and studies in the afternoon? Good for her.", "zh": "上午睡觉，下午学习？她这样挺好的。", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "Ha! Well, at ten she paints again.", "zh": "哈！不过到了晚上十点，她又开始画了。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_is_she_ok", "ch_she_works_at_night", "ch_thats_late", "ch_after_that", "lx_at_home", "lx_paint", "lx_have_lunch", "lx_watch_tv"],
+    "B": ["ch_good_for_her", "lx_study", "lx_walk", "lx_take_the_bus", "lx_wash", "lx_clean", "lx_do_homework", "lx_wake_up"]
+  },
+  "grammarCardId": "g_third_person_s",
+  "pron": {
+    "titleZh": "-s / -es 的三种读音：/s/ /z/ /ɪz/",
+    "pointsZh": [
+      "动词原形以 /k/ /t/ /p/ 这类清辅音结尾，-s 读 /s/，像轻轻的「嘶」：works, gets up, sleeps, walks。",
+      "以元音或 /n/ /l/ /d/ 这类浊辅音结尾，-s 读 /z/，声带要振动，像蜜蜂的「嗡」：goes, cleans, studies。",
+      "以 /s/ /ʃ/ /tʃ/ 这类咝音结尾（拼写常是 s, sh, ch），加 -es 读 /ɪz/，多出一个音节：watches /ˈwɑːtʃɪz/, washes /ˈwɑːʃɪz/。不要把 -s 吞掉，也不要读成「斯」加一个元音。"
+    ],
+    "examples": [
+      { "en": "She works at night.", "ipa": "/ʃi ˈwɝːks ət ˈnaɪt/" },
+      { "en": "She goes to bed at four.", "ipa": "/ʃi ˈɡoʊz tə ˈbed ət ˈfɔːr/" },
+      { "en": "He cleans the kitchen and washes the dishes.", "ipa": "/hi ˈkliːnz ðə ˈkɪtʃən ən ˈwɑːʃɪz ðə ˈdɪʃɪz/" },
+      { "en": "She watches TV.", "say": "She watches T.V.", "ipa": "/ʃi ˈwɑːtʃɪz ˌtiːˈviː/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s1-u4-l2-e1", "day": "A", "type": "listenPick", "itemId": "ch_she_works_at_night", "optionIds": ["ch_she_works_at_night", "ch_thats_late", "ch_is_she_ok", "ch_im_late"], "tag": "listening" },
+    { "id": "s1-u4-l2-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "at home", "right": "在家" },
+      { "left": "paint", "right": "画画" },
+      { "left": "have lunch", "right": "吃午饭" },
+      { "left": "watch TV", "right": "看电视" }
+    ], "tag": "vocab" },
+    { "id": "s1-u4-l2-e3", "day": "A", "type": "choice", "prompt": "同事说他每天凌晨两点才睡觉。你说：", "options": ["That's late.", "That's early.", "Let's go."], "answer": 0, "explainZh": "凌晨两点睡觉太晚了：That's late. 和 That's early. 意思相反。", "tag": "chunk" },
+    { "id": "s1-u4-l2-e4", "day": "A", "type": "choice", "prompt": "Is she OK? 意思是：", "options": ["她还好吗？", "她在哪里？", "她是谁？"], "answer": 0, "explainZh": "OK 是「还好、没问题」。「她在哪里？」是 Where is she?，「她是谁？」是 Who is she?", "tag": "chunk" },
+    { "id": "s1-u4-l2-e5", "day": "A", "type": "builder", "zh": "她晚上工作。", "words": ["She", "works", "at", "night."], "extra": ["is", "in"], "alternatives": ["At night she works."], "explainZh": "「晚上、夜里」说 at night。she 后面的动词是 works，结尾有 -s。", "tag": "chunk" },
+
+    { "id": "s1-u4-l2-e6", "day": "B", "type": "choice", "prompt": "Mia ___ at night.", "options": ["paint", "paints", "is paint"], "answer": 1, "explainZh": "Mia 是一个人，相当于 she，动词加 -s：paints。动词前不加 is。", "tag": "third-person-s" },
+    { "id": "s1-u4-l2-e7", "day": "B", "type": "cloze", "sentence": "She ___ TV in the evening.", "answers": ["watches"], "hintZh": "用 watch 的正确形式。", "explainZh": "watch 以 ch 结尾，加 -es：watches，读 /ˈwɑːtʃɪz/。", "tag": "third-person-s" },
+    { "id": "s1-u4-l2-e8", "day": "B", "type": "cloze", "sentence": "Mia ___ Chinese in the afternoon.", "answers": ["studies"], "hintZh": "用 study 的正确形式。注意结尾的 y。", "explainZh": "study 是辅音字母 d 加 y 结尾，把 y 变成 i 再加 -es：studies。", "tag": "third-person-s" },
+    { "id": "s1-u4-l2-e9", "day": "B", "type": "builder", "zh": "他坐公交车去上班。", "words": ["He", "takes", "the", "bus", "to", "work."], "extra": ["take", "goes"], "explainZh": "「坐公交车」是 take the bus。he 后面用 takes。", "tag": "third-person-s" },
+    { "id": "s1-u4-l2-e10", "day": "B", "type": "listenPick", "itemId": "lx_wash", "optionIds": ["lx_wash", "lx_walk", "lx_wake_up", "lx_clean"], "explainZh": "wash /wɑːʃ/ 结尾是 sh 的音，嘴唇往前撅；walk /wɑːk/ 结尾是 /k/，l 不发音。", "tag": "listening" },
+    { "id": "s1-u4-l2-e11", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "wake up", "right": "醒来" },
+      { "left": "walk", "right": "走路；步行" },
+      { "left": "clean", "right": "打扫" },
+      { "left": "do homework", "right": "做作业" },
+      { "left": "wash", "right": "洗" }
+    ], "explainZh": "wake up 是「醒来」，get up 是「起床」：先醒，再起。", "tag": "vocab" },
+    { "id": "s1-u4-l2-e12", "day": "B", "type": "matching", "promptZh": "主语是 she 时，动词怎么变？把原形和变化后的形式配成对。", "pairs": [
+      { "left": "work", "right": "works" },
+      { "left": "watch", "right": "watches" },
+      { "left": "study", "right": "studies" },
+      { "left": "go", "right": "goes" },
+      { "left": "have", "right": "has" }
+    ], "explainZh": "大多数加 -s；ch、o 结尾加 -es；辅音 + y 变 ies；have 特殊，变成 has。", "tag": "third-person-s" },
+    { "id": "s1-u4-l2-e13", "day": "B", "type": "choice", "prompt": "Anna 告诉你：Mia 每天下午都学中文。你觉得这很好，你说：", "options": ["Good for her.", "Lucky you.", "That's late."], "answer": 0, "explainZh": "说的是 Mia（她），所以用 Good for her.（她这样挺好的。）Lucky you. 是对眼前的人说的。", "tag": "chunk" },
+
+    { "id": "s1-u4-l2-e14", "day": "C", "type": "dictation", "text": "She has lunch at home.", "hintZh": "五个词，说她在家吃午饭。", "explainZh": "she 后面用 has，不用 have。at home 是「在家」。", "tag": "dictation" },
+    { "id": "s1-u4-l2-e15", "day": "C", "type": "dictation", "text": "He takes the bus to work.", "hintZh": "六个词，说他怎么去上班。", "explainZh": "takes 结尾的 -s 读 /s/，听的时候注意别漏掉。", "tag": "dictation" },
+    { "id": "s1-u4-l2-e16", "day": "C", "type": "cloze", "sentence": "Sam ___ his homework at night.", "answers": ["does"], "hintZh": "用 do 的正确形式。", "explainZh": "do 也要变：he / she 后面用 does，读 /dʌz/。", "tag": "third-person-s" },
+    { "id": "s1-u4-l2-e17", "day": "C", "type": "choice", "prompt": "读物里，Mia 下午做什么？", "options": ["她学中文。", "她看电视。", "她画画。"], "answer": 0, "explainZh": "读物里说：In the afternoon, she studies Chinese. 她晚上看电视，夜里画画。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Mia's day",
+    "titleZh": "Mia 的一天",
+    "sentences": [
+      { "en": "Mia is an artist, and she works at night.", "zh": "Mia 是艺术家，她晚上工作。" },
+      { "en": "She paints from ten at night to four in the morning.", "zh": "她从晚上十点画到凌晨四点。" },
+      { "en": "Then she goes to bed.", "zh": "然后她去睡觉。" },
+      { "en": "She wakes up at twelve and takes a shower.", "zh": "她十二点醒来，洗个澡。" },
+      { "en": "After that, she has lunch at home.", "zh": "之后，她在家吃午饭。" },
+      { "en": "In the afternoon, she studies Chinese.", "zh": "下午她学中文。" },
+      { "en": "In the evening, she watches TV.", "zh": "傍晚她看电视。", "say": "In the evening, she watches T.V." },
+      { "en": "On Sunday, she takes the bus to see her brother, Sam.", "zh": "星期天，她坐公交车去看她弟弟 Sam。" },
+      { "en": "Sam is thirteen, and he is a student.", "zh": "Sam 十三岁，是个学生。" },
+      { "en": "Mia cooks, and Sam washes the dishes.", "zh": "Mia 做饭，Sam 洗碗。" },
+      { "en": "At ten, Mia paints again.", "zh": "到了十点，Mia 又开始画画。" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 4–5 句话，说说一位家人或朋友的一天：几点起床、几点上班、白天和晚上做什么、几点睡觉。",
+    "templates": ["My ___ gets up at ___.", "He / She goes to work at ___.", "After that, he / she ___.", "In the evening, he / she ___.", "He / She goes to bed at ___."],
+    "checklistZh": [
+      "he / she 和一个人后面，动词加 -s：gets up, works",
+      "watch, wash, go 加 -es；study 变 studies；have 变 has",
+      "男性用 he，女性用 she，前后一致",
+      "句首大写，句末用英文句号"
+    ],
+    "anchors": {
+      "fail": { "en": "My mother get up at six. She go to work at 7:30. In the evening, he watch TV.", "noteZh": "主语是 my mother / she，动词要加 -s：gets up, goes, watches；说妈妈要一直用 she，不能换成 he。" },
+      "pass": { "en": "My mother gets up at six. She goes to work at 7:30. She goes to bed at ten.", "noteZh": "达标：三单 -s 都加了，she 用得一致。可以再加一句她晚上做什么。" },
+      "good": { "en": "My mother is a nurse. She gets up at six and takes the bus to work. She has lunch at twelve. In the evening, she watches TV, and my father washes the dishes. She goes to bed at ten.", "noteZh": "优秀：takes、has、watches、washes 的变化全对，用 and 把动作连起来，还写了爸爸做什么。" }
+    }
+  }
+}

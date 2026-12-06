@@ -1,0 +1,34 @@
+{
+  "id": "g_prep_place",
+  "stage": 1,
+  "titleZh": "方位介词：in / on / under / next to / behind",
+  "titleEn": "Prepositions of place",
+  "explainZh": [
+    "中文说「在桌子上」，「上」放在后面；英语的方位词放在前面：on the table。顺序和中文正好相反。",
+    "in 在……里面，on 在……上面（贴着表面），under 在……下面，next to 在……旁边，behind 在……后面。",
+    "问东西在哪儿用 Where is …? / Where are …?，回答用 It's / They're + 介词 + 地点：It's on the table. They're in my bag. 地点前面通常要有 the 或 my，不能只说 on table。"
+  ],
+  "table": {
+    "head": ["介词", "意思", "例子"],
+    "rows": [
+      ["in", "在……里面", "in my bag"],
+      ["on", "在……上面", "on the table"],
+      ["under", "在……下面", "under the bed"],
+      ["next to", "在……旁边", "next to the lamp"],
+      ["behind", "在……后面", "behind the door"]
+    ]
+  },
+  "examples": [
+    { "en": "Your phone is on the table.", "zh": "你的手机在桌子上。" },
+    { "en": "My keys are in my bag.", "zh": "我的钥匙在我包里。" },
+    { "en": "The cat is under the bed.", "zh": "猫在床底下。" },
+    { "en": "The lamp is next to the sofa.", "zh": "台灯在沙发旁边。" },
+    { "en": "Where's my umbrella? — It's behind the door.", "zh": "我的伞在哪儿？——在门后面。" }
+  ],
+  "pitfallZh": "两个常见问题：一是按中文顺序说成 the table on，英语要把介词放在前面：on the table。二是漏掉 the：It's on table. 要说 on the table 或 on my table。另外，墙上的照片、书架上的书用 on（贴在表面上）：on the wall, on the shelf；抽屉里、包里的东西用 in：in the drawer, in my bag。",
+  "quick": [
+    { "type": "choice", "prompt": "「在床底下」怎么说？", "options": ["under the bed", "the bed under", "on the bed"], "answer": 0, "explainZh": "介词放在前面：under the bed。on the bed 是「在床上」。" },
+    { "type": "choice", "prompt": "我的钥匙在包里。My keys are ___ my bag.", "options": ["in", "on", "under"], "answer": 0, "explainZh": "在……里面用 in：in my bag。" },
+    { "type": "choice", "prompt": "哪一句是对的？", "options": ["It's on table.", "It's on the table.", "It's the table on."], "answer": 1, "explainZh": "介词在前，地点前面要有 the：on the table。" }
+  ]
+}
