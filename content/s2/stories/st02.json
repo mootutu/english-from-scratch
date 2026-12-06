@@ -1,0 +1,72 @@
+{
+  "id": "s2-st02",
+  "stage": 2,
+  "unit": 1,
+  "order": 2,
+  "afterLessonId": "s2-u1-l3",
+  "titleEn": "The new neighbor",
+  "titleZh": "新邻居",
+  "episode": 2,
+  "sentences": [
+    { "en": "Mei is in the hallway, and Tofu is still in the box.", "zh": "陈美站在楼道里，Tofu 还待在箱子里。", "say": null },
+    { "en": "\"Sorry, is this your cat?\" the man asks.", "zh": "「不好意思，这是你的猫吗？」那个男人问。", "say": null },
+    { "en": "\"Yes, he is. I'm so sorry!\" Mei says.", "zh": "「是的，是我的猫。真不好意思！」陈美说。", "say": null },
+    { "en": "\"No problem. I'm Sam, Sam Miller. I'm your new neighbor.\"", "zh": "「没关系。我叫 Sam，Sam Miller。我是你的新邻居。」", "say": null },
+    { "en": "Sam is American, and he is forty-five.", "zh": "Sam 是美国人，四十五岁。", "say": null },
+    { "en": "He is moving in today.", "zh": "他今天正在搬进来。", "say": null },
+    { "en": "In the US, Sam is a cook.", "zh": "在美国，Sam 是厨师。", "say": null },
+    { "en": "He usually works in a big restaurant, and he always wears a white uniform.", "zh": "他平时在一家大饭店工作，总是穿一身白色的制服。", "say": null },
+    { "en": "\"What are you doing here in Chengdu?\" Mei asks.", "zh": "「那你来成都做什么呢？」陈美问。", "say": null },
+    { "en": "\"This week I'm not cooking. I'm looking for a small shop.\"", "zh": "「这周我不做饭，我在找一间小店面。」", "say": null },
+    { "en": "\"It's for my new coffee shop.\"", "zh": "「我要用它开一家新的咖啡店。」", "say": null },
+    { "en": "Sam is learning Chinese, too. He studies online every evening.", "zh": "Sam 也在学中文，他每天晚上在网上学。", "say": null },
+    { "en": "\"Your English is really good,\" he says.", "zh": "「你的英语真不错。」他说。", "say": null },
+    { "en": "Mei laughs. \"Thanks, but I'm still learning.\"", "zh": "陈美笑了：「谢谢，不过我还在学呢。」", "say": null },
+    { "en": "\"Me, too! Let's talk again soon.\"", "zh": "「我也是！我们改天再聊。」", "say": null },
+    { "en": "Mei usually doesn't talk to new people.", "zh": "陈美平时不太和陌生人说话。", "say": null },
+    { "en": "But this morning, she is talking and laughing a lot.", "zh": "可是今天早上，她一直在说说笑笑。", "say": null }
+  ],
+  "glossary": [
+    { "en": "hallway", "zh": "楼道；走廊", "ipa": "/ˈhɑːlweɪ/", "noteZh": "第 1 集学过：公寓楼里各家门外的那条过道。" },
+    { "en": "neighbor", "zh": "邻居", "ipa": "/ˈneɪbər/", "noteZh": "gh 不发音，读 NEI-bor。这是美式拼法，英式写作 neighbour。" },
+    { "en": "move in", "zh": "搬进来（住）", "ipa": "/ˌmuːv ˈɪn/", "noteZh": "搬进新家。正在搬就说 He is moving in. move 去掉 e 再加 -ing。" },
+    { "en": "restaurant", "zh": "饭馆；餐厅", "ipa": "/ˈrestərɑːnt/", "noteZh": "S1 读物学过。重音在第一个音节：RES-ter-ahnt，中间的 ter 读得很轻。" }
+  ],
+  "questions": [
+    {
+      "id": "s2-st02-q1",
+      "prompt": "Who is the man in the hallway?",
+      "options": ["Mei's coworker", "Mei's new neighbor", "Mei's boss"],
+      "answer": 1,
+      "explainZh": "看这一句：\"I'm your new neighbor.\"。他叫 Sam Miller，是刚搬来的新邻居。"
+    },
+    {
+      "id": "s2-st02-q2",
+      "prompt": "What is Sam's job in the US?",
+      "options": ["He's a doctor.", "He's a teacher.", "He's a cook."],
+      "answer": 2,
+      "explainZh": "看这一句：\"In the US, Sam is a cook.\"。他平时在一家大饭店工作。"
+    },
+    {
+      "id": "s2-st02-q3",
+      "prompt": "What is Sam doing this week?",
+      "options": ["He is cooking in a restaurant.", "He is looking for a small shop.", "He is teaching Chinese."],
+      "answer": 1,
+      "explainZh": "看这一句：\"This week I'm not cooking. I'm looking for a small shop.\"。在饭店做饭是他平时的工作，这周不是。"
+    },
+    {
+      "id": "s2-st02-q4",
+      "prompt": "How does Sam study Chinese?",
+      "options": ["online, every evening", "in a school, every morning", "from books, on weekends"],
+      "answer": 0,
+      "explainZh": "看这一句：\"He studies online every evening.\"。online 是「在网上」。"
+    },
+    {
+      "id": "s2-st02-q5",
+      "prompt": "Does Mei usually talk a lot to new people?",
+      "options": ["Yes, she does.", "No, she doesn't."],
+      "answer": 1,
+      "explainZh": "看这一句：\"Mei usually doesn't talk to new people.\"。可今天早上不一样，她和 Sam 说说笑笑。"
+    }
+  ]
+}

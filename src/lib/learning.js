@@ -1,5 +1,5 @@
 // Shared learning actions so pages stay consistent.
-import { FACES, lessons, s1Lessons, wordsById } from '../content'
+import { FACES, lessons, s1Lessons, s2Lessons, wordsById } from '../content'
 import { enroll } from './srs'
 import { getState, logActivity, update } from './storage'
 
@@ -94,6 +94,33 @@ export function isS1LessonUnlocked(lessonId, progress = getState().progress) {
   return progress.lessons[s1Lessons[idx - 1].id]?.status === 'done'
 }
 
+/* ---------------------------------------------------------------- S2 (M3) */
+
+/** Can S2 be entered? Passed the S1 gate, or soft-unlocked after repeated attempts. */
+export function s2Unlocked(progress = getState().progress) {
+  const t = progress.tests?.test_s1
+  return Boolean(t?.passedAt || t?.softUnlocked)
+}
+
+/** S2 lessons open in order once S2 is unlocked. */
+export function isS2LessonUnlocked(lessonId, progress = getState().progress) {
+  if (!s2Unlocked(progress)) return false
+  const idx = s2Lessons.findIndex((l) => l.id === lessonId)
+  if (idx < 0) return false
+  if (idx === 0) return true
+  return progress.lessons[s2Lessons[idx - 1].id]?.status === 'done'
+}
+
+/** First S2 lesson not done yet. */
+export function nextS2Lesson(progress = getState().progress) {
+  return s2Lessons.find((l) => progress.lessons[l.id]?.status !== 'done') || null
+}
+
+/** Any standard lesson (S1 or S2): is it open? */
+export function isStageLessonUnlocked(lessonId, progress = getState().progress) {
+  return lessonId.startsWith('s2-') ? isS2LessonUnlocked(lessonId, progress) : isS1LessonUnlocked(lessonId, progress)
+}
+
 /** First S1 lesson not done yet. */
 export function nextS1Lesson(progress = getState().progress) {
   return s1Lessons.find((l) => progress.lessons[l.id]?.status !== 'done') || null
@@ -107,8 +134,8 @@ export function nextS1Day(lessonId, progress = getState().progress) {
   return ['A', 'B', 'C'].find((d) => !done.includes(d)) || null
 }
 
-const kindFor = (itemId) =>
-  itemId.startsWith('ch_') ? 'chunk' : itemId.startsWith('lx_') ? 'lex' : itemId.startsWith('sw_') ? 'sight' : null
+const KIND_BY_PREFIX = { ch_: 'chunk', lx_: 'lex', sw_: 'sight', iv_: 'irr', rw_: 'rw' }
+const kindFor = (itemId) => KIND_BY_PREFIX[itemId.slice(0, 3)] || null
 
 /**
  * Finish one day of an S1 lesson: enroll that day's new items (A/B) into SRS, record the day,
@@ -118,7 +145,7 @@ const kindFor = (itemId) =>
  * score null (nothing answered on this visit) keeps the earlier stars, or 1 star on a first finish.
  */
 export function completeS1Day(lessonId, day, { score = 1, minutes = 0 } = {}) {
-  const lesson = s1Lessons.find((l) => l.id === lessonId)
+  const lesson = [...s1Lessons, ...s2Lessons].find((l) => l.id === lessonId)
   if (!lesson) return
   const enrollDays = day === 'C' ? ['A', 'B', 'C'] : [day]
   let added = 0

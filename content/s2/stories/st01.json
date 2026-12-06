@@ -1,0 +1,71 @@
+{
+  "id": "s2-st01",
+  "stage": 2,
+  "unit": 1,
+  "order": 1,
+  "afterLessonId": "s2-u1-l2",
+  "titleEn": "Where is Tofu?",
+  "titleZh": "Tofu 去哪儿了？",
+  "episode": 1,
+  "sentences": [
+    { "en": "This is Mei Chen. She lives in Chengdu.", "zh": "这是陈美。她住在成都。", "say": null },
+    { "en": "She is thirty-four, and she is an accountant.", "zh": "她三十四岁，是一名会计。", "say": null },
+    { "en": "On weekdays, Mei is always busy.", "zh": "工作日的时候，陈美总是很忙。", "say": null },
+    { "en": "She gets up at seven and checks her phone on the bus.", "zh": "她七点起床，在公交车上看手机。", "say": null },
+    { "en": "She often works late, and she usually goes home at nine.", "zh": "她经常加班，通常九点才回家。", "say": null },
+    { "en": "She hardly ever exercises.", "zh": "她几乎从不锻炼。", "say": null },
+    { "en": "\"I don't have enough time,\" she says.", "zh": "「我没有足够的时间。」她说。", "say": null },
+    { "en": "Mei has a cat. His name is Tofu.", "zh": "陈美养了一只猫，它叫 Tofu。", "say": null },
+    { "en": "In the evening, Mei studies English, and Tofu usually sleeps on her notebook.", "zh": "晚上陈美学英语，Tofu 通常就睡在她的笔记本上。", "say": null },
+    { "en": "Now it's Saturday morning.", "zh": "现在是星期六早上。", "say": null },
+    { "en": "Mei isn't working today, but she isn't relaxing.", "zh": "陈美今天不用上班，可她一点也没闲着。", "say": null },
+    { "en": "She is looking for Tofu.", "zh": "她在找 Tofu。", "say": null },
+    { "en": "He isn't on the sofa. He isn't under the bed.", "zh": "它不在沙发上，也不在床底下。", "say": null },
+    { "en": "The hallway is very noisy this morning.", "zh": "今天早上楼道里特别吵。", "say": null },
+    { "en": "A man is carrying big boxes, and he is talking and laughing on the phone.", "zh": "一个男人正搬着几个大箱子，一边打电话一边说说笑笑。", "say": null },
+    { "en": "Mei looks at the boxes. Tofu is sitting in a box!", "zh": "陈美看了看那些箱子。Tofu 正坐在一个箱子里呢！", "say": null },
+    { "en": "Who is this man? Mei doesn't know.", "zh": "这个男人是谁？陈美不知道。", "say": null }
+  ],
+  "glossary": [
+    { "en": "accountant", "zh": "会计", "ipa": "/əˈkaʊntənt/", "noteZh": "重音在第二个音节：ac-COUN-tant。前面用 an：an accountant。" },
+    { "en": "hallway", "zh": "楼道；走廊", "ipa": "/ˈhɑːlweɪ/", "noteZh": "公寓楼里各家门外的那条过道。" },
+    { "en": "carry", "zh": "搬；拿着走", "ipa": "/ˈkæri/", "noteZh": "拿着东西从一个地方走到另一个地方。-ing 形式直接加：carrying。" }
+  ],
+  "questions": [
+    {
+      "id": "s2-st01-q1",
+      "prompt": "What is Mei's job?",
+      "options": ["She's a teacher.", "She's an accountant.", "She's a nurse."],
+      "answer": 1,
+      "explainZh": "看这一句：\"She is thirty-four, and she is an accountant.\"。accountant 是会计。"
+    },
+    {
+      "id": "s2-st01-q2",
+      "prompt": "How often does Mei exercise?",
+      "options": ["every day", "once a week", "hardly ever"],
+      "answer": 2,
+      "explainZh": "看这一句：\"She hardly ever exercises.\"。hardly ever 是「几乎从不」，她说自己没有足够的时间。"
+    },
+    {
+      "id": "s2-st01-q3",
+      "prompt": "What does Tofu usually do in the evening?",
+      "options": ["He sleeps on Mei's notebook.", "He sits in a box.", "He looks for Mei."],
+      "answer": 0,
+      "explainZh": "看这一句：\"In the evening, Mei studies English, and Tofu usually sleeps on her notebook.\"。坐在箱子里是星期六早上的事，不是平时的习惯。"
+    },
+    {
+      "id": "s2-st01-q4",
+      "prompt": "What is Mei doing on Saturday morning?",
+      "options": ["She is working.", "She is relaxing.", "She is looking for Tofu."],
+      "answer": 2,
+      "explainZh": "看这一句：\"She is looking for Tofu.\"。前一句说她今天不上班，但也没有在休息。"
+    },
+    {
+      "id": "s2-st01-q5",
+      "prompt": "Where is Tofu?",
+      "options": ["on the sofa", "under the bed", "in a box"],
+      "answer": 2,
+      "explainZh": "看这一句：\"Tofu is sitting in a box!\"。沙发上和床底下陈美都找过了，它不在那儿。"
+    }
+  ]
+}

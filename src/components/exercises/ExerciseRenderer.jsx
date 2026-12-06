@@ -7,6 +7,7 @@ import Dictation from './Dictation'
 import ListenPick from './ListenPick'
 import Matching from './Matching'
 import SentenceBuilder from './SentenceBuilder'
+import Transform from './Transform'
 import './exercises.css'
 
 /**
@@ -138,6 +139,18 @@ export default function ExerciseRenderer({ exercise, onResult, onSkip }) {
           text={ex.explainZh}
           onResult={report}
           render={(onRes) => <Dictation text={ex.text} say={ex.say} audio={ex.audio} hintZh={ex.hintZh} onResult={onRes} />}
+        />
+      )
+    case 'transform':
+      if (!ex.from || !(ex.answers || []).length) return <Unsupported onSkip={onSkip} />
+      return (
+        <Transform
+          from={ex.from}
+          instructionZh={ex.instructionZh}
+          answers={ex.answers}
+          hintZh={ex.hintZh}
+          explainZh={ex.explainZh}
+          onResult={report}
         />
       )
     case 'listenPick':

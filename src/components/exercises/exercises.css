@@ -619,3 +619,202 @@
     transition: none;
   }
 }
+
+/* ---------- Transform (改写) ---------- */
+
+.ex-trans__from {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.ex-trans__from-text {
+  min-width: 0;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.ex-trans__form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ex-trans__answer {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  overflow-wrap: anywhere;
+}
+
+.ex-trans__others [lang='en'] {
+  font-family: var(--font-serif);
+}
+
+/* ---------- DialoguePlayer: speed, Chinese toggle, shadowing (styles live here because
+   the base dialogue styles are in pages/Lesson.css) ---------- */
+
+.lesson-passes.lesson-passes--four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 420px) {
+  .lesson-passes.lesson-passes--four {
+    border-radius: 18px;
+  }
+
+  .lesson-passes--four .lesson-passes__item {
+    flex-direction: column;
+    gap: 0;
+    min-height: 48px;
+    padding: 4px 2px;
+    border-radius: 14px;
+    font-size: 0.8rem;
+    line-height: 1.25;
+  }
+}
+
+.dlg-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin: 0 0 14px;
+}
+
+.dlg-option {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.dlg-option__label {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.dlg-segmented {
+  flex-wrap: wrap;
+}
+
+.dlg-segmented button {
+  min-height: 36px;
+  height: auto;
+  padding: 0 12px;
+}
+
+.dlg-segmented .mono {
+  font-size: 0.78rem;
+}
+
+.dlg-shadow {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.dlg-shadow .lesson-dialogue__controls {
+  margin-bottom: 0;
+}
+
+.dlg-roles {
+  border-radius: 18px;
+}
+
+.dlg-shadow__status {
+  min-height: 1.5em;
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+
+.dlg-line__you {
+  color: var(--accent-ink);
+}
+
+.dlg-line--mine .lesson-line__bubble {
+  border-style: dashed;
+  border-color: var(--line-strong);
+}
+
+.lesson-line.is-current.is-repeat .lesson-line__bubble,
+.lesson-line.is-current.is-say .lesson-line__bubble {
+  border-style: solid;
+  border-color: var(--ok);
+  background: var(--ok-wash);
+}
+
+.dlg-line__cue {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.dlg-line__cue-text {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-soft);
+}
+
+.lesson-line.is-repeat .dlg-line__cue-text,
+.lesson-line.is-say .dlg-line__cue-text {
+  color: var(--ok-ink);
+}
+
+.dlg-timer {
+  display: block;
+  width: 100%;
+  min-width: 120px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.dlg-timer__bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ok);
+  transform-origin: left center;
+  animation-name: dlg-timer;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes dlg-timer {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.dlg-reveal {
+  min-width: 120px;
+  padding-right: 14px;
+  border-style: dashed;
+}
+
+.dlg-reveal__label {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dlg-timer {
+    display: none;
+  }
+}

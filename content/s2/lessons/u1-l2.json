@@ -1,0 +1,111 @@
+{
+  "id": "s2-u1-l2",
+  "stage": 2,
+  "unit": 1,
+  "order": 2,
+  "titleZh": "你在做什么",
+  "titleEn": "What are you doing?",
+  "canDo": [
+    "我能用 What are you doing? 问别人此刻在做什么，并用 I'm …ing 回答。",
+    "我能写对 -ing 的拼写：making, running, sitting。"
+  ],
+  "dialogue": {
+    "titleZh": "星期六早上的电话",
+    "lines": [
+      { "speaker": "A", "name": "Lee", "en": "Hi, Ben. It's Lee. What are you doing?", "zh": "嗨，Ben，我是 Lee。你在干什么呢？", "say": null },
+      { "speaker": "B", "name": "Ben", "en": "Hi, Lee. I'm making breakfast. My cat is still sleeping.", "zh": "嗨，Lee。我在做早饭，我的猫还在睡觉。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Sorry, are you busy?", "zh": "不好意思，你在忙吗？", "say": null },
+      { "speaker": "B", "name": "Ben", "en": "No, it's OK. What's up?", "zh": "没事。怎么了？", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "I'm looking for my umbrella. I think it's at your apartment.", "zh": "我在找我的伞。我觉得它在你家。", "say": null },
+      { "speaker": "B", "name": "Ben", "en": "Hold on. Yes, it's here, next to the door.", "zh": "稍等。……对，在这儿，在门旁边。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Great. I'm waiting for the bus now. I'm on my way.", "zh": "太好了。我正在等公交车，这就过去。", "say": null },
+      { "speaker": "B", "name": "Ben", "en": "OK. See you soon. I'm making coffee for you, too.", "zh": "好的，一会儿见。我也给你煮杯咖啡。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_whats_up", "ch_hold_on", "ch_im_on_my_way", "ch_see_you_soon", "lx_make", "lx_still", "lx_look_for", "lx_wait_for"],
+    "B": ["lx_busy", "lx_bus_stop", "lx_talk", "lx_relax", "lx_noisy", "lx_quiet", "lx_cry", "lx_laugh"]
+  },
+  "grammarCardId": "g_present_continuous",
+  "pron": {
+    "titleZh": "-ing 的 /ɪŋ/",
+    "pointsZh": [
+      "-ing 读 /ɪŋ/：i 是短的 /ɪ/，ng 是一个鼻音，舌根抬起贴住口腔后上方，气从鼻子出来。结尾不要再加一个 /ɡ/，也不要读成 /ɪn/。",
+      "汉语「英」字的韵尾就是这个 ng。先读 S0 学过的 sing，再读 making、looking、waiting，结尾都一样。",
+      "-ing 前面的辅音直接连上 -ing：making 读 /ˈmeɪkɪŋ/，k 和 -ing 之间不要停。-ing 不重读，重音在前面：MAking, WAITing, LOOKing。"
+    ],
+    "examples": [
+      { "en": "making", "ipa": "/ˈmeɪkɪŋ/" },
+      { "en": "waiting", "ipa": "/ˈweɪtɪŋ/" },
+      { "en": "I'm looking for my umbrella.", "ipa": "/aɪm ˈlʊkɪŋ fər maɪ ʌmˈbrelə/" },
+      { "en": "What are you doing?", "ipa": "/ˈwʌt ər jə ˈduːɪŋ/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s2-u1-l2-e1", "day": "A", "type": "listenPick", "itemId": "ch_im_on_my_way", "optionIds": ["ch_im_on_my_way", "ch_see_you_soon", "ch_whats_up", "ch_hold_on"], "tag": "listening" },
+    { "id": "s2-u1-l2-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "make", "right": "做；制作" },
+      { "left": "still", "right": "还；仍然" },
+      { "left": "look for", "right": "找" },
+      { "left": "wait for", "right": "等" }
+    ], "tag": "vocab" },
+    { "id": "s2-u1-l2-e3", "day": "A", "type": "choice", "prompt": "朋友打来电话：Hi, it's Ben. 你想问「什么事？」你说：", "options": ["What's up?", "Hold on.", "See you soon."], "answer": 0, "explainZh": "What's up? 是朋友之间问「怎么了、有什么事」。Hold on. 是请对方稍等。", "tag": "chunk" },
+    { "id": "s2-u1-l2-e4", "day": "A", "type": "choice", "prompt": "朋友发消息：Where are you? We're all here. 你已经出门了。你回：", "options": ["I'm on my way.", "What's up?", "Hold on."], "answer": 0, "explainZh": "I'm on my way. 是「我在路上了」，告诉对方你已经出发。", "tag": "chunk" },
+    { "id": "s2-u1-l2-e5", "day": "A", "type": "builder", "zh": "我在找我的钥匙。", "words": ["I'm", "looking", "for", "my", "keys."], "extra": ["look", "at"], "explainZh": "「找」是 look for，for 不能少。此刻正在找，用 I'm looking。look at 是「看」。", "tag": "tense" },
+
+    { "id": "s2-u1-l2-e6", "day": "B", "type": "choice", "prompt": "Listen! The baby ___.", "options": ["is crying", "cries", "crying"], "answer": 0, "explainZh": "Listen! 说明就在此刻，用现在进行时 is crying。只写 crying 少了 is；cries 说的是平时的习惯。", "tag": "tense" },
+    { "id": "s2-u1-l2-e7", "day": "B", "type": "cloze", "sentence": "Two men ___ talking under the window.", "answers": ["are"], "options": ["are", "is", "do"], "explainZh": "two men 是复数，用 are + talking。do 不和 -ing 一起用。", "tag": "tense" },
+    { "id": "s2-u1-l2-e8", "day": "B", "type": "choice", "prompt": "make 加 -ing，正确的拼写是：", "options": ["making", "makeing", "makking"], "answer": 0, "explainZh": "make 结尾的 e 不发音，去掉 e 再加 -ing：making。S1 学过的 write 也一样：writing。", "tag": "tense" },
+    { "id": "s2-u1-l2-e9", "day": "B", "type": "cloze", "sentence": "Look! Lee is ___ to the bus stop.", "answers": ["running"], "hintZh": "run（跑）的 -ing 形式。", "explainZh": "run 是「一个元音 + 一个辅音」结尾的短词，先双写 n 再加 -ing：running。", "tag": "tense" },
+    { "id": "s2-u1-l2-e10", "day": "B", "type": "transform", "from": "I make breakfast.", "instructionZh": "改成现在进行时：我（现在）正在做早饭。", "answers": ["I'm making breakfast.", "I am making breakfast."], "hintZh": "am + make 的 -ing 形式", "explainZh": "现在进行时：I + am + 动词-ing。make 去掉 e 再加 -ing：making。", "tag": "tense" },
+    { "id": "s2-u1-l2-e11", "day": "B", "type": "transform", "from": "Mia is sleeping.", "instructionZh": "改成否定句：Mia 没在睡觉。", "answers": ["Mia isn't sleeping.", "Mia is not sleeping.", "Mia's not sleeping."], "hintZh": "在 is 后面加 not", "explainZh": "进行时的否定直接在 be 后面加 not：is not（isn't）+ sleeping。不用 doesn't。", "tag": "tense" },
+    { "id": "s2-u1-l2-e12", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "busy", "right": "忙的" },
+      { "left": "noisy", "right": "吵闹的" },
+      { "left": "quiet", "right": "安静的" },
+      { "left": "relax", "right": "放松" },
+      { "left": "talk", "right": "说话；聊天" }
+    ], "explainZh": "noisy 和 quiet 意思相反。quiet /ˈkwaɪət/ 有两个音节，别读成 quite。", "tag": "vocab" },
+    { "id": "s2-u1-l2-e13", "day": "B", "type": "listenPick", "itemId": "lx_laugh", "optionIds": ["lx_laugh", "lx_cry", "lx_relax", "lx_talk"], "explainZh": "laugh /læf/ 里的 gh 读 /f/。cry /kraɪ/ 是「哭」，正好相反。", "tag": "listening" },
+
+    { "id": "s2-u1-l2-e14", "day": "C", "type": "dictation", "text": "What are you doing?", "hintZh": "四个词，问对方此刻在干什么。", "explainZh": "are 和 you 读得很轻，连在一起像 /ər jə/，写的时候两个词都要写全。", "tag": "dictation" },
+    { "id": "s2-u1-l2-e15", "day": "C", "type": "dictation", "text": "I'm waiting at the bus stop.", "hintZh": "六个词，I'm 算一个词。", "explainZh": "I'm 有撇号；bus stop 是两个词。waiting 的 t 在美式里很轻，像轻轻的 d。", "tag": "dictation" },
+    { "id": "s2-u1-l2-e16", "day": "C", "type": "transform", "from": "They talk and laugh.", "instructionZh": "改成现在进行时：他们（现在）正在又说又笑。", "answers": ["They are talking and laughing.", "They're talking and laughing."], "hintZh": "are + 两个 -ing", "explainZh": "两个动词都要改成 -ing，are 只写一次：They're talking and laughing.", "tag": "tense" },
+    { "id": "s2-u1-l2-e17", "day": "C", "type": "choice", "prompt": "读物里，Lee 为什么看不进书？", "options": ["街上太吵了", "他在等公交车", "他在找伞"], "answer": 0, "explainZh": "读物里说：But his street is very noisy today. 宝宝在哭，窗户下面有人在说笑。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "A noisy Saturday",
+    "titleZh": "吵闹的星期六",
+    "sentences": [
+      { "en": "It's nine o'clock on Saturday morning.", "zh": "星期六早上九点。" },
+      { "en": "Lee is at home, and he is reading a book.", "zh": "Lee 在家看书。" },
+      { "en": "But his street is very noisy today.", "zh": "可是今天他家那条街特别吵。" },
+      { "en": "Next door, a baby is crying.", "zh": "隔壁有个宝宝在哭。" },
+      { "en": "Under his window, two men are talking and laughing.", "zh": "他的窗户下面，两个男人在又说又笑。" },
+      { "en": "At the bus stop, a woman is waiting for the bus.", "zh": "公交车站，一个女人在等车。" },
+      { "en": "She is talking on the phone, and she is laughing, too.", "zh": "她在打电话，也在笑。" },
+      { "en": "Lee isn't relaxing. He can't read his book.", "zh": "Lee 一点也放松不了，书都看不进去。" },
+      { "en": "He calls his friend Anna. \"Hi, Anna. What are you doing?\"", "zh": "他给朋友 Anna 打电话：「嗨，Anna，你在干什么？」" },
+      { "en": "\"I'm sitting in a quiet coffee shop. I'm having tea and reading.\"", "zh": "「我在一家安静的咖啡店里坐着，一边喝茶一边看书。」" },
+      { "en": "\"A quiet coffee shop? Where is it?\"", "zh": "「安静的咖啡店？在哪儿？」" },
+      { "en": "\"It's next to the bus stop on your street.\"", "zh": "「就在你家那条街的公交车站旁边。」" },
+      { "en": "\"Great. I'm on my way.\"", "zh": "「太好了，我这就过去。」" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 4–5 句话：现在几点，你在哪里，你正在做什么，你身边的人（家人、同事、邻居）正在做什么。至少写一句否定句。空格里写完整的 -ing 形式：working, making, sitting。",
+    "templates": ["It's ___ o'clock.", "I'm at ___.", "I'm ___.", "My ___ is ___.", "I'm not ___."],
+    "checklistZh": [
+      "be 和 -ing 两样都要有：I'm reading.",
+      "he / she / it 用 is，复数用 are",
+      "-ing 的拼写：making, running, sitting",
+      "否定句在 be 后面加 not：I'm not working.",
+      "句首大写，句末用英文句号"
+    ],
+    "anchors": {
+      "fail": { "en": "its ten o'clock. I at home. I reading a book. My mother is cook dinner.", "noteZh": "its 要写成 It's，句首大写；I at home 少了 am；I reading 少了 am；is cook 要改成 is cooking。" },
+      "pass": { "en": "It's ten o'clock. I'm at home. I'm reading a book. My mother is cooking dinner.", "noteZh": "达标：每句都有 be，动作都用了 -ing，拼写正确。可以再加一句否定，比如 I'm not working." },
+      "good": { "en": "It's nine o'clock on Saturday. I'm at home, and I'm relaxing on the sofa. My sister is still sleeping. My father is making noodles in the kitchen. I'm not working today.", "noteZh": "优秀：时间、地点、人物都清楚；用了 still 和否定句 I'm not working；making 的拼写正确，几句话像一张生活照片。" }
+    }
+  }
+}

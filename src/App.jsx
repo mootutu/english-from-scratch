@@ -20,6 +20,11 @@ import Test from './pages/Test'
 import SightWords from './pages/SightWords'
 import Me from './pages/Me'
 import Readers from './pages/Readers'
+import Mistakes from './pages/Mistakes'
+import Write from './pages/Write'
+import Portfolio from './pages/Portfolio'
+import Links from './pages/Links'
+import Irregular from './pages/Irregular'
 
 function NotFound() {
   return (
@@ -59,6 +64,12 @@ export default function App() {
         <Route path="me" element={<Me />} />
         <Route path="reader" element={<Readers />} />
         <Route path="reader/:id" element={<Readers />} />
+        <Route path="mistakes" element={<Mistakes />} />
+        <Route path="write" element={<Write />} />
+        <Route path="write/:taskId" element={<Write />} />
+        <Route path="portfolio" element={<Portfolio />} />
+        <Route path="links" element={<Links />} />
+        <Route path="irregular" element={<Irregular />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

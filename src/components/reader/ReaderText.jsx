@@ -1,19 +1,101 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { hasRecording, playAudio } from '../../lib/audio'
 import { useCanSpeak } from '../../lib/capability'
-import { scrollBehavior } from '../../lib/motion'
+import { annotate, tokenCandidates } from '../../lib/lemma'
+import { focusQuietly, scrollBehavior } from '../../lib/motion'
+import { enrolledItemIds, readerWordId } from '../../lib/readers'
+import { getState, useStore } from '../../lib/storage'
 import { IconSpeaker } from '../Icons'
 import SilentNote from '../lesson/SilentNote'
 import usePlaySequence from '../lesson/usePlaySequence'
-import GlossaryEntry from './GlossaryEntry'
 import GlossaryList from './GlossaryList'
-import { glossaryMatchers, glueSegments, segmentSentence } from './glossary'
+import WordPopover from './WordPopover'
+
+const RATES = [0.7, 0.85, 1]
+/** The rate option closest to the learner's default TTS rate (settings.rate, 0.8 by default). */
+function nearestRate(r) {
+  const v = typeof r === 'number' ? r : 0.85
+  return RATES.reduce((best, x) => (Math.abs(x - v) < Math.abs(best - v) ? x : best), RATES[1])
+}
 
 /**
- * The text of a graded reader (#/reader/:id): play all with the current sentence highlighted,
- * tap a sentence to hear it, show / hide Chinese, glossary words highlighted and tappable,
- * then the glossary list (it shares the play-all sequence, so a word never talks over a sentence).
+ * Candidates (lib/lemma.js) → display rows. Same English + Chinese from two lists (w_cat and lx_cat)
+ * is one row; a glossary word shows this reader's own gloss (a word can mean something else elsewhere).
+ * A row with a glossary item is kind 'rw' with rwId set (the id 加入复习 enrolls).
+ */
+function toSenses(cands, glossById) {
+  const rows = []
+  for (const c of cands) {
+    const own = c.kind === 'rw' ? glossById.get(c.itemId) : null
+    const en = c.en
+    const zh = own?.zh || c.zh
+    const noteForm = c.isPast ? `${c.base} 的过去式` : c.via === 'inflected' || c.via === 'irregular' ? '原形' : null
+    const key = `${en.toLowerCase()}|${zh}|${noteForm || ''}`
+    const prev = rows.find((r) => r.key === key)
+    if (prev) {
+      if (!prev.itemIds.includes(c.itemId)) prev.itemIds.push(c.itemId)
+      // A glossary word folded into a course item's row (quiet: lx_quiet + rw_quiet, same Chinese)
+      // stays a glossary word: 新词 with 加入复习, like its styling in the text says.
+      if (c.kind === 'rw' && !prev.rwId) {
+        prev.rwId = c.itemId
+        prev.kind = 'rw'
+      }
+      continue
+    }
+    rows.push({
+      key,
+      en,
+      zh,
+      ipa: own?.ipa || c.ipa,
+      noteZh: own ? own.noteZh : c.noteZh,
+      noteForm,
+      kind: c.kind,
+      rwId: c.kind === 'rw' ? c.itemId : null,
+      audio: c.audio,
+      say: c.say,
+      itemIds: [c.itemId],
+    })
+  }
+  return rows
+}
+
+/** 'known' (an enrolled item) | 'new' (a glossary word not in review) | 'plain' | 'none' (no match) */
+function wordState(tok, enrolled) {
+  const cands = tokenCandidates(tok)
+  if (!cands.length) return 'none'
+  if (cands.some((c) => enrolled.has(c.itemId))) return 'known'
+  if (cands.some((c) => c.kind === 'rw')) return 'new'
+  return 'plain'
+}
+
+/** Consecutive non-space tokens (a word and the punctuation touching it) stay on one line. */
+function groupTokens(toks) {
+  const groups = []
+  let cur = null
+  toks.forEach((t, i) => {
+    if (t.type === 'space') {
+      cur = null
+      groups.push({ space: true, text: t.text, key: `s${i}` })
+      return
+    }
+    if (!cur) {
+      cur = { space: false, items: [], key: `g${i}` }
+      groups.push(cur)
+    }
+    cur.items.push({ tok: t, i })
+  })
+  return groups
+}
+
+const wordKey = (sent, tokIdx) => `${sent}-${tokIdx}`
+
+/**
+ * The text of a graded reader or S2 story (#/reader/:id): play all with the current sentence
+ * highlighted (rate 0.7 / 0.85 / 1.0), tap a sentence's speaker to hear it, show / hide Chinese, and
+ * every word tappable: its senses, IPA, sound and status, with 加入复习 for glossary words.
+ * Then the glossary list (it shares the play-all sequence, so a word never talks over a sentence).
  * Props: reader { sentences: [{ en, zh, say?, audio? }], glossary: [{ en, zh, ipa, noteZh? }] }
+ *        defaultZh: Chinese shown at first (S1 yes, S2 no)
  *        stopRef?: a ref this sets to a function that stops the play-all sequence. The global
  *        stopAll() can't: between two sentences nothing is playing, and the loop would go on.
  */
@@ -21,7 +103,12 @@ export default function ReaderText({ reader, defaultZh = true, stopRef }) {
   const sentences = useMemo(() => reader.sentences || [], [reader])
   const glossary = useMemo(() => reader.glossary || [], [reader])
   const [showZh, setShowZh] = useState(defaultZh)
-  const [open, setOpen] = useState(null) // { sent, gloss } of the open glossary word
+  const [rate, setRate] = useState(() => nearestRate(getState().settings.rate))
+  const rateRef = useRef(rate)
+  const [open, setOpen] = useState(null) // word key "sent-tok" of the open word
+  const [focusKey, setFocusKey] = useState(null) // roving tab stop among the words
+  const [srs] = useStore((s) => s.srs)
+  const enrolled = useMemo(() => enrolledItemIds(srs), [srs])
   const canSpeak = useCanSpeak()
   const seq = usePlaySequence()
   const listRef = useRef(null)
@@ -36,12 +123,18 @@ export default function ReaderText({ reader, defaultZh = true, stopRef }) {
   }, [stopRef, stop])
   const silent = canSpeak === false && !sentences.some((s) => hasRecording(s.audio))
 
-  const segments = useMemo(() => {
-    const matchers = glossaryMatchers(glossary)
-    return sentences.map((s) => glueSegments(segmentSentence(s.en || '', matchers)))
-  }, [sentences, glossary])
+  const annotated = useMemo(() => sentences.map((s) => annotate(s.en || '')), [sentences])
+  const groups = useMemo(() => annotated.map(groupTokens), [annotated])
+  const glossById = useMemo(() => new Map(glossary.map((g) => [readerWordId(g.en), g])), [glossary])
+  /** Word keys in reading order (keyboard: arrows move along this list). */
+  const order = useMemo(
+    () => annotated.flatMap((toks, s) => toks.flatMap((t, i) => (t.type === 'word' ? [wordKey(s, i)] : []))),
+    [annotated],
+  )
+  const tabStop = focusKey && order.includes(focusKey) ? focusKey : order[0]
 
-  const playOne = (i) => playAudio({ audio: sentences[i].audio, fallbackText: sentences[i].say || sentences[i].en })
+  const playOne = (i) =>
+    playAudio({ audio: sentences[i].audio, fallbackText: sentences[i].say || sentences[i].en, rate: rateRef.current })
 
   // While playing the whole text, keep the current sentence on screen (long texts on a phone).
   const { current, running } = seq
@@ -55,35 +148,70 @@ export default function ReaderText({ reader, defaultZh = true, stopRef }) {
     if (r.top < header + 8 || r.bottom > bottom - 8) el.scrollIntoView({ block: 'center', behavior: scrollBehavior() })
   }, [current, running])
 
+  function chooseRate(r) {
+    rateRef.current = r // the next sentence of a running play-all already uses it
+    setRate(r)
+  }
+
   function playSentence(i) {
     if (silent) return
     seq.playSingle(i, playOne)
   }
 
-  /** A tap on the sentence text plays it (word buttons and text selection excepted). */
+  /** A tap on the sentence outside the words (punctuation, gaps) plays it; text selection excepted. */
   function onBodyClick(e, i) {
-    if (e.target.closest('button')) return
+    if (e.target.closest('button, .reader-pop')) return
     if (String(window.getSelection?.() || '').trim()) return
     playSentence(i)
   }
 
-  function toggleWord(sent, gloss) {
-    setOpen((cur) => (cur && cur.sent === sent && cur.gloss === gloss ? null : { sent, gloss }))
+  const wordEl = (key) => listRef.current?.querySelector(`[data-word="${key}"]`)
+
+  function focusWord(key) {
+    setFocusKey(key)
+    focusQuietly(wordEl(key))
+    wordEl(key)?.scrollIntoView({ block: 'nearest' })
+  }
+
+  function toggleWord(key) {
+    setFocusKey(key)
+    setOpen((cur) => (cur === key ? null : key))
   }
 
   function closeWord() {
-    const cur = open
+    const key = open
     setOpen(null)
-    if (!cur) return
+    if (!key) return
     // Back to the word that opened it.
-    requestAnimationFrame(() => listRef.current?.querySelector(`[data-word="${cur.sent}-${cur.gloss}"]`)?.focus())
+    requestAnimationFrame(() => focusWord(key))
   }
 
-  if (!sentences.length) return <p className="muted">这篇读物还没有内容。</p>
+  function onWordKey(e, key) {
+    const idx = order.indexOf(key)
+    let to = null
+    if (e.key === 'ArrowRight') to = order[idx + 1]
+    else if (e.key === 'ArrowLeft') to = order[idx - 1]
+    else if (e.key === 'Home' || e.key === 'End') {
+      const sent = key.split('-')[0]
+      const same = order.filter((k) => k.split('-')[0] === sent)
+      to = e.key === 'Home' ? same[0] : same[same.length - 1]
+    } else if (e.key === 'Escape' && open === key) {
+      e.preventDefault()
+      closeWord()
+      return
+    } else return
+    e.preventDefault()
+    if (to) focusWord(to)
+  }
+
+  if (!sentences.length) return <p className="muted">这篇还没有内容。</p>
+
+  const openSent = open ? Number(open.split('-')[0]) : null
+  const openTok = open ? annotated[openSent]?.[Number(open.split('-')[1])] : null
 
   return (
     <div className="reader-text">
-      <div className="btn-row reader-text__controls">
+      <div className="reader-text__controls">
         {!silent && (
           <button
             type="button"
@@ -97,86 +225,125 @@ export default function ReaderText({ reader, defaultZh = true, stopRef }) {
         <button type="button" className="btn btn--sm" aria-pressed={showZh} onClick={() => setShowZh((v) => !v)}>
           {showZh ? '隐藏中文' : '显示中文'}
         </button>
+        {!silent && (
+          <div className="reader-rate" role="group" aria-label="朗读语速">
+            <span className="reader-rate__label" aria-hidden="true">
+              语速
+            </span>
+            <div className="segmented">
+              {RATES.map((r) => (
+                <button
+                  key={r}
+                  type="button"
+                  aria-pressed={rate === r}
+                  aria-label={`语速 ${r === 1 ? '1.0' : r} 倍`}
+                  onClick={() => chooseRate(r)}
+                >
+                  <span className="mono">{r === 1 ? '1.0' : r}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
-      {silent && <SilentNote what="读物" then="可以先自己读，再看中文对一对意思，题目照常能做。" />}
+      {silent && <SilentNote what="这篇" then="可以先自己读，再看中文对一对意思，题目照常能做。" />}
+
+      <p className="reader-legend muted">
+        <span className="reader-legend__item">
+          <span className="reader-word is-known reader-legend__sample" aria-hidden="true">
+            word
+          </span>
+          已学的词
+        </span>
+        <span className="reader-legend__item">
+          <span className="reader-word is-new reader-legend__sample" aria-hidden="true">
+            word
+          </span>
+          新词，可以加入复习
+        </span>
+        <span className="reader-legend__item">每个词都能点开看意思、听发音</span>
+      </p>
+      <p className="sr-only">
+        文中每个词都是一个按钮：用左右方向键在词之间移动，按回车打开释义，按 Esc 关上并回到这个词。
+      </p>
 
       <ol className="reader-text__list" ref={listRef}>
-        {sentences.map((s, i) => {
-          const openHere = open && open.sent === i ? open : null
-          const panelId = `reader-gloss-${i}`
+        {sentences.map((s, si) => {
+          const panelId = `reader-pop-${si}`
           return (
             <li
-              key={i}
-              data-sent={i}
-              className={`reader-sent ${seq.current === i ? 'is-current' : ''} ${silent ? 'is-silent' : ''}`}
+              key={si}
+              data-sent={si}
+              className={`reader-sent ${seq.current === si ? 'is-current' : ''} ${silent ? 'is-silent' : ''}`}
             >
               {!silent && (
                 <button
                   type="button"
                   className="reader-sent__play"
-                  onClick={() => playSentence(i)}
-                  aria-label={`播放第 ${i + 1} 句`}
+                  onClick={() => playSentence(si)}
+                  aria-label={`播放第 ${si + 1} 句`}
                 >
                   <IconSpeaker width={16} height={16} />
                 </button>
               )}
-              <div className="reader-sent__body" onClick={(e) => onBodyClick(e, i)}>
+              <div className="reader-sent__body" onClick={(e) => onBodyClick(e, si)}>
                 <p className="reader-sent__en" lang="en">
-                  {segments[i].map((seg, k) =>
-                    seg.glossIdx == null ? (
-                      <span key={k}>{seg.text}</span>
+                  {groups[si].map((g) =>
+                    g.space ? (
+                      <Fragment key={g.key}>{g.text}</Fragment>
                     ) : (
-                      <span key={k} className="reader-word-wrap">
-                        {seg.before}
-                        <button
-                          type="button"
-                          className={`reader-word ${openHere?.gloss === seg.glossIdx ? 'is-open' : ''}`}
-                          data-word={`${i}-${seg.glossIdx}`}
-                          aria-expanded={openHere?.gloss === seg.glossIdx}
-                          aria-controls={openHere?.gloss === seg.glossIdx ? panelId : undefined}
-                          aria-label={`${seg.text}（新词，点开看意思）`}
-                          onClick={() => toggleWord(i, seg.glossIdx)}
-                          onKeyDown={(e) => {
-                            if (e.key === 'Escape' && openHere) {
-                              e.preventDefault()
-                              closeWord()
-                            }
-                          }}
-                        >
-                          {seg.text}
-                        </button>
-                        {seg.after}
+                      <span key={g.key} className="reader-word-wrap">
+                        {g.items.map(({ tok, i }) => {
+                          if (tok.type !== 'word') return <Fragment key={i}>{tok.text}</Fragment>
+                          const key = wordKey(si, i)
+                          const state = wordState(tok, enrolled)
+                          const isOpen = open === key
+                          return (
+                            <button
+                              key={i}
+                              type="button"
+                              className={`reader-word is-${state} ${tok.phrase ? 'in-phrase' : ''} ${isOpen ? 'is-open' : ''}`}
+                              data-word={key}
+                              tabIndex={key === tabStop ? 0 : -1}
+                              aria-haspopup="dialog"
+                              aria-expanded={isOpen}
+                              aria-controls={isOpen ? panelId : undefined}
+                              aria-label={state === 'new' ? `${tok.text}（新词）` : undefined}
+                              onClick={() => toggleWord(key)}
+                              onFocus={() => setFocusKey(key)}
+                              onKeyDown={(e) => onWordKey(e, key)}
+                            >
+                              {tok.text}
+                            </button>
+                          )
+                        })}
                       </span>
                     ),
                   )}
                 </p>
                 {showZh && <p className="reader-sent__zh">{s.zh}</p>}
               </div>
-              {openHere && glossary[openHere.gloss] && (
-                <div
+              {openSent === si && openTok && (
+                <WordPopover
+                  key={open}
                   id={panelId}
-                  className="reader-gloss-pop"
-                  role="group"
-                  aria-label={`新词 ${glossary[openHere.gloss].en}`}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Escape') {
-                      e.preventDefault()
-                      closeWord()
-                    }
+                  tok={openTok}
+                  senses={{
+                    phrase: toSenses(openTok.phrase?.candidates || [], glossById),
+                    parts: (openTok.analysis?.parts || []).map((p) => ({ text: p.text, senses: toSenses(p.candidates, glossById) })),
                   }}
-                >
-                  <GlossaryEntry entry={glossary[openHere.gloss]} onPlay={seq.stop} />
-                  <button type="button" className="btn btn--ghost btn--sm reader-gloss-pop__close" onClick={closeWord}>
-                    收起
-                  </button>
-                </div>
+                  enrolled={enrolled}
+                  anchorKey={open}
+                  onClose={closeWord}
+                  onPlay={seq.stop}
+                />
               )}
             </li>
           )
         })}
       </ol>
       <p className="muted reader-text__tip">
-        {silent ? '' : '点任意一句单独听。'}带下划线的是新词，点一下看意思。
+        {silent ? '' : '点句子前的喇叭单独听一句。'}每个词都能点开：看意思、听发音，新词可以加入复习。
       </p>
 
       <GlossaryList glossary={glossary} onPlay={seq.stop} />

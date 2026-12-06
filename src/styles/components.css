@@ -799,7 +799,7 @@ a.entry:hover {
 
 .site-footer {
   margin-top: 72px;
-  padding: 28px 0;
+  padding-top: 28px; /* sides come from .container */
   padding-bottom: calc(28px + var(--tabbar-h) + env(safe-area-inset-bottom));
   border-top: 1px solid var(--line);
   font-size: 0.82rem;

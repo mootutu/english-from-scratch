@@ -729,6 +729,15 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
+    "path": "words/ate.mp3",
+    "kind": "irr",
+    "title": "File:En-us-ate.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-ate.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
     "path": "words/baby.mp3",
     "kind": "vocab",
     "title": "File:En-us-baby.ogg",
@@ -891,6 +900,15 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
+    "path": "words/boat.mp3",
+    "kind": "vocab",
+    "title": "File:En-us-boat.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-boat.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
     "path": "words/book.mp3",
     "kind": "vocab",
     "title": "File:En-us-book.ogg",
@@ -900,10 +918,28 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
+    "path": "words/boss.mp3",
+    "kind": "vocab",
+    "title": "File:En-us-boss.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-boss.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
     "path": "words/bottle.mp3",
     "kind": "vocab",
     "title": "File:En-us-bottle.ogg",
     "page": "https://commons.wikimedia.org/wiki/File:En-us-bottle.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/bought.mp3",
+    "kind": "irr",
+    "title": "File:En-us-bought.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-bought.ogg",
     "artist": "Dvortygirl",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
@@ -936,10 +972,28 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
+    "path": "words/bring.mp3",
+    "kind": "irr",
+    "title": "File:En-us-bring.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-bring.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
     "path": "words/brother.mp3",
     "kind": "vocab",
     "title": "File:En-us-brother.ogg",
     "page": "https://commons.wikimedia.org/wiki/File:En-us-brother.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/brought.mp3",
+    "kind": "irr",
+    "title": "File:En-us-brought.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-brought.ogg",
     "artist": "Dvortygirl",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
@@ -958,6 +1012,15 @@
     "kind": "word",
     "title": "File:En-us-bus.ogg",
     "page": "https://commons.wikimedia.org/wiki/File:En-us-bus.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/busy.mp3",
+    "kind": "vocab",
+    "title": "File:En-us-busy.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-busy.ogg",
     "artist": "Dvortygirl",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
@@ -985,6 +1048,15 @@
     "kind": "vocab",
     "title": "File:En-us-call.ogg",
     "page": "https://commons.wikimedia.org/wiki/File:En-us-call.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/came.mp3",
+    "kind": "irr",
+    "title": "File:En-us-came.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-came.ogg",
     "artist": "Dvortygirl",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
@@ -1044,6 +1116,24 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
+    "path": "words/catch.mp3",
+    "kind": "irr",
+    "title": "File:En-us-catch.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-catch.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/caught.mp3",
+    "kind": "irr",
+    "title": "File:En-us-caught.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-caught.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
     "path": "words/cent.mp3",
     "kind": "vocab",
     "title": "File:En-us-cent.ogg",
@@ -1069,6 +1159,15 @@
     "artist": "Grendelkhan",
     "license": "CC0",
     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+    "path": "words/check.mp3",
+    "kind": "vocab",
+    "title": "File:En-us-check.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-check.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
     "path": "words/chicken.mp3",
@@ -1188,6 +1287,15 @@
     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
+    "path": "words/cost.mp3",
+    "kind": "irr",
+    "title": "File:En-us-cost.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-cost.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
     "path": "words/country.mp3",
     "kind": "vocab",
     "title": "File:En-us-country.ogg",
@@ -1197,10 +1305,37 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
+    "path": "words/coworker.mp3",
+    "kind": "vocab",
+    "title": "File:En-us-coworker.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-coworker.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/cry.mp3",
+    "kind": "vocab",
+    "title": "File:En-us-cry.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-cry.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
     "path": "words/cup.mp3",
     "kind": "word",
     "title": "File:En-us-cup.ogg",
     "page": "https://commons.wikimedia.org/wiki/File:En-us-cup.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/cut.mp3",
+    "kind": "irr",
+    "title": "File:En-us-cut.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-cut.ogg",
     "artist": "Dvortygirl",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
@@ -1237,6 +1372,24 @@
     "kind": "vocab",
     "title": "File:En-us-desk.ogg",
     "page": "https://commons.wikimedia.org/wiki/File:En-us-desk.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/did.mp3",
+    "kind": "irr",
+    "title": "File:LL-Q1860 (eng)-Grendelkhan-did.wav",
+    "page": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-did.wav",
+    "artist": "Grendelkhan",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+    "path": "words/different.mp3",
+    "kind": "vocab",
+    "title": "File:En-us-different.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-different.ogg",
     "artist": "Dvortygirl",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
@@ -1323,6 +1476,24 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
+    "path": "words/drank.mp3",
+    "kind": "irr",
+    "title": "File:En-us-drank.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-drank.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/draw.mp3",
+    "kind": "irr",
+    "title": "File:En-us-draw.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-draw.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
     "path": "words/drawer.mp3",
     "kind": "vocab",
     "title": "File:En-us-drawer.ogg",
@@ -1336,6 +1507,15 @@
     "kind": "vocab",
     "title": "File:En-us-dress.ogg",
     "page": "https://commons.wikimedia.org/wiki/File:En-us-dress.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/drew.mp3",
+    "kind": "irr",
+    "title": "File:En-us-drew.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-drew.ogg",
     "artist": "Dvortygirl",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
@@ -1363,6 +1543,15 @@
     "kind": "vocab",
     "title": "File:En-us-driver.ogg",
     "page": "https://commons.wikimedia.org/wiki/File:En-us-driver.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/drove.mp3",
+    "kind": "irr",
+    "title": "File:En-us-drove.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-drove.ogg",
     "artist": "Dvortygirl",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
@@ -1413,6 +1602,15 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
+    "path": "words/email.mp3",
+    "kind": "vocab",
+    "title": "File:En-us-email.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-email.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
     "path": "words/end.mp3",
     "kind": "word",
     "title": "File:En-us-end.ogg",
@@ -1431,6 +1629,15 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
+    "path": "words/enough.mp3",
+    "kind": "vocab",
+    "title": "File:En-us-enough.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-enough.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
     "path": "words/evening.mp3",
     "kind": "vocab",
     "title": "File:En-us-evening (noun).ogg",
@@ -1438,6 +1645,24 @@
     "artist": "Muke Tever (User:Muke)",
     "license": "Public domain",
     "licenseUrl": null
+  },
+  {
+    "path": "words/everyone.mp3",
+    "kind": "vocab",
+    "title": "File:En-us-everyone.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-everyone.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/exercise.mp3",
+    "kind": "vocab",
+    "title": "File:En-us-exercise.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-exercise.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
     "path": "words/expensive.mp3",
@@ -1485,11 +1710,38 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
+    "path": "words/feel.mp3",
+    "kind": "irr",
+    "title": "File:En-us-feel.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-feel.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/felt.mp3",
+    "kind": "irr",
+    "title": "File:En-us-felt.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-felt.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
     "path": "words/fifty.mp3",
     "kind": "vocab",
     "title": "File:En-us-fifty.ogg",
     "page": "https://commons.wikimedia.org/wiki/File:En-us-fifty.ogg",
     "artist": "TheDaveRoss",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/find.mp3",
+    "kind": "irr",
+    "title": "File:En-us-find.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-find.ogg",
+    "artist": "Dvortygirl",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
@@ -1512,6 +1764,15 @@
     "licenseUrl": null
   },
   {
+    "path": "words/flew.mp3",
+    "kind": "irr",
+    "title": "File:En-us-flew.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-flew.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
     "path": "words/floor.mp3",
     "kind": "vocab",
     "title": "File:En-us-floor.ogg",
@@ -1519,6 +1780,15 @@
     "artist": "Dvortygirl",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/fly.mp3",
+    "kind": "irr",
+    "title": "File:En-us-fly.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-fly.ogg",
+    "artist": "Dvortygirl",
+    "license": "Public domain",
+    "licenseUrl": null
   },
   {
     "path": "words/food.mp3",
@@ -1539,11 +1809,38 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
+    "path": "words/forget.mp3",
+    "kind": "irr",
+    "title": "File:En-us-forget.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-forget.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/forgot.mp3",
+    "kind": "irr",
+    "title": "File:En-us-forgot.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-forgot.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
     "path": "words/forty.mp3",
     "kind": "vocab",
     "title": "File:En-us-forty.ogg",
     "page": "https://commons.wikimedia.org/wiki/File:En-us-forty.ogg",
     "artist": "TheDaveRoss",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/found.mp3",
+    "kind": "irr",
+    "title": "File:En-us-found.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-found.ogg",
+    "artist": "Dvortygirl",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
@@ -1593,6 +1890,24 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
+    "path": "words/gave.mp3",
+    "kind": "irr",
+    "title": "File:En-us-gave.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-gave.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/get.mp3",
+    "kind": "irr",
+    "title": "File:En-us-get.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-get.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
     "path": "words/girl.mp3",
     "kind": "vocab",
     "title": "File:En-us-girl.ogg",
@@ -1602,6 +1917,15 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
+    "path": "words/give.mp3",
+    "kind": "irr",
+    "title": "File:En-us-give.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-give.ogg",
+    "artist": "Muke Tever (User:Muke)",
+    "license": "Public domain",
+    "licenseUrl": null
+  },
+  {
     "path": "words/glasses.mp3",
     "kind": "vocab",
     "title": "File:LL-Q1860 (eng)-Grendelkhan-glasses.wav",
@@ -1609,6 +1933,24 @@
     "artist": "Grendelkhan",
     "license": "CC0",
     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+    "path": "words/go.mp3",
+    "kind": "irr",
+    "title": "File:En-us-go.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-go.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/got.mp3",
+    "kind": "irr",
+    "title": "File:En-us-got.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-got.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
     "path": "words/great.mp3",
@@ -1624,6 +1966,24 @@
     "kind": "vocab",
     "title": "File:En-us-green.ogg",
     "page": "https://commons.wikimedia.org/wiki/File:En-us-green.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/grew.mp3",
+    "kind": "irr",
+    "title": "File:En-us-grew.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-grew.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/grow.mp3",
+    "kind": "irr",
+    "title": "File:En-us-grow.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-grow.ogg",
     "artist": "Dvortygirl",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
@@ -1645,6 +2005,15 @@
     "artist": "Grendelkhan",
     "license": "CC0",
     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+    "path": "words/had.mp3",
+    "kind": "irr",
+    "title": "File:En-us-had.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-had.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
     "path": "words/hand.mp3",
@@ -1719,6 +2088,24 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
+    "path": "words/hear.mp3",
+    "kind": "irr",
+    "title": "File:En-us-hear.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-hear.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/heard.mp3",
+    "kind": "irr",
+    "title": "File:En-us-heard.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-heard.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
     "path": "words/help.mp3",
     "kind": "vocab",
     "title": "File:En-us-help.ogg",
@@ -1780,6 +2167,15 @@
     "artist": "Muke Tever (User:Muke)",
     "license": "Public domain",
     "licenseUrl": null
+  },
+  {
+    "path": "words/hold.mp3",
+    "kind": "vocab",
+    "title": "File:En-us-hold.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-hold.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
     "path": "words/hop.mp3",
@@ -1944,6 +2340,24 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
+    "path": "words/keep.mp3",
+    "kind": "irr",
+    "title": "File:En-us-keep.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-keep.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/kept.mp3",
+    "kind": "irr",
+    "title": "File:En-us-kept.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-kept.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
     "path": "words/key.mp3",
     "kind": "vocab",
     "title": "File:En-us-key.ogg",
@@ -1971,6 +2385,15 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
+    "path": "words/knew.mp3",
+    "kind": "irr",
+    "title": "File:En-us-knew.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-knew.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
     "path": "words/know.mp3",
     "kind": "vocab",
     "title": "File:En-us-know.ogg",
@@ -1978,6 +2401,15 @@
     "artist": "Dvortygirl",
     "license": "Public domain",
     "licenseUrl": null
+  },
+  {
+    "path": "words/lake.mp3",
+    "kind": "vocab",
+    "title": "File:En-us-lake.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-lake.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
     "path": "words/lamp.mp3",
@@ -2016,10 +2448,28 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
+    "path": "words/laugh.mp3",
+    "kind": "vocab",
+    "title": "File:En-us-laugh.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-laugh.ogg",
+    "artist": "Dvortygirl",
+    "license": "Public domain",
+    "licenseUrl": null
+  },
+  {
     "path": "words/learn.mp3",
     "kind": "vocab",
     "title": "File:En-us-learn.ogg",
     "page": "https://commons.wikimedia.org/wiki/File:En-us-learn.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/leave.mp3",
+    "kind": "irr",
+    "title": "File:En-us-leave.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-leave.ogg",
     "artist": "Dvortygirl",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
@@ -2106,6 +2556,42 @@
     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
+    "path": "words/lose.mp3",
+    "kind": "irr",
+    "title": "File:En-us-lose.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-lose.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/lost.mp3",
+    "kind": "irr",
+    "title": "File:En-us-lost.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-lost.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/made.mp3",
+    "kind": "irr",
+    "title": "File:En-us-made.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-made.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/make.mp3",
+    "kind": "vocab",
+    "title": "File:En-us-make.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-make.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
     "path": "words/man.mp3",
     "kind": "word",
     "title": "File:En-us-man.ogg",
@@ -2187,10 +2673,37 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
+    "path": "words/meet.mp3",
+    "kind": "irr",
+    "title": "File:En-us-meet.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-meet.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/meeting.mp3",
+    "kind": "vocab",
+    "title": "File:En-us-meeting.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-meeting.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
     "path": "words/mess.mp3",
     "kind": "word",
     "title": "File:En-us-mess.ogg",
     "page": "https://commons.wikimedia.org/wiki/File:En-us-mess.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/met.mp3",
+    "kind": "irr",
+    "title": "File:En-us-met.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-met.ogg",
     "artist": "Dvortygirl",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
@@ -2421,6 +2934,15 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
+    "path": "words/noisy.mp3",
+    "kind": "vocab",
+    "title": "File:En-us-noisy.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-noisy.ogg",
+    "artist": "Neskaya",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
     "path": "words/noodles.mp3",
     "kind": "vocab",
     "title": "File:En-us-noodles.ogg",
@@ -2502,6 +3024,15 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
+    "path": "words/office.mp3",
+    "kind": "vocab",
+    "title": "File:En-us-office.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-office.ogg",
+    "artist": "Dvortygirl",
+    "license": "Public domain",
+    "licenseUrl": null
+  },
+  {
     "path": "words/often.mp3",
     "kind": "vocab",
     "title": "File:En-us-often.ogg",
@@ -2538,10 +3069,28 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
+    "path": "words/online.mp3",
+    "kind": "vocab",
+    "title": "File:En-us-online.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-online.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
     "path": "words/only.mp3",
     "kind": "vocab",
     "title": "File:En-us-only.ogg",
     "page": "https://commons.wikimedia.org/wiki/File:En-us-only.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/paid.mp3",
+    "kind": "irr",
+    "title": "File:En-us-paid.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-paid.ogg",
     "artist": "Dvortygirl",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
@@ -2578,6 +3127,15 @@
     "kind": "vocab",
     "title": "File:En-us-park.ogg",
     "page": "https://commons.wikimedia.org/wiki/File:En-us-park.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/pay.mp3",
+    "kind": "irr",
+    "title": "File:En-us-pay.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-pay.ogg",
     "artist": "Dvortygirl",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
@@ -2655,6 +3213,15 @@
     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
+    "path": "words/picnic.mp3",
+    "kind": "vocab",
+    "title": "File:LL-Q1860 (eng)-Simplificationalizer-picnic.wav",
+    "page": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Simplificationalizer-picnic.wav",
+    "artist": "Simplificationalizer",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
     "path": "words/pig.mp3",
     "kind": "word",
     "title": "File:En-us-pig.ogg",
@@ -2700,6 +3267,15 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
+    "path": "words/put.mp3",
+    "kind": "irr",
+    "title": "File:En-us-put.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-put.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
     "path": "words/question.mp3",
     "kind": "vocab",
     "title": "File:En-us-question.ogg",
@@ -2713,6 +3289,15 @@
     "kind": "word",
     "title": "File:En-us-quick.ogg",
     "page": "https://commons.wikimedia.org/wiki/File:En-us-quick.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/quiet.mp3",
+    "kind": "vocab",
+    "title": "File:En-us-quiet.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-quiet.ogg",
     "artist": "Dvortygirl",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
@@ -2736,6 +3321,15 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
+    "path": "words/ran.mp3",
+    "kind": "irr",
+    "title": "File:En-us-ran.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-ran.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
     "path": "words/read.mp3",
     "kind": "vocab",
     "title": "File:En-us-read.ogg",
@@ -2745,10 +3339,28 @@
     "licenseUrl": null
   },
   {
+    "path": "words/read_past.mp3",
+    "kind": "irr",
+    "title": "File:En-us-read-past.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-read-past.ogg",
+    "artist": "Dvortygirl",
+    "license": "Public domain",
+    "licenseUrl": null
+  },
+  {
     "path": "words/red.mp3",
     "kind": "word",
     "title": "File:En-us-red.ogg",
     "page": "https://commons.wikimedia.org/wiki/File:En-us-red.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/relax.mp3",
+    "kind": "vocab",
+    "title": "File:En-us-relax.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-relax.ogg",
     "artist": "Dvortygirl",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
@@ -2781,10 +3393,28 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
+    "path": "words/ride.mp3",
+    "kind": "irr",
+    "title": "File:En-us-ride.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-ride.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
     "path": "words/right.mp3",
     "kind": "vocab",
     "title": "File:En-us-right.ogg",
     "page": "https://commons.wikimedia.org/wiki/File:En-us-right.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/rode.mp3",
+    "kind": "irr",
+    "title": "File:En-us-rode.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-rode.ogg",
     "artist": "Dvortygirl",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
@@ -2835,6 +3465,42 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
+    "path": "words/sang.mp3",
+    "kind": "irr",
+    "title": "File:En-us-sang.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-sang.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/sat.mp3",
+    "kind": "irr",
+    "title": "File:En-us-sat.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-sat.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/saw.mp3",
+    "kind": "irr",
+    "title": "File:En-us-saw.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-saw.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/say.mp3",
+    "kind": "irr",
+    "title": "File:En-us-say.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-say.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
     "path": "words/school.mp3",
     "kind": "vocab",
     "title": "File:LL-Q1860 (eng)-Grendelkhan-school.wav",
@@ -2842,6 +3508,33 @@
     "artist": "Grendelkhan",
     "license": "CC0",
     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+    "path": "words/see.mp3",
+    "kind": "irr",
+    "title": "File:En-us-see.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-see.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/send.mp3",
+    "kind": "irr",
+    "title": "File:En-us-send.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-send.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/sent.mp3",
+    "kind": "irr",
+    "title": "File:En-us-sent.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-sent.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
     "path": "words/seventy.mp3",
@@ -2988,10 +3681,28 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
+    "path": "words/slept.mp3",
+    "kind": "irr",
+    "title": "File:En-us-slept.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-slept.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
     "path": "words/small.mp3",
     "kind": "vocab",
     "title": "File:En-us-small.ogg",
     "page": "https://commons.wikimedia.org/wiki/File:En-us-small.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/smile.mp3",
+    "kind": "vocab",
+    "title": "File:En-us-smile.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-smile.ogg",
     "artist": "Dvortygirl",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
@@ -3069,10 +3780,37 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
+    "path": "words/spend.mp3",
+    "kind": "irr",
+    "title": "File:En-us-spend.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-spend.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/spent.mp3",
+    "kind": "irr",
+    "title": "File:En-us-spent.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-spent.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
     "path": "words/spin.mp3",
     "kind": "word",
     "title": "File:En-us-spin.ogg",
     "page": "https://commons.wikimedia.org/wiki/File:En-us-spin.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/spoke.mp3",
+    "kind": "irr",
+    "title": "File:En-us-spoke.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-spoke.ogg",
     "artist": "Dvortygirl",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
@@ -3123,10 +3861,28 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
+    "path": "words/still.mp3",
+    "kind": "vocab",
+    "title": "File:En-us-still.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-still.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
     "path": "words/stomach.mp3",
     "kind": "vocab",
     "title": "File:En-us-stomach.ogg",
     "page": "https://commons.wikimedia.org/wiki/File:En-us-stomach.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/stood.mp3",
+    "kind": "irr",
+    "title": "File:En-us-stood.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-stood.ogg",
     "artist": "Dvortygirl",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
@@ -3195,6 +3951,15 @@
     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
+    "path": "words/swam.mp3",
+    "kind": "irr",
+    "title": "File:En-us-swam.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-swam.ogg",
+    "artist": "Sylvanmoon",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
     "path": "words/swim.mp3",
     "kind": "vocab",
     "title": "File:En-us-swim.ogg",
@@ -3222,6 +3987,33 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
+    "path": "words/take.mp3",
+    "kind": "irr",
+    "title": "File:En-us-take.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-take.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/talk.mp3",
+    "kind": "vocab",
+    "title": "File:En-us-talk.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-talk.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/taught.mp3",
+    "kind": "irr",
+    "title": "File:En-us-taught.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-taught.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
     "path": "words/tea.mp3",
     "kind": "vocab",
     "title": "File:En-us-tea.ogg",
@@ -3244,6 +4036,15 @@
     "kind": "vocab",
     "title": "File:En-us-teacher.ogg",
     "page": "https://commons.wikimedia.org/wiki/File:En-us-teacher.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/tell.mp3",
+    "kind": "irr",
+    "title": "File:En-us-tell.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-tell.ogg",
     "artist": "Dvortygirl",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
@@ -3375,6 +4176,15 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
+    "path": "words/thought.mp3",
+    "kind": "irr",
+    "title": "File:En-us-thought.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-thought.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
     "path": "words/time.mp3",
     "kind": "vocab",
     "title": "File:En-us-time.ogg",
@@ -3411,6 +4221,24 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
+    "path": "words/together.mp3",
+    "kind": "vocab",
+    "title": "File:En-us-together.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-together.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/told.mp3",
+    "kind": "irr",
+    "title": "File:En-us-told.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-told.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
     "path": "words/tomorrow.mp3",
     "kind": "vocab",
     "title": "File:En-us-tomorrow.ogg",
@@ -3429,10 +4257,28 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
+    "path": "words/took.mp3",
+    "kind": "irr",
+    "title": "File:En-us-took.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-took.ogg",
+    "artist": "Dvortygirl",
+    "license": "Public domain",
+    "licenseUrl": null
+  },
+  {
     "path": "words/top.mp3",
     "kind": "word",
     "title": "File:En-us-top.ogg",
     "page": "https://commons.wikimedia.org/wiki/File:En-us-top.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/tree.mp3",
+    "kind": "vocab",
+    "title": "File:En-us-tree.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-tree.ogg",
     "artist": "Dvortygirl",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
@@ -3474,6 +4320,15 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
+    "path": "words/twice.mp3",
+    "kind": "vocab",
+    "title": "File:En-us-twice.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-twice.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
     "path": "words/two.mp3",
     "kind": "vocab",
     "title": "File:En-us-two.ogg",
@@ -3510,6 +4365,24 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
+    "path": "words/understood.mp3",
+    "kind": "irr",
+    "title": "File:En-us-understood.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-understood.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/uniform.mp3",
+    "kind": "vocab",
+    "title": "File:En-us-uniform.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-uniform.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
     "path": "words/usually.mp3",
     "kind": "vocab",
     "title": "File:En-us-usually.ogg",
@@ -3523,6 +4396,15 @@
     "kind": "word",
     "title": "File:En-us-van.ogg",
     "page": "https://commons.wikimedia.org/wiki/File:En-us-van.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/wake.mp3",
+    "kind": "irr",
+    "title": "File:En-us-wake.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-wake.ogg",
     "artist": "Dvortygirl",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
@@ -3582,10 +4464,28 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
+    "path": "words/wave.mp3",
+    "kind": "vocab",
+    "title": "File:En-us-wave.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-wave.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
     "path": "words/we.mp3",
     "kind": "vocab",
     "title": "File:En-us-we.ogg",
     "page": "https://commons.wikimedia.org/wiki/File:En-us-we.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/wear.mp3",
+    "kind": "vocab",
+    "title": "File:En-us-wear.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-wear.ogg",
     "artist": "Dvortygirl",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
@@ -3609,6 +4509,15 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
+    "path": "words/weekday.mp3",
+    "kind": "vocab",
+    "title": "File:En-us-weekday.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-weekday.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
     "path": "words/weekend.mp3",
     "kind": "vocab",
     "title": "File:En-us-weekend.ogg",
@@ -3622,6 +4531,15 @@
     "kind": "vocab",
     "title": "File:En-us-well.ogg",
     "page": "https://commons.wikimedia.org/wiki/File:En-us-well.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/went.mp3",
+    "kind": "irr",
+    "title": "File:En-us-went.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-went.ogg",
     "artist": "Dvortygirl",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
@@ -3699,6 +4617,15 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
+    "path": "words/woke.mp3",
+    "kind": "irr",
+    "title": "File:En-us-woke.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-woke.ogg",
+    "artist": "Neskaya",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
     "path": "words/woman.mp3",
     "kind": "vocab",
     "title": "File:En-us-woman.ogg",
@@ -3721,6 +4648,15 @@
     "kind": "vocab",
     "title": "File:En-us-write.ogg",
     "page": "https://commons.wikimedia.org/wiki/File:En-us-write.ogg",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "path": "words/wrote.mp3",
+    "kind": "irr",
+    "title": "File:En-us-wrote.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:En-us-wrote.ogg",
     "artist": "Dvortygirl",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"

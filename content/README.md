@@ -275,3 +275,137 @@ Total = points / max points over all scored questions; pass when total ≥ `pass
 - Pool sizes (≥ 3× what one attempt draws): grammar `be` + `third-person-s` ≥ 45, the other tags together ≥ 45; listening ≥ 30 (tags `number`, `price`, `time`, `personal`); reading ≥ 3 passages of 70–90 words with exactly 5 questions each.
 - Listening `text` is shown after answering; `say` is what TTS reads (required for digits, prices, times).
 - `cloze` answers are compared case-insensitively after trimming and normalizing full-width punctuation.
+
+---
+
+# M3a additions (Stage S2 framework + pilot)
+
+Syllabus, unit vocabulary split, story arc and story slots: **content/s2/SYLLABUS.md**.
+S2 opens when `progress.tests.test_s1` has `passedAt` or `softUnlocked`.
+
+## s2/lessons/uU-lL.json — S2 standard lessons (id `s2-uU-lL`, `stage: 2`)
+
+Same schema and A/B/C flow as S1 lessons (see "M2a additions"), with these differences:
+- `order` runs 1..28 within S2. ≤16 new items per lesson (≤8 per day), about 12 words + 4 chunks.
+- New items may also be irregular verbs (`iv_` ids) once the syllabus reaches the past tense.
+- Chinese scaffolding: dialogue and reader `zh` stay (S2 hides them by default in the UI; the learner can open them).
+- New exercise type `transform` (below). Each S2 lesson has at least 2 transform exercises on day B or C.
+
+### Exercise type `transform`
+
+```json
+{ "id": "s2-u1-l2-e9", "day": "B", "type": "transform",
+  "from": "She works here.", "instructionZh": "改成现在进行时：她现在正在这里工作。",
+  "answers": ["She is working here.", "She's working here."],
+  "hintZh": "be + 动词 -ing", "explainZh": "现在进行时：主语 + am/is/are + 动词-ing。", "tag": "tense" }
+```
+- `answers`: every accepted full sentence. Comparison: trim, collapse spaces, normalize full-width punctuation and curly quotes, case-insensitive on the first letter only, final `.`/`?`/`!` must match the first answer's type when present (missing final punctuation is accepted).
+- Typed input (AnswerInput rules: no autocorrect/autocapitalize/spellcheck). Wrong answers show a word diff against the closest accepted answer and `explainZh`.
+
+### Mistake tags (all exercises)
+
+Use these `tag` values so the mistakes book (#/mistakes) can group them:
+`third-person-s`, `tense` (any tense choice/form), `past` (past forms, did), `article`, `word-order`, `prep`, `plural`, `pron` (pronunciation, pairs), `vocab`, `chunk`, `listening`, `dictation`, `reading`, plus the S1 grammar tags (`be`, `do-does`, `there-be`, `can`, `a-an`, `this-that`, `have-has`, `wh`, `imperative`). `a-an` counts as article in the book.
+S1 lessons also use older tags from before this list (`he-she`, `time`, `present-simple`, `frequency`, `some-any`, `adjective`, `and-but`); lib/mistakes.js maps them, and they are accepted for S1 only. New lessons use the list above.
+
+## s2/lexicon/uN.json — S2 words (`lx_` ids, same shape as S1 plus `forms`)
+
+```json
+{ "id": "lx_usually", "en": "usually", "pos": "adv", "zh": "通常", "ipa": "/ˈjuːʒuəli/", "ipaAlt": null,
+  "say": null, "audio": "words/usually.mp3", "lessonId": "s2-u1-l1", "theme": "frequency",
+  "forms": [] }
+```
+- `forms`: inflected or contracted forms the reader should map to this word when they are irregular or not derivable by simple rules (`"forms": ["children"]` for child). Regular -s/-es/-ies/-ed/-ing/'s forms are derived automatically and need not be listed.
+- Themes add: `routine meal restaurant transport city weather season emotion phrasal-verb connector`.
+
+## s2/chunks/uN.json — S2 chunks (same as S1 chunks)
+
+## s2/irregular-verbs.json — 50 irregular verbs (`iv_` ids, kind `irr`)
+
+```json
+{ "id": "iv_buy", "base": "buy", "past": "bought", "zh": "买", "group": "ought",
+  "groupZh": "-ought / -aught：读 /ɔːt/（美式 /ɑːt/）",
+  "ipaBase": "/baɪ/", "ipaPast": "/bɑːt/", "ipaPastAlt": "/bɔːt/",
+  "say": null, "sayPast": null,
+  "audio": "words/buy.mp3", "audioPast": "words/bought.mp3",
+  "example": { "en": "I bought a coffee this morning.", "zh": "我今天早上买了一杯咖啡。" },
+  "lessonId": null }
+```
+- Grouped by sound/spelling pattern (`group` id + `groupZh` explanation), 5–10 groups.
+- `sayPast` when TTS would misread the past form (read → "red").
+- `example.say` (optional): what TTS reads for the example sentence when it would misread it (`"I red a good book last week."`).
+- `audioPast` may equal `audio` only when both forms sound the same (put, cut); otherwise use its own file or null (TTS then reads `sayPast || past`). check-content enforces this.
+  A past form spelt like its base but said differently (read) uses its own file, `words/read_past.mp3`,
+  mapped to its Commons recording in content/audio-sources.json `pathOverrides` (audio path → Commons file).
+- `lessonId` stays null until the lesson that lists the verb in newItems exists (content/s2/SYLLABUS.md plans s2-u4-l4 … s2-u7-l3); check-content errors when the two disagree.
+- `lessonId`: the S2 lesson that introduces it in newItems, or null (then it is only learnt from #/irregular).
+- SRS faces (content/index.js FACES.irr): `spell` (see base + zh, type the past), `listen` (hear the past, pick the verb), `sentence` (see the example's Chinese, say/write the English with the past form, then reveal and self-grade). One face per session, rotating.
+
+## s2/stories/stNN.json — series stories (id `s2-stNN`)
+
+Same shape as S1 readers (`s1/readers`) plus:
+```json
+{ "id": "s2-st01", "stage": 2, "unit": 1, "order": 1, "afterLessonId": "s2-u1-l2",
+  "titleEn": "…", "titleZh": "…", "episode": 1,
+  "sentences": [ { "en": "…", "zh": "…", "say": null } ],
+  "glossary": [ { "en": "…", "zh": "…", "ipa": "…", "noteZh": null } ],
+  "questions": [ { "id": "s2-st01-q1", "prompt": "…", "options": ["…"], "answer": 0, "explainZh": "…" } ] }
+```
+- 100–150 words, the fixed protagonist and continuing plot from the SYLLABUS story bible, new words ≤5% (glossary 3–7 words), 4–5 questions.
+
+## Reader words (`rw_` ids, kind `rw`)
+
+Every glossary word of an S1 reader or S2 story is an SRS item the learner may add from the reader
+("加入复习"). id = `rw_` + lowercase word with non-alphanumerics as `_` (content/index.js `readerWordsById`;
+the first reader that glosses a word owns it). Faces as lex: `zh2en`, `listen`. Never enrolled automatically.
+
+Twins: when a glossary word is also a course item with the same English (rw_busy and lx_busy;
+content/index.js `readerWordTwins` / `readerWordOfCourseItem`), 加入复习 treats it as already in review once
+either id is enrolled, and enrolling the lx_/ch_ item (srs.enroll) takes over the rw_ cards and exposure,
+keeping their schedule.
+
+## Exposure
+
+When a reader/story is finished, every token in it that maps (via lib/lemma.js) to an SRS item the learner has
+enrolled (lx_, iv_, rw_, sw_, w_) counts one exposure: `exposure[itemId] += 1` (once per item per reading).
+
+## write/tasks.json — writing tasks (#/write/:taskId)
+
+```json
+{ "id": "wt_s2_my_day", "stage": 2, "afterLessonId": "s2-u1-l4", "kind": "diary",
+  "titleZh": "我的一天", "titleEn": "My day",
+  "promptZh": "写 40–60 词，说说你平常的一天和今天有什么不一样。",
+  "steps": [ { "labelZh": "时间", "hintZh": "On weekdays I usually …" }, { "labelZh": "事件", "hintZh": "…" }, { "labelZh": "感受", "hintZh": "…" } ],
+  "minWords": 40, "maxWords": 60,
+  "checklistZh": ["…"],
+  "anchors": { "fail": { "en": "…", "noteZh": "…" }, "pass": { "en": "…", "noteZh": "…" }, "good": { "en": "…", "noteZh": "…" } },
+  "feedbackFocusZh": ["一般现在时和现在进行时有没有用对", "频率副词的位置"] }
+```
+- Task ids start with `wt_` (not `w_`, which is phonics words). They are not SRS items.
+- `feedbackFocusZh` feeds the 导出求反馈 prompt.
+- Optional `steps[].starters`: English sentence starters the page can insert at the cursor (`___` marks the blank it selects); `hintZh` stays a Chinese hint.
+- Optional `minSentences` / `maxSentences`: a sentence range shown next to the word range.
+- The learner's work: `drafts[taskId] = { text, updatedAt, entryId?, selfLevel? }` (entryId: the portfolio entry being edited) and `portfolio: [{ id, taskId, title, text, words, selfLevel, createdAt, updatedAt }]` (lib/portfolio.js).
+- `stage` + `afterLessonId` decide when a task opens; check-content warns when an anchor's word count is outside minWords..maxWords.
+
+## links.json — external resources (#/links)
+
+```json
+{ "id": "voa-le", "titleEn": "VOA Learning English", "titleZh": "美国之音慢速英语",
+  "url": "https://learningenglish.voanews.com/", "kind": "listen", "levels": ["S2", "S3"],
+  "cnAccess": "blocked", "free": true, "license": null,
+  "noteZh": "慢速新闻和分级节目，配文字稿。" }
+```
+- `kind`: `read` | `listen` | `both`. `cnAccess`: `ok` | `slow` | `blocked` | `unknown` (whether it opens from mainland China; use `unknown` unless known for certain).
+- Only links that were checked to open (HTTP 200 or a normal redirect) when written. Links only, nothing hosted.
+
+## Grammar card timeline (optional field)
+
+```json
+"timeline": { "now": "现在", "marks": [
+  { "label": "I work every day.", "kind": "habit", "zh": "习惯：每天都这样" },
+  { "label": "I'm working now.", "kind": "now", "zh": "正在：说话这一刻" },
+  { "label": "I worked yesterday.", "kind": "past", "zh": "过去：已经结束" } ] }
+```
+`kind`: `habit` (repeated dots across the line), `now` (a bracket around the now point), `past` (a point left of now),
+`future` (right of now, for later stages). GrammarCard renders it as a static inline SVG.

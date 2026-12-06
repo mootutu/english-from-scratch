@@ -1,0 +1,175 @@
+[
+  {
+    "id": "wt_s1_my_day",
+    "stage": 1,
+    "afterLessonId": "s1-u4-l4",
+    "kind": "paragraph",
+    "titleZh": "平常的一天",
+    "titleEn": "My day",
+    "promptZh": "写一小段话（30–60 词），说说你平常的一天：几点起床、白天做什么、晚上和周末做什么。也可以写一位家人的一天，写他或她时动词要加 -s。",
+    "steps": [
+      {
+        "labelZh": "早上",
+        "hintZh": "几点起床，起床后做什么。时间放在句末，前面用 at。",
+        "starters": ["I get up at ___ every day.", "I take a shower and have breakfast."]
+      },
+      {
+        "labelZh": "白天",
+        "hintZh": "几点上班或上学，怎么去。写家人时动词加 -s。",
+        "starters": ["After that, I take the bus to work.", "I start work at ___ and finish at ___.", "My ___ works at ___."]
+      },
+      {
+        "labelZh": "晚上和周末",
+        "hintZh": "晚上常做什么，周末做什么、不做什么。频率词放在动词前面。",
+        "starters": ["In the evening, I usually ___.", "On the weekend, I sometimes ___.", "I don't ___ on the weekend."]
+      }
+    ],
+    "minWords": 30,
+    "maxWords": 60,
+    "checklistZh": [
+      "动词前面不加 am / is：写 I get up，不写 I am get up",
+      "写家人时动词加 -s：My mother cooks. She watches TV.",
+      "时间放在句末，前面用 at：at seven, at 7:30",
+      "always / usually / sometimes / never 放在动词前面",
+      "否定用 don't / doesn't，doesn't 后面用动词原形",
+      "句首大写，I 永远大写，句末用英文句号"
+    ],
+    "anchors": {
+      "fail": {
+        "en": "i get up at 6:30 every day. I am take the bus to work. My husband work at home, he cook lunch. in the evening we watch TV always. On the weekend I not go out.",
+        "noteZh": "i 和 in 在句首要大写；I am take 多了 am，写 I take the bus to work.；my husband 后面的动词要加 -s：works、cooks；两句话不能只用逗号连起来，写成 My husband works at home, and he cooks lunch.；always 放在动词前面：we always watch TV；I not go out 要写成 I don't go out。"
+      },
+      "pass": {
+        "en": "I get up at 6:30 every day. I take the bus to work. My husband works at home, and he cooks lunch. In the evening, we usually watch TV. I go to bed at eleven.",
+        "noteZh": "达标：动词原形和 -s 都用对了，时间放在句末，usually 的位置正确。可以再写一句周末，用上 don't 或 never。"
+      },
+      "good": {
+        "en": "I get up at 6:30 every day and have breakfast. After that, I take the bus to work. I start work at nine and finish at six. My husband works at home, and he always cooks dinner. In the evening, my son does his homework, and I sometimes read. On the weekend, I don't get up early.",
+        "noteZh": "优秀：按早上、白天、晚上、周末的顺序写；After that 把前后两句连起来；works、cooks、does 都加了 -s（do 变成 does）；always、sometimes 的位置对，最后一句用 don't 写周末，很自然。"
+      }
+    },
+    "feedbackFocusZh": [
+      "一般现在时：I / you / we / they 后面用动词原形，he / she 后面的动词加 -s",
+      "always / usually / sometimes / never 的位置",
+      "时间的说法和 at / in / on",
+      "don't / doesn't 的否定句",
+      "大小写和英文标点"
+    ]
+  },
+  {
+    "id": "wt_s1_about_me",
+    "stage": 1,
+    "afterLessonId": "s1-u6-l4",
+    "kind": "intro",
+    "titleZh": "介绍我自己",
+    "titleEn": "About me",
+    "promptZh": "写 5–8 句话（40–80 词）介绍你自己：名字、国家和城市、工作、家人、平时做什么，再说一件你会做和一件你不会做的事。至少用一次 and、一次 but。",
+    "steps": [
+      {
+        "labelZh": "我是谁",
+        "hintZh": "名字、来自哪个国家、住在哪个城市。",
+        "starters": ["My name is ___.", "I'm from ___, and I live in ___."]
+      },
+      {
+        "labelZh": "工作和家人",
+        "hintZh": "职业前面加 a 或 an；家里有谁，他们做什么。",
+        "starters": ["I'm a ___.", "I'm an ___.", "I have ___.", "My ___ is a ___."]
+      },
+      {
+        "labelZh": "日常和爱好",
+        "hintZh": "平时和周末做什么，会做什么、不会做什么。",
+        "starters": ["On the weekend, I usually ___.", "In my free time, I ___.", "I can ___, but I can't ___."]
+      }
+    ],
+    "minWords": 40,
+    "maxWords": 80,
+    "minSentences": 5,
+    "maxSentences": 8,
+    "checklistZh": [
+      "写够 5–8 句，每句句首大写，I 永远大写",
+      "职业前面有 a / an：I'm a nurse. I'm an engineer.",
+      "I'm 后面不再跟动词原形：写 I work，不写 I'm work",
+      "he / she 后面的动词加 -s：My wife works at a bank.",
+      "can / can't 后面用动词原形",
+      "至少用一次 and、一次 but，连两句话时前面加逗号"
+    ],
+    "anchors": {
+      "fail": {
+        "en": "my name is Zhang Wei. I from China, I live in Shanghai. I am driver. I have a wife, she work in a bank. I'm usually go home at six. I can play basketball but I no can swim.",
+        "noteZh": "my 在句首要大写；I from China 少了 am；两句话不能只用逗号连，要写 I'm from China, and I live in Shanghai.；driver 前面少了 a；she 后面用 works：she works in a bank（也可以说 at a bank）；I'm usually go 多了 'm，写 I usually go home at six.；「不会」是 can't，不是 no can；but 前面加逗号。"
+      },
+      "pass": {
+        "en": "My name is Zhang Wei. I'm from China, and I live in Shanghai. I'm a driver. I have a wife and a son. My wife is a nurse. I go home at six every day. I can play basketball, but I can't swim.",
+        "noteZh": "达标：7 句话，大小写、a / an 都用对了，时间放在句末；用了 and 和 but，but 前面有逗号。可以再多写一点平时和周末做什么。"
+      },
+      "good": {
+        "en": "Hi, my name is Zhang Wei. I'm from China, and I live in Shanghai with my family. I'm a driver, and I work from Monday to Friday. My wife is a nurse, and she often works at night. We have a son, and he likes soccer. On the weekend, I usually play basketball with him. I can drive, but I can't swim. I'm still learning English.",
+        "noteZh": "优秀：8 句话，名字、城市、工作、家人和爱好都写到了；works、likes 加了 -s，often、usually 放在动词前面；用 and 连起两个短句，用 but 对比会和不会，逗号的位置都对。"
+      }
+    },
+    "feedbackFocusZh": [
+      "am / is / are 有没有漏掉或多加（I from China、I'm work 这类错误）",
+      "he / she 后面的动词有没有加 -s",
+      "职业前面的 a / an",
+      "can / can't 后面的动词原形",
+      "用 and / but 连两句话时的逗号，大小写和标点"
+    ]
+  },
+  {
+    "id": "wt_s2_my_day",
+    "stage": 2,
+    "afterLessonId": "s2-u1-l4",
+    "kind": "diary",
+    "titleZh": "我的一天：平时和今天",
+    "titleEn": "My day",
+    "promptZh": "写一篇 40–60 词的日记：先写现在的时间，再说你平时怎么过、今天或这周有什么不一样、此刻你和家人在做什么，最后写一句感受。平时的事用一般现在时，今天和此刻的事用 am / is / are + -ing。",
+    "steps": [
+      {
+        "labelZh": "时间",
+        "hintZh": "日记常常从现在的时间开头：星期几、几点、在哪里。",
+        "starters": ["It's ___ o'clock on ___.", "I'm at ___ now."]
+      },
+      {
+        "labelZh": "事件",
+        "hintZh": "先说平时（一般现在时 + 频率副词），再说今天或这周有什么不一样，此刻大家在做什么（am / is / are + -ing）。空格里写完整的 -ing 形式：working, making, sitting。",
+        "starters": ["On weekdays, I usually ___.", "I hardly ever ___.", "But this week, I'm ___.", "At the moment, my ___ is ___."]
+      },
+      {
+        "labelZh": "感受",
+        "hintZh": "用一两句说说你的感受，可以用学过的 happy、tired、busy、great。",
+        "starters": ["I'm a little tired, but I'm happy today.", "It's a great day."]
+      }
+    ],
+    "minWords": 40,
+    "maxWords": 60,
+    "checklistZh": [
+      "平时的事用一般现在时：On weekdays, I usually get up at seven.",
+      "今天、这周、此刻的事用 am / is / are + -ing：Today I'm staying home.",
+      "频率副词放在普通动词前面、be 动词后面：I usually walk. / I'm always busy.",
+      "today、this week 前面不加 in / on",
+      "he / she 的一般现在时动词加 -s，-ing 的拼写对：making, sitting",
+      "按「时间 → 事件 → 感受」的顺序写，40–60 词"
+    ],
+    "anchors": {
+      "fail": {
+        "en": "it's four o'clock on Sunday. On weekdays I am usually get up at six. But in this week I work from home. Now my husband cook noodles, my daughter is play cards with me. I very happy.",
+        "noteZh": "it's 在句首要大写；I am usually get up 多了 am，平时的习惯写 I usually get up；in this week 去掉 in，这周的暂时情况用进行时 I'm working from home；此刻在做的事用 be + -ing：my husband is cooking、my daughter is playing；两句话只用逗号连不行，中间加 and；I very happy 少了 am，写 I'm very happy；全文不到 40 词。"
+      },
+      "pass": {
+        "en": "It's four o'clock on Sunday. On weekdays, I usually get up at six and go to the office. But this week, I'm working from home. At the moment, my husband is cooking noodles. My daughter and I are playing cards. I'm happy today.",
+        "noteZh": "达标：时间、事件、感受都有；平时用 usually + 动词原形，这周和此刻用进行时，this week 前面没有介词。感受只有一句，可以再多写一点。"
+      },
+      "good": {
+        "en": "It's four o'clock on Sunday afternoon. On weekdays, I usually get up at six and take the bus to work. I hardly ever see my family before dinner. But this week, I'm working from home. At the moment, my husband is cooking noodles, and my daughter and I are playing cards. I'm a little tired, but I'm happy today.",
+        "noteZh": "优秀：按「时间 → 事件 → 感受」写；usually、hardly ever 放在动词前面；用 But this week 从平时转到这周，此刻的两个动作用 and 连起来；最后用 but 写出两种感受。"
+      }
+    },
+    "feedbackFocusZh": [
+      "一般现在时和现在进行时有没有用对",
+      "频率副词的位置",
+      "am / is / are 有没有漏掉或多加",
+      "-ing 的拼写",
+      "today、this week 前面有没有多加介词"
+    ]
+  }
+]

@@ -1,0 +1,111 @@
+{
+  "id": "s2-u1-l3",
+  "stage": 2,
+  "unit": 1,
+  "order": 3,
+  "titleZh": "平时和这周不一样",
+  "titleEn": "Usually… but this week",
+  "canDo": [
+    "我能对比平时和今天、这周：I usually work in the office, but this week I'm working from home.",
+    "我能分清 What do you do?（做什么工作）和 What are you doing?（此刻在干什么）。"
+  ],
+  "dialogue": {
+    "titleZh": "星期三上午的咖啡店",
+    "lines": [
+      { "speaker": "A", "name": "Nina", "en": "Lee? What are you doing here? You usually work on Wednesdays.", "zh": "Lee？你怎么在这儿？你星期三一般要上班啊。", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Hi, Nina. I'm working from home this week. They're painting my office.", "zh": "嗨，Nina。我这周在家办公，他们在粉刷我的办公室。", "say": null },
+      { "speaker": "A", "name": "Nina", "en": "But this isn't your home. It's a coffee shop.", "zh": "可这不是你家，是咖啡店啊。", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "I know. My street is very noisy at the moment.", "zh": "我知道。我家那条街这几天特别吵。", "say": null },
+      { "speaker": "A", "name": "Nina", "en": "And you're wearing a T-shirt. You usually wear a shirt to work.", "zh": "而且你穿着 T 恤。你上班一般穿衬衫的。", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Yes, it's a different week. But I have a meeting with my boss at eleven.", "zh": "是啊，这周不一样嘛。不过我十一点要和老板开会。", "say": null },
+      { "speaker": "A", "name": "Nina", "en": "In a T-shirt?", "zh": "穿着 T 恤开？", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Don't worry. My shirt is in my bag. Sorry, I'm answering emails now. Talk to you later.", "zh": "别担心，衬衫在我包里。不好意思，我现在得回邮件了。回头再聊。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_what_are_you_doing_here", "ch_at_the_moment", "ch_this_week", "ch_talk_to_you_later", "lx_work_from_home", "lx_office", "lx_wear", "lx_meeting"],
+    "B": ["lx_boss", "lx_email", "lx_coworker", "lx_different", "lx_uniform", "lx_online", "lx_take_a_nap", "lx_lunch_break"]
+  },
+  "grammarCardId": "g_simple_vs_continuous",
+  "pron": {
+    "titleZh": "be 的缩读：I'm / she's / they're",
+    "pointsZh": [
+      "说话时 am / is / are 几乎总是缩读：I am → I'm /aɪm/，she is → she's /ʃiːz/，they are → they're /ðer/，we are → we're /wɪr/。进行时里尤其常见：I'm working.",
+      "they're 和 there、their 读音一样，都是 /ðer/；we're /wɪr/ 别读成 where /wer/。听的时候靠前后文分辨，写的时候别写错。",
+      "缩读的 'm 和 's 很轻，但不能吞掉：She's wearing… 和 She wearing… 听起来只差一个 /z/，写出来就差一个 be。"
+    ],
+    "examples": [
+      { "en": "I'm working from home.", "ipa": "/aɪm ˈwɝːkɪŋ frəm ˈhoʊm/" },
+      { "en": "She's wearing a T-shirt.", "ipa": "/ʃiːz ˈwerɪŋ ə ˈtiːʃɝːt/" },
+      { "en": "They're painting my office.", "ipa": "/ðer ˈpeɪntɪŋ maɪ ˈɑːfɪs/" },
+      { "en": "We're talking.", "ipa": "/wɪr ˈtɑːkɪŋ/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s2-u1-l3-e1", "day": "A", "type": "listenPick", "itemId": "ch_what_are_you_doing_here", "optionIds": ["ch_what_are_you_doing_here", "ch_what_do_you_do", "ch_where_are_you_from", "ch_whats_up"], "tag": "listening" },
+    { "id": "s2-u1-l3-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "work from home", "right": "在家办公" },
+      { "left": "office", "right": "办公室" },
+      { "left": "wear", "right": "穿；戴" },
+      { "left": "meeting", "right": "会议" }
+    ], "tag": "vocab" },
+    { "id": "s2-u1-l3-e3", "day": "A", "type": "choice", "prompt": "你在超市碰到一个住在别的城市的老朋友，很意外。你说：", "options": ["What are you doing here?", "What do you do?", "Talk to you later."], "answer": 0, "explainZh": "What are you doing here? 是意外碰到熟人时说的「你怎么在这儿」。What do you do? 问的是职业。", "tag": "chunk" },
+    { "id": "s2-u1-l3-e4", "day": "A", "type": "choice", "prompt": "「我这周在家办公。」英语怎么说？", "options": ["I'm working from home this week.", "I'm working from home in this week.", "I'm working from home on this week."], "answer": 0, "explainZh": "this week 前面不加 in 或 on。这周是暂时的情况，所以用现在进行时。", "tag": "prep" },
+    { "id": "s2-u1-l3-e5", "day": "A", "type": "builder", "zh": "她穿着一件蓝衬衫。", "words": ["She's", "wearing", "a", "blue", "shirt."], "extra": ["wears", "in"], "explainZh": "「穿着」说的是此刻的样子，用 She's wearing。", "tag": "tense" },
+
+    { "id": "s2-u1-l3-e6", "day": "B", "type": "choice", "prompt": "Lee usually ___ a shirt to work.", "options": ["wears", "is wearing", "wearing"], "answer": 0, "explainZh": "usually 说的是平时的习惯，用一般现在时；Lee 是一个人，动词加 -s：wears。", "tag": "tense" },
+    { "id": "s2-u1-l3-e7", "day": "B", "type": "choice", "prompt": "Look! Nina ___ a T-shirt today.", "options": ["is wearing", "wears", "wear"], "answer": 0, "explainZh": "Look! 和 today 说的是此刻、今天的样子，用现在进行时 is wearing。", "tag": "tense" },
+    { "id": "s2-u1-l3-e8", "day": "B", "type": "cloze", "sentence": "I'm ___ emails at the moment.", "answers": ["answering"], "hintZh": "answer（回答；回复）的 -ing 形式。", "explainZh": "at the moment 表示此刻，I'm 后面接动词-ing：answering。answer 的 w 不发音。", "tag": "tense" },
+    { "id": "s2-u1-l3-e9", "day": "B", "type": "choice", "prompt": "朋友在电话里问：What are you doing? 你回答：", "options": ["I'm cooking dinner.", "I'm an engineer.", "I cook every day."], "answer": 0, "explainZh": "What are you doing? 问此刻在干什么，用进行时回答。I'm an engineer. 回答的是 What do you do?（你做什么工作）。", "tag": "tense" },
+    { "id": "s2-u1-l3-e10", "day": "B", "type": "transform", "from": "Anna works in the office.", "instructionZh": "这周情况不一样。用 work from home 的现在进行时，加上 this week：Anna 这周在家办公。", "answers": ["Anna is working from home this week.", "Anna's working from home this week.", "This week Anna is working from home.", "This week, Anna is working from home.", "This week Anna's working from home.", "This week, Anna's working from home."], "hintZh": "is + 动词-ing", "explainZh": "this week 是暂时的情况，用 is working；this week 放句末或句首都可以，前面不加 in。", "tag": "tense" },
+    { "id": "s2-u1-l3-e11", "day": "B", "type": "transform", "from": "I take a nap after lunch.", "instructionZh": "今天不一样。改成现在进行时的否定句，加上 today：我今天没在午睡。", "answers": ["I'm not taking a nap today.", "I am not taking a nap today.", "Today I'm not taking a nap.", "Today, I'm not taking a nap.", "Today I am not taking a nap.", "Today, I am not taking a nap.", "I'm not taking a nap after lunch today.", "I am not taking a nap after lunch today.", "Today I'm not taking a nap after lunch.", "Today, I'm not taking a nap after lunch.", "Today I am not taking a nap after lunch.", "Today, I am not taking a nap after lunch."], "hintZh": "I'm not + take 的 -ing 形式", "explainZh": "今天的情况用现在进行时：I'm not taking。take 去掉 e 再加 -ing。after lunch 可以留着，也可以去掉；不用 don't。", "tag": "tense" },
+    { "id": "s2-u1-l3-e12", "day": "B", "type": "matching", "promptZh": "上班的时候，把英文和中文配成对。", "pairs": [
+      { "left": "boss", "right": "老板；上司" },
+      { "left": "coworker", "right": "同事" },
+      { "left": "email", "right": "电子邮件" },
+      { "left": "uniform", "right": "制服" },
+      { "left": "lunch break", "right": "午休时间" }
+    ], "explainZh": "coworker 是美式常用的「同事」，co- 是「一起」，worker 是「工作的人」。", "tag": "vocab" },
+    { "id": "s2-u1-l3-e13", "day": "B", "type": "cloze", "sentence": "Mia is a nurse. She wears a white ___ at work.", "answers": ["uniform"], "options": ["uniform", "meeting", "email"], "explainZh": "护士上班穿的是 uniform（制服）。meeting 是会议，email 是邮件，都不能「穿」。", "tag": "vocab" },
+    { "id": "s2-u1-l3-e14", "day": "B", "type": "listenPick", "itemId": "lx_different", "optionIds": ["lx_different", "lx_online", "lx_busy", "lx_quiet"], "explainZh": "different 重音在第一个音节，中间的 e 很轻，常常听起来只有两个音节：DIF-rent。", "tag": "listening" },
+
+    { "id": "s2-u1-l3-e15", "day": "C", "type": "dictation", "text": "I'm working from home this week.", "hintZh": "六个词，I'm 算一个词。", "explainZh": "from 读得很轻 /frəm/，写的时候不能漏；this week 前面没有介词。", "tag": "dictation" },
+    { "id": "s2-u1-l3-e16", "day": "C", "type": "dictation", "text": "My meeting is online today.", "hintZh": "五个词，说今天的会在哪里开。", "explainZh": "online 是一个词，中间没有空格。meeting 的 ee 读长音 /iː/。", "tag": "dictation" },
+    { "id": "s2-u1-l3-e17", "day": "C", "type": "transform", "from": "Anna takes the bus to work.", "instructionZh": "今天不一样。用 walk 的现在进行时，加上 today：Anna 今天走路去上班。", "answers": ["Anna is walking to work today.", "Anna's walking to work today.", "Today Anna is walking to work.", "Today, Anna is walking to work.", "Today Anna's walking to work.", "Today, Anna's walking to work."], "hintZh": "is + 动词-ing", "explainZh": "平时坐公交用一般现在时 takes；今天的例外用进行时 is walking。to work 不变。", "tag": "tense" },
+    { "id": "s2-u1-l3-e18", "day": "C", "type": "choice", "prompt": "读物里，Anna 这周的会是怎么开的？", "options": ["在网上开", "在办公室开", "在咖啡店开"], "answer": 0, "explainZh": "读物里说：Today her meeting is online. 这周她在家办公，坐在沙发上开会。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "A different week",
+    "titleZh": "不一样的一周",
+    "sentences": [
+      { "en": "Anna usually goes to the office at eight.", "zh": "Anna 平时八点去办公室。" },
+      { "en": "She has a meeting with her boss every Monday.", "zh": "她每个星期一都和老板开会。" },
+      { "en": "On her lunch break, she has lunch with her coworkers.", "zh": "午休时，她和同事们一起吃午饭。" },
+      { "en": "After lunch, she sometimes takes a nap at her desk.", "zh": "吃完午饭，她有时候趴在桌上睡一会儿。" },
+      { "en": "But this week is different.", "zh": "可是这周不一样。" },
+      { "en": "Anna is working from home this week.", "zh": "Anna 这周在家办公。" },
+      { "en": "At the moment, she is sitting on her sofa.", "zh": "此刻她正坐在沙发上。" },
+      { "en": "She isn't wearing a shirt. She's wearing a T-shirt.", "zh": "她没穿衬衫，穿的是 T 恤。" },
+      { "en": "Today her meeting is online.", "zh": "今天她的会在网上开。" },
+      { "en": "Her boss is talking, and her coworkers are listening.", "zh": "老板在讲话，同事们在听。" },
+      { "en": "Anna's cat is sleeping next to her laptop.", "zh": "Anna 的猫在她的笔记本电脑旁边睡觉。" },
+      { "en": "It's a quiet week, and Anna likes it.", "zh": "这是安静的一周，Anna 挺喜欢的。" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 4–5 句话：你平时怎样（上班或上学、穿什么、午休做什么），这周或今天有什么不一样。至少用一次 usually，一次 but this week 或 but today。进行时的空格里写完整的 -ing 形式：working, making, sitting。",
+    "templates": ["I usually ___.", "On my lunch break, I ___.", "But this week, I'm ___.", "Today I'm wearing ___.", "At the moment, I'm ___."],
+    "checklistZh": [
+      "平时的事用一般现在时：I usually work.",
+      "今天、这周、此刻的事用 am / is / are + -ing",
+      "this week、today 前面不加 in / on",
+      "he / she 的一般现在时动词加 -s：She usually wears …",
+      "句首大写，句末用英文句号"
+    ],
+    "anchors": {
+      "fail": { "en": "I am usually work in the office. But in this week I work from home. Today I wearing a T-shirt.", "noteZh": "I am usually work 多了 am，平时的习惯写 I usually work；in this week 去掉 in；这周的暂时情况要用进行时 I'm working from home；I wearing 少了 am。" },
+      "pass": { "en": "I usually work in the office. But this week I'm working from home. Today I'm wearing a T-shirt.", "noteZh": "达标：平时用一般现在时，这周和今天用进行时，this week 前面没有介词。" },
+      "good": { "en": "I'm a teacher, and I usually work at a school. On my lunch break, I usually take a nap. But this week is different. I'm working from home, and my classes are online. At the moment, I'm sitting in the kitchen and answering emails.", "noteZh": "优秀：用 But this week is different. 自然地转到「这周」；两种时态对比清楚；at the moment 后面两个 -ing 动作用 and 连起来。" }
+    }
+  }
+}
