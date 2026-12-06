@@ -1,0 +1,121 @@
+/* RecordCompare: record yourself, compare with the model */
+
+.record-compare {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  min-width: 0;
+}
+
+.record-compare__title {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.record-compare__hint {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.record-compare__row {
+  gap: 8px;
+}
+
+.record-compare__btn {
+  min-height: 40px;
+  padding: 8px 14px;
+}
+
+.record-compare__btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.record-compare__btn.is-playing {
+  border-color: var(--info);
+  background: var(--info-wash);
+}
+
+.record-compare__btn--rec {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+  color: var(--accent-ink);
+}
+
+.record-compare__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+}
+
+.record-compare__dot.is-live {
+  animation: record-compare-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes record-compare-pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .record-compare__dot.is-live {
+    animation: none;
+  }
+}
+
+.record-compare__meter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.record-compare__progress {
+  flex: 1;
+}
+
+.record-compare__progress .progress__bar {
+  transition: width 0.25s linear;
+}
+
+.record-compare__clock {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.record-compare__checks {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface-strong);
+  font-size: 0.88rem;
+  color: var(--text-soft);
+}
+
+.record-compare__checks-title {
+  margin: 0 0 6px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.record-compare__checks ul {
+  margin: 0;
+  padding-left: 1.2em;
+  display: grid;
+  gap: 4px;
+}
+
+.record-compare__status {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-soft);
+}
+
+.record-compare__error {
+  margin: 0;
+}

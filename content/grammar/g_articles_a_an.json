@@ -1,0 +1,30 @@
+{
+  "id": "g_articles_a_an",
+  "stage": 1,
+  "titleZh": "a / an：说职业要加 a",
+  "titleEn": "a and an",
+  "explainZh": [
+    "说一个人是做什么的，职业名词前面要加 a 或 an：I'm a teacher.",
+    "看后面那个词开头的读音：辅音开头用 a（a doctor），元音开头用 an（an engineer, an artist）。",
+    "a 和 an 读得很轻：a 读 /ə/，an 读 /ən/，和后面的词连在一起读。"
+  ],
+  "table": {
+    "head": ["后面的词开头是", "用", "例子"],
+    "rows": [
+      ["辅音", "a", "a teacher, a doctor, a nurse"],
+      ["元音", "an", "an engineer, an artist, an English teacher"]
+    ]
+  },
+  "examples": [
+    { "en": "I'm a teacher.", "zh": "我是老师。" },
+    { "en": "He's a doctor.", "zh": "他是医生。" },
+    { "en": "I'm an engineer.", "zh": "我是工程师。" },
+    { "en": "She's an artist.", "zh": "她是艺术家。" },
+    { "en": "Anna is an English teacher.", "zh": "Anna 是英语老师。" }
+  ],
+  "pitfallZh": "中文说「我是老师」，不需要「一个」，所以很多人会说 I'm teacher. 英语里一个人的职业前一定要有 a 或 an：I'm a teacher. 另外，a 平时不读字母名 /eɪ/，而是轻轻的 /ə/。",
+  "quick": [
+    { "type": "choice", "prompt": "He's ___ doctor.", "options": ["a", "an", "（不填）"], "answer": 0, "explainZh": "doctor 以辅音 /d/ 开头，用 a。" },
+    { "type": "choice", "prompt": "She's ___ artist.", "options": ["a", "an", "（不填）"], "answer": 1, "explainZh": "artist 以元音开头，用 an。" }
+  ]
+}

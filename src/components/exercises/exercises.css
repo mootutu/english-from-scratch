@@ -299,3 +299,323 @@
     transition: none;
   }
 }
+
+/* ---------- Choice (also used for Cloze tap options) ---------- */
+
+.ex-choice__prompt {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.ex-choice__prompt[lang='en'] {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+}
+
+.ex-choice__options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ex-choice__option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1rem;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease), opacity 0.2s var(--ease);
+}
+
+.ex-choice__option:hover:not(:disabled) {
+  border-color: var(--text);
+}
+
+.ex-choice__option:disabled {
+  cursor: default;
+}
+
+.ex-choice__letter {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--surface-strong);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-soft);
+}
+
+.ex-choice__text {
+  overflow-wrap: anywhere;
+}
+
+.ex-choice__text[lang='en'] {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+}
+
+.ex-choice__option.is-right {
+  border-color: var(--ok);
+  background: var(--ok-wash);
+}
+
+.ex-choice__option.is-wrong {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+}
+
+.ex-choice__option.is-dim {
+  opacity: 0.5;
+}
+
+.ex__feedback:focus {
+  outline: none;
+}
+
+.ex__feedback:focus-visible {
+  outline: 2px solid var(--info);
+  outline-offset: 2px;
+}
+
+/* ---------- Cloze ---------- */
+
+.ex-cloze__sentence {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.ex-cloze__gap {
+  display: inline-block;
+  min-width: 3.5em;
+  margin: 0 2px;
+  padding: 0 6px;
+  border-bottom: 2px solid var(--line-strong);
+  text-align: center;
+  line-height: 1.3;
+}
+
+.ex-cloze__gap.is-right {
+  border-color: var(--ok);
+  background: var(--ok-wash);
+}
+
+.ex-cloze__gap.is-wrong {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+}
+
+.ex-cloze__options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 96px), 1fr));
+  gap: 10px;
+}
+
+.ex-cloze__option {
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+}
+
+.ex-cloze__form,
+.ex-dict__form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ex-cloze__full,
+.ex-build__answer,
+.ex-dict__answer {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- SentenceBuilder ---------- */
+
+.ex-build__zh {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+.ex-build__line,
+.ex-build__pool {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ex-build__line {
+  min-height: 72px;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px dashed var(--line-strong);
+  border-bottom: 1px dashed var(--line-strong);
+}
+
+.ex-build__placeholder {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.ex-build__tile {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  box-shadow: 0 1px 0 var(--line-strong);
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.ex-build__tile.is-placed {
+  border-color: var(--text);
+}
+
+.ex-build__tile:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.ex-build__tile:disabled {
+  cursor: default;
+}
+
+.ex-build__pool .ex-build__tile:disabled {
+  opacity: 0.3;
+  box-shadow: none;
+}
+
+/* ---------- Word diff (SentenceBuilder, Dictation) ---------- */
+
+.ex-diff {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+.ex-diff__tok {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 0 4px;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.ex-diff__tok del,
+.ex-diff__tok.is-extra {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.ex-diff__tok ins,
+.ex-diff__tok.is-missing {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.ex-diff__tok.is-wrong,
+.ex-diff__tok.is-missing {
+  background: var(--accent-wash);
+}
+
+/* ---------- Matching ---------- */
+
+.ex-match__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.ex-match__col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ex-match__item {
+  min-height: 52px;
+  padding: 8px 10px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.ex-match__item[lang='en'] {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+}
+
+.ex-match__item.is-selected {
+  border-color: var(--info);
+  background: var(--info-wash);
+  box-shadow: 0 0 0 2px var(--info);
+}
+
+.ex-match__item.is-wrong {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+}
+
+.ex-match__item.is-right {
+  border-color: var(--ok);
+  background: var(--ok-wash);
+  cursor: default;
+}
+
+.ex-match__status {
+  min-height: 1.5em;
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-soft);
+}
+
+.ex-render__explain {
+  margin: 12px 0 0;
+  line-height: 1.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ex-choice__option,
+  .ex-build__tile,
+  .ex-match__item {
+    transition: none;
+  }
+}

@@ -8,7 +8,7 @@ import ListenPick from '../components/exercises/ListenPick'
 import SpellTiles from '../components/exercises/SpellTiles'
 import ReviewIllo from '../illustrations/ReviewIllo'
 import NoVoiceNotice from '../components/NoVoiceNotice'
-import { FACES, chunks, itemById, lessons, lessonsById, wordsById } from '../content'
+import { FACES, chunks, itemById, lessons, lessonsById, s1Chunks, s1Lexicon, sightWords, wordsById } from '../content'
 import { hasRecording, isSilent, playAudio, stopAll } from '../lib/audio'
 import { canSpeakEnglish, useCanSpeak } from '../lib/capability'
 import { recordPairAnswer } from '../lib/learning'
@@ -27,7 +27,7 @@ import './Review.css'
 
 const SESSION_CAP = 60
 
-const KIND_ZH = { letter: '字母', word: '单词', pair: '听辨', chunk: '语块' }
+const KIND_ZH = { letter: '字母', word: '单词', sight: '视觉词', pair: '听辨', chunk: '语块', lex: 'S1 单词' }
 
 const GRADES = [
   { rating: Rating.Again, zh: '忘了', tone: 'again' },
@@ -118,16 +118,38 @@ function wordDistractors(word) {
   return [...picked, ...shuffle(pool).slice(0, 2 - picked.length)]
 }
 
-/** Three meaning distractors, from other scenes first so near-synonyms (Hi / Hello) never compete. */
+/** Meaning parts of a Chinese gloss: "新的；新来的" → ["新的", "新来的"]. */
+function zhParts(zh) {
+  return String(zh || '')
+    .split(/[；;，,、/／]/)
+    .map((p) => p.replace(/[（(].*?[）)]/g, '').replace(/[。？！?!.\s]/g, ''))
+    .filter(Boolean)
+}
+
+/** True when two glosses share a meaning, so both would be right answers. */
+function zhOverlaps(a, b) {
+  const pa = zhParts(a)
+  const pb = new Set(zhParts(b))
+  return pa.some((p) => pb.has(p))
+}
+
+const normEn = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9' ]/g, '').trim()
+
+/**
+ * Three meaning distractors, from other scenes first so near-synonyms (Hi / Hello) never compete.
+ * S1 lesson chunks draw from S0 + S1 chunks; S0 chunks stay with S0 chunks.
+ */
 function chunkOptions(chunk) {
-  const seen = new Set([chunk.zh])
+  const seen = [chunk.zh]
   const others = []
-  const pool = shuffle(chunks.filter((c) => c.id !== chunk.id))
+  const isS1 = Boolean(chunk.lessonId)
+  const source = isS1 ? [...chunks, ...s1Chunks] : chunks
+  const pool = shuffle(source.filter((c) => c.id !== chunk.id && normEn(c.en) !== normEn(chunk.en)))
   const ordered = [...pool.filter((c) => c.scene !== chunk.scene), ...pool.filter((c) => c.scene === chunk.scene)]
   for (const c of ordered) {
     if (others.length >= 3) break
-    if (seen.has(c.zh)) continue
-    seen.add(c.zh)
+    if (seen.some((z) => z === c.zh || zhOverlaps(z, c.zh))) continue
+    seen.push(c.zh)
     others.push(c)
   }
   return shuffle([chunk, ...others]).map((c) => ({
@@ -136,6 +158,55 @@ function chunkOptions(chunk) {
     sub: c.en,
     audio: c.audio,
     say: c.say || c.en,
+  }))
+}
+
+/**
+ * Three other sight words to pick from by ear. Never one that sounds the same
+ * (to / two share /tuː/), so a correct hearing can't be graded wrong.
+ */
+function sightOptions(word) {
+  const others = []
+  for (const w of shuffle(sightWords)) {
+    if (others.length >= 3) break
+    if (w.id === word.id || normEn(w.en) === normEn(word.en) || w.ipa === word.ipa) continue
+    others.push(w)
+  }
+  return shuffle([word, ...others]).map((w) => ({
+    id: w.id,
+    label: w.en,
+    sub: w.zh,
+    audio: w.audio,
+    say: w.say || w.en,
+  }))
+}
+
+/**
+ * Three Chinese-meaning distractors for an S1 word. Leaves out other senses of the same
+ * English word and homophones (they sound identical), and any gloss sharing a meaning.
+ * Words from the same lesson come first: the learner has met them together.
+ */
+function lexOptions(word) {
+  const others = []
+  const seen = [word.zh]
+  const pool = shuffle(
+    s1Lexicon.filter(
+      (w) => w.id !== word.id && normEn(w.en) !== normEn(word.en) && (!w.ipa || w.ipa !== word.ipa) && w.zh,
+    ),
+  )
+  const ordered = [...pool.filter((w) => w.lessonId === word.lessonId), ...pool.filter((w) => w.lessonId !== word.lessonId)]
+  for (const w of ordered) {
+    if (others.length >= 3) break
+    if (seen.some((z) => z === w.zh || zhOverlaps(z, w.zh))) continue
+    seen.push(w.zh)
+    others.push(w)
+  }
+  return shuffle([word, ...others]).map((w) => ({
+    id: w.id,
+    label: w.zh,
+    sub: w.en,
+    audio: w.audio,
+    say: w.say || w.en,
   }))
 }
 
@@ -150,6 +221,8 @@ function listeningAudio(card) {
     case 'pair:discriminate':
       return { audio: item[card.side].audio, fallbackText: item[card.side].en }
     case 'chunk:listen':
+    case 'sight:listen':
+    case 'lex:listen':
       return { audio: item.audio, fallbackText: item.say || item.en }
     default:
       return null
@@ -192,6 +265,19 @@ function buildCard(due) {
       return base
     case 'chunk:listen':
       return { ...base, options: chunkOptions(item) }
+    case 'sight:read':
+      return base
+    case 'sight:listen': {
+      const options = sightOptions(item)
+      return options.length >= 2 ? { ...base, options } : null
+    }
+    case 'lex:listen': {
+      if (!item.zh) return null
+      const options = lexOptions(item)
+      return options.length >= 2 ? { ...base, options } : null
+    }
+    case 'lex:zh2en':
+      return item.zh ? base : null
     default:
       return null
   }
@@ -330,6 +416,52 @@ function ChunkListenCard({ card, onGrade }) {
   )
 }
 
+function SightListenCard({ card, onGrade }) {
+  const w = card.item
+  const [first, handle] = useFirstAnswer(card)
+  return (
+    <>
+      <ListenPick
+        target={{ en: w.en, say: w.say || undefined, audio: w.audio }}
+        options={card.options}
+        correctId={w.id}
+        onResult={(ok) => handle(ok)}
+        prompt="听一听，选出你听到的视觉词。"
+      />
+      {first === false && w.noteZh && (
+        <div className="notice review-card__tip">
+          <p>
+            <span lang="en">{w.en}</span>：{w.noteZh}
+          </p>
+        </div>
+      )}
+      {first !== null && <ObjectiveFooter cardKey={card.key} correct={first} onGrade={(r, at) => onGrade(r, first, at)} />}
+    </>
+  )
+}
+
+function LexListenCard({ card, onGrade }) {
+  const w = card.item
+  const [first, handle] = useFirstAnswer(card)
+  return (
+    <>
+      <ListenPick
+        target={{ en: w.en, say: w.say || undefined, audio: w.audio }}
+        options={card.options}
+        correctId={w.id}
+        onResult={(ok) => handle(ok)}
+        prompt="听一听，选出这个词的意思。"
+      />
+      {first !== null && (
+        <p className="review-card__note muted">
+          <span lang="en">{w.en}</span> <IpaText ipa={w.ipa} ipaAlt={w.ipaAlt} />
+        </p>
+      )}
+      {first !== null && <ObjectiveFooter cardKey={card.key} correct={first} onGrade={(r, at) => onGrade(r, first, at)} />}
+    </>
+  )
+}
+
 /* ---------- self-graded cards ---------- */
 
 function SelfGradeCard({ card, prompt, front, back, onReveal, onGrade }) {
@@ -462,6 +594,64 @@ function ChunkZhCard({ card, onGrade }) {
   )
 }
 
+function SightReadCard({ card, onGrade }) {
+  const w = card.item
+  const text = w.say || w.en
+  return (
+    <SelfGradeCard
+      card={card}
+      onGrade={onGrade}
+      prompt="一眼认出这个词，读出声，再看答案。"
+      front={
+        <div className="review-word" lang="en">
+          {w.en}
+        </div>
+      }
+      onReveal={() => playAudio({ audio: w.audio, fallbackText: text }).catch(() => {})}
+      back={
+        <div className="review-answer review-answer--stack">
+          <div className="review-answer">
+            <AudioButton audio={w.audio} text={text} slow label="再听一遍" />
+            <IpaText ipa={w.ipa} ipaAlt={w.ipaAlt} className="review-answer__ipa" />
+            <span className="review-answer__zh">{w.zh}</span>
+          </div>
+          {w.example?.en && (
+            <p className="review-answer__note muted">
+              <span lang="en">{w.example.en}</span> {w.example.zh}
+            </p>
+          )}
+          {w.noteZh && <p className="review-answer__note muted">{w.noteZh}</p>}
+        </div>
+      }
+    />
+  )
+}
+
+function LexZhCard({ card, onGrade }) {
+  const w = card.item
+  const text = w.say || w.en
+  return (
+    <SelfGradeCard
+      card={card}
+      onGrade={onGrade}
+      prompt="这个意思的英语单词是什么？先说出来，再看答案。"
+      front={<div className="review-zh">{w.zh}</div>}
+      onReveal={() => playAudio({ audio: w.audio, fallbackText: text }).catch(() => {})}
+      back={
+        <div className="review-answer review-answer--stack">
+          <span className="review-answer__en" lang="en">
+            {w.en}
+          </span>
+          <div className="review-answer">
+            <AudioButton audio={w.audio} text={text} slow label="再听一遍" />
+            <IpaText ipa={w.ipa} ipaAlt={w.ipaAlt} className="review-answer__ipa" />
+          </div>
+        </div>
+      }
+    />
+  )
+}
+
 const CARD_VIEWS = {
   'letter:sound': LetterSoundCard,
   'letter:name': LetterNameCard,
@@ -470,6 +660,10 @@ const CARD_VIEWS = {
   'pair:discriminate': PairCard,
   'chunk:zh2en': ChunkZhCard,
   'chunk:listen': ChunkListenCard,
+  'sight:read': SightReadCard,
+  'sight:listen': SightListenCard,
+  'lex:listen': LexListenCard,
+  'lex:zh2en': LexZhCard,
 }
 
 /* ---------- page ---------- */
@@ -488,8 +682,8 @@ export default function Review() {
   // "Now" as state so render stays pure; ticks so cards that become due show up.
   const [now, setNow] = useState(() => new Date())
 
-  const due = useMemo(() => dueCards(now, srs), [now, srs])
-  const minutes = useMemo(() => estimateReviewMinutes(now, srs), [now, srs])
+  const due = useMemo(() => dueCards(now, srs, canSpeak), [now, srs, canSpeak])
+  const minutes = useMemo(() => estimateReviewMinutes(now, srs, canSpeak), [now, srs, canSpeak])
   const upcoming = useMemo(() => nextDue(srs), [srs])
   // Due listening cards that can't be heard here (no recording, no English voice); start() skips them.
   const silentDue = useMemo(() => {
@@ -519,11 +713,11 @@ export default function Review() {
   }
 
   function start() {
-    const snapshot = dueCards().slice(0, SESSION_CAP)
+    const speaks = canSpeakEnglish()
+    const snapshot = dueCards(new Date(), undefined, speaks).slice(0, SESSION_CAP)
     const built = []
     let skip = 0
     let silent = 0
-    const speaks = canSpeakEnglish()
     for (const d of snapshot) {
       const card = buildCard(d)
       if (!card) skip += 1
@@ -553,6 +747,17 @@ export default function Review() {
     scrollToPanel()
   }
 
+  /** A listening card turned out to be silent here (voice check finished late): leave it due, move on. */
+  function skipSilent() {
+    stopAll()
+    setSilentSkipped((n) => n + 1)
+    if (index + 1 >= queue.length) {
+      setNow(new Date())
+      setPhase('done')
+    } else setIndex(index + 1)
+    scrollToPanel()
+  }
+
   function finishEarly() {
     stopAll()
     setNow(new Date())
@@ -566,7 +771,7 @@ export default function Review() {
       due.length > SESSION_CAP ? `每轮最多 ${SESSION_CAP} 张，做完可以再来一轮。` : ''
     }`
   else if (hasCards) lead = '现在没有到期的卡片。按遗忘规律，快忘的时候再复习，记得最牢。'
-  else lead = '学过的字母、单词和语块会自动进入这里，按遗忘规律安排复习。'
+  else lead = '学过的字母、单词、视觉词、语块和 S1 课文单词会自动进入这里，按遗忘规律安排复习。'
 
   return (
     <>
@@ -598,6 +803,7 @@ export default function Review() {
             index={index}
             total={queue.length}
             onGrade={onGrade}
+            onSkip={skipSilent}
             onStop={finishEarly}
           />
         )}
@@ -635,14 +841,18 @@ function DuePreview({ due }) {
           ))}
       </div>
       <p className="muted review-panel__text">
-        每张卡片只考一面：有的听音选择，有的看字读出声再自评。自评时诚实一点，系统才能把时间安排准。
+        每张卡片只考一面：有的听音选择（选词或选意思），有的看字或看中文说出来再自评。自评时诚实一点，系统才能把时间安排准。
       </p>
     </div>
   )
 }
 
-function Session({ card, index, total, onGrade, onStop }) {
+function Session({ card, index, total, onGrade, onSkip, onStop }) {
   const View = CARD_VIEWS[`${card.kind}:${card.face}`]
+  const canSpeak = useCanSpeak()
+  const audio = listeningAudio(card)
+  // Never trap the learner on a listening card nothing can be heard for.
+  const silent = Boolean(audio) && isSilent(audio, canSpeak)
   const pct = Math.round((index / total) * 100)
   const cardRef = useRef(null)
   // The button that led here (开始复习 / 继续 / a grade) has unmounted: focus the new card.
@@ -670,6 +880,13 @@ function Session({ card, index, total, onGrade, onStop }) {
       </div>
       <div className="card review-card" ref={cardRef} tabIndex={-1} role="group" aria-label={`第 ${index + 1} 张，共 ${total} 张`}>
         <View key={`${index}-${card.key}`} card={card} onGrade={onGrade} />
+        {silent && (
+          <div className="btn-row">
+            <button type="button" className="btn" onClick={onSkip}>
+              没有发音，跳过这题（不计分）
+            </button>
+          </div>
+        )}
       </div>
     </div>
   )
@@ -690,7 +907,7 @@ function EmptyState({ hasCards, upcoming, now }) {
         ) : (
           <>
             <h2 className="review-empty__title">还没有要复习的卡片</h2>
-            <p className="review-empty__text">先学一点新内容：认字母、上一节拼读课，或者学几句语块。学过的东西会自动排进复习。</p>
+            <p className="review-empty__text">先学一点新内容：认字母、上一节拼读课、认几个视觉词，或者学几句语块。学过的东西会自动排进复习。</p>
           </>
         )}
       </div>

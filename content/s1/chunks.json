@@ -1,0 +1,25 @@
+[
+  { "id": "ch_how_do_you_spell_that", "scene": "intro", "en": "How do you spell that?", "zh": "这个怎么拼？", "say": null, "noteZh": "没听清名字时很常用。对方会一个字母一个字母地读：L-E-E。", "audio": "chunks/how_do_you_spell_that.mp3", "lessonId": "s1-u1-l1" },
+  { "id": "ch_im_new_here", "scene": "intro", "en": "I'm new here.", "zh": "我是新来的。", "say": null, "noteZh": "第一次参加活动、刚到新班级或新公司时都能用。", "audio": "chunks/im_new_here.mp3", "lessonId": "s1-u1-l1" },
+  { "id": "ch_welcome", "scene": "intro", "en": "Welcome.", "zh": "欢迎。", "say": null, "noteZh": null, "audio": "chunks/welcome.mp3", "lessonId": "s1-u1-l1" },
+  { "id": "ch_me_too", "scene": "intro", "en": "Me, too.", "zh": "我也是。", "say": null, "noteZh": "对方说了自己的情况，你也一样时用。", "audio": "chunks/me_too.mp3", "lessonId": "s1-u1-l1" },
+  { "id": "ch_hes_my_friend", "scene": "intro", "en": "He's my friend.", "zh": "他是我的朋友。", "say": null, "noteZh": "介绍女生时换成 She's my friend.", "audio": "chunks/hes_my_friend.mp3", "lessonId": "s1-u1-l1" },
+
+  { "id": "ch_where_are_you_from", "scene": "intro", "en": "Where are you from?", "zh": "你是哪里人？", "say": null, "noteZh": "wh- 开头的问句，句尾用降调。", "audio": "chunks/where_are_you_from.mp3", "lessonId": "s1-u1-l2" },
+  { "id": "ch_which_city", "scene": "intro", "en": "Which city?", "zh": "哪个城市？", "say": null, "noteZh": null, "audio": "chunks/which_city.mp3", "lessonId": "s1-u1-l2" },
+  { "id": "ch_what_about_you", "scene": "intro", "en": "What about you?", "zh": "你呢？", "say": null, "noteZh": "回答完对方的问题，把同一个问题抛回去。", "audio": "chunks/what_about_you.mp3", "lessonId": "s1-u1-l2" },
+  { "id": "ch_yes_i_am", "scene": "intro", "en": "Yes, I am.", "zh": "是的，我是。", "say": null, "noteZh": "回答 Are you …? 时用。肯定的简短回答不缩写，不说 Yes, I'm.", "audio": "chunks/yes_i_am.mp3", "lessonId": "s1-u1-l2" },
+  { "id": "ch_no_im_not", "scene": "intro", "en": "No, I'm not.", "zh": "不，我不是。", "say": null, "noteZh": null, "audio": "chunks/no_im_not.mp3", "lessonId": "s1-u1-l2" },
+
+  { "id": "ch_what_do_you_do", "scene": "intro", "en": "What do you do?", "zh": "你是做什么工作的？", "say": null, "noteZh": "这是在问职业，不是问「你正在做什么」。", "audio": "chunks/what_do_you_do.mp3", "lessonId": "s1-u1-l3" },
+  { "id": "ch_im_a_teacher", "scene": "intro", "en": "I'm a teacher.", "zh": "我是老师。", "say": null, "noteZh": "职业前要有 a，不说 I'm teacher.", "audio": "chunks/im_a_teacher.mp3", "lessonId": "s1-u1-l3" },
+  { "id": "ch_im_an_engineer", "scene": "intro", "en": "I'm an engineer.", "zh": "我是工程师。", "say": null, "noteZh": "an 和 engineer 连起来读，听起来像 a-nengineer。", "audio": "chunks/im_an_engineer.mp3", "lessonId": "s1-u1-l3" },
+  { "id": "ch_im_a_student", "scene": "intro", "en": "I'm a student.", "zh": "我是学生。", "say": null, "noteZh": null, "audio": "chunks/im_a_student.mp3", "lessonId": "s1-u1-l3" },
+  { "id": "ch_thats_cool", "scene": "intro", "en": "That's cool.", "zh": "挺不错的。", "say": null, "noteZh": "口语里表示「真不错、挺酷」，很常用。", "audio": "chunks/thats_cool.mp3", "lessonId": "s1-u1-l3" },
+
+  { "id": "ch_this_is_my_family", "scene": "family", "en": "This is my family.", "zh": "这是我的家人。", "say": null, "noteZh": "给别人看照片时的开场白。", "audio": "chunks/this_is_my_family.mp3", "lessonId": "s1-u1-l4" },
+  { "id": "ch_whos_this", "scene": "family", "en": "Who's this?", "zh": "这是谁？", "say": null, "noteZh": "指着照片里的人问。Who's = Who is。", "audio": "chunks/whos_this.mp3", "lessonId": "s1-u1-l4" },
+  { "id": "ch_whats_his_name", "scene": "family", "en": "What's his name?", "zh": "他叫什么名字？", "say": null, "noteZh": null, "audio": "chunks/whats_his_name.mp3", "lessonId": "s1-u1-l4" },
+  { "id": "ch_whats_her_name", "scene": "family", "en": "What's her name?", "zh": "她叫什么名字？", "say": null, "noteZh": null, "audio": "chunks/whats_her_name.mp3", "lessonId": "s1-u1-l4" },
+  { "id": "ch_you_have_a_nice_family", "scene": "family", "en": "You have a nice family.", "zh": "你的家人真好。", "say": null, "noteZh": "看完别人的家庭照片，这样夸一句很自然。", "audio": "chunks/you_have_a_nice_family.mp3", "lessonId": "s1-u1-l4" }
+]

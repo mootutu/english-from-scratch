@@ -1,0 +1,32 @@
+{
+  "id": "g_be_present",
+  "stage": 1,
+  "titleZh": "be 动词：am / is / are",
+  "titleEn": "be: am, is, are",
+  "explainZh": [
+    "英语里的「是」用 be 动词，它跟着主语变：I 用 am，he / she / it 用 is，you / we / they 用 are。",
+    "口语里几乎总是缩写：I'm, you're, he's, she's, it's, we're, they're。",
+    "be 后面可以接名字、形容词或地点：I'm Lee. She's nice. We're here."
+  ],
+  "table": {
+    "head": ["主语", "be", "缩写"],
+    "rows": [
+      ["I", "am", "I'm"],
+      ["you", "are", "you're"],
+      ["he / she / it", "is", "he's / she's / it's"],
+      ["we / they", "are", "we're / they're"]
+    ]
+  },
+  "examples": [
+    { "en": "I'm Lee.", "zh": "我是 Lee。" },
+    { "en": "You're new here.", "zh": "你是新来的。" },
+    { "en": "He's my friend.", "zh": "他是我的朋友。" },
+    { "en": "She's nice.", "zh": "她人很好。" },
+    { "en": "We're friends.", "zh": "我们是朋友。" }
+  ],
+  "pitfallZh": "中文说「她很好」，中间没有「是」，但英语一定要有 be：She is nice.（不说 She nice.）反过来，be 后面不能直接跟动词：不说 I am like it.（like 喜欢），要说 I like it.",
+  "quick": [
+    { "type": "choice", "prompt": "She ___ my friend.", "options": ["am", "is", "are"], "answer": 1, "explainZh": "she 后面用 is。" },
+    { "type": "choice", "prompt": "We ___ new here.", "options": ["am", "is", "are"], "answer": 2, "explainZh": "we 后面用 are。" }
+  ]
+}

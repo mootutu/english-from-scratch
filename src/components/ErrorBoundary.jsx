@@ -1,5 +1,6 @@
 import { Component } from 'react'
 import { downloadBackup } from '../lib/backup'
+import { clear as clearRecordings } from '../lib/recordings'
 import { resetAll } from '../lib/storage'
 
 /**
@@ -36,10 +37,11 @@ export default class ErrorBoundary extends Component {
     this.setState({ error: null })
   }
 
-  reset = () => {
-    const sure = window.confirm('要清空所有学习记录、重新开始吗？清空以后无法恢复，建议先导出备份。')
+  reset = async () => {
+    const sure = window.confirm('要清空所有学习记录和录音、重新开始吗？清空以后无法恢复，建议先导出备份。')
     if (!sure) return
     resetAll()
+    await clearRecordings().catch(() => false)
     window.location.reload()
   }
 

@@ -1,11 +1,15 @@
 import { Link } from 'react-router-dom'
 import PageHero from '../components/PageHero'
 import { IconArrow } from '../components/Icons'
-import { lessons } from '../content'
+import { lessons, testsById } from '../content'
 import PhonicsIllo from '../illustrations/PhonicsIllo'
+import { formatGateDate, testStatus } from '../lib/gates'
 import { isLessonUnlocked, nextLesson } from '../lib/learning'
 import { useStore } from '../lib/storage'
 import './Phonics.css'
+import './Test.css'
+
+const GATE_ID = 'test_s0'
 
 const LAYERS = [
   { layer: 1, zh: '第 1 层 · 短元音', desc: '5 个短元音加单辅音，词族 -at -an -ig -op -ug -en。' },
@@ -31,6 +35,43 @@ function StatusChip({ rec, unlocked }) {
   if (!unlocked) return <span className="chip">未解锁</span>
   if (rec?.status === 'started') return <span className="chip chip--accent">进行中</span>
   return <span className="chip chip--accent">可以开始</span>
+}
+
+/** S0 gate call-to-action: prominent once all lessons are done, a quiet link before that. */
+function GateCard({ progress, allDone }) {
+  const test = testsById[GATE_ID]
+  if (!test) return null
+  const st = testStatus(GATE_ID, progress)
+  const best = st.best != null ? `最好成绩 ${Math.round(st.best * 100)}%` : ''
+  let chip
+  if (!st.attempts) chip = <span className="chip">未参加</span>
+  else if (st.passed) chip = <span className="chip chip--ok">已通过 · {best}</span>
+  else if (st.canRetestAt) {
+    chip = (
+      <span className="chip chip--accent">
+        {best} · {formatGateDate(st.canRetestAt)} 起可重测
+      </span>
+    )
+  } else chip = <span className="chip chip--accent">{best} · 可以重测</span>
+  const main = allDone && !st.passed
+  return (
+    <section className={`card test-gate-card ${main ? 'test-gate-card--main' : ''}`} aria-labelledby="phonics-gate-title">
+      <div className="eyebrow">GATE · STAGE 0</div>
+      <h2 className="test-gate-card__title" id="phonics-gate-title">
+        {st.passed ? '你已经通过 S0 关卡' : allDone ? '12 课都学完了，可以参加 S0 关卡' : 'S0 关卡：学完 12 课后来测一测'}
+      </h2>
+      <p className="test-gate-card__desc">
+        约 {test.minutes} 分钟，测字母音、拼读、最小对立词和问候语。通过后进入 S1 课程。
+      </p>
+      <div className="test-gate-card__foot">
+        {chip}
+        <Link to={`/test/${GATE_ID}`} className={`btn ${main ? 'btn--primary' : 'btn--sm'}`}>
+          {st.passed ? '查看关卡' : allDone ? '去参加关卡' : '先看看关卡'}
+          <IconArrow width={16} height={16} />
+        </Link>
+      </div>
+    </section>
+  )
 }
 
 export default function PhonicsList() {
@@ -78,6 +119,7 @@ export default function PhonicsList() {
 
       <div className="container">
         <div className="reading">
+          <GateCard progress={progress} allDone={!next} />
           {LAYERS.map(({ layer, zh, desc }) => {
             const group = lessons.filter((l) => l.layer === layer)
             if (!group.length) return null

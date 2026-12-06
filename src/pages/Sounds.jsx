@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom'
 import AudioButton from '../components/AudioButton'
+import IpaText from '../components/IpaText'
 import PageHero from '../components/PageHero'
 import { letters, phonemes } from '../content'
 import { phonemeAudioKind } from '../lib/phonics'
+import { update, useStore } from '../lib/storage'
 import './Sounds.css'
 
 const KIND = {
@@ -11,18 +13,34 @@ const KIND = {
   example: { label: '例词代读', chip: '' },
 }
 
+const ACCENTS = [
+  { value: 'us', label: '美式' },
+  { value: 'uk', label: '英式' },
+]
+
 const lettersBySound = letters.reduce((acc, l) => {
   ;(acc[l.soundPhonemeId] ??= []).push(l.lower)
   return acc
 }, {})
 
-function SoundCard({ ph }) {
+function SoundCard({ ph, accent }) {
   const kind = phonemeAudioKind(ph)
   const spelled = lettersBySound[ph.id]
+  // The variant not currently shown, so both are visible when US and UK differ.
+  const other = ph.ipaAlt && ph.ipaAlt !== ph.ipa ? (accent === 'uk' ? { tag: '美', ipa: ph.ipa } : { tag: '英', ipa: ph.ipaAlt }) : null
   return (
     <li className="card sounds-card">
       <div className="sounds-card__top">
-        <span className="sounds-card__ipa">{ph.ipa}</span>
+        <span className="sounds-card__ipas">
+          <IpaText ipa={ph.ipa} ipaAlt={ph.ipaAlt} className="sounds-card__ipa" />
+          {other && (
+            <span className="sounds-card__alt">
+              <span aria-hidden="true">{other.tag}</span>
+              <span className="sr-only">{other.tag === '英' ? '英式' : '美式'}</span>{' '}
+              <span className="ipa">{other.ipa}</span>
+            </span>
+          )}
+        </span>
         <AudioButton
           audio={kind === 'example' ? undefined : ph.audio}
           text={ph.example}
@@ -40,6 +58,8 @@ function SoundCard({ ph }) {
 }
 
 export default function Sounds() {
+  const [accent] = useStore((s) => s.settings.accent)
+  const differ = phonemes.filter((p) => p.ipaAlt && p.ipaAlt !== p.ipa).length
   const vowels = phonemes.filter((p) => p.type === 'vowel')
   const consonants = phonemes.filter((p) => p.type !== 'vowel')
   const counts = phonemes.reduce((acc, p) => ((acc[phonemeAudioKind(p)] += 1), acc), { isolated: 0, 'ipa-sample': 0, example: 0 })
@@ -56,6 +76,30 @@ export default function Sounds() {
           {counts.isolated} 个是美式单音录音，{counts['ipa-sample']} 个暂用 IPA 示范音，{counts.example} 个还没有录音、用例词代读。
           来源见 <Link to="/settings" className="text-link">设置 · 关于</Link>。
         </p>
+        <div className="sounds-accent">
+          <span className="sounds-accent__label" id="sounds-accent-label">
+            音标口音
+          </span>
+          <div className="segmented sounds-accent__seg" role="group" aria-labelledby="sounds-accent-label">
+            {ACCENTS.map((a) => (
+              <button
+                key={a.value}
+                type="button"
+                aria-pressed={(accent || 'us') === a.value}
+                onClick={() =>
+                  update((s) => {
+                    s.settings.accent = a.value
+                  })
+                }
+              >
+                {a.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <p className="muted sounds-accent__hint">
+          全站以美式为准。切到英式时，音标换成英式写法（这里有 {differ} 个音不同，标着「美 / 英」的是另一种口音），自动选择的声音也会优先用英式；录音仍是美式。设置页里也能改。
+        </p>
       </PageHero>
 
       <section className="section container">
@@ -64,7 +108,7 @@ export default function Sounds() {
         </div>
         <ul className="sounds-grid">
           {vowels.map((ph) => (
-            <SoundCard key={ph.id} ph={ph} />
+            <SoundCard key={ph.id} ph={ph} accent={accent} />
           ))}
         </ul>
       </section>
@@ -75,7 +119,7 @@ export default function Sounds() {
         </div>
         <ul className="sounds-grid">
           {consonants.map((ph) => (
-            <SoundCard key={ph.id} ph={ph} />
+            <SoundCard key={ph.id} ph={ph} accent={accent} />
           ))}
         </ul>
       </section>

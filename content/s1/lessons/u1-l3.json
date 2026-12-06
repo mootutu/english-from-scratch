@@ -1,0 +1,108 @@
+{
+  "id": "s1-u1-l3",
+  "stage": 1,
+  "unit": 1,
+  "order": 3,
+  "titleZh": "你做什么工作",
+  "titleEn": "What do you do?",
+  "canDo": [
+    "我能说出自己的职业，并问别人做什么工作。",
+    "我能在职业前正确使用 a 和 an。"
+  ],
+  "dialogue": {
+    "titleZh": "聊聊工作",
+    "lines": [
+      { "speaker": "A", "name": "Lee", "en": "So, Anna, what do you do?", "zh": "那么，Anna，你是做什么工作的？", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "I'm a teacher. I work here. I teach English. What about you?", "zh": "我是老师，在这里工作，教英语。你呢？", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "I'm an engineer.", "zh": "我是工程师。", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "Oh, an engineer. That's cool.", "zh": "哦，工程师。挺不错的。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Is Ben a teacher, too?", "zh": "Ben 也是老师吗？", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "No, he isn't. He's a doctor.", "zh": "不，他不是。他是医生。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "What about Mia?", "zh": "Mia 呢？", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "She's an artist. And she's a student, too.", "zh": "她是艺术家，同时也是学生。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_what_do_you_do", "ch_im_a_teacher", "ch_im_an_engineer", "ch_thats_cool", "lx_teacher", "lx_engineer", "lx_english", "lx_teach"],
+    "B": ["ch_im_a_student", "lx_work", "lx_doctor", "lx_nurse", "lx_artist", "lx_student", "lx_driver", "lx_manager"]
+  },
+  "grammarCardId": "g_articles_a_an",
+  "pron": {
+    "titleZh": "an 和元音连读",
+    "pointsZh": [
+      "an 后面的词以元音开头时，n 直接连到下一个词上：an engineer 听起来像 a-nengineer。",
+      "a 平时读轻轻的 /ə/，不读字母名 /eɪ/：a teacher /ə ˈtiːtʃər/。",
+      "注意职业词的重音：TEAcher, DOCtor, ARtist，但 engiNEER 的重音在最后。"
+    ],
+    "examples": [
+      { "en": "an engineer", "ipa": "/ən ˌendʒɪˈnɪr/" },
+      { "en": "an artist", "ipa": "/ən ˈɑːrtɪst/" },
+      { "en": "a doctor", "ipa": "/ə ˈdɑːktər/" },
+      { "en": "I'm an engineer.", "ipa": "/aɪm ən ˌendʒɪˈnɪr/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s1-u1-l3-e1", "day": "A", "type": "listenPick", "itemId": "ch_what_do_you_do", "optionIds": ["ch_what_do_you_do", "ch_where_are_you_from", "ch_whats_your_name", "ch_thats_cool"], "tag": "listening" },
+    { "id": "s1-u1-l3-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "teacher", "right": "老师" },
+      { "left": "engineer", "right": "工程师" },
+      { "left": "English", "right": "英语" },
+      { "left": "teach", "right": "教" }
+    ], "tag": "vocab" },
+    { "id": "s1-u1-l3-e3", "day": "A", "type": "choice", "prompt": "What do you do? 问的是：", "options": ["你是做什么工作的？", "你正在做什么？", "你喜欢做什么？"], "answer": 0, "explainZh": "What do you do? 是问职业的固定说法。", "tag": "chunk" },
+    { "id": "s1-u1-l3-e4", "day": "A", "type": "builder", "zh": "我是一名英语老师。", "words": ["I'm", "an", "English", "teacher."], "extra": ["a"], "explainZh": "English 以元音开头，所以用 an：an English teacher。", "tag": "article" },
+
+    { "id": "s1-u1-l3-e5", "day": "B", "type": "choice", "prompt": "He's ___ doctor.", "options": ["a", "an", "（不填）"], "answer": 0, "explainZh": "doctor 以辅音开头，用 a。职业前不能什么都不加。", "tag": "article" },
+    { "id": "s1-u1-l3-e6", "day": "B", "type": "cloze", "sentence": "She's ___ artist.", "answers": ["an"], "options": ["a", "an"], "explainZh": "artist 以元音开头，用 an。", "tag": "article" },
+    { "id": "s1-u1-l3-e7", "day": "B", "type": "cloze", "sentence": "I'm ___ student.", "answers": ["a"], "hintZh": "student 以辅音开头。", "explainZh": "I'm a student. 职业和身份前要有 a。", "tag": "article" },
+    { "id": "s1-u1-l3-e8", "day": "B", "type": "choice", "prompt": "哪一句是对的？", "options": ["I'm teacher.", "I'm a teacher.", "I'm an teacher."], "answer": 1, "explainZh": "中文说「我是老师」，英语要说 I'm a teacher.", "tag": "article" },
+    { "id": "s1-u1-l3-e9", "day": "B", "type": "builder", "zh": "他是医生吗？", "words": ["Is", "he", "a", "doctor?"], "extra": ["an", "she"], "explainZh": "问句把 is 放到句首，doctor 前面用 a。", "tag": "article" },
+    { "id": "s1-u1-l3-e10", "day": "B", "type": "listenPick", "itemId": "lx_nurse", "optionIds": ["lx_nurse", "lx_doctor", "lx_driver", "lx_manager"], "tag": "listening" },
+    { "id": "s1-u1-l3-e11", "day": "B", "type": "matching", "promptZh": "把职业和中文配成对。", "pairs": [
+      { "left": "doctor", "right": "医生" },
+      { "left": "nurse", "right": "护士" },
+      { "left": "driver", "right": "司机" },
+      { "left": "artist", "right": "艺术家；画家" },
+      { "left": "manager", "right": "经理" }
+    ], "tag": "vocab" },
+
+    { "id": "s1-u1-l3-e12", "day": "C", "type": "dictation", "text": "What do you do?", "hintZh": "四个词，问对方的职业。", "tag": "dictation" },
+    { "id": "s1-u1-l3-e13", "day": "C", "type": "dictation", "text": "I'm an engineer.", "hintZh": "三个词，注意 an 和后面的词连读。", "tag": "dictation" },
+    { "id": "s1-u1-l3-e14", "day": "C", "type": "cloze", "sentence": "Anna is ___ English teacher.", "answers": ["an"], "hintZh": "English 以元音开头。", "explainZh": "a / an 看紧挨着的那个词：English 以元音开头，用 an。", "tag": "article" },
+    { "id": "s1-u1-l3-e15", "day": "C", "type": "choice", "prompt": "读物里，Ben 是做什么的？", "options": ["He's a doctor.", "He's a teacher.", "He's an engineer."], "answer": 0, "explainZh": "读物里说：He is not a teacher. He is a doctor.", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "What do they do?",
+    "titleZh": "他们做什么工作？",
+    "sentences": [
+      { "en": "Anna is from the US.", "zh": "Anna 来自美国。" },
+      { "en": "She is an English teacher.", "zh": "她是英语老师。" },
+      { "en": "She is a great teacher.", "zh": "她是一位很好的老师。" },
+      { "en": "Lee is from China, and Lee is an engineer.", "zh": "Lee 来自中国，是工程师。" },
+      { "en": "Lee and Anna work in Chengdu.", "zh": "Lee 和 Anna 在成都工作。" },
+      { "en": "Ben is from Canada.", "zh": "Ben 来自加拿大。" },
+      { "en": "He is not a teacher.", "zh": "他不是老师。" },
+      { "en": "He is a doctor.", "zh": "他是医生。" },
+      { "en": "Mia is from Canada, too.", "zh": "Mia 也来自加拿大。" },
+      { "en": "She is an artist, and she is a student, too.", "zh": "她是艺术家，也是学生。" },
+      { "en": "Is Lee a doctor?", "zh": "Lee 是医生吗？" },
+      { "en": "No. Lee is an engineer.", "zh": "不是。Lee 是工程师。" },
+      { "en": "They are new friends.", "zh": "他们是新朋友。" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 3–4 句话：说你做什么工作，再说说一位朋友或家人做什么。",
+    "templates": ["I'm a / an ___.", "___ is a / an ___.", "He / She isn't a / an ___.", "He's / She's a / an ___."],
+    "checklistZh": [
+      "每个职业前都有 a 或 an",
+      "元音开头的词用 an：an engineer, an artist",
+      "he / she 用对了",
+      "句首大写，句末有英文句号"
+    ],
+    "anchors": {
+      "fail": { "en": "I'm engineer. Anna is teacher. Mia is a artist.", "noteZh": "I'm engineer、Anna is teacher 少了 a / an；artist 以元音开头，要用 an artist。" },
+      "pass": { "en": "I'm an engineer. Anna is a teacher. Mia is an artist.", "noteZh": "达标：a 和 an 全部用对了。可以再加一句否定，让内容更丰富。" },
+      "good": { "en": "I'm an engineer. My friend Anna is an English teacher. Ben isn't a teacher. He's a doctor.", "noteZh": "优秀：an English teacher 用得准确，还用了否定 isn't 和 he's，信息清楚。" }
+    }
+  }
+}

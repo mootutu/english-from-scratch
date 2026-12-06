@@ -5,6 +5,7 @@ import IpaText from '../components/IpaText'
 import PageHero from '../components/PageHero'
 import { hasPregeneratedSpeech, hasRecordedWords } from '../lib/audio'
 import { downloadBackup, downloadUnreadable, importData, parseBackup } from '../lib/backup'
+import { clear as clearRecordings } from '../lib/recordings'
 import { englishVoices, hasSpeech, loadVoices, subscribeVoices } from '../lib/speech'
 import { requestPersistence, resetAll, unreadableKeys, update, useStore } from '../lib/storage'
 import './Settings.css'
@@ -196,13 +197,14 @@ function DataSection({ settings }) {
     if (!result.ok) setMessage({ ok: false, text: result.error })
   }
 
-  function onReset() {
-    const first = window.confirm('要清空所有学习记录吗？复习卡片、课程进度和打卡记录都会删除。')
+  async function onReset() {
+    const first = window.confirm('要清空所有学习记录吗？复习卡片、课程进度、打卡记录和你的录音都会删除。')
     if (!first) return
     const second = window.confirm('再确认一次：清空以后无法恢复，除非你有导出的备份。确定清空吗？')
     if (!second) return
     resetAll()
-    setMessage({ ok: true, text: '学习记录已清空。' })
+    await clearRecordings().catch(() => false)
+    setMessage({ ok: true, text: '学习记录和录音已清空。' })
   }
 
   const persisted =
@@ -299,7 +301,7 @@ function DataSection({ settings }) {
         <div className="settings-danger">
           <div>
             <div className="settings-row__title">清空所有学习记录</div>
-            <div className="settings-row__hint">会删除复习卡片、课程进度、听辨记录和打卡天数，设置也会恢复默认。</div>
+            <div className="settings-row__hint">会删除复习卡片、课程进度、听辨记录、打卡天数和保存在这台设备上的录音，设置也会恢复默认。</div>
           </div>
           <button type="button" className="btn settings-danger__btn" onClick={onReset}>
             清空记录

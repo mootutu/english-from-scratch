@@ -1,0 +1,105 @@
+{
+  "id": "s1-u1-l2",
+  "stage": 1,
+  "unit": 1,
+  "order": 2,
+  "titleZh": "你从哪里来",
+  "titleEn": "Where are you from?",
+  "canDo": [
+    "我能说出自己来自哪个国家和城市，并问别人从哪里来。",
+    "我能用 Are you …? 提问，并用 Yes, I am. / No, I'm not. 回答。"
+  ],
+  "dialogue": {
+    "titleZh": "聊聊家乡",
+    "lines": [
+      { "speaker": "B", "name": "Anna", "en": "So, Lee, where are you from?", "zh": "那么，Lee，你是哪里人？", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "I'm from China.", "zh": "我来自中国。", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "Oh, nice. Which city?", "zh": "哦，不错。哪个城市？", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Chengdu. What about you? Are you British?", "zh": "成都。你呢？你是英国人吗？", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "No, I'm not. I'm American. I'm from Chicago.", "zh": "不，我不是。我是美国人，来自芝加哥。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Are Ben and Mia American, too?", "zh": "Ben 和 Mia 也是美国人吗？", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "No, they aren't. They're from Canada.", "zh": "不，他们不是。他们来自加拿大。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Oh, Canada is a big country.", "zh": "哦，加拿大是个很大的国家。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_where_are_you_from", "ch_which_city", "ch_what_about_you", "lx_where", "lx_country", "lx_city", "lx_china", "lx_chinese"],
+    "B": ["ch_yes_i_am", "ch_no_im_not", "lx_the_us", "lx_american", "lx_canada", "lx_canadian", "lx_the_uk", "lx_british"]
+  },
+  "grammarCardId": "g_be_questions",
+  "pron": {
+    "titleZh": "一般疑问句用升调",
+    "pointsZh": [
+      "能用 yes / no 回答的问题（Are you …? Is she …?），句尾音调往上扬 ↗。",
+      "where、what、which 开头的问题，句尾一般用降调 ↘：Where are you from? ↘",
+      "简短回答用降调，句末的 am / is 要读完整：Yes, I am. ↘ 不缩成 Yes, I'm."
+    ],
+    "examples": [
+      { "en": "Are you British?", "ipa": "/ɑːr juː ˈbrɪtɪʃ/" },
+      { "en": "Is she from Canada?", "ipa": "/ɪz ʃiː frəm ˈkænədə/" },
+      { "en": "Where are you from?", "ipa": "/wer ɑːr juː frʌm/" },
+      { "en": "Yes, I am.", "ipa": "/jes aɪ æm/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s1-u1-l2-e1", "day": "A", "type": "listenPick", "itemId": "ch_where_are_you_from", "optionIds": ["ch_where_are_you_from", "ch_what_about_you", "ch_which_city", "ch_whats_your_name"], "tag": "listening" },
+    { "id": "s1-u1-l2-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "country", "right": "国家" },
+      { "left": "city", "right": "城市" },
+      { "left": "China", "right": "中国" },
+      { "left": "Chinese", "right": "中国的；中国人的" }
+    ], "tag": "vocab" },
+    { "id": "s1-u1-l2-e3", "day": "A", "type": "choice", "prompt": "Anna 问：Where are you from? 你可以回答：", "options": ["I'm from China.", "I'm Lee.", "Nice to meet you."], "answer": 0, "explainZh": "Where are you from? 问的是你从哪里来，用 I'm from … 回答。", "tag": "chunk" },
+    { "id": "s1-u1-l2-e4", "day": "A", "type": "builder", "zh": "你是哪里人？", "words": ["Where", "are", "you", "from?"], "extra": ["is", "what"], "explainZh": "from 放在句末：Where are you from?", "tag": "word-order" },
+
+    { "id": "s1-u1-l2-e5", "day": "B", "type": "choice", "prompt": "Are you Chinese? Yes, ___", "options": ["I am.", "I'm.", "I'm not."], "answer": 0, "explainZh": "肯定的简短回答不缩写，要说 Yes, I am.", "tag": "be" },
+    { "id": "s1-u1-l2-e6", "day": "B", "type": "cloze", "sentence": "Ben ___ American. He's from Canada.", "answers": ["isn't", "is not"], "options": ["is", "isn't", "aren't"], "explainZh": "Ben 来自加拿大，所以他不是美国人：Ben isn't American. 一个人用 isn't，不用 aren't。", "tag": "be" },
+    { "id": "s1-u1-l2-e7", "day": "B", "type": "cloze", "sentence": "___ you from the US?", "answers": ["Are"], "hintZh": "把 be 动词放到句首。you 用哪一个？", "explainZh": "You are from the US. 变成问句：Are you from the US?", "tag": "be" },
+    { "id": "s1-u1-l2-e8", "day": "B", "type": "builder", "zh": "她是加拿大人吗？", "words": ["Is", "she", "Canadian?"], "extra": ["Are", "her"], "explainZh": "she 用 is，提到句首：Is she Canadian?", "tag": "be" },
+    { "id": "s1-u1-l2-e9", "day": "B", "type": "listenPick", "itemId": "lx_british", "optionIds": ["lx_british", "lx_american", "lx_canadian", "lx_chinese"], "tag": "listening" },
+    { "id": "s1-u1-l2-e10", "day": "B", "type": "matching", "promptZh": "国家和国籍配成对。", "pairs": [
+      { "left": "China", "right": "Chinese" },
+      { "left": "the US", "right": "American" },
+      { "left": "Canada", "right": "Canadian" },
+      { "left": "the UK", "right": "British" }
+    ], "explainZh": "I'm from + 国家；I'm + 国籍。比如 I'm from China. I'm Chinese.", "tag": "vocab" },
+    { "id": "s1-u1-l2-e11", "day": "B", "type": "choice", "prompt": "Are they from China? No, ___", "options": ["they aren't.", "they not.", "they isn't."], "answer": 0, "explainZh": "they 用 are，否定是 aren't：No, they aren't.", "tag": "be" },
+
+    { "id": "s1-u1-l2-e12", "day": "C", "type": "dictation", "text": "Where are you from?", "hintZh": "四个词，是一个问句。", "tag": "dictation" },
+    { "id": "s1-u1-l2-e13", "day": "C", "type": "dictation", "text": "No, I'm not. I'm American.", "hintZh": "两句话，都用了 I'm。", "tag": "dictation" },
+    { "id": "s1-u1-l2-e14", "day": "C", "type": "cloze", "sentence": "Mia is from Canada. She is ___.", "answers": ["Canadian"], "hintZh": "「加拿大人的」怎么说？首字母大写。", "explainZh": "国家是 Canada，国籍是 Canadian。", "tag": "vocab" },
+    { "id": "s1-u1-l2-e15", "day": "C", "type": "choice", "prompt": "读物里：Is Anna from China?", "options": ["Yes, she is.", "No, she isn't."], "answer": 1, "explainZh": "读物里说 Anna is not from China. She is from the US.", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Where are they from?",
+    "titleZh": "他们从哪里来？",
+    "sentences": [
+      { "en": "Lee is from China.", "zh": "Lee 来自中国。" },
+      { "en": "Lee is Chinese.", "zh": "Lee 是中国人。" },
+      { "en": "Chengdu is a big city in China.", "zh": "成都是中国的一个大城市。" },
+      { "en": "Anna is not from China.", "zh": "Anna 不是从中国来的。" },
+      { "en": "She is from the US, and she is American.", "zh": "她来自美国，是美国人。" },
+      { "en": "Is she from a big city?", "zh": "她来自大城市吗？" },
+      { "en": "Yes, she is. She is from Chicago.", "zh": "是的。她来自芝加哥。" },
+      { "en": "Ben and Mia are not American.", "zh": "Ben 和 Mia 不是美国人。" },
+      { "en": "They are from Canada.", "zh": "他们来自加拿大。" },
+      { "en": "They are Canadian.", "zh": "他们是加拿大人。" },
+      { "en": "They are from three countries, and they are friends.", "zh": "他们来自三个国家，他们是朋友。" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 3–4 句话：说你来自哪个国家和城市，再说一位朋友是哪国人、不是哪国人。",
+    "templates": ["I'm from ___.", "I'm ___.", "___ is from ___. He's / She's ___.", "He / She isn't ___."],
+    "checklistZh": [
+      "国家、城市、国籍的首字母大写：China, Chengdu, Chinese",
+      "国家（China）和国籍（Chinese）没有用混",
+      "用了一个否定：isn't 或 I'm not",
+      "每句都有 be 动词"
+    ],
+    "anchors": {
+      "fail": { "en": "I am china. I from chengdu. Anna is american.", "noteZh": "I am china 把国家当成国籍了，要说 I'm Chinese. 或 I'm from China.；I from 少了 am；chengdu、american 首字母要大写。" },
+      "pass": { "en": "I'm from China. I'm from Chengdu. Anna is American.", "noteZh": "达标：国家、国籍用对了，大写也没问题。试着再加一句否定，比如 She isn't Chinese." },
+      "good": { "en": "I'm from Chengdu, China. I'm Chinese. My friend Anna isn't Chinese. She's American, and she's from Chicago.", "noteZh": "优秀：国家和国籍分得清楚，用了否定 isn't，还用 and 连起两句。" }
+    }
+  }
+}

@@ -2,6 +2,7 @@
 // Cards are keyed "itemId:face". One face per item per session.
 import { createEmptyCard, fsrs, generatorParameters, Rating, State } from 'ts-fsrs'
 import { FACES, itemById } from '../content'
+import { isSilent } from './audio'
 import { getState, update, logActivity } from './storage'
 
 export { Rating, State }
@@ -60,33 +61,61 @@ function isLive(itemId, face) {
   return Boolean(item) && Boolean(FACES[kind]?.includes(face))
 }
 
+const LISTENING_FACES = new Set(['sound', 'listen', 'discriminate'])
+
+/**
+ * Would this face be silent here (a listening face with no recording and no English voice)?
+ * Only meaningful when canSpeak === false; null (still checking) or true never makes a face silent.
+ */
+export function isSilentFace(itemId, face, canSpeak) {
+  if (canSpeak !== false || !LISTENING_FACES.has(face)) return false
+  const { kind, item } = itemById(itemId)
+  if (!item) return false
+  if (kind === 'letter') return isSilent({ audio: item.audioSound, fallbackText: item.example?.en }, false)
+  if (kind === 'pair') {
+    return ['a', 'b'].some((side) => item[side] && isSilent({ audio: item[side].audio, fallbackText: item[side].en }, false))
+  }
+  return isSilent({ audio: item.audio, fallbackText: item.say || item.en }, false)
+}
+
 /**
  * All due cards, at most one face per item, oldest due first.
  * Cards whose item no longer exists are left out (storage.load() also removes them),
  * so they can never block the review step.
+ * Pass canSpeak (from useCanSpeak / canSpeakEnglish): when it is false, a face that can be done
+ * without sound is preferred over a silent listening face of the same item, and items whose only
+ * due faces are silent come back flagged `silent: true` (Review leaves them due).
  */
-export function dueCards(now = new Date(), srs = getState().srs) {
+export function dueCards(now = new Date(), srs = getState().srs, canSpeak = null) {
   const byItem = new Map()
   for (const [key, entry] of Object.entries(srs)) {
     if (entry.retired) continue
     const due = new Date(entry.card.due)
     if (due > now) continue
     const itemId = key.slice(0, key.lastIndexOf(':'))
-    if (!isLive(itemId, key.slice(key.lastIndexOf(':') + 1))) continue
+    const face = key.slice(key.lastIndexOf(':') + 1)
+    if (!isLive(itemId, face)) continue
+    const silent = isSilentFace(itemId, face, canSpeak)
     const prev = byItem.get(itemId)
-    if (!prev || due < prev.due) byItem.set(itemId, { key, itemId, face: key.slice(key.lastIndexOf(':') + 1), kind: entry.kind, due, state: entry.card.state })
+    const better = !prev || (prev.silent && !silent) || (prev.silent === silent && due < prev.due)
+    if (better) byItem.set(itemId, { key, itemId, face, kind: entry.kind, due, state: entry.card.state, silent })
   }
   return [...byItem.values()].sort((a, b) => a.due - b.due)
 }
 
-export function estimateReviewMinutes(now = new Date(), srs = getState().srs) {
-  return (dueCards(now, srs).length * SECONDS_PER_REVIEW) / 60
+/** Due cards that can actually be reviewed here (silent ones don't count as backlog). */
+export function reviewableDue(now = new Date(), srs = getState().srs, canSpeak = null) {
+  return dueCards(now, srs, canSpeak).filter((d) => !d.silent)
+}
+
+export function estimateReviewMinutes(now = new Date(), srs = getState().srs, canSpeak = null) {
+  return (reviewableDue(now, srs, canSpeak).length * SECONDS_PER_REVIEW) / 60
 }
 
 /** Should new lessons pause because the review backlog is too big? */
-export function shouldThrottleNew(now = new Date()) {
+export function shouldThrottleNew(now = new Date(), canSpeak = null) {
   const { dailyGoalMin } = getState().settings
-  return estimateReviewMinutes(now) > dailyGoalMin * 0.5
+  return estimateReviewMinutes(now, getState().srs, canSpeak) > dailyGoalMin * 0.5
 }
 
 /**

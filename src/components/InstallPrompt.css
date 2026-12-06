@@ -1,0 +1,63 @@
+/* InstallPrompt: 添加到主屏幕 card */
+
+.install-prompt {
+  padding: 16px 18px;
+}
+
+.install-prompt__title {
+  margin: 0 0 4px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.install-prompt__text {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+
+.install-prompt__steps {
+  margin: 12px 0 0;
+  padding-left: 1.3em;
+  display: grid;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+
+.install-prompt__steps:focus {
+  outline: none;
+}
+
+.install-prompt__steps:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.install-prompt__share {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  vertical-align: -3px;
+  color: var(--info);
+}
+
+.install-prompt__note {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.install-prompt__note:empty {
+  margin: 0;
+}
+
+.install-prompt__actions {
+  margin-top: 12px;
+  gap: 8px;
+}
+
+.install-prompt__btn {
+  min-height: 40px;
+}
