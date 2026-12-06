@@ -1,0 +1,18 @@
+{
+  "id": "test_s1",
+  "stage": 1,
+  "titleZh": "S1 关卡：我和我的身边",
+  "minutes": 25,
+  "passTotal": 0.75,
+  "retestDays": 3,
+  "softUnlock": { "fails": 2, "days": 7 },
+  "sections": [
+    { "id": "vocab", "titleZh": "词汇和语块", "skill": "vocab", "count": 30 },
+    { "id": "grammar-core", "titleZh": "be 动词与三单", "skill": "grammar", "tags": ["be", "third-person-s"], "count": 15, "passSub": 0.7 },
+    { "id": "grammar", "titleZh": "其他语法", "skill": "grammar", "tags": ["do-does", "there-be", "can", "a-an", "plural", "this-that", "have-has", "wh", "prep", "imperative"], "count": 15 },
+    { "id": "listening", "titleZh": "听力：数字、价格、时间和个人信息", "skill": "listening", "count": 10 },
+    { "id": "reading", "titleZh": "阅读：一篇短文，答 5 题", "skill": "reading", "count": 5 },
+    { "id": "writing", "titleZh": "写作：5 句自我介绍", "skill": "writing", "count": 5 }
+  ],
+  "tagCards": {}
+}

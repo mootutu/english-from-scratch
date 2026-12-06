@@ -47,15 +47,15 @@ function readDir(rel, pattern = /\.json$/) {
 
 // M2a (stage S1 pilot)
 const sightWords = existsSync(join(root, 'sight-words.json')) ? readJson('sight-words.json') || [] : []
-const s1Lexicon = existsSync(join(root, 's1', 'lexicon.json')) ? readJson('s1/lexicon.json') || [] : []
-const s1Chunks = existsSync(join(root, 's1', 'chunks.json')) ? readJson('s1/chunks.json') || [] : []
+// S1 words and chunks are split per unit: s1/lexicon/uN.json, s1/chunks/uN.json (each an array).
+const flatDir = (rel) => readDir(rel).flatMap(({ file, data }) => (Array.isArray(data) ? data : (err(`${file}: must be an array`), [])))
+const s1Lexicon = flatDir('s1/lexicon')
+const s1Chunks = flatDir('s1/chunks')
 const s1Lessons = readDir('s1/lessons').sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0))
 const grammarCards = readDir('grammar')
 const tests = readDir('tests')
 for (const [name, list] of [
   ['sight-words.json', sightWords],
-  ['s1/lexicon.json', s1Lexicon],
-  ['s1/chunks.json', s1Chunks],
 ]) {
   if (!Array.isArray(list)) err(`${name}: must be an array`)
 }
@@ -79,8 +79,8 @@ for (const { file, data } of lessons) {
 }
 
 for (const w of sightWords) claim(w.id, 'sight-words.json', 'sw_')
-for (const w of s1Lexicon) claim(w.id, 's1/lexicon.json', 'lx_')
-for (const c of s1Chunks) claim(c.id, 's1/chunks.json', 'ch_')
+for (const w of s1Lexicon) claim(w.id, 's1/lexicon/', 'lx_')
+for (const c of s1Chunks) claim(c.id, 's1/chunks/', 'ch_')
 for (const { file, data } of s1Lessons) {
   claim(data.id, file, 's1-')
   for (const ex of data.exercises || []) claim(ex.id, `${file} exercises`, `${data.id}-`)
@@ -226,7 +226,7 @@ const phonicsEn = new Set([...wordsById.values()].map((w) => norm(w.en)))
 const sightEn = new Map(sightWords.map((w) => [norm(w.en), w.id]))
 const lexSense = new Map()
 for (const w of s1Lexicon) {
-  const where = `s1/lexicon.json ${w.id}`
+  const where = `s1/lexicon ${w.id}`
   if (!isText(w.en) || !isText(w.zh) || !isText(w.ipa)) err(`${where}: needs en, zh and ipa`)
   if (!isText(w.pos)) err(`${where}: missing pos`)
   if (!s1LessonIds.has(w.lessonId)) err(`${where}: unknown lessonId "${w.lessonId}"`)
@@ -238,7 +238,7 @@ for (const w of s1Lexicon) {
 }
 
 for (const c of s1Chunks) {
-  const where = `s1/chunks.json ${c.id}`
+  const where = `s1/chunks ${c.id}`
   if (!isText(c.en) || !isText(c.zh)) err(`${where}: missing en or zh`)
   if (!s1LessonIds.has(c.lessonId)) err(`${where}: unknown lessonId "${c.lessonId}"`)
   if (chunkZh.has(c.zh)) warn(`${where}: same zh as ${chunkZh.get(c.zh)} ("${c.zh}")`)
@@ -430,15 +430,15 @@ s1Lessons.forEach(({ file, name, data: l }, i) => {
   }
 })
 
-for (const w of s1Lexicon) if (!introducedIn.has(w.id)) warn(`s1/lexicon.json ${w.id}: not in any lesson's newItems`)
+for (const w of s1Lexicon) if (!introducedIn.has(w.id)) warn(`s1/lexicon ${w.id}: not in any lesson's newItems`)
 for (const c of s1Chunks) {
   const at = introducedIn.get(c.id)
-  if (!at) warn(`s1/chunks.json ${c.id}: not in any lesson's newItems`)
-  else if (at !== c.lessonId) warn(`s1/chunks.json ${c.id}: lessonId ${c.lessonId} but introduced in ${at}`)
+  if (!at) warn(`s1/chunks ${c.id}: not in any lesson's newItems`)
+  else if (at !== c.lessonId) warn(`s1/chunks ${c.id}: lessonId ${c.lessonId} but introduced in ${at}`)
 }
 for (const w of s1Lexicon) {
   const at = introducedIn.get(w.id)
-  if (at && at !== w.lessonId) warn(`s1/lexicon.json ${w.id}: lessonId ${w.lessonId} but introduced in ${at}`)
+  if (at && at !== w.lessonId) warn(`s1/lexicon ${w.id}: lessonId ${w.lessonId} but introduced in ${at}`)
 }
 
 /* ---------- M2a: gate tests ---------- */

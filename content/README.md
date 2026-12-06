@@ -121,7 +121,7 @@ Scenes: `greet` 问候告别 · `intro` 自我介绍 · `polite` 礼貌用语 ·
 }
 ```
 
-## s1/lexicon.json — S1 words (`lx_` ids, one entry per sense)
+## s1/lexicon/uN.json — S1 words, one array per unit (`lx_` ids, one entry per sense)
 
 ```json
 {
@@ -130,7 +130,7 @@ Scenes: `greet` 问候告别 · `intro` 自我介绍 · `polite` 礼貌用语 ·
 }
 ```
 
-## s1/chunks.json — S1 chunks (`ch_` ids, same shape as chunks.json plus `lessonId`)
+## s1/chunks/uN.json — S1 chunks, one array per unit (`ch_` ids, same shape as chunks.json plus `lessonId`)
 
 ```json
 { "id": "ch_whats_your_name", "en": "What's your name?", "zh": "你叫什么名字？", "say": null,
@@ -199,3 +199,79 @@ Sections draw questions from content at run time (no fixed items): `letter-sound
 `pairs`, `chunk-meaning`. `passTotal` overall and `passSub` per section; failed → targeted review,
 retest after `retestDays`; after `softUnlock.fails` fails and `softUnlock.days` days the learner may
 continue anyway (with a reminder).
+
+---
+
+# M2b additions (rest of Stage S1)
+
+Syllabus, unit vocabulary split and reader slots: **content/s1/SYLLABUS.md**.
+
+Lexicon conventions (all units):
+- `id`: `lx_` + lowercase English with `_` for spaces/punctuation (`lx_get_up`, `lx_twenty_one`); a second sense of the same word gets a suffix (`lx_watch_v`).
+- `ipa`: US (Cambridge US style, keep length marks: /ʃiːp/, /hɑːt/); `ipaAlt`: UK when it differs, else `null`.
+- `audio`: `words/<en as written>.mp3` for single words (case kept: `words/Monday.mp3`); `null` for multi-word entries. A missing file falls back to TTS.
+- `say`: required for numbers written as digits, prices, times and abbreviations (`"$3.50"` → `"three fifty"`, `"7:45"` → `"seven forty-five"`).
+- `theme`: one of `personal country job family number time object room place-prep pet adjective action hobby frequency food drink shopping clothes color body health ability town direction`.
+
+## s1/readers/rNN.json — graded readers (id `s1-rNN`)
+
+```json
+{
+  "id": "s1-r01", "stage": 1, "unit": 1, "order": 1, "afterLessonId": "s1-u1-l2",
+  "titleEn": "Friends from three countries", "titleZh": "来自三个国家的朋友",
+  "sentences": [ { "en": "Lee is from China.", "zh": "Lee 来自中国。", "say": null } ],
+  "glossary": [ { "en": "language", "zh": "语言", "ipa": "/ˈlæŋɡwɪdʒ/", "noteZh": null } ],
+  "questions": [
+    { "id": "s1-r01-q1", "prompt": "Where is Lee from?", "options": ["China", "Canada", "the US"], "answer": 0, "explainZh": "第一句：Lee is from China." }
+  ]
+}
+```
+
+- 50–80 words in `sentences` (counted as whitespace tokens of `en`). `glossary`: 4–8 new words; each must appear in the text (any inflected form is fine). Glossary words are for recognition only: they are **not** SRS items and **not** in the lexicon.
+- `questions`: exactly 3 choice questions (2–4 options, `answer` = index), answerable from the text.
+- A reader unlocks when `afterLessonId` is done (all three days). Progress: `progress.readers[id] = { doneAt, score }` (score 0..1 from the questions).
+
+## tests/s1.json — S1 gate config
+
+Same shape as tests/s0.json. Sections and the skill each one draws from:
+
+| section | skill | draws from | scoring |
+|---|---|---|---|
+| `vocab` (30) | `vocab` | ~20 listen-pick (hear an S1 lex/chunk item, pick its Chinese meaning) + ~10 typed spelling (see Chinese, type a single-word lex item) | 1 per question |
+| `grammar-core` (15, passSub 0.7) | `grammar` | `bank.grammar` items whose `tag` is in the section's `tags` | 1 per question |
+| `grammar` (15) | `grammar` | likewise | 1 per question |
+| `listening` (10) | `listening` | `bank.listening` | 1 per question |
+| `reading` (5) | `reading` | one random `bank.reading` passage with its 5 questions | 1 per question |
+| `writing` (5) | `writing` | `bank.writing`: the learner writes 5 sentences | 1 per sentence that passes the mechanical check (lib/writingCheck.js); the self-assessment against the 3 anchors is recorded but not scored |
+
+Total = points / max points over all scored questions; pass when total ≥ `passTotal` and every `passSub` is met.
+`tagCards` maps a grammar tag to grammar card ids, so a failed attempt can link to the cards to review
+(`{ "be": ["g_be_present", "g_be_questions"], ... }`).
+
+## tests/s1-bank.json — S1 gate question bank (not a test config)
+
+```json
+{
+  "grammar": [
+    { "id": "s1g-001", "tag": "be", "type": "choice", "prompt": "My parents ___ teachers.", "options": ["is", "are", "am"], "answer": 1, "explainZh": "parents 是复数，用 are。" },
+    { "id": "s1g-002", "tag": "third-person-s", "type": "cloze", "sentence": "She ___ (work) in a hospital.", "answers": ["works"], "explainZh": "she 后面动词加 -s。" }
+  ],
+  "listening": [
+    { "id": "s1l-001", "tag": "price", "text": "It's $4.20.", "say": "It's four twenty.", "promptZh": "多少钱？", "options": ["$4.20", "$4.12", "$14.20"], "answer": 0 }
+  ],
+  "reading": [
+    { "id": "s1rd-1", "titleEn": "…", "sentences": [ { "en": "…", "zh": "…" } ],
+      "questions": [ { "id": "s1rd-1-q1", "prompt": "…", "options": ["…"], "answer": 0 } ] }
+  ],
+  "writing": {
+    "promptZh": "写 5 句话介绍你自己：名字、国家和城市、工作、家人、爱好。",
+    "checklistZh": ["每句句首大写", "I 永远大写", "用了 be 动词和至少一个三单 -s"],
+    "anchors": { "fail": { "en": "…", "noteZh": "…" }, "pass": { "en": "…", "noteZh": "…" }, "good": { "en": "…", "noteZh": "…" } }
+  }
+}
+```
+
+- Grammar tags: `be`, `third-person-s`, `do-does`, `there-be`, `can`, `a-an`, `plural`, `this-that`, `have-has`, `wh`, `prep`, `imperative`.
+- Pool sizes (≥ 3× what one attempt draws): grammar `be` + `third-person-s` ≥ 45, the other tags together ≥ 45; listening ≥ 30 (tags `number`, `price`, `time`, `personal`); reading ≥ 3 passages of 70–90 words with exactly 5 questions each.
+- Listening `text` is shown after answering; `say` is what TTS reads (required for digits, prices, times).
+- `cloze` answers are compared case-insensitively after trimming and normalizing full-width punctuation.
