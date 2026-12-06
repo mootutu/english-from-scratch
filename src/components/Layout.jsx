@@ -80,6 +80,11 @@ const TITLES = {
   '/sounds': '单音',
   '/me': '我的名片',
   '/reader': '读物',
+  '/mistakes': '错题本',
+  '/write': '写作',
+  '/portfolio': '我的作品集',
+  '/links': '站外资源',
+  '/irregular': '不规则动词',
 }
 
 const PREFIX_TITLES = [
@@ -88,6 +93,7 @@ const PREFIX_TITLES = [
   ['/grammar/', '语法卡'],
   ['/test/', '关卡'],
   ['/reader/', '读物'],
+  ['/write/', '写作'],
 ]
 
 function pageZh(pathname) {

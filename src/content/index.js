@@ -7,6 +7,9 @@ import sightWords from '../../content/sight-words.json'
 import testS0 from '../../content/tests/s0.json'
 import testS1 from '../../content/tests/s1.json'
 import s1TestBank from '../../content/tests/s1-bank.json'
+import irregularVerbs from '../../content/s2/irregular-verbs.json'
+import writeTasks from '../../content/write/tasks.json'
+import links from '../../content/links.json'
 
 const phonicsModules = import.meta.glob('../../content/phonics/p*.json', { eager: true, import: 'default' })
 const s1LessonModules = import.meta.glob('../../content/s1/lessons/*.json', { eager: true, import: 'default' })
@@ -15,6 +18,11 @@ const byFile = (mods) => Object.keys(mods).sort().flatMap((k) => mods[k])
 const s1Lexicon = byFile(import.meta.glob('../../content/s1/lexicon/*.json', { eager: true, import: 'default' }))
 const s1Chunks = byFile(import.meta.glob('../../content/s1/chunks/*.json', { eager: true, import: 'default' }))
 const s1ReaderModules = import.meta.glob('../../content/s1/readers/*.json', { eager: true, import: 'default' })
+// Stage S2 (M3): lessons, per-unit words/chunks, series stories, irregular verbs.
+const s2LessonModules = import.meta.glob('../../content/s2/lessons/*.json', { eager: true, import: 'default' })
+const s2Lexicon = byFile(import.meta.glob('../../content/s2/lexicon/*.json', { eager: true, import: 'default' }))
+const s2Chunks = byFile(import.meta.glob('../../content/s2/chunks/*.json', { eager: true, import: 'default' }))
+const s2StoryModules = import.meta.glob('../../content/s2/stories/*.json', { eager: true, import: 'default' })
 const grammarModules = import.meta.glob('../../content/grammar/*.json', { eager: true, import: 'default' })
 
 /** `chunks` = S0 survival chunks (the Chunks page); S1 lesson chunks are `s1Chunks`. */
@@ -31,11 +39,38 @@ export const s1ReadersById = Object.fromEntries(s1Readers.map((r) => [r.id, r]))
 /** Question bank for the S1 gate (content/tests/s1-bank.json; see content/README.md). */
 export { s1TestBank }
 
+/** Stage S2 standard lessons in order (ids `s2-uU-lL`, same schema as S1). */
+export const s2Lessons = Object.values(s2LessonModules).sort((a, b) => a.order - b.order)
+export const s2LessonsById = Object.fromEntries(s2Lessons.map((l) => [l.id, l]))
+/** S2 series stories in order (ids `s2-stNN`); same reader page as the S1 readers. */
+export const s2Stories = Object.values(s2StoryModules).sort((a, b) => a.order - b.order)
+export const s2StoriesById = Object.fromEntries(s2Stories.map((r) => [r.id, r]))
+export { s2Lexicon, s2Chunks, irregularVerbs, writeTasks, links }
+export const irregularById = Object.fromEntries(irregularVerbs.map((v) => [v.id, v]))
+export const writeTasksById = Object.fromEntries(writeTasks.map((t) => [t.id, t]))
+
+/** Standard lessons by stage (1, 2, …). */
+export const stageLessons = { 1: s1Lessons, 2: s2Lessons }
+/** Every reader text (S1 readers + S2 stories) by id. */
+export const allReadersById = { ...s1ReadersById, ...s2StoriesById }
+
+/**
+ * Reader glossary words as SRS items (`rw_` ids, see content/README.md M3a). The same word in two
+ * readers is one item; the first reader (S1 readers, then S2 stories, in order) wins.
+ */
+export const readerWordsById = {}
+for (const r of [...s1Readers, ...s2Stories]) {
+  for (const g of r.glossary || []) {
+    const id = `rw_${g.en.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '')}`
+    if (!readerWordsById[id]) readerWordsById[id] = { ...g, id, readerId: r.id }
+  }
+}
+
 export const grammarCards = Object.values(grammarModules).sort((a, b) => (a.stage - b.stage) || a.id.localeCompare(b.id))
 export const grammarById = Object.fromEntries(grammarCards.map((g) => [g.id, g]))
 
 export const sightWordsById = Object.fromEntries(sightWords.map((w) => [w.id, w]))
-export const lexById = Object.fromEntries(s1Lexicon.map((w) => [w.id, w]))
+export const lexById = Object.fromEntries([...s1Lexicon, ...s2Lexicon].map((w) => [w.id, w]))
 
 /** Gate tests by id. */
 export const testsById = { [testS0.id]: testS0, [testS1.id]: testS1 }
@@ -45,11 +80,16 @@ export const lessons = Object.values(phonicsModules).sort((a, b) => a.order - b.
 export const lettersById = Object.fromEntries(letters.map((l) => [l.id, l]))
 export const phonemesById = Object.fromEntries(phonemes.map((p) => [p.id, p]))
 export const pairsById = Object.fromEntries(pairs.map((p) => [p.id, p]))
-export const chunksById = Object.fromEntries([...chunks, ...s1Chunks].map((c) => [c.id, c]))
+export const chunksById = Object.fromEntries([...chunks, ...s1Chunks, ...s2Chunks].map((c) => [c.id, c]))
 /** Phonics (S0) lessons only; see allLessonsById for S0 + S1. */
 export const lessonsById = Object.fromEntries(lessons.map((l) => [l.id, l]))
 /** Every lesson whose progress we store (S0 phonics + S1 standard lessons). */
-export const allLessonsById = { ...lessonsById, ...s1LessonsById }
+export const allLessonsById = { ...lessonsById, ...s1LessonsById, ...s2LessonsById }
+
+/** Every standard-lesson exercise by id (for the mistakes book: redo an exercise). */
+export const exercisesById = Object.fromEntries(
+  [...s1Lessons, ...s2Lessons].flatMap((l) => (l.exercises || []).map((ex) => [ex.id, { ...ex, lessonId: l.id }])),
+)
 
 /** Every phonics word, with the lesson it belongs to. */
 export const wordsById = Object.fromEntries(
@@ -87,6 +127,12 @@ export const FACES = {
   //           'listen' hear an S1 word → pick its Chinese meaning
   //  (zh2en first, like chunk: when both faces are due at once it wins the tie and needs no sound)
   lex: ['zh2en', 'listen'],
+  //  irr:     'listen'   hear the past form → pick the verb (base + meaning)
+  //           'spell'    see base + Chinese → type the past form
+  //           'sentence' see a Chinese sentence → say/write it with the past form, reveal + self-grade
+  irr: ['spell', 'listen', 'sentence'],
+  //  rw:      reader glossary word the learner chose to learn (same faces as lex)
+  rw: ['zh2en', 'listen'],
 }
 
 /** Look up any SRS item by id prefix. */
@@ -97,6 +143,8 @@ export function itemById(itemId) {
   if (itemId.startsWith('ch_')) return { kind: 'chunk', item: chunksById[itemId] }
   if (itemId.startsWith('sw_')) return { kind: 'sight', item: sightWordsById[itemId] }
   if (itemId.startsWith('lx_')) return { kind: 'lex', item: lexById[itemId] }
+  if (itemId.startsWith('iv_')) return { kind: 'irr', item: irregularById[itemId] }
+  if (itemId.startsWith('rw_')) return { kind: 'rw', item: readerWordsById[itemId] }
   return { kind: null, item: null }
 }
 
