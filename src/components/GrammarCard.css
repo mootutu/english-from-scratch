@@ -70,6 +70,11 @@
   white-space: nowrap;
 }
 
+/* Row labels (often 2–4 Chinese characters) must not wrap one character per line on phones. */
+.grammar-card__table tbody td:first-child {
+  min-width: 5em;
+}
+
 .grammar-card__table tbody tr:last-child td {
   border-bottom: 0;
 }
