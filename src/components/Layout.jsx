@@ -43,7 +43,7 @@ const IconBook = (p) => (
 )
 
 /** Paths that belong to the "课程" tab (its link target changes with progress). */
-const COURSE_PREFIXES = ['/phonics', '/lesson/', '/test/']
+const COURSE_PREFIXES = ['/phonics', '/lesson/', '/test/', '/reader']
 const isCoursePath = (pathname) => COURSE_PREFIXES.some((p) => pathname === p || pathname.startsWith(p.endsWith('/') ? p : `${p}/`))
 
 /**
@@ -79,6 +79,7 @@ const TITLES = {
   '/sight-words': '视觉词',
   '/sounds': '单音',
   '/me': '我的名片',
+  '/reader': '读物',
 }
 
 const PREFIX_TITLES = [
@@ -86,6 +87,7 @@ const PREFIX_TITLES = [
   ['/lesson/', '课程'],
   ['/grammar/', '语法卡'],
   ['/test/', '关卡'],
+  ['/reader/', '读物'],
 ]
 
 function pageZh(pathname) {
