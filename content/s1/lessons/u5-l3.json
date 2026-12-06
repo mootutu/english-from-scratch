@@ -1,0 +1,108 @@
+{
+  "id": "s1-u5-l3",
+  "stage": 1,
+  "unit": 5,
+  "order": 19,
+  "titleZh": "多少钱",
+  "titleEn": "How much is it?",
+  "canDo": [
+    "我能用 How much is it? / How much are they? 问价格，并听懂 $3.50 这样的价格。",
+    "我能在小店里买东西、付钱，分清 how much 和 how many。"
+  ],
+  "dialogue": {
+    "titleZh": "在街角的小店买午饭",
+    "lines": [
+      { "speaker": "A", "name": "Ben", "en": "Excuse me. How much is this sandwich?", "zh": "打扰一下，这个三明治多少钱？", "say": null },
+      { "speaker": "B", "name": "Rosa", "en": "It's $3.50.", "zh": "三块五。", "say": "It's three fifty." },
+      { "speaker": "A", "name": "Ben", "en": "And how much are the cookies?", "zh": "那饼干多少钱？", "say": null },
+      { "speaker": "B", "name": "Rosa", "en": "They're 50 cents.", "zh": "每块五毛。", "say": "They're fifty cents." },
+      { "speaker": "A", "name": "Ben", "en": "Oh, that's cheap. Can I have a sandwich and two cookies, please?", "zh": "哦，挺便宜的。可以给我一个三明治和两块饼干吗？", "say": null },
+      { "speaker": "B", "name": "Rosa", "en": "Sure. That's $4.50. Cash or card?", "zh": "好的。一共四块五。付现金还是刷卡？", "say": "Sure. That's four fifty. Cash or card?" },
+      { "speaker": "A", "name": "Ben", "en": "Cash. Here's five dollars.", "zh": "现金。给你五块。", "say": null },
+      { "speaker": "B", "name": "Rosa", "en": "Thanks. Here's your change, 50 cents.", "zh": "谢谢。找您五毛。", "say": "Thanks. Here's your change, fifty cents." }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_how_much_is_it", "ch_its_three_fifty", "ch_cash_or_card", "lx_sandwich", "lx_cookie", "lx_dollar", "lx_cent", "lx_cash"],
+    "B": ["ch_how_much_are_they", "ch_heres_your_change", "lx_much", "lx_money", "lx_cheap", "lx_expensive", "lx_buy", "lx_card"]
+  },
+  "grammarCardId": "g_how_much_many",
+  "pron": {
+    "titleZh": "价格的读法",
+    "pointsZh": [
+      "美国人报价格常常不说 dollars 和 cents，把小数点两边分开读：$3.50 读 three fifty，$12.99 读 twelve ninety-nine。",
+      "整数价格要说 dollars：$5 读 five dollars；不到一美元说 cents：50¢ 读 fifty cents。小数点后是 05 这样的，0 读 oh：$1.05 读 one oh five。",
+      "注意 -teen 和 -ty 的重音：$13 是 thirTEEN，$30 是 THIRty。听价格时，先抓重音在哪里。"
+    ],
+    "examples": [
+      { "en": "$3.50", "say": "three fifty", "ipa": "/θriː ˈfɪfti/" },
+      { "en": "$12.99", "say": "twelve ninety-nine", "ipa": "/twelv ˌnaɪnti ˈnaɪn/" },
+      { "en": "$1.05", "say": "one oh five", "ipa": "/wʌn oʊ ˈfaɪv/" },
+      { "en": "It's five dollars.", "ipa": "/ɪts faɪv ˈdɑːlərz/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s1-u5-l3-e1", "day": "A", "type": "listenPick", "itemId": "ch_how_much_is_it", "optionIds": ["ch_how_much_is_it", "ch_how_old_are_you", "ch_what_time_is_it", "ch_whats_this"], "tag": "listening" },
+    { "id": "s1-u5-l3-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "sandwich", "right": "三明治" },
+      { "left": "cookie", "right": "饼干" },
+      { "left": "dollar", "right": "美元" },
+      { "left": "cent", "right": "分（美分）" },
+      { "left": "cash", "right": "现金" }
+    ], "tag": "vocab" },
+    { "id": "s1-u5-l3-e3", "day": "A", "type": "choice", "prompt": "听一听，多少钱？", "promptAudio": { "text": "It's $3.50.", "say": "It's three fifty." }, "options": ["$3.50", "$3.15", "$13.50"], "answer": 0, "explainZh": "three fifty 就是 $3.50：前面是美元，后面是美分。", "tag": "listening" },
+    { "id": "s1-u5-l3-e4", "day": "A", "type": "builder", "zh": "这个三明治多少钱？", "words": ["How", "much", "is", "this", "sandwich?"], "extra": ["many", "are"], "explainZh": "问价格用 How much；一个三明治用 is。", "tag": "wh" },
+
+    { "id": "s1-u5-l3-e5", "day": "B", "type": "choice", "prompt": "How ___ are the cookies? — They're fifty cents.", "options": ["much", "many", "old"], "answer": 0, "explainZh": "回答说的是价格，问价格用 How much。", "tag": "wh" },
+    { "id": "s1-u5-l3-e6", "day": "B", "type": "cloze", "sentence": "How ___ apples are there?", "answers": ["many"], "options": ["much", "many"], "explainZh": "apples 能数，问数量用 How many + 复数名词。", "tag": "wh" },
+    { "id": "s1-u5-l3-e7", "day": "B", "type": "cloze", "sentence": "How much ___ the cookies?", "answers": ["are"], "options": ["is", "are"], "explainZh": "cookies 是复数，用 are：How much are the cookies?", "tag": "be" },
+    { "id": "s1-u5-l3-e8", "day": "B", "type": "choice", "prompt": "「你有多少钱？」哪一句是对的？", "options": ["How much money do you have?", "How many money do you have?", "How much moneys do you have?"], "answer": 0, "explainZh": "money 不能数，不加 -s，问「多少」用 How much。", "tag": "wh" },
+    { "id": "s1-u5-l3-e9", "day": "B", "type": "builder", "zh": "这些饼干很便宜。", "words": ["These", "cookies", "are", "cheap."], "extra": ["is", "expensive"], "explainZh": "these cookies 是复数，用 are。形容词 cheap 放在 be 后面。", "tag": "be" },
+    { "id": "s1-u5-l3-e10", "day": "B", "type": "listenPick", "itemId": "lx_expensive", "optionIds": ["lx_expensive", "lx_cheap", "lx_money", "lx_card"], "explainZh": "expensive /ɪkˈspensɪv/ 三个音节，重音在中间的 PEN 上。", "tag": "listening" },
+    { "id": "s1-u5-l3-e11", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "cheap", "right": "便宜的" },
+      { "left": "expensive", "right": "贵的" },
+      { "left": "money", "right": "钱" },
+      { "left": "buy", "right": "买" },
+      { "left": "card", "right": "银行卡" }
+    ], "explainZh": "Cash or card? 问你付现金还是刷卡。", "tag": "vocab" },
+
+    { "id": "s1-u5-l3-e12", "day": "C", "type": "dictation", "text": "How much are they?", "hintZh": "四个词，问几样东西的价格。", "tag": "dictation" },
+    { "id": "s1-u5-l3-e13", "day": "C", "type": "dictation", "text": "It's $4.50.", "say": "It's four fifty.", "hintZh": "价格用 $ 和数字写，比如 $1.20。", "tag": "dictation" },
+    { "id": "s1-u5-l3-e14", "day": "C", "type": "cloze", "sentence": "How ___ money do you have?", "answers": ["much"], "hintZh": "money 能数吗？", "explainZh": "money 不能数，用 How much。", "tag": "wh" },
+    { "id": "s1-u5-l3-e15", "day": "C", "type": "choice", "prompt": "读物里，Ben 一共花了多少钱？", "options": ["$4.50", "$3.50", "$5.50"], "answer": 0, "explainZh": "读物里说：How much is it? It's $4.50. 他还剩 $5.50。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Lunch money",
+    "titleZh": "午饭钱",
+    "sentences": [
+      { "en": "Ben is at a small shop.", "zh": "Ben 在一家小店里。", "say": null },
+      { "en": "He has ten dollars.", "zh": "他有十美元。", "say": null },
+      { "en": "A sandwich is $3.50.", "zh": "一个三明治三块五。", "say": "A sandwich is three fifty." },
+      { "en": "A cookie is 50 cents.", "zh": "一块饼干五毛。", "say": "A cookie is fifty cents." },
+      { "en": "The cookies are cheap.", "zh": "饼干很便宜。", "say": null },
+      { "en": "A big bottle of juice is $6.", "zh": "一大瓶果汁要六块。", "say": "A big bottle of juice is six dollars." },
+      { "en": "That's expensive.", "zh": "这有点贵。", "say": null },
+      { "en": "Ben buys a sandwich and two cookies.", "zh": "Ben 买了一个三明治和两块饼干。", "say": null },
+      { "en": "How much is it?", "zh": "一共多少钱？", "say": null },
+      { "en": "It's $4.50.", "zh": "四块五。", "say": "It's four fifty." },
+      { "en": "He doesn't buy the juice.", "zh": "他没有买果汁。", "say": null },
+      { "en": "Now he has $5.50.", "zh": "现在他还有五块五。", "say": "Now he has five fifty." }
+    ]
+  },
+  "output": {
+    "promptZh": "写一段 4–6 句的小对话：你在小店买东西，问价格，点你要的东西，再付钱。",
+    "templates": ["How much is the ___?", "It's $___.", "How much are the ___?", "Can I have ___, please?", "Cash or card? — ___, please."],
+    "checklistZh": [
+      "问价格用 How much，不用 How many",
+      "一样东西用 is，几样东西用 are",
+      "价格写成 $3.50，$ 在数字前面",
+      "dollar 超过一个时加 s：five dollars"
+    ],
+    "anchors": {
+      "fail": { "en": "How many is the sandwich? It's 3.50 dollar. How much is the cookies?", "noteZh": "问价格用 How much，不用 How many；价格写成 $3.50；cookies 是复数，要说 How much are the cookies?" },
+      "pass": { "en": "How much is the sandwich? It's $3.50. Can I have a sandwich, please? Cash, please.", "noteZh": "达标：How much is 用对了，价格写法正确，点单也很礼貌。" },
+      "good": { "en": "Excuse me. How much are the cookies? They're 50 cents. That's cheap. Can I have a sandwich and two cookies, please? Card, please.", "noteZh": "优秀：复数 cookies 配 How much are 和 They're，还用 That's cheap 自然地接话，点单和付钱都完整。" }
+    }
+  }
+}

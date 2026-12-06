@@ -1,0 +1,33 @@
+{
+  "id": "g_how_much_many",
+  "stage": 1,
+  "titleZh": "How much 和 How many：多少钱、多少个",
+  "titleEn": "How much and How many",
+  "explainZh": [
+    "问价格用 How much：一样东西用 How much is …?（How much is this sandwich?），两样或更多用 How much are …?（How much are the cookies?）。回答：It's $3.50. / They're 50 cents.",
+    "问数量时要看东西能不能数：能数的用 How many + 复数名词（How many apples?），不能数的用 How much（How much milk? How much money?）。",
+    "价格的读法：$3.50 读 three fifty（也可以说 three dollars and fifty cents），$5 读 five dollars，50¢ 读 fifty cents。两美元及以上用 dollars：two dollars, five dollars；只有一美元时 dollar 不加 s：$1.50 读 one fifty，也可以说 one dollar and fifty cents。"
+  ],
+  "table": {
+    "head": ["问什么", "句型", "例子"],
+    "rows": [
+      ["一样东西的价格", "How much is …?", "How much is this sandwich? — It's $3.50."],
+      ["几样东西的价格", "How much are …?", "How much are the cookies? — They're 50 cents."],
+      ["能数的东西有多少", "How many + 复数名词", "How many eggs are there?"],
+      ["不能数的东西有多少", "How much + 名词", "How much money do you have?"]
+    ]
+  },
+  "examples": [
+    { "en": "How much is it? — It's $3.50.", "zh": "多少钱？——三块五。", "say": "How much is it? It's three fifty." },
+    { "en": "How much are the cookies? — They're 50 cents.", "zh": "饼干多少钱？——每块五毛。", "say": "How much are the cookies? They're fifty cents." },
+    { "en": "How many eggs are there? — Six.", "zh": "有几个鸡蛋？——六个。" },
+    { "en": "How much milk is there?", "zh": "有多少牛奶？" },
+    { "en": "The sandwich is five dollars.", "zh": "这个三明治五美元。" }
+  ],
+  "pitfallZh": "中文「多少钱」「多少个」都用「多少」，英语要分开：问价格和不能数的东西用 How much，问能数的东西用 How many。问价格直接说 How much is it?，不说 How much money is it? 价格写成 $3.50，$ 放在数字前面，不写 3.50 dollar。",
+  "quick": [
+    { "type": "choice", "prompt": "How ___ is this T-shirt? — It's ten dollars.", "options": ["much", "many", "old"], "answer": 0, "explainZh": "回答是价格，问价格用 How much。" },
+    { "type": "choice", "prompt": "How ___ apples are there?", "options": ["much", "many"], "answer": 1, "explainZh": "apples 能数，用 How many + 复数名词。" },
+    { "type": "choice", "prompt": "How much ___ the cookies?", "options": ["is", "are"], "answer": 1, "explainZh": "cookies 是复数，用 are。" }
+  ]
+}

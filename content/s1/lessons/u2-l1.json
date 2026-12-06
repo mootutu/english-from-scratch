@@ -1,0 +1,109 @@
+{
+  "id": "s1-u2-l1",
+  "stage": 1,
+  "unit": 2,
+  "order": 5,
+  "titleZh": "你多大了",
+  "titleEn": "How old are you?",
+  "canDo": [
+    "我能听懂、说出 11–100 的数字，分清 thirteen 和 thirty。",
+    "我能用 How old …? 问年龄，并用 I'm … (years old). 回答。"
+  ],
+  "dialogue": {
+    "titleZh": "Mia 的生日聚会",
+    "lines": [
+      { "speaker": "A", "name": "Lee", "en": "Happy birthday, Mia! So, how old are you?", "zh": "生日快乐，Mia！那你今年多大了？", "say": null },
+      { "speaker": "B", "name": "Mia", "en": "Guess.", "zh": "你猜。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Twenty-five?", "zh": "二十五？", "say": null },
+      { "speaker": "B", "name": "Mia", "en": "No. I'm thirty years old.", "zh": "不对。我三十岁了。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Really? And how old is your brother?", "zh": "真的吗？那你弟弟多大？", "say": null },
+      { "speaker": "B", "name": "Mia", "en": "Sam? He's thirteen.", "zh": "Sam？他十三岁。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Sorry? Thirty?", "zh": "不好意思，你是说三十？", "say": null },
+      { "speaker": "B", "name": "Mia", "en": "No, thirteen. One, three. He's a student.", "zh": "不是，是十三。一、三。他还是个学生。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_happy_birthday", "ch_how_old_are_you", "ch_guess", "ch_really", "lx_how", "lx_old", "lx_year", "lx_thirty"],
+    "B": ["ch_im_thirty_years_old", "lx_forty", "lx_fifty", "lx_sixty", "lx_seventy", "lx_eighty", "lx_ninety", "lx_hundred"]
+  },
+  "grammarCardId": "g_wh_questions",
+  "pron": {
+    "titleZh": "thirTEEN 和 THIRty：重音不一样",
+    "pointsZh": [
+      "-teen 结尾的数字（13–19）重音在后面：thir-TEEN。teen 的元音拉长 /iː/，词尾的 n 要发出来。",
+      "-ty 结尾的数字（20、30 … 90）重音在前面：THIR-ty。美式口语里 ty 的 t 常读得像轻轻的 d，thirty 听起来像 thirdy。",
+      "对方没听清时，可以像 Mia 那样把数字一位一位说出来：thirteen — one, three。"
+    ],
+    "examples": [
+      { "en": "thirteen", "ipa": "/ˌθɝːˈtiːn/" },
+      { "en": "thirty", "ipa": "/ˈθɝːti/" },
+      { "en": "fifteen", "ipa": "/ˌfɪfˈtiːn/" },
+      { "en": "fifty", "ipa": "/ˈfɪfti/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s1-u2-l1-e1", "day": "A", "type": "listenPick", "itemId": "ch_how_old_are_you", "optionIds": ["ch_how_old_are_you", "ch_happy_birthday", "ch_whats_your_name", "ch_where_are_you_from"], "tag": "listening" },
+    { "id": "s1-u2-l1-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "how old", "right": "多大（年龄）" },
+      { "left": "year", "right": "年" },
+      { "left": "thirty", "right": "三十" },
+      { "left": "Happy birthday!", "right": "生日快乐！" }
+    ], "tag": "vocab" },
+    { "id": "s1-u2-l1-e3", "day": "A", "type": "choice", "prompt": "Lee 问 Mia 多大，Mia 说：Guess. 她的意思是：", "options": ["你猜。", "谢谢。", "我不知道。"], "answer": 0, "explainZh": "Guess. 是「你猜猜看」，不想直接说答案的时候用。", "tag": "chunk" },
+    { "id": "s1-u2-l1-e4", "day": "A", "type": "choice", "prompt": "朋友看起来很年轻，却说：I'm thirty. 你很惊讶，可以说：", "options": ["Really?", "Guess.", "Happy birthday!"], "answer": 0, "explainZh": "Really? 意思是「真的吗？」，句尾用升调。", "tag": "chunk" },
+    { "id": "s1-u2-l1-e5", "day": "A", "type": "builder", "zh": "你多大了？", "words": ["How", "old", "are", "you?"], "extra": ["is", "many"], "explainZh": "How old 放在句首，后面接 are you。", "tag": "word-order" },
+
+    { "id": "s1-u2-l1-e6", "day": "B", "type": "choice", "prompt": "___ old is your brother?", "options": ["What", "How", "Who"], "answer": 1, "explainZh": "问年龄用 How old。中文说「几岁」，但英语不说 What old。", "tag": "wh" },
+    { "id": "s1-u2-l1-e7", "day": "B", "type": "cloze", "sentence": "___ are you from? I'm from Canada.", "answers": ["Where"], "options": ["What", "Where", "Who"], "explainZh": "回答说的是国家（地方），所以用 Where。", "tag": "wh" },
+    { "id": "s1-u2-l1-e8", "day": "B", "type": "cloze", "sentence": "___ is this? This is my sister, Lily.", "answers": ["Who"], "hintZh": "回答说的是一个人。", "explainZh": "问「这是谁」用 who：Who is this? 口语常说 Who's this?", "tag": "wh" },
+    { "id": "s1-u2-l1-e9", "day": "B", "type": "builder", "zh": "她多大了？", "words": ["How", "old", "is", "she?"], "extra": ["are", "her"], "explainZh": "she 用 is，is 放在 she 前面：How old is she? 不说 How old she is?", "tag": "wh" },
+    { "id": "s1-u2-l1-e10", "day": "B", "type": "listenPick", "itemId": "lx_forty", "optionIds": ["lx_forty", "lx_fifty", "lx_sixty", "lx_thirty"], "explainZh": "forty /ˈfɔːrti/ 开头是 f。注意拼写：four 去掉 u 才是 forty。", "tag": "listening" },
+    { "id": "s1-u2-l1-e11", "day": "B", "type": "matching", "promptZh": "把数字和英文配成对。", "pairs": [
+      { "left": "40", "right": "forty" },
+      { "left": "50", "right": "fifty" },
+      { "left": "80", "right": "eighty" },
+      { "left": "90", "right": "ninety" },
+      { "left": "100", "right": "a hundred" }
+    ], "explainZh": "-ty 表示「几十」：four → forty（去掉 u），five → fifty（ve 变成 f），eight → eighty（只加 y）。", "tag": "vocab" },
+    { "id": "s1-u2-l1-e12", "day": "B", "type": "choice", "prompt": "听一听，Ben 的爸爸多大？", "promptAudio": { "text": "He's sixty years old." }, "options": ["16", "60", "66"], "answer": 1, "explainZh": "sixty 重音在前面：SIX-ty。sixteen 重音在后面：six-TEEN。", "tag": "listening" },
+    { "id": "s1-u2-l1-e13", "day": "B", "type": "cloze", "sentence": "He's seventy years ___.", "answers": ["old"], "options": ["old", "many", "year"], "explainZh": "说年龄：数字 + years old。也可以只说 He's seventy.", "tag": "vocab" },
+
+    { "id": "s1-u2-l1-e14", "day": "C", "type": "dictation", "text": "How old are you?", "hintZh": "四个词，问对方的年龄。", "explainZh": "How old 开头，后面是 are you。", "tag": "dictation" },
+    { "id": "s1-u2-l1-e15", "day": "C", "type": "dictation", "text": "My brother is thirteen.", "hintZh": "四个词，数字用英文单词写。", "explainZh": "thirteen 结尾是 teen，两个 e。", "tag": "dictation" },
+    { "id": "s1-u2-l1-e16", "day": "C", "type": "cloze", "sentence": "twenty, thirty, forty, ___", "answers": ["fifty"], "hintZh": "按顺序接下去，用英文单词写。", "explainZh": "five → fifty，ve 变成 f，不写 fivety。", "tag": "vocab" },
+    { "id": "s1-u2-l1-e17", "day": "C", "type": "choice", "prompt": "读物里，Anna 多大？", "options": ["41", "14", "40"], "answer": 0, "explainZh": "读物里说：She is forty-one. forty 后面跟 one，是 41。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Happy birthday, Mia",
+    "titleZh": "生日快乐，Mia",
+    "sentences": [
+      { "en": "Happy birthday, Mia!", "zh": "生日快乐，Mia！" },
+      { "en": "Mia is thirty years old.", "zh": "Mia 三十岁了。" },
+      { "en": "Her brother, Sam, is thirteen.", "zh": "她弟弟 Sam 十三岁。" },
+      { "en": "He is a student.", "zh": "他是学生。" },
+      { "en": "Her mother is sixty, and her father is sixty-two.", "zh": "她妈妈六十岁，爸爸六十二岁。" },
+      { "en": "Lee is here, too.", "zh": "Lee 也来了。" },
+      { "en": "He is twenty-eight, and he is an engineer.", "zh": "他二十八岁，是工程师。" },
+      { "en": "Anna is an English teacher.", "zh": "Anna 是英语老师。" },
+      { "en": "How old is she?", "zh": "她多大了？" },
+      { "en": "She is forty-one.", "zh": "她四十一岁。" },
+      { "en": "Ben is not forty. He is thirty-five.", "zh": "Ben 不是四十岁，他三十五岁。" },
+      { "en": "It is fun.", "zh": "聚会很开心。" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 3–4 句话：说说你自己和两位家人或朋友的年龄。",
+    "templates": ["I'm ___ years old.", "My ___ is ___.", "He's / She's ___ years old.", "How old is ___? He's / She's ___."],
+    "checklistZh": [
+      "数字用英文单词写；21–99 的数字，十位和个位之间加连字符：thirty-five",
+      "说年龄要有 be：I'm thirty.，不说 I thirty.",
+      "写 years old 时 years 加 s，old 不能漏",
+      "he / she 用对了，句首和 I 大写"
+    ],
+    "anchors": {
+      "fail": { "en": "i 30 years. my mother is sixty year old.", "noteZh": "i 和句首的 my 要大写；I 30 years 少了 am，也少了 old，数字最好写成英文单词：I'm thirty years old.；sixty 大于 1，year 要加 s：sixty years old。" },
+      "pass": { "en": "I'm thirty years old. My mother is sixty.", "noteZh": "达标：be 动词、years old 都对，数字也用英文单词写了。可以再加一位家人或朋友。" },
+      "good": { "en": "I'm twenty-eight years old. My sister is thirty-one, and my brother is nineteen. My father is sixty-two. He's an engineer.", "noteZh": "优秀：twenty-eight、thirty-one 拼写正确，用了连字符；用 and 连起两句；最后加了职业，信息更完整。" }
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "s1-r11",
+  "stage": 1,
+  "unit": 6,
+  "order": 11,
+  "afterLessonId": "s1-u6-l2",
+  "titleEn": "Kate can do a lot",
+  "titleZh": "Kate 会做很多事",
+  "sentences": [
+    { "en": "Kate is a nurse, and she can do a lot of things.", "zh": "Kate 是护士，她会做很多事。", "say": null },
+    { "en": "She can swim very well, and she can play soccer.", "zh": "她游泳游得很好，还会踢足球。", "say": null },
+    { "en": "She can speak English, Chinese and French.", "zh": "她会说英语、汉语和法语。", "say": null },
+    { "en": "She can fix bikes and computers.", "zh": "她会修自行车，也会修电脑。", "say": null },
+    { "en": "She can bake a cake.", "zh": "她还会烤蛋糕。", "say": null },
+    { "en": "Kate is always busy.", "zh": "Kate 总是很忙。", "say": null },
+    { "en": "Today, Kate is sick.", "zh": "今天 Kate 病了。", "say": null },
+    { "en": "She has a headache, and her eyes hurt.", "zh": "她头疼，眼睛也疼。", "say": null },
+    { "en": "\"What's wrong?\" Ben asks.", "zh": "「你怎么了？」Ben 问。", "say": null },
+    { "en": "\"I don't feel well,\" Kate says.", "zh": "「我不太舒服。」Kate 说。", "say": null },
+    { "en": "\"Don't go to work,\" Ben says.", "zh": "「别去上班了。」Ben 说。", "say": null },
+    { "en": "\"Stay home and rest.\"", "zh": "「待在家里好好休息。」", "say": null },
+    { "en": "Kate isn't busy today.", "zh": "今天 Kate 不忙了。", "say": null }
+  ],
+  "glossary": [
+    { "en": "French", "zh": "法语；法国的", "ipa": "/frentʃ/", "noteZh": "和 English、Chinese 一样，首字母要大写。speak French 是「说法语」。" },
+    { "en": "fix", "zh": "修理", "ipa": "/fɪks/", "noteZh": "后面直接接要修的东西：fix a bike（修自行车）。" },
+    { "en": "computer", "zh": "电脑", "ipa": "/kəmˈpjuːtər/", "noteZh": "重音在中间：com-PU-ter。文中是复数 computers。" },
+    { "en": "bake", "zh": "（用烤箱）烤", "ipa": "/beɪk/", "noteZh": "烤面包、烤蛋糕用 bake：bake a cake。" },
+    { "en": "cake", "zh": "蛋糕", "ipa": "/keɪk/", "noteZh": "能数：a cake, two cakes。和 bake 押韵，a 都读 /eɪ/。" },
+    { "en": "busy", "zh": "忙的", "ipa": "/ˈbɪzi/", "noteZh": "u 在这里读 /ɪ/，不读 /ʌ/。形容词前面要有 be：She is busy. 否定是 isn't busy。" }
+  ],
+  "questions": [
+    {
+      "id": "s1-r11-q1",
+      "prompt": "Can Kate speak French?",
+      "options": ["Yes, she can.", "No, she can't."],
+      "answer": 0,
+      "explainZh": "看这一句：\"She can speak English, Chinese and French.\"。她会说法语，简短回答用 Yes, she can.。"
+    },
+    {
+      "id": "s1-r11-q2",
+      "prompt": "What can Kate fix?",
+      "options": ["phones and laptops", "bikes and computers", "doors and windows"],
+      "answer": 1,
+      "explainZh": "看这一句：\"She can fix bikes and computers.\"。她会修的是自行车和电脑。"
+    },
+    {
+      "id": "s1-r11-q3",
+      "prompt": "What does Ben say to Kate?",
+      "options": ["Go to work.", "Bake a cake.", "Stay home and rest."],
+      "answer": 2,
+      "explainZh": "Ben 先说 \"Don't go to work,\"，接着说 \"Stay home and rest.\"。Kate 病了，所以 Ben 让她别去上班，在家休息。"
+    }
+  ]
+}

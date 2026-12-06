@@ -1,0 +1,108 @@
+{
+  "id": "s1-u6-l1",
+  "stage": 1,
+  "unit": 6,
+  "order": 21,
+  "titleZh": "我会……",
+  "titleEn": "I can swim",
+  "canDo": [
+    "我能用 I can … / I can't … 说自己会做什么、不会做什么。",
+    "我能用 Can you …? 问别人会不会做某事，并用 Yes, I can. / No, I can't. 回答。"
+  ],
+  "dialogue": {
+    "titleZh": "午饭时聊运动和乐器",
+    "lines": [
+      { "speaker": "A", "name": "Anna", "en": "Lee, what do you do on the weekend?", "zh": "Lee，你周末都做什么？", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "I sometimes play basketball. I can play soccer, too. What about you?", "zh": "我有时候打篮球，也会踢足球。你呢？", "say": null },
+      { "speaker": "A", "name": "Anna", "en": "I swim. I can swim very well. Can you swim?", "zh": "我游泳，我游得很好。你会游泳吗？", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "No, I can't. I can ride a bike.", "zh": "不会。我会骑自行车。", "say": null },
+      { "speaker": "A", "name": "Anna", "en": "I can dance, and I can play the guitar.", "zh": "我会跳舞，还会弹吉他。", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Cool. Can you play the piano, too?", "zh": "真不错。你也会弹钢琴吗？", "say": null },
+      { "speaker": "A", "name": "Anna", "en": "Just a little. Not very well. Hey, can you drive?", "zh": "只会一点点，弹得不太好。对了，你会开车吗？", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Yes, I can. I can drive on Sunday, and you can teach me to swim.", "zh": "会。周日我来开车，你教我游泳吧。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_can_you_swim", "ch_yes_i_can", "ch_no_i_cant", "lx_can", "lx_swim", "lx_well", "lx_basketball", "lx_soccer"],
+    "B": ["ch_just_a_little", "ch_not_very_well", "lx_ride_a_bike", "lx_dance", "lx_guitar", "lx_piano", "lx_drive", "lx_sport"]
+  },
+  "grammarCardId": "g_can_ability",
+  "pron": {
+    "titleZh": "can /kən/ 和 can't /kænt/",
+    "pointsZh": [
+      "肯定句里的 can 读得又轻又短，元音变成 /ə/：I can swim 听起来像 I k'n SWIM，重音落在后面的动词上。",
+      "can't 自己就是重音，元音是饱满的 /æ/，嘴巴张大：I CAN'T swim。美式口语里词尾的 t 常常很轻，听不清 t 时，就听元音：轻轻一带而过是 can，又重又长是 can't。",
+      "简短回答 Yes, I can. 里 can 在句末，要读完整的 /kæn/。英式的 can't 读 /kɑːnt/，听美国人说话时按 /kænt/ 来辨认。"
+    ],
+    "examples": [
+      { "en": "I can swim.", "ipa": "/aɪ kən swɪm/" },
+      { "en": "I can't swim.", "ipa": "/aɪ kænt swɪm/" },
+      { "en": "Yes, I can.", "ipa": "/jes aɪ kæn/" },
+      { "en": "Can you drive?", "ipa": "/kən juː draɪv/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s1-u6-l1-e1", "day": "A", "type": "listenPick", "itemId": "ch_can_you_swim", "optionIds": ["ch_can_you_swim", "ch_what_do_you_do", "ch_where_are_you_from", "ch_whats_your_name"], "tag": "listening" },
+    { "id": "s1-u6-l1-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "swim", "right": "游泳" },
+      { "left": "basketball", "right": "篮球" },
+      { "left": "soccer", "right": "足球" },
+      { "left": "well", "right": "好；很好地" }
+    ], "tag": "vocab" },
+    { "id": "s1-u6-l1-e3", "day": "A", "type": "choice", "prompt": "朋友问你 Can you swim? 你会游泳，你回答：", "options": ["Yes, I can.", "Yes, I do.", "Yes, I am."], "answer": 0, "explainZh": "用 can 问，就用 can 回答：Yes, I can.", "tag": "can" },
+    { "id": "s1-u6-l1-e4", "day": "A", "type": "builder", "zh": "我会打篮球。", "words": ["I", "can", "play", "basketball."], "extra": ["the", "plays"], "explainZh": "can 后面用动词原形 play；球类运动前面不加 the。", "tag": "can" },
+
+    { "id": "s1-u6-l1-e5", "day": "B", "type": "choice", "prompt": "She can ___ the guitar.", "options": ["play", "plays", "to play"], "answer": 0, "explainZh": "can 后面用动词原形。主语是 she 也不加 -s，也不加 to。", "tag": "can" },
+    { "id": "s1-u6-l1-e6", "day": "B", "type": "cloze", "sentence": "Can you ride a bike? — No, I ___.", "answers": ["can't", "cannot"], "hintZh": "用 can 的否定形式回答。", "explainZh": "Can you …? 的否定回答是 No, I can't.（can't = cannot）。", "tag": "can" },
+    { "id": "s1-u6-l1-e7", "day": "B", "type": "builder", "zh": "你会开车吗？", "words": ["Can", "you", "drive?"], "extra": ["Are", "drives"], "explainZh": "问「会不会」，把 can 放到句首，后面是主语和动词原形。", "tag": "can" },
+    { "id": "s1-u6-l1-e8", "day": "B", "type": "choice", "prompt": "哪一句是对的？", "options": ["He can swims.", "He can swim.", "He cans swim."], "answer": 1, "explainZh": "can 不变形，后面的动词也用原形：He can swim.", "tag": "can" },
+    { "id": "s1-u6-l1-e9", "day": "B", "type": "cloze", "sentence": "Anna can play ___ piano.", "answers": ["the"], "options": ["the", "a"], "explainZh": "说「弹钢琴、弹吉他」，乐器前面用 the：play the piano, play the guitar。球类运动不加 the：play soccer。", "tag": "can" },
+    { "id": "s1-u6-l1-e10", "day": "B", "type": "listenPick", "itemId": "lx_guitar", "optionIds": ["lx_guitar", "lx_piano", "lx_soccer", "lx_dance"], "explainZh": "guitar /ɡɪˈtɑːr/ 重音在后面；piano /piˈænoʊ/ 有三个音节。", "tag": "listening" },
+    { "id": "s1-u6-l1-e11", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "piano", "right": "钢琴" },
+      { "left": "guitar", "right": "吉他" },
+      { "left": "dance", "right": "跳舞" },
+      { "left": "drive", "right": "开车" },
+      { "left": "ride a bike", "right": "骑自行车" }
+    ], "explainZh": "ride a bike 是一个整体，记成「骑自行车」。", "tag": "vocab" },
+    { "id": "s1-u6-l1-e12", "day": "B", "type": "choice", "prompt": "朋友问你 Can you play the piano? 你会一点点，最自然的回答是：", "options": ["Just a little.", "Yes, I do.", "No, I'm not."], "answer": 0, "explainZh": "Just a little. 意思是「只会一点点」。Yes, I do. 回答 Do you …?，No, I'm not. 回答 Are you …?", "tag": "chunk" },
+
+    { "id": "s1-u6-l1-e13", "day": "C", "type": "dictation", "text": "I can't swim.", "hintZh": "三个词，注意 can't 的撇号。", "explainZh": "can't 读得重、元音长，这是否定。", "tag": "dictation" },
+    { "id": "s1-u6-l1-e14", "day": "C", "type": "dictation", "text": "Can you play the guitar?", "hintZh": "五个词，问别人会不会弹吉他。", "explainZh": "Can 放在句首，乐器前面有 the。", "tag": "dictation" },
+    { "id": "s1-u6-l1-e15", "day": "C", "type": "cloze", "sentence": "Anna can ___ very well. (swim)", "answers": ["swim"], "hintZh": "can 后面的动词要不要变？", "explainZh": "can 后面永远用动词原形：Anna can swim very well.", "tag": "can" },
+    { "id": "s1-u6-l1-e16", "day": "C", "type": "choice", "prompt": "读物里，Lee 不会做什么？", "options": ["游泳", "打篮球", "开车"], "answer": 0, "explainZh": "读物里说：Lee can play basketball. He can't swim. 最后还说 Lee can drive.", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "What can they do?",
+    "titleZh": "他们会做什么？",
+    "sentences": [
+      { "en": "Ben likes sports.", "zh": "Ben 喜欢运动。" },
+      { "en": "He can play basketball and soccer.", "zh": "他会打篮球，也会踢足球。" },
+      { "en": "He can swim, too.", "zh": "他还会游泳。" },
+      { "en": "Anna can swim very well.", "zh": "Anna 游泳游得很好。" },
+      { "en": "She can play the guitar.", "zh": "她会弹吉他。" },
+      { "en": "She can play the piano a little.", "zh": "她会弹一点钢琴。" },
+      { "en": "Lee can play basketball, too.", "zh": "Lee 也会打篮球。" },
+      { "en": "He can't swim, and he can't dance.", "zh": "他不会游泳，也不会跳舞。" },
+      { "en": "Mia is an artist.", "zh": "Mia 是艺术家。" },
+      { "en": "She can dance, and she can ride a bike.", "zh": "她会跳舞，还会骑自行车。" },
+      { "en": "Can Mia drive? No, she can't.", "zh": "Mia 会开车吗？不会。" },
+      { "en": "Lee can drive, so he drives his friends home.", "zh": "Lee 会开车，所以他开车送朋友们回家。" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 4–5 句话：说说你会做什么、不会做什么，最后问别人一个 Can you …? 的问题。",
+    "templates": ["I can ___.", "I can't ___.", "I can ___ very well.", "I can ___ a little.", "Can you ___?"],
+    "checklistZh": [
+      "can / can't 后面是动词原形，不加 -s，不加 to",
+      "乐器前加 the（play the piano），球类前不加（play soccer）",
+      "问句用 Can you …?，句末是问号",
+      "句首大写，I 永远大写"
+    ],
+    "anchors": {
+      "fail": { "en": "I can swimming. I can to play the guitar. My sister cans dance.", "noteZh": "can 后面要用动词原形：I can swim. I can play the guitar. can 本身也不变，要写 My sister can dance." },
+      "pass": { "en": "I can swim. I can't dance. I can play the guitar.", "noteZh": "达标：can / can't 后面都是动词原形，guitar 前面有 the。可以再加一个 Can you …? 问别人。" },
+      "good": { "en": "I can play basketball, and I can swim very well. I can't dance. I can play the piano a little. Can you play the piano?", "noteZh": "优秀：用 and 连句，very well 和 a little 说清楚了会到什么程度，最后的问句语序正确。" }
+    }
+  }
+}

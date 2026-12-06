@@ -1,0 +1,24 @@
+[
+  { "id": "ch_happy_birthday", "scene": "age", "en": "Happy birthday!", "zh": "生日快乐！", "say": null, "noteZh": null, "audio": "chunks/happy_birthday.mp3", "lessonId": "s1-u2-l1" },
+  { "id": "ch_how_old_are_you", "scene": "age", "en": "How old are you?", "zh": "你多大了？", "say": null, "noteZh": "问陌生的成年人年龄不太礼貌；对孩子、熟悉的朋友可以问。", "audio": "chunks/how_old_are_you.mp3", "lessonId": "s1-u2-l1" },
+  { "id": "ch_guess", "scene": "age", "en": "Guess.", "zh": "你猜。", "say": null, "noteZh": "不想直接说答案，让对方猜一猜。", "audio": "chunks/guess.mp3", "lessonId": "s1-u2-l1" },
+  { "id": "ch_really", "scene": "age", "en": "Really?", "zh": "真的吗？", "say": null, "noteZh": "表示惊讶，句尾用升调 ↗。", "audio": "chunks/really.mp3", "lessonId": "s1-u2-l1" },
+  { "id": "ch_im_thirty_years_old", "scene": "age", "en": "I'm thirty years old.", "zh": "我三十岁。", "say": null, "noteZh": "years old 可以省略：I'm thirty. 但不能只说 I'm thirty years.", "audio": "chunks/im_thirty_years_old.mp3", "lessonId": "s1-u2-l1" },
+
+  { "id": "ch_let_me_see", "scene": "numbers", "en": "Let me see.", "zh": "我看看。", "say": null, "noteZh": "需要想一想、数一数的时候先说这句，给自己一点时间。", "audio": "chunks/let_me_see.mp3", "lessonId": "s1-u2-l2" },
+  { "id": "ch_thats_a_lot", "scene": "numbers", "en": "That's a lot.", "zh": "真多啊。", "say": null, "noteZh": null, "audio": "chunks/thats_a_lot.mp3", "lessonId": "s1-u2-l2" },
+  { "id": "ch_how_many_people_are_in_your_family", "scene": "family", "en": "How many people are in your family?", "zh": "你家有几口人？", "say": null, "noteZh": "people 是复数，所以用 are。", "audio": "chunks/how_many_people_are_in_your_family.mp3", "lessonId": "s1-u2-l2" },
+  { "id": "ch_who_are_they", "scene": "family", "en": "Who are they?", "zh": "他们是谁？", "say": null, "noteZh": "问一个人用 Who's this?，问几个人用 Who are they?", "audio": "chunks/who_are_they.mp3", "lessonId": "s1-u2-l2" },
+  { "id": "ch_just_one", "scene": "numbers", "en": "Just one.", "zh": "就一个。", "say": null, "noteZh": "回答 How many …? 时，数量是 1 就这样说。", "audio": "chunks/just_one.mp3", "lessonId": "s1-u2-l2" },
+
+  { "id": "ch_what_time_is_it", "scene": "time", "en": "What time is it?", "zh": "现在几点？", "say": null, "noteZh": "问陌生人时，前面加 Excuse me 更礼貌。", "audio": "chunks/what_time_is_it.mp3", "lessonId": "s1-u2-l3" },
+  { "id": "ch_im_late", "scene": "time", "en": "I'm late.", "zh": "我迟到了。", "say": null, "noteZh": null, "audio": "chunks/im_late.mp3", "lessonId": "s1-u2-l3" },
+  { "id": "ch_dont_worry", "scene": "time", "en": "Don't worry.", "zh": "别担心。", "say": null, "noteZh": null, "audio": "chunks/dont_worry.mp3", "lessonId": "s1-u2-l3" },
+  { "id": "ch_just_in_time", "scene": "time", "en": "Just in time.", "zh": "刚好赶上。", "say": null, "noteZh": null, "audio": "chunks/just_in_time.mp3", "lessonId": "s1-u2-l3" },
+  { "id": "ch_have_a_nice_day", "scene": "time", "en": "Have a nice day.", "zh": "祝你今天愉快。", "say": null, "noteZh": "告别时的祝福，常对店员、陌生人说。回答：Thanks, you too.", "audio": "chunks/have_a_nice_day.mp3", "lessonId": "s1-u2-l3" },
+
+  { "id": "ch_what_day_is_it_today", "scene": "time", "en": "What day is it today?", "zh": "今天星期几？", "say": null, "noteZh": "回答用 It's + 星期：It's Monday.", "audio": "chunks/what_day_is_it_today.mp3", "lessonId": "s1-u2-l4" },
+  { "id": "ch_months_1_4", "scene": "time", "en": "January, February, March, April.", "zh": "一月、二月、三月、四月。", "say": null, "noteZh": "月份的首字母永远大写。February 的第一个 r 美国人常常不读出来。", "audio": "chunks/months_1_4.mp3", "lessonId": "s1-u2-l4" },
+  { "id": "ch_months_5_8", "scene": "time", "en": "May, June, July, August.", "zh": "五月、六月、七月、八月。", "say": null, "noteZh": "June /dʒuːn/ 和 July /dʒʊˈlaɪ/ 容易混：July 的重音在后面。", "audio": "chunks/months_5_8.mp3", "lessonId": "s1-u2-l4" },
+  { "id": "ch_months_9_12", "scene": "time", "en": "September, October, November, December.", "zh": "九月、十月、十一月、十二月。", "say": null, "noteZh": "四个月份都以 -ber 结尾，重音都在第二个音节：sepTEMber, ocTOber。", "audio": "chunks/months_9_12.mp3", "lessonId": "s1-u2-l4" }
+]

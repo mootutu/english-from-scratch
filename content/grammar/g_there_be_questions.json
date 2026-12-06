@@ -1,0 +1,31 @@
+{
+  "id": "g_there_be_questions",
+  "stage": 1,
+  "titleZh": "Is there …? / Are there …?：问某地有没有",
+  "titleEn": "there is, there are: questions",
+  "explainZh": [
+    "问「某个地方有没有……」，把 is / are 放到 there 前面：Is there a bank near here? 问一个东西用 Is there；问好几个用 Are there，常和 any 一起用：Are there any parks near here?",
+    "简短回答也用 there + be：Yes, there is. / No, there isn't. / Yes, there are. / No, there aren't. 肯定的简短回答不能缩写，不说 Yes, there's.",
+    "Is there …? 问的是「有没有」。如果已经知道有，只想问在哪里，就用 Where's …?：Where's the bank? 问陌生人之前先说 Excuse me."
+  ],
+  "table": {
+    "head": ["问几个", "问句", "肯定回答", "否定回答"],
+    "rows": [
+      ["一个", "Is there a bank near here?", "Yes, there is.", "No, there isn't."],
+      ["好几个", "Are there any parks near here?", "Yes, there are.", "No, there aren't."]
+    ]
+  },
+  "examples": [
+    { "en": "Is there a drugstore near here?", "zh": "这附近有药店吗？" },
+    { "en": "Yes, there is. It's on Green Street.", "zh": "有，在 Green Street 上。" },
+    { "en": "Is there a hospital near the station? — No, there isn't.", "zh": "车站附近有医院吗？——没有。" },
+    { "en": "Are there any supermarkets near here?", "zh": "这附近有超市吗？" },
+    { "en": "Yes, there are. There are two.", "zh": "有，有两家。" }
+  ],
+  "pitfallZh": "中文问「这附近有银行吗？」，很多人会说 Have a bank near here? 或 Is have a bank? 英语问「某地有没有」用 Is there / Are there，不用 have。回答也不说 Yes, have. / No, have.，要说 Yes, there is. / No, there isn't. 还有语序：中文把「这附近」放在前面，英语把 near here 放在句子最后。",
+  "quick": [
+    { "type": "choice", "prompt": "___ there a bank near here?", "options": ["Are", "Have", "Is"], "answer": 2, "explainZh": "a bank 是一个，用 Is there。there 前面不用 have。" },
+    { "type": "choice", "prompt": "Are there any parks near here? — Yes, there ___.", "options": ["is", "are", "have"], "answer": 1, "explainZh": "用 Are there 问，就用 there are 回答。" },
+    { "type": "choice", "prompt": "「这附近有药店吗？」哪一句是对的？", "options": ["Is there a drugstore near here?", "Have a drugstore near here?", "Is have a drugstore near here?"], "answer": 0, "explainZh": "问「有没有」用 Is there，near here 放在句末。" }
+  ]
+}

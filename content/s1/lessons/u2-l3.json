@@ -1,0 +1,108 @@
+{
+  "id": "s1-u2-l3",
+  "stage": 1,
+  "unit": 2,
+  "order": 7,
+  "titleZh": "几点了",
+  "titleEn": "What time is it?",
+  "canDo": [
+    "我能问时间，并用 It's … 说出整点和几点几分。",
+    "我能听懂、读出 7:45 这样的时间（美式读法：seven forty-five）。"
+  ],
+  "dialogue": {
+    "titleZh": "在公交车站",
+    "lines": [
+      { "speaker": "A", "name": "Lee", "en": "Excuse me. What time is it?", "zh": "打扰一下，现在几点了？", "say": null },
+      { "speaker": "B", "name": "Kate", "en": "It's 7:45.", "zh": "七点四十五。", "say": "It's seven forty-five." },
+      { "speaker": "A", "name": "Lee", "en": "Oh no, I'm late. My bus is at 7:40.", "zh": "哎呀，我迟到了。我的车是七点四十的。", "say": "Oh no, I'm late. My bus is at seven forty." },
+      { "speaker": "B", "name": "Kate", "en": "Don't worry. The 7:40 bus is late, too.", "zh": "别担心。七点四十那班车也晚点了。", "say": "Don't worry. The seven forty bus is late, too." },
+      { "speaker": "A", "name": "Lee", "en": "Really?", "zh": "真的吗？", "say": null },
+      { "speaker": "B", "name": "Kate", "en": "Yes. Look, it's here now.", "zh": "真的。你看，车来了。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Great. Just in time. Thank you.", "zh": "太好了，刚好赶上。谢谢你。", "say": null },
+      { "speaker": "B", "name": "Kate", "en": "You're welcome. Have a nice day.", "zh": "不客气。祝你今天愉快。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_what_time_is_it", "ch_im_late", "ch_dont_worry", "ch_just_in_time", "ch_have_a_nice_day", "lx_time", "lx_now", "lx_late"],
+    "B": ["lx_o_clock", "lx_early", "lx_minute", "lx_hour", "lx_morning", "lx_afternoon", "lx_evening", "lx_night"]
+  },
+  "grammarCardId": "g_telling_time",
+  "pron": {
+    "titleZh": "数字连读的节奏",
+    "pointsZh": [
+      "读时间时，点和分连成一个意群，中间不停顿：seven forty-five 一口气读完，最重的音落在最后的数字上：seven forty-FIVE。",
+      "整点加 o'clock。o' 读得很轻 /ə/，和前面的数字连在一起：seven o'clock 听起来像 seven-a-clock。",
+      "1–9 分钟读作 oh + 数字：7:05 读 seven oh five。oh 就是字母 O 的读音 /oʊ/，又短又轻。"
+    ],
+    "examples": [
+      { "en": "It's seven o'clock.", "ipa": "/ɪts ˈsevən əˈklɑːk/" },
+      { "en": "It's 7:45.", "say": "It's seven forty-five.", "ipa": "/ɪts ˈsevən ˌfɔːrti ˈfaɪv/" },
+      { "en": "It's 9:05.", "say": "It's nine oh five.", "ipa": "/ɪts naɪn oʊ faɪv/" },
+      { "en": "It's 10:30.", "say": "It's ten thirty.", "ipa": "/ɪts ten ˈθɝːti/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s1-u2-l3-e1", "day": "A", "type": "listenPick", "itemId": "ch_what_time_is_it", "optionIds": ["ch_what_time_is_it", "ch_how_old_are_you", "ch_excuse_me", "ch_dont_worry"], "tag": "listening" },
+    { "id": "s1-u2-l3-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "time", "right": "时间" },
+      { "left": "now", "right": "现在" },
+      { "left": "late", "right": "迟到的；晚的" },
+      { "left": "Don't worry.", "right": "别担心。" }
+    ], "tag": "vocab" },
+    { "id": "s1-u2-l3-e3", "day": "A", "type": "choice", "prompt": "你跑到车站，车正好到了。你说：", "options": ["Just in time.", "I'm late.", "Don't worry."], "answer": 0, "explainZh": "Just in time. 是「刚好赶上」。", "tag": "chunk" },
+    { "id": "s1-u2-l3-e4", "day": "A", "type": "choice", "prompt": "Kate 说：Have a nice day. 意思是：", "options": ["祝你今天愉快。", "今天天气很好。", "你今天很好看。"], "answer": 0, "explainZh": "Have a nice day. 是告别时的祝福，常对店员、陌生人说。", "tag": "chunk" },
+    { "id": "s1-u2-l3-e5", "day": "A", "type": "builder", "zh": "现在几点了？", "words": ["What", "time", "is", "it?"], "extra": ["are", "how"], "explainZh": "问时间：What time is it? 这里的 it 指时间，不是「它」。", "tag": "word-order" },
+
+    { "id": "s1-u2-l3-e6", "day": "B", "type": "choice", "prompt": "听一听，现在几点？", "promptAudio": { "text": "It's 7:45.", "say": "It's seven forty-five." }, "options": ["7:45", "7:15", "4:45"], "answer": 0, "explainZh": "seven forty-five：先说点（seven），再说分（forty-five）。", "tag": "time" },
+    { "id": "s1-u2-l3-e7", "day": "B", "type": "choice", "prompt": "8:00 怎么说？", "options": ["It's eight o'clock.", "It's eight hours.", "It's o'clock eight."], "answer": 0, "explainZh": "整点说「数字 + o'clock」。hour 是「小时」，说的是多长时间，不用来报时。", "tag": "time" },
+    { "id": "s1-u2-l3-e8", "day": "B", "type": "cloze", "sentence": "It's six ___.", "answers": ["thirty"], "hintZh": "钟上显示 6:30。分钟用英文单词写。", "explainZh": "美式说法直接读两个数字：6:30 → six thirty。", "tag": "time" },
+    { "id": "s1-u2-l3-e9", "day": "B", "type": "cloze", "sentence": "It's nine ___ five.", "answers": ["oh"], "options": ["oh", "zero", "and"], "hintZh": "钟上显示 9:05。", "explainZh": "1–9 分钟前面加 oh：9:05 → nine oh five。", "tag": "time" },
+    { "id": "s1-u2-l3-e10", "day": "B", "type": "builder", "zh": "现在是早上七点。", "words": ["It's", "seven", "o'clock", "in", "the", "morning."], "extra": ["at", "hour"], "explainZh": "整点用 o'clock；说早上，在后面加 in the morning。", "tag": "time" },
+    { "id": "s1-u2-l3-e11", "day": "B", "type": "listenPick", "itemId": "lx_afternoon", "optionIds": ["lx_afternoon", "lx_morning", "lx_evening", "lx_night"], "explainZh": "afternoon /ˌæftərˈnuːn/ 重音在最后的 noon 上。", "tag": "listening" },
+    { "id": "s1-u2-l3-e12", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "minute", "right": "分钟" },
+      { "left": "hour", "right": "小时" },
+      { "left": "early", "right": "早的；早到的" },
+      { "left": "evening", "right": "傍晚；晚上" },
+      { "left": "night", "right": "夜里；夜晚" }
+    ], "explainZh": "60 minutes = 1 hour。evening 是傍晚到晚上（大约 6 点到 9 点），night 是更晚的夜里，也指睡觉的时候：It's 9:45 at night.", "tag": "vocab" },
+    { "id": "s1-u2-l3-e13", "day": "B", "type": "choice", "prompt": "会面定在九点，你八点四十就到了。你说：", "options": ["I'm early.", "I'm late.", "Just in time."], "answer": 0, "explainZh": "比约好的时间早到二十分钟，所以是 I'm early. early 和 late 意思相反。", "tag": "vocab" },
+
+    { "id": "s1-u2-l3-e14", "day": "C", "type": "dictation", "text": "What time is it now?", "hintZh": "五个词，问现在几点。", "explainZh": "What time is it? 后面加 now，意思不变，只是强调「现在」。", "tag": "dictation" },
+    { "id": "s1-u2-l3-e15", "day": "C", "type": "dictation", "text": "It's 7:45.", "say": "It's seven forty-five.", "hintZh": "两个词。时间用数字写，点和分之间用英文冒号，比如 8:30。", "explainZh": "seven forty-five 写成 7:45。冒号用英文的 :，不用中文的 ：。", "tag": "dictation" },
+    { "id": "s1-u2-l3-e16", "day": "C", "type": "cloze", "sentence": "It's ten ___.", "answers": ["o'clock"], "hintZh": "钟上显示 10:00。整点后面加哪个词？", "explainZh": "整点说 ten o'clock，o 和 clock 之间有一个撇号 '。", "tag": "time" },
+    { "id": "s1-u2-l3-e17", "day": "C", "type": "choice", "prompt": "读物里，Lee 几点到公司？", "options": ["8:25", "8:30", "7:50"], "answer": 0, "explainZh": "读物里说：Lee is at work at 8:25, five minutes early. 8:30 是上班时间，7:50 是车来的时间。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Late again?",
+    "titleZh": "又迟到了？",
+    "sentences": [
+      { "en": "Lee is an engineer.", "zh": "Lee 是工程师。" },
+      { "en": "It's 7:30 in the morning, and his bus is at 7:40.", "zh": "现在是早上七点半，他的车七点四十开。", "say": "It's seven thirty in the morning, and his bus is at seven forty." },
+      { "en": "What time is it now?", "zh": "现在几点了？" },
+      { "en": "It's 7:45. Oh no, Lee is late!", "zh": "七点四十五。糟了，Lee 迟到了！", "say": "It's seven forty-five. Oh no, Lee is late!" },
+      { "en": "Don't worry. The bus is late, too.", "zh": "别担心，公交车也晚点了。" },
+      { "en": "It's here at 7:50.", "zh": "车七点五十才来。", "say": "It's here at seven fifty." },
+      { "en": "Lee is at work at 8:25, five minutes early.", "zh": "Lee 八点二十五到公司，早到了五分钟。", "say": "Lee is at work at eight twenty-five, five minutes early." },
+      { "en": "He is at work from 8:30 to 5:30.", "zh": "他从八点半工作到五点半。", "say": "He is at work from eight thirty to five thirty." },
+      { "en": "That's nine hours.", "zh": "一共九个小时。" },
+      { "en": "At 10:00 at night, Lee is in bed.", "zh": "晚上十点，Lee 已经躺在床上了。", "say": "At ten o'clock at night, Lee is in bed." }
+    ]
+  },
+  "output": {
+    "promptZh": "写 3–4 句话：说说你一天里的几个时间，比如现在几点、你的车几点开、你几点到公司、晚上几点上床。",
+    "templates": ["It's ___ now.", "My bus is at ___.", "I'm at work at ___.", "At ___ at night, I'm in bed."],
+    "checklistZh": [
+      "时间用数字写时，点和分之间用英文冒号 :，比如 7:45，不用中文冒号 ：",
+      "o'clock 只跟整点：seven o'clock 或 7:00",
+      "说几点用 at：at 7:40",
+      "说早上、晚上：in the morning, in the evening, at night",
+      "句首大写，句末用英文句号"
+    ],
+    "anchors": {
+      "fail": { "en": "it is 7：30. My bus is 7.40 o'clock. I am at work in 9.", "noteZh": "it 在句首要大写；7：30 用了中文冒号，要写英文冒号 7:30；7.40 o'clock 不对，几点几分不加 o'clock，写成 7:40，前面还少了 at；说钟点用 at 9:00，不用 in。" },
+      "pass": { "en": "It's 7:30 now. My bus is at 7:40. I'm at work at 9:00.", "noteZh": "达标：时间写法正确，at 也用对了。可以再加一句晚上的时间。" },
+      "good": { "en": "It's 7:30 in the morning. My bus is at 7:40, and I'm at work at 8:55, five minutes early. At 11:00 at night, I'm in bed.", "noteZh": "优秀：时间写法和 at 都对，用 in the morning / at night 说清了一天里的时段，five minutes early 用得很自然。" }
+    }
+  }
+}

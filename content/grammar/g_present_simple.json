@@ -1,0 +1,33 @@
+{
+  "id": "g_present_simple",
+  "stage": 1,
+  "titleZh": "一般现在时：I / you / we / they + 动词原形",
+  "titleEn": "Present simple: I, you, we, they",
+  "explainZh": [
+    "说每天、经常做的事（习惯和日程），用一般现在时。主语是 I / you / we / they 时，动词用原形，不加任何东西：I get up at six.",
+    "普通动词前面不加 am / is / are。一句话里有了 get up、go、cook 这样的动词，就不再要 be：I go to work.（不说 I am go to work.）",
+    "时间一般放在句末：I get up at six every day. 句子顺序是「谁 + 做什么 + 几点 + 多久一次」。"
+  ],
+  "table": {
+    "head": ["主语", "动词原形", "其他"],
+    "rows": [
+      ["I", "get up", "at six every day."],
+      ["you", "go to work", "at 7:30."],
+      ["we", "have dinner", "at seven."],
+      ["they", "go to bed", "at eleven."]
+    ]
+  },
+  "examples": [
+    { "en": "I get up at six every day.", "zh": "我每天六点起床。" },
+    { "en": "You start work at ten.", "zh": "你十点开始上班。" },
+    { "en": "We have dinner at seven.", "zh": "我们七点吃晚饭。" },
+    { "en": "They go to bed at eleven.", "zh": "他们十一点睡觉。" },
+    { "en": "I cook in the evening.", "zh": "我晚上做饭。" }
+  ],
+  "pitfallZh": "中文说「我每天六点起床」，时间放在动词前面；英语习惯把时间放在句末：I get up at six every day.（不说 I every day six o'clock get up.）另外，中文的「我是」常让人在动词前加 am：I am get up at six. 这句多了 am，要删掉。英语里 be 和 get up 这样的普通动词，一般不同时出现。",
+  "quick": [
+    { "type": "choice", "prompt": "I ___ up at six.", "options": ["get", "am get", "gets"], "answer": 0, "explainZh": "I 后面直接用动词原形 get，不加 am，也不加 -s。" },
+    { "type": "choice", "prompt": "We ___ dinner at seven.", "options": ["are", "have", "are have"], "answer": 1, "explainZh": "「吃晚饭」是 have dinner，前面不加 are。" },
+    { "type": "choice", "prompt": "哪一句是对的？", "options": ["They go to work at eight.", "They at eight go to work.", "They are go to work at eight."], "answer": 0, "explainZh": "顺序是「谁 + 做什么 + 几点」，动词前不加 are。" }
+  ]
+}

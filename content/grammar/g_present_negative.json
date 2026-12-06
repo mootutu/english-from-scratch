@@ -1,0 +1,33 @@
+{
+  "id": "g_present_negative",
+  "stage": 1,
+  "titleZh": "否定句 don't / doesn't，频率副词",
+  "titleEn": "don't, doesn't; always, never",
+  "explainZh": [
+    "一般现在时的否定句，在动词前面加 don't 或 doesn't：I don't go out. 中文的「不」可以直接放在动词前，英语不能只放 not，要借助 do。",
+    "I / you / we / they 用 don't（= do not）；he / she / it 和一个人用 doesn't（= does not）。doesn't 后面的动词用原形：She doesn't work on Sunday.（不说 She doesn't works.）",
+    "频率副词 always（总是）、usually（通常）、often（常常）、sometimes（有时）、never（从不）放在普通动词前面：I often read. never 本身就是「不」，不再加 don't：I never stay home.（不说 I don't never stay home.）"
+  ],
+  "table": {
+    "head": ["主语", "否定", "动词原形"],
+    "rows": [
+      ["I / you / we / they", "don't", "go out on Saturday."],
+      ["he / she / it", "doesn't", "work on Sunday."],
+      ["I / you / we / they", "never", "stay home."],
+      ["he / she / it", "never", "stays home."]
+    ]
+  },
+  "examples": [
+    { "en": "I don't go out on Saturday.", "zh": "我星期六不出门。" },
+    { "en": "She doesn't work on the weekend.", "zh": "她周末不工作。" },
+    { "en": "They don't play video games.", "zh": "他们不玩电子游戏。" },
+    { "en": "I usually stay home on Sunday.", "zh": "我星期天一般待在家。" },
+    { "en": "Anna never stays home on the weekend.", "zh": "Anna 周末从来不待在家。" }
+  ],
+  "pitfallZh": "中文说「她不工作」，「不」直接放在动词前，所以容易说成 She not work. 或 She isn't work. 英语要用 doesn't：She doesn't work. 还要注意 never 和 doesn't 的区别：never 后面的动词照常加 -s（She never stays home.），doesn't 后面的动词用原形（She doesn't stay home.）。",
+  "quick": [
+    { "type": "choice", "prompt": "He ___ work on Sunday.", "options": ["don't", "doesn't", "isn't"], "answer": 1, "explainZh": "he 用 doesn't，后面接原形 work。" },
+    { "type": "choice", "prompt": "I ___ go out on the weekend.", "options": ["not", "doesn't", "don't"], "answer": 2, "explainZh": "I 用 don't。英语不能只用 not 放在动词前。" },
+    { "type": "choice", "prompt": "哪一句是对的？", "options": ["She never stays home.", "She doesn't never stay home.", "She never stay home."], "answer": 0, "explainZh": "never 已经是否定，不再加 doesn't；主语是 she，动词照常加 -s：stays。" }
+  ]
+}

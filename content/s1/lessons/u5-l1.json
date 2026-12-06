@@ -1,0 +1,106 @@
+{
+  "id": "s1-u5-l1",
+  "stage": 1,
+  "unit": 5,
+  "order": 17,
+  "titleZh": "在咖啡店",
+  "titleEn": "At the coffee shop",
+  "canDo": [
+    "我能在咖啡店用 Can I have …, please? 礼貌地点饮料。",
+    "我能说出要多大杯，并回答 Anything else? 和 For here or to go?"
+  ],
+  "dialogue": {
+    "titleZh": "早上在咖啡店点单",
+    "lines": [
+      { "speaker": "A", "name": "Nick", "en": "Hi. What can I get you?", "zh": "你好，要点什么？", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Can I have a coffee, please?", "zh": "可以给我一杯咖啡吗？", "say": null },
+      { "speaker": "A", "name": "Nick", "en": "Sure. Small, medium, or large?", "zh": "好的。小杯、中杯还是大杯？", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Medium, please. Milk, no sugar.", "zh": "中杯，谢谢。加牛奶，不加糖。", "say": null },
+      { "speaker": "A", "name": "Nick", "en": "OK. Anything else?", "zh": "好的。还要别的吗？", "say": null },
+      { "speaker": "C", "name": "Ben", "en": "Can I have a tea and a bottle of water, please?", "zh": "可以给我一杯茶和一瓶水吗？", "say": null },
+      { "speaker": "A", "name": "Nick", "en": "Sure. For here or to go?", "zh": "好的。在这儿喝还是带走？", "say": null },
+      { "speaker": "C", "name": "Ben", "en": "For here. That's all, thanks.", "zh": "在这儿喝。就这些，谢谢。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_what_can_i_get_you", "ch_can_i_have_a_coffee", "lx_coffee", "lx_tea", "lx_milk", "lx_water", "lx_medium", "lx_large"],
+    "B": ["ch_anything_else", "ch_thats_all_thanks", "ch_for_here_or_to_go", "lx_drink", "lx_juice", "lx_sugar", "lx_ice", "lx_bottle"]
+  },
+  "grammarCardId": "g_can_requests",
+  "pron": {
+    "titleZh": "礼貌请求的语调",
+    "pointsZh": [
+      "请求句里的 can 读得又轻又短 /kən/，和 I 连在一起：Can I 听起来像「k'nai」，不要一字一顿地读成「肯 · 爱」。",
+      "最重的音放在你要的东西上：Can I have a COFfee, please? 句尾 please 语调轻轻往上扬，听起来是在客气地请求。",
+      "如果整句又平又硬、Give me 读得很重，英语里听起来像命令。点单时语气放软，再加上 please。"
+    ],
+    "examples": [
+      { "en": "Can I have a coffee, please?", "ipa": "/kən aɪ hæv ə ˈkɑːfi pliːz/" },
+      { "en": "Can I have some water?", "ipa": "/kən aɪ hæv səm ˈwɑːtər/" },
+      { "en": "Medium, please.", "ipa": "/ˈmiːdiəm pliːz/" },
+      { "en": "That's all, thanks.", "ipa": "/ðæts ˈɔːl θæŋks/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s1-u5-l1-e1", "day": "A", "type": "listenPick", "itemId": "ch_can_i_have_a_coffee", "optionIds": ["ch_can_i_have_a_coffee", "ch_can_i_have_water", "ch_what_can_i_get_you", "ch_thank_you"], "tag": "listening" },
+    { "id": "s1-u5-l1-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "coffee", "right": "咖啡" },
+      { "left": "tea", "right": "茶" },
+      { "left": "milk", "right": "牛奶" },
+      { "left": "water", "right": "水" }
+    ], "tag": "vocab" },
+    { "id": "s1-u5-l1-e3", "day": "A", "type": "choice", "prompt": "店员问 Small, medium, or large? 你想要中杯，说：", "options": ["Medium, please.", "Large, please.", "Small, please."], "answer": 0, "explainZh": "small 小杯，medium 中杯，large 大杯。", "tag": "vocab" },
+    { "id": "s1-u5-l1-e4", "day": "A", "type": "builder", "zh": "可以给我一杯大杯咖啡吗？", "words": ["Can", "I", "have", "a", "large", "coffee,", "please?"], "extra": ["an", "give"], "explainZh": "Can I have + 你要的东西 + please? large 放在 coffee 前面。", "tag": "can" },
+
+    { "id": "s1-u5-l1-e5", "day": "B", "type": "choice", "prompt": "你想要一杯茶。哪一句最礼貌？", "options": ["Can I have a tea, please?", "Give me a tea.", "I want tea."], "answer": 0, "explainZh": "Give me … 和 I want … 在英语里听起来很直接，像命令。点单用 Can I have …, please?", "tag": "can" },
+    { "id": "s1-u5-l1-e6", "day": "B", "type": "cloze", "sentence": "___ I have a bottle of water, please?", "answers": ["Can"], "options": ["Can", "Do", "Am"], "explainZh": "请求别人给你东西：Can I have …? can 放在句首。", "tag": "can" },
+    { "id": "s1-u5-l1-e7", "day": "B", "type": "cloze", "sentence": "Anything else? — No. That's ___, thanks.", "answers": ["all"], "hintZh": "「就这些」怎么说？", "explainZh": "That's all, thanks. 意思是「就这些，谢谢」。", "tag": "chunk" },
+    { "id": "s1-u5-l1-e8", "day": "B", "type": "builder", "zh": "可以给我一瓶水吗？", "words": ["Can", "I", "have", "a", "bottle", "of", "water?"], "extra": ["me", "an"], "explainZh": "「一瓶水」是 a bottle of water，of 不能漏。", "tag": "can" },
+    { "id": "s1-u5-l1-e9", "day": "B", "type": "listenPick", "itemId": "lx_juice", "optionIds": ["lx_juice", "lx_sugar", "lx_ice", "lx_bottle"], "explainZh": "juice /dʒuːs/ 开头的 /dʒ/ 嘴唇往前撅，有点像「朱」，后面是长长的 /uː/（像「乌」），不要读成「居」的 ü。结尾是清音 s。", "tag": "listening" },
+    { "id": "s1-u5-l1-e10", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "juice", "right": "果汁" },
+      { "left": "sugar", "right": "糖" },
+      { "left": "ice", "right": "冰块" },
+      { "left": "bottle", "right": "瓶子" },
+      { "left": "drink", "right": "喝" }
+    ], "explainZh": "No ice, please. 是「不要加冰」，点冷饮时很常用。", "tag": "vocab" },
+    { "id": "s1-u5-l1-e11", "day": "B", "type": "choice", "prompt": "店员问 For here or to go? 你想带走，说：", "options": ["To go, please.", "For here, please.", "That's all, thanks."], "answer": 0, "explainZh": "to go 是「带走」，for here 是「在店里吃喝」。", "tag": "chunk" },
+
+    { "id": "s1-u5-l1-e12", "day": "C", "type": "dictation", "text": "Can I have a tea, please?", "hintZh": "六个词，please 前面有逗号。", "tag": "dictation" },
+    { "id": "s1-u5-l1-e13", "day": "C", "type": "dictation", "text": "For here or to go?", "hintZh": "五个词，店员问你在哪儿喝。", "tag": "dictation" },
+    { "id": "s1-u5-l1-e14", "day": "C", "type": "cloze", "sentence": "Can I have a medium coffee, ___?", "answers": ["please"], "hintZh": "句尾加一个礼貌词。", "explainZh": "please 放在句尾，前面加逗号，请求听起来更客气。", "tag": "can" },
+    { "id": "s1-u5-l1-e15", "day": "C", "type": "choice", "prompt": "读物里，Lee 的咖啡里有什么？", "options": ["牛奶", "糖", "冰块"], "answer": 0, "explainZh": "读物里说：There is some milk in it, and there is no sugar.", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Coffee in the morning",
+    "titleZh": "早上的咖啡",
+    "sentences": [
+      { "en": "It's eight in the morning.", "zh": "现在是早上八点。" },
+      { "en": "Lee and Ben are at a small coffee shop.", "zh": "Lee 和 Ben 在一家小咖啡店。" },
+      { "en": "Nick works here.", "zh": "Nick 在这里工作。" },
+      { "en": "Lee drinks coffee every day.", "zh": "Lee 每天都喝咖啡。" },
+      { "en": "He has a medium coffee.", "zh": "他点了一杯中杯咖啡。" },
+      { "en": "It's hot.", "zh": "咖啡是热的。" },
+      { "en": "There is some milk in it, and there is no sugar.", "zh": "里面加了牛奶，没有加糖。" },
+      { "en": "Ben has a tea and a bottle of water.", "zh": "Ben 点了一杯茶和一瓶水。" },
+      { "en": "There is ice in the water.", "zh": "水里有冰块。" },
+      { "en": "Ben doesn't drink coffee.", "zh": "Ben 不喝咖啡。" },
+      { "en": "The coffee shop is small, and the coffee is great.", "zh": "咖啡店不大，咖啡很棒。" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 3–4 句话：你在咖啡店点饮料。说出你要什么、多大杯，最后告诉店员你点完了。",
+    "templates": ["Can I have a ___, please?", "Small / Medium / Large, please.", "Can I have a bottle of ___, too?", "That's all, thanks."],
+    "checklistZh": [
+      "用 Can I have … 点单，不用 Give me 或 I want",
+      "please 放在句尾，前面有逗号",
+      "饮料前面有 a / an 或 some",
+      "问句以问号结尾"
+    ],
+    "anchors": {
+      "fail": { "en": "Give me coffee. I want large. No sugar.", "noteZh": "Give me 和 I want 太直接，听起来像命令；coffee 前面少了 a。可以改成 Can I have a large coffee, please?" },
+      "pass": { "en": "Can I have a coffee, please? Large, please. That's all, thanks.", "noteZh": "达标：用 Can I have …, please? 礼貌点单，杯型和结束语都有。" },
+      "good": { "en": "Hi. Can I have a medium coffee, please? Milk, no sugar. Can I have a bottle of water, too? That's all, thanks.", "noteZh": "优秀：说清了杯型和加不加奶、糖，a bottle of water 用得对，句尾 too 表示「也要」，最后用 That's all 结束点单。" }
+    }
+  }
+}

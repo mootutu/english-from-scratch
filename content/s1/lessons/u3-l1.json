@@ -1,0 +1,110 @@
+{
+  "id": "s1-u3-l1",
+  "stage": 1,
+  "unit": 3,
+  "order": 9,
+  "titleZh": "这是什么",
+  "titleEn": "What's this?",
+  "canDo": [
+    "我能用 What's this? / What are these? 问身边的东西是什么，并用 It's … / They're … 回答。",
+    "我能分清 this / that / these / those，说出包里和桌上常见的东西。"
+  ],
+  "dialogue": {
+    "titleZh": "帮 Anna 打开搬家的箱子",
+    "lines": [
+      { "speaker": "A", "name": "Lee", "en": "Anna, what's this?", "zh": "Anna，这是什么？", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "Let me see. Oh, it's my laptop. Thanks, Lee.", "zh": "我看看。哦，是我的笔记本电脑。谢谢你，Lee。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "And what are these?", "zh": "那这些是什么？", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "They're my keys. Oh, good.", "zh": "是我的钥匙。哦，太好了。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Here you are. Is that your phone?", "zh": "给你。那是你的手机吗？", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "No, it isn't. It's my wallet. My phone is here.", "zh": "不是，那是我的钱包。我的手机在我这儿。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "OK. And what are those?", "zh": "好。那些又是什么？", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "Those are my books. Thank you, Lee. You're a great friend.", "zh": "那些是我的书。谢谢你，Lee。你真是个好朋友。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_whats_this", "ch_what_are_these", "ch_is_that_your_phone", "lx_these", "lx_laptop", "lx_key", "lx_phone", "lx_wallet"],
+    "B": ["ch_whats_that", "ch_here_you_are", "lx_those", "lx_book", "lx_umbrella", "lx_glasses", "lx_pencil", "lx_notebook"]
+  },
+  "grammarCardId": "g_this_that",
+  "pron": {
+    "titleZh": "this、that 里的 /ð/，this 和 these 不混",
+    "pointsZh": [
+      "this, that, these, those 开头都是浊音 /ð/：舌尖轻轻放在上下牙之间，声带振动。不要读成 z 或 d：this 不是「z-is」，that 也不是「d-at」。",
+      "this /ðɪs/ 元音短，结尾是清音 s；these /ðiːz/ 元音长，嘴角往两边拉，结尾是带振动的 z。这两个词分不清，单数复数就听不出来。",
+      "that /ðæt/ 嘴张大，元音是 /æ/；those /ðoʊz/ 嘴唇由圆变小，结尾也是 z。"
+    ],
+    "examples": [
+      { "en": "What's this?", "ipa": "/wɑːts ðɪs/" },
+      { "en": "What are these?", "ipa": "/wɑːt ər ðiːz/" },
+      { "en": "That's my phone.", "ipa": "/ðæts maɪ foʊn/" },
+      { "en": "Those are my books.", "ipa": "/ðoʊz ər maɪ bʊks/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s1-u3-l1-e1", "day": "A", "type": "listenPick", "itemId": "ch_what_are_these", "optionIds": ["ch_what_are_these", "ch_whats_this", "ch_whos_this", "ch_let_me_see"], "explainZh": "What are these? 里有 are 和 these，问的是好几个东西；What's this? 只问一个。", "tag": "listening" },
+    { "id": "s1-u3-l1-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "laptop", "right": "笔记本电脑" },
+      { "left": "key", "right": "钥匙" },
+      { "left": "phone", "right": "手机" },
+      { "left": "wallet", "right": "钱包" }
+    ], "tag": "vocab" },
+    { "id": "s1-u3-l1-e3", "day": "A", "type": "choice", "prompt": "你拿起一个东西，想问「这是什么？」，你说：", "options": ["What's this?", "Who's this?", "What are these?"], "answer": 0, "explainZh": "一个东西用 What's this?；Who's this? 问的是人；What are these? 问的是好几个东西。", "tag": "chunk" },
+    { "id": "s1-u3-l1-e4", "day": "A", "type": "builder", "zh": "那是你的手机吗？", "words": ["Is", "that", "your", "phone?"], "extra": ["are", "these"], "explainZh": "问句把 is 放到句首：Is that your phone?", "tag": "word-order" },
+
+    { "id": "s1-u3-l1-e5", "day": "B", "type": "choice", "prompt": "（手机就在你手里）___ is my phone.", "options": ["This", "These", "Those"], "answer": 0, "explainZh": "一个东西、就在身边，用 This。These 和 Those 都是指好几个东西。", "tag": "this-that" },
+    { "id": "s1-u3-l1-e6", "day": "B", "type": "cloze", "sentence": "Those ___ my books.", "answers": ["are"], "options": ["is", "are", "am"], "explainZh": "those 是「那些」，后面用 are。", "tag": "this-that" },
+    { "id": "s1-u3-l1-e7", "day": "B", "type": "cloze", "sentence": "What's that? — ___ my umbrella.", "answers": ["It's", "It is"], "options": ["It's", "They're", "These are"], "explainZh": "问一个东西，用 It's 回答，不用重复 that。", "tag": "this-that" },
+    { "id": "s1-u3-l1-e8", "day": "B", "type": "builder", "zh": "那些是我的眼镜。", "words": ["Those", "are", "my", "glasses."], "extra": ["is", "That"], "explainZh": "glasses（眼镜）永远是复数，所以用 Those are。", "tag": "this-that" },
+    { "id": "s1-u3-l1-e9", "day": "B", "type": "choice", "prompt": "「这些是我的钥匙。」哪一句是对的？", "options": ["This is my keys.", "These are my keys.", "These is my keys."], "answer": 1, "explainZh": "keys 是复数，用 These are。中文「这些」后面名词不变，英语要用 these + are + 复数名词。", "tag": "this-that" },
+    { "id": "s1-u3-l1-e10", "day": "B", "type": "listenPick", "itemId": "lx_umbrella", "optionIds": ["lx_umbrella", "lx_pencil", "lx_notebook", "lx_glasses"], "explainZh": "umbrella /ʌmˈbrelə/ 三个音节，重音在中间的 brel 上。", "tag": "listening" },
+    { "id": "s1-u3-l1-e11", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "book", "right": "书" },
+      { "left": "pencil", "right": "铅笔" },
+      { "left": "notebook", "right": "本子；笔记本" },
+      { "left": "glasses", "right": "眼镜" },
+      { "left": "those", "right": "那些" }
+    ], "explainZh": "notebook 是写字的本子；笔记本电脑是 laptop。", "tag": "vocab" },
+    { "id": "s1-u3-l1-e12", "day": "B", "type": "choice", "prompt": "你把钥匙递给朋友，说：", "options": ["Here you are.", "Let me see.", "What's that?"], "answer": 0, "explainZh": "Here you are. 是递东西给别人时说的「给你」。", "tag": "chunk" },
+
+    { "id": "s1-u3-l1-e13", "day": "C", "type": "dictation", "text": "What are these?", "hintZh": "三个词，问近处的好几个东西。", "explainZh": "these 拼作 t-h-e-s-e，和 this 不一样。", "tag": "dictation" },
+    { "id": "s1-u3-l1-e14", "day": "C", "type": "dictation", "text": "That's my umbrella.", "hintZh": "三个词，第一个词是缩写。", "explainZh": "That's = That is。umbrella 中间有两个 l。", "tag": "dictation" },
+    { "id": "s1-u3-l1-e15", "day": "C", "type": "cloze", "sentence": "（指着远处的几支铅笔）___ are my pencils.", "answers": ["Those"], "hintZh": "远处的、好几个东西用哪个词？", "explainZh": "远处的多个东西用 those：Those are my pencils.", "tag": "this-that" },
+    { "id": "s1-u3-l1-e16", "day": "C", "type": "choice", "prompt": "读物里，Lee 的雨伞是什么颜色的？", "options": ["红色", "黑色", "蓝色"], "answer": 0, "explainZh": "读物里说：And that is my umbrella. It is red. 黑色的是 Lee 的包。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "My bag",
+    "titleZh": "我的包",
+    "sentences": [
+      { "en": "Hi, I'm Lee.", "zh": "你好，我是 Lee。" },
+      { "en": "This is my bag.", "zh": "这是我的包。" },
+      { "en": "It is big and black.", "zh": "它又大又黑。" },
+      { "en": "This is my laptop. I'm an engineer.", "zh": "这是我的笔记本电脑。我是工程师。" },
+      { "en": "These are my keys, and this is my phone.", "zh": "这些是我的钥匙，这是我的手机。" },
+      { "en": "This is my wallet. It is new.", "zh": "这是我的钱包，是新的。" },
+      { "en": "These are my pens and pencils.", "zh": "这些是我的笔和铅笔。" },
+      { "en": "This is my notebook.", "zh": "这是我的本子。" },
+      { "en": "And that is my umbrella.", "zh": "那是我的雨伞。" },
+      { "en": "It is red.", "zh": "它是红色的。" },
+      { "en": "Those are my English books.", "zh": "那些是我的英语书。" },
+      { "en": "I'm an English student, too.", "zh": "我也是学英语的学生。" },
+      { "en": "Look, this is a photo of my family.", "zh": "你看，这是我家人的照片。" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 3–4 句话，介绍你包里或桌上的东西。用上 this / that / these / those。",
+    "templates": ["This is my ___.", "These are my ___.", "That's my ___.", "Those are my ___."],
+    "checklistZh": [
+      "一个东西用 this / that + is",
+      "好几个东西用 these / those + are，名词加 -s",
+      "东西前面有 my 或 a / an",
+      "每句话开头字母大写",
+      "句末用英文句号 .，不是中文句号 。"
+    ],
+    "anchors": {
+      "fail": { "en": "this is my keys. These is my phone. that my umbrella.", "noteZh": "句首要大写；keys 是复数，要说 These are my keys.；phone 只有一个，要说 This is my phone.；that my umbrella 少了 is，应该是 That's my umbrella." },
+      "pass": { "en": "This is my phone. These are my keys. That's my umbrella.", "noteZh": "达标：单数用 this / that + is，复数用 these + are，都对了。可以再加一句 Those are …" },
+      "good": { "en": "This is my bag. These are my keys, and this is my wallet. That's my umbrella. Those are my English books.", "noteZh": "优秀：this / that / these / those 四个都用对了，用 and 把两句连起来，books 也记得加 -s。" }
+    }
+  }
+}

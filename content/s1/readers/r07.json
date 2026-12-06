@@ -1,0 +1,53 @@
+{
+  "id": "s1-r07",
+  "stage": 1,
+  "unit": 4,
+  "order": 7,
+  "afterLessonId": "s1-u4-l2",
+  "titleEn": "Rosa works at night",
+  "titleZh": "上夜班的护士 Rosa",
+  "sentences": [
+    { "en": "Rosa is a nurse.", "zh": "Rosa 是一名护士。", "say": null },
+    { "en": "She works at night.", "zh": "她上夜班。", "say": null },
+    { "en": "She gets up at 4:00 in the afternoon and has breakfast.", "zh": "她下午四点起床，然后吃早饭。", "say": "She gets up at four o'clock in the afternoon and has breakfast." },
+    { "en": "Breakfast in the afternoon? Yes!", "zh": "下午吃早饭？没错！", "say": null },
+    { "en": "She starts work at 7:00 in the evening.", "zh": "她晚上七点开始上班。", "say": "She starts work at seven o'clock in the evening." },
+    { "en": "She looks after twenty patients.", "zh": "她要照顾二十个病人。", "say": null },
+    { "en": "The patients sleep, and the rooms are quiet.", "zh": "病人们都睡了，病房里很安静。", "say": null },
+    { "en": "Rosa is busy.", "zh": "Rosa 却很忙。", "say": null },
+    { "en": "She walks from room to room.", "zh": "她从一个病房走到另一个病房。", "say": null },
+    { "en": "She finishes at 7:00 in the morning and goes home.", "zh": "她早上七点下班，然后回家。", "say": "She finishes at seven o'clock in the morning and goes home." },
+    { "en": "Her husband, Tom, has breakfast, and Rosa has dinner!", "zh": "她丈夫 Tom 在吃早饭，Rosa 却在吃晚饭！", "say": null },
+    { "en": "Then she goes to bed.", "zh": "吃完，她就去睡觉了。", "say": null }
+  ],
+  "glossary": [
+    { "en": "patient", "zh": "病人", "ipa": "/ˈpeɪʃənt/", "noteZh": "文中是复数 patients。ti 在这里读 /ʃ/：PAY-shunt。" },
+    { "en": "look after", "zh": "照顾", "ipa": "/lʊk ˈæftər/", "noteZh": "look（看）和 after（在……之后）合在一起，意思变成「照顾」。文中是 looks after，主语是 she，所以 look 加 -s。" },
+    { "en": "quiet", "zh": "安静的", "ipa": "/ˈkwaɪət/", "noteZh": "两个音节 QUI-et，别和 quite（很）混淆。" },
+    { "en": "busy", "zh": "忙的", "ipa": "/ˈbɪzi/", "noteZh": "u 在这里读 /ɪ/，s 读 /z/：BIZ-ee。和 quiet 放在一起看：病房很安静，护士却很忙。" },
+    { "en": "husband", "zh": "丈夫", "ipa": "/ˈhʌzbənd/", "noteZh": "s 读 /z/：HUZ-bund。「妻子」是 wife。" }
+  ],
+  "questions": [
+    {
+      "id": "s1-r07-q1",
+      "prompt": "Rosa gets up at ___.",
+      "options": ["4:00 in the afternoon", "7:00 in the evening", "7:00 in the morning"],
+      "answer": 0,
+      "explainZh": "文中说 \"She gets up at 4:00 in the afternoon and has breakfast.\"。晚上七点是她开始上班的时间，早上七点是她下班的时间。"
+    },
+    {
+      "id": "s1-r07-q2",
+      "prompt": "Rosa looks after ___ patients.",
+      "options": ["two", "twelve", "twenty"],
+      "answer": 2,
+      "explainZh": "看这一句：\"She looks after twenty patients.\"。twenty 是 20，twelve 是 12，两个词开头很像，读的时候看清楚。"
+    },
+    {
+      "id": "s1-r07-q3",
+      "prompt": "In the morning, at home, Rosa ___.",
+      "options": ["has breakfast", "has dinner", "starts work"],
+      "answer": 1,
+      "explainZh": "文中说 \"Her husband, Tom, has breakfast, and Rosa has dinner!\"。早上吃早饭的是她丈夫 Tom。Rosa 刚下夜班，这一顿对她来说是晚饭。"
+    }
+  ]
+}

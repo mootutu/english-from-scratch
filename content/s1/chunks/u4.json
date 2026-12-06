@@ -1,0 +1,25 @@
+[
+  { "id": "ch_what_time_do_you_get_up", "en": "What time do you get up?", "zh": "你几点起床？", "say": null, "noteZh": "问别人几点做某件事：What time do you + 动作？比如 What time do you go to work?", "audio": "chunks/what_time_do_you_get_up.mp3", "lessonId": "s1-u4-l1" },
+  { "id": "ch_every_day", "en": "every day", "zh": "每天", "say": null, "noteZh": "一般放在句末：I get up at six every day.", "audio": "chunks/every_day.mp3", "lessonId": "s1-u4-l1" },
+  { "id": "ch_thats_early", "en": "That's early.", "zh": "那很早啊。", "say": null, "noteZh": "听到别人说的时间很早时的回应。", "audio": "chunks/thats_early.mp3", "lessonId": "s1-u4-l1" },
+  { "id": "ch_lucky_you", "en": "Lucky you.", "zh": "你真幸运。", "say": null, "noteZh": "别人的情况比你好时，半开玩笑地说，有点「真羡慕你」的意思。", "audio": "chunks/lucky_you.mp3", "lessonId": "s1-u4-l1" },
+  { "id": "ch_lets_go", "en": "Let's go.", "zh": "我们走吧。", "say": null, "noteZh": "Let's = let us，邀请对方和你一起做某事。", "audio": "chunks/lets_go.mp3", "lessonId": "s1-u4-l1" },
+
+  { "id": "ch_is_she_ok", "en": "Is she OK?", "zh": "她还好吗？", "say": "Is she okay?", "noteZh": "OK 读 /oʊˈkeɪ/。问男性说 Is he OK?", "audio": "chunks/is_she_ok.mp3", "lessonId": "s1-u4-l2" },
+  { "id": "ch_she_works_at_night", "en": "She works at night.", "zh": "她晚上工作。", "say": null, "noteZh": "she 后面的动词加 -s：works。", "audio": "chunks/she_works_at_night.mp3", "lessonId": "s1-u4-l2" },
+  { "id": "ch_thats_late", "en": "That's late.", "zh": "那太晚了。", "say": null, "noteZh": "和 That's early. 相对。", "audio": "chunks/thats_late.mp3", "lessonId": "s1-u4-l2" },
+  { "id": "ch_after_that", "en": "After that,", "zh": "在那之后，……", "say": null, "noteZh": "讲一天的安排时用来接下一件事：After that, she has lunch.", "audio": "chunks/after_that.mp3", "lessonId": "s1-u4-l2" },
+  { "id": "ch_good_for_her", "en": "Good for her.", "zh": "她这样挺好的。", "say": null, "noteZh": "听说别人过得不错、做成了什么事时说。说男性用 Good for him.", "audio": "chunks/good_for_her.mp3", "lessonId": "s1-u4-l2" },
+
+  { "id": "ch_your_turn", "en": "Your turn.", "zh": "轮到你了。", "say": null, "noteZh": null, "audio": "chunks/your_turn.mp3", "lessonId": "s1-u4-l3" },
+  { "id": "ch_yes_i_do", "en": "Yes, I do.", "zh": "是的。（回答 Do you…?）", "say": null, "noteZh": "Do you…? 的肯定回答。do 代替问句里的动作：Do you cook? — Yes, I do.（我做饭。）不说 Yes, I am.", "audio": "chunks/yes_i_do.mp3", "lessonId": "s1-u4-l3" },
+  { "id": "ch_no_i_dont", "en": "No, I don't.", "zh": "不。（回答 Do you…?）", "say": null, "noteZh": "Do you…? 的否定回答。don't = do not。", "audio": "chunks/no_i_dont.mp3", "lessonId": "s1-u4-l3" },
+  { "id": "ch_yes_he_does", "en": "Yes, he does.", "zh": "是的。（回答 Does he…?）", "say": null, "noteZh": "Does he / she…? 的肯定回答，用 does。", "audio": "chunks/yes_he_does.mp3", "lessonId": "s1-u4-l3" },
+  { "id": "ch_no_she_doesnt", "en": "No, she doesn't.", "zh": "不。（回答 Does she…?）", "say": null, "noteZh": "Does he / she…? 的否定回答。doesn't = does not。", "audio": "chunks/no_she_doesnt.mp3", "lessonId": "s1-u4-l3" },
+
+  { "id": "ch_what_do_you_do_on_the_weekend", "en": "What do you do on the weekend?", "zh": "你周末一般做什么？", "say": null, "noteZh": "美式说 on the weekend，英式说 at the weekend。", "audio": "chunks/what_do_you_do_on_the_weekend.mp3", "lessonId": "s1-u4-l4" },
+  { "id": "ch_not_really", "en": "Not really.", "zh": "不怎么……；不太……", "say": null, "noteZh": "回答 Do you…? 时比 No, I don't. 柔和：Do you go out? — Not really.", "audio": "chunks/not_really.mp3", "lessonId": "s1-u4-l4" },
+  { "id": "ch_sounds_fun", "en": "Sounds fun.", "zh": "听起来很好玩。", "say": null, "noteZh": "口语里省掉了开头的 That：That sounds fun.", "audio": "chunks/sounds_fun.mp3", "lessonId": "s1-u4-l4" },
+  { "id": "ch_have_a_good_weekend", "en": "Have a good weekend.", "zh": "周末愉快。", "say": null, "noteZh": "星期五告别时常说。回答：You, too.", "audio": "chunks/have_a_good_weekend.mp3", "lessonId": "s1-u4-l4" },
+  { "id": "ch_i_dont_know", "en": "I don't know.", "zh": "我不知道。", "say": null, "noteZh": "口语里 don't 的 t 常常听不清：I don't know 像 I dunno。", "audio": "chunks/i_dont_know.mp3", "lessonId": "s1-u4-l4" }
+]

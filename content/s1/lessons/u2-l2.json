@@ -1,0 +1,109 @@
+{
+  "id": "s1-u2-l2",
+  "stage": 1,
+  "unit": 2,
+  "order": 6,
+  "titleZh": "有几个",
+  "titleEn": "How many?",
+  "canDo": [
+    "我能用 How many …? 问数量，并用数字回答。",
+    "我能说出名词的复数，包括 men, women, children, people 这几个特殊变化。"
+  ],
+  "dialogue": {
+    "titleZh": "看 Ben 的全家福",
+    "lines": [
+      { "speaker": "A", "name": "Lee", "en": "Is this your family, Ben?", "zh": "这是你的家人吗，Ben？", "say": null },
+      { "speaker": "B", "name": "Ben", "en": "Yes, it is. It's a big family.", "zh": "是的。我们是个大家庭。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Who are the two men?", "zh": "这两个男的是谁？", "say": null },
+      { "speaker": "B", "name": "Ben", "en": "My brothers, Tom and Dan. And the three women are my sisters.", "zh": "我的兄弟，Tom 和 Dan。那三位女士是我的姐妹。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "How many children are in the photo?", "zh": "照片里有几个孩子？", "say": null },
+      { "speaker": "B", "name": "Ben", "en": "Let me see... six. Four boys and two girls.", "zh": "我看看……六个。四个男孩，两个女孩。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Six! That's a lot. And who's the baby?", "zh": "六个！真多啊。那这个小宝宝是谁？", "say": null },
+      { "speaker": "B", "name": "Ben", "en": "That's Lucy. She's only one.", "zh": "那是 Lucy。她才一岁。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_let_me_see", "ch_thats_a_lot", "lx_child", "lx_woman", "lx_boy", "lx_girl", "lx_baby", "lx_only"],
+    "B": ["ch_how_many_people_are_in_your_family", "ch_who_are_they", "ch_just_one", "lx_many", "lx_people", "lx_person", "lx_number"]
+  },
+  "grammarCardId": "g_plurals",
+  "pron": {
+    "titleZh": "复数 -s / -es 的三种读音",
+    "pointsZh": [
+      "词尾是清辅音 p, t, k, f 时，-s 读 /s/：cats, maps, hats。",
+      "词尾是元音或浊辅音 b, d, g, l, n 等时，-s 读 /z/：dogs, boys, girls, pens。中文里没有词尾的 /z/，声带要振动，不要读成 /s/，也不要多加一个「子」。",
+      "词尾是 s, x, sh, ch 时加 -es，多出一个音节 /ɪz/：buses, boxes, dishes。"
+    ],
+    "examples": [
+      { "en": "cats", "ipa": "/kæts/" },
+      { "en": "dogs", "ipa": "/dɑːɡz/" },
+      { "en": "girls", "ipa": "/ɡɝːlz/" },
+      { "en": "boxes", "ipa": "/ˈbɑːksɪz/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s1-u2-l2-e1", "day": "A", "type": "listenPick", "itemId": "lx_baby", "optionIds": ["lx_baby", "lx_boy", "lx_girl", "lx_child"], "tag": "listening" },
+    { "id": "s1-u2-l2-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "child", "right": "孩子" },
+      { "left": "woman", "right": "女人；女士" },
+      { "left": "boy", "right": "男孩" },
+      { "left": "girl", "right": "女孩" }
+    ], "tag": "vocab" },
+    { "id": "s1-u2-l2-e3", "day": "A", "type": "choice", "prompt": "朋友说：I have six children. 你觉得很多，可以说：", "options": ["That's a lot.", "Let me see.", "She's only one."], "answer": 0, "explainZh": "That's a lot. 意思是「真多啊」。", "tag": "chunk" },
+    { "id": "s1-u2-l2-e4", "day": "A", "type": "choice", "prompt": "有人问你一个问题，你要想一想、数一数再回答。你先说：", "options": ["Let me see.", "That's a lot.", "Really?"], "answer": 0, "explainZh": "Let me see. 是「我看看 / 我想想」，给自己一点时间。", "tag": "chunk" },
+    { "id": "s1-u2-l2-e5", "day": "A", "type": "builder", "zh": "她才一岁。", "words": ["She's", "only", "one."], "extra": ["He's", "many"], "explainZh": "only 放在数字前面，表示「才、只」。说女孩用 She's。", "tag": "word-order" },
+
+    { "id": "s1-u2-l2-e6", "day": "B", "type": "choice", "prompt": "How many ___ are in the photo?", "options": ["child", "childs", "children"], "answer": 2, "explainZh": "How many 后面用复数。child 的复数不加 s，是 children。", "tag": "plural" },
+    { "id": "s1-u2-l2-e7", "day": "B", "type": "cloze", "sentence": "One man, two ___.", "answers": ["men"], "hintZh": "man 的复数怎么写？", "explainZh": "man → men：把 a 换成 e，不加 s。", "tag": "plural" },
+    { "id": "s1-u2-l2-e8", "day": "B", "type": "cloze", "sentence": "Four boys and two ___.", "answers": ["girls"], "options": ["girl", "girls", "girles"], "explainZh": "两个人要用复数，girl 直接加 s：girls，读 /ɡɝːlz/。", "tag": "plural" },
+    { "id": "s1-u2-l2-e9", "day": "B", "type": "builder", "zh": "你家有几口人？", "words": ["How", "many", "people", "are", "in", "your", "family?"], "extra": ["is", "person"], "explainZh": "How many 后面跟复数 people，所以用 are。", "tag": "plural" },
+    { "id": "s1-u2-l2-e10", "day": "B", "type": "listenPick", "itemId": "ch_who_are_they", "optionIds": ["ch_who_are_they", "ch_whos_this", "ch_how_old_are_you", "ch_just_one"], "explainZh": "Who are they? 问的是好几个人；Who's this? 只问一个人。", "tag": "listening" },
+    { "id": "s1-u2-l2-e11", "day": "B", "type": "matching", "promptZh": "把单数和复数配成对。", "pairs": [
+      { "left": "man", "right": "men" },
+      { "left": "woman", "right": "women" },
+      { "left": "child", "right": "children" },
+      { "left": "person", "right": "people" },
+      { "left": "baby", "right": "babies" }
+    ], "explainZh": "前四个是特殊变化，要单独记；baby 是「辅音 + y」，把 y 变成 i 再加 -es。", "tag": "plural" },
+    { "id": "s1-u2-l2-e12", "day": "B", "type": "choice", "prompt": "选出正确的句子。", "options": ["I have two box.", "I have two boxs.", "I have two boxes."], "answer": 2, "explainZh": "box 以 x 结尾，要加 -es：boxes，读 /ˈbɑːksɪz/。", "tag": "plural" },
+    { "id": "s1-u2-l2-e13", "day": "B", "type": "choice", "prompt": "Anna 问：How many sisters? 你只有一个姐姐，回答：", "options": ["Just one.", "That's a lot.", "Two sisters."], "answer": 0, "explainZh": "Just one. 意思是「就一个」。数量是 1 时，名词用单数。", "tag": "chunk" },
+
+    { "id": "s1-u2-l2-e14", "day": "C", "type": "dictation", "text": "How many people are in your family?", "hintZh": "七个词，问对方家里有几口人。", "explainZh": "people 已经是复数，不加 s；后面用 are。", "tag": "dictation" },
+    { "id": "s1-u2-l2-e15", "day": "C", "type": "dictation", "text": "Four boys and two girls.", "hintZh": "五个词，数字用英文单词写，注意复数。", "explainZh": "boys 和 girls 都是复数，词尾要有 s。", "tag": "dictation" },
+    { "id": "s1-u2-l2-e16", "day": "C", "type": "cloze", "sentence": "Two men and three ___ are in the photo.", "answers": ["women"], "hintZh": "woman 的复数怎么写？", "explainZh": "woman → women：拼写只换一个字母，读音却变了：/ˈwʊmən/ → /ˈwɪmɪn/。", "tag": "plural" },
+    { "id": "s1-u2-l2-e17", "day": "C", "type": "choice", "prompt": "读物里，Ben 的全家福里有几个孩子？", "options": ["六个", "十一个", "两个"], "answer": 0, "explainZh": "读物里说：Six of them are children. 照片里一共十一个人，其中六个是孩子。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "How many people?",
+    "titleZh": "有几口人？",
+    "sentences": [
+      { "en": "My family is not big.", "zh": "我家人不多。" },
+      { "en": "How many people are in my family?", "zh": "我家有几口人？" },
+      { "en": "Five: my parents, my brother, my sister and me.", "zh": "五口：我爸妈、我弟弟、我妹妹和我。" },
+      { "en": "My brother, Jack, is ten, and my sister, Lily, is six.", "zh": "我弟弟 Jack 十岁，妹妹 Lily 六岁。" },
+      { "en": "They are students.", "zh": "他们都是学生。" },
+      { "en": "My friend Ben is from Canada, and his family is big.", "zh": "我的朋友 Ben 来自加拿大，他家人很多。" },
+      { "en": "Eleven people are in his family photo.", "zh": "他的全家福里有十一个人。" },
+      { "en": "Eleven people in one photo. That's a big number!", "zh": "一张照片十一个人，这个数字真不小！" },
+      { "en": "The two men are his brothers, and the three women are his sisters.", "zh": "那两个男人是他的兄弟，三个女人是他的姐妹。" },
+      { "en": "Six of them are children: four boys and two girls.", "zh": "其中六个是孩子：四个男孩、两个女孩。" },
+      { "en": "One girl is a baby. She is only one.", "zh": "有一个女孩是小宝宝，她才一岁。" },
+      { "en": "Only one person is a doctor. It's Ben.", "zh": "只有一个人是医生，就是 Ben。" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 3–4 句话：说说你家有几口人，都有谁，他们多大。",
+    "templates": ["How many people are in my family? ___.", "My family is big / not big.", "I have ___ brother(s) and ___ sister(s).", "My ___ is ___ (years old)."],
+    "checklistZh": [
+      "数量大于 1 的名词用复数：two brothers, three sisters",
+      "特殊复数没写错：men, women, children, people",
+      "数量是 1 时用单数：one brother",
+      "数字用英文单词写，句首大写，句末用英文句号"
+    ],
+    "anchors": {
+      "fail": { "en": "My family have five people. I have two sister and one brothers. they are child.", "noteZh": "My family have five people 是「我家有五口人」的直译，可以换成本课的说法：How many people are in my family? Five.；two sister 要加 s，one brothers 反而不能加 s；they 句首要大写；they 是复数，child 要变成 children。" },
+      "pass": { "en": "My family is not big. I have one brother and two sisters. They are students.", "noteZh": "达标：one brother 用单数、two sisters 用复数，都对。可以再写写他们的年龄。" },
+      "good": { "en": "How many people are in my family? Five: my parents, my two sisters and me. My sisters are children. Lily is ten, and Lucy is only six.", "noteZh": "优秀：用本课的问句自问自答，children 写对了，only 用得自然，数字用英文单词，还用 and 连起两句。" }
+    }
+  }
+}

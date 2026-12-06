@@ -1,0 +1,108 @@
+{
+  "id": "s1-u4-l1",
+  "stage": 1,
+  "unit": 4,
+  "order": 13,
+  "titleZh": "我的一天",
+  "titleEn": "My day",
+  "canDo": [
+    "我能说出自己每天几点起床、上班、吃饭和睡觉。",
+    "我能用 What time do you …? 问别人的作息。"
+  ],
+  "dialogue": {
+    "titleZh": "午休时聊作息",
+    "lines": [
+      { "speaker": "B", "name": "Ben", "en": "Lee, what time do you get up?", "zh": "Lee，你几点起床？", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "I get up at six every day.", "zh": "我每天六点起床。", "say": null },
+      { "speaker": "B", "name": "Ben", "en": "Six? That's early.", "zh": "六点？那很早啊。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Yes. I take a shower and have breakfast. Then I go to work at 7:30.", "zh": "是啊。我洗个澡，吃早饭，然后七点半去上班。", "say": "Yes. I take a shower and have breakfast. Then I go to work at seven thirty." },
+      { "speaker": "B", "name": "Ben", "en": "I get up at eight. I start work at ten.", "zh": "我八点起床，十点开始上班。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Lucky you. When do you finish?", "zh": "你真幸运。你几点下班？", "say": null },
+      { "speaker": "B", "name": "Ben", "en": "At seven in the evening. Then I go home and cook.", "zh": "晚上七点。然后回家做饭。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Oh, it's one o'clock. Let's go.", "zh": "哦，一点了。我们走吧。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_what_time_do_you_get_up", "ch_every_day", "ch_thats_early", "ch_lucky_you", "lx_get_up", "lx_take_a_shower", "lx_have_breakfast", "lx_go_to_work"],
+    "B": ["ch_lets_go", "lx_start", "lx_finish", "lx_go_home", "lx_cook", "lx_have_dinner", "lx_go_to_bed", "lx_sleep"]
+  },
+  "grammarCardId": "g_present_simple",
+  "pron": {
+    "titleZh": "意群停顿：一组一组地说",
+    "pointsZh": [
+      "长一点的句子不要一个词一个词地停，按意思分成几组（意群），组和组之间稍微停一下：I get up | at six | every day.",
+      "一个意群里的词要连起来读，中间不停：get up 读成一个整体，t 和 u 连在一起，美式里 t 还会变得像轻轻的 d：ge-dup。",
+      "表示时间的部分常常自成一组，放在句末：I go to work | at 7:30. 停顿只是很短的一拍，不要停太久。"
+    ],
+    "examples": [
+      { "en": "I get up at six every day.", "ipa": "/aɪ ˈɡet ʌp | ət ˈsɪks | ˈevri ˈdeɪ/" },
+      { "en": "I take a shower and have breakfast.", "ipa": "/aɪ ˈteɪk ə ˈʃaʊər | ən hæv ˈbrekfəst/" },
+      { "en": "I go to work at 7:30.", "say": "I go to work at seven thirty.", "ipa": "/aɪ ˈɡoʊ tə ˈwɝːk | ət ˈsevən ˈθɝːti/" },
+      { "en": "I go to bed at ten.", "ipa": "/aɪ ˈɡoʊ tə ˈbed | ət ˈten/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s1-u4-l1-e1", "day": "A", "type": "listenPick", "itemId": "ch_what_time_do_you_get_up", "optionIds": ["ch_what_time_do_you_get_up", "ch_what_time_is_it", "ch_what_do_you_do", "ch_how_old_are_you"], "tag": "listening" },
+    { "id": "s1-u4-l1-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "get up", "right": "起床" },
+      { "left": "take a shower", "right": "洗澡（淋浴）" },
+      { "left": "have breakfast", "right": "吃早饭" },
+      { "left": "go to work", "right": "去上班" }
+    ], "tag": "vocab" },
+    { "id": "s1-u4-l1-e3", "day": "A", "type": "choice", "prompt": "朋友说：I get up at five every day. 你觉得很早，你说：", "options": ["That's early.", "Lucky you.", "I'm late."], "answer": 0, "explainZh": "That's early. 意思是「那很早啊」。Lucky you. 是羡慕别人情况比你好时说的。", "tag": "chunk" },
+    { "id": "s1-u4-l1-e4", "day": "A", "type": "choice", "prompt": "Ben 十点才上班，Lee 七点半就要出门。Lee 对 Ben 说：", "options": ["Lucky you.", "That's early.", "Let's go."], "answer": 0, "explainZh": "Ben 能多睡一会儿，Lee 有点羡慕，所以说 Lucky you.（你真幸运。）", "tag": "chunk" },
+    { "id": "s1-u4-l1-e5", "day": "A", "type": "builder", "zh": "我每天六点起床。", "words": ["I", "get", "up", "at", "six", "every", "day."], "extra": ["am", "in"], "alternatives": ["Every day I get up at six."], "explainZh": "get up 是「起床」，every day 一般放在句末。", "tag": "word-order" },
+
+    { "id": "s1-u4-l1-e6", "day": "B", "type": "choice", "prompt": "I ___ to work at eight.", "options": ["go", "am go", "goes"], "answer": 0, "explainZh": "I 后面直接用动词原形 go。有了 go，就不再加 am。goes 是 he / she 后面用的形式，下一课学。", "tag": "present-simple" },
+    { "id": "s1-u4-l1-e7", "day": "B", "type": "cloze", "sentence": "We ___ dinner at seven.", "answers": ["have"], "options": ["have", "are", "is"], "explainZh": "「吃晚饭」是 have dinner。主语是 we，动词用原形 have。", "tag": "present-simple" },
+    { "id": "s1-u4-l1-e8", "day": "B", "type": "builder", "zh": "他们十一点睡觉。", "words": ["They", "go", "to", "bed", "at", "eleven."], "extra": ["are", "in"], "alternatives": ["At eleven they go to bed."], "explainZh": "go to bed 是「上床睡觉」。they 后面用原形 go，不加 are。", "tag": "present-simple" },
+    { "id": "s1-u4-l1-e9", "day": "B", "type": "choice", "prompt": "「我晚上做饭。」英语怎么说？", "options": ["I cook in the evening.", "I in the evening cook.", "I am cook in the evening."], "answer": 0, "explainZh": "英语的顺序是「谁 + 做什么 + 什么时候」，时间放在句末；动词前不加 am。", "tag": "word-order" },
+    { "id": "s1-u4-l1-e10", "day": "B", "type": "cloze", "sentence": "I start work at nine and ___ at five.", "answers": ["finish"], "options": ["finish", "get up", "go to bed"], "explainZh": "九点开始上班，五点「结束」：finish。早上起床、晚上睡觉都不会是下午五点。", "tag": "vocab" },
+    { "id": "s1-u4-l1-e11", "day": "B", "type": "listenPick", "itemId": "lx_go_to_bed", "optionIds": ["lx_go_to_bed", "lx_go_home", "lx_go_to_work", "lx_get_up"], "explainZh": "go to bed 最后是 bed /bed/（床）；go home 是「回家」，go to work 是「去上班」。", "tag": "listening" },
+    { "id": "s1-u4-l1-e12", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "start", "right": "开始" },
+      { "left": "go home", "right": "回家" },
+      { "left": "cook", "right": "做饭" },
+      { "left": "sleep", "right": "睡觉；睡着" },
+      { "left": "have dinner", "right": "吃晚饭" }
+    ], "explainZh": "have breakfast 吃早饭，have dinner 吃晚饭，「吃」都用 have。", "tag": "vocab" },
+    { "id": "s1-u4-l1-e13", "day": "B", "type": "choice", "prompt": "午休结束了，你想叫同事一起回去上班。你说：", "options": ["Let's go.", "Lucky you.", "Me, too."], "answer": 0, "explainZh": "Let's go. 是「我们走吧」，邀请对方和你一起走。", "tag": "chunk" },
+
+    { "id": "s1-u4-l1-e14", "day": "C", "type": "dictation", "text": "I get up at six every day.", "hintZh": "七个词，说你每天几点起床。six 用英文单词写。", "explainZh": "get up 是两个词；every day 也是两个词，意思是「每天」。", "tag": "dictation" },
+    { "id": "s1-u4-l1-e15", "day": "C", "type": "dictation", "text": "What time do you get up?", "hintZh": "六个词，问对方几点起床。", "explainZh": "What time do you + 动作？用来问别人几点做某件事。", "tag": "dictation" },
+    { "id": "s1-u4-l1-e16", "day": "C", "type": "cloze", "sentence": "They ___ home at six.", "answers": ["go", "come"], "hintZh": "「回家」怎么说？主语是 they。", "explainZh": "go home 是「回家」，home 前面不加 to。they 后面用原形 go。写 come home 也对。", "tag": "present-simple" },
+    { "id": "s1-u4-l1-e17", "day": "C", "type": "choice", "prompt": "读物里，Lee 几点开始工作？", "options": ["8:30", "7:30", "5:30"], "answer": 0, "explainZh": "读物里说：I start work at 8:30. 7:30 是他出门去上班的时间，5:30 是下班时间。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "My day",
+    "titleZh": "我的一天",
+    "sentences": [
+      { "en": "I'm Lee. I'm an engineer, and I work in Chengdu.", "zh": "我是 Lee。我是工程师，在成都工作。" },
+      { "en": "I get up at six every day.", "zh": "我每天六点起床。" },
+      { "en": "I take a shower and have breakfast.", "zh": "我洗个澡，吃早饭。" },
+      { "en": "Then I go to work at 7:30.", "zh": "然后七点半去上班。", "say": "Then I go to work at seven thirty." },
+      { "en": "I start work at 8:30.", "zh": "我八点半开始工作。", "say": "I start work at eight thirty." },
+      { "en": "I finish at 5:30, and then I go home.", "zh": "我五点半下班，然后回家。", "say": "I finish at five thirty, and then I go home." },
+      { "en": "In the evening, I cook and have dinner.", "zh": "晚上我做饭、吃晚饭。" },
+      { "en": "My friends Ben and Mia get up late.", "zh": "我的朋友 Ben 和 Mia 起得晚。" },
+      { "en": "They get up at eight.", "zh": "他们八点才起床。" },
+      { "en": "I go to bed at ten, and I sleep eight hours.", "zh": "我十点睡觉，睡八个小时。" },
+      { "en": "Good night!", "zh": "晚安！" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 4–5 句话说说你的一天：几点起床、几点上班、晚上做什么、几点睡觉。",
+    "templates": ["I get up at ___.", "I take a shower and have breakfast.", "I go to work at ___.", "In the evening, I ___.", "I go to bed at ___."],
+    "checklistZh": [
+      "动词前面没有 am：写 I get up，不写 I am get up",
+      "时间放在句末，前面用 at：at six, at 7:30",
+      "时间用数字写时，冒号用英文的 :",
+      "句首大写，I 永远大写，句末用英文句号"
+    ],
+    "anchors": {
+      "fail": { "en": "i am get up at six. I every day 7:30 go to work. i cook in evening.", "noteZh": "i 要大写；I am get up 多了 am；时间要放在句末：I go to work at 7:30 every day.；in evening 少了 the，要写 in the evening。" },
+      "pass": { "en": "I get up at six. I go to work at 7:30. I go to bed at ten.", "noteZh": "达标：动词用原形，时间放在句末，at 都用对了。可以再加一句晚上做什么。" },
+      "good": { "en": "I get up at six every day. I take a shower and have breakfast. I start work at 8:30 and finish at 5:30. In the evening, I cook and have dinner. I go to bed at eleven.", "noteZh": "优秀：按时间顺序把一天说清楚了，用 and 连起两个动作，every day 和 in the evening 的位置都很自然。" }
+    }
+  }
+}

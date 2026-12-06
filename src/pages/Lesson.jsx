@@ -21,6 +21,7 @@ import {
   startLesson,
 } from '../lib/learning'
 import { focusQuietly, scrollBehavior } from '../lib/motion'
+import { readerAfterLesson } from '../lib/readers'
 import { recordMistake, useStore } from '../lib/storage'
 import './Lesson.css'
 
@@ -595,6 +596,7 @@ function LessonSummary({ lesson, final, stars, onRestart }) {
   const idx = s1Lessons.findIndex((l) => l.id === lesson.id)
   const after = s1Lessons[idx + 1]
   const onlyC = final.days?.length === 1 && final.days[0] === 'C'
+  const reader = readerAfterLesson(lesson.id)
   return (
     <div className="lesson-summary">
       <div className="card lesson-summary__card">
@@ -623,6 +625,11 @@ function LessonSummary({ lesson, final, stars, onRestart }) {
         <Link to="/" className="btn btn--primary btn--block">
           回到今日任务
         </Link>
+        {reader && (
+          <Link to={`/reader/${reader.id}`} className="btn btn--block">
+            读一篇读物：{reader.titleEn}
+          </Link>
+        )}
         {after ? (
           <Link to={`/lesson/${after.id}`} className="btn btn--block">
             下一课：{after.titleZh}

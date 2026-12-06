@@ -1,0 +1,107 @@
+{
+  "id": "s1-u5-l4",
+  "stage": 1,
+  "unit": 5,
+  "order": 20,
+  "titleZh": "买衣服",
+  "titleEn": "Shopping for clothes",
+  "canDo": [
+    "我能说出衣服的名称、颜色和大小：a red dress, It's too big.",
+    "我能在服装店试穿、问尺码和价格，并决定买下来。"
+  ],
+  "dialogue": {
+    "titleZh": "在服装店试衣服",
+    "lines": [
+      { "speaker": "A", "name": "Joe", "en": "Hi. Can I help you?", "zh": "你好，有什么可以帮您？", "say": null },
+      { "speaker": "B", "name": "Mia", "en": "Yes, please. I like this red dress. Can I try it on?", "zh": "好的。我喜欢这条红色连衣裙。我可以试穿一下吗？", "say": null },
+      { "speaker": "A", "name": "Joe", "en": "Sure. Here's a medium.", "zh": "当然。这是中号的。", "say": null },
+      { "speaker": "B", "name": "Mia", "en": "Hmm, it's too big. Do you have it in small?", "zh": "嗯，太大了。这件有小号的吗？", "say": null },
+      { "speaker": "A", "name": "Joe", "en": "Yes. Here you are. We have it in blue, too.", "zh": "有，给您。这件还有蓝色的。", "say": null },
+      { "speaker": "B", "name": "Mia", "en": "Oh, the blue dress is nice. How much is it?", "zh": "哦，蓝色那条挺好看的。多少钱？", "say": null },
+      { "speaker": "A", "name": "Joe", "en": "It's $29.99.", "zh": "二十九块九毛九。", "say": "It's twenty-nine ninety-nine." },
+      { "speaker": "B", "name": "Mia", "en": "Great. I'll take it.", "zh": "很好，我就买这条了。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_can_i_help_you", "ch_can_i_try_it_on", "ch_its_too_big", "ch_do_you_have_it_in_small", "lx_dress", "lx_blue", "lx_size", "lx_color"],
+    "B": ["ch_ill_take_it", "lx_clothes", "lx_shirt", "lx_t_shirt", "lx_shoes", "lx_jacket", "lx_white", "lx_green"]
+  },
+  "grammarCardId": "g_adjectives",
+  "pron": {
+    "titleZh": "形容词 + 名词：后面的名词更重",
+    "pointsZh": [
+      "形容词和名词连在一起说时，两个词都要读清楚，但名词更重一点：a red DRESS, a blue SHIRT。中间不停顿。",
+      "要和别的颜色、大小作对比时，重音挪到形容词上：Not the red one, the BLUE one.",
+      "T-shirt 本身是一个词，重音在前面的 T：T-shirt /ˈtiː ʃɝːt/。too big 里 too 和 big 都要读重，big 更重。"
+    ],
+    "examples": [
+      { "en": "a red dress", "ipa": "/ə ˌred ˈdres/" },
+      { "en": "a blue shirt", "ipa": "/ə ˌbluː ˈʃɝːt/" },
+      { "en": "a white T-shirt", "ipa": "/ə ˌwaɪt ˈtiː ʃɝːt/" },
+      { "en": "It's too big.", "ipa": "/ɪts ˌtuː ˈbɪɡ/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s1-u5-l4-e1", "day": "A", "type": "listenPick", "itemId": "ch_can_i_try_it_on", "optionIds": ["ch_can_i_try_it_on", "ch_can_i_help_you", "ch_its_too_big", "ch_how_much_is_it"], "tag": "listening" },
+    { "id": "s1-u5-l4-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "dress", "right": "连衣裙" },
+      { "left": "blue", "right": "蓝色（的）" },
+      { "left": "size", "right": "尺码" },
+      { "left": "color", "right": "颜色" }
+    ], "tag": "vocab" },
+    { "id": "s1-u5-l4-e3", "day": "A", "type": "choice", "prompt": "你试穿的衣服太大了，你对店员说：", "options": ["It's too big.", "It's too small.", "It's big, too."], "answer": 0, "explainZh": "too 放在形容词前面是「太」：too big 太大。放在句末是「也」：It's big, too. 是「它也很大」。", "tag": "adjective" },
+    { "id": "s1-u5-l4-e4", "day": "A", "type": "builder", "zh": "我喜欢这条蓝色的连衣裙。", "words": ["I", "like", "this", "blue", "dress."], "extra": ["blues", "is"], "explainZh": "颜色放在名词前面：blue dress，中间不加「的」。", "tag": "adjective" },
+
+    { "id": "s1-u5-l4-e5", "day": "B", "type": "choice", "prompt": "「一件白衬衫」用英语说：", "options": ["a white shirt", "a shirt white", "a whites shirt"], "answer": 0, "explainZh": "形容词放在名词前面，而且形容词不加 -s：a white shirt。", "tag": "adjective" },
+    { "id": "s1-u5-l4-e6", "day": "B", "type": "choice", "prompt": "「这双鞋是蓝色的。」哪一句是对的？", "options": ["The shoes are blues.", "The shoes are blue.", "The shoes is blue."], "answer": 1, "explainZh": "shoes 是复数，用 are；颜色词没有复数，不加 -s。", "tag": "adjective" },
+    { "id": "s1-u5-l4-e7", "day": "B", "type": "cloze", "sentence": "It's ___ big. Do you have it in small?", "answers": ["too"], "hintZh": "「太」大了，「太」怎么说？", "explainZh": "too + 形容词 =「太……」，表示不合适：too big。", "tag": "adjective" },
+    { "id": "s1-u5-l4-e8", "day": "B", "type": "builder", "zh": "我有一件绿色的夹克。", "words": ["I", "have", "a", "green", "jacket."], "extra": ["an", "greens"], "explainZh": "a + 颜色 + 衣服：a green jacket。green 以辅音开头，用 a。", "tag": "adjective" },
+    { "id": "s1-u5-l4-e9", "day": "B", "type": "cloze", "sentence": "It's ___ old T-shirt.", "answers": ["an"], "options": ["a", "an"], "explainZh": "a / an 看紧挨着的那个词：old 以元音开头，所以用 an old T-shirt。", "tag": "a-an" },
+    { "id": "s1-u5-l4-e10", "day": "B", "type": "listenPick", "itemId": "lx_shirt", "optionIds": ["lx_shirt", "lx_shoes", "lx_jacket", "lx_clothes"], "explainZh": "shirt /ʃɝːt/ 中间是卷舌的 /ɝː/；shoes /ʃuːz/ 是长长的 /uː/。", "tag": "listening" },
+    { "id": "s1-u5-l4-e11", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "T-shirt", "right": "T 恤" },
+      { "left": "shoes", "right": "鞋" },
+      { "left": "jacket", "right": "夹克" },
+      { "left": "white", "right": "白色（的）" },
+      { "left": "green", "right": "绿色（的）" }
+    ], "explainZh": "shoes 一般用复数，因为鞋是一双：My shoes are white.", "tag": "vocab" },
+
+    { "id": "s1-u5-l4-e12", "day": "C", "type": "dictation", "text": "Can I try it on?", "hintZh": "五个词，it 在 try 和 on 中间。", "tag": "dictation" },
+    { "id": "s1-u5-l4-e13", "day": "C", "type": "dictation", "text": "I'll take it.", "hintZh": "三个词，I'll 是 I will 的缩写。", "tag": "dictation" },
+    { "id": "s1-u5-l4-e14", "day": "C", "type": "cloze", "sentence": "These are ___ shoes.", "answers": ["white"], "options": ["white", "whites"], "explainZh": "形容词没有单复数变化：white shoes，不说 whites shoes。", "tag": "adjective" },
+    { "id": "s1-u5-l4-e15", "day": "C", "type": "choice", "prompt": "读物里，Mia 买了什么？", "options": ["蓝色的连衣裙", "绿色的夹克", "白色的 T 恤"], "answer": 0, "explainZh": "读物里说：Mia buys the blue dress. 绿色夹克太贵，Anna 没有买。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Two friends at a clothes shop",
+    "titleZh": "两个朋友逛服装店",
+    "sentences": [
+      { "en": "Mia and Anna are at a clothes shop.", "zh": "Mia 和 Anna 在一家服装店。", "say": null },
+      { "en": "There are shirts, T-shirts, dresses, and jackets.", "zh": "店里有衬衫、T 恤、连衣裙和夹克。", "say": null },
+      { "en": "Mia likes red and blue.", "zh": "Mia 喜欢红色和蓝色。", "say": null },
+      { "en": "She looks at a blue dress.", "zh": "她看了看一条蓝色连衣裙。", "say": null },
+      { "en": "The medium is too big, and the small is great.", "zh": "中号太大了，小号正好。", "say": null },
+      { "en": "It's $29.99.", "zh": "二十九块九毛九。", "say": "It's twenty-nine ninety-nine." },
+      { "en": "Anna likes green.", "zh": "Anna 喜欢绿色。", "say": null },
+      { "en": "She looks at a green jacket.", "zh": "她看了看一件绿色夹克。", "say": null },
+      { "en": "It's nice. It's $80.", "zh": "夹克很好看，要八十美元。", "say": "It's nice. It's eighty dollars." },
+      { "en": "That's too expensive.", "zh": "太贵了。", "say": null },
+      { "en": "Mia buys the blue dress.", "zh": "Mia 买下了那条蓝色连衣裙。", "say": null },
+      { "en": "Anna doesn't buy the jacket.", "zh": "Anna 没有买那件夹克。", "say": null }
+    ]
+  },
+  "output": {
+    "promptZh": "写 3–5 句话：描述你有的衣服，或者你想买的一件衣服（颜色、大小、价格）。",
+    "templates": ["I have a ___ ___.", "My ___ is / are ___.", "It's too ___.", "How much is the ___ ___?"],
+    "checklistZh": [
+      "颜色放在名词前面：a blue shirt",
+      "颜色词不加 -s：two white shirts",
+      "be 后面也可以接形容词：It's too big.",
+      "shoes, clothes 是复数，用 are"
+    ],
+    "anchors": {
+      "fail": { "en": "I have a shirt blue. My shoes is blacks. It too big.", "noteZh": "颜色要放在名词前面：a blue shirt；shoes 是复数，要用 are，black 不加 -s；It too big 少了 is：It's too big." },
+      "pass": { "en": "I have a blue shirt. My shoes are black. My jacket is too big.", "noteZh": "达标：形容词的位置都对，shoes 用了 are，too big 也用对了。" },
+      "good": { "en": "I have a white T-shirt and a green jacket. My shoes are black. I like this red dress. It's nice, and it's cheap. Can I try it on?", "noteZh": "优秀：颜色和衣服搭配准确，shoes 用 are，用 and 把两个短句连起来，最后还用上了试穿的说法。" }
+    }
+  }
+}

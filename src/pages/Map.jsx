@@ -1,4 +1,5 @@
-// #/map 学习地图: stage → unit → lesson, with lock / in-progress / done states and stars.
+// #/map 学习地图: stage → unit → lesson (and S1 readers), with lock / in-progress / done states,
+// stars and the S0 / S1 gate cards.
 import { useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import PageHero from '../components/PageHero'
@@ -8,12 +9,28 @@ import { chunks, letters, lessons, pairs, s1Lessons, sightWords, testsById } fro
 import { testStatus } from '../lib/gates'
 import { isLessonUnlocked, isS1LessonUnlocked, nextLesson, nextS1Lesson, s1Unlocked } from '../lib/learning'
 import { focusQuietly, scrollBehavior } from '../lib/motion'
+import { readersForUnit, readerStatus } from '../lib/readers'
 import { useStore } from '../lib/storage'
-import { formatShortDate, learningStats, S0_GATE_ID, S1_PLANNED_LESSONS } from '../lib/today'
+import {
+  formatShortDate,
+  learningStats,
+  s1AllDone,
+  s1Finished,
+  S0_GATE_ID,
+  S1_GATE_ID,
+  S1_PLANNED_LESSONS,
+} from '../lib/today'
 import './Map.css'
 
 const LATER_STAGES = [
-  { id: 'S2', name: '日常生活与讲过去', cefr: 'A1.2', desc: '点餐、问路、描述日常，讲昨天做了什么。', weeks: '14–15 周' },
+  {
+    id: 'S2',
+    name: '日常生活与讲过去',
+    cefr: 'A1.2',
+    desc: '点餐、问路、描述日常，讲昨天做了什么。',
+    weeks: '14–15 周',
+    noteZh: '通过 S1 关卡后打开。内容正在制作。',
+  },
   { id: 'S3', name: '计划、比较与办事', cefr: 'A2.1', desc: '说计划和安排，比较选择，提建议，写短邮件。', weeks: '16–17 周' },
   { id: 'S4', name: '经历与连贯表达', cefr: 'A2.2', desc: '谈经历，用连接词把句子连成一段。', weeks: '16–17 周' },
   { id: 'S5', name: '独立使用者', cefr: 'B1', desc: '就熟悉话题表达观点，处理生活中的意外情况。', weeks: '20–22 周' },
@@ -127,45 +144,97 @@ function Progress({ done, total, label }) {
   )
 }
 
-function GateCard({ progress }) {
-  const test = testsById[S0_GATE_ID]
-  if (!test) return null
-  const st = testStatus(S0_GATE_ID, progress)
-  const allDone = !nextLesson(progress)
+/** S0 / S1 gate texts; the pass rule comes from the test config. */
+const GATE_INFO = {
+  [S0_GATE_ID]: {
+    label: 'S0 关卡',
+    lessons: '12 课',
+    soft: '已选择先进入 S1',
+    softHint: '先进入 S1',
+    desc: (t) => `约 ${t.minutes} 分钟：听音选字母、拼读、最小对立词、问候语。总分 ≥80% 且对立词 ≥70% 就能进入 S1。`,
+  },
+  [S1_GATE_ID]: {
+    label: 'S1 关卡',
+    lessons: `${S1_PLANNED_LESSONS} 课`,
+    soft: '已选择先往下走',
+    softHint: '先往下走',
+    desc: (t) => `约 ${t.minutes} 分钟：词汇和语块、语法、听力、读一篇短文、写 5 句自我介绍。${passRule(t)} 就算通过。`,
+  },
+}
+
+/** "总分 ≥75% 且「be 动词与三单」≥70%" from passTotal and the sections' passSub. */
+function passRule(test) {
+  const pct = (x) => `${Math.round(x * 100)}%`
+  const subs = (test.sections || []).filter((s) => s.passSub != null).map((s) => `「${s.titleZh}」≥${pct(s.passSub)}`)
+  return `总分 ≥${pct(test.passTotal ?? 0.8)}${subs.length ? ` 且${subs.join('、')}` : ''}`
+}
+
+function GateCard({ testId, progress, allDone, open = true }) {
+  const test = testsById[testId]
+  const info = GATE_INFO[testId]
+  if (!test || !info) return null
+  const st = testStatus(testId, progress)
   const best = st.best > 0 ? `最好成绩 ${Math.round(st.best * 100)}%` : ''
   let chip
   let note
   if (st.passed) chip = <span className="chip chip--ok">已通过{best ? ` · ${best}` : ''}</span>
   else if (st.softUnlocked) {
-    chip = <span className="chip chip--accent">已选择先进入 S1</span>
+    chip = <span className="chip chip--accent">{info.soft}</span>
     note = '关卡还没通过。想再测时随时可以回来。'
-  } else if (!st.attempts) chip = <span className="chip">{allDone ? '可以参加' : '学完 12 课后参加'}</span>
+  } else if (!st.attempts) chip = <span className="chip">{allDone ? '可以参加' : `学完 ${info.lessons}后参加`}</span>
   else if (st.canRetestAt) {
     chip = <span className="chip chip--accent">{best || '等待重测'}</span>
-    note = `${formatShortDate(st.canRetestAt)} 起可以重测。这几天先做复习和听辨。`
+    note = `${formatShortDate(st.canRetestAt)} 起可以重测。这几天先做复习${testId === S0_GATE_ID ? '和听辨' : ''}。`
   } else {
     chip = <span className="chip chip--accent">{best ? `${best} · ` : ''}可以重测</span>
   }
-  if (st.canSoftUnlock) note = `${note ? `${note} ` : ''}你也可以选择先进入 S1，在关卡页里操作。`
+  if (st.canSoftUnlock) note = `${note ? `${note} ` : ''}你也可以选择${info.softHint}，在关卡页里操作。`
   const main = allDone && !st.passed && !st.softUnlocked
   return (
     <div className={`card map-gate ${main ? 'map-gate--main' : ''}`}>
       <div className="map-gate__body">
-        <div className="eyebrow">S0 关卡</div>
-        <h3 className="map-gate__title">{test.titleZh || 'S0 关卡'}</h3>
-        <p className="map-gate__desc muted">
-          约 {test.minutes} 分钟：听音选字母、拼读、最小对立词、问候语。总分 ≥80% 且对立词 ≥70% 就能进入 S1。
-        </p>
+        <div className="eyebrow">{info.label}</div>
+        <h3 className="map-gate__title">{test.titleZh || info.label}</h3>
+        <p className="map-gate__desc muted">{info.desc(test)}</p>
         {note && <p className="map-gate__note">{note}</p>}
       </div>
       <div className="map-gate__foot">
         {chip}
-        <Link to={`/test/${S0_GATE_ID}`} className={`btn ${main ? 'btn--primary' : 'btn--sm'}`}>
-          {st.passed ? '查看关卡' : allDone ? '去关卡' : '先看看'}
-          <IconArrow width={16} height={16} />
-        </Link>
+        {open && (
+          <Link to={`/test/${testId}`} className={`btn ${main ? 'btn--primary' : 'btn--sm'}`}>
+            {st.passed ? '查看关卡' : allDone ? '去关卡' : '先看看'}
+            <IconArrow width={16} height={16} />
+          </Link>
+        )}
       </div>
     </div>
+  )
+}
+
+/** A graded reader row under its unit: locked until its lesson is done, then open / read. */
+function ReaderRow({ reader, progress }) {
+  const status = readerStatus(reader.id, progress)
+  const lesson = s1Lessons.find((l) => l.id === reader.afterLessonId)
+  const after = lesson ? `第 ${lesson.order} 课后` : ''
+  const score = progress.readers?.[reader.id]?.score
+  let chip
+  if (status === 'done') {
+    chip = (
+      <span className="chip chip--ok">
+        已读{score != null ? ` · ${Math.round(score * 100)}%` : ''}
+      </span>
+    )
+  } else if (status === 'open') chip = <span className="chip chip--accent">可以读</span>
+  else chip = <span className="chip">{lesson ? `学完第 ${lesson.order} 课` : '未解锁'}</span>
+  return (
+    <LessonRow
+      to={`/reader/${reader.id}`}
+      unlocked={status !== 'locked'}
+      index={`R·${pad(reader.order)}`}
+      title={reader.titleZh || reader.titleEn}
+      meta={[reader.titleEn, after].filter(Boolean).join(' · ')}
+      status={chip}
+    />
   )
 }
 
@@ -180,6 +249,9 @@ export default function MapPage() {
   // S0 counts as finished once the gate is passed (or every lesson is done and S1 was opened anyway).
   const s0Done =
     testStatus(S0_GATE_ID, progress).passed || (inS1 && stats.lessonsDone === stats.lessonsTotal)
+  const s1LessonsDone = inS1 && s1AllDone(progress)
+  // Lessons done and the gate cleared: passing (or soft-unlocking) the gate early doesn't finish S1.
+  const s1Cleared = inS1 && s1Finished(progress)
 
   // #/map#s1 → scroll to that stage after Layout's own scroll-to-top on route change.
   useEffect(() => {
@@ -205,6 +277,7 @@ export default function MapPage() {
   ]
 
   const units = [...new Set(s1Lessons.map((l) => l.unit))].sort((a, b) => a - b)
+  const s1Pilot = s1Lessons.length < S1_PLANNED_LESSONS
 
   return (
     <>
@@ -290,7 +363,7 @@ export default function MapPage() {
             })}
           </div>
 
-          <GateCard progress={progress} />
+          <GateCard testId={S0_GATE_ID} progress={progress} allDone={!nextS0} />
 
           <h3 className="map-unit__title map-tools__title">随时练习</h3>
           <ul className="map-tools">
@@ -317,7 +390,9 @@ export default function MapPage() {
             name="我和我的身边"
             cefr="A1.1"
             status={
-              inS1 ? (
+              s1Cleared ? (
+                <span className="chip chip--ok map-stage__chip">已完成</span>
+              ) : inS1 ? (
                 <span className="chip chip--accent map-stage__chip">进行中</span>
               ) : (
                 <span className="chip map-stage__chip">未解锁</span>
@@ -325,7 +400,8 @@ export default function MapPage() {
             }
           >
             <p className="muted map-stage__desc">
-              介绍自己和家人，问简单问题，在小店买东西。共 {S1_PLANNED_LESSONS} 课，每课分 A、B、C 三天。
+              介绍自己和家人，问简单问题，在小店买东西、问路。共 {S1_PLANNED_LESSONS} 课，每课分 A、B、C
+              三天；每单元还有两篇短读物。
             </p>
             {inS1 && <Progress done={stats.s1Done} total={S1_PLANNED_LESSONS} label="S1 课程进度" />}
           </StageHead>
@@ -342,6 +418,7 @@ export default function MapPage() {
           <div className="map-units">
             {units.map((u) => {
               const group = s1Lessons.filter((l) => l.unit === u)
+              const readers = readersForUnit(u)
               return (
                 <div className="map-unit" key={u}>
                   <h3 className="map-unit__title">
@@ -366,18 +443,33 @@ export default function MapPage() {
                       )
                     })}
                   </ul>
+                  {readers.length > 0 && (
+                    <>
+                      <h4 className="map-readers__title">读物</h4>
+                      <ul className="entry-list map-readers">
+                        {readers.map((r) => (
+                          <ReaderRow key={r.id} reader={r} progress={progress} />
+                        ))}
+                      </ul>
+                    </>
+                  )}
                 </div>
               )
             })}
           </div>
-          {s1Lessons.length < S1_PLANNED_LESSONS && (
+          {s1Pilot && (
             <p className="muted map-coming">
               S1 先上线前 {s1Lessons.length} 课试点。其余 {S1_PLANNED_LESSONS - s1Lessons.length}{' '}
               课正在制作，做好后会出现在这里。
             </p>
           )}
+          <GateCard testId={S1_GATE_ID} progress={progress} allDone={s1LessonsDone} open={inS1} />
           {inS1 && (
             <p className="map-links">
+              <Link to="/reader" className="text-link">
+                全部读物
+              </Link>
+              {' · '}
               <Link to="/grammar" className="text-link">
                 语法速查
               </Link>
@@ -406,9 +498,14 @@ export default function MapPage() {
                   </span>
                   <h3 className="topic-card__title">{s.name}</h3>
                   <p className="topic-card__desc">{s.desc}</p>
+                  {s.noteZh && (
+                    <p className="map-later__note">
+                      {s.id === 'S2' && s1Cleared ? 'S1 已完成。S2 正在制作，做好后会在这里打开。' : s.noteZh}
+                    </p>
+                  )}
                   <div className="topic-card__foot">
                     <span>{s.weeks}</span>
-                    <span className="chip">未解锁</span>
+                    <span className="chip">{s.id === 'S2' ? '正在制作' : '未解锁'}</span>
                   </div>
                 </div>
               </li>

@@ -1,0 +1,107 @@
+{
+  "id": "s1-u5-l2",
+  "stage": 1,
+  "unit": 5,
+  "order": 18,
+  "titleZh": "我喜欢吃什么",
+  "titleEn": "I like rice",
+  "canDo": [
+    "我能说出自己喜欢吃什么，并问别人 What food do you like?",
+    "我能用 some 和 any 说厨房里有什么、没有什么，并问 Is there any …?"
+  ],
+  "dialogue": {
+    "titleZh": "在 Lee 家的厨房",
+    "lines": [
+      { "speaker": "A", "name": "Mia", "en": "I'm hungry. Is there any bread?", "zh": "我饿了。有面包吗？", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Sorry, there isn't any bread. There are some eggs and some rice.", "zh": "不好意思，没有面包了。有一些鸡蛋和米饭。", "say": null },
+      { "speaker": "A", "name": "Mia", "en": "Great. I like eggs. Is there any milk?", "zh": "太好了，我喜欢鸡蛋。有牛奶吗？", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Yes, there's some milk. Help yourself.", "zh": "有，有一些牛奶。随便喝，别客气。", "say": null },
+      { "speaker": "A", "name": "Mia", "en": "Thanks. What food do you like, Lee?", "zh": "谢谢。Lee，你喜欢吃什么？", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "I like noodles and chicken. What about you?", "zh": "我喜欢面条和鸡肉。你呢？", "say": null },
+      { "speaker": "A", "name": "Mia", "en": "I like rice and fruit. Oh, look. There are some apples.", "zh": "我喜欢米饭和水果。哦，你看，有苹果。", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Nice. Let's eat.", "zh": "好呀。我们开吃吧。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_im_hungry", "ch_what_food_do_you_like", "ch_lets_eat", "lx_food", "lx_like", "lx_rice", "lx_noodles", "lx_chicken"],
+    "B": ["ch_is_there_any_milk", "ch_help_yourself", "lx_any", "lx_eat", "lx_bread", "lx_egg", "lx_fruit", "lx_apple"]
+  },
+  "grammarCardId": "g_some_any",
+  "pron": {
+    "titleZh": "词尾辅音 + 元音：连起来读",
+    "pointsZh": [
+      "前一个词以辅音结尾、后一个词以元音开头时，两个词连成一个：some eggs 听起来像 so-meggs，an apple 像 a-napple。",
+      "辅音后面不要加「呃」：like it 不读成 like-a it，而是直接连成 lai-kit；like eggs 也直接连成 lai-keggs，不读成 like-呃 eggs。",
+      "美式发音里 there 结尾的 r 也会和后面的元音连读：there are 听起来像 the-rar，there any 像 the-reni。"
+    ],
+    "examples": [
+      { "en": "some eggs", "ipa": "/səm ˈeɡz/" },
+      { "en": "an apple", "ipa": "/ən ˈæpəl/" },
+      { "en": "Is there any milk?", "ipa": "/ɪz ðer ˈeni mɪlk/" },
+      { "en": "I like it.", "ipa": "/aɪ ˈlaɪk ɪt/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s1-u5-l2-e1", "day": "A", "type": "listenPick", "itemId": "ch_im_hungry", "optionIds": ["ch_im_hungry", "ch_lets_eat", "ch_im_late", "ch_i_dont_understand"], "tag": "listening" },
+    { "id": "s1-u5-l2-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "rice", "right": "米饭" },
+      { "left": "noodles", "right": "面条" },
+      { "left": "chicken", "right": "鸡肉" },
+      { "left": "food", "right": "食物" }
+    ], "tag": "vocab" },
+    { "id": "s1-u5-l2-e3", "day": "A", "type": "choice", "prompt": "What food do you like? 问的是：", "options": ["你喜欢吃什么？", "你想喝什么？", "你饿了吗？"], "answer": 0, "explainZh": "food 是「食物」，like 是「喜欢」：你喜欢吃什么？", "tag": "chunk" },
+    { "id": "s1-u5-l2-e4", "day": "A", "type": "builder", "zh": "我喜欢面条和鸡肉。", "words": ["I", "like", "noodles", "and", "chicken."], "extra": ["am", "likes"], "alternatives": ["I like chicken and noodles."], "explainZh": "I 后面直接接 like，不加 am，也不加 -s。", "tag": "word-order" },
+
+    { "id": "s1-u5-l2-e5", "day": "B", "type": "choice", "prompt": "There are ___ eggs in the kitchen.", "options": ["some", "any", "a"], "answer": 0, "explainZh": "肯定句用 some：There are some eggs. eggs 是复数，前面不能用 a。", "tag": "some-any" },
+    { "id": "s1-u5-l2-e6", "day": "B", "type": "cloze", "sentence": "Sorry, there isn't ___ bread.", "answers": ["any"], "options": ["some", "any", "a"], "explainZh": "否定句（isn't）用 any。bread 不能数，前面不用 a。", "tag": "some-any" },
+    { "id": "s1-u5-l2-e7", "day": "B", "type": "cloze", "sentence": "There's ___ rice on the table.", "answers": ["some"], "options": ["some", "any", "an"], "explainZh": "肯定句用 some。rice 不能数，不说 a rice 或 an rice。", "tag": "some-any" },
+    { "id": "s1-u5-l2-e8", "day": "B", "type": "builder", "zh": "有鸡蛋吗？", "words": ["Are", "there", "any", "eggs?"], "extra": ["is", "a"], "explainZh": "eggs 是复数，问句用 Are there any …?", "tag": "some-any" },
+    { "id": "s1-u5-l2-e9", "day": "B", "type": "choice", "prompt": "「没有面包了。」哪一句是对的？", "options": ["There isn't any bread.", "There isn't some bread.", "There aren't any bread."], "answer": 0, "explainZh": "否定句用 any；bread 不能数，算单数，所以用 isn't。", "tag": "some-any" },
+    { "id": "s1-u5-l2-e10", "day": "B", "type": "listenPick", "itemId": "lx_bread", "optionIds": ["lx_bread", "lx_egg", "lx_fruit", "lx_apple"], "explainZh": "bread /bred/ 开头是 br 连在一起，中间的 ea 读短音 /e/。", "tag": "listening" },
+    { "id": "s1-u5-l2-e11", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "egg", "right": "鸡蛋" },
+      { "left": "bread", "right": "面包" },
+      { "left": "fruit", "right": "水果" },
+      { "left": "apple", "right": "苹果" },
+      { "left": "eat", "right": "吃" }
+    ], "explainZh": "说「一个苹果」用 an apple：apple 以元音开头。", "tag": "vocab" },
+
+    { "id": "s1-u5-l2-e12", "day": "C", "type": "dictation", "text": "Is there any milk?", "hintZh": "四个词，问有没有牛奶。", "tag": "dictation" },
+    { "id": "s1-u5-l2-e13", "day": "C", "type": "dictation", "text": "There are some apples.", "hintZh": "四个词，注意 apples 的复数 -s。", "tag": "dictation" },
+    { "id": "s1-u5-l2-e14", "day": "C", "type": "cloze", "sentence": "Sorry, there aren't ___ apples.", "answers": ["any"], "hintZh": "这是否定句。", "explainZh": "否定句用 any：There aren't any apples.", "tag": "some-any" },
+    { "id": "s1-u5-l2-e15", "day": "C", "type": "choice", "prompt": "读物里，厨房里没有什么？", "options": ["面包", "米饭", "鸡蛋"], "answer": 0, "explainZh": "读物里说：There isn't any bread. 米饭和鸡蛋都有。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "What's in the kitchen?",
+    "titleZh": "厨房里有什么？",
+    "sentences": [
+      { "en": "It's seven in the evening, and Anna is hungry.", "zh": "现在是晚上七点，Anna 饿了。" },
+      { "en": "What's in the kitchen?", "zh": "厨房里有什么呢？" },
+      { "en": "There is some rice, and there are some eggs.", "zh": "有一些米饭，还有一些鸡蛋。" },
+      { "en": "There is some chicken, too.", "zh": "还有一些鸡肉。" },
+      { "en": "There isn't any bread.", "zh": "没有面包。" },
+      { "en": "There isn't any fish.", "zh": "也没有鱼。" },
+      { "en": "There are some apples on the table.", "zh": "桌子上有一些苹果。" },
+      { "en": "Anna likes fruit.", "zh": "Anna 喜欢水果。" },
+      { "en": "She likes noodles, too.", "zh": "她也喜欢面条。" },
+      { "en": "Are there any noodles?", "zh": "有面条吗？" },
+      { "en": "No, there aren't.", "zh": "没有。" },
+      { "en": "So Anna cooks rice, eggs, and chicken.", "zh": "所以 Anna 做了米饭、鸡蛋和鸡肉。" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 3–4 句话：说说你喜欢吃什么，再说说你家厨房里有什么、没有什么。",
+    "templates": ["I like ___ and ___.", "There is some ___.", "There are some ___.", "There isn't any ___."],
+    "checklistZh": [
+      "肯定句用 some，否定句和疑问句用 any",
+      "能数的东西用复数：eggs, apples",
+      "rice, bread, milk 不加 -s，前面不用 a",
+      "I like 后面直接接名词，不加 am"
+    ],
+    "anchors": {
+      "fail": { "en": "I am like apple. There is some breads. There isn't some milk.", "noteZh": "I am like 多了 am；泛指喜欢苹果要用复数 apples；bread 不能数，不加 -s；否定句要用 any：There isn't any milk." },
+      "pass": { "en": "I like noodles and chicken. There are some eggs. There isn't any milk.", "noteZh": "达标：some 和 any 都用对了，eggs 有复数 -s。" },
+      "good": { "en": "I like rice, chicken, and fruit. In my kitchen, there is some rice and there are some eggs. There isn't any bread, and there aren't any apples.", "noteZh": "优秀：不可数的 rice、bread 用 is，可数的 eggs、apples 用复数和 are；some 和 any 分得清楚，还用 and 把句子连起来。" }
+    }
+  }
+}

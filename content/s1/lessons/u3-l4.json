@@ -1,0 +1,108 @@
+{
+  "id": "s1-u3-l4",
+  "stage": 1,
+  "unit": 3,
+  "order": 12,
+  "titleZh": "我有……",
+  "titleEn": "I have a cat",
+  "canDo": [
+    "我能用 I have … / She has … 说自己和别人有什么。",
+    "我能聊聊宠物：问别人养不养宠物，说出宠物的名字和样子。"
+  ],
+  "dialogue": {
+    "titleZh": "聊宠物",
+    "lines": [
+      { "speaker": "A", "name": "Ben", "en": "Lee, do you have a pet?", "zh": "Lee，你养宠物吗？", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "No, I don't. My parents have a dog, Max. What about you?", "zh": "我没有。我爸妈养了一只狗，叫 Max。你呢？", "say": null },
+      { "speaker": "A", "name": "Ben", "en": "I have a cat. Look at this.", "zh": "我有一只猫。你看这个。", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "How cute! What's its name?", "zh": "真可爱！它叫什么名字？", "say": null },
+      { "speaker": "A", "name": "Ben", "en": "Kiki. She's small, and she has a short tail.", "zh": "叫 Kiki。她个子小小的，尾巴短短的。", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Nice. What about Mia?", "zh": "真好。Mia 呢？", "say": null },
+      { "speaker": "A", "name": "Ben", "en": "Mia has two rabbits and a bird.", "zh": "Mia 有两只兔子和一只鸟。", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Two rabbits and a bird? That's cool.", "zh": "两只兔子和一只鸟？挺酷的。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_do_you_have_a_pet", "ch_look_at_this", "ch_how_cute", "ch_whats_its_name", "lx_pet", "lx_cute", "lx_rabbit", "lx_bird"],
+    "B": ["ch_i_have_a_cat", "lx_has", "lx_its", "lx_small", "lx_short", "lx_tail", "lx_turtle", "lx_camera"]
+  },
+  "grammarCardId": "g_have_has",
+  "pron": {
+    "titleZh": "have 和 has 里的 /æ/",
+    "pointsZh": [
+      "have /hæv/ 和 has /hæz/ 的元音是 /æ/：下巴放低，嘴角往两边拉，介于「啊」和「诶」之间。不要读成 hev，也不要读成「嗨」。",
+      "have 结尾是 /v/：上牙轻轻碰下嘴唇，声带振动，不要读成 f，也不要加元音读成「哈-吴」。has 结尾是带振动的 z，不是 s。",
+      "have a 连起来读，听起来像 ha-va：I have a cat. 同样的 /æ/ 还在 cat, rabbit, camera 里。"
+    ],
+    "examples": [
+      { "en": "I have a cat.", "ipa": "/aɪ hæv ə kæt/" },
+      { "en": "She has a rabbit.", "ipa": "/ʃiː hæz ə ˈræbɪt/" },
+      { "en": "He has a black cat.", "ipa": "/hiː hæz ə blæk kæt/" },
+      { "en": "We have a camera.", "ipa": "/wiː hæv ə ˈkæmərə/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s1-u3-l4-e1", "day": "A", "type": "listenPick", "itemId": "ch_do_you_have_a_pet", "optionIds": ["ch_do_you_have_a_pet", "ch_whats_its_name", "ch_how_cute", "ch_what_do_you_do"], "explainZh": "Do you have a pet? 是问你养不养宠物；What do you do? 问的是职业。", "tag": "listening" },
+    { "id": "s1-u3-l4-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "pet", "right": "宠物" },
+      { "left": "rabbit", "right": "兔子" },
+      { "left": "bird", "right": "鸟" },
+      { "left": "cute", "right": "可爱的" }
+    ], "tag": "vocab" },
+    { "id": "s1-u3-l4-e3", "day": "A", "type": "choice", "prompt": "朋友给你看他家小猫的照片，你可以说：", "options": ["How cute!", "Here you are.", "Let me show you."], "answer": 0, "explainZh": "How cute! 是「真可爱！」。Here you are. 是递东西，Let me show you. 是「我带你看看」。", "tag": "chunk" },
+    { "id": "s1-u3-l4-e4", "day": "A", "type": "builder", "zh": "它叫什么名字？", "words": ["What's", "its", "name?"], "extra": ["it's", "is"], "explainZh": "its 是「它的」，没有撇号；it's 是 it is 的缩写。", "tag": "word-order" },
+
+    { "id": "s1-u3-l4-e5", "day": "B", "type": "choice", "prompt": "Ben ___ a cat.", "options": ["have", "has", "is"], "answer": 1, "explainZh": "Ben 是一个人，相当于 he，用 has。", "tag": "have-has" },
+    { "id": "s1-u3-l4-e6", "day": "B", "type": "cloze", "sentence": "My parents ___ a dog.", "answers": ["have"], "options": ["have", "has", "are"], "explainZh": "my parents 是两个人，相当于 they，用 have。", "tag": "have-has" },
+    { "id": "s1-u3-l4-e7", "day": "B", "type": "cloze", "sentence": "Mia ___ a small bird.", "answers": ["has"], "hintZh": "Mia 是一个人，用 have 还是 has？", "explainZh": "主语是一个人名，相当于 she，用 has。", "tag": "have-has" },
+    { "id": "s1-u3-l4-e8", "day": "B", "type": "builder", "zh": "她有两个兄弟。", "words": ["She", "has", "two", "brothers."], "extra": ["have", "is"], "explainZh": "she 用 has；two 后面 brother 要加 s。", "tag": "have-has" },
+    { "id": "s1-u3-l4-e9", "day": "B", "type": "choice", "prompt": "「他有一台相机。」哪一句是对的？", "options": ["He have a camera.", "He has a camera.", "He is have a camera."], "answer": 1, "explainZh": "he 用 has；有了 has 就不再加 is。", "tag": "have-has" },
+    { "id": "s1-u3-l4-e10", "day": "B", "type": "listenPick", "itemId": "lx_turtle", "optionIds": ["lx_turtle", "lx_rabbit", "lx_bird", "lx_pet"], "explainZh": "turtle /ˈtɝːtəl/ 开头是卷舌的 tur，重音在第一个音节。", "tag": "listening" },
+    { "id": "s1-u3-l4-e11", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "small", "right": "小的" },
+      { "left": "short", "right": "短的；矮的" },
+      { "left": "tail", "right": "尾巴" },
+      { "left": "camera", "right": "相机" }
+    ], "explainZh": "short 说长度时反义词是 long（a short tail / a long tail），说个子矮时反义词是 tall。small 的反义词是 big。", "tag": "vocab" },
+    { "id": "s1-u3-l4-e12", "day": "B", "type": "cloze", "sentence": "I have a rabbit. ___ name is Bobo.", "answers": ["Its"], "options": ["Its", "It's", "It"], "explainZh": "「它的名字」用 Its name。It's 是 it is，It 是「它」，都不能放在 name 前面。", "tag": "have-has" },
+
+    { "id": "s1-u3-l4-e13", "day": "C", "type": "dictation", "text": "I have a cat.", "hintZh": "四个词，说你养了什么。", "explainZh": "have 结尾有一个不发音的 e。", "tag": "dictation" },
+    { "id": "s1-u3-l4-e14", "day": "C", "type": "dictation", "text": "She has two brothers.", "hintZh": "四个词，注意是 has 不是 have。", "explainZh": "she 用 has；brothers 结尾有 s。", "tag": "dictation" },
+    { "id": "s1-u3-l4-e15", "day": "C", "type": "cloze", "sentence": "My sister ___ a turtle.", "answers": ["has"], "hintZh": "my sister 是一个人。", "explainZh": "my sister 相当于 she，用 has。", "tag": "have-has" },
+    { "id": "s1-u3-l4-e16", "day": "C", "type": "choice", "prompt": "读物里，谁有一只猫？", "options": ["Ben", "Mia", "Lee"], "answer": 0, "explainZh": "读物里说：My friend Ben has a cat. Mia 有兔子和鸟，Lee 没有宠物。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "My pets",
+    "titleZh": "我的宠物",
+    "sentences": [
+      { "en": "Hi, I'm Mia.", "zh": "你好，我是 Mia。" },
+      { "en": "I have two rabbits and a bird.", "zh": "我有两只兔子和一只鸟。" },
+      { "en": "The rabbits are small and cute.", "zh": "兔子小小的，很可爱。" },
+      { "en": "They have short tails.", "zh": "它们的尾巴短短的。" },
+      { "en": "Bobo and Lulu are my rabbits.", "zh": "Bobo 和 Lulu 是我的兔子。" },
+      { "en": "Kiwi is my bird.", "zh": "Kiwi 是我的鸟。" },
+      { "en": "He is small, and he has a long tail.", "zh": "他个子小，尾巴长长的。" },
+      { "en": "My friend Ben has a cat.", "zh": "我的朋友 Ben 有一只猫。" },
+      { "en": "Her name is Kiki.", "zh": "她叫 Kiki。" },
+      { "en": "She is cute, too.", "zh": "她也很可爱。" },
+      { "en": "Lee has no pets.", "zh": "Lee 没有宠物。" },
+      { "en": "His parents have a big black dog, Max.", "zh": "他爸妈有一只大黑狗，叫 Max。" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 4–5 句话：你和你的家人、朋友有什么？可以写宠物，也可以写东西。",
+    "templates": ["I have a ___.", "My ___ has a ___.", "He's / She's ___.", "My parents have ___."],
+    "checklistZh": [
+      "I / you / we / they 和复数用 have",
+      "he / she / it 和一个人名用 has",
+      "have / has 前面不加 am / is",
+      "一个东西前有 a / an，两个以上名词加 -s",
+      "每句话开头字母大写，句末用英文句号"
+    ],
+    "anchors": {
+      "fail": { "en": "I am have a cat. My sister have two rabbit. He cute.", "noteZh": "I have 前面不要 am；my sister 是一个人，要用 has；two 后面 rabbit 要加 s；He cute 少了 is：He's cute." },
+      "pass": { "en": "I have a cat. She's small. My sister has two rabbits.", "noteZh": "达标：have / has 都用对了，rabbits 也加了 s。可以再加上宠物的名字。" },
+      "good": { "en": "I have a cat. Her name is Kiki. She's small and cute, and she has a short tail. My parents have a dog, and my brother has a turtle.", "noteZh": "优秀：4 句话信息很多，have / has 分得很清楚，说宠物时用了 she / her，还用 and 把句子连起来。" }
+    }
+  }
+}

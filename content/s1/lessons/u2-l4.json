@@ -1,0 +1,111 @@
+{
+  "id": "s1-u2-l4",
+  "stage": 1,
+  "unit": 2,
+  "order": 8,
+  "titleZh": "我的一周",
+  "titleEn": "My week",
+  "canDo": [
+    "我能说出一周七天和十二个月，并问今天星期几。",
+    "我能用 on Monday / in May / at six 说时间，约好见面的日子。"
+  ],
+  "dialogue": {
+    "titleZh": "约个时间见面",
+    "lines": [
+      { "speaker": "A", "name": "Lee", "en": "Anna, what day is it today?", "zh": "Anna，今天星期几？", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "It's Tuesday.", "zh": "星期二。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Let's meet this week. Is tomorrow OK?", "zh": "我们这周见个面吧。明天可以吗？", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "Sorry, I teach on Wednesday.", "zh": "不好意思，我星期三有课。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "What about Friday?", "zh": "那星期五呢？", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "Friday is OK. What time?", "zh": "星期五可以。几点？", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "At six in the evening?", "zh": "晚上六点？", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "Great. See you on Friday.", "zh": "好的。星期五见。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_what_day_is_it_today", "lx_today", "lx_tomorrow", "lx_week", "lx_day", "lx_monday", "lx_tuesday", "lx_wednesday"],
+    "B": ["lx_thursday", "lx_friday", "lx_saturday", "lx_sunday", "lx_month", "ch_months_1_4", "ch_months_5_8", "ch_months_9_12"]
+  },
+  "grammarCardId": "g_prep_time",
+  "pron": {
+    "titleZh": "星期名的重音",
+    "pointsZh": [
+      "七个星期名的重音都在第一个音节：MON-day, TUES-day, SAT-ur-day。后面的 day 读得轻一些、短一些。",
+      "Wednesday 的第一个 d 不发音，只读两个音节：WENZ-day /ˈwenzdeɪ/。",
+      "Tuesday 和 Thursday 容易混：Tuesday /ˈtuːzdeɪ/ 开头是 t；Thursday /ˈθɝːzdeɪ/ 开头舌尖轻咬 th，接着卷舌。"
+    ],
+    "examples": [
+      { "en": "Monday", "ipa": "/ˈmʌndeɪ/" },
+      { "en": "Wednesday", "ipa": "/ˈwenzdeɪ/" },
+      { "en": "Tuesday", "ipa": "/ˈtuːzdeɪ/" },
+      { "en": "Thursday", "ipa": "/ˈθɝːzdeɪ/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s1-u2-l4-e1", "day": "A", "type": "listenPick", "itemId": "ch_what_day_is_it_today", "optionIds": ["ch_what_day_is_it_today", "ch_what_time_is_it", "ch_how_old_are_you", "ch_whats_your_name"], "tag": "listening" },
+    { "id": "s1-u2-l4-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "today", "right": "今天" },
+      { "left": "tomorrow", "right": "明天" },
+      { "left": "week", "right": "星期；周" },
+      { "left": "Monday", "right": "星期一" }
+    ], "tag": "vocab" },
+    { "id": "s1-u2-l4-e3", "day": "A", "type": "listenPick", "itemId": "lx_wednesday", "optionIds": ["lx_wednesday", "lx_monday", "lx_tuesday", "lx_day"], "tag": "listening" },
+    { "id": "s1-u2-l4-e4", "day": "A", "type": "builder", "zh": "今天星期几？", "words": ["What", "day", "is", "it", "today?"], "extra": ["time", "are"], "explainZh": "问星期几：What day is it today? 问几点才用 What time。", "tag": "word-order" },
+    { "id": "s1-u2-l4-e5", "day": "A", "type": "choice", "prompt": "今天是 Monday，明天是：", "options": ["Tuesday", "Wednesday", "Monday"], "answer": 0, "explainZh": "Monday（星期一）的后一天是 Tuesday（星期二）。", "tag": "vocab" },
+
+    { "id": "s1-u2-l4-e6", "day": "B", "type": "choice", "prompt": "My birthday is ___ May.", "options": ["in", "on", "at"], "answer": 0, "explainZh": "月份前用 in：in May。", "tag": "prep" },
+    { "id": "s1-u2-l4-e7", "day": "B", "type": "cloze", "sentence": "See you ___ Friday.", "answers": ["on"], "options": ["in", "on", "at"], "explainZh": "星期几前用 on：on Friday。", "tag": "prep" },
+    { "id": "s1-u2-l4-e8", "day": "B", "type": "cloze", "sentence": "Let's meet ___ six.", "answers": ["at"], "hintZh": "钟点前用哪个介词？", "explainZh": "具体的钟点前用 at：at six, at 7:30。", "tag": "prep" },
+    { "id": "s1-u2-l4-e9", "day": "B", "type": "choice", "prompt": "「明天见。」哪一句是对的？", "options": ["See you on tomorrow.", "See you tomorrow.", "See you in tomorrow."], "answer": 1, "explainZh": "today、tomorrow、this week 前面不加介词：See you tomorrow.", "tag": "prep" },
+    { "id": "s1-u2-l4-e10", "day": "B", "type": "builder", "zh": "我的生日在七月。", "words": ["My", "birthday", "is", "in", "July."], "extra": ["on", "at"], "explainZh": "月份前用 in：in July。月份首字母大写。", "tag": "prep" },
+    { "id": "s1-u2-l4-e11", "day": "B", "type": "listenPick", "itemId": "ch_months_5_8", "optionIds": ["ch_months_5_8", "ch_months_1_4", "ch_months_9_12", "ch_what_day_is_it_today"], "explainZh": "May, June, July, August 是五月到八月。", "tag": "listening" },
+    { "id": "s1-u2-l4-e12", "day": "B", "type": "matching", "promptZh": "把月份和中文配成对。", "pairs": [
+      { "left": "March", "right": "三月" },
+      { "left": "May", "right": "五月" },
+      { "left": "October", "right": "十月" },
+      { "left": "December", "right": "十二月" }
+    ], "explainZh": "月份首字母永远大写。September 到 December 都以 -ber 结尾。", "tag": "vocab" },
+    { "id": "s1-u2-l4-e13", "day": "B", "type": "matching", "promptZh": "每个时间前面用哪个介词？配成对。", "pairs": [
+      { "left": "seven o'clock", "right": "at" },
+      { "left": "Saturday", "right": "on" },
+      { "left": "June", "right": "in" }
+    ], "explainZh": "钟点用 at，星期几用 on，月份用 in。", "tag": "prep" },
+
+    { "id": "s1-u2-l4-e14", "day": "C", "type": "dictation", "text": "What day is it today?", "hintZh": "五个词，问今天星期几。", "explainZh": "问星期几用 What day，问几点用 What time。", "tag": "dictation" },
+    { "id": "s1-u2-l4-e15", "day": "C", "type": "dictation", "text": "See you on Monday.", "hintZh": "四个词，星期的首字母大写。", "explainZh": "星期几前用 on，Monday 首字母大写。", "tag": "dictation" },
+    { "id": "s1-u2-l4-e16", "day": "C", "type": "cloze", "sentence": "Today is Sunday. ___ is Monday.", "answers": ["Tomorrow"], "hintZh": "「明天」怎么说？", "explainZh": "Sunday 的后一天是 Monday，所以 Tomorrow is Monday.", "tag": "vocab" },
+    { "id": "s1-u2-l4-e17", "day": "C", "type": "choice", "prompt": "读物里，Anna 的生日在几月？", "options": ["十月", "五月", "三月"], "answer": 0, "explainZh": "读物里说：Her birthday is in October. 五月是 Lee 的生日，三月是 Ben 的生日。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Monday to Sunday",
+    "titleZh": "从星期一到星期天",
+    "sentences": [
+      { "en": "Hi, I'm Lee.", "zh": "你好，我是 Lee。" },
+      { "en": "I'm an engineer, and I work from Monday to Friday.", "zh": "我是工程师，星期一到星期五上班。" },
+      { "en": "I'm at work at 8:30 in the morning.", "zh": "我早上八点半到公司。", "say": "I'm at work at eight thirty in the morning." },
+      { "en": "On Friday, I meet my friend Anna at six.", "zh": "星期五六点，我和朋友 Anna 见面。" },
+      { "en": "Saturday and Sunday are fun.", "zh": "星期六和星期天很开心。" },
+      { "en": "On Sunday, I see my family.", "zh": "星期天我去看家人。" },
+      { "en": "Today is Thursday, and tomorrow is Friday.", "zh": "今天星期四，明天星期五。" },
+      { "en": "My birthday is in May.", "zh": "我的生日在五月。" },
+      { "en": "What about Anna? Her birthday is in October.", "zh": "Anna 呢？她的生日在十月。" },
+      { "en": "Ben is a doctor, and his birthday is in March.", "zh": "Ben 是医生，他的生日在三月。" },
+      { "en": "A week is seven days, and a year is twelve months.", "zh": "一周七天，一年十二个月。" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 3–4 句话：说说你的一周，再说你的生日在几月。",
+    "templates": ["Today is ___.", "I work from ___ to ___.", "On ___, I see my family / friends.", "My birthday is in ___."],
+    "checklistZh": [
+      "星期和月份首字母大写：Monday, May",
+      "星期几前用 on，月份前用 in，钟点前用 at",
+      "today、tomorrow 前面不加介词",
+      "句首大写，句末用英文句号"
+    ],
+    "anchors": {
+      "fail": { "en": "today is monday. I work in monday to friday. My birthday is on may.", "noteZh": "today 在句首要大写；monday、friday、may 首字母都要大写；「从星期一到星期五」是 from Monday to Friday，不用 in；月份前用 in May，不用 on。" },
+      "pass": { "en": "Today is Monday. I work from Monday to Friday. My birthday is in May.", "noteZh": "达标：大写和介词都对。可以再加一句，用上 on 或 at。" },
+      "good": { "en": "Today is Thursday, and tomorrow is Friday. I work from Monday to Friday, and I'm at work at 8:30. On Sunday, I see my family. My birthday is in May.", "noteZh": "优秀：on / in / at 都用上了，而且用对了；today、tomorrow 前面没加介词；星期和月份全部大写，还用 and 连句。" }
+    }
+  }
+}

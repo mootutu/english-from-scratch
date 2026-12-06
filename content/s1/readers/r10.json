@@ -1,0 +1,55 @@
+{
+  "id": "s1-r10",
+  "stage": 1,
+  "unit": 5,
+  "order": 10,
+  "afterLessonId": "s1-u5-l4",
+  "titleEn": "At the market",
+  "titleZh": "在市场",
+  "sentences": [
+    { "en": "It's Saturday morning.", "zh": "现在是星期六早上。", "say": null },
+    { "en": "Rosa and Ben are at the market.", "zh": "Rosa 和 Ben 在市场。", "say": null },
+    { "en": "The fruit here is fresh and cheap.", "zh": "这里的水果又新鲜又便宜。", "say": null },
+    { "en": "Rosa buys six oranges for $3.", "zh": "Rosa 花三美元买了六个橙子。", "say": "Rosa buys six oranges for three dollars." },
+    { "en": "Ben needs some tomatoes and onions for dinner.", "zh": "Ben 做晚饭要用些西红柿和洋葱。", "say": null },
+    { "en": "They're $2.", "zh": "西红柿和洋葱一共两美元。", "say": "They're two dollars." },
+    { "en": "There are some clothes at the market, too.", "zh": "市场上也有衣服卖。", "say": null },
+    { "en": "Ben looks at a white T-shirt.", "zh": "Ben 看了看一件白色 T 恤。", "say": null },
+    { "en": "It's only $9.", "zh": "只要九美元。", "say": "It's only nine dollars." },
+    { "en": "He tries it on.", "zh": "他试穿了一下。", "say": null },
+    { "en": "It's too small.", "zh": "太小了。", "say": null },
+    { "en": "Ben asks, \"Do you have it in large?\"", "zh": "Ben 问：「有大号的吗？」", "say": null },
+    { "en": "The woman says, \"Yes. Here you are.\"", "zh": "卖衣服的女士说：「有。给你。」", "say": null },
+    { "en": "The large is great, so Ben takes it.", "zh": "大号的正合适，Ben 就买下了。", "say": null }
+  ],
+  "glossary": [
+    { "en": "market", "zh": "市场；集市", "ipa": "/ˈmɑːrkɪt/", "noteZh": "重音在前：MAR-ket。美式读音里 ar 的 r 要卷舌。" },
+    { "en": "fresh", "zh": "新鲜的", "ipa": "/freʃ/", "noteZh": "形容词，可以放在 be 后面：The fruit is fresh. 也可以放在名词前面：fresh fruit。" },
+    { "en": "orange", "zh": "橙子；橙色", "ipa": "/ˈɔːrɪndʒ/", "noteZh": "能数，文中是复数 oranges。它也是颜色词「橙色的」：an orange T-shirt。" },
+    { "en": "tomato", "zh": "西红柿；番茄", "ipa": "/təˈmeɪtoʊ/", "noteZh": "复数加 -es：tomatoes。美式读 to-MAY-to，英式读 to-MAH-to。" },
+    { "en": "onion", "zh": "洋葱", "ipa": "/ˈʌnjən/", "noteZh": "开头的 o 读 /ʌ/，和 fun 里的 u 一样。" }
+  ],
+  "questions": [
+    {
+      "id": "s1-r10-q1",
+      "prompt": "How much are Rosa's six oranges?",
+      "options": ["two dollars", "three dollars", "nine dollars"],
+      "answer": 1,
+      "explainZh": "看这一句：\"Rosa buys six oranges for $3.\"。$3 读作 three dollars。两美元是西红柿和洋葱的价钱，九美元是 T 恤的价钱。"
+    },
+    {
+      "id": "s1-r10-q2",
+      "prompt": "What does Ben need for dinner?",
+      "options": ["some oranges", "some tomatoes and onions", "some fruit"],
+      "answer": 1,
+      "explainZh": "看这一句：\"Ben needs some tomatoes and onions for dinner.\"。橙子是 Rosa 买的。"
+    },
+    {
+      "id": "s1-r10-q3",
+      "prompt": "Is the small T-shirt OK for Ben?",
+      "options": ["Yes, it is.", "No, it's too small.", "No, it's too expensive."],
+      "answer": 1,
+      "explainZh": "Ben 试穿以后，文中说 \"It's too small.\"，所以他问 \"Do you have it in large?\"。T 恤只要九美元，并不贵。"
+    }
+  ]
+}

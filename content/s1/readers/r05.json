@@ -1,0 +1,54 @@
+{
+  "id": "s1-r05",
+  "stage": 1,
+  "unit": 3,
+  "order": 5,
+  "afterLessonId": "s1-u3-l2",
+  "titleEn": "Lucy's new apartment",
+  "titleZh": "Lucy 的新公寓",
+  "sentences": [
+    { "en": "Hi, I'm Lucy, a nurse.", "zh": "你好，我是 Lucy，一名护士。", "say": null },
+    { "en": "Come in, and welcome to my new apartment.", "zh": "请进，欢迎来我的新公寓。", "say": null },
+    { "en": "There are four rooms: a living room, a kitchen, a bedroom and a bathroom.", "zh": "一共有四个房间：一个客厅、一个厨房、一个卧室和一个浴室。", "say": null },
+    { "en": "The living room is sunny.", "zh": "客厅阳光很好。", "say": null },
+    { "en": "There's a sofa, a table and two chairs.", "zh": "里面有一张沙发、一张桌子和两把椅子。", "say": null },
+    { "en": "There are three plants.", "zh": "里面还有三盆绿植。", "say": null },
+    { "en": "That's the kitchen.", "zh": "那边是厨房。", "say": null },
+    { "en": "It's tiny!", "zh": "厨房特别小！", "say": null },
+    { "en": "This is my bedroom.", "zh": "这是我的卧室。", "say": null },
+    { "en": "There's a bed, a desk, a rug and a clock.", "zh": "有一张床、一张书桌、一块小地毯和一个钟。", "say": null },
+    { "en": "The clock is from my mother.", "zh": "这个钟是我妈妈送的。", "say": null },
+    { "en": "There are ten boxes from my old apartment.", "zh": "还有十个箱子，是从我原来的公寓搬来的。", "say": null },
+    { "en": "I'm happy here.", "zh": "我在这里很开心。", "say": null }
+  ],
+  "glossary": [
+    { "en": "sunny", "zh": "阳光充足的；晴朗的", "ipa": "/ˈsʌni/", "noteZh": "和拼读课学过的 sun 是一家：sun → sunny，就像 fun → funny。" },
+    { "en": "plant", "zh": "植物；绿植", "ipa": "/plænt/", "noteZh": "文中是复数 plants，指家里养的花草。美式读音里 a 读 /æ/，和 cat 的元音一样。" },
+    { "en": "tiny", "zh": "很小的；特别小的", "ipa": "/ˈtaɪni/", "noteZh": "i 读 /aɪ/，和 hi 的元音一样：TI-ny。" },
+    { "en": "rug", "zh": "小地毯", "ipa": "/rʌɡ/", "noteZh": "按拼读规则就能读出来：r-u-g，和拼读课的 bug、hug、mug 押韵。" },
+    { "en": "clock", "zh": "钟；挂钟", "ipa": "/klɑːk/", "noteZh": "还记得 o'clock（……点钟）吗？它就来自 of the clock。" }
+  ],
+  "questions": [
+    {
+      "id": "s1-r05-q1",
+      "prompt": "How many rooms are there in Lucy's apartment?",
+      "options": ["three", "four", "ten"],
+      "answer": 1,
+      "explainZh": "看这一句：\"There are four rooms: a living room, a kitchen, a bedroom and a bathroom.\"。three 是绿植的数量，ten 是箱子的数量。"
+    },
+    {
+      "id": "s1-r05-q2",
+      "prompt": "What is in the living room?",
+      "options": ["a bed and a desk", "a sofa, a table and two chairs", "ten boxes"],
+      "answer": 1,
+      "explainZh": "文中先说 \"The living room is sunny.\"，接着说 \"There's a sofa, a table and two chairs.\"。床和书桌在卧室里。"
+    },
+    {
+      "id": "s1-r05-q3",
+      "prompt": "What is from Lucy's mother?",
+      "options": ["the sofa", "the plants", "the clock"],
+      "answer": 2,
+      "explainZh": "文中说 \"The clock is from my mother.\"。my 指 Lucy 自己，所以是 Lucy 的妈妈送的钟。"
+    }
+  ]
+}

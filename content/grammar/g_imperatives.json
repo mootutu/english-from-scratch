@@ -1,0 +1,34 @@
+{
+  "id": "g_imperatives",
+  "stage": 1,
+  "titleZh": "祈使句：Go home. / Don't work late.",
+  "titleEn": "Imperatives",
+  "explainZh": [
+    "让别人做某事、给别人建议，直接用动词原形开头，不需要主语 you：Drink some water. Go home and rest.",
+    "叫别人不要做某事，在动词前面加 Don't：Don't work late. 后面是形容词（late, sad, tired 这类）时，要加 be：Don't be late.",
+    "想客气一点，加 please，放在句首或句尾都可以：Please come in. / Come in, please. 祈使句末尾用句号，语调往下降。"
+  ],
+  "table": {
+    "head": ["想说", "句型", "例子"],
+    "rows": [
+      ["请你做……", "动词原形 + …", "Drink some water."],
+      ["别做……", "Don't + 动词原形 + …", "Don't drink coffee."],
+      ["别（是某种状态）", "Don't be + 形容词", "Don't be late."],
+      ["客气一点", "Please + 动词原形 + …", "Please come in."]
+    ]
+  },
+  "examples": [
+    { "en": "Go home and rest.", "zh": "回家休息吧。" },
+    { "en": "Take this medicine.", "zh": "把这个药吃了。" },
+    { "en": "Don't work late.", "zh": "别工作到太晚。" },
+    { "en": "Don't worry.", "zh": "别担心。" },
+    { "en": "Don't be late.", "zh": "别迟到。" },
+    { "en": "Please come in.", "zh": "请进。" }
+  ],
+  "pitfallZh": "中文说「你别熬夜」「不要迟到」，很多人会写成 You don't work late. 或 No late. 英语的祈使句一般不加 you，「别……」固定用 Don't + 动词原形：Don't work late. 中文的「迟到」像动词，但英语的 late 是形容词，所以要说 Don't be late.，不说 Don't late. 另外，祈使句也不在动词后加 -s 或 -ing：Take this medicine.，不说 Takes this medicine.",
+  "quick": [
+    { "type": "choice", "prompt": "「别担心。」用英语说：", "options": ["No worry.", "Don't worry.", "You not worry."], "answer": 1, "explainZh": "「别……」用 Don't + 动词原形：Don't worry." },
+    { "type": "choice", "prompt": "___ drink coffee at night.", "options": ["Don't", "No", "Not"], "answer": 0, "explainZh": "叫别人不要做某事，句首用 Don't。" },
+    { "type": "choice", "prompt": "「请进。」哪一句是对的？", "options": ["Please you come in.", "Please coming in.", "Please come in."], "answer": 2, "explainZh": "祈使句不加 you，动词用原形：Please come in." }
+  ]
+}

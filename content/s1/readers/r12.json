@@ -1,0 +1,51 @@
+{
+  "id": "s1-r12",
+  "stage": 1,
+  "unit": 6,
+  "order": 12,
+  "afterLessonId": "s1-u6-l4",
+  "titleEn": "Hi, I'm Lin Fang",
+  "titleZh": "林芳的自我介绍",
+  "sentences": [
+    { "en": "Hi, my name is Lin Fang.", "zh": "你好，我叫林芳。", "say": null },
+    { "en": "I'm from Harbin, but I live in Shanghai now.", "zh": "我是哈尔滨人，不过现在住在上海。", "say": null },
+    { "en": "I'm a math teacher at a school near my home.", "zh": "我在家附近的一所学校教数学。", "say": null },
+    { "en": "I have a husband and a son.", "zh": "我有丈夫和一个儿子。", "say": null },
+    { "en": "My husband is a doctor, and my son is six.", "zh": "我丈夫是医生，儿子六岁。", "say": null },
+    { "en": "Every day, I take the subway to work.", "zh": "我每天坐地铁去上班。", "say": null },
+    { "en": "It's always crowded.", "zh": "地铁里总是很挤。", "say": null },
+    { "en": "In my free time, I do yoga and play badminton.", "zh": "有空的时候，我练瑜伽、打羽毛球。", "say": null },
+    { "en": "I can play the piano, but I can't sing very well.", "zh": "我会弹钢琴，但唱歌唱得不太好。", "say": null },
+    { "en": "Nice to meet you.", "zh": "很高兴认识你。", "say": null }
+  ],
+  "glossary": [
+    { "en": "husband", "zh": "丈夫", "ipa": "/ˈhʌzbənd/", "noteZh": "重音在前：HUS-band。s 在这里读 /z/。「妻子」是 wife。" },
+    { "en": "son", "zh": "儿子", "ipa": "/sʌn/", "noteZh": "和 sun（太阳）读音完全一样，o 读 /ʌ/。「女儿」是 daughter。" },
+    { "en": "subway", "zh": "地铁", "ipa": "/ˈsʌbweɪ/", "noteZh": "美式说法。take the subway 是「坐地铁」，和 take the bus 一样用 take。英式常说 the underground。" },
+    { "en": "yoga", "zh": "瑜伽", "ipa": "/ˈjoʊɡə/", "noteZh": "「练瑜伽」说 do yoga，不说 play yoga。play 用在球类上：play badminton。" },
+    { "en": "crowded", "zh": "拥挤的", "ipa": "/ˈkraʊdɪd/", "noteZh": "人很多、很挤。" }
+  ],
+  "questions": [
+    {
+      "id": "s1-r12-q1",
+      "prompt": "Where does Lin Fang live now?",
+      "options": ["in Harbin", "in Shanghai", "in Chengdu"],
+      "answer": 1,
+      "explainZh": "看这一句：\"I'm from Harbin, but I live in Shanghai now.\"。哈尔滨是她的老家，她现在住在上海。"
+    },
+    {
+      "id": "s1-r12-q2",
+      "prompt": "What is her husband's job?",
+      "options": ["He's a teacher.", "He's a doctor.", "He's a nurse."],
+      "answer": 1,
+      "explainZh": "看这一句：\"My husband is a doctor, and my son is six.\"。老师是林芳自己的工作。"
+    },
+    {
+      "id": "s1-r12-q3",
+      "prompt": "Can Lin Fang sing very well?",
+      "options": ["Yes, she can.", "No, she can't."],
+      "answer": 1,
+      "explainZh": "看这一句：\"I can play the piano, but I can't sing very well.\"。她会弹钢琴，但唱歌唱得不太好，所以答 No, she can't.。"
+    }
+  ]
+}

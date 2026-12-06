@@ -1,0 +1,33 @@
+{
+  "id": "g_do_does",
+  "stage": 1,
+  "titleZh": "Do / Does 问句和简短回答",
+  "titleEn": "Do you…? Does he…?",
+  "explainZh": [
+    "一般现在时的问句，要在句首加 Do 或 Does：Do you cook? 中文在句末加「吗」，英语在句首加 do / does，句末用升调。",
+    "I / you / we / they 用 Do；he / she / it 和一个人（Ben、your mother）用 Does。用了 Does，后面的动词变回原形，-s 已经跑到 does 身上了：Does he play?（不说 Does he plays?）",
+    "简短回答用 do / does，不用 am / is：Yes, I do. / No, I don't. / Yes, she does. / No, she doesn't."
+  ],
+  "table": {
+    "head": ["问句", "肯定回答", "否定回答"],
+    "rows": [
+      ["Do you cook?", "Yes, I do.", "No, I don't."],
+      ["Do they speak English?", "Yes, they do.", "No, they don't."],
+      ["Does he play video games?", "Yes, he does.", "No, he doesn't."],
+      ["Does she know Lee?", "Yes, she does.", "No, she doesn't."]
+    ]
+  },
+  "examples": [
+    { "en": "Do you get up early?", "zh": "你起得早吗？" },
+    { "en": "Does your brother play video games?", "zh": "你弟弟玩电子游戏吗？" },
+    { "en": "Does Ben speak Chinese? — Yes, he does.", "zh": "Ben 会说中文吗？——会。" },
+    { "en": "Do they call you every day? — No, they don't.", "zh": "他们每天给你打电话吗？——不。" },
+    { "en": "Do you need help?", "zh": "你需要帮忙吗？" }
+  ],
+  "pitfallZh": "中文问「你做饭吗？」只是在句末加「吗」，所以容易说成 You cook? 或者 Are you cook? 英语要在句首加 Do：Do you cook? 第二个常见错误是两个 -s：Does she speaks? 记住 -s 只出现一次，does 拿走了，动词就用原形。回答时也别说 Yes, I am.，问句用 do，回答也用 do。",
+  "quick": [
+    { "type": "choice", "prompt": "___ you speak English?", "options": ["Are", "Do", "Does"], "answer": 1, "explainZh": "主语是 you，问句用 Do。" },
+    { "type": "choice", "prompt": "Does she ___ video games?", "options": ["play", "plays", "playing"], "answer": 0, "explainZh": "Does 后面的动词用原形 play。" },
+    { "type": "choice", "prompt": "Do you get up early? — Yes, ___", "options": ["I am.", "I do.", "I does."], "answer": 1, "explainZh": "用 Do 问，就用 do 回答：Yes, I do." }
+  ]
+}

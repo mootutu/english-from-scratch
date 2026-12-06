@@ -14,5 +14,18 @@
     { "id": "reading", "titleZh": "阅读：一篇短文，答 5 题", "skill": "reading", "count": 5 },
     { "id": "writing", "titleZh": "写作：5 句自我介绍", "skill": "writing", "count": 5 }
   ],
-  "tagCards": {}
+  "tagCards": {
+    "be": ["g_be_present", "g_be_questions", "g_pronouns_possessives"],
+    "third-person-s": ["g_third_person_s", "g_present_simple"],
+    "do-does": ["g_do_does", "g_present_negative"],
+    "there-be": ["g_there_be", "g_there_be_questions"],
+    "can": ["g_can_ability", "g_can_requests"],
+    "a-an": ["g_articles_a_an"],
+    "plural": ["g_plurals", "g_how_much_many"],
+    "this-that": ["g_this_that"],
+    "have-has": ["g_have_has"],
+    "wh": ["g_wh_questions", "g_how_much_many"],
+    "prep": ["g_prep_time", "g_prep_place"],
+    "imperative": ["g_imperatives"]
+  }
 }

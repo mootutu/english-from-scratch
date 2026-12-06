@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { splitGap } from '../../lib/compare'
+import { fillGap, splitGap } from '../../lib/compare'
 import { focusQuietly } from '../../lib/motion'
 import { answersMatch, normalizeAnswer } from '../../lib/normalize'
 import AnswerInput from '../AnswerInput'
@@ -26,7 +26,7 @@ export default function Cloze({ sentence, answers = [], options, hintZh, explain
   const answered = given != null
   const correct = answered && answersMatch(given, answers)
   const main = answers[0] || ''
-  const full = after == null ? `${before} ${main}` : `${before}${main}${after}`
+  const full = fillGap(sentence, main)
   // Accepted regardless of case, but say so when the capitals were missed (Canadian, Her …).
   const caseFix =
     correct && !tapMode && !answers.includes(given)

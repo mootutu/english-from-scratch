@@ -1,0 +1,108 @@
+{
+  "id": "s1-u3-l3",
+  "stage": 1,
+  "unit": 3,
+  "order": 11,
+  "titleZh": "东西在哪里",
+  "titleEn": "Where is my phone?",
+  "canDo": [
+    "我能用 Where is …? / Where are …? 问东西在哪儿。",
+    "我能用 in / on / under / next to / behind 说出东西的位置。"
+  ],
+  "dialogue": {
+    "titleZh": "早上出门前找东西",
+    "lines": [
+      { "speaker": "A", "name": "Mia", "en": "Amy, where's my phone?", "zh": "Amy，我的手机在哪儿？", "say": null },
+      { "speaker": "B", "name": "Amy", "en": "Is it on the table?", "zh": "在桌子上吗？", "say": null },
+      { "speaker": "A", "name": "Mia", "en": "No, it isn't. And it isn't in my bag.", "zh": "不在。也不在我包里。", "say": null },
+      { "speaker": "B", "name": "Amy", "en": "Look, it's under the sofa.", "zh": "你看，在沙发底下。", "say": null },
+      { "speaker": "A", "name": "Mia", "en": "Oh, here it is. Thanks. And where are my keys?", "zh": "哦，在这儿呢。谢谢。那我的钥匙在哪儿？", "say": null },
+      { "speaker": "B", "name": "Amy", "en": "Over there, on the shelf, next to the lamp.", "zh": "在那边，架子上，台灯旁边。", "say": null },
+      { "speaker": "A", "name": "Mia", "en": "Great. And my umbrella?", "zh": "太好了。那我的伞呢？", "say": null },
+      { "speaker": "B", "name": "Amy", "en": "It's behind the door. Mia, you're late!", "zh": "在门后面。Mia，你已经迟到了！", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_wheres_my_phone", "ch_where_are_my_keys", "ch_here_it_is", "ch_over_there", "lx_door", "lx_lamp", "lx_floor", "lx_shelf"],
+    "B": ["ch_its_on_the_table", "lx_on", "lx_in", "lx_under", "lx_next_to", "lx_behind", "lx_wall", "lx_drawer"]
+  },
+  "grammarCardId": "g_prep_place",
+  "pron": {
+    "titleZh": "词尾辅音要完整发出",
+    "pointsZh": [
+      "desk, lamp, bed, book 都以辅音结尾。结尾的辅音要发出来，但很轻很短，后面不要加元音：desk 不是「desk-e」，book 不是「book-a」。",
+      "也不要把词尾辅音吞掉：bed /bed/ 的 d 要轻轻点一下，不然对方听不清是 bed 还是 bet。浊辅音 d, g 结尾时，前面的元音稍微拉长：bed 比 bet 长一点。",
+      "词尾辅音碰到下一个词的元音，直接连过去：on it, behind a door, It's on a shelf。"
+    ],
+    "examples": [
+      { "en": "It's on the desk.", "ipa": "/ɪts ɑːn ðə desk/" },
+      { "en": "It's under the bed.", "ipa": "/ɪts ˈʌndər ðə bed/" },
+      { "en": "next to the lamp", "ipa": "/ˈnekst tə ðə læmp/" },
+      { "en": "behind the door", "ipa": "/bɪˈhaɪnd ðə dɔːr/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s1-u3-l3-e1", "day": "A", "type": "listenPick", "itemId": "ch_wheres_my_phone", "optionIds": ["ch_wheres_my_phone", "ch_where_are_my_keys", "ch_whats_this", "ch_where_are_you_from"], "explainZh": "Where's my phone? 只问一个东西；Where are my keys? 问的是好几把钥匙。", "tag": "listening" },
+    { "id": "s1-u3-l3-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "door", "right": "门" },
+      { "left": "lamp", "right": "台灯；灯" },
+      { "left": "floor", "right": "地板；地上" },
+      { "left": "shelf", "right": "架子；书架" }
+    ], "tag": "vocab" },
+    { "id": "s1-u3-l3-e3", "day": "A", "type": "choice", "prompt": "你一直在找手机，终于看到了，你说：", "options": ["Here it is.", "Here you are.", "Where's my phone?"], "answer": 0, "explainZh": "自己找到东西说 Here it is.；Here you are. 是把东西递给别人时说的。", "tag": "chunk" },
+    { "id": "s1-u3-l3-e4", "day": "A", "type": "builder", "zh": "我的钥匙在哪儿？", "words": ["Where", "are", "my", "keys?"], "extra": ["is", "it"], "explainZh": "keys 是复数，用 are：Where are my keys?", "tag": "word-order" },
+
+    { "id": "s1-u3-l3-e5", "day": "B", "type": "choice", "prompt": "朋友问：Where's my phone? 手机在桌子上，你回答：", "options": ["It's on the table.", "It's the table on.", "They're on the table."], "answer": 0, "explainZh": "介词 on 放在 the table 前面，和中文「桌子上」顺序相反；一部手机用 It's。", "tag": "prep" },
+    { "id": "s1-u3-l3-e6", "day": "B", "type": "cloze", "sentence": "（猫在床底下）The cat is ___ the bed.", "answers": ["under"], "options": ["under", "on", "behind"], "explainZh": "在……下面用 under：under the bed。on the bed 是「在床上」。", "tag": "prep" },
+    { "id": "s1-u3-l3-e7", "day": "B", "type": "cloze", "sentence": "（钥匙在包里）My keys are ___ my bag.", "answers": ["in"], "options": ["in", "on", "next to"], "explainZh": "在……里面用 in：in my bag。", "tag": "prep" },
+    { "id": "s1-u3-l3-e8", "day": "B", "type": "cloze", "sentence": "（台灯在沙发旁边）The lamp is ___ the sofa.", "answers": ["next to"], "hintZh": "「在……旁边」，两个词。", "explainZh": "在……旁边用 next to，两个词，后面直接接地点。", "tag": "prep" },
+    { "id": "s1-u3-l3-e9", "day": "B", "type": "builder", "zh": "我的伞在门后面。", "words": ["My", "umbrella", "is", "behind", "the", "door."], "extra": ["on", "are"], "explainZh": "behind 放在 the door 前面；一把伞用 is。", "tag": "prep" },
+    { "id": "s1-u3-l3-e10", "day": "B", "type": "listenPick", "itemId": "lx_behind", "optionIds": ["lx_behind", "lx_under", "lx_next_to", "lx_on"], "explainZh": "behind /bɪˈhaɪnd/ 重音在后面的 hind，结尾的 nd 要发出来。", "tag": "listening" },
+    { "id": "s1-u3-l3-e11", "day": "B", "type": "matching", "promptZh": "把介词和意思配成对。", "pairs": [
+      { "left": "on", "right": "在……上面" },
+      { "left": "in", "right": "在……里面" },
+      { "left": "under", "right": "在……下面" },
+      { "left": "next to", "right": "在……旁边" },
+      { "left": "behind", "right": "在……后面" }
+    ], "explainZh": "中文的「上、里、下、旁边、后面」放在地点后面，英语的介词放在地点前面。", "tag": "prep" },
+    { "id": "s1-u3-l3-e12", "day": "B", "type": "choice", "prompt": "Where are my keys? 哪个回答是对的？", "options": ["They're in the drawer.", "It's in the drawer.", "They're in drawer."], "answer": 0, "explainZh": "keys 是复数，用 They're；地点前面要有 the：in the drawer。", "tag": "prep" },
+
+    { "id": "s1-u3-l3-e13", "day": "C", "type": "dictation", "text": "It's on the table.", "hintZh": "四个词，第一个词是缩写。", "explainZh": "It's = It is。on 放在 the table 前面。", "tag": "dictation" },
+    { "id": "s1-u3-l3-e14", "day": "C", "type": "dictation", "text": "Where are my keys?", "hintZh": "四个词，问好几个东西在哪儿。", "explainZh": "where 开头是 wh，keys 结尾有 s。", "tag": "dictation" },
+    { "id": "s1-u3-l3-e15", "day": "C", "type": "cloze", "sentence": "（照片挂在墙上）The photo is ___ the wall.", "answers": ["on"], "hintZh": "照片贴着墙面，用哪个介词？", "explainZh": "中文说「墙上」，英语用 on the wall，因为照片贴在墙的表面上，不用 in。", "tag": "prep" },
+    { "id": "s1-u3-l3-e16", "day": "C", "type": "choice", "prompt": "读物里，Mia 的手机在哪里？", "options": ["在地上", "在书桌上", "在床底下"], "answer": 0, "explainZh": "读物里说：It is on the floor, next to my bag. 书桌上是台灯和电脑，床底下是一个箱子。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Where is it?",
+    "titleZh": "它在哪儿？",
+    "sentences": [
+      { "en": "Hi, I'm Mia. This is my room.", "zh": "你好，我是 Mia。这是我的房间。" },
+      { "en": "My bed is next to the window.", "zh": "我的床在窗户旁边。" },
+      { "en": "There is a lamp on my desk.", "zh": "我的书桌上有一盏台灯。" },
+      { "en": "My laptop is on the desk, too.", "zh": "我的笔记本电脑也在书桌上。" },
+      { "en": "There is a photo of my family on the wall.", "zh": "墙上有一张我家人的照片。" },
+      { "en": "My books are on the shelf.", "zh": "我的书在书架上。" },
+      { "en": "My pens and pencils are in the drawer.", "zh": "我的笔和铅笔在抽屉里。" },
+      { "en": "My bag is behind the door.", "zh": "我的包在门后面。" },
+      { "en": "There is a box under the bed.", "zh": "床底下有一个箱子。" },
+      { "en": "And where is my phone?", "zh": "那我的手机在哪儿呢？" },
+      { "en": "It is on the floor, next to my bag.", "zh": "在地上，在我的包旁边。" },
+      { "en": "It is a nice room.", "zh": "这是一个很不错的房间。" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 4–5 句话，说说你房间里的东西都在哪里。",
+    "templates": ["My ___ is on the ___.", "My ___ are in the ___.", "There's a ___ next to the ___.", "My ___ is under / behind the ___."],
+    "checklistZh": [
+      "介词放在地点前面：on the table，不是 the table on",
+      "地点前面有 the 或 my",
+      "一个东西用 is，好几个东西用 are",
+      "每句话开头字母大写，句末用英文句号"
+    ],
+    "anchors": {
+      "fail": { "en": "My phone is the table on. My books is in shelf.", "noteZh": "介词要放在前面：on the table；books 是复数，要用 are；shelf 前面要加 the，书在书架上用 on：My books are on the shelf." },
+      "pass": { "en": "My laptop is on the desk. My books are on the shelf. My bag is under the bed.", "noteZh": "达标：介词位置对，the 没有漏，is / are 也分清了。可以再用一个 There's 的句子。" },
+      "good": { "en": "This is my room. My bed is next to the window. There's a lamp on my desk, and my books are on the shelf. My keys are in the drawer, and my bag is behind the door.", "noteZh": "优秀：用了 4 个不同的介词，加上 There's 和 and 连句，is / are 都对。" }
+    }
+  }
+}
