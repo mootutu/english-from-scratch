@@ -1,0 +1,112 @@
+{
+  "id": "s2-u4-l4",
+  "stage": 2,
+  "unit": 4,
+  "order": 16,
+  "titleZh": "第一批不规则动词",
+  "titleEn": "What a day!",
+  "canDo": [
+    "我能用 went, had, got, came, saw, made, ate, took 讲昨天的一天：I got up late, and I missed the bus.",
+    "我能用 before 和 after 说事情的先后：After work, I went home."
+  ],
+  "dialogue": {
+    "titleZh": "迟到的早上",
+    "lines": [
+      { "speaker": "A", "name": "Anna", "en": "Morning, Lee. You're late. The meeting started twenty minutes ago.", "zh": "早，Lee。你迟到了，会议二十分钟前就开始了。", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Sorry. I overslept, and then I missed the bus. What a day!", "zh": "抱歉。我睡过头了，然后又没赶上公交车。今天真够呛！", "say": null },
+      { "speaker": "A", "name": "Anna", "en": "Were you out last night?", "zh": "你昨晚出去了？", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Yes, I went to Ben's party. About twenty people came, and Ben made dumplings for everyone. I had a great time, but I got home late.", "zh": "是啊，我去了 Ben 的聚会。来了大概二十个人，Ben 给大家包了饺子。我玩得很开心，就是到家太晚了。", "say": null },
+      { "speaker": "A", "name": "Anna", "en": "Was there time for breakfast this morning?", "zh": "今天早上来得及吃早饭吗？", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Not really. I took a taxi, and I ate a banana in the taxi.", "zh": "算不上。我打了个车，在出租车上吃了根香蕉。", "say": null },
+      { "speaker": "A", "name": "Anna", "en": "Here's a coffee. I saw your boss just now. He's already in the meeting room.", "zh": "给你一杯咖啡。我刚才看到你老板了，他已经在会议室里了。", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Thanks, Anna. I'm on my way.", "zh": "谢谢你，Anna。我这就过去。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_i_missed_the_bus", "ch_what_a_day", "ch_i_had_a_great_time", "ch_i_got_home_late", "lx_oversleep", "iv_go", "iv_have", "iv_get"],
+    "B": ["iv_come", "iv_see", "iv_make", "iv_eat", "iv_take", "lx_already", "lx_before", "lx_after"]
+  },
+  "grammarCardId": "g_past_irregular",
+  "pron": {
+    "titleZh": "过去式的元音变化：go → went，see → saw",
+    "pointsZh": [
+      "不规则动词的过去式，变的主要是中间的元音。go /ɡoʊ/ → went /went/ 整个换了，元音是短短的 /e/；see /siː/ → saw /sɑː/，嘴要张大，美式像「萨」。",
+      "come /kʌm/ → came /keɪm/、eat /iːt/ → ate /eɪt/：都变成 /eɪ/。ate 和数字 eight 读音一样，靠前后文分辨：We ate at eight.",
+      "take /teɪk/ → took /tʊk/：短的 /ʊ/，和 book 的元音一样，别读成长的 /uː/。get /ɡet/ → got /ɡɑːt/，美式元音是张大嘴的 /ɑː/。",
+      "have → had、make → made 元音不变，只是最后的辅音换成 /d/：/hæd/、/meɪd/。had 的 /æ/ 嘴角往两边拉，和 head /hed/ 不一样。"
+    ],
+    "examples": [
+      { "en": "I went home.", "ipa": "/aɪ ˈwent ˈhoʊm/" },
+      { "en": "I saw Mia there.", "ipa": "/aɪ ˈsɑː ˈmiːə ðer/" },
+      { "en": "We ate at eight.", "ipa": "/wi ˈeɪt ət ˈeɪt/" },
+      { "en": "He took a taxi.", "ipa": "/hi ˈtʊk ə ˈtæksi/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s2-u4-l4-e1", "day": "A", "type": "listenPick", "itemId": "ch_i_missed_the_bus", "optionIds": ["ch_i_missed_the_bus", "ch_i_got_home_late", "ch_im_late", "ch_just_in_time"], "tag": "listening" },
+    { "id": "s2-u4-l4-e2", "day": "A", "type": "matching", "promptZh": "把动词原形和过去式配成对。", "pairs": [
+      { "left": "go", "right": "went" },
+      { "left": "have", "right": "had" },
+      { "left": "get", "right": "got" },
+      { "left": "oversleep", "right": "overslept" }
+    ], "tag": "past" },
+    { "id": "s2-u4-l4-e3", "day": "A", "type": "choice", "prompt": "昨晚的聚会你玩得很开心。今天朋友问：How was the party? 你说：", "options": ["I had a great time.", "Have a good weekend.", "It was a long day."], "answer": 0, "explainZh": "I had a great time. 是「我玩得很开心」。Have a good weekend. 是祝别人周末愉快；It was a long day. 是说这一天很累。", "tag": "chunk" },
+    { "id": "s2-u4-l4-e4", "day": "A", "type": "choice", "prompt": "Yesterday I ___ to Ben's party.", "options": ["went", "goed", "go"], "answer": 0, "explainZh": "go 是不规则动词，过去式是 went，不加 -ed。", "tag": "past" },
+    { "id": "s2-u4-l4-e5", "day": "A", "type": "builder", "zh": "我昨天很晚才到家。", "words": ["I", "got", "home", "late", "yesterday."], "extra": ["to", "get"], "alternatives": ["Yesterday I got home late.", "Yesterday, I got home late."], "explainZh": "「到家」是 get home，home 前面不加 to；过去式用 got。late 跟在 home 后面，时间 yesterday 放最后。", "tag": "past" },
+
+    { "id": "s2-u4-l4-e6", "day": "B", "type": "cloze", "sentence": "We ___ (eat) hot pot last night.", "answers": ["ate"], "hintZh": "不规则动词，不加 -ed。", "explainZh": "eat 的过去式是 ate /eɪt/，读音和数字 eight 一样。", "tag": "past" },
+    { "id": "s2-u4-l4-e7", "day": "B", "type": "cloze", "sentence": "Mia ___ (take) the subway to the hospital this morning.", "answers": ["took"], "hintZh": "不规则动词，元音变了。", "explainZh": "take 的过去式是 took /tʊk/。take the subway（坐地铁）整体变成 took the subway。", "tag": "past" },
+    { "id": "s2-u4-l4-e8", "day": "B", "type": "transform", "from": "I get up at seven every day.", "instructionZh": "改成过去的事，把 every day 换成 yesterday：我昨天七点起床。", "answers": ["I got up at seven yesterday.", "Yesterday I got up at seven.", "Yesterday, I got up at seven."], "hintZh": "get up 里只有 get 要变", "explainZh": "get 的过去式是 got：get up → got up，up 不变。时间 at seven 在前，yesterday 在后，或者 yesterday 放句首。", "tag": "past" },
+    { "id": "s2-u4-l4-e9", "day": "B", "type": "transform", "from": "Ben goes home after work.", "instructionZh": "改成过去的事，句末加上 yesterday：Ben 昨天下班后回了家。", "answers": ["Ben went home after work yesterday.", "Yesterday Ben went home after work.", "Yesterday, Ben went home after work."], "hintZh": "goes 换成过去式，过去式不分人称", "explainZh": "go 的过去式是 went，不管主语是谁都用 went，不加 -s。go home 的 home 前面不加 to。", "tag": "past" },
+    { "id": "s2-u4-l4-e10", "day": "B", "type": "matching", "promptZh": "把动词原形和过去式配成对。", "pairs": [
+      { "left": "come", "right": "came" },
+      { "left": "see", "right": "saw" },
+      { "left": "make", "right": "made" },
+      { "left": "eat", "right": "ate" },
+      { "left": "take", "right": "took" }
+    ], "explainZh": "按读音记：come → came、eat → ate 都变成 /eɪ/；make → made 把 k 换成 d；take → took 读短的 /ʊ/；see → saw 完全不规则，只能整体记。", "tag": "past" },
+    { "id": "s2-u4-l4-e11", "day": "B", "type": "choice", "prompt": "「下班以后，我去了超市。」英语怎么说？", "options": ["After work, I went to the supermarket.", "Before work, I went to the supermarket.", "I went after work to the supermarket."], "answer": 0, "explainZh": "after work 是「下班以后」，before work 是「上班以前」。after work 可以放在句首，后面加逗号，也可以放在句末（I went to the supermarket after work.），但不放在动词和地点中间。", "tag": "word-order" },
+    { "id": "s2-u4-l4-e12", "day": "B", "type": "cloze", "sentence": "Hurry! The meeting ___ started.", "answers": ["already"], "options": ["already", "before", "after"], "explainZh": "already 是「已经」，放在动词 started 前面。before、after 后面要接时间或事情，比如 before nine、after lunch。", "tag": "vocab" },
+    { "id": "s2-u4-l4-e13", "day": "B", "type": "listenPick", "itemId": "lx_oversleep", "optionIds": ["lx_oversleep", "lx_asleep", "lx_already", "lx_alone"], "explainZh": "oversleep /ˌoʊvərˈsliːp/ 是 over（超过）+ sleep，重音在 sleep 上。asleep 前面只有一个轻轻的 /ə/。", "tag": "listening" },
+    { "id": "s2-u4-l4-e14", "day": "B", "type": "choice", "prompt": "哪一句是对的？", "options": ["I saw Mia at the party.", "I was saw Mia at the party.", "I seed Mia at the party."], "answer": 0, "explainZh": "see 的过去式是 saw。过去式自己就表示过去，前面不加 was。", "tag": "past" },
+
+    { "id": "s2-u4-l4-e15", "day": "C", "type": "dictation", "text": "I missed the bus this morning.", "hintZh": "六个词，说今天早上没赶上公交车。", "explainZh": "missed 的 -ed 读 /t/，和 the 连得很紧，写的时候别漏掉；miss 有两个 s。", "tag": "dictation" },
+    { "id": "s2-u4-l4-e16", "day": "C", "type": "dictation", "text": "We ate dinner at eight.", "hintZh": "五个词，说昨晚几点吃的饭。", "explainZh": "ate 和 eight 读音一样：前面那个是动词「吃了」，后面那个是数字「八点」。", "tag": "dictation" },
+    { "id": "s2-u4-l4-e17", "day": "C", "type": "transform", "from": "Anna comes to the office at nine.", "instructionZh": "改成过去的事，句末加上 yesterday：Anna 昨天九点来的办公室。", "answers": ["Anna came to the office at nine yesterday.", "Yesterday Anna came to the office at nine.", "Yesterday, Anna came to the office at nine."], "hintZh": "comes 换成过去式", "explainZh": "come 的过去式是 came /keɪm/，不加 -s。at nine 在前，yesterday 在后。", "tag": "past" },
+    { "id": "s2-u4-l4-e18", "day": "C", "type": "choice", "prompt": "读物里，Mia 在哪儿碰到了 Ben？", "options": ["在超市", "在地铁上", "在医院"], "answer": 0, "explainZh": "读物里说：At the supermarket, they saw Ben. 她们是坐地铁去的超市。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Mia's free day",
+    "titleZh": "Mia 的休息日",
+    "sentences": [
+      { "en": "Mia usually works at night, but yesterday she was free.", "zh": "Mia 平时上夜班，不过昨天她休息。" },
+      { "en": "She got up at ten and had breakfast with her sister.", "zh": "她十点起床，和妹妹一起吃了早饭。" },
+      { "en": "After breakfast, they went to the supermarket.", "zh": "吃完早饭，她们去了超市。" },
+      { "en": "They took the subway, and it was very crowded.", "zh": "她们坐地铁去的，地铁上人特别多。" },
+      { "en": "At the supermarket, they saw Ben.", "zh": "在超市里，她们碰到了 Ben。" },
+      { "en": "Ben came to Mia's apartment for lunch.", "zh": "Ben 到 Mia 的公寓吃了午饭。" },
+      { "en": "Mia made hot pot, and they ate a lot of beef and vegetables.", "zh": "Mia 做了火锅，他们吃了很多牛肉和蔬菜。" },
+      { "en": "Before dinner, Mia took a nap on the sofa.", "zh": "晚饭前，Mia 在沙发上睡了一会儿。" },
+      { "en": "In the evening, she watched a movie with her sister.", "zh": "晚上，她和妹妹看了一场电影。" },
+      { "en": "She went to bed at eleven.", "zh": "她十一点上床睡觉。" },
+      { "en": "She had a great time.", "zh": "她这一天过得很开心。" },
+      { "en": "Today she is back at work.", "zh": "今天她又回去上班了。" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 5–6 句话，按时间顺序讲讲你昨天的一天：几点起床、怎么去上班或上学、吃了什么、晚上做了什么、几点睡觉。至少用 4 个这一课的不规则动词（went, had, got, came, saw, made, ate, took），再用一次 before 或 after。",
+    "templates": ["Yesterday I got up at ___.", "I had ___ for breakfast.", "I took ___ to work.", "After work, I ___.", "Before bed, I ___.", "I went to bed at ___."],
+    "checklistZh": [
+      "不规则动词用过去式：went, had, got, took，不写 goed、taked",
+      "过去式前面不加 was：不写 I was went",
+      "go home、get home 的 home 前面不加 to",
+      "after work、before dinner 可以放在句首，后面加逗号",
+      "句首大写，时间放在句末或句首"
+    ],
+    "anchors": {
+      "fail": { "en": "Yesterday I get up at seven. I goed to work by bus. I was eat noodles for lunch. After work I go to home.", "noteZh": "get up 要用过去式 got up；go 的过去式是 went，不是 goed；I was eat 要改成 I ate；go home 不加 to，而且要用 went home。" },
+      "pass": { "en": "Yesterday I got up at seven. I took the bus to work. I had noodles for lunch. After work, I went home.", "noteZh": "达标：四个不规则动词都用对了过去式（got, took, had, went），went home 没有加 to，after work 放在句首。" },
+      "good": { "en": "Yesterday was a long day. I overslept, and I got up at eight. I missed the bus, so I took a taxi to work. I had a big lunch with my coworkers. After work, I saw a movie with my friend. I got home late, but I had a great time.", "noteZh": "优秀：用 so、but 把事情连起来，有因果也有转折；got, took, had, saw 都写对了；最后用 I had a great time. 自然收尾。" }
+    }
+  }
+}

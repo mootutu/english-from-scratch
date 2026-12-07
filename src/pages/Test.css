@@ -975,6 +975,328 @@
   gap: 10px;
 }
 
+/* ---------- S2: irregular verbs ---------- */
+
+.test-irr {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.test-irr__base {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  line-height: 1.2;
+}
+
+.test-irr__arrow,
+.test-irr__blank {
+  font-size: 1.3rem;
+  color: var(--muted);
+}
+
+/* ---------- S2: listening dialogues ---------- */
+
+.test-dlg {
+  display: grid;
+  gap: 14px;
+}
+
+.test-dlg__title {
+  margin: 0;
+  font-weight: 500;
+}
+
+.test-dlg__tip {
+  margin: -6px 0 0;
+  font-size: 0.88rem;
+}
+
+.test-dlg__meta {
+  min-width: 0;
+}
+
+.test-dlg__left {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.test-dlg__who {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+}
+
+.test-q__big:disabled {
+  opacity: 0.45;
+  cursor: default;
+  transform: none;
+}
+
+.test-dlg__qs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+
+.test-dlg__q {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  color: var(--text-soft);
+  overflow-wrap: anywhere;
+}
+
+.test-dlg__q.is-current {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+  color: var(--text);
+}
+
+.test-dlg__q.is-done:not(.is-current) {
+  color: var(--muted);
+}
+
+.test-dlg__body {
+  display: grid;
+  gap: 12px;
+}
+
+.test-dlg__now {
+  margin: 0;
+  font-size: 0.82rem;
+}
+
+.test-dlg__locked {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  align-items: baseline;
+}
+
+.test-dlg__reveal {
+  display: grid;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.test-dlg__reveal-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.test-dlg__lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.test-dlg__line {
+  display: grid;
+  grid-template-columns: minmax(3.5em, auto) 1fr;
+  gap: 10px;
+}
+
+.test-dlg__speaker {
+  font-family: var(--font-sans, inherit);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--muted);
+  padding-top: 0.2em;
+}
+
+.test-dlg__failed {
+  margin: 0;
+}
+
+.test-miss__dialogue {
+  margin-top: 6px;
+  font-size: 0.88rem;
+}
+
+.test-miss__dialogue summary {
+  cursor: pointer;
+  color: var(--text-soft);
+}
+
+.test-miss__dialogue .test-dlg__lines {
+  margin-top: 8px;
+}
+
+/* ---------- S2: speaking ---------- */
+
+.test-speak {
+  display: grid;
+  gap: 12px;
+}
+
+.test-speak__rec {
+  display: grid;
+  gap: 8px;
+}
+
+.test-speak__dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.test-speak__dot.is-live {
+  background: var(--accent);
+  animation: test-speak-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes test-speak-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.test-speak__stop {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.test-speak__clock,
+.test-speak__len,
+.test-speak__status {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.test-speak__status {
+  min-height: 1.4em;
+  color: var(--text-soft);
+}
+
+.test-speak__aloud p {
+  margin: 0;
+}
+
+.test-speak__actions {
+  margin: 0;
+}
+
+.test-speak__sample {
+  display: grid;
+  gap: 10px;
+}
+
+.test-speak__lines {
+  margin: 0;
+  padding-left: 1.4em;
+  display: grid;
+  gap: 6px;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.test-speak__zh {
+  display: block;
+  font-family: var(--font-sans, inherit);
+  font-size: 0.85rem;
+}
+
+.test-speak__checks {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.test-speak__check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.test-speak__check input {
+  margin-top: 0.25em;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  accent-color: var(--accent);
+}
+
+/* ---------- S2: writing (essay) ---------- */
+
+.test-essay__title {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+.test-write__count.is-over {
+  color: var(--accent-ink);
+}
+
+.test-essay__checks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.test-essay__check {
+  display: grid;
+  grid-template-columns: 1.4em 1fr;
+  gap: 2px 8px;
+  align-items: baseline;
+}
+
+.test-essay__mark {
+  grid-row: span 2;
+  font-weight: 600;
+}
+
+.test-essay__check.is-ok .test-essay__mark {
+  color: var(--ok-ink);
+}
+
+.test-essay__check.is-issue .test-essay__mark {
+  color: var(--accent-ink);
+}
+
+.test-essay__check-title {
+  font-size: 0.95rem;
+}
+
+.test-essay__check-detail {
+  grid-column: 2;
+  font-size: 0.82rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 380px) {
   .test-run__section {
     padding: 6px;
@@ -1011,5 +1333,9 @@
   .test-q__abc-play:active,
   .test-q__option:active {
     transform: none;
+  }
+
+  .test-speak__dot.is-live {
+    animation: none;
   }
 }

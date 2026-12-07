@@ -1,22 +1,26 @@
 // Gate tests (docs/ROADMAP.md, 关卡与补救; content/tests/*.json, content/README.md).
 // Questions are drawn from content at run time, so every attempt is different. Each section's
 // `skill` picks a generator: S0 uses letter-sound / phonics / pairs / chunk-meaning; S1 uses
-// vocab (S1 lexicon + chunks) and grammar / listening / reading / writing (tests/s1-bank.json).
-// Items seen in the last attempt are avoided where the pool allows.
+// vocab (S1 lexicon + chunks) and grammar / listening / reading / writing (tests/s1-bank.json);
+// S2 (README "M3b additions") uses vocab with `draw` (S1 + S2 items), grammar / reading / writing
+// with `bank: "s2"` (tests/s2-*-bank.json), irregular (s2/irregular-verbs.json), dialogue and
+// speaking. Items seen in the last attempt are avoided where the pool allows.
 //
-//   buildTest(testId, state)            → { test, sections: [{ id, titleZh, skill, passSub, questions, passage? }] } | null
-//   scoreTest(testId, built, answers)   → { total, subs, passed, weakItemIds, weakTags, writing, ... }
+//   buildTest(testId, state)            → { test, sections: [{ id, titleZh, skill, passSub, questions, passage?, passages?, dialogues? }] } | null
+//   scoreTest(testId, built, answers)   → { total, subs, passed, weakItemIds, weakTags, writing, speaking?, ... }
 //   recordAttempt(testId, result)       — writes progress.tests[testId]; on a fail also puts the weak
-//                                         lex / chunk / letter / word / pair items into SRS, due now
+//                                         lex / chunk / letter / word / pair / irregular items into SRS, due now
 //   testStatus(testId, progress)        → { attempts, best, passed, passedAt, canRetestAt, canSoftUnlock, softUnlocked, ... }
 //   softUnlock(testId)                  — continue to the next stage without passing (when allowed)
-//   weakTagLinks(testId, tags)          → [{ tag, labelZh, cards: [grammar card], lessons: [S1 lesson] }]
-//   writingSentences(text) / scoreWriting(text, max)   the writing section's per-sentence check
+//   gateOpen(testId, progress)          → whether the learner may take this gate (its stage is open)
+//   weakTagLinks(testId, tags)          → [{ tag, labelZh, cards: [grammar card], lessons: [S1/S2 lesson] }]
+//   writingSentences(text) / scoreWriting(text, max)   the S1 writing section's per-sentence check
+//   scoreEssay(text, q)                 the S2 writing section's word-based checks (0–5 points)
 //
 // Question shape (all questions):
 //   { id, sectionId, skill, type, itemId, prompt,
 //     sounds: [{ audio, fallbackText }]   every sound the question needs (silence check; [] = none)
-//     answer, maxPoints? (default 1), tag?, seenId? (what "seen last time" records; default itemId) }
+//     answer, maxPoints? (default 1; 0 = recorded, not scored), tag?, seenId? (what "seen last time" records; default itemId) }
 // Types:
 //   listen-pick  listen: { audio, fallbackText }, options: [{ id, label }], answer = option id.
 //                S0 letters / pairs / chunks; S1 vocab (hear a lex / chunk item, pick its Chinese
@@ -28,31 +32,62 @@
 //   cloze        (S1 grammar) sentence with ___, answers; options?: [{ id: label, label }] (tap mode,
 //                the value is the label) else typed. Compared with lib/normalize answersMatch.
 //   reading      (S1) prompt, options (shuffled), answer = option id; the passage { id, titleEn, titleZh?,
-//                sentences } is on the section (`section.passage`), seenId = passage id
+//                sentences } is on the section (`section.passage`), seenId = passage id. With
+//                `passages: n` (S2) the section has `passages: [...]` and each question its `passageId`.
 //   writing      (S1) promptZh, checklistZh, anchors, sentences (5), maxPoints (5); value = { text, self }
 //                with self = 'fail' | 'pass' | 'good' (the self-assessment, recorded, not scored)
+//   irregular    (S2) kind 'past' (base + zh shown, type the past form) or 'cloze' (the verb's example
+//                sentence with the past form gapped: sentence "I ___ (buy) a coffee …", sentenceZh);
+//                answers: [past], typed, case-insensitive; itemId = iv_ id, tag 'past'
+//   dialogue-choice / dialogue-cloze   (S2 listening) dialogueId (the dialogue { id, titleZh, lines } is in
+//                `section.dialogues`), prompt (Chinese question) + options, or sentence + answers (typed);
+//                sounds = the dialogue's lines; seenId = dialogue id
+//   speaking     (S2) promptZh, count, hintsZh, checklistZh, sample { en: [], zh: [], noteZh }; maxPoints 0;
+//                value = { self, checks: [index ticked], recorded, seconds, mode: 'record' | 'aloud' | 'none' }
+//   essay        (S2 writing) promptZh, titleEn, checklistZh, anchors, minWords, targetWords, maxWords,
+//                maxPoints (5); value = { text, self }; points = scoreEssay(text, q).points
 // Answers: { [questionId]: { value } | { skipped: true } | { draft } }. Skipped questions (nothing
 // could be heard on this device) are left out of every score; a draft (unfinished writing) is not
-// an answer.
+// an answer. Other keys (the dialogue play counts, "plays:<dialogueId>") are ignored here.
 // Scoring: points / max points over scored questions (1 point each; writing up to maxPoints: one per
-// sentence among the first 5 that passes lib/writingCheck, has at least 2 words and isn't a repeat).
+// sentence among the first 5 that passes lib/writingCheck, has at least 2 words and isn't a repeat;
+// essay: one per check passed). Questions with maxPoints 0 (speaking) are recorded, never scored.
 // passed = total >= passTotal, every passSub met, and at least 60% of the questions scored.
-import { chunks, grammarById, itemById, lessons, letters, pairs, s1Chunks, s1Lessons, s1Lexicon, s1TestBank, testsById, wordsById } from '../content'
+import {
+  chunks,
+  grammarById,
+  irregularVerbs,
+  itemById,
+  lessons,
+  letters,
+  pairs,
+  s1Chunks,
+  s1Lessons,
+  s1Lexicon,
+  s1TestBank,
+  s2Chunks,
+  s2Lessons,
+  s2LessonsById,
+  s2Lexicon,
+  s2TestBank,
+  testsById,
+  wordsById,
+} from '../content'
 import { hasRecording } from './audio'
 import { meaningZh } from './compare'
-import { enrollItem, recordPairAnswer } from './learning'
+import { enrollItem, recordPairAnswer, s1Unlocked, s2Unlocked } from './learning'
 import { letterOptions, letterSoundPrompt, shuffle } from './letterQuiz'
 import { answersMatch } from './normalize'
 import { getState, update } from './storage'
-import { checkWriting } from './writingCheck'
+import { checkEssay, checkWriting } from './writingCheck'
 
 const DAY_MS = 24 * 60 * 60 * 1000
 /** Below this share of scored questions the result can't count as a pass (too much was skipped). */
 const MIN_SCORED_SHARE = 0.6
 /** S0 chunk scenes the gate asks about. */
 const CHUNK_SCENES = ['greet', 'rescue', 'polite', 'yesno']
-/** Kinds the weak-item review may enroll. */
-const REVIEW_KINDS = new Set(['letter', 'word', 'pair', 'chunk', 'lex'])
+/** Kinds the weak-item review may enroll (irr: S2 irregular verbs). */
+const REVIEW_KINDS = new Set(['letter', 'word', 'pair', 'chunk', 'lex', 'irr'])
 
 const wordText = (w) => w.say || w.en
 
@@ -367,14 +402,18 @@ const isSingleWord = (w) => /^[A-Za-z]{3,}$/.test(w.en || '') && !w.say
  */
 const shownZh = (x) => (kindOf(x.id) === 'lex' ? meaningZh(x.zh) : x.zh)
 
-/** Three meaning distractors: same kind (and same theme for words) first, all meanings different. */
-function meaningDistractors(target) {
+/**
+ * Three meaning distractors: same kind (and same theme for words) first, all meanings different.
+ * `lex` / `items` are the words and words + chunks to draw from (S1 by default; the S2 gate passes
+ * every S1 and taught S2 item).
+ */
+function meaningDistractors(target, lex = s1Lexicon, items = s1Items) {
   const ok = (x) => x.id !== target.id && x.zh && !soundsAlike(x.en, target.en)
   const zh = (x) => shownZh(x)
   const kind = kindOf(target.id)
-  const sameTheme = shuffle(s1Lexicon.filter((x) => ok(x) && kind === 'lex' && x.theme && x.theme === target.theme))
-  const sameKind = shuffle(s1Items.filter((x) => ok(x) && kindOf(x.id) === kind))
-  const any = shuffle(s1Items.filter(ok))
+  const sameTheme = shuffle(lex.filter((x) => ok(x) && kind === 'lex' && x.theme && x.theme === target.theme))
+  const sameKind = shuffle(items.filter((x) => ok(x) && kindOf(x.id) === kind))
+  const any = shuffle(items.filter(ok))
   const out = []
   for (const x of [...sameTheme, ...sameKind, ...any]) {
     if (out.length >= 3) break
@@ -385,9 +424,9 @@ function meaningDistractors(target) {
 }
 
 /** Every spelling the "type the word" question accepts: words with the same meaning and first letter. */
-function acceptedSpellings(target) {
+function acceptedSpellings(target, lex = s1Lexicon) {
   const first = target.en[0].toLowerCase()
-  const same = s1Lexicon.filter(
+  const same = lex.filter(
     (x) =>
       isSingleWord(x) && x.en[0].toLowerCase() === first && x.en.length === target.en.length && zhClash(shownZh(x), shownZh(target)),
   )
@@ -395,6 +434,7 @@ function acceptedSpellings(target) {
 }
 
 function vocabQuestions(section, seen) {
+  if (section.draw) return vocabDrawQuestions(section, seen)
   const spellCount = Math.round(section.count / 3)
   const listenCount = section.count - spellCount
   const key = (x) => x.id
@@ -443,6 +483,83 @@ function vocabQuestions(section, seen) {
   return mixed.map((q, i) => ({ id: `${section.id}-${i + 1}`, ...q }))
 }
 
+/** S2 words and chunks whose lesson exists (the gate never asks about a lesson not written yet). */
+const taughtS2 = (list) => list.filter((x) => x?.id && s2LessonsById[x.lessonId])
+
+/**
+ * Vocab with `draw: { s1, s2 }` (S2 gate): `s1` questions on S1 items and `s2` on S2 items, each part
+ * a third typed spelling and the rest listen-pick, meanings drawn from every S1 + taught S2 item.
+ * An English word or chunk is asked at most once per attempt.
+ */
+function vocabDrawQuestions(section, seen) {
+  const s2Lex = taughtS2(s2Lexicon)
+  const s2Ch = taughtS2(s2Chunks)
+  const allLex = [...s1Lexicon, ...s2Lex]
+  const allItems = [...allLex, ...s1Chunks, ...s2Ch]
+  const key = (x) => x.id
+  const usedEn = new Set()
+  const fresh = (x) => !usedEn.has(soundKey(x.en))
+  const listen = []
+  const spell = []
+  const parts = [
+    { stage: 's1', n: section.draw.s1 || 0, lex: s1Lexicon, chunks: s1Chunks },
+    { stage: 's2', n: section.draw.s2 || 0, lex: s2Lex, chunks: s2Ch },
+  ]
+  for (const part of parts) {
+    if (!part.n) continue
+    const spellCount = Math.round(part.n / 3)
+    const listenCount = part.n - spellCount
+    const spellPool = part.lex.filter((x) => isSingleWord(x) && fresh(x))
+    const spellItems = pickFresh(spellPool, spellCount, seen, key, `${section.id} (${part.stage}, type the word)`)
+    for (const x of spellItems) usedEn.add(soundKey(x.en))
+    const taken = new Set(spellItems.map(key))
+    const listenPool = [...part.lex, ...part.chunks].filter(
+      (x) => x.zh && x.en && !taken.has(x.id) && fresh(x) && meaningDistractors(x, allLex, allItems).length === 3,
+    )
+    const listenItems = pickFresh(listenPool, listenCount, seen, key, `${section.id} (${part.stage}, listen, pick the meaning)`)
+    for (const x of listenItems) usedEn.add(soundKey(x.en))
+    for (const x of listenItems) {
+      const sound = { audio: x.audio || null, fallbackText: x.say || x.en }
+      listen.push({
+        sectionId: section.id,
+        skill: section.skill,
+        type: 'listen-pick',
+        itemId: x.id,
+        prompt: kindOf(x.id) === 'chunk' ? '听这句英语，选出它的意思。' : '听这个词，选出它的意思。',
+        listen: sound,
+        sounds: [sound],
+        optionsZh: true,
+        options: shuffle([x, ...meaningDistractors(x, allLex, allItems)]).map((o) => ({ id: o.id, label: shownZh(o) })),
+        answer: x.id,
+      })
+    }
+    for (const w of spellItems) {
+      spell.push({
+        sectionId: section.id,
+        skill: section.skill,
+        type: 'type-word',
+        itemId: w.id,
+        prompt: '看中文意思，写出这个英语单词。',
+        zh: shownZh(w),
+        pos: w.pos || null,
+        hint: { first: w.en[0], length: w.en.length },
+        sounds: [],
+        answers: acceptedSpellings(w, allLex),
+        answer: w.en,
+      })
+    }
+  }
+  // S1 and S2 mixed; two listening questions, then one to type.
+  const l = shuffle(listen)
+  const t = shuffle(spell)
+  const mixed = []
+  while (l.length || t.length) {
+    mixed.push(...l.splice(0, 2))
+    if (t.length) mixed.push(t.shift())
+  }
+  return mixed.map((q, i) => ({ id: `${section.id}-${i + 1}`, ...q }))
+}
+
 /**
  * Pick `count` items spread over their tags: one fresh item per tag in turn, then (when the
  * fresh ones run out) items seen last time, then repeats if the pool is smaller than `count`.
@@ -461,7 +578,8 @@ function pickBalanced(pool, count, seen, label) {
   return spreadOut(shuffle(out), (x) => x.tag)
 }
 
-const bank = () => s1TestBank || {}
+/** The question bank a section draws from: tests/s1-bank.json, or the merged S2 bank (`bank: "s2"`). */
+const bank = (section) => (section?.bank === 's2' ? s2TestBank : s1TestBank) || {}
 const validOptions = (x) =>
   Array.isArray(x.options) && x.options.length >= 2 && Number.isInteger(x.answer) && x.options[x.answer] != null
 
@@ -474,7 +592,7 @@ function validGrammar(x) {
 
 function grammarQuestions(section, seen) {
   const tags = new Set(section.tags || [])
-  const pool = (bank().grammar || []).filter((x) => validGrammar(x) && (!tags.size || tags.has(x.tag)))
+  const pool = (bank(section).grammar || []).filter((x) => validGrammar(x) && (!tags.size || tags.has(x.tag)))
   return pickBalanced(pool, section.count, seen, `${section.id} (grammar)`).map((x, i) => {
     const base = {
       id: `${section.id}-${i + 1}`,
@@ -511,7 +629,7 @@ function grammarQuestions(section, seen) {
 const hasZh = (s) => /[㐀-鿿]/.test(String(s || ''))
 
 function listeningQuestions(section, seen) {
-  const pool = (bank().listening || []).filter((x) => x?.id && (x.say || x.text) && validOptions(x))
+  const pool = (bank(section).listening || []).filter((x) => x?.id && (x.say || x.text) && validOptions(x))
   return pickBalanced(pool, section.count, seen, `${section.id} (listening)`).map((x, i) => {
     const sound = { audio: x.audio || null, fallbackText: x.say || x.text }
     return {
@@ -534,7 +652,8 @@ function listeningQuestions(section, seen) {
 }
 
 function readingQuestions(section, seen) {
-  const pool = (bank().reading || []).filter(
+  if ((section.passages || 1) > 1) return readingPassagesQuestions(section, seen)
+  const pool = (bank(section).reading || []).filter(
     (p) => p?.id && p.sentences?.length && p.questions?.some((q) => q.prompt && validOptions(q)),
   )
   const [p] = pickFresh(pool, 1, seen, (x) => x.id, `${section.id} (reading passages)`)
@@ -561,7 +680,8 @@ function readingQuestions(section, seen) {
 }
 
 function writingQuestions(section) {
-  const w = bank().writing
+  if (section.bank === 's2') return essayQuestions(section)
+  const w = bank(section).writing
   if (!w?.promptZh) return []
   const sentences = section.count || 5
   return [
@@ -580,6 +700,238 @@ function writingQuestions(section) {
       answer: null,
     },
   ]
+}
+
+/* ------------------------------------------------------------------ S2 generators */
+
+const validPassage = (p) => p?.id && p.sentences?.length && p.questions?.some((q) => q.prompt && validOptions(q))
+
+/**
+ * Reading with `passages: n` (S2): n different passages, `count / n` questions each. The section
+ * gets `passages: [{ id, titleEn, titleZh, sentences }]`; each question its `passageId`.
+ */
+function readingPassagesQuestions(section, seen) {
+  const n = section.passages
+  const pool = (bank(section).reading || []).filter(validPassage)
+  const picked = [...new Map(pickFresh(pool, n, seen, (x) => x.id, `${section.id} (reading passages)`).map((p) => [p.id, p])).values()]
+  const per = Math.ceil(section.count / n)
+  const passages = []
+  const questions = []
+  for (const p of picked) {
+    passages.push({ id: p.id, titleEn: p.titleEn || '', titleZh: p.titleZh || '', sentences: p.sentences.map((s) => ({ en: s.en })) })
+    p.questions
+      .filter((q) => q.prompt && validOptions(q))
+      .slice(0, per)
+      .forEach((q, k) => {
+        questions.push({
+          id: `${section.id}-${questions.length + 1}`,
+          sectionId: section.id,
+          skill: section.skill,
+          type: 'reading',
+          itemId: q.id || `${p.id}-q${k + 1}`,
+          seenId: p.id,
+          passageId: p.id,
+          prompt: q.prompt,
+          sounds: [],
+          options: shuffle(q.options.map((o, j) => ({ id: String(j), label: o }))),
+          answer: String(q.answer),
+          explainZh: q.explainZh || null,
+        })
+      })
+  }
+  return { questions, passages }
+}
+
+const escapeRe = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+/** Every irregular past form (lowercase), for the essay check; was / were are added by the check. */
+const PAST_FORMS = [...new Set(irregularVerbs.map((v) => String(v.past || '').toLowerCase()).filter(Boolean))]
+/** Past forms spelt like their base (put, cut, read …): not counted after to / can / will / do … */
+const PAST_SAME_AS_BASE = PAST_FORMS.filter((p) => irregularVerbs.some((v) => String(v.base || '').toLowerCase() === p))
+
+/** The example sentence with its past form gapped ("I ___ (buy) a coffee this morning."), or null. */
+export function irregularCloze(verb) {
+  const en = verb?.example?.en
+  if (!en || !verb.past) return null
+  const re = new RegExp(`(?<![A-Za-z'’])${escapeRe(verb.past)}(?![A-Za-z'’])`, 'gi')
+  const hits = en.match(re)
+  if (!hits || hits.length !== 1) return null
+  return en.replace(re, `___ (${verb.base})`)
+}
+
+/**
+ * Irregular past forms (S2): half the questions a cloze from the verb's example sentence, the rest
+ * "type the past form of buy (买)". Verbs whose past is spelt like the base (put, cut, read …) are
+ * left out: typing the base would always be right. Only verbs whose lesson exists (or that no lesson
+ * introduces: they are learnt from #/irregular).
+ */
+function irregularQuestions(section, seen) {
+  const pool = irregularVerbs.filter(
+    (v) =>
+      v?.id &&
+      v.base &&
+      v.past &&
+      v.past.toLowerCase() !== v.base.toLowerCase() &&
+      (!v.lessonId || s2LessonsById[v.lessonId]),
+  )
+  const picked = pickFresh(pool, section.count, seen, (v) => v.id, `${section.id} (irregular verbs)`)
+  let clozeLeft = Math.floor(section.count / 2)
+  return picked.map((v, i) => {
+    const cloze = clozeLeft > 0 ? irregularCloze(v) : null
+    if (cloze) clozeLeft -= 1
+    const base = {
+      id: `${section.id}-${i + 1}`,
+      sectionId: section.id,
+      skill: section.skill,
+      type: 'irregular',
+      itemId: v.id,
+      tag: 'past',
+      base: v.base,
+      zh: v.zh || '',
+      sounds: [],
+      answers: [v.past],
+      answer: v.past,
+      explainZh: `${v.base} 的过去式是 ${v.past}，不加 -ed。`,
+    }
+    if (cloze) {
+      return {
+        ...base,
+        kind: 'cloze',
+        prompt: `用括号里动词的过去式填空。`,
+        sentence: cloze,
+        sentenceZh: v.example.zh || null,
+      }
+    }
+    return { ...base, kind: 'past', prompt: '写出这个动词的过去式。' }
+  })
+}
+
+function validDialogueQuestion(q) {
+  if (!q) return false
+  if (q.type === 'cloze') return /_{2,}/.test(q.sentence || '') && Array.isArray(q.answers) && q.answers.length > 0
+  return Boolean(q.promptZh || q.prompt) && validOptions(q)
+}
+
+const validDialogue = (d) =>
+  d?.id &&
+  Array.isArray(d.lines) &&
+  d.lines.length >= 2 &&
+  d.lines.every((l) => l?.en) &&
+  Array.isArray(d.questions) &&
+  d.questions.some(validDialogueQuestion)
+
+/**
+ * Listening dialogues (S2): `count` different dialogues from the bank, each with its 2–3 questions.
+ * The section gets `dialogues: [{ id, titleZh, lines }]`; each question its `dialogueId`.
+ */
+function dialogueQuestions(section, seen) {
+  // Dialogues and speaking only exist in the S2 bank: that is the default.
+  const pool = (bank({ bank: section.bank || 's2' }).listening || []).filter(validDialogue)
+  const picked = [...new Map(pickBalanced(pool, section.count, seen, `${section.id} (dialogues)`).map((d) => [d.id, d])).values()]
+  const dialogues = []
+  const questions = []
+  for (const d of picked) {
+    const lines = d.lines.map((l) => ({ speaker: l.speaker || '', en: l.en, say: l.say || null, audio: l.audio || null }))
+    const sounds = lines.map((l) => ({ audio: l.audio, fallbackText: l.say || l.en }))
+    const own = d.questions.filter(validDialogueQuestion)
+    dialogues.push({ id: d.id, titleZh: d.titleZh || '', lines, questionIds: own.map((_, k) => `${section.id}-${questions.length + k + 1}`) })
+    own.forEach((q, k) => {
+      const base = {
+        id: `${section.id}-${questions.length + 1}`,
+        sectionId: section.id,
+        skill: section.skill,
+        itemId: q.id || `${d.id}-q${k + 1}`,
+        seenId: d.id,
+        dialogueId: d.id,
+        tag: d.tag || null,
+        sounds,
+        explainZh: q.explainZh || null,
+      }
+      if (q.type === 'cloze') {
+        questions.push({
+          ...base,
+          type: 'dialogue-cloze',
+          prompt: q.promptZh || '把空格里的词写出来（一个词或数字）。',
+          sentence: q.sentence,
+          answers: q.answers,
+          answer: q.answers[0],
+        })
+      } else {
+        questions.push({
+          ...base,
+          type: 'dialogue-choice',
+          prompt: q.promptZh || q.prompt,
+          optionsZh: q.options.some(hasZh),
+          options: shuffle(q.options.map((o, j) => ({ id: String(j), label: o }))),
+          answer: String(q.answer),
+        })
+      }
+    })
+  }
+  return { questions, dialogues }
+}
+
+/** Speaking (S2): one question, recorded and self-assessed, never scored (maxPoints 0). */
+function speakingQuestions(section) {
+  const sp = bank({ bank: section.bank || 's2' }).speaking
+  if (!sp?.promptZh) return []
+  return [
+    {
+      id: `${section.id}-1`,
+      sectionId: section.id,
+      skill: section.skill,
+      type: 'speaking',
+      itemId: null,
+      prompt: sp.promptZh,
+      count: sp.count || section.count || 6,
+      hintsZh: sp.hintsZh || [],
+      checklistZh: sp.checklistZh || [],
+      sample: sp.sample || null,
+      maxPoints: 0,
+      sounds: [],
+      answer: null,
+    },
+  ]
+}
+
+/** S2 writing: one text of about `targetWords` words, scored by scoreEssay (5 checks). */
+function essayQuestions(section) {
+  const w = bank(section).writing
+  if (!w?.promptZh) return []
+  return [
+    {
+      id: `${section.id}-1`,
+      sectionId: section.id,
+      skill: section.skill,
+      type: 'essay',
+      itemId: null,
+      titleEn: w.titleEn || '',
+      prompt: w.promptZh,
+      checklistZh: w.checklistZh || [],
+      anchors: w.anchors || {},
+      minWords: w.minWords || 40,
+      targetWords: w.targetWords || 50,
+      maxWords: w.maxWords || 80,
+      maxPoints: 5,
+      sounds: [],
+      answer: null,
+    },
+  ]
+}
+
+/**
+ * The S2 writing checks (README "M3b additions"): ≥ minWords words; sentences start with a capital;
+ * I capitalised; half-width punctuation and final marks; ≥ 4 past-tense verb forms (was / were,
+ * -ed, or a past form from irregular-verbs.json). → lib/writingCheck checkEssay's result.
+ */
+export function scoreEssay(text, q = {}) {
+  return checkEssay(text, {
+    minWords: q.minWords || 40,
+    minPast: 4,
+    pastForms: PAST_FORMS,
+    sameAsBase: PAST_SAME_AS_BASE,
+    title: q.titleEn || '',
+  })
 }
 
 /* ------------------------------------------------------------------ writing check */
@@ -670,26 +1022,58 @@ export const GRAMMAR_TAG_ZH = {
   wh: '特殊疑问词 what / where / who …',
   prep: '介词 in / on / at …',
   imperative: '祈使句',
+  // S2 (README "M3b additions", tests/s2-grammar-bank.json)
+  tense: '时态：平时 / 正在 / 过去',
+  past: '过去式：was / were、-ed 和不规则动词',
+  did: 'did 提问和 didn\'t 否定',
+  countable: '可数和不可数、how much / how many',
+  'some-any': 'some / any / a lot of',
+  article: '冠词 a / an / the',
+  'object-pron': '宾格代词 me / him / her / us / them',
+  possessive: '所有格 \'s 和 whose',
+  'verb-pattern': '动词搭配：like doing、want to、feel + 形容词',
+  connector: '连接词：because / so、first / then',
+  'word-order': '语序：频率副词和时间状语的位置',
+  'phrasal-verb': '短语动词 get up、turn on …',
+  polite: '礼貌说法：I\'d like、Could you …',
 }
 
 /**
- * Where to review weak grammar tags: grammar cards from the test's `tagCards`, and the S1 lessons
- * that teach one of those cards (their `grammarCardId`).
+ * Where to review weak grammar tags: grammar cards from the test's `tagCards`, and the lessons that
+ * teach one of those cards (their `grammarCardId`): S1 lessons for the S1 gate; S2 lessons, then S1
+ * ones, for the S2 gate.
  */
 export function weakTagLinks(testId, tags = []) {
-  const map = testsById[testId]?.tagCards || {}
+  const test = testsById[testId]
+  const map = test?.tagCards || {}
+  const pool = (test?.stage ?? 1) >= 2 ? [...s2Lessons, ...s1Lessons] : s1Lessons
   return tags.map((tag) => {
     const cardIds = (map[tag] || []).filter((id) => grammarById[id])
     return {
       tag,
       labelZh: GRAMMAR_TAG_ZH[tag] || tag,
       cards: cardIds.map((id) => grammarById[id]),
-      lessons: s1Lessons.filter((l) => cardIds.includes(l.grammarCardId)),
+      lessons: pool.filter((l) => cardIds.includes(l.grammarCardId)),
     }
   })
 }
 
+/**
+ * May the learner take this gate now? S0 always; S1 once S1 is open (S0 passed or soft-unlocked);
+ * S2 once S2 is open (S1 passed or soft-unlocked). Unknown tests: false.
+ */
+export function gateOpen(testId, progress = getState().progress) {
+  const test = testsById[testId]
+  if (!test) return false
+  if (test.stage === 1) return s1Unlocked(progress)
+  if (test.stage === 2) return s2Unlocked(progress)
+  return true
+}
+
 const GENERATORS = {
+  irregular: irregularQuestions,
+  dialogue: dialogueQuestions,
+  speaking: speakingQuestions,
   'letter-sound': letterQuestions,
   phonics: phonicsQuestions,
   pairs: pairQuestions,
@@ -712,10 +1096,10 @@ export function buildTest(testId, state = getState()) {
     const gen = GENERATORS[s.skill]
     if (!gen) console.warn(`[gates] unknown skill "${s.skill}" in ${testId}`)
     const out = gen ? gen(s, seen) : []
-    // A generator returns the questions, or { questions, passage } (reading).
+    // A generator returns the questions, or { questions, passage | passages | dialogues }.
     const questions = Array.isArray(out) ? out : out.questions || []
-    // (writing: one question for `count` sentences)
-    if (gen && questions.length < (s.skill === 'writing' ? 1 : s.count)) {
+    // (writing / speaking: one question for `count` sentences; dialogue: `count` dialogues)
+    if (gen && questions.length < (s.skill === 'writing' || s.skill === 'speaking' ? 1 : s.count)) {
       console.info(`[gates] ${testId} / ${s.id}: ${questions.length} of ${s.count} questions (content missing?).`)
     }
     return {
@@ -724,6 +1108,8 @@ export function buildTest(testId, state = getState()) {
       skill: s.skill,
       passSub: s.passSub ?? null,
       ...(Array.isArray(out) || !out.passage ? {} : { passage: out.passage }),
+      ...(Array.isArray(out) || !out.passages ? {} : { passages: out.passages }),
+      ...(Array.isArray(out) || !out.dialogues ? {} : { dialogues: out.dialogues }),
       questions,
     }
   })
@@ -732,16 +1118,19 @@ export function buildTest(testId, state = getState()) {
 
 const maxPointsOf = (q) => q.maxPoints ?? 1
 
+const TYPED = new Set(['type-word', 'cloze', 'irregular', 'dialogue-cloze'])
+
 function isCorrect(q, given) {
   if (given == null) return false
   if (q.type === 'spell') return String(given).trim().toLowerCase() === String(q.answer).toLowerCase()
-  if (q.type === 'type-word' || q.type === 'cloze') return answersMatch(given, q.answers || [q.answer])
+  if (TYPED.has(q.type)) return answersMatch(given, q.answers || [q.answer])
   return given === q.answer
 }
 
 /** Points for one answered question (0 … maxPoints). */
 function pointsFor(q, given) {
   if (q.type === 'writing') return given?.text ? scoreWriting(given.text, maxPointsOf(q)).points : 0
+  if (q.type === 'essay') return given?.text ? Math.min(maxPointsOf(q), scoreEssay(given.text, q).points) : 0
   return isCorrect(q, given) ? 1 : 0
 }
 
@@ -764,13 +1153,43 @@ export function scoreTest(testId, built, answers = {}) {
   let points = 0
   let maxPoints = 0
   let writing = null
+  let speaking = null
   for (const s of built?.sections || []) {
     let sc = 0
     let sn = 0
     let sk = 0
     let sp = 0
     let sm = 0
+    let unscored = 0
     for (const q of s.questions) {
+      // Recorded, never scored (speaking): no point, no question count, no skip.
+      if (maxPointsOf(q) === 0) {
+        unscored += 1
+        const v = answers[q.id]?.value || null
+        if (q.type === 'speaking') {
+          speaking = {
+            questionId: q.id,
+            self: v?.self || null,
+            checks: Array.isArray(v?.checks) ? v.checks : [],
+            checkCount: q.checklistZh?.length || 0,
+            recorded: Boolean(v?.recorded),
+            seconds: v?.seconds ?? null,
+            mode: v?.mode || null,
+          }
+        }
+        details.push({
+          questionId: q.id,
+          sectionId: s.id,
+          skill: q.skill,
+          itemId: q.itemId,
+          seenId: q.seenId ?? q.itemId,
+          tag: q.tag ?? null,
+          status: 'unscored',
+          points: 0,
+          max: 0,
+        })
+        continue
+      }
       questions += 1
       const a = answers[q.id]
       const max = maxPointsOf(q)
@@ -789,6 +1208,9 @@ export function scoreTest(testId, built, answers = {}) {
       }
       if (q.type === 'writing') {
         writing = { questionId: q.id, text: a?.value?.text || '', self: a?.value?.self || null, points: got, max }
+      }
+      if (q.type === 'essay') {
+        writing = { questionId: q.id, kind: 'essay', text: a?.value?.text || '', self: a?.value?.self || null, points: got, max }
       }
       details.push({
         questionId: q.id,
@@ -818,6 +1240,7 @@ export function scoreTest(testId, built, answers = {}) {
       maxPoints: sm,
       score: sm ? sp / sm : null,
       passSub: s.passSub ?? null,
+      ...(unscored && !sn && !sk ? { unscored: true } : {}),
     })
   }
   const total = maxPoints ? points / maxPoints : 0
@@ -839,10 +1262,11 @@ export function scoreTest(testId, built, answers = {}) {
     ),
   ]
 
-  // Grammar tags with mistakes, most mistakes (then lowest share right) first.
+  // Grammar tags with mistakes, most mistakes (then lowest share right) first. S2 irregular-verb
+  // questions count under their tag (past).
   const byTag = {}
   for (const d of details) {
-    if (d.skill !== 'grammar' || !d.tag || d.status === 'skipped') continue
+    if ((d.skill !== 'grammar' && d.skill !== 'irregular') || !d.tag || d.status === 'skipped' || d.status === 'unscored') continue
     const t = (byTag[d.tag] = byTag[d.tag] || { tag: d.tag, wrong: 0, total: 0 })
     t.total += 1
     if (d.status !== 'ok') t.wrong += 1
@@ -869,6 +1293,7 @@ export function scoreTest(testId, built, answers = {}) {
     sections,
     details,
     seenItemIds,
+    ...(speaking ? { speaking } : {}),
     at: new Date().toISOString(),
   }
 }
@@ -931,7 +1356,10 @@ export function recordAttempt(testId, result, now = new Date()) {
     if (result.writing) {
       const w = result.writing
       rec.lastWriting = { text: w.text, self: w.self, points: w.points, max: w.max, at }
+      if (w.kind) rec.lastWriting.kind = w.kind
     }
+    // S2 speaking: the self-assessment only (the recording stays in lib/recordings, on this device).
+    if (result.speaking) rec.lastSpeaking = { ...result.speaking, at }
     if (result.passed) {
       rec.passedAt = prev.passedAt || at
       rec.retestAt = null

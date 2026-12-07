@@ -1,0 +1,36 @@
+{
+  "id": "g_prep_place_2",
+  "stage": 2,
+  "titleZh": "方位介词进阶：between、across from、on the corner",
+  "titleEn": "More prepositions of place",
+  "explainZh": [
+    "S1 学过 in / on / under / next to / behind，说东西在房间里的位置。说城市里的地方，还常用：between A and B（在 A 和 B 中间）、across from（在……对面）、in front of（在……前面）、near（在……附近）。",
+    "between 后面要说出两个地方，用 and 连起来：The bank is between the post office and the mall. 方位词照样放在地点前面，不说 the post office and the mall between。",
+    "across from 后面接一个地点：The park is across from the bank. 后面不说地点时，用 across the street（就在马路对面）：It's across the street. in front of 的反义是 S1 学过的 behind。",
+    "街道和城市也有固定的介词：街角用 on the corner，街的尽头用 at the end of the street，在某条街上用 on（on Green Street），在城市、街区里用 in（in Chengdu, in my neighborhood）。downtown 自己就是「在市中心」，前面不加 in。"
+  ],
+  "table": {
+    "head": ["说法", "意思", "例子"],
+    "rows": [
+      ["next to", "在……旁边", "next to the bank"],
+      ["between … and …", "在……和……中间", "between the bank and the mall"],
+      ["across from", "在……对面", "across from the park"],
+      ["in front of", "在……前面", "in front of my building"],
+      ["on the corner", "在街角", "a shop on the corner"],
+      ["at the end of the street", "在街的尽头", "It's at the end of the street."]
+    ]
+  },
+  "examples": [
+    { "en": "There's a convenience store on the corner.", "zh": "街角有一家便利店。" },
+    { "en": "The post office is between the bank and the mall.", "zh": "邮局在银行和商场中间。" },
+    { "en": "The police station is across from the park.", "zh": "派出所在公园对面。" },
+    { "en": "The bus stop is in front of my building.", "zh": "公交车站在我住的楼前面。" },
+    { "en": "I live on Green Street, near downtown.", "zh": "我住在格林街，离市中心不远。" }
+  ],
+  "pitfallZh": "中文说「在银行和商场中间」「在公园对面」，「中间」「对面」放在后面，所以容易说成 the bank and the mall between 或 the park across。英语要把 between、across from 放在地点前面。across from 的 from 也不能丢：说 across from the bank，不说 across the bank。「这附近」是 near here，不说 near from here。",
+  "quick": [
+    { "type": "choice", "prompt": "The bank is ___ the post office and the mall.", "options": ["between", "across from", "in front of"], "answer": 0, "explainZh": "后面有两个地方，用 and 连着，所以用 between。" },
+    { "type": "choice", "prompt": "「在公园对面」怎么说？", "options": ["across from the park", "the park across", "across to the park"], "answer": 0, "explainZh": "across from 放在地点前面，from 不能换成 to。" },
+    { "type": "choice", "prompt": "I live ___ Green Street.", "options": ["on", "at", "between"], "answer": 0, "explainZh": "在某条街上用 on：on Green Street。" }
+  ]
+}

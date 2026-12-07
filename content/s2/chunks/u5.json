@@ -1,0 +1,21 @@
+[
+  { "id": "ch_did_you_do_anything_fun", "en": "Did you do anything fun?", "zh": "你做了什么好玩的事吗？", "say": null, "noteZh": "问别人周末、假期过得怎么样时常用。这里的 do 是「做」，did 帮忙提问，所以 do 用原形。", "audio": "chunks/did_you_do_anything_fun.mp3", "lessonId": "s2-u5-l1" },
+  { "id": "ch_did_you_have_a_good_time", "en": "Did you have a good time?", "zh": "你玩得开心吗？（问已经过去的事）", "say": null, "noteZh": "活动已经结束时问，用 Did you + 动词原形，have 不变成 had。正在玩的时候问 Are you having fun?", "audio": "chunks/did_you_have_a_good_time.mp3", "lessonId": "s2-u5-l1" },
+  { "id": "ch_yes_i_did", "en": "Yes, I did.", "zh": "是的。（回答 Did you…?）", "say": null, "noteZh": "Did you…? 的肯定回答。did 代替问句里的动作：Did you buy it? — Yes, I did. 不说 Yes, I bought. 也不说 Yes, I do.", "audio": "chunks/yes_i_did.mp3", "lessonId": "s2-u5-l1" },
+  { "id": "ch_no_i_didnt", "en": "No, I didn't.", "zh": "没有。（回答 Did you…?）", "say": null, "noteZh": "Did you…? 的否定回答。didn't = did not。后面可以补一句原因：No, I didn't. It was too expensive.", "audio": "chunks/no_i_didnt.mp3", "lessonId": "s2-u5-l1" },
+
+  { "id": "ch_oh_no", "en": "Oh no!", "zh": "哎呀，糟了！", "say": null, "noteZh": "发现东西丢了、出了小麻烦时脱口而出。no 要拖长一点，语调往下走。", "audio": "chunks/oh_no.mp3", "lessonId": "s2-u5-l2" },
+  { "id": "ch_i_cant_find_it", "en": "I can't find it.", "zh": "我找不到它。", "say": null, "noteZh": "look for 是「找」这个动作，find 是「找到」这个结果：I'm looking for my phone, but I can't find it.", "audio": "chunks/i_cant_find_it.mp3", "lessonId": "s2-u5-l2" },
+  { "id": "ch_i_left_it_at_home", "en": "I left it at home.", "zh": "我把它落在家里了。", "say": null, "noteZh": "left 是 leave 的过去式。leave + 东西 + 地方 = 把东西落在某处：I left my umbrella on the bus.", "audio": "chunks/i_left_it_at_home.mp3", "lessonId": "s2-u5-l2" },
+  { "id": "ch_did_you_check_your_bag", "en": "Did you check your bag?", "zh": "你包里看过了吗？", "say": null, "noteZh": "帮别人找东西时问。把 bag 换成别的地方也行：Did you check your pocket?", "audio": "chunks/did_you_check_your_bag.mp3", "lessonId": "s2-u5-l2" },
+
+  { "id": "ch_what_happened", "en": "What happened?", "zh": "发生什么事了？", "say": null, "noteZh": "What 在这里自己当主语，直接接过去式 happened，不加 did：不说 What did happen?", "audio": "chunks/what_happened.mp3", "lessonId": "s2-u5-l3" },
+  { "id": "ch_where_did_you_go", "en": "Where did you go?", "zh": "你去哪儿了？", "say": null, "noteZh": "wh- 词 + did + 主语 + 动词原形。有了 did，go 就不再变成 went：不说 Where did you went? 句末语调往下走。", "audio": "chunks/where_did_you_go.mp3", "lessonId": "s2-u5-l3" },
+  { "id": "ch_what_did_you_say", "en": "What did you say?", "zh": "你说了什么？／你刚才说什么？", "say": null, "noteZh": "两种用法。问对方说过的话，用降调：What did you say to him?（你跟他说了什么？）没听清、请对方再说一遍时，用升调，前面加 Sorry, 更客气：Sorry, what did you say?", "audio": "chunks/what_did_you_say.mp3", "lessonId": "s2-u5-l3" },
+  { "id": "ch_i_cant_believe_it", "en": "I can't believe it.", "zh": "真不敢相信。", "say": null, "noteZh": "听到很意外的事时说，好事坏事都可以用。重读 can't 和 believe。", "audio": "chunks/i_cant_believe_it.mp3", "lessonId": "s2-u5-l3" },
+
+  { "id": "ch_what_did_you_do_last_weekend", "en": "What did you do last weekend?", "zh": "你上周末做了什么？", "say": null, "noteZh": "last weekend 前面不加 in 或 on，一般放在句末。last night、last Sunday 也一样。", "audio": "chunks/what_did_you_do_last_weekend.mp3", "lessonId": "s2-u5-l4" },
+  { "id": "ch_not_much", "en": "Not much.", "zh": "没做什么；没什么特别的。", "say": null, "noteZh": "回答 What did you do? 或 What's up? 时说，意思是没什么特别的事。后面可以补一句：Not much. I just stayed home.", "audio": "chunks/not_much.mp3", "lessonId": "s2-u5-l4" },
+  { "id": "ch_thats_why", "en": "That's why.", "zh": "原来是这样；所以才这样。", "say": null, "noteZh": "听完原因后说，意思是「怪不得」。也可以接一句话说结果：I missed the bus. That's why I was late.", "audio": "chunks/thats_why.mp3", "lessonId": "s2-u5-l4" },
+  { "id": "ch_thats_too_bad", "en": "That's too bad.", "zh": "真可惜；太遗憾了。", "say": null, "noteZh": "听到别人遇到不顺的事时回应，表示同情：I was sick all weekend. — That's too bad.", "audio": "chunks/thats_too_bad.mp3", "lessonId": "s2-u5-l4" }
+]

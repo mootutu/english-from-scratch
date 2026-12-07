@@ -1,0 +1,362 @@
+{
+  "listening": [
+    {
+      "id": "s2l-01", "titleZh": "周一早上在公司", "tag": "past",
+      "lines": [
+        { "speaker": "Anna", "en": "Hi, Lee. How was your weekend?", "say": null },
+        { "speaker": "Lee", "en": "It was great, thanks. On Saturday I went to the zoo with my sister.", "say": null },
+        { "speaker": "Anna", "en": "The zoo! Did you see the pandas?", "say": null },
+        { "speaker": "Lee", "en": "Yes, we did. They were asleep at first, but later they woke up and played.", "say": null },
+        { "speaker": "Anna", "en": "How cute! What did you do on Sunday?", "say": null },
+        { "speaker": "Lee", "en": "Not much. It rained all day, so I stayed home and watched two movies.", "say": null }
+      ],
+      "questions": [
+        { "id": "s2l-01-q1", "type": "choice", "promptZh": "Lee 周六和谁去了动物园？", "options": ["his sister", "his mother", "Anna"], "answer": 0, "explainZh": "Lee 说：On Saturday I went to the zoo with my sister. 他是和妹妹（或姐姐）一起去的。" },
+        { "id": "s2l-01-q2", "type": "cloze", "sentence": "On Sunday, Lee watched ___ movies.", "answers": ["two", "2"], "explainZh": "Lee 说：I stayed home and watched two movies. 他周日在家看了两部电影。" },
+        { "id": "s2l-01-q3", "type": "choice", "promptZh": "周日的天气怎么样？", "options": ["下了一整天雨", "一整天都是晴天", "下雪了"], "answer": 0, "explainZh": "Lee 说：It rained all day. rained 是 rain 的过去式，意思是「下了一整天雨」，所以他待在家里。" }
+      ]
+    },
+    {
+      "id": "s2l-02", "titleZh": "这周在家上班", "tag": "tense",
+      "lines": [
+        { "speaker": "Nina", "en": "Hi, Lee. Are you at the office now?", "say": null },
+        { "speaker": "Lee", "en": "No, I'm not. I usually work in the office, but this week I'm working from home.", "say": null },
+        { "speaker": "Nina", "en": "Why? Are you sick?", "say": null },
+        { "speaker": "Lee", "en": "No. The office is really noisy at the moment. They're fixing the windows.", "say": null },
+        { "speaker": "Nina", "en": "I see. Do you usually ride your bike to work?", "say": null },
+        { "speaker": "Lee", "en": "No, I usually take the subway. It takes about twenty minutes.", "say": null }
+      ],
+      "questions": [
+        { "id": "s2l-02-q1", "type": "choice", "promptZh": "Lee 这周在哪里工作？", "options": ["在家", "在办公室", "在咖啡店"], "answer": 0, "explainZh": "Lee 说：I usually work in the office, but this week I'm working from home. 平时在办公室，这周在家。this week 后面用现在进行时，说的是这段时间的临时情况。" },
+        { "id": "s2l-02-q2", "type": "choice", "promptZh": "Lee 为什么这周不去办公室？", "options": ["办公室正在修窗户，很吵", "他生病了", "他在休假"], "answer": 0, "explainZh": "Nina 问他是不是病了，Lee 说 No，然后说：The office is really noisy at the moment. They're fixing the windows." },
+        { "id": "s2l-02-q3", "type": "cloze", "sentence": "Lee usually takes the ___ to work.", "answers": ["subway"], "explainZh": "Nina 问他是不是骑自行车，Lee 说：No, I usually take the subway. 他平时坐地铁上班，不骑自行车。" }
+      ]
+    },
+    {
+      "id": "s2l-03", "titleZh": "周六打电话", "tag": "tense",
+      "lines": [
+        { "speaker": "Ben", "en": "Hi, Mia. What are you doing?", "say": null },
+        { "speaker": "Mia", "en": "I'm making dumplings for my parents. Why?", "say": null },
+        { "speaker": "Ben", "en": "It's sunny today. Do you want to go for a walk in the park?", "say": null },
+        { "speaker": "Mia", "en": "Sorry, I can't today. My parents are coming for dinner.", "say": null },
+        { "speaker": "Ben", "en": "OK. Are you free on Monday afternoon?", "say": null },
+        { "speaker": "Mia", "en": "No. I work at night on weekdays, so I usually sleep in the afternoon. How about Sunday morning at ten?", "say": null },
+        { "speaker": "Ben", "en": "Sounds good. See you then.", "say": null }
+      ],
+      "questions": [
+        { "id": "s2l-03-q1", "type": "choice", "promptZh": "Ben 打电话的时候，Mia 正在做什么？", "options": ["包饺子", "睡觉", "在公园散步"], "answer": 0, "explainZh": "Ben 问 What are you doing?（你正在做什么？），Mia 说：I'm making dumplings for my parents. 她正在给父母包饺子。" },
+        { "id": "s2l-03-q2", "type": "cloze", "sentence": "On weekdays, Mia usually sleeps in the ___.", "answers": ["afternoon"], "explainZh": "Mia 说：I work at night on weekdays, so I usually sleep in the afternoon. 她工作日上夜班，所以平时下午睡觉。" },
+        { "id": "s2l-03-q3", "type": "cloze", "sentence": "Ben and Mia want to meet on Sunday at ___.", "answers": ["ten", "10"], "explainZh": "Mia 说：How about Sunday morning at ten? Ben 说 Sounds good. 他们约在周日上午十点。" }
+      ]
+    },
+    {
+      "id": "s2l-04", "titleZh": "和西雅图视频", "tag": "tense",
+      "lines": [
+        { "speaker": "Tao", "en": "Hi, Mei! Can you see me?", "say": null },
+        { "speaker": "Mei", "en": "Yes, I can. Where are you? Are you at the park?", "say": null },
+        { "speaker": "Tao", "en": "No, we're at the beach today. Look, Lily is swimming with Jenny.", "say": null },
+        { "speaker": "Mei", "en": "That's great! Is it warm in Seattle?", "say": null },
+        { "speaker": "Tao", "en": "Today it's sunny and warm, but it usually rains a lot here.", "say": null },
+        { "speaker": "Mei", "en": "It's raining in Chengdu right now. It rained all last week, too.", "say": null }
+      ],
+      "questions": [
+        { "id": "s2l-04-q1", "type": "choice", "promptZh": "Lily 现在在做什么？", "options": ["和 Jenny 一起游泳", "在公园放风筝", "在家睡觉"], "answer": 0, "explainZh": "Tao 说：Lily is swimming with Jenny. is swimming 是现在进行时，说的是此刻正在做的事。" },
+        { "id": "s2l-04-q2", "type": "cloze", "sentence": "In Seattle, it usually ___ a lot.", "answers": ["rains"], "explainZh": "Tao 说：it usually rains a lot here. 说平时的情况用一般现在时，主语是 it，所以 rain 要加 s。" },
+        { "id": "s2l-04-q3", "type": "choice", "promptZh": "成都现在的天气怎么样？", "options": ["正在下雨", "晴天，很暖和", "正在下雪"], "answer": 0, "explainZh": "Mei 说：It's raining in Chengdu right now. 成都此刻在下雨，上周也一直下雨（It rained all last week）。晴天暖和说的是西雅图今天的天气。" }
+      ]
+    },
+    {
+      "id": "s2l-05", "titleZh": "糟糕的早上", "tag": "past",
+      "lines": [
+        { "speaker": "Jun", "en": "You look tired, Mei. What happened?", "say": null },
+        { "speaker": "Mei", "en": "I had a terrible morning. I overslept, and I missed the bus.", "say": null },
+        { "speaker": "Jun", "en": "Oh no! So how did you get here?", "say": null },
+        { "speaker": "Mei", "en": "I took a taxi, but the traffic was really bad. I arrived at 9:40.", "say": "I took a taxi, but the traffic was really bad. I arrived at nine forty." },
+        { "speaker": "Jun", "en": "And the meeting started at 9:30.", "say": "And the meeting started at nine thirty." },
+        { "speaker": "Mei", "en": "I know. The boss wasn't happy.", "say": null }
+      ],
+      "questions": [
+        { "id": "s2l-05-q1", "type": "choice", "promptZh": "Mei 今天早上怎么来公司的？", "options": ["坐出租车", "坐公交车", "坐地铁"], "answer": 0, "explainZh": "Mei 说：I missed the bus. 她没赶上公交车，然后 I took a taxi，坐出租车来的。took 是 take 的过去式。" },
+        { "id": "s2l-05-q2", "type": "cloze", "sentence": "Mei arrived at nine ___.", "answers": ["forty", "40"], "explainZh": "Mei 说：I arrived at nine forty（9:40）。会议是 nine thirty（9:30）开始的，她晚到了十分钟。" },
+        { "id": "s2l-05-q3", "type": "choice", "promptZh": "老板怎么样？", "options": ["不高兴", "很高兴", "不在公司"], "answer": 0, "explainZh": "Mei 说：The boss wasn't happy. wasn't 就是 was not，老板不高兴。" }
+      ]
+    },
+    {
+      "id": "s2l-06", "titleZh": "昨天你在哪儿", "tag": "past",
+      "lines": [
+        { "speaker": "Anna", "en": "Ben, where were you yesterday? I called you twice.", "say": null },
+        { "speaker": "Ben", "en": "Sorry, Anna. I was at the hospital all day. We were really busy.", "say": null },
+        { "speaker": "Anna", "en": "Did you have lunch?", "say": null },
+        { "speaker": "Ben", "en": "No, I didn't. I only had a cup of coffee at four.", "say": null },
+        { "speaker": "Anna", "en": "That's terrible. When did you get home?", "say": null },
+        { "speaker": "Ben", "en": "I got home at midnight. I was so tired, so I went to bed.", "say": null }
+      ],
+      "questions": [
+        { "id": "s2l-06-q1", "type": "choice", "promptZh": "Ben 昨天一整天在哪里？", "options": ["在医院", "在家里", "在公园"], "answer": 0, "explainZh": "Ben 说：I was at the hospital all day. 他昨天一整天都在医院，非常忙。" },
+        { "id": "s2l-06-q2", "type": "cloze", "sentence": "Anna called Ben ___ yesterday.", "answers": ["twice"], "explainZh": "Anna 说：I called you twice. twice 是「两次」。" },
+        { "id": "s2l-06-q3", "type": "choice", "promptZh": "Ben 昨天几点到家？", "options": ["半夜十二点", "下午四点", "晚上九点"], "answer": 0, "explainZh": "Ben 说：I got home at midnight. midnight 是半夜十二点。four（四点）是他喝咖啡的时间。" }
+      ]
+    },
+    {
+      "id": "s2l-07", "titleZh": "出发去爬山", "tag": "did",
+      "lines": [
+        { "speaker": "Jun", "en": "Sam, did you buy the train tickets?", "say": null },
+        { "speaker": "Sam", "en": "Yes, I did. I bought them online last night.", "say": null },
+        { "speaker": "Jun", "en": "Great. Did you bring your phone charger?", "say": null },
+        { "speaker": "Sam", "en": "Oh no, I didn't. I left it at home.", "say": null },
+        { "speaker": "Jun", "en": "Don't worry. I have one in my backpack.", "say": null },
+        { "speaker": "Sam", "en": "Thanks. What time does the train leave?", "say": null },
+        { "speaker": "Jun", "en": "At 7:15. Let's hurry!", "say": "At seven fifteen. Let's hurry!" }
+      ],
+      "questions": [
+        { "id": "s2l-07-q1", "type": "choice", "promptZh": "Sam 什么时候买的火车票？", "options": ["昨天晚上", "今天早上", "上个星期"], "answer": 0, "explainZh": "Sam 说：I bought them online last night. 他昨晚在网上买的。bought 是 buy 的过去式。" },
+        { "id": "s2l-07-q2", "type": "choice", "promptZh": "Sam 的充电器在哪里？", "options": ["在他家里", "在他的背包里", "在火车上"], "answer": 0, "explainZh": "Jun 问 Did you bring your phone charger? Sam 说 No, I didn't. I left it at home. 他的充电器忘在家里了。背包里的是 Jun 的充电器。" },
+        { "id": "s2l-07-q3", "type": "cloze", "sentence": "The train leaves at seven ___.", "answers": ["fifteen", "15"], "explainZh": "Jun 说：At seven fifteen（7:15）。火车七点十五分开。" }
+      ]
+    },
+    {
+      "id": "s2l-08", "titleZh": "钱包不见了", "tag": "did",
+      "lines": [
+        { "speaker": "Anna", "en": "What's wrong, Lee? You look worried.", "say": null },
+        { "speaker": "Lee", "en": "I can't find my wallet. I had it this morning.", "say": null },
+        { "speaker": "Anna", "en": "Did you check your pocket?", "say": null },
+        { "speaker": "Lee", "en": "Yes, I did. It isn't there, and it isn't in my bag.", "say": null },
+        { "speaker": "Anna", "en": "Where did you have lunch?", "say": null },
+        { "speaker": "Lee", "en": "At the little restaurant across the street.", "say": null },
+        { "speaker": "Anna", "en": "I think you left it there. Let's go back and ask.", "say": null }
+      ],
+      "questions": [
+        { "id": "s2l-08-q1", "type": "choice", "promptZh": "Lee 找不到什么？", "options": ["钱包", "手机", "钥匙"], "answer": 0, "explainZh": "Lee 说：I can't find my wallet. wallet 是钱包。" },
+        { "id": "s2l-08-q2", "type": "cloze", "sentence": "Anna asked Lee, \"Did you check your ___?\"", "answers": ["pocket"], "explainZh": "Anna 问：Did you check your pocket? Lee 说 Yes, I did. 口袋他看过了，包里（in my bag）也没有。" },
+        { "id": "s2l-08-q3", "type": "choice", "promptZh": "Lee 午饭在哪里吃的？", "options": ["街对面的小饭馆", "公司里", "他家里"], "answer": 0, "explainZh": "Anna 问 Where did you have lunch? Lee 说：At the little restaurant across the street. across the street 是「在街对面」。" }
+      ]
+    },
+    {
+      "id": "s2l-09", "titleZh": "上周末打球", "tag": "did",
+      "lines": [
+        { "speaker": "Nina", "en": "Hi, Lee. Did you do anything fun last weekend?", "say": null },
+        { "speaker": "Lee", "en": "Not really. I didn't go out on Saturday. I stayed home and did my English homework.", "say": null },
+        { "speaker": "Nina", "en": "What about Sunday?", "say": null },
+        { "speaker": "Lee", "en": "On Sunday I met Ben, and we played basketball in the park.", "say": null },
+        { "speaker": "Nina", "en": "Sounds fun. Did you play well?", "say": null },
+        { "speaker": "Lee", "en": "No, I didn't. Ben plays every week, but I hardly ever play.", "say": null }
+      ],
+      "questions": [
+        { "id": "s2l-09-q1", "type": "choice", "promptZh": "Lee 上周六做了什么？", "options": ["在家做英语作业", "和 Ben 打篮球", "去公园散步"], "answer": 0, "explainZh": "Lee 说：I didn't go out on Saturday. I stayed home and did my English homework. 打篮球是周日的事。" },
+        { "id": "s2l-09-q2", "type": "cloze", "sentence": "On Sunday, Lee played ___ with Ben.", "answers": ["basketball"], "explainZh": "Lee 说：On Sunday I met Ben, and we played basketball in the park." },
+        { "id": "s2l-09-q3", "type": "choice", "promptZh": "Lee 平时多久打一次篮球？", "options": ["几乎不打", "每周都打", "每天都打"], "answer": 0, "explainZh": "Lee 说：Ben plays every week, but I hardly ever play. 每周都打的是 Ben；hardly ever 是「几乎从不」，说的是 Lee 平时的习惯。" }
+      ]
+    },
+    {
+      "id": "s2l-10", "titleZh": "在 Sam 的店里点餐", "tag": "polite",
+      "lines": [
+        { "speaker": "Sam", "en": "Hi, Ben. Are you ready to order?", "say": null },
+        { "speaker": "Ben", "en": "Yes. I'd like the beef noodles, please. Are they spicy?", "say": null },
+        { "speaker": "Sam", "en": "Just a little. Would you like a drink?", "say": null },
+        { "speaker": "Ben", "en": "Could I have a glass of apple juice?", "say": null },
+        { "speaker": "Sam", "en": "Sorry, we're out of apple juice. We have tea or water.", "say": null },
+        { "speaker": "Ben", "en": "Then I'd like a cup of tea, please.", "say": null }
+      ],
+      "questions": [
+        { "id": "s2l-10-q1", "type": "choice", "promptZh": "Ben 点了什么吃的？", "options": ["牛肉面", "饺子", "火锅"], "answer": 0, "explainZh": "Ben 说：I'd like the beef noodles, please. I'd like … 是点餐时礼貌的说法。" },
+        { "id": "s2l-10-q2", "type": "choice", "promptZh": "牛肉面辣不辣？", "options": ["有一点辣", "很辣", "一点也不辣"], "answer": 0, "explainZh": "Ben 问 Are they spicy? Sam 说：Just a little.（只有一点。）" },
+        { "id": "s2l-10-q3", "type": "cloze", "sentence": "There is no apple juice, so Ben has a cup of ___.", "answers": ["tea"], "explainZh": "Sam 说 we're out of apple juice（苹果汁卖完了），Ben 就说：Then I'd like a cup of tea, please." }
+      ]
+    },
+    {
+      "id": "s2l-11", "titleZh": "电话里问路", "tag": "polite",
+      "lines": [
+        { "speaker": "Ben", "en": "Hi, Nina. I think I'm lost. Could you tell me the way to the museum?", "say": null },
+        { "speaker": "Nina", "en": "Sure. Where are you now?", "say": null },
+        { "speaker": "Ben", "en": "I'm in front of a post office.", "say": null },
+        { "speaker": "Nina", "en": "OK. Go along that street and turn right at the second traffic light.", "say": null },
+        { "speaker": "Ben", "en": "Sorry, could you say that again?", "say": null },
+        { "speaker": "Nina", "en": "Turn right at the second traffic light. The museum is across from a big hotel.", "say": null }
+      ],
+      "questions": [
+        { "id": "s2l-11-q1", "type": "choice", "promptZh": "Ben 现在在哪里？", "options": ["在邮局前面", "在博物馆对面", "在酒店旁边"], "answer": 0, "explainZh": "Ben 说：I'm in front of a post office. in front of 是「在……前面」。" },
+        { "id": "s2l-11-q2", "type": "cloze", "sentence": "Turn right at the ___ traffic light.", "answers": ["second", "2nd"], "explainZh": "Nina 说了两次：turn right at the second traffic light. 在第二个红绿灯右转。" },
+        { "id": "s2l-11-q3", "type": "choice", "promptZh": "博物馆在哪里？", "options": ["在一家大酒店对面", "在邮局旁边", "在第一个红绿灯那里"], "answer": 0, "explainZh": "Nina 说：The museum is across from a big hotel. across from 是「在……对面」。" }
+      ]
+    },
+    {
+      "id": "s2l-12", "titleZh": "早上买咖啡", "tag": "polite",
+      "lines": [
+        { "speaker": "Sam", "en": "Good morning, Mia. What can I get you?", "say": null },
+        { "speaker": "Mia", "en": "I'd like a large coffee with milk, please. No sugar.", "say": null },
+        { "speaker": "Sam", "en": "Would you like something to eat?", "say": null },
+        { "speaker": "Mia", "en": "Yes. Could I have two cookies, please?", "say": null },
+        { "speaker": "Sam", "en": "Sure. For here or to go?", "say": null },
+        { "speaker": "Mia", "en": "To go, please. Can I pay with my phone?", "say": null },
+        { "speaker": "Sam", "en": "Yes, you can. That's $6.", "say": "Yes, you can. That's six dollars." }
+      ],
+      "questions": [
+        { "id": "s2l-12-q1", "type": "choice", "promptZh": "Mia 要了什么样的咖啡？", "options": ["大杯，加牛奶，不加糖", "中杯，加糖", "大杯，不加牛奶"], "answer": 0, "explainZh": "Mia 说：I'd like a large coffee with milk, please. No sugar. 大杯、加牛奶、不要糖。" },
+        { "id": "s2l-12-q2", "type": "cloze", "sentence": "Mia wants ___ cookies.", "answers": ["two", "2"], "explainZh": "Mia 说：Could I have two cookies, please? Could I have … 是礼貌地要东西。" },
+        { "id": "s2l-12-q3", "type": "choice", "promptZh": "Mia 一共要付多少钱，怎么付？", "options": ["6 美元，用手机付", "6 美元，付现金", "16 美元，用手机付"], "answer": 0, "explainZh": "Mia 问 Can I pay with my phone? Sam 说 Yes, you can. That's six dollars. 一共六美元，用手机付。" }
+      ]
+    },
+    {
+      "id": "s2l-13", "titleZh": "累了一个周末", "tag": "connector",
+      "lines": [
+        { "speaker": "Anna", "en": "How was your weekend, Mia?", "say": null },
+        { "speaker": "Mia", "en": "Not bad, but I was really tired because I worked on Saturday night.", "say": null },
+        { "speaker": "Anna", "en": "So did you sleep all day on Sunday?", "say": null },
+        { "speaker": "Mia", "en": "No. I slept until twelve, and then I went shopping with my sister.", "say": null },
+        { "speaker": "Anna", "en": "Did you buy anything?", "say": null },
+        { "speaker": "Mia", "en": "Yes. I bought a warm coat because it's cold now. It was expensive, so I didn't buy a scarf.", "say": null }
+      ],
+      "questions": [
+        { "id": "s2l-13-q1", "type": "choice", "promptZh": "Mia 为什么很累？", "options": ["她周六晚上上班了", "她周六去爬山了", "她周日去购物了"], "answer": 0, "explainZh": "Mia 说：I was really tired because I worked on Saturday night. because 后面是原因。" },
+        { "id": "s2l-13-q2", "type": "cloze", "sentence": "On Sunday, Mia slept until ___.", "answers": ["twelve", "12"], "explainZh": "Mia 说：I slept until twelve. 她周日睡到十二点，然后和姐姐（或妹妹）去购物。" },
+        { "id": "s2l-13-q3", "type": "choice", "promptZh": "Mia 为什么没买围巾？", "options": ["大衣很贵", "围巾太大了", "商店关门了"], "answer": 0, "explainZh": "Mia 说：It was expensive, so I didn't buy a scarf. 大衣很贵，所以没买围巾。so 后面是结果。" }
+      ]
+    },
+    {
+      "id": "s2l-14", "titleZh": "番茄炒蛋怎么做", "tag": "connector",
+      "lines": [
+        { "speaker": "Sam", "en": "Mei, how do you make tomato and egg?", "say": null },
+        { "speaker": "Mei", "en": "It's easy. First, cut three tomatoes. Then fry two eggs in a little oil.", "say": null },
+        { "speaker": "Sam", "en": "OK. And then what?", "say": null },
+        { "speaker": "Mei", "en": "After that, add the tomatoes and some salt. I also add a little sugar.", "say": null },
+        { "speaker": "Sam", "en": "Sugar? Really?", "say": null },
+        { "speaker": "Mei", "en": "Yes, it makes the tomatoes sweet. Finally, put it in a bowl. Enjoy your meal!", "say": null }
+      ],
+      "questions": [
+        { "id": "s2l-14-q1", "type": "cloze", "sentence": "First, cut ___ tomatoes.", "answers": ["three", "3"], "explainZh": "Mei 说：First, cut three tomatoes. 三个西红柿；two（两个）说的是鸡蛋。" },
+        { "id": "s2l-14-q2", "type": "choice", "promptZh": "切好西红柿以后，下一步做什么？", "options": ["用一点油炒鸡蛋", "加盐和糖", "把菜盛到碗里"], "answer": 0, "explainZh": "Mei 说：Then fry two eggs in a little oil. 顺序是 first（先切西红柿）→ then（炒鸡蛋）→ after that（加西红柿和盐）→ finally（盛到碗里）。" },
+        { "id": "s2l-14-q3", "type": "choice", "promptZh": "Mei 为什么加一点糖？", "options": ["让西红柿变甜", "让鸡蛋更香", "Sam 喜欢吃糖"], "answer": 0, "explainZh": "Mei 说：it makes the tomatoes sweet. 加糖是为了让西红柿变甜。" }
+      ]
+    },
+    {
+      "id": "s2l-15", "titleZh": "下雨的星期六", "tag": "connector",
+      "lines": [
+        { "speaker": "Jun", "en": "Mei, did you go hiking on Saturday?", "say": null },
+        { "speaker": "Mei", "en": "No. It rained all morning, so I stayed home.", "say": null },
+        { "speaker": "Jun", "en": "That's too bad. What did you do?", "say": null },
+        { "speaker": "Mei", "en": "First, I cleaned my apartment. Then Sam came over, and we made hot pot. After that, we played cards.", "say": null },
+        { "speaker": "Jun", "en": "Sounds fun!", "say": null },
+        { "speaker": "Mei", "en": "It was. Finally, the rain stopped at six, so we went for a walk.", "say": null }
+      ],
+      "questions": [
+        { "id": "s2l-15-q1", "type": "choice", "promptZh": "Mei 为什么没去爬山？", "options": ["上午一直在下雨", "Mei 生病了", "Sam 要上班"], "answer": 0, "explainZh": "Mei 说：It rained all morning, so I stayed home. 因为下雨，所以她待在家里。" },
+        { "id": "s2l-15-q2", "type": "choice", "promptZh": "Mei 先做了什么？", "options": ["打扫公寓", "做火锅", "打牌"], "answer": 0, "explainZh": "Mei 说：First, I cleaned my apartment. first 后面是第一件事，然后才是 then 做火锅、after that 打牌。" },
+        { "id": "s2l-15-q3", "type": "cloze", "sentence": "The rain stopped at ___, and they went for a walk.", "answers": ["six", "6"], "explainZh": "Mei 说：Finally, the rain stopped at six, so we went for a walk. 雨六点停了，他们就出去散步了。" }
+      ]
+    },
+    {
+      "id": "s2l-16", "titleZh": "Anna 的新家", "tag": "prep",
+      "lines": [
+        { "speaker": "Nina", "en": "Where do you live now, Anna?", "say": null },
+        { "speaker": "Anna", "en": "I live downtown now. My building is between a bank and a convenience store.", "say": null },
+        { "speaker": "Nina", "en": "Is there a subway station near your home?", "say": null },
+        { "speaker": "Anna", "en": "Yes, it's across the street, so I get to work in fifteen minutes.", "say": null },
+        { "speaker": "Nina", "en": "Lucky you! I take the bus, and it takes about an hour.", "say": null },
+        { "speaker": "Anna", "en": "That's a long time. Do you read on the bus?", "say": null },
+        { "speaker": "Nina", "en": "No, I usually listen to music.", "say": null }
+      ],
+      "questions": [
+        { "id": "s2l-16-q1", "type": "choice", "promptZh": "Anna 住的楼在哪里？", "options": ["在一家银行和一家便利店中间", "在银行对面", "在地铁站旁边"], "answer": 0, "explainZh": "Anna 说：My building is between a bank and a convenience store. between … and … 是「在……和……中间」。地铁站在街对面（across the street）。" },
+        { "id": "s2l-16-q2", "type": "cloze", "sentence": "Anna gets to work in ___ minutes.", "answers": ["fifteen", "15"], "explainZh": "Anna 说：I get to work in fifteen minutes. 注意 fifteen（15）的重音在后面，fifty（50）的重音在前面。" },
+        { "id": "s2l-16-q3", "type": "choice", "promptZh": "Nina 怎么上班？", "options": ["坐公交车", "坐地铁", "骑自行车"], "answer": 0, "explainZh": "Nina 说：I take the bus, and it takes about an hour. 她坐公交车，大约要一个小时。" }
+      ]
+    },
+    {
+      "id": "s2l-17", "titleZh": "约个时间喝茶", "tag": "prep",
+      "lines": [
+        { "speaker": "Ben", "en": "Lee, are you free on Saturday afternoon?", "say": null },
+        { "speaker": "Lee", "en": "Sorry, I'm not. I have an English lesson at two.", "say": null },
+        { "speaker": "Ben", "en": "How about Sunday morning?", "say": null },
+        { "speaker": "Lee", "en": "I usually sleep in on Sunday morning. Can we meet in the evening?", "say": null },
+        { "speaker": "Ben", "en": "Sure. Let's meet at the teahouse next to the park at seven.", "say": null },
+        { "speaker": "Lee", "en": "Great. See you on Sunday!", "say": null }
+      ],
+      "questions": [
+        { "id": "s2l-17-q1", "type": "cloze", "sentence": "On Saturday, Lee has an English lesson at ___.", "answers": ["two", "2"], "explainZh": "Lee 说：I have an English lesson at two. 他周六下午两点有英语课，所以没空。" },
+        { "id": "s2l-17-q2", "type": "choice", "promptZh": "他们最后约在什么时候见面？", "options": ["周日晚上", "周日上午", "周六下午"], "answer": 0, "explainZh": "Lee 说 Can we meet in the evening? Ben 说 Sure … at seven. See you on Sunday! 他们约在周日晚上七点。周日上午 Lee 要睡懒觉。" },
+        { "id": "s2l-17-q3", "type": "choice", "promptZh": "他们在哪里见面？", "options": ["公园旁边的茶馆", "公园里面", "Lee 的家"], "answer": 0, "explainZh": "Ben 说：Let's meet at the teahouse next to the park. next to 是「在……旁边」。" }
+      ]
+    },
+    {
+      "id": "s2l-18", "titleZh": "坐地铁去动物园", "tag": "prep",
+      "lines": [
+        { "speaker": "Sam", "en": "Jun, how do I get to the zoo by subway?", "say": null },
+        { "speaker": "Jun", "en": "Take Line 3 and get off at Zoo Station.", "say": "Take Line Three and get off at Zoo Station." },
+        { "speaker": "Sam", "en": "Do I need to change lines?", "say": null },
+        { "speaker": "Jun", "en": "No, you don't. The zoo is across from the exit.", "say": null },
+        { "speaker": "Sam", "en": "Great. How long does it take?", "say": null },
+        { "speaker": "Jun", "en": "About thirty minutes. Go early in the morning, because it's very crowded on weekends.", "say": null }
+      ],
+      "questions": [
+        { "id": "s2l-18-q1", "type": "cloze", "sentence": "Sam needs to take Line ___.", "answers": ["three", "3"], "explainZh": "Jun 说：Take Line 3 and get off at Zoo Station. 坐 3 号线，在动物园站下车，不用换乘。" },
+        { "id": "s2l-18-q2", "type": "choice", "promptZh": "动物园在哪里？", "options": ["在出口对面", "在出口旁边", "在车站里面"], "answer": 0, "explainZh": "Jun 说：The zoo is across from the exit. across from 是「在……对面」。" },
+        { "id": "s2l-18-q3", "type": "choice", "promptZh": "Jun 为什么让 Sam 早上早点去？", "options": ["周末人很多", "下午动物园关门", "地铁票很贵"], "answer": 0, "explainZh": "Jun 说：Go early in the morning, because it's very crowded on weekends. crowded 是「很挤，人很多」。" }
+      ]
+    },
+    {
+      "id": "s2l-19", "titleZh": "你喜欢做什么", "tag": "personal",
+      "lines": [
+        { "speaker": "Nina", "en": "Ben, what do you like doing in your free time?", "say": null },
+        { "speaker": "Ben", "en": "I love swimming. I go to the swimming pool twice a week.", "say": null },
+        { "speaker": "Nina", "en": "Really? I hate swimming. The water is always cold!", "say": null },
+        { "speaker": "Ben", "en": "What do you like doing?", "say": null },
+        { "speaker": "Nina", "en": "I enjoy playing tennis. I also do yoga on Sunday mornings.", "say": null },
+        { "speaker": "Ben", "en": "I'm not good at tennis, but I want to try. Can I join you next time?", "say": null }
+      ],
+      "questions": [
+        { "id": "s2l-19-q1", "type": "cloze", "sentence": "Ben goes to the swimming pool ___ a week.", "answers": ["twice"], "explainZh": "Ben 说：I go to the swimming pool twice a week. twice a week 是「一周两次」。" },
+        { "id": "s2l-19-q2", "type": "choice", "promptZh": "Nina 为什么不喜欢游泳？", "options": ["水总是很冷", "她不会游泳", "游泳池太远"], "answer": 0, "explainZh": "Nina 说：I hate swimming. The water is always cold! hate 是「很讨厌」。" },
+        { "id": "s2l-19-q3", "type": "choice", "promptZh": "Nina 周日早上做什么？", "options": ["做瑜伽", "打网球", "游泳"], "answer": 0, "explainZh": "Nina 说：I also do yoga on Sunday mornings. 她喜欢打网球，但周日早上做的是瑜伽。" }
+      ]
+    },
+    {
+      "id": "s2l-20", "titleZh": "第一次用英语开会", "tag": "personal",
+      "lines": [
+        { "speaker": "Anna", "en": "You look happy today, Lee.", "say": null },
+        { "speaker": "Lee", "en": "I am! This morning I spoke English in a meeting. It was my first time.", "say": null },
+        { "speaker": "Anna", "en": "Were you nervous?", "say": null },
+        { "speaker": "Lee", "en": "Yes, very. Before the meeting, I felt sick. But everyone listened, and my boss smiled.", "say": null },
+        { "speaker": "Anna", "en": "Good for you! How are you feeling now?", "say": null },
+        { "speaker": "Lee", "en": "I feel great. I want to practice more.", "say": null }
+      ],
+      "questions": [
+        { "id": "s2l-20-q1", "type": "choice", "promptZh": "开会以前 Lee 感觉怎么样？", "options": ["很紧张，有点不舒服", "很开心", "很无聊"], "answer": 0, "explainZh": "Anna 问 Were you nervous? Lee 说：Yes, very. Before the meeting, I felt sick. felt 是 feel 的过去式。" },
+        { "id": "s2l-20-q2", "type": "cloze", "sentence": "This morning, Lee spoke English in a ___.", "answers": ["meeting"], "explainZh": "Lee 说：This morning I spoke English in a meeting. spoke 是 speak 的过去式。" },
+        { "id": "s2l-20-q3", "type": "choice", "promptZh": "Lee 现在感觉怎么样？", "options": ["很好", "很累", "很担心"], "answer": 0, "explainZh": "Lee 说：I feel great. 说现在的感受用 feel，说开会以前的感受用过去式 felt。" }
+      ]
+    },
+    {
+      "id": "s2l-21", "titleZh": "给妈妈挑礼物", "tag": "personal",
+      "lines": [
+        { "speaker": "Sam", "en": "What are you looking for, Mei?", "say": null },
+        { "speaker": "Mei", "en": "A birthday gift for my mom. She loves warm clothes.", "say": null },
+        { "speaker": "Sam", "en": "How about this scarf? It's on sale.", "say": null },
+        { "speaker": "Mei", "en": "It's beautiful. How much is it?", "say": null },
+        { "speaker": "Sam", "en": "It was $50, but now it's only $30.", "say": "It was fifty dollars, but now it's only thirty dollars." },
+        { "speaker": "Mei", "en": "That's not bad. OK, I'll buy it for her.", "say": null },
+        { "speaker": "Sam", "en": "Nice. I think she'll love it.", "say": null }
+      ],
+      "questions": [
+        { "id": "s2l-21-q1", "type": "choice", "promptZh": "Mei 在给谁买礼物？", "options": ["她妈妈", "Sam", "她弟弟"], "answer": 0, "explainZh": "Mei 说：A birthday gift for my mom. 后面 I'll buy it for her 里的 her 也是指她妈妈。" },
+        { "id": "s2l-21-q2", "type": "cloze", "sentence": "Now the scarf is ___ dollars.", "answers": ["thirty", "30"], "explainZh": "Sam 说：It was fifty dollars, but now it's only thirty dollars. 原来 50 美元，现在打折只要 30 美元。" },
+        { "id": "s2l-21-q3", "type": "choice", "promptZh": "Mei 的妈妈喜欢什么？", "options": ["暖和的衣服", "漂亮的包", "好吃的东西"], "answer": 0, "explainZh": "Mei 说：She loves warm clothes. 所以她给妈妈挑了一条围巾。" }
+      ]
+    },
+    {
+      "id": "s2l-22", "titleZh": "西安回来了", "tag": "tense",
+      "lines": [
+        { "speaker": "Nina", "en": "Welcome back, Lee! How was your trip to Xi'an?", "say": null },
+        { "speaker": "Lee", "en": "It was great. I usually stay home on vacation, but this time I traveled with my parents.", "say": null },
+        { "speaker": "Nina", "en": "Where did you stay?", "say": null },
+        { "speaker": "Lee", "en": "At a hotel near the old city wall.", "say": null },
+        { "speaker": "Nina", "en": "What was the weather like?", "say": null },
+        { "speaker": "Lee", "en": "It was sunny and warm. We walked a lot and ate noodles every day.", "say": null }
+      ],
+      "questions": [
+        { "id": "s2l-22-q1", "type": "choice", "promptZh": "Lee 平时放假一般做什么？", "options": ["待在家里", "和父母去旅行", "去西安"], "answer": 0, "explainZh": "Lee 说：I usually stay home on vacation, but this time I traveled with my parents. usually + 一般现在时说平时的习惯；traveled 是这一次发生的事。" },
+        { "id": "s2l-22-q2", "type": "cloze", "sentence": "This time, Lee traveled with his ___.", "answers": ["parents"], "explainZh": "Lee 说：this time I traveled with my parents. 这次他和父母一起去了西安。" },
+        { "id": "s2l-22-q3", "type": "choice", "promptZh": "西安那几天天气怎么样？", "options": ["晴朗暖和", "一直下雨", "很冷"], "answer": 0, "explainZh": "Nina 问 What was the weather like? Lee 说：It was sunny and warm." }
+      ]
+    }
+  ]
+}

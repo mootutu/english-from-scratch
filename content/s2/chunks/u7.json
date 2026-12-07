@@ -1,0 +1,20 @@
+[
+  { "id": "ch_whats_the_weather_like", "en": "What's the weather like?", "zh": "天气怎么样？", "say": null, "noteZh": "问天气的固定说法。这里的 like 不是「喜欢」，是「像……」。回答用 It's + 形容词：It's sunny. 问昨天就说 What was the weather like?", "audio": "chunks/whats_the_weather_like.mp3", "lessonId": "s2-u7-l1" },
+  { "id": "ch_its_raining", "en": "It's raining.", "zh": "下雨了。", "say": null, "noteZh": "下雨、下雪要用 it 作主语：It's raining. It's snowing. 中文「下雨了」没有主语，英语不能省掉 it。", "audio": "chunks/its_raining.mp3", "lessonId": "s2-u7-l1" },
+  { "id": "ch_whats_your_favorite_season", "en": "What's your favorite season?", "zh": "你最喜欢哪个季节？", "say": null, "noteZh": "season 是「季节」。回答：I like fall. 或 Fall is my favorite. 英式拼写是 favourite。", "audio": "chunks/whats_your_favorite_season.mp3", "lessonId": "s2-u7-l1" },
+
+  { "id": "ch_how_was_your_trip", "en": "How was your trip?", "zh": "这次出去玩得怎么样？", "say": null, "noteZh": "别人旅行或出差回来时问。回答 It was great. 或 It was OK, but it rained every day. 和 How was your weekend? 是同一个句型。", "audio": "chunks/how_was_your_trip.mp3", "lessonId": "s2-u7-l2" },
+  { "id": "ch_have_a_good_trip", "en": "Have a good trip.", "zh": "一路顺风；旅途愉快。", "say": null, "noteZh": "别人出发前说。对方一般回答 Thanks!", "audio": "chunks/have_a_good_trip.mp3", "lessonId": "s2-u7-l2" },
+  { "id": "ch_it_was_my_first_time", "en": "It was my first time.", "zh": "那是我第一次（去、做）。", "say": null, "noteZh": "first 是「第一」。后面可以接地方：It was my first time in Xi'an. 也可以接 -ing：It was my first time flying.", "audio": "chunks/it_was_my_first_time.mp3", "lessonId": "s2-u7-l2" },
+  { "id": "ch_where_did_you_stay", "en": "Where did you stay?", "zh": "你住在哪儿？（旅行时）", "say": null, "noteZh": "问旅行时住哪里用 stay，不用 live。回答：We stayed at a hotel. 或 I stayed with my relatives.", "audio": "chunks/where_did_you_stay.mp3", "lessonId": "s2-u7-l2" },
+
+  { "id": "ch_take_off_your_shoes", "en": "Take off your shoes.", "zh": "请换鞋；把鞋脱了吧。", "say": null, "noteZh": "去别人家里，主人可能会这样说。也可以说 Take your shoes off. 换成代词就只能放中间：Take them off.", "audio": "chunks/take_off_your_shoes.mp3", "lessonId": "s2-u7-l3" },
+  { "id": "ch_put_it_on", "en": "Put it on.", "zh": "穿上吧；戴上吧。", "say": null, "noteZh": "it、them 这样的代词要放在 put 和 on 中间：Put it on. 不说 Put on it。", "audio": "chunks/put_it_on.mp3", "lessonId": "s2-u7-l3" },
+  { "id": "ch_can_you_pick_me_up", "en": "Can you pick me up?", "zh": "你能来接我吗？", "say": null, "noteZh": "pick up + 人：开车或去车站、机场接人。代词放中间：pick me up，不说 pick up me。", "audio": "chunks/can_you_pick_me_up.mp3", "lessonId": "s2-u7-l3" },
+  { "id": "ch_bless_you", "en": "Bless you.", "zh": "（对打喷嚏的人说）保重。", "say": null, "noteZh": "别人打喷嚏时随口说的一句，像中文的「长命百岁」。对方会回答 Thank you.", "audio": "chunks/bless_you.mp3", "lessonId": "s2-u7-l3" },
+
+  { "id": "ch_guess_what", "en": "Guess what?", "zh": "你猜怎么着？", "say": null, "noteZh": "讲一件新鲜事之前先说这句，让对方感兴趣。对方常回答 What? S1 学过的 Guess. 是「你猜。」", "audio": "chunks/guess_what.mp3", "lessonId": "s2-u7-l4" },
+  { "id": "ch_and_then_what", "en": "And then what?", "zh": "然后呢？", "say": null, "noteZh": "听别人讲事情时追问，请对方接着讲。", "audio": "chunks/and_then_what.mp3", "lessonId": "s2-u7-l4" },
+  { "id": "ch_the_next_day", "en": "the next day", "zh": "第二天", "say": null, "noteZh": "讲过去的事时用，不说 tomorrow：We got there on Friday. The next day, we went to the beach.", "audio": "chunks/the_next_day.mp3", "lessonId": "s2-u7-l4" },
+  { "id": "ch_it_was_a_lot_of_fun", "en": "It was a lot of fun.", "zh": "特别好玩。", "say": null, "noteZh": "fun 是名词，所以说 a lot of fun，不说 very fun。", "audio": "chunks/it_was_a_lot_of_fun.mp3", "lessonId": "s2-u7-l4" }
+]

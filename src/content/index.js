@@ -7,6 +7,7 @@ import sightWords from '../../content/sight-words.json'
 import testS0 from '../../content/tests/s0.json'
 import testS1 from '../../content/tests/s1.json'
 import s1TestBank from '../../content/tests/s1-bank.json'
+import testS2 from '../../content/tests/s2.json'
 import irregularVerbs from '../../content/s2/irregular-verbs.json'
 import writeTasks from '../../content/write/tasks.json'
 import links from '../../content/links.json'
@@ -23,6 +24,8 @@ const s2LessonModules = import.meta.glob('../../content/s2/lessons/*.json', { ea
 const s2Lexicon = byFile(import.meta.glob('../../content/s2/lexicon/*.json', { eager: true, import: 'default' }))
 const s2Chunks = byFile(import.meta.glob('../../content/s2/chunks/*.json', { eager: true, import: 'default' }))
 const s2StoryModules = import.meta.glob('../../content/s2/stories/*.json', { eager: true, import: 'default' })
+// S2 gate bank: one file per part (content/tests/s2-<part>-bank.json, README "M3b additions").
+const s2BankModules = import.meta.glob('../../content/tests/s2-*-bank.json', { eager: true, import: 'default' })
 const grammarModules = import.meta.glob('../../content/grammar/*.json', { eager: true, import: 'default' })
 
 /** `chunks` = S0 survival chunks (the Chunks page); S1 lesson chunks are `s1Chunks`. */
@@ -38,6 +41,23 @@ export const s1ReadersById = Object.fromEntries(s1Readers.map((r) => [r.id, r]))
 
 /** Question bank for the S1 gate (content/tests/s1-bank.json; see content/README.md). */
 export { s1TestBank }
+
+/**
+ * Question bank for the S2 gate, merged from content/tests/s2-*-bank.json:
+ * { grammar: [], listening: [], reading: [], writing: {…}|null, speaking: {…}|null } (README "M3b additions").
+ */
+export const s2TestBank = Object.keys(s2BankModules)
+  .sort()
+  .reduce(
+    (bank, k) => {
+      for (const [key, val] of Object.entries(s2BankModules[k] || {})) {
+        if (Array.isArray(val)) bank[key] = [...(bank[key] || []), ...val]
+        else if (val != null) bank[key] = val
+      }
+      return bank
+    },
+    { grammar: [], listening: [], reading: [], writing: null, speaking: null },
+  )
 
 /** Stage S2 standard lessons in order (ids `s2-uU-lL`, same schema as S1). */
 export const s2Lessons = Object.values(s2LessonModules).sort((a, b) => a.order - b.order)
@@ -79,7 +99,7 @@ export const sightWordsById = Object.fromEntries(sightWords.map((w) => [w.id, w]
 export const lexById = Object.fromEntries([...s1Lexicon, ...s2Lexicon].map((w) => [w.id, w]))
 
 /** Gate tests by id. */
-export const testsById = { [testS0.id]: testS0, [testS1.id]: testS1 }
+export const testsById = { [testS0.id]: testS0, [testS1.id]: testS1, [testS2.id]: testS2 }
 
 export const lessons = Object.values(phonicsModules).sort((a, b) => a.order - b.order)
 

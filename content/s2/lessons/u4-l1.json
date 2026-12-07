@@ -1,0 +1,110 @@
+{
+  "id": "s2-u4-l1",
+  "stage": 2,
+  "unit": 4,
+  "order": 13,
+  "titleZh": "昨天你在哪儿",
+  "titleEn": "Where were you yesterday?",
+  "canDo": [
+    "我能用 was / were 说昨天在哪儿、那里怎么样：I was in my hometown. It was very crowded.",
+    "我能问 Where were you yesterday? How was your weekend? 并用 Yes, I was. / No, I wasn't. 回答。"
+  ],
+  "dialogue": {
+    "titleZh": "星期一早上在办公室",
+    "lines": [
+      { "speaker": "A", "name": "Anna", "en": "Hi, Lee. Where were you yesterday? You weren't online.", "zh": "嗨，Lee。你昨天在哪儿？一直不在线。", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "I was in my hometown. There was a big party at my parents' house.", "zh": "我回老家了。我爸妈家里办了一个大聚会。", "say": null },
+      { "speaker": "A", "name": "Anna", "en": "That's nice. Was it fun?", "zh": "真好。好玩吗？", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Yes, but it was very crowded. There were thirty people in the house. How was your weekend?", "zh": "好玩，就是人特别多，房子里有三十个人。你周末过得怎么样？", "say": null },
+      { "speaker": "A", "name": "Anna", "en": "Not bad, but it was a long day. My cat was sick, and I was at home alone with her all day.", "zh": "还行，就是挺累的。我的猫病了，我一整天一个人在家陪着它。", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Oh, I'm sorry. Is she OK now?", "zh": "哎，真遗憾。它现在好了吗？", "say": null },
+      { "speaker": "A", "name": "Anna", "en": "Yes, she's OK. She's asleep on the sofa now.", "zh": "好了。它现在在沙发上睡着呢。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_how_was_your_weekend", "ch_not_bad", "ch_where_were_you_yesterday", "ch_it_was_a_long_day", "lx_yesterday", "lx_hometown", "lx_party", "lx_crowded"],
+    "B": ["lx_house", "lx_all_day", "lx_at_work", "lx_alone", "lx_asleep", "lx_born", "lx_terrible", "lx_interesting"]
+  },
+  "grammarCardId": "g_was_were",
+  "pron": {
+    "titleZh": "was / were 的弱读和强读",
+    "pointsZh": [
+      "在句子中间，was 和 were 一般不重读，读弱读：was /wəz/，were /wər/。I was at home. 听起来像 /aɪ wəz ət ˈhoʊm/，was 又轻又快，重音落在 home 上。",
+      "在句末的简短回答和否定词里要读强读：Yes, I was. 的 was 读 /wʌz/；wasn't /ˈwʌzənt/、weren't /wɝːnt/ 也要读清楚，因为「不」的意思就在这里。",
+      "Where were you? 里两个词挨着：where /wer/ 重读，were /wər/ 轻轻带过，美式要卷舌。听的时候别把两个词听成一个。"
+    ],
+    "examples": [
+      { "en": "I was at home.", "ipa": "/aɪ wəz ət ˈhoʊm/" },
+      { "en": "Where were you yesterday?", "ipa": "/ˈwer wər jə ˈjestərdeɪ/" },
+      { "en": "Yes, I was.", "ipa": "/ˈjes aɪ ˈwʌz/" },
+      { "en": "No, they weren't.", "ipa": "/ˈnoʊ ðeɪ ˈwɝːnt/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s2-u4-l1-e1", "day": "A", "type": "listenPick", "itemId": "ch_where_were_you_yesterday", "optionIds": ["ch_where_were_you_yesterday", "ch_how_was_your_weekend", "ch_where_do_you_live", "ch_where_are_you_from"], "tag": "listening" },
+    { "id": "s2-u4-l1-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "yesterday", "right": "昨天" },
+      { "left": "hometown", "right": "家乡；老家" },
+      { "left": "party", "right": "聚会；派对" },
+      { "left": "crowded", "right": "拥挤的；人很多的" }
+    ], "tag": "vocab" },
+    { "id": "s2-u4-l1-e3", "day": "A", "type": "choice", "prompt": "星期一早上，同事问你：How was your weekend? 你周末过得还可以。你说：", "options": ["Not bad, thanks.", "Not really.", "Yes, I was."], "answer": 0, "explainZh": "Not bad. 是「还不错」，回答 How was …? 很自然。Not really. 是「不太是」，Yes, I was. 回答的是 Were you …? 这样的问句。", "tag": "chunk" },
+    { "id": "s2-u4-l1-e4", "day": "A", "type": "choice", "prompt": "「我昨天在老家。」英语怎么说？", "options": ["I was in my hometown yesterday.", "I am in my hometown yesterday.", "I in my hometown yesterday."], "answer": 0, "explainZh": "说昨天的事，be 要用过去式：I was。中文靠「昨天」表示过去，英语除了 yesterday，be 也要跟着变。第三句少了 be。", "tag": "past" },
+    { "id": "s2-u4-l1-e5", "day": "A", "type": "builder", "zh": "房子里有三十个人。（说的是昨天的聚会）", "words": ["There", "were", "thirty", "people", "in", "the", "house."], "extra": ["was", "are"], "explainZh": "There be 说过去也要变：people 是复数，用 There were。", "tag": "past" },
+    { "id": "s2-u4-l1-e6", "day": "A", "type": "choice", "prompt": "你加班到很晚，回家对家人说「今天真够累的」。你说：", "options": ["It was a long day.", "Have a nice day.", "What day is it today?"], "answer": 0, "explainZh": "It was a long day. 说这一天事情多、很累。Have a nice day. 是祝别人今天愉快，What day is it today? 问今天星期几。", "tag": "chunk" },
+
+    { "id": "s2-u4-l1-e7", "day": "B", "type": "choice", "prompt": "My parents ___ at home yesterday.", "options": ["were", "was", "are"], "answer": 0, "explainZh": "yesterday 说的是过去；my parents 是两个人，复数用 were。was 只跟 I / he / she / it 和单数名词。", "tag": "past" },
+    { "id": "s2-u4-l1-e8", "day": "B", "type": "cloze", "sentence": "I ___ at work yesterday. I was at home all day.", "answers": ["wasn't", "was not"], "hintZh": "后一句说你一整天在家，所以前一句是否定。", "explainZh": "was 的否定是 was not，缩写成 wasn't。不用 don't，也不用 no：I wasn't at work.", "tag": "past" },
+    { "id": "s2-u4-l1-e9", "day": "B", "type": "transform", "from": "Anna is at home alone.", "instructionZh": "改成昨天的事，加上 yesterday：Anna 昨天一个人在家。", "answers": ["Anna was at home alone yesterday.", "Yesterday Anna was at home alone.", "Yesterday, Anna was at home alone.", "Anna was alone at home yesterday.", "Yesterday Anna was alone at home.", "Yesterday, Anna was alone at home."], "hintZh": "is 换成过去的形式，yesterday 放句末或句首", "explainZh": "is 的过去式是 was。yesterday 放在句末最常见，放在句首也可以，但不能放在 Anna 和 was 中间。", "tag": "past" },
+    { "id": "s2-u4-l1-e10", "day": "B", "type": "transform", "from": "You were at the party.", "instructionZh": "改成一般疑问句：你当时在聚会上吗？", "answers": ["Were you at the party?"], "hintZh": "和 Are you …? 的变法一样", "explainZh": "was / were 的问句把 be 放到主语前面：Were you …? 句末用问号，不用 do。", "tag": "past" },
+    { "id": "s2-u4-l1-e11", "day": "B", "type": "choice", "prompt": "Where were you born? 哪个回答是对的？", "options": ["I was born in Chengdu.", "I born in Chengdu.", "I am born in Chengdu."], "answer": 0, "explainZh": "「出生」英语说 be born，出生是过去的事，用 was born。中文「我出生在成都」没有「是」，所以容易漏掉 was。", "tag": "past" },
+    { "id": "s2-u4-l1-e12", "day": "B", "type": "matching", "promptZh": "说地方和感觉，把英文和中文配成对。", "pairs": [
+      { "left": "house", "right": "房子；家" },
+      { "left": "alone", "right": "独自；一个人" },
+      { "left": "asleep", "right": "睡着的" },
+      { "left": "terrible", "right": "糟糕的；很差的" },
+      { "left": "interesting", "right": "有意思的" }
+    ], "explainZh": "asleep 和 alone 前面常有 be：She's asleep. I was alone. interesting 读三个音节就行：IN-tres-ting。", "tag": "vocab" },
+    { "id": "s2-u4-l1-e13", "day": "B", "type": "listenPick", "itemId": "lx_crowded", "optionIds": ["lx_crowded", "lx_terrible", "lx_interesting", "lx_noisy"], "explainZh": "crowded /ˈkraʊdɪd/ 的 ow 读 /aʊ/，和 now 一样；结尾 -ed 在 d 后面读 /ɪd/，多出一个音节。", "tag": "listening" },
+    { "id": "s2-u4-l1-e14", "day": "B", "type": "choice", "prompt": "Were you at work yesterday? — No, ___", "options": ["I wasn't.", "I weren't.", "I'm not."], "answer": 0, "explainZh": "问句用 were，是因为主语是 you。回答时主语变成 I，要用 was：No, I wasn't. I'm not 是现在时。", "tag": "past" },
+
+    { "id": "s2-u4-l1-e15", "day": "C", "type": "dictation", "text": "Where were you yesterday?", "hintZh": "四个词，问对方昨天在哪儿。", "explainZh": "where 和 were 读音很近：where /wer/ 重读，were /wər/ 很轻，写的时候两个都要写。yesterday 的 y 不能漏。", "tag": "dictation" },
+    { "id": "s2-u4-l1-e16", "day": "C", "type": "dictation", "text": "The party was very crowded.", "hintZh": "五个词，说聚会上人很多。", "explainZh": "was 在句子中间读得很轻 /wəz/，听不清也要写上。crowded 结尾是 -ed。", "tag": "dictation" },
+    { "id": "s2-u4-l1-e17", "day": "C", "type": "transform", "from": "Ben and Mia were at the party.", "instructionZh": "改成否定句：Ben 和 Mia 当时不在聚会上。", "answers": ["Ben and Mia weren't at the party.", "Ben and Mia were not at the party."], "hintZh": "在 were 后面加 not", "explainZh": "Ben and Mia 是两个人，用 were；否定写 weren't 或 were not，不用 don't。", "tag": "past" },
+    { "id": "s2-u4-l1-e18", "day": "C", "type": "choice", "prompt": "读物里，昨天谁一整天一个人在家？", "options": ["Anna", "Ben", "Nina"], "answer": 0, "explainZh": "读物里说：Anna was at home alone all day. Ben 在医院上班，Nina 在一个聚会上。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Where was everyone?",
+    "titleZh": "大家昨天都在哪儿？",
+    "sentences": [
+      { "en": "Yesterday was Sunday.", "zh": "昨天是星期天。" },
+      { "en": "Lee was in his hometown, a small city near Chengdu.", "zh": "Lee 回了老家，那是成都附近的一个小城市。" },
+      { "en": "There was a big party at his parents' house.", "zh": "他爸妈家里办了一个大聚会。" },
+      { "en": "The house was very crowded, but the food was great.", "zh": "房子里人特别多，不过饭菜很好吃。" },
+      { "en": "Anna was at home alone all day.", "zh": "Anna 一整天一个人在家。" },
+      { "en": "Her cat was sick.", "zh": "她的猫病了。" },
+      { "en": "Ben was born in Canada, but now he lives in Chengdu.", "zh": "Ben 出生在加拿大，不过现在住在成都。" },
+      { "en": "He is a doctor, and yesterday he was at work.", "zh": "他是医生，昨天他在上班。" },
+      { "en": "Mia works at night, so she was asleep in the morning.", "zh": "Mia 上夜班，所以她早上在睡觉。" },
+      { "en": "Nina was at a party with her friends.", "zh": "Nina 和朋友们在一个聚会上。" },
+      { "en": "The music was terrible, but the people were interesting.", "zh": "音乐很难听，不过那些人很有意思。" },
+      { "en": "What about you? Where were you yesterday?", "zh": "你呢？你昨天在哪儿？" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 4–5 句话：昨天你在哪儿、和谁在一起、那里怎么样。至少用一次 was、一次 were，再写一句 wasn't 或 weren't 的否定句。",
+    "templates": ["Yesterday I was ___.", "I was with ___.", "It was ___.", "There were ___ people there.", "I wasn't ___."],
+    "checklistZh": [
+      "I / he / she / it 用 was，you / we / they 用 were",
+      "说昨天的事，be 都要用过去式，不只是加 yesterday",
+      "否定写 wasn't / weren't，不用 don't",
+      "说出生用 I was born in …",
+      "句首大写，句末用英文句号"
+    ],
+    "anchors": {
+      "fail": { "en": "Yesterday I am at home. My parents was there too. I born in Chengdu. It were a long day.", "noteZh": "说昨天的事要用 I was；my parents 是复数，用 were；出生要写 I was born；it 后面用 was：It was a long day." },
+      "pass": { "en": "Yesterday I was at my parents' house. My brother and his family were there too. It was a long day, but it was nice.", "noteZh": "达标：I 和 it 用 was，my brother and his family 用 were，三句都是过去。可以再加一句否定句，比如 I wasn't tired." },
+      "good": { "en": "Yesterday was Sunday, and I was in my hometown. There was a party at my parents' house. There were twenty people there, and the house was very crowded. I wasn't at home all day, so I wasn't online. It was a long day, but it was an interesting day.", "noteZh": "优秀：There was 和 There were 都用对了；两句否定句 wasn't 很自然；最后用 but 把「累」和「有意思」放在一起。" }
+    }
+  }
+}

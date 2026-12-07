@@ -1,0 +1,112 @@
+{
+  "id": "s2-u3-l1",
+  "stage": 2,
+  "unit": 3,
+  "order": 9,
+  "titleZh": "我家附近",
+  "titleEn": "Around my home",
+  "canDo": [
+    "我能说出自己住在哪儿，介绍家附近有什么：There's a convenience store on the corner.",
+    "我能用 next to、between … and …、across from、in front of 说清楚一个地方在哪儿。"
+  ],
+  "dialogue": {
+    "titleZh": "Ben 想换个住的地方",
+    "lines": [
+      { "speaker": "A", "name": "Ben", "en": "Lee, where do you live?", "zh": "Lee，你住在哪儿？", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "I live near here, on Green Street. Why?", "zh": "我就住在这附近，在格林街上。怎么了？", "say": null },
+      { "speaker": "A", "name": "Ben", "en": "I'm looking for a new place. I live downtown, and it's very noisy.", "zh": "我在找新的住处。我住在市中心，太吵了。", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "My neighborhood is really quiet. There's a convenience store on the corner, and a supermarket across from it.", "zh": "我家那一带特别安静。街角有一家便利店，对面还有一家超市。", "say": null },
+      { "speaker": "A", "name": "Ben", "en": "Nice. Is there a gym? I go to the gym twice a week.", "zh": "不错。有健身房吗？我一周去两次健身房。", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Yes, there is. It's between the bank and the post office, at the end of the street.", "zh": "有。在银行和邮局中间，就在街的尽头。", "say": null },
+      { "speaker": "A", "name": "Ben", "en": "And is there a bus stop?", "zh": "那有公交车站吗？", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Yes. It's across the street, in front of the police station.", "zh": "有，就在马路对面，派出所前面。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_where_do_you_live", "ch_i_live_near_here", "ch_its_across_the_street", "lx_neighborhood", "lx_convenience_store", "lx_across_from", "lx_between", "lx_corner"],
+    "B": ["lx_place", "lx_in_front_of", "lx_building", "lx_post_office", "lx_police_station", "lx_mall", "lx_downtown", "ch_at_the_end_of_the_street"]
+  },
+  "grammarCardId": "g_prep_place_2",
+  "pron": {
+    "titleZh": "to / at / from 的弱读",
+    "pointsZh": [
+      "to、at、from 在句子中间一般不重读，元音弱成 /ə/：to /tə/、at /ət/、from /frəm/。重音落在后面的地点上：across from the BANK, at the END of the street。",
+      "它们放在句末时要读强读：Where are you from? 的 from 读 /frʌm/；Who are you talking to? 的 to 读 /tuː/。",
+      "弱读不是不读。at the 里的 t 很轻，常常和 the 粘在一起，但不能丢掉，不然 I'm at the bank. 会听成 I'm the bank."
+    ],
+    "examples": [
+      { "en": "It's across from the bank.", "ipa": "/ɪts əˈkrɑːs frəm ðə ˈbæŋk/" },
+      { "en": "Go to the end of the street.", "ipa": "/ˈɡoʊ tə ði ˈend əv ðə ˈstriːt/" },
+      { "en": "I'm at the post office.", "ipa": "/aɪm ət ðə ˈpoʊst ˌɑːfɪs/" },
+      { "en": "Where are you from?", "ipa": "/ˈwer ər jə ˈfrʌm/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s2-u3-l1-e1", "day": "A", "type": "listenPick", "itemId": "ch_where_do_you_live", "optionIds": ["ch_where_do_you_live", "ch_where_are_you_from", "ch_where_is_the_restroom", "ch_what_do_you_do"], "explainZh": "Where do you live? 问住在哪儿；Where are you from? 问你是哪里人。两句都用 Where 开头，听后面的动词 live。", "tag": "listening" },
+    { "id": "s2-u3-l1-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "neighborhood", "right": "街区；家附近一带" },
+      { "left": "convenience store", "right": "便利店" },
+      { "left": "corner", "right": "拐角；街角" },
+      { "left": "between", "right": "在……中间" }
+    ], "tag": "vocab" },
+    { "id": "s2-u3-l1-e3", "day": "A", "type": "choice", "prompt": "朋友问：Where do you live? 你家就在附近。你说：", "options": ["I live near here.", "I live near from here.", "I'm live near here."], "answer": 0, "explainZh": "「这附近」是 near here，中间不加 from。live 是动词，前面不加 am。", "tag": "chunk" },
+    { "id": "s2-u3-l1-e4", "day": "A", "type": "choice", "prompt": "「便利店在银行对面。」英语怎么说？", "options": ["The convenience store is across from the bank.", "The convenience store is the bank across.", "The convenience store is across the bank from."], "answer": 0, "explainZh": "across from（在……对面）放在地点前面，两个词连在一起：across from the bank。", "tag": "prep" },
+    { "id": "s2-u3-l1-e5", "day": "A", "type": "builder", "zh": "健身房在银行和超市中间。", "words": ["The", "gym", "is", "between", "the", "bank", "and", "the", "supermarket."], "extra": ["in", "with"], "alternatives": ["The gym is between the supermarket and the bank."], "explainZh": "between 后面说出两个地方，中间用 and：between the bank and the supermarket。", "tag": "prep" },
+
+    { "id": "s2-u3-l1-e6", "day": "B", "type": "choice", "prompt": "The bank is ___ the post office and the mall.", "options": ["between", "next to", "across from"], "answer": 0, "explainZh": "后面有 the post office and the mall 两个地方，用 between：在两者中间。next to 和 across from 后面只接一个地方。", "tag": "prep" },
+    { "id": "s2-u3-l1-e7", "day": "B", "type": "cloze", "sentence": "The police station is across ___ the park.", "answers": ["from"], "options": ["from", "to", "of"], "explainZh": "「在……对面」是 across from，from 不能丢，也不能换成 to。", "tag": "prep" },
+    { "id": "s2-u3-l1-e8", "day": "B", "type": "choice", "prompt": "Where do you live? — ___", "options": ["I live downtown.", "I live in downtown.", "I live at downtown."], "answer": 0, "explainZh": "downtown 本身就是「在市中心」，前面不加 in 或 at。说城市才用 in：I live in Chengdu.", "tag": "prep" },
+    { "id": "s2-u3-l1-e9", "day": "B", "type": "choice", "prompt": "便利店在路口的拐角，哪一句对？", "options": ["It's on the corner.", "It's in the corner.", "It's the corner on."], "answer": 0, "explainZh": "街上的拐角用 on the corner。in the corner 一般说房间的角落：The lamp is in the corner.", "tag": "prep" },
+    { "id": "s2-u3-l1-e10", "day": "B", "type": "transform", "from": "The bank is next to the post office.", "instructionZh": "银行的另一边是商场。用 between 改写：银行在邮局和商场中间。", "answers": ["The bank is between the post office and the mall.", "The bank is between the mall and the post office.", "The bank's between the post office and the mall.", "The bank's between the mall and the post office."], "hintZh": "between + 一个地方 + and + 另一个地方", "explainZh": "between 后面两个地方都要说出来，用 and 连接，每个地方前面都有 the。", "tag": "prep" },
+    { "id": "s2-u3-l1-e11", "day": "B", "type": "transform", "from": "There is a mall in my neighborhood.", "instructionZh": "改成否定句：我家附近没有商场。", "answers": ["There isn't a mall in my neighborhood.", "There's not a mall in my neighborhood.", "There is not a mall in my neighborhood.", "There's no mall in my neighborhood.", "There is no mall in my neighborhood."], "hintZh": "在 is 后面加 not", "explainZh": "There is 的否定是 There isn't a …，也可以说 There's no …（no 后面不再加 a）。", "tag": "there-be" },
+    { "id": "s2-u3-l1-e12", "day": "B", "type": "matching", "promptZh": "城市里的地方，把英文和中文配成对。", "pairs": [
+      { "left": "place", "right": "地方" },
+      { "left": "building", "right": "楼；建筑物" },
+      { "left": "post office", "right": "邮局" },
+      { "left": "police station", "right": "派出所；警察局" },
+      { "left": "mall", "right": "商场" }
+    ], "explainZh": "post office 和 police station 都是两个词，重音在第一个词上：POST office, poLICE station。", "tag": "vocab" },
+    { "id": "s2-u3-l1-e13", "day": "B", "type": "listenPick", "itemId": "lx_mall", "optionIds": ["lx_mall", "lx_building", "lx_place", "lx_corner"], "explainZh": "mall 美式读 /mɑːl/，口张大，像拉长的「啊」再带一个 l。", "tag": "listening" },
+    { "id": "s2-u3-l1-e14", "day": "B", "type": "cloze", "sentence": "There's a bus stop in ___ of my building.", "answers": ["front"], "hintZh": "in ___ of：在……前面", "explainZh": "「在……前面」是 in front of，三个词一起用。它的反义是 S1 学过的 behind。", "tag": "prep" },
+
+    { "id": "s2-u3-l1-e15", "day": "C", "type": "dictation", "text": "The post office is across from the bank.", "hintZh": "八个词，说邮局在哪儿。", "explainZh": "across from 的 from 读得很轻 /frəm/，写的时候不能漏。post office 是两个词。", "tag": "dictation" },
+    { "id": "s2-u3-l1-e16", "day": "C", "type": "dictation", "text": "It's at the end of the street.", "hintZh": "七个词，It's 算一个词。", "explainZh": "at 和 of 都弱读，听起来像 /ət/、/əv/。end 前面的 the 读 /ði/。", "tag": "dictation" },
+    { "id": "s2-u3-l1-e17", "day": "C", "type": "transform", "from": "The police station is on the corner.", "instructionZh": "用 Where 提问：派出所在哪儿？", "answers": ["Where is the police station?", "Where's the police station?"], "hintZh": "Where + is + 地方？", "explainZh": "问地方在哪儿：Where is + 地方？on the corner 是答案，问句里去掉。", "tag": "wh" },
+    { "id": "s2-u3-l1-e18", "day": "C", "type": "choice", "prompt": "读物里，邮局在哪儿？", "options": ["便利店对面", "银行和咖啡店中间", "Anna 住的楼后面"], "answer": 0, "explainZh": "读物里说：Across from the convenience store, there is a small post office. 银行在邮局和咖啡店中间，派出所在 Anna 住的楼后面。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Anna's neighborhood",
+    "titleZh": "Anna 家附近",
+    "sentences": [
+      { "en": "Anna lives in a quiet neighborhood near downtown.", "zh": "Anna 住在市中心附近一个安静的街区。" },
+      { "en": "Her building is on Park Street.", "zh": "她住的楼在公园街上。" },
+      { "en": "There is a convenience store on the corner.", "zh": "街角有一家便利店。" },
+      { "en": "Anna often buys milk and bread there.", "zh": "Anna 常在那儿买牛奶和面包。" },
+      { "en": "Across from the convenience store, there is a small post office.", "zh": "便利店对面有一个小邮局。" },
+      { "en": "The bank is between the post office and a coffee shop.", "zh": "银行在邮局和一家咖啡店中间。" },
+      { "en": "There is a bus stop in front of Anna's building.", "zh": "Anna 住的楼前面有一个公交车站。" },
+      { "en": "The police station is behind her building.", "zh": "派出所在她住的楼后面。" },
+      { "en": "At the end of the street, there is a big mall.", "zh": "街的尽头有一个大商场。" },
+      { "en": "On the weekend, the mall is busy and noisy.", "zh": "周末商场里人多，很吵。" },
+      { "en": "Anna doesn't like noisy places, so she hardly ever goes there.", "zh": "Anna 不喜欢吵的地方，所以她几乎不去那儿。" },
+      { "en": "She usually goes to the park next to the mall.", "zh": "她一般去商场旁边的公园。" },
+      { "en": "It's her favorite place in the neighborhood.", "zh": "那是她在这一带最喜欢的地方。" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 4–5 句话，介绍你家附近：你住在哪里，附近有什么，它们在哪儿。至少用两个方位说法：next to、between … and …、across from、in front of、on the corner。",
+    "templates": ["I live in ___.", "There is a ___ near my building.", "The ___ is next to the ___.", "The ___ is between the ___ and the ___.", "Across from the ___, there is a ___."],
+    "checklistZh": [
+      "方位说法放在地点前面：across from the bank，不说 the bank across",
+      "between 后面说两个地方，用 and 连接",
+      "across from 的 from 不能丢；后面不说地点时用 across the street",
+      "地点前面一般有 the 或 my：next to the bank",
+      "There is + 一个东西，There are + 几个东西"
+    ],
+    "anchors": {
+      "fail": { "en": "I live in Chengdu. My building near there is a supermarket. The bank is the post office and the mall between. Across the bank there is park.", "noteZh": "「我家楼附近有超市」要说 There is a supermarket near my building.；the post office and the mall between 是中文语序，改成 between the post office and the mall；Across the bank 少了 from；park 前面少了 a。" },
+      "pass": { "en": "I live in Chengdu. There is a supermarket near my building. The bank is between the supermarket and the post office. Across from the bank, there is a park.", "noteZh": "达标：用了 near、between … and …、across from 三种方位说法，介词都放在地点前面。" },
+      "good": { "en": "I live in a quiet neighborhood near downtown. There is a convenience store on the corner of my street, and a bus stop in front of my building. The post office is between a bank and a small coffee shop. Across from the coffee shop, there is a park. It's my favorite place in the neighborhood.", "noteZh": "优秀：先说整体（安静的街区），再一个一个说地方；on the corner、in front of、between、across from 都用对了；最后一句说自己的感受，读起来很自然。" }
+    }
+  }
+}

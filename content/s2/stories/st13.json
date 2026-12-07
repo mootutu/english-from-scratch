@@ -1,0 +1,69 @@
+{
+  "id": "s2-st13",
+  "stage": 2,
+  "unit": 5,
+  "order": 13,
+  "afterLessonId": "s2-u5-l4",
+  "titleEn": "A long way home",
+  "titleZh": "回家的路真长",
+  "episode": 13,
+  "sentences": [
+    { "en": "\"Hello! That's my friend's phone,\" Jun said.", "zh": "「您好！那是我朋友的手机。」Jun 说。", "say": null },
+    { "en": "The woman was a worker at a small shop near the temple.", "zh": "那个女人是庙旁边一家小店的工作人员。", "say": null },
+    { "en": "\"I found it on the steps, so I kept it for you,\" she said.", "zh": "「我在台阶上捡到的，就先帮你们收着了。」她说。", "say": null },
+    { "en": "The shop wasn't far, so they hurried there.", "zh": "小店不远，他们赶紧过去了。", "say": null },
+    { "en": "\"Thank you so much!\" Mei said.", "zh": "「太谢谢您了！」陈美说。", "say": null },
+    { "en": "\"You're lucky,\" the woman said.", "zh": "「你运气真好。」那个女人说。", "say": null },
+    { "en": "It was late, so they took the last train back to Chengdu.", "zh": "天已经晚了，所以他们坐最后一班火车回成都。", "say": null },
+    { "en": "Mei fell asleep on the train because she was very tired.", "zh": "陈美太累了，在火车上就睡着了。", "say": null },
+    { "en": "Sam also fell asleep, and he snored loudly.", "zh": "Sam 也睡着了，呼噜打得很响。", "say": null },
+    { "en": "When Mei woke up, Jun laughed. \"Look at this photo!\"", "zh": "陈美醒来的时候，Jun 笑着说：「看看这张照片！」", "say": null },
+    { "en": "Mei and Sam were asleep in the photo.", "zh": "照片里，陈美和 Sam 都睡着了。", "say": null },
+    { "en": "There was a lot of traffic, so Mei got back home at eleven.", "zh": "路上车很多，所以陈美到家已经十一点了。", "say": null },
+    { "en": "Tofu was very hungry, so Mei made his dinner first.", "zh": "Tofu 饿坏了，所以陈美先给它做了晚饭。", "say": null },
+    { "en": "Then she looked at her phone. All her photos were still there.", "zh": "然后她看了看手机，所有的照片都还在。", "say": null },
+    { "en": "That night, she kept her phone next to her bed.", "zh": "那天晚上，她把手机放在了床边。", "say": null }
+  ],
+  "glossary": [
+    { "en": "worker", "zh": "工作人员；工人", "ipa": "/ˈwɜːrkər/", "noteZh": "work（工作）加 -er，就是「做这份工作的人」。" },
+    { "en": "snore", "zh": "打呼噜；打鼾", "ipa": "/snɔːr/", "noteZh": "过去式直接加 -d：snored。" },
+    { "en": "loudly", "zh": "大声地；响亮地", "ipa": "/ˈlaʊdli/", "noteZh": "loud（大声的）加 -ly，用来说动作做得怎么样。" }
+  ],
+  "questions": [
+    {
+      "id": "s2-st13-q1",
+      "prompt": "Where did the woman find Mei's phone?",
+      "options": ["in her shop", "on the steps", "on the train"],
+      "answer": 1,
+      "explainZh": "看这一句：\"I found it on the steps, so I kept it for you,\"。她在台阶上捡到手机，然后放在店里帮陈美收着。"
+    },
+    {
+      "id": "s2-st13-q2",
+      "prompt": "Why did Mei fall asleep on the train?",
+      "options": ["because she stayed up late", "because she was very tired", "because the train was slow"],
+      "answer": 1,
+      "explainZh": "看这一句：\"Mei fell asleep on the train because she was very tired.\"。because 后面说的就是原因。"
+    },
+    {
+      "id": "s2-st13-q3",
+      "prompt": "What did Sam do on the train?",
+      "options": ["He took a photo.", "He fell asleep.", "He read a book."],
+      "answer": 1,
+      "explainZh": "看这一句：\"Sam also fell asleep, and he snored loudly.\"。拿照片给陈美看的是 Jun。"
+    },
+    {
+      "id": "s2-st13-q4",
+      "prompt": "Why did Mei get back home at eleven?",
+      "options": ["There was a lot of traffic.", "She lost her phone again.", "She missed the last train."],
+      "answer": 0,
+      "explainZh": "看这一句：\"There was a lot of traffic, so Mei got back home at eleven.\"。so 前面是原因，后面是结果。"
+    },
+    {
+      "id": "s2-st13-q5",
+      "prompt": "What did Mei do first at home?",
+      "options": ["She looked at her photos.", "She made Tofu's dinner.", "She went to bed."],
+      "answer": 1,
+      "explainZh": "看这一句：\"Tofu was very hungry, so Mei made his dinner first.\"。first 是「先」，看照片是后来（Then）的事。"
+    }
+  ]
+}

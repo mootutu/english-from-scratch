@@ -1,0 +1,36 @@
+{
+  "id": "g_didnt",
+  "stage": 2,
+  "titleZh": "过去时的否定句：didn't + 动词原形",
+  "titleEn": "Past simple negatives: didn't",
+  "explainZh": [
+    "S1 学过现在的否定：I don't go out. She doesn't work on Sunday. 说过去「没做某事」，所有人都用 didn't（= did not）：I didn't go out last night. She didn't work on Sunday.",
+    "didn't 后面的动词用原形。过去在 didn't 里已经说过了，动词不再变：I didn't find it.（不说 I didn't found it.）He didn't leave it at home.（不说 He didn't left it.）规则动词也一样，-ed 要去掉：I didn't remember.",
+    "do 本身也是一个动词，意思是「做」，它的过去式是 did：I did the dishes. 否定时 didn't 是帮手，后面的 do 才是「做」：I didn't do the dishes.（不说 I didn't did.）",
+    "be 动词的过去否定不用 didn't，用 wasn't / weren't：I wasn't at home. My keys weren't in my bag. 句子里有 go、find、lose 这样的普通动词，才用 didn't：I didn't go home.",
+    "look for 是「找」这个动作，find 是「找到」这个结果：I looked for my keys, but I didn't find them.（找了，但没找到。）现在找不到，说 I can't find it."
+  ],
+  "table": {
+    "head": ["", "肯定", "否定"],
+    "rows": [
+      ["现在（I / you / we / they）", "I go out.", "I don't go out."],
+      ["现在（he / she / it）", "She works on Sunday.", "She doesn't work on Sunday."],
+      ["过去（所有人）", "I found my keys.", "I didn't find my keys."],
+      ["过去（do「做」）", "I did the dishes.", "I didn't do the dishes."],
+      ["过去（be）", "I was at home.", "I wasn't at home."]
+    ]
+  },
+  "examples": [
+    { "en": "I didn't lose my phone. I left it at home.", "zh": "我的手机没丢，是落在家里了。" },
+    { "en": "Lee looked everywhere, but he didn't find his charger.", "zh": "Lee 到处都找了，可还是没找到充电器。" },
+    { "en": "We didn't do the dishes last night.", "zh": "我们昨晚没洗碗。" },
+    { "en": "Anna didn't forget the meeting. She was just late.", "zh": "Anna 没忘记开会，她只是来晚了。" },
+    { "en": "The keys weren't in my backpack.", "zh": "钥匙不在我的背包里。" }
+  ],
+  "pitfallZh": "中文的「没」后面动词不用变：我没找到、我没去。学了过去式以后，很多人会把过去式也带上：I didn't found it. / I didn't went. 记住：didn't 已经说了「过去」和「没」，后面一律用原形：I didn't find it. I didn't go. 还要注意别把 be 和 didn't 混用：I wasn't go 和 It didn't in my bag 都不对，要说 I didn't go 和 It wasn't in my bag。",
+  "quick": [
+    { "type": "choice", "prompt": "I didn't ___ my keys.", "options": ["find", "found", "finding"], "answer": 0, "explainZh": "didn't 后面用原形 find。" },
+    { "type": "choice", "prompt": "哪一句是对的？", "options": ["She didn't leave it at home.", "She didn't left it at home.", "She doesn't left it at home."], "answer": 0, "explainZh": "过去的否定：didn't + 原形 leave。" },
+    { "type": "choice", "prompt": "Ben ___ at work yesterday.", "options": ["wasn't", "didn't", "don't"], "answer": 0, "explainZh": "at work 前面没有普通动词，用 be 的否定 wasn't。" }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "s2-st20",
+  "stage": 2,
+  "unit": 7,
+  "order": 20,
+  "afterLessonId": "s2-u7-l4",
+  "titleEn": "Home again",
+  "titleZh": "回家",
+  "episode": 20,
+  "sentences": [
+    { "en": "Mei got back to Chengdu on Sunday night with a big suitcase.", "zh": "星期天晚上，陈美拖着一个大行李箱回到了成都。", "say": null },
+    { "en": "The next day, she went downstairs to Sam's Kitchen to pick up Tofu.", "zh": "第二天，她下楼去 Sam's Kitchen 接 Tofu。", "say": null },
+    { "en": "Jun was there, too. \"Welcome back! How was your trip?\"", "zh": "Jun 也在。「欢迎回来！这趟玩得怎么样？」", "say": null },
+    { "en": "\"Guess what? I spoke English every day!\"", "zh": "「你猜怎么着？我每天都在说英语！」", "say": null },
+    { "en": "\"First, I asked the way at the airport. Then I ordered dinner on the plane.\"", "zh": "「先是在机场问路，然后在飞机上点晚饭。」", "say": null },
+    { "en": "\"After that, I played in the rain with Lily.\"", "zh": "「后来我和 Lily 在雨里玩。」", "say": null },
+    { "en": "\"And then what?\" Jun asked. \"Then I caught a cold!\" Everyone laughed.", "zh": "「然后呢？」Jun 问。「然后我就感冒了！」大家都笑了。", "say": null },
+    { "en": "That night, Mei opened her diary and wrote in English.", "zh": "那天晚上，陈美打开日记本，用英语写日记。", "say": null },
+    { "en": "\"A year ago, I couldn't swim, and I was afraid of water.\"", "zh": "「一年前，我还不会游泳，一碰到水就害怕。」", "say": null },
+    { "en": "\"This year, I made new friends, gave a presentation and learned to swim.\"", "zh": "「这一年，我交了新朋友，做了一次汇报，还学会了游泳。」", "say": null },
+    { "en": "\"Now I can talk with Jenny and Lily in English. That was my goal!\"", "zh": "「现在我能用英语和 Jenny、Lily 聊天了。这就是我的目标！」", "say": null },
+    { "en": "Mei felt proud.", "zh": "陈美心里很自豪。", "say": null },
+    { "en": "Finally, she posted a photo of Lily in the rain.", "zh": "最后，她在网上发了一张 Lily 在雨里的照片。", "say": null },
+    { "en": "Later, Tofu came and slept on her diary.", "zh": "过了一会儿，Tofu 跑过来，在她的日记本上睡着了。", "say": null }
+  ],
+  "glossary": [
+    { "en": "suitcase", "zh": "行李箱；手提箱", "ipa": "/ˈsuːtkeɪs/", "noteZh": null },
+    { "en": "goal", "zh": "目标", "ipa": "/ɡoʊl/", "noteZh": "也指足球里的「进球；球门」。" },
+    { "en": "proud", "zh": "自豪的；骄傲的（褒义）", "ipa": "/praʊd/", "noteZh": "feel proud：觉得自豪。这里是好的意思，不是「自大」。" }
+  ],
+  "questions": [
+    {
+      "id": "s2-st20-q1",
+      "prompt": "Where did Mei pick up Tofu?",
+      "options": ["at Jun's house", "at Sam's Kitchen", "at her mom's house"],
+      "answer": 1,
+      "explainZh": "看这一句：\"The next day, she went downstairs to Sam's Kitchen to pick up Tofu.\"。她去西雅图的时候，Tofu 一直住在 Sam 那儿。"
+    },
+    {
+      "id": "s2-st20-q2",
+      "prompt": "What did Mei do first on her trip?",
+      "options": ["She asked the way at the airport.", "She ordered dinner on the plane.", "She played in the rain with Lily."],
+      "answer": 0,
+      "explainZh": "看这一句：\"First, I asked the way at the airport.\"。first 说第一件事，then 和 after that 说后面的事。"
+    },
+    {
+      "id": "s2-st20-q3",
+      "prompt": "What happened after Mei played in the rain?",
+      "options": ["She lost her raincoat.", "She caught a cold.", "She went to the airport."],
+      "answer": 1,
+      "explainZh": "看这一句：\"Then I caught a cold!\"。Jun 问 And then what?（然后呢？），她说自己感冒了。"
+    },
+    {
+      "id": "s2-st20-q4",
+      "prompt": "What couldn't Mei do a year ago?",
+      "options": ["swim", "cook", "drive"],
+      "answer": 0,
+      "explainZh": "看这一句：\"A year ago, I couldn't swim, and I was afraid of water.\"。她今年六月才开始上游泳课，现在已经会游了。"
+    },
+    {
+      "id": "s2-st20-q5",
+      "prompt": "What did Mei post online?",
+      "options": ["a photo of Tofu", "a page of her diary", "a photo of Lily"],
+      "answer": 2,
+      "explainZh": "看这一句：\"Finally, she posted a photo of Lily in the rain.\"。finally 说的是最后做的一件事。"
+    }
+  ]
+}

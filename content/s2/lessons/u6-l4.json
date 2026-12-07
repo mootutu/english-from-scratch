@@ -1,0 +1,115 @@
+{
+  "id": "s2-u6-l4",
+  "stage": 2,
+  "unit": 6,
+  "order": 24,
+  "titleZh": "我今天心情不错",
+  "titleEn": "I feel much better",
+  "canDo": [
+    "我能用 feel / look + 形容词说心情和样子：You look tired. I feel much better.",
+    "我能讲感受的变化：I was nervous, but I felt better after the meeting.",
+    "我能关心别人、给别人打气：How are you feeling? Good luck!"
+  ],
+  "dialogue": {
+    "titleZh": "中午，开完会以后",
+    "lines": [
+      { "speaker": "A", "name": "Anna", "en": "Hi, Lee. You look tired. Are you OK?", "zh": "嗨，Lee。你看起来很累，没事吧？", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "I didn't sleep much last night. I was worried about the meeting this morning.", "zh": "我昨晚没怎么睡。我一直在担心今天上午的会。", "say": null },
+      { "speaker": "A", "name": "Anna", "en": "The meeting with the American engineers? How was it?", "zh": "跟美国工程师开的那个会？怎么样？", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "At first, I was very nervous. I stood up and spoke English for ten minutes!", "zh": "一开始我特别紧张。我站起来讲了十分钟英语！", "say": null },
+      { "speaker": "A", "name": "Anna", "en": "Really? How are you feeling now?", "zh": "真的？那你现在感觉怎么样？", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "I feel much better. They asked a lot of questions, and I understood them.", "zh": "好多了。他们问了很多问题，我都听懂了。", "say": null },
+      { "speaker": "A", "name": "Anna", "en": "That's great! You look happy now.", "zh": "太好了！你现在看起来很开心。", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "I am. I'm excited, and I'm very hungry. Let's have lunch!", "zh": "是啊。我挺兴奋的，而且饿坏了。我们去吃午饭吧！", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_you_look_tired", "ch_how_are_you_feeling", "ch_i_feel_much_better", "ch_good_luck", "lx_look_seem", "lx_happy", "lx_nervous", "lx_worried"],
+    "B": ["lx_sad", "lx_angry", "lx_excited", "lx_bored", "iv_speak", "iv_sit", "iv_stand", "iv_hurt"]
+  },
+  "grammarCardId": "g_feel_adjectives",
+  "pron": {
+    "titleZh": "-ed 形容词的读音：tired /d/、excited /ɪd/",
+    "pointsZh": [
+      "很多说感受的形容词以 -ed 结尾，读法和动词过去式的 -ed 一样（U4 学过三种读音）。",
+      "前面是元音或浊辅音时读 /d/，不多出音节：tired /ˈtaɪərd/、bored /bɔːrd/、worried /ˈwɝːid/。",
+      "前面是 /t/ 或 /d/ 时，多一个音节 /ɪd/：excited /ɪkˈsaɪtɪd/，ex-CI-ted 三个音节，重音在中间。",
+      "前面是清辅音时读 /t/：relaxed /rɪˈlækst/。注意 -ed 都很轻，但不能丢：I'm tire. 听起来就不对了。"
+    ],
+    "examples": [
+      { "en": "I'm tired.", "ipa": "/aɪm ˈtaɪərd/" },
+      { "en": "She's bored.", "ipa": "/ʃiːz ˈbɔːrd/" },
+      { "en": "We're excited.", "ipa": "/wɪr ɪkˈsaɪtɪd/" },
+      { "en": "You look worried.", "ipa": "/juː ˈlʊk ˈwɝːid/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s2-u6-l4-e1", "day": "A", "type": "listenPick", "itemId": "ch_you_look_tired", "optionIds": ["ch_you_look_tired", "ch_im_late", "ch_take_it_easy", "ch_lucky_you"], "explainZh": "You look tired. 是「你看起来很累」。look 后面直接跟形容词 tired。", "tag": "listening" },
+    { "id": "s2-u6-l4-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "happy", "right": "高兴的；开心的" },
+      { "left": "nervous", "right": "紧张的" },
+      { "left": "worried", "right": "担心的" },
+      { "left": "look tired", "right": "看起来很累" }
+    ], "tag": "vocab" },
+    { "id": "s2-u6-l4-e3", "day": "A", "type": "choice", "prompt": "你的同事明天要用英语做汇报。你对她说：", "options": ["Good luck!", "Lucky you.", "Take it easy."], "answer": 0, "explainZh": "别人要考试、汇报之前说 Good luck!（祝你好运）。Lucky you. 是「你真幸运」，说的是已经发生的好事。", "tag": "chunk" },
+    { "id": "s2-u6-l4-e4", "day": "A", "type": "choice", "prompt": "朋友昨天生病了，你想问他现在感觉怎么样：", "options": ["How are you feeling?", "How do you look?", "How old are you?"], "answer": 0, "explainZh": "How are you feeling? 问对方此刻身体或心情怎么样，常用在对方生病、紧张的时候。", "tag": "chunk" },
+    { "id": "s2-u6-l4-e5", "day": "A", "type": "builder", "zh": "我感觉好多了。", "words": ["I", "feel", "much", "better."], "extra": ["very", "am"], "explainZh": "「好多了」说 much better，不说 very better。feel 后面不加 am。", "tag": "verb-pattern" },
+
+    { "id": "s2-u6-l4-e6", "day": "B", "type": "choice", "prompt": "You look ___. Are you OK?", "options": ["worried", "worry", "like worried"], "answer": 0, "explainZh": "look 后面直接跟形容词：look worried。worry 是动词「担心」；look like 后面要跟名词，不跟形容词。", "tag": "verb-pattern" },
+    { "id": "s2-u6-l4-e7", "day": "B", "type": "choice", "prompt": "Ben 一个人在家，没事可做，觉得很无聊。他说：", "options": ["I'm bored.", "I'm angry.", "I'm nervous."], "answer": 0, "explainZh": "bored 是「（人）觉得无聊」。angry 是生气，nervous 是紧张。", "tag": "vocab" },
+    { "id": "s2-u6-l4-e8", "day": "B", "type": "cloze", "sentence": "Mia ___ happy today. She's smiling.", "answers": ["looks"], "options": ["looks", "look", "looks like"], "explainZh": "look + 形容词：看起来。Mia 是 she，现在时加 -s：looks。looks like 后面要跟名词。", "tag": "verb-pattern" },
+    { "id": "s2-u6-l4-e9", "day": "B", "type": "cloze", "sentence": "I ___ (feel) nervous before the meeting yesterday.", "answers": ["felt"], "hintZh": "yesterday 是过去，feel 的过去式 U5 学过。", "explainZh": "feel → felt，和 sleep → slept、keep → kept 是一组。", "tag": "past" },
+    { "id": "s2-u6-l4-e10", "day": "B", "type": "transform", "from": "You are tired.", "instructionZh": "改成「你看起来很累」，用 look。", "answers": ["You look tired."], "hintZh": "look 后面直接跟形容词。", "explainZh": "look + 形容词：You look tired. 不加 are，也不加 like。", "tag": "verb-pattern" },
+    { "id": "s2-u6-l4-e11", "day": "B", "type": "transform", "from": "I am nervous.", "instructionZh": "改成过去时，再用 but 接上「但现在我感觉好多了」：我刚才很紧张，但现在感觉好多了。", "answers": ["I was nervous, but now I feel much better.", "I was nervous but now I feel much better.", "I was nervous, but I feel much better now.", "I was nervous but I feel much better now.", "I was nervous, but now I feel better.", "I was nervous, but I feel better now."], "hintZh": "前半句用 am 的过去式，后半句说现在。", "explainZh": "刚才的感受用过去时 was；现在的感受用现在时 feel。一句话里两个时间，两种时态。", "tag": "tense" },
+    { "id": "s2-u6-l4-e12", "day": "B", "type": "transform", "from": "Ben feels sick.", "instructionZh": "改成过去时，加上 yesterday：Ben 昨天觉得不舒服。", "answers": ["Ben felt sick yesterday.", "Yesterday Ben felt sick.", "Yesterday, Ben felt sick."], "hintZh": "feel 的过去式不规则。", "explainZh": "feels → felt。过去式不分人称，Ben 后面不用再加 -s。", "tag": "past" },
+    { "id": "s2-u6-l4-e13", "day": "B", "type": "matching", "promptZh": "把动词原形和过去式配成对。", "pairs": [
+      { "left": "speak", "right": "spoke" },
+      { "left": "sit", "right": "sat" },
+      { "left": "stand", "right": "stood" },
+      { "left": "hurt", "right": "hurt" }
+    ], "explainZh": "sit → sat 和 swim → swam 一样 i 变 a；stand → stood 和 understand → understood 一样；hurt 的过去式和原形一样。", "tag": "past" },
+    { "id": "s2-u6-l4-e14", "day": "B", "type": "choice", "prompt": "Lee ___ English with the American engineers yesterday.", "options": ["spoke", "speaked", "speaks"], "answer": 0, "explainZh": "yesterday 是过去。speak 的过去式不规则：spoke，读 /spoʊk/，不写 speaked。", "tag": "past" },
+    { "id": "s2-u6-l4-e15", "day": "B", "type": "cloze", "sentence": "I ___ (hurt) my arm last week.", "answers": ["hurt"], "hintZh": "last week 是过去的事。", "explainZh": "hurt 的过去式和原形一样，靠 last week 知道是过去。主语是 he / she 时，现在时是 hurts，过去时还是 hurt。", "tag": "past" },
+    { "id": "s2-u6-l4-e16", "day": "B", "type": "listenPick", "itemId": "lx_excited", "optionIds": ["lx_excited", "lx_nervous", "lx_worried", "lx_interesting"], "explainZh": "excited 有三个音节 ex-CI-ted，结尾的 -ed 读 /ɪd/，重音在中间。", "tag": "listening" },
+
+    { "id": "s2-u6-l4-e17", "day": "C", "type": "dictation", "text": "I was nervous, but I felt much better after the meeting.", "hintZh": "十一个词，前半句说当时，后半句说后来。", "explainZh": "nervous 的 er 读 /ɝː/，ous 读 /əs/；felt 是 feel 的过去式，结尾的 t 很轻，别漏写。", "tag": "dictation" },
+    { "id": "s2-u6-l4-e18", "day": "C", "type": "dictation", "text": "She looked worried, so I sat next to her.", "hintZh": "九个词，so 前面有逗号。", "explainZh": "looked 的 -ed 读 /t/，worried 的 -ed 读 /d/；sat 是 sit 的过去式；next to her 的 her 读得很轻。", "tag": "dictation" },
+    { "id": "s2-u6-l4-e19", "day": "C", "type": "transform", "from": "Mia is worried about her mom.", "instructionZh": "改成「Mia 看起来很担心她妈妈」，用 look。", "answers": ["Mia looks worried about her mom."], "hintZh": "去掉 is，换成 look 的正确形式。", "explainZh": "look 换掉 is：Mia looks worried。Mia 是一个人，looks 加 -s。", "tag": "verb-pattern" },
+    { "id": "s2-u6-l4-e20", "day": "C", "type": "choice", "prompt": "读物里，Ben 看了男孩的胳膊以后说了什么？", "options": ["胳膊没断", "胳膊断了", "要在医院住一晚"], "answer": 0, "explainZh": "读物里 Ben 说：It's OK. It isn't broken. 男孩半夜就和妈妈回家了。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "A long night at the hospital",
+    "titleZh": "医院里的一个长夜",
+    "sentences": [
+      { "en": "Last Friday, Mia worked at night at the hospital.", "zh": "上周五，Mia 在医院上夜班。" },
+      { "en": "At ten o'clock, a boy and his mother came in.", "zh": "十点的时候，一个男孩和他妈妈来了。" },
+      { "en": "The boy hurt his arm when he played basketball.", "zh": "男孩打篮球时把胳膊弄伤了。" },
+      { "en": "He was very sad, and his mother looked worried.", "zh": "他很难过，他妈妈看起来很担心。" },
+      { "en": "Mia sat next to the boy and spoke to him.", "zh": "Mia 坐到男孩旁边，和他说话。" },
+      { "en": "\"How are you feeling?\" she asked.", "zh": "「你现在感觉怎么样？」她问。" },
+      { "en": "\"My arm hurts,\" he said. \"And I'm nervous.\"", "zh": "「胳膊疼。」他说，「而且我有点紧张。」" },
+      { "en": "Then Ben came and looked at the boy's arm.", "zh": "然后 Ben 来了，看了看男孩的胳膊。" },
+      { "en": "\"It's OK. It isn't broken,\" Ben said.", "zh": "「没事，没有骨折。」Ben 说。" },
+      { "en": "The boy's mother stood up and smiled.", "zh": "男孩的妈妈站起来，笑了。" },
+      { "en": "At midnight, the boy felt much better, and he went home with his mother.", "zh": "到了半夜，男孩感觉好多了，和妈妈一起回了家。" },
+      { "en": "Before he left, he said \"Thank you!\" to Mia and Ben.", "zh": "走之前，他对 Mia 和 Ben 说了声「谢谢！」" },
+      { "en": "Mia was tired, but she felt happy.", "zh": "Mia 很累，但心里很高兴。" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 4–5 句话，讲一次你很紧张、担心或兴奋的经历：当时怎么样，别人看起来怎么样，后来感觉如何。至少用一次 feel / felt，一次 look / looked。",
+    "templates": ["Last ___, I was very ___.", "I felt ___ because ___.", "My ___ looked ___.", "After that, I felt ___.", "Now I feel ___."],
+    "checklistZh": [
+      "feel / look 后面直接跟形容词，不加 like，也不加 be",
+      "讲过去的感受用 was / were、felt、looked",
+      "-ed 形容词说人的感受：I was bored / excited / worried",
+      "he / she 后面现在时用 looks、feels",
+      "句首大写，句末用英文句号"
+    ],
+    "anchors": {
+      "fail": { "en": "Last week I very nervous. I have a meeting in English. My boss look like worried. After the meeting I feel much better.", "noteZh": "I very nervous 少了 was；上周的事要用过去式 had、felt；look like worried 去掉 like，主语是 my boss，过去时写 looked worried。" },
+      "pass": { "en": "Last week, I was very nervous. I had a meeting in English. My boss looked worried. After the meeting, I felt much better.", "noteZh": "达标：was、had、looked、felt 都是过去式；looked worried 后面直接跟形容词。" },
+      "good": { "en": "Last Monday, I spoke English in a meeting for the first time. I didn't sleep much the night before, so I looked tired and felt very nervous. My coworkers said, \"Good luck!\" At first, I didn't understand the questions. But my boss smiled at me, and then I felt OK. After the meeting, I was tired but very happy.", "noteZh": "优秀：按时间讲出了感受的变化；looked tired、felt nervous、felt OK 都是动词 + 形容词；spoke、didn't understand、smiled 这些过去的说法都用对了。" }
+    }
+  }
+}

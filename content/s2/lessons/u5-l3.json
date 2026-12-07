@@ -1,0 +1,114 @@
+{
+  "id": "s2-u5-l3",
+  "stage": 2,
+  "unit": 5,
+  "order": 19,
+  "titleZh": "发生了什么",
+  "titleEn": "What happened?",
+  "canDo": [
+    "我能用 What / Where / Who did you…? 问别人过去发生的事，也能用 What happened? 开头。",
+    "我能用 heard, saw, thought, said, found out 按顺序讲一件突然发生的小事。"
+  ],
+  "dialogue": {
+    "titleZh": "语言交换时，Lee 讲昨晚的怪事",
+    "lines": [
+      { "speaker": "A", "name": "Nina", "en": "Hi, Lee. Are you OK? What happened?", "zh": "嗨，Lee。你没事吧？出什么事了？", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "I had a strange night. At two in the morning, I heard something in the kitchen.", "zh": "我昨晚遇到件怪事。半夜两点，我听到厨房里有动静。", "say": null },
+      { "speaker": "A", "name": "Nina", "en": "Really? What did you do?", "zh": "真的吗？那你怎么办的？", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "I got up and went to the kitchen. Suddenly, I saw something on the table. I thought, \"Someone is in my apartment!\"", "zh": "我起床去了厨房。突然，我看见桌子上有个东西。我心想：「有人进我家了！」", "say": null },
+      { "speaker": "A", "name": "Nina", "en": "Oh no! What did you say?", "zh": "天哪！那你说了什么？", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "I said, \"Who's there?\" Then I found out. My window was open, and a cat came in!", "zh": "我说：「谁在那儿？」然后我就明白了：我的窗户开着，一只猫钻了进来！", "say": null },
+      { "speaker": "A", "name": "Nina", "en": "A cat? I can't believe it! Where did it go?", "zh": "一只猫？真不敢相信！那它去哪儿了？", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "It ate some of my bread and left. I told my coworkers this morning, and everyone laughed.", "zh": "它吃了我一点面包就走了。我今天早上跟同事讲了，大家都笑了。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_what_happened", "ch_i_cant_believe_it", "lx_happen", "lx_suddenly", "lx_strange", "lx_someone", "iv_hear", "iv_think"],
+    "B": ["ch_where_did_you_go", "ch_what_did_you_say", "lx_find_out", "lx_story", "lx_news", "iv_say", "iv_tell", "iv_know"]
+  },
+  "grammarCardId": "g_past_wh_questions",
+  "pron": {
+    "titleZh": "wh- 疑问句降调",
+    "pointsZh": [
+      "What、Where、Who、When 开头的问句，句末语调往下走 ↘：Where did you go? ↘ What happened? ↘ 这和上一课 Did you…? 的升调 ↗ 不一样。",
+      "重音落在疑问词和最后的动词上，中间的 did you 又轻又快，连成 /dɪdʒə/：WHERE did you GO? /ˈwer dɪdʒə ˈɡoʊ/。What did you 说快了几乎连成一个词：/ˈwʌdɪdʒə/。",
+      "What did you say? 要是用升调 ↗，意思就变成「你说什么？」：没听清，或者很吃惊。普通提问用降调。",
+      "happened 的 -ed 读 /d/：/ˈhæpənd/，重音在第一个音节 HAP，后面两个音节都很轻。"
+    ],
+    "examples": [
+      { "en": "What happened?", "ipa": "/wʌt ˈhæpənd/" },
+      { "en": "Where did you go?", "ipa": "/ˈwer dɪdʒə ˈɡoʊ/" },
+      { "en": "What did you say?", "ipa": "/ˈwʌdɪdʒə ˈseɪ/" },
+      { "en": "Who did you see?", "ipa": "/ˈhuː dɪdʒə ˈsiː/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s2-u5-l3-e1", "day": "A", "type": "listenPick", "itemId": "ch_what_happened", "optionIds": ["ch_what_happened", "ch_whats_wrong", "ch_whats_up", "ch_what_a_day"], "explainZh": "What happened? 问已经发生的事。What's wrong? 问对方现在哪里不对劲。", "tag": "listening" },
+    { "id": "s2-u5-l3-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "happen", "right": "发生" },
+      { "left": "suddenly", "right": "突然" },
+      { "left": "strange", "right": "奇怪的" },
+      { "left": "someone", "right": "某人；有人" },
+      { "left": "hear", "right": "听到" }
+    ], "tag": "vocab" },
+    { "id": "s2-u5-l3-e3", "day": "A", "type": "choice", "prompt": "朋友说：My cat opened the fridge! 你很吃惊，说：", "options": ["I can't believe it.", "I can't find it.", "I don't know."], "answer": 0, "explainZh": "I can't believe it. 是听到意外的事时说的「真不敢相信」。I can't find it. 是「我找不到它」。", "tag": "chunk" },
+    { "id": "s2-u5-l3-e4", "day": "A", "type": "builder", "zh": "突然，我听到厨房里有动静。", "words": ["Suddenly,", "I", "heard", "something", "in", "the", "kitchen."], "extra": ["hear", "on"], "alternatives": ["I suddenly heard something in the kitchen."], "explainZh": "heard 是 hear 的过去式。suddenly 放在句首时后面加逗号；地点 in the kitchen 放在句末。", "tag": "word-order" },
+    { "id": "s2-u5-l3-e5", "day": "A", "type": "choice", "prompt": "I ___, \"Someone is in my apartment!\"", "options": ["thought", "thinked", "think"], "answer": 0, "explainZh": "讲昨晚的事，用过去式。think 的过去式不规则：thought /θɑːt/，和 bought 押韵。", "tag": "past" },
+
+    { "id": "s2-u5-l3-e6", "day": "B", "type": "choice", "prompt": "___ did you go last night? — I went to Ben's party.", "options": ["Where", "Who", "What time"], "answer": 0, "explainZh": "回答说的是地方（Ben's party），所以问 Where。Who 问人，What time 问几点。", "tag": "wh" },
+    { "id": "s2-u5-l3-e7", "day": "B", "type": "choice", "prompt": "哪一句是对的？", "options": ["What did you say?", "What did you said?", "What you said?"], "answer": 0, "explainZh": "疑问词 + did + 主语 + 动词原形：What did you say? did 后面不用 said；也不能省掉 did。", "tag": "did" },
+    { "id": "s2-u5-l3-e8", "day": "B", "type": "choice", "prompt": "Who ___ you the news?", "options": ["told", "did tell", "tell"], "answer": 0, "explainZh": "这里 who 是主语（谁告诉你的），后面直接用过去式 told，不加 did。比较：Who did you tell?（你告诉了谁？）", "tag": "wh" },
+    { "id": "s2-u5-l3-e9", "day": "B", "type": "cloze", "sentence": "Where did Anna ___ her phone? — In her pocket.", "answers": ["find"], "options": ["find", "found", "finding"], "explainZh": "句子里已经有 did，后面用原形 find，不用过去式 found。", "tag": "did" },
+    { "id": "s2-u5-l3-e10", "day": "B", "type": "transform", "from": "You went to the zoo.", "instructionZh": "就地点提问，用 where：你去哪儿了？", "answers": ["Where did you go?"], "hintZh": "疑问词放句首，再加帮忙提问的词。", "explainZh": "Where + did + you + go？went 变回原形 go；to the zoo 已经被 where 代替，不再保留。", "tag": "wh" },
+    { "id": "s2-u5-l3-e11", "day": "B", "type": "transform", "from": "Ben bought a new phone.", "instructionZh": "就「买了什么」提问，用 what：Ben 买了什么？", "answers": ["What did Ben buy?"], "hintZh": "a new phone 被 what 代替了。", "explainZh": "What + did + Ben + buy？bought 变回原形 buy；a new phone 由 what 代替，放到句首。", "tag": "wh" },
+    { "id": "s2-u5-l3-e12", "day": "B", "type": "transform", "from": "Mia met someone at the station.", "instructionZh": "就「见了谁」提问，用 who：Mia 在车站见了谁？", "answers": ["Who did Mia meet at the station?", "Who did Mia meet?"], "hintZh": "问的是 Mia 见到的人，Mia 还是主语。", "explainZh": "Who + did + Mia + meet？Mia 是主语，所以要用 did。别写成 Who met Mia?，那是问「谁见了 Mia」。", "tag": "wh" },
+    { "id": "s2-u5-l3-e13", "day": "B", "type": "matching", "promptZh": "把动词原形和过去式配成对。", "pairs": [
+      { "left": "say", "right": "said" },
+      { "left": "tell", "right": "told" },
+      { "left": "hear", "right": "heard" },
+      { "left": "think", "right": "thought" },
+      { "left": "know", "right": "knew" }
+    ], "explainZh": "said 读 /sed/，不读 say-d；knew 的 k 不发音，读 /nuː/，和 new 同音。", "tag": "past" },
+    { "id": "s2-u5-l3-e14", "day": "B", "type": "cloze", "sentence": "I ___ (think) it was Ben, but it was Lee.", "answers": ["thought"], "hintZh": "不规则过去式，和 bought 是一组。", "explainZh": "think → thought /θɑːt/。讲过去的想法用 thought。", "tag": "past" },
+    { "id": "s2-u5-l3-e15", "day": "B", "type": "listenPick", "itemId": "lx_strange", "optionIds": ["lx_strange", "lx_different", "lx_interesting", "lx_terrible"], "explainZh": "strange /streɪndʒ/ 只有一个音节，开头 str 三个辅音连在一起，中间别加元音。", "tag": "listening" },
+
+    { "id": "s2-u5-l3-e16", "day": "C", "type": "dictation", "text": "What happened? Where did you go?", "hintZh": "两个问句，六个词。", "explainZh": "happened 的 -ed 读 /d/，写的时候别漏掉；两句都用降调。", "tag": "dictation" },
+    { "id": "s2-u5-l3-e17", "day": "C", "type": "dictation", "text": "Someone told me the news.", "hintZh": "五个词，说你是怎么听说这件事的。", "explainZh": "told 是 tell 的过去式。news 结尾有 s，但只是一条消息也这样写。", "tag": "dictation" },
+    { "id": "s2-u5-l3-e18", "day": "C", "type": "transform", "from": "Anna heard the news at work.", "instructionZh": "就地点提问，用 where：Anna 在哪儿听到这个消息的？", "answers": ["Where did Anna hear the news?"], "hintZh": "at work 被 where 代替。", "explainZh": "Where + did + Anna + hear + the news？heard 变回原形 hear；at work 由 where 代替。", "tag": "wh" },
+    { "id": "s2-u5-l3-e19", "day": "C", "type": "choice", "prompt": "读物里，Anna 的饼干是谁吃掉的？", "options": ["老板的狗", "Lee", "老板"], "answer": 0, "explainZh": "读物里说：She saw the boss's dog with the last cookie! 是老板的狗吃的。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Who ate the cookies?",
+    "titleZh": "谁吃了饼干？",
+    "sentences": [
+      { "en": "On Monday, Anna made some cookies for her coworkers.", "zh": "星期一，Anna 给同事们做了些饼干。" },
+      { "en": "She left them on her desk and went to a meeting.", "zh": "她把饼干放在桌上，就去开会了。" },
+      { "en": "After the meeting, the cookies weren't there.", "zh": "开完会回来，饼干不见了。" },
+      { "en": "\"What happened? Where did my cookies go?\" Anna asked.", "zh": "「怎么回事？我的饼干哪儿去了？」Anna 问。" },
+      { "en": "She asked everyone, but no one knew.", "zh": "她问了每个人，可是谁也不知道。" },
+      { "en": "Anna thought, \"Someone ate my cookies!\"", "zh": "Anna 心想：「有人把我的饼干吃了！」" },
+      { "en": "Suddenly, she heard something under Lee's desk.", "zh": "突然，她听到 Lee 的桌子底下有动静。" },
+      { "en": "She looked, and she saw the boss's dog with the last cookie!", "zh": "她低头一看，原来是老板的狗，嘴边还有最后一块饼干！" },
+      { "en": "The boss came in and said, \"Oh no! I'm sorry.\"", "zh": "老板走进来说：「哎呀！真不好意思。」" },
+      { "en": "Everyone laughed, and Anna laughed, too.", "zh": "大家都笑了，Anna 也笑了。" },
+      { "en": "That night, she told her family the story.", "zh": "那天晚上，她把这件事讲给家里人听。" },
+      { "en": "On Tuesday, she made more cookies, but she didn't leave them on her desk.", "zh": "星期二，她又做了些饼干，不过这次没放在桌上。" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 4–6 句话：讲一件最近发生的奇怪或好笑的事（什么时候、听到或看到了什么、你怎么想的、最后发现是怎么回事）。最后写 1–2 个 wh- 问句问朋友。",
+    "templates": ["Last ___, something strange happened.", "Suddenly, I ___.", "I thought, \"___\"", "Then I found out. It was ___!", "What did you ___?", "Where did you ___?"],
+    "checklistZh": [
+      "讲过去的事用过去式：heard, saw, thought, said, found out",
+      "wh- 问句：疑问词 + did + 主语 + 动词原形：Where did you go?",
+      "问「发生了什么」直接说 What happened?，不加 did",
+      "suddenly 放句首时，后面加逗号",
+      "句首大写，问句末尾用英文问号"
+    ],
+    "anchors": {
+      "fail": { "en": "Last night something strange happen. I heared something in my kitchen. I think, \"Who is there?\" Where you went last weekend?", "noteZh": "讲昨晚的事要用过去式：happened、heard、thought（heared 不是英语词）；问句要加 did，动词用原形：Where did you go last weekend?" },
+      "pass": { "en": "Last night, something strange happened. I heard something in the kitchen. It was my cat. Where did you go last weekend?", "noteZh": "达标：happened、heard 用对了；wh- 问句的语序是 Where did you go，动词是原形。" },
+      "good": { "en": "Last Friday, something strange happened at work. Suddenly, I heard something under my desk. I thought, \"What is it?\" Then I found out. It was Anna's phone! She left it there before the meeting. What happened at your office this week?", "noteZh": "优秀：时间、事件、想法、结果按顺序讲清楚；suddenly、found out 用得自然；最后的 What happened…? 问句不加 did，用对了。" }
+    }
+  }
+}

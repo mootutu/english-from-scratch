@@ -1,0 +1,115 @@
+{
+  "id": "s2-u2-l4",
+  "stage": 2,
+  "unit": 2,
+  "order": 8,
+  "titleZh": "我们的菜谱",
+  "titleEn": "The recipe is easy",
+  "canDo": [
+    "我能用 a 和 the 介绍一道菜的做法：I have a recipe. The recipe is easy. Fry the eggs, then add the tomatoes.",
+    "我能说一道菜的味道（It tastes sweet.），并用 I like tomatoes. 这样不加冠词的说法讲自己喜欢吃什么。"
+  ],
+  "dialogue": {
+    "titleZh": "星期天晚上在 Lee 家的厨房",
+    "lines": [
+      { "speaker": "A", "name": "Nina", "en": "Lee, it smells good. What is it?", "zh": "Lee，好香啊。这是什么？", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "It's tomatoes and eggs. It's my favorite.", "zh": "西红柿炒鸡蛋，我最爱吃的菜。", "say": null },
+      { "speaker": "A", "name": "Nina", "en": "Can I try some?", "zh": "我能尝一点吗？", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Sure. Here you are. Enjoy your meal.", "zh": "当然，给你。请慢用。", "say": null },
+      { "speaker": "A", "name": "Nina", "en": "It's delicious! How do you make it?", "zh": "真好吃！这个怎么做？", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "It's easy. I have a recipe from my mother, and the recipe is very short. Fry the eggs, then add the tomatoes.", "zh": "很简单。我有一个我妈妈的菜谱，菜谱很短。先炒鸡蛋，再放西红柿。", "say": null },
+      { "speaker": "A", "name": "Nina", "en": "It tastes a little sweet. Do you add any sugar?", "zh": "吃起来有点甜。你放糖了吗？", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Yes, a little sugar and some salt. That's all.", "zh": "放了，一点糖，还有一些盐。就这些。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_how_do_you_make_it", "ch_it_smells_good", "ch_can_i_try_some", "lx_recipe", "lx_easy", "lx_add", "lx_try", "lx_fry"],
+    "B": ["ch_enjoy_your_meal", "lx_boil", "lx_taste", "lx_sweet", "lx_sour", "lx_salty", "lx_delicious", "lx_favorite"]
+  },
+  "grammarCardId": "g_articles_the",
+  "pron": {
+    "titleZh": "the 的两种读音：/ðə/ 和 /ði/",
+    "pointsZh": [
+      "the 后面的词以辅音开头时，读轻轻的 /ðə/：the recipe /ðə ˈresəpi/，the tomatoes /ðə təˈmeɪt̬oʊz/。",
+      "the 后面的词以元音开头时，读 /ði/，和后面的元音连在一起：the eggs /ði ˈeɡz/，the onion /ði ˈʌnjən/，the oil /ði ˈɔɪl/。",
+      "看的是读音，不是字母：hour 的 h 不发音，所以是 /ði ˈaʊər/；the US 的 U 读 /juː/，以 /j/ 开头，所以是 /ðə ˌjuː ˈes/。",
+      "th 的 /ð/：舌尖轻轻放在上下牙之间，声带振动。不要读成「Z」或「D」。the 读得很轻，和后面的词连成一个意群。"
+    ],
+    "examples": [
+      { "en": "The recipe is easy.", "ipa": "/ðə ˈresəpi ɪz ˈiːzi/" },
+      { "en": "Fry the eggs.", "ipa": "/ˈfraɪ ði ˈeɡz/" },
+      { "en": "Add the onion.", "ipa": "/ˈæd ði ˈʌnjən/" },
+      { "en": "Add the tomatoes.", "ipa": "/ˈæd ðə təˈmeɪt̬oʊz/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s2-u2-l4-e1", "day": "A", "type": "listenPick", "itemId": "ch_it_smells_good", "optionIds": ["ch_it_smells_good", "ch_its_really_nice", "ch_sounds_good", "ch_how_cute"], "tag": "listening" },
+    { "id": "s2-u2-l4-e2", "day": "A", "type": "matching", "promptZh": "做饭的词，把英文和中文配成对。", "pairs": [
+      { "left": "recipe", "right": "菜谱；做法" },
+      { "left": "easy", "right": "容易的；简单的" },
+      { "left": "add", "right": "加；放进" },
+      { "left": "fry", "right": "炒；煎；炸" },
+      { "left": "try", "right": "试；尝一尝" }
+    ], "tag": "vocab" },
+    { "id": "s2-u2-l4-e3", "day": "A", "type": "choice", "prompt": "朋友在吃一道你没吃过的菜，你也想尝尝。你说：", "options": ["Can I try some?", "Can I try it on?", "Help yourself."], "answer": 0, "explainZh": "Can I try some? 是「我能尝一点吗」。Can I try it on? 是在商店试穿衣服；Help yourself. 是请别人随便吃。", "tag": "chunk" },
+    { "id": "s2-u2-l4-e4", "day": "A", "type": "choice", "prompt": "I have a recipe. ___ recipe is from my mother.", "options": ["The", "A", "An"], "answer": 0, "explainZh": "第一句说了 a recipe，第二句说的就是这个菜谱，对方已经知道是哪一个，用 The。", "tag": "article" },
+    { "id": "s2-u2-l4-e5", "day": "A", "type": "builder", "zh": "这个怎么做？", "words": ["How", "do", "you", "make", "it?"], "extra": ["does", "are"], "explainZh": "问做法：How do you make it? 主语是 you，用 do。", "tag": "wh" },
+
+    { "id": "s2-u2-l4-e6", "day": "B", "type": "choice", "prompt": "「我喜欢西红柿。」（泛指，不是哪几个）", "options": ["I like tomatoes.", "I like the tomato.", "I like a tomato."], "answer": 0, "explainZh": "泛泛地说喜欢一类东西，用复数，不加冠词：I like tomatoes. I like the tomato. 是「我喜欢这个西红柿」。", "tag": "article" },
+    { "id": "s2-u2-l4-e7", "day": "B", "type": "cloze", "sentence": "There's an egg in the fridge. Fry ___ egg in some oil.", "answers": ["the"], "options": ["the", "an", "a"], "explainZh": "第二次提到同一个鸡蛋，用 the。egg 以元音开头，这里的 the 读 /ði/。", "tag": "article" },
+    { "id": "s2-u2-l4-e8", "day": "B", "type": "choice", "prompt": "「米饭很便宜。」（泛指米饭这种东西）", "options": ["Rice is cheap.", "The rices are cheap.", "A rice is cheap."], "answer": 0, "explainZh": "rice 不能数，泛指时不加冠词，也不加 -s：Rice is cheap.", "tag": "article" },
+    { "id": "s2-u2-l4-e9", "day": "B", "type": "transform", "from": "A recipe is easy.", "instructionZh": "前面一句是 I have a recipe.，这句说的就是那个菜谱。只改冠词：这个菜谱很简单。", "answers": ["The recipe is easy."], "hintZh": "对方已经知道是哪一个菜谱了", "explainZh": "第一次提到用 a，再说同一个东西用 the：I have a recipe. The recipe is easy.", "tag": "article" },
+    { "id": "s2-u2-l4-e10", "day": "B", "type": "transform", "from": "It's sweet.", "instructionZh": "用 taste 改写：它尝起来是甜的。", "answers": ["It tastes sweet."], "hintZh": "taste 后面直接接形容词，注意 it 后面的动词", "explainZh": "taste（尝起来）后面直接接形容词：It tastes sweet. it 是第三人称单数，tastes 要加 -s。不说 It's taste sweet.", "tag": "verb-pattern" },
+    { "id": "s2-u2-l4-e11", "day": "B", "type": "matching", "promptZh": "说味道，把英文和中文配成对。", "pairs": [
+      { "left": "sweet", "right": "甜的" },
+      { "left": "sour", "right": "酸的" },
+      { "left": "salty", "right": "咸的" },
+      { "left": "delicious", "right": "好吃的" },
+      { "left": "boil", "right": "煮；烧开" }
+    ], "explainZh": "salty 就是 salt（盐）加 -y：咸的。spicy（辣的，本单元第一课学过）也是这样构成的。", "tag": "vocab" },
+    { "id": "s2-u2-l4-e12", "day": "B", "type": "cloze", "sentence": "There's a lot of salt in the soup. It's very ___.", "answers": ["salty"], "options": ["salty", "sweet", "sour"], "explainZh": "盐放多了，汤就咸：salty。sweet 是甜，sour 是酸。", "tag": "vocab" },
+    { "id": "s2-u2-l4-e13", "day": "B", "type": "cloze", "sentence": "___ the water, then add the dumplings.", "answers": ["Boil"], "options": ["Boil", "Fry", "Taste"], "explainZh": "煮饺子要先把水烧开：Boil the water. 做法用动词原形开头，像祈使句。", "tag": "vocab" },
+    { "id": "s2-u2-l4-e14", "day": "B", "type": "choice", "prompt": "服务员把菜端上桌，常说哪一句？", "options": ["Enjoy your meal.", "Can I try some?", "How do you make it?"], "answer": 0, "explainZh": "Enjoy your meal. 是「请慢用」，服务员上菜或主人请客时说。另外两句是客人说的。", "tag": "chunk" },
+    { "id": "s2-u2-l4-e15", "day": "B", "type": "listenPick", "itemId": "lx_delicious", "optionIds": ["lx_delicious", "lx_different", "lx_expensive", "lx_favorite"], "explainZh": "delicious 重音在第二个音节：de-LI-cious /dɪˈlɪʃəs/，ci 读 /ʃ/。", "tag": "listening" },
+
+    { "id": "s2-u2-l4-e16", "day": "C", "type": "dictation", "text": "I have a recipe from my mother.", "hintZh": "七个词，说菜谱是谁给的。", "explainZh": "第一次提到菜谱用 a recipe。recipe 有三个音节 /ˈresəpi/，结尾的 e 要读出来，读 /i/。", "tag": "dictation" },
+    { "id": "s2-u2-l4-e17", "day": "C", "type": "dictation", "text": "Fry the eggs, then add the tomatoes.", "hintZh": "七个词，两个动作。", "explainZh": "the eggs 的 the 读 /ði/，the tomatoes 的 the 读 /ðə/。tomatoes 是 tomato 加 -es。", "tag": "dictation" },
+    { "id": "s2-u2-l4-e18", "day": "C", "type": "transform", "from": "I have an onion and a carrot.", "instructionZh": "接着说做法：把这个洋葱和这根胡萝卜炒一炒。用 Fry 开头。", "answers": ["Fry the onion and the carrot.", "Fry the onion and carrot."], "hintZh": "说的就是前面提到的那两样", "explainZh": "第二次提到同样的东西，an 和 a 都换成 the：Fry the onion and the carrot. 第二个 the 也可以省略。", "tag": "article" },
+    { "id": "s2-u2-l4-e19", "day": "C", "type": "choice", "prompt": "读物里，汤有时候有点酸，Ben 会怎么做？", "options": ["加一点糖", "加一点盐", "多煮二十分钟"], "answer": 0, "explainZh": "读物里说：Sometimes the soup is a little sour, so he adds some sugar.", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Ben's tomato soup",
+    "titleZh": "Ben 的番茄汤",
+    "sentences": [
+      { "en": "Ben is from Canada, and he cooks every weekend.", "zh": "Ben 来自加拿大，他每个周末都做饭。" },
+      { "en": "His favorite recipe is tomato soup.", "zh": "他最喜欢的菜谱是番茄汤。" },
+      { "en": "The recipe is from his mother, and it's very easy.", "zh": "这个菜谱是他妈妈教的，非常简单。" },
+      { "en": "He needs some tomatoes, an onion, some garlic, a little oil and some salt.", "zh": "他要用几个西红柿、一个洋葱、一些蒜、一点油和一些盐。" },
+      { "en": "He fries the onion and the garlic in the oil.", "zh": "他用油把洋葱和蒜炒一炒。" },
+      { "en": "Then he adds the tomatoes and some water.", "zh": "然后放入西红柿和一些水。" },
+      { "en": "He boils the soup for twenty minutes.", "zh": "他把汤煮二十分钟。" },
+      { "en": "After that, he tastes it and adds the salt.", "zh": "然后他尝一尝，再放盐。" },
+      { "en": "Sometimes the soup is a little sour, so he adds some sugar, too.", "zh": "有时候汤有点酸，他就再放一点糖。" },
+      { "en": "Today Mia is in the kitchen with Ben.", "zh": "今天 Mia 和 Ben 一起在厨房里。" },
+      { "en": "\"It smells good. Can I try some?\" she asks.", "zh": "「好香啊，我能尝一点吗？」她问。" },
+      { "en": "She tastes the soup. \"It's delicious, Ben! It isn't salty, and it isn't sour.\"", "zh": "她尝了尝汤。「真好喝，Ben！不咸，也不酸。」" },
+      { "en": "Ben smiles. \"Thanks. Tomatoes are my favorite.\"", "zh": "Ben 笑了。「谢谢。我最爱西红柿了。」" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 4–6 句话：介绍你最喜欢的一道菜和它的做法。第一次提到用 a / an，再提到同一样东西用 the；做法用动词原形开头（Fry …, Add …）；最后说说味道。",
+    "templates": ["My favorite food is ___.", "I have a recipe from ___.", "The recipe is ___.", "Fry the ___.", "Then add some ___.", "It tastes ___."],
+    "checklistZh": [
+      "第一次提到用 a / an，再提到同一样东西用 the",
+      "泛指一类东西不加 the：I like tomatoes. Rice is cheap.",
+      "做法用动词原形开头：Fry …, Add …, Boil …",
+      "taste 后面直接接形容词：It tastes sweet.（不说 It's taste sweet.）",
+      "句首大写，句末用英文句号"
+    ],
+    "anchors": {
+      "fail": { "en": "My favorite food is the tomatoes and eggs. I have recipe. A recipe is easy. Fry egg, then add tomato. It's taste sweet.", "noteZh": "泛指的菜名不加 the；I have recipe 少了 a；第二次提到菜谱用 The recipe；Fry egg 和 add tomato 要用 the eggs、the tomatoes；味道说 It tastes sweet." },
+      "pass": { "en": "My favorite food is tomatoes and eggs. I have a recipe from my mother. The recipe is easy. Fry the eggs, then add the tomatoes. It tastes sweet.", "noteZh": "达标：a recipe 和 The recipe 用对了；做法用动词原形开头；It tastes sweet. 也对。" },
+      "good": { "en": "My favorite food is tomatoes and eggs. I have a recipe from my mother, and the recipe is very easy. Fry three eggs in some oil. Then add two tomatoes and a little sugar. It tastes sweet and a little sour. It's delicious with rice.", "noteZh": "优秀：冠词都用对了；做法有数量（three eggs, a little sugar），读的人能照着做；用 sweet and a little sour 说清楚味道，最后一句也很自然。" }
+    }
+  }
+}

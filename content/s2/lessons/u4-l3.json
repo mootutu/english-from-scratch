@@ -1,0 +1,113 @@
+{
+  "id": "s2-u4-l3",
+  "stage": 2,
+  "unit": 4,
+  "order": 15,
+  "titleZh": "什么时候、在哪里",
+  "titleEn": "When and where",
+  "canDo": [
+    "我能用 yesterday、last week、two days ago、this morning、just now 说事情是什么时候发生的。",
+    "我能按「谁 + 做了什么 + 在哪儿 + 什么时候」的顺序说句子：I played basketball in the park yesterday.",
+    "我能写对 stopped、studied、chatted 这类 -ed 的拼写。"
+  ],
+  "dialogue": {
+    "titleZh": "午休时间，Ben 和 Lee",
+    "lines": [
+      { "speaker": "A", "name": "Ben", "en": "Lee, are you OK? You're very quiet today.", "zh": "Lee，你没事吧？你今天话好少。", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "I'm tired. I chatted with Nina online until midnight.", "zh": "我好累。我跟 Nina 在网上聊到半夜。", "say": null },
+      { "speaker": "A", "name": "Ben", "en": "Until midnight? Why?", "zh": "聊到半夜？为什么？", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "We practiced English for two hours. Then this morning I hurried to the subway, and I dropped my phone outside the station.", "zh": "我们练了两个小时英语。今天早上我又急着赶地铁，在车站外面把手机摔了。", "say": null },
+      { "speaker": "A", "name": "Ben", "en": "Oh, Lee. Is it broken?", "zh": "哎呀，Lee。摔坏了吗？", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Yes. Look, it doesn't work now.", "zh": "坏了。你看，现在用不了。", "say": null },
+      { "speaker": "A", "name": "Ben", "en": "Let me see. I dropped my phone the other day, and I fixed it.", "zh": "我看看。我前几天也摔过手机，后来自己修好了。", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Really? Thanks, Ben.", "zh": "真的吗？谢谢你，Ben。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_this_morning", "lx_until", "lx_midnight", "lx_chat", "lx_practice", "lx_drop", "lx_outside", "lx_hurry"],
+    "B": ["lx_last", "lx_ago", "lx_the_day_before_yesterday", "lx_fix", "lx_broken", "ch_two_days_ago", "ch_the_other_day", "ch_just_now"]
+  },
+  "grammarCardId": "g_word_order",
+  "pron": {
+    "titleZh": "-ed 和后面的元音连读",
+    "pointsZh": [
+      "-ed 后面的词以元音开头时，-ed 的 /t/ 或 /d/ 会「搬」到下一个词上，两个词连成一串：worked at → work-tat，dropped it → drop-tit，stayed at → stay-dat，fixed it → fix-tit。",
+      "连读的时候 -ed 不能丢：I dropped it 和 I drop it 只差一个 /t/，正是这个 /t/ 告诉别人事情已经过去了。",
+      "/ɪd/ 本身以元音开头，前面的 t、d 也会连上来：visited → visi-ted，chatted online → cha-ted online。整串读顺，中间不要停。"
+    ],
+    "examples": [
+      { "en": "I worked at home.", "ipa": "/aɪ ˈwɝːkt ət ˈhoʊm/" },
+      { "en": "I dropped it.", "ipa": "/aɪ ˈdrɑːpt ɪt/" },
+      { "en": "He fixed it.", "ipa": "/hi ˈfɪkst ɪt/" },
+      { "en": "We practiced English.", "ipa": "/wi ˈpræktɪst ˈɪŋɡlɪʃ/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s2-u4-l3-e1", "day": "A", "type": "listenPick", "itemId": "ch_this_morning", "optionIds": ["ch_this_morning", "ch_this_week", "ch_every_day", "ch_at_the_moment"], "tag": "listening" },
+    { "id": "s2-u4-l3-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "chat", "right": "聊天" },
+      { "left": "practice", "right": "练习" },
+      { "left": "drop", "right": "（不小心）掉" },
+      { "left": "outside", "right": "在外面" },
+      { "left": "hurry", "right": "赶紧；匆忙" }
+    ], "tag": "vocab" },
+    { "id": "s2-u4-l3-e3", "day": "A", "type": "choice", "prompt": "「我们在网上聊到半夜。」英语怎么说？", "options": ["We chatted online until midnight.", "We online chatted until midnight.", "We until midnight chatted online."], "answer": 0, "explainZh": "先说谁、做什么（We chatted），再说在哪儿、怎么做（online），最后说时间（until midnight）。中文把「在网上」「到半夜」放在动词前，英语放在后面。", "tag": "word-order" },
+    { "id": "s2-u4-l3-e4", "day": "A", "type": "builder", "zh": "我今天早上在家练了英语。", "words": ["I", "practiced", "English", "at", "home", "this", "morning."], "extra": ["in", "practice"], "alternatives": ["This morning I practiced English at home.", "This morning, I practiced English at home."], "explainZh": "地点 at home 在前，时间 this morning 在后；this morning 前面不加 in。时间也可以放在句首。", "tag": "word-order" },
+
+    { "id": "s2-u4-l3-e5", "day": "B", "type": "choice", "prompt": "哪一句的语序是对的？", "options": ["I played basketball in the park yesterday.", "I yesterday in the park played basketball.", "I played yesterday basketball in the park."], "answer": 0, "explainZh": "英语的常规顺序：谁 + 做什么 + 什么 + 在哪儿 + 什么时候。yesterday 不放在主语和动词中间，也不放在动词和宾语中间。", "tag": "word-order" },
+    { "id": "s2-u4-l3-e6", "day": "B", "type": "cloze", "sentence": "Ben ___ (study) Chinese the day before yesterday.", "answers": ["studied"], "hintZh": "看 study 最后两个字母。", "explainZh": "辅音字母 + y 结尾，把 y 变成 i 再加 -ed：study → studied。play、stay 是元音 + y，直接加 -ed。", "tag": "past" },
+    { "id": "s2-u4-l3-e7", "day": "B", "type": "cloze", "sentence": "The taxi ___ (stop) at the corner just now.", "answers": ["stopped"], "hintZh": "短词，一个元音 + 一个辅音结尾。", "explainZh": "stop 是「一个元音 + 一个辅音」结尾的短词，先双写 p 再加 -ed：stopped。和 -ing 的规则一样：stopping。", "tag": "past" },
+    { "id": "s2-u4-l3-e8", "day": "B", "type": "transform", "from": "I in the park yesterday played basketball.", "instructionZh": "把语序改对：我昨天在公园打了篮球。", "answers": ["I played basketball in the park yesterday.", "Yesterday I played basketball in the park.", "Yesterday, I played basketball in the park."], "hintZh": "谁 + 做什么 + 在哪儿 + 什么时候", "explainZh": "动词 played 紧跟在 I 后面，宾语 basketball 跟着动词，地点 in the park 在后，时间 yesterday 放最后；也可以把 yesterday 放到句首。", "tag": "word-order" },
+    { "id": "s2-u4-l3-e9", "day": "B", "type": "transform", "from": "Lee chats with Nina online every evening.", "instructionZh": "改成过去的事，把 every evening 换成 last night：Lee 昨晚和 Nina 在网上聊天了。", "answers": ["Lee chatted with Nina online last night.", "Last night Lee chatted with Nina online.", "Last night, Lee chatted with Nina online.", "Lee chatted online with Nina last night.", "Last night Lee chatted online with Nina.", "Last night, Lee chatted online with Nina."], "hintZh": "chat 是短词，注意 -ed 的拼写", "explainZh": "chat 是「一个元音 + 一个辅音」结尾的短词，双写 t：chatted。过去式不加 -s。last night 前面不加 in 或 at。", "tag": "past" },
+    { "id": "s2-u4-l3-e10", "day": "B", "type": "choice", "prompt": "___ week I visited my parents.", "options": ["Last", "In last", "On last"], "answer": 0, "explainZh": "last week、last night、last Monday 前面都不加介词。和 this week、next week 一样。", "tag": "prep" },
+    { "id": "s2-u4-l3-e11", "day": "B", "type": "choice", "prompt": "「两天前」英语怎么说？", "options": ["two days ago", "before two days", "ago two days"], "answer": 0, "explainZh": "ago 放在时间段的后面：two days ago、a week ago。中文「两天前」的「前」在后面，英语 ago 也在后面，不用 before。", "tag": "word-order" },
+    { "id": "s2-u4-l3-e12", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "last", "right": "上一个的" },
+      { "left": "ago", "right": "……以前" },
+      { "left": "the day before yesterday", "right": "前天" },
+      { "left": "fix", "right": "修理；修好" },
+      { "left": "broken", "right": "坏了的" }
+    ], "explainZh": "fix 以 x 结尾，过去式直接加 -ed：fixed，x 不双写。broken 是形容词，前面要有 be：It's broken.", "tag": "vocab" },
+    { "id": "s2-u4-l3-e13", "day": "B", "type": "cloze", "sentence": "I called Anna ___. She's on her way.", "answers": ["just now"], "options": ["just now", "the other day", "two days ago"], "explainZh": "「她已经在路上了」，说明电话是刚才打的：just now。the other day 是前几天，two days ago 是两天前。", "tag": "chunk" },
+    { "id": "s2-u4-l3-e14", "day": "B", "type": "listenPick", "itemId": "lx_midnight", "optionIds": ["lx_midnight", "lx_night", "lx_afternoon", "lx_yesterday"], "explainZh": "midnight /ˈmɪdnaɪt/ 重音在 mid 上，gh 不发音。night 只有一个音节。", "tag": "listening" },
+
+    { "id": "s2-u4-l3-e15", "day": "C", "type": "dictation", "text": "I dropped my phone this morning.", "hintZh": "六个词，说今天早上出的意外。", "explainZh": "dropped 双写 p，-ed 读 /t/，很轻，和 my 中间几乎没有停顿，写的时候不能漏。", "tag": "dictation" },
+    { "id": "s2-u4-l3-e16", "day": "C", "type": "dictation", "text": "We practiced English until midnight.", "hintZh": "五个词，说昨晚练到几点。", "explainZh": "practice 以 e 结尾，只加 -d：practiced，-ed 读 /t/。until 只有一个 l。English 首字母大写。", "tag": "dictation" },
+    { "id": "s2-u4-l3-e17", "day": "C", "type": "transform", "from": "Mia studies at the library.", "instructionZh": "改成过去的事，句末加上 the day before yesterday：Mia 前天在图书馆学习。", "answers": ["Mia studied at the library the day before yesterday.", "The day before yesterday Mia studied at the library.", "The day before yesterday, Mia studied at the library."], "hintZh": "studies 换成过去式，时间放在地点后面", "explainZh": "study → studied（y 变 i 加 -ed），过去式不加 -s。地点 at the library 在前，时间在后，或者把时间放到句首。", "tag": "past" },
+    { "id": "s2-u4-l3-e18", "day": "C", "type": "choice", "prompt": "读物里，Ben 前天出了什么事？", "options": ["他把眼镜摔坏了", "他在医院待到半夜", "他喝了一碗很辣的汤"], "answer": 0, "explainZh": "读物里说：The day before yesterday, he dropped his glasses in the kitchen. 待到半夜是星期一，辣汤是昨天。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Ben's busy week",
+    "titleZh": "Ben 忙碌的一周",
+    "sentences": [
+      { "en": "Last week was very busy for Ben.", "zh": "上周 Ben 特别忙。" },
+      { "en": "On Monday, he worked at the hospital until midnight.", "zh": "星期一，他在医院一直工作到半夜。" },
+      { "en": "On Wednesday, he practiced Chinese with his teacher for two hours.", "zh": "星期三，他跟老师练了两个小时中文。" },
+      { "en": "The day before yesterday, he dropped his glasses in the kitchen.", "zh": "前天，他在厨房把眼镜摔了。" },
+      { "en": "They were broken, and he tried to fix them for an hour.", "zh": "眼镜坏了，他花了一个小时想把它修好。" },
+      { "en": "Yesterday, he stopped at a small restaurant on his way home.", "zh": "昨天，他在回家的路上去了一家小饭馆。" },
+      { "en": "He chatted with the waiter and tried a new soup.", "zh": "他和服务员聊了几句，尝了一道没吃过的汤。" },
+      { "en": "It was very spicy, and Ben cried a little.", "zh": "汤特别辣，Ben 都辣出了眼泪。" },
+      { "en": "This morning, he hurried to the bus stop, but the bus was late.", "zh": "今天早上，他急忙赶到公交站，可是公交车晚点了。" },
+      { "en": "He arrived at the hospital at eight thirty.", "zh": "他八点半才到医院。" },
+      { "en": "He called Lee just now.", "zh": "刚才，他给 Lee 打了个电话。" },
+      { "en": "Now he wants a quiet weekend.", "zh": "现在他只想过一个安静的周末。" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 4–5 句话，说说你最近几天做过的事。每句都写上时间（yesterday、the day before yesterday、two days ago、last week、this morning、just now），并且按「谁 + 做了什么 + 在哪儿 + 什么时候」的顺序写。",
+    "templates": ["I ___ at ___ yesterday.", "The day before yesterday, I ___.", "Two days ago, I ___.", "Last week, I ___.", "This morning, I ___."],
+    "checklistZh": [
+      "时间放在句末或句首，不放在主语和动词中间",
+      "地点在前，时间在后：at the office until midnight",
+      "last week、this morning、yesterday 前面不加 in / on",
+      "ago 放在时间段后面：two days ago",
+      "注意 -ed 的拼写：stopped, studied, chatted"
+    ],
+    "anchors": {
+      "fail": { "en": "I yesterday at home cleaned the kitchen. In last week I studyed English. Before two days I stoped at the library.", "noteZh": "yesterday 和 at home 要放到动词后面：I cleaned the kitchen at home yesterday.；last week 前面去掉 in；study 的过去式是 studied；「两天前」是 two days ago；stop 要双写 p：stopped。" },
+      "pass": { "en": "I cleaned the kitchen at home yesterday. Last week I studied English. Two days ago, I stopped at the library.", "noteZh": "达标：三句的语序都对，时间在句末或句首；studied 和 stopped 拼写正确；last week 前面没有介词。" },
+      "good": { "en": "Last week was busy. I worked at the office until nine every day. Two days ago, I dropped my phone outside the station, but it wasn't broken. Yesterday I practiced English with my friend online. This morning I hurried to work, and I arrived just in time.", "noteZh": "优秀：每句都有清楚的时间，地点和时间的顺序都对；dropped、practiced、hurried 拼写正确；用 but 和 and 把两件事连起来，读起来很顺。" }
+    }
+  }
+}

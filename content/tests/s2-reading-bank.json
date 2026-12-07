@@ -1,0 +1,256 @@
+{
+  "reading": [
+    {
+      "id": "s2rd-1", "titleEn": "An Email from Anna", "titleZh": "Anna 的一封邮件",
+      "sentences": [
+        { "en": "Hi Nina, how are you?", "zh": "嗨，Nina，你好吗？", "say": null },
+        { "en": "I'm sorry I didn't call you last week.", "zh": "对不起，上周我没给你打电话。", "say": null },
+        { "en": "I was very busy at work, and then I went to Xi'an with my parents for three days.", "zh": "我工作很忙，然后又和我爸妈去了西安，玩了三天。", "say": null },
+        { "en": "We took the train on Friday morning and arrived in the afternoon.", "zh": "我们星期五早上坐火车出发，下午到的。", "say": null },
+        { "en": "The hotel was small, but it was near the old city wall.", "zh": "酒店不大，但离古城墙很近。", "say": null },
+        { "en": "On Saturday, we visited a famous museum, and my father took a lot of photos.", "zh": "星期六我们参观了一家有名的博物馆，我爸爸拍了很多照片。", "say": null },
+        { "en": "In the evening, we ate dumplings at a busy restaurant.", "zh": "晚上我们在一家很热闹的餐馆吃了饺子。", "say": null },
+        { "en": "The food was delicious, but it was too spicy for my mom.", "zh": "东西很好吃，但对我妈妈来说太辣了。", "say": null },
+        { "en": "On Sunday, it rained all day, so we stayed at the hotel and played cards.", "zh": "星期天下了一整天雨，所以我们待在酒店里打牌。", "say": null },
+        { "en": "We came back to Chengdu on Sunday night.", "zh": "我们星期天晚上回到了成都。", "say": null },
+        { "en": "Now I'm back at work, and I'm writing this email on my lunch break.", "zh": "现在我回来上班了，正在午休的时候给你写这封邮件。", "say": null },
+        { "en": "Are you free next Saturday?", "zh": "你下周六有空吗？", "say": null },
+        { "en": "Let's have coffee together, and I can show you my photos.", "zh": "我们一起喝杯咖啡吧，我可以给你看看我的照片。", "say": null },
+        { "en": "Talk to you later!", "zh": "回头聊！", "say": null }
+      ],
+      "questions": [
+        { "id": "s2rd-1-q1", "prompt": "Why didn't Anna call Nina last week?", "options": ["She lost her phone.", "She was busy, and then she went on a trip.", "She was sick."], "answer": 1,
+          "explainZh": "看这两句：\"I'm sorry I didn't call you last week. I was very busy at work, and then I went to Xi'an …\"。她先是工作忙，然后去了西安。" },
+        { "id": "s2rd-1-q2", "prompt": "How did Anna and her parents get to Xi'an?", "options": ["by plane", "by car", "by train"], "answer": 2,
+          "explainZh": "看这一句：\"We took the train on Friday morning and arrived in the afternoon.\"。took the train 就是坐火车。" },
+        { "id": "s2rd-1-q3", "prompt": "What did Anna's father do at the museum?", "options": ["He took a lot of photos.", "He bought a gift.", "He played cards."], "answer": 0,
+          "explainZh": "看这一句：\"On Saturday, we visited a famous museum, and my father took a lot of photos.\"。打牌是星期天在酒店里的事。" },
+        { "id": "s2rd-1-q4", "prompt": "Why did they stay at the hotel on Sunday?", "options": ["because it was too hot", "because it rained all day", "because her mom was tired"], "answer": 1,
+          "explainZh": "看这一句：\"On Sunday, it rained all day, so we stayed at the hotel and played cards.\"。so 前面说的就是原因：下了一整天雨。" },
+        { "id": "s2rd-1-q5", "prompt": "What is Anna doing now?", "options": ["She's having coffee with Nina.", "She's taking the train home.", "She's writing an email at work."], "answer": 2,
+          "explainZh": "看这一句：\"Now I'm back at work, and I'm writing this email on my lunch break.\"。和 Nina 喝咖啡是她想下周六做的事，还没发生。" }
+      ]
+    },
+    {
+      "id": "s2rd-2", "titleEn": "A Day by the Lake", "titleZh": "湖边的一天",
+      "sentences": [
+        { "en": "Hi, I'm Ben, a doctor from Canada, and I live in Chengdu.", "zh": "你好，我是 Ben，一名来自加拿大的医生，住在成都。", "say": null },
+        { "en": "On weekends, I usually stay home because I'm tired after a long week at the hospital.", "zh": "周末我一般待在家里，因为在医院忙了一周，很累。", "say": null },
+        { "en": "But last Saturday, my friend Lee invited me on a day trip.", "zh": "不过上周六，我的朋友 Lee 约我去玩一天。", "say": null },
+        { "en": "We got up at six and took a bus to a big lake outside the city.", "zh": "我们六点起床，坐公交车去了城外的一个大湖。", "say": null },
+        { "en": "The weather was sunny and warm.", "zh": "天气晴朗又暖和。", "say": null },
+        { "en": "First, we walked along the lake for two hours.", "zh": "我们先沿着湖边走了两个小时。", "say": null },
+        { "en": "Then we had a picnic under a tree.", "zh": "然后我们在一棵树下野餐。", "say": null },
+        { "en": "Lee brought sandwiches, and I brought fruit and juice.", "zh": "Lee 带了三明治，我带了水果和果汁。", "say": null },
+        { "en": "After lunch, Lee took photos of the birds, and I took a nap.", "zh": "午饭后，Lee 去拍鸟，我睡了个午觉。", "say": null },
+        { "en": "In the afternoon, we went fishing, but we didn't catch anything.", "zh": "下午我们去钓鱼，可是什么也没钓到。", "say": null },
+        { "en": "Lee laughed and said, \"The fish don't like us!\"", "zh": "Lee 笑着说：「这些鱼不喜欢我们！」", "say": null },
+        { "en": "We got home at eight, tired but very happy.", "zh": "我们八点到家，很累，但是很开心。", "say": null },
+        { "en": "Now I'm looking at the photos, and I want to go back next month.", "zh": "现在我正在看这些照片，下个月我还想再去。", "say": null }
+      ],
+      "questions": [
+        { "id": "s2rd-2-q1", "prompt": "What does Ben usually do on weekends?", "options": ["He goes fishing.", "He stays home.", "He works at the hospital."], "answer": 1,
+          "explainZh": "看这一句：\"On weekends, I usually stay home because I'm tired after a long week at the hospital.\"。usually 说的是平时的习惯，钓鱼只是上周六的事。" },
+        { "id": "s2rd-2-q2", "prompt": "How did Ben and Lee get to the lake?", "options": ["by bus", "by train", "by car"], "answer": 0,
+          "explainZh": "看这一句：\"We got up at six and took a bus to a big lake outside the city.\"。took a bus 就是坐公交车。" },
+        { "id": "s2rd-2-q3", "prompt": "What did Ben bring for the picnic?", "options": ["sandwiches", "fruit and juice", "a camera"], "answer": 1,
+          "explainZh": "看这一句：\"Lee brought sandwiches, and I brought fruit and juice.\"。I 是 Ben 自己，三明治是 Lee 带的。" },
+        { "id": "s2rd-2-q4", "prompt": "What did Lee do after lunch?", "options": ["He took photos of the birds.", "He took a nap.", "He walked along the lake."], "answer": 0,
+          "explainZh": "看这一句：\"After lunch, Lee took photos of the birds, and I took a nap.\"。睡午觉的是 Ben。" },
+        { "id": "s2rd-2-q5", "prompt": "Did they catch any fish?", "options": ["Yes, a lot.", "Yes, one big fish.", "No, they didn't."], "answer": 2,
+          "explainZh": "看这一句：\"In the afternoon, we went fishing, but we didn't catch anything.\"。didn't catch anything 就是一条也没钓到，所以 Lee 开玩笑说鱼不喜欢他们。" }
+      ]
+    },
+    {
+      "id": "s2rd-3", "titleEn": "To My Neighbor", "titleZh": "给邻居的一张字条",
+      "sentences": [
+        { "en": "Hi! I'm Mia, and I live across from you.", "zh": "你好！我是 Mia，住在你对门。", "say": null },
+        { "en": "I'm a nurse, and I work at night, so I usually sleep in the morning.", "zh": "我是护士，上夜班，所以一般上午睡觉。", "say": null },
+        { "en": "I want to say thank you for yesterday.", "zh": "我想谢谢你昨天帮了我。", "say": null },
+        { "en": "Yesterday morning, I came home from the hospital at seven.", "zh": "昨天早上七点，我从医院下班回家。", "say": null },
+        { "en": "I was very tired, and I couldn't find my keys.", "zh": "我很累，而且找不到钥匙了。", "say": null },
+        { "en": "I looked everywhere: in my bag, in my coat pockets and on the street.", "zh": "我到处都找了：包里、外套口袋里，还有街上。", "say": null },
+        { "en": "Then I remembered: I left them on my desk at work!", "zh": "后来我想起来了：我把钥匙忘在单位的桌子上了！", "say": null },
+        { "en": "I called the hospital, but no one answered.", "zh": "我给医院打电话，可是没人接。", "say": null },
+        { "en": "It was cold, so I sat outside my door and waited.", "zh": "外面很冷，我只好坐在家门口等。", "say": null },
+        { "en": "Then you opened your door and asked, \"Are you OK?\"", "zh": "这时你打开门，问我：「你还好吗？」", "say": null },
+        { "en": "You gave me a cup of hot tea, and I waited in your living room.", "zh": "你给了我一杯热茶，让我在你家客厅里等。", "say": null },
+        { "en": "At ten, my coworker brought my keys.", "zh": "十点钟，我的同事把钥匙送来了。", "say": null },
+        { "en": "You really helped me.", "zh": "你真的帮了我大忙。", "say": null },
+        { "en": "Today I'm making dumplings for you.", "zh": "今天我正在给你包饺子。", "say": null },
+        { "en": "Are you free this evening?", "zh": "你今天晚上有空吗？", "say": null }
+      ],
+      "questions": [
+        { "id": "s2rd-3-q1", "prompt": "Why does Mia usually sleep in the morning?", "options": ["She works at night.", "She is sick.", "She gets up late."], "answer": 0,
+          "explainZh": "看这一句：\"I'm a nurse, and I work at night, so I usually sleep in the morning.\"。so 前面就是原因：她上夜班。" },
+        { "id": "s2rd-3-q2", "prompt": "Where were Mia's keys?", "options": ["in her coat pocket", "on her desk at work", "on the street"], "answer": 1,
+          "explainZh": "看这一句：\"Then I remembered: I left them on my desk at work!\"。口袋和街上都是她找过、但没找到的地方。" },
+        { "id": "s2rd-3-q3", "prompt": "What did the neighbor give Mia?", "options": ["some dumplings", "a cup of hot tea", "a new key"], "answer": 1,
+          "explainZh": "看这一句：\"You gave me a cup of hot tea, and I waited in your living room.\"。饺子是 Mia 今天给邻居做的。" },
+        { "id": "s2rd-3-q4", "prompt": "Who brought Mia's keys?", "options": ["her neighbor", "a doctor", "her coworker"], "answer": 2,
+          "explainZh": "看这一句：\"At ten, my coworker brought my keys.\"。coworker 是同事。" },
+        { "id": "s2rd-3-q5", "prompt": "What is Mia doing today?", "options": ["She's sleeping.", "She's making dumplings.", "She's looking for her keys."], "answer": 1,
+          "explainZh": "看这一句：\"Today I'm making dumplings for you.\"。I'm making 是现在进行时，说的是她今天正在做的事。" }
+      ]
+    },
+    {
+      "id": "s2rd-4", "titleEn": "Lee's Busy Sunday", "titleZh": "Lee 忙碌的星期天",
+      "sentences": [
+        { "en": "My parents visited me today.", "zh": "今天我爸妈来看我了。", "say": null },
+        { "en": "They live in my hometown, and they hardly ever come to Chengdu.", "zh": "他们住在我的老家，很少来成都。", "say": null },
+        { "en": "Yesterday I cleaned my apartment and did the laundry.", "zh": "昨天我打扫了公寓，还洗了衣服。", "say": null },
+        { "en": "This morning I went to the supermarket and bought meat, vegetables and fruit.", "zh": "今天早上我去超市买了肉、蔬菜和水果。", "say": null },
+        { "en": "My parents arrived at eleven.", "zh": "我爸妈十一点到的。", "say": null },
+        { "en": "My mom brought a big bag of dumplings for me, and I put them in the fridge.", "zh": "我妈给我带了一大袋饺子，我把它们放进了冰箱。", "say": null },
+        { "en": "Then my mom cooked lunch, and my father fixed the light in my bathroom.", "zh": "然后我妈做午饭，我爸把我浴室的灯修好了。", "say": null },
+        { "en": "We ate together and talked for a long time.", "zh": "我们一起吃饭，聊了很久。", "say": null },
+        { "en": "In the afternoon, we went for a walk in the park near my apartment.", "zh": "下午我们在我家附近的公园里散步。", "say": null },
+        { "en": "My father was tired, so we sat in a teahouse and drank tea.", "zh": "我爸累了，所以我们找了家茶馆坐下喝茶。", "say": null },
+        { "en": "They took the train home at six.", "zh": "他们六点坐火车回家了。", "say": null },
+        { "en": "Now my apartment is very quiet.", "zh": "现在我的公寓里很安静。", "say": null },
+        { "en": "I'm a little sad, but I'm happy because they had a good time.", "zh": "我有点难过，不过他们玩得很开心，我也很高兴。", "say": null },
+        { "en": "Next month, I want to visit them.", "zh": "下个月，我想回去看他们。", "say": null }
+      ],
+      "questions": [
+        { "id": "s2rd-4-q1", "prompt": "How often do Lee's parents come to Chengdu?", "options": ["every week", "hardly ever", "once a month"], "answer": 1,
+          "explainZh": "看这一句：\"They live in my hometown, and they hardly ever come to Chengdu.\"。hardly ever 是「几乎不、很少」。" },
+        { "id": "s2rd-4-q2", "prompt": "What did Lee do yesterday?", "options": ["He went to the supermarket.", "He cleaned his apartment and did the laundry.", "He visited his parents."], "answer": 1,
+          "explainZh": "看这一句：\"Yesterday I cleaned my apartment and did the laundry.\"。去超市是今天早上的事。" },
+        { "id": "s2rd-4-q3", "prompt": "What did Lee's father do?", "options": ["He fixed the light in the bathroom.", "He cooked lunch.", "He did the laundry."], "answer": 0,
+          "explainZh": "看这一句：\"Then my mom cooked lunch, and my father fixed the light in my bathroom.\"。做午饭的是妈妈。" },
+        { "id": "s2rd-4-q4", "prompt": "Where did they drink tea?", "options": ["at the station", "in Lee's kitchen", "in a teahouse"], "answer": 2,
+          "explainZh": "看这一句：\"My father was tired, so we sat in a teahouse and drank tea.\"。drank 是 drink 的过去式。" },
+        { "id": "s2rd-4-q5", "prompt": "How does Lee feel now?", "options": ["He's angry.", "He's a little sad, but happy.", "He's bored."], "answer": 1,
+          "explainZh": "看这一句：\"I'm a little sad, but I'm happy because they had a good time.\"。爸妈走了有点难过，但他们玩得开心，他也高兴。" }
+      ]
+    },
+    {
+      "id": "s2rd-5", "titleEn": "Nina's Birthday", "titleZh": "Nina 的生日",
+      "sentences": [
+        { "en": "Last Friday was Nina's birthday.", "zh": "上周五是 Nina 的生日。", "say": null },
+        { "en": "She was thirty, and she wanted a small party with her friends.", "zh": "她三十岁了，想和朋友们开个小聚会。", "say": null },
+        { "en": "In the morning, she went to work, but no one said \"Happy birthday.\"", "zh": "早上她去上班，可是没有一个人对她说「生日快乐」。", "say": null },
+        { "en": "At lunch, she ate noodles alone at her desk.", "zh": "午饭时，她一个人在桌子前吃了碗面。", "say": null },
+        { "en": "She was a little sad.", "zh": "她有点难过。", "say": null },
+        { "en": "After work, her friend Anna called her.", "zh": "下班后，她的朋友 Anna 给她打了电话。", "say": null },
+        { "en": "\"Can you come to the teahouse on Green Street at seven?\" Anna asked.", "zh": "Anna 问：「你七点能来 Green 街的那家茶馆吗？」", "say": null },
+        { "en": "When Nina arrived, all her friends were there.", "zh": "Nina 到的时候，她所有的朋友都在那儿。", "say": null },
+        { "en": "They sang \"Happy Birthday,\" and Lee brought a big cake.", "zh": "大家唱了《生日快乐》，Lee 带来了一个大蛋糕。", "say": null },
+        { "en": "\"Did you really think we forgot?\" Lee asked, and everyone laughed.", "zh": "Lee 问：「你真以为我们忘了吗？」大家都笑了。", "say": null },
+        { "en": "Her friends gave her a lot of gifts.", "zh": "朋友们送了她很多礼物。", "say": null },
+        { "en": "Anna gave her a scarf, and Ben gave her a book about Canada.", "zh": "Anna 送了她一条围巾，Ben 送了她一本介绍加拿大的书。", "say": null },
+        { "en": "After dinner, they went to karaoke and sang until midnight.", "zh": "吃完饭，他们去唱卡拉 OK，一直唱到半夜。", "say": null },
+        { "en": "Nina didn't sleep much, but she wasn't tired.", "zh": "Nina 没怎么睡，可是一点也不累。", "say": null },
+        { "en": "Now she wears Anna's scarf every day, and she's reading Ben's book.", "zh": "现在她每天都戴着 Anna 送的围巾，还在读 Ben 送的书。", "say": null }
+      ],
+      "questions": [
+        { "id": "s2rd-5-q1", "prompt": "How old was Nina last Friday?", "options": ["twenty", "thirty", "forty"], "answer": 1,
+          "explainZh": "看这一句：\"She was thirty, and she wanted a small party with her friends.\"。thirty 是三十。" },
+        { "id": "s2rd-5-q2", "prompt": "Why was Nina a little sad?", "options": ["No one said \"Happy birthday\" at work.", "She was sick.", "She lost her scarf."], "answer": 0,
+          "explainZh": "看这一句：「In the morning, she went to work, but no one said \"Happy birthday.\"」。中午她又一个人吃饭，所以有点难过。" },
+        { "id": "s2rd-5-q3", "prompt": "Where was the party?", "options": ["at Nina's apartment", "at a restaurant", "at a teahouse"], "answer": 2,
+          "explainZh": "看这一句：「\"Can you come to the teahouse on Green Street at seven?\" Anna asked.」。朋友们都在那家茶馆等她。" },
+        { "id": "s2rd-5-q4", "prompt": "What did Ben give Nina?", "options": ["a book about Canada", "a scarf", "a big cake"], "answer": 0,
+          "explainZh": "看这一句：\"Anna gave her a scarf, and Ben gave her a book about Canada.\"。围巾是 Anna 送的，蛋糕是 Lee 带的。" },
+        { "id": "s2rd-5-q5", "prompt": "What did they do after dinner?", "options": ["They went home.", "They watched a movie.", "They went to karaoke."], "answer": 2,
+          "explainZh": "看这一句：\"After dinner, they went to karaoke and sang until midnight.\"。" }
+      ]
+    },
+    {
+      "id": "s2rd-6", "titleEn": "A Vacation in the Rain", "titleZh": "下雨的假期",
+      "sentences": [
+        { "en": "Every summer, Nina takes a vacation with her sister.", "zh": "每年夏天，Nina 都和妹妹一起去度假。", "say": null },
+        { "en": "This year, they flew to the beach for five days.", "zh": "今年她们坐飞机去海边玩了五天。", "say": null },
+        { "en": "On the first day, it was sunny and hot.", "zh": "第一天天气晴朗，很热。", "say": null },
+        { "en": "They swam all morning and ate fresh fish for lunch.", "zh": "她们游了一上午的泳，午饭吃了新鲜的鱼。", "say": null },
+        { "en": "But on the second day, it started to rain.", "zh": "可是第二天开始下雨了。", "say": null },
+        { "en": "It rained for three days!", "zh": "一下就是三天！", "say": null },
+        { "en": "They couldn't go to the beach, so they stayed in the hotel.", "zh": "她们去不了海边，只好待在酒店里。", "say": null },
+        { "en": "Nina read a book, and her sister watched movies.", "zh": "Nina 看书，妹妹看电影。", "say": "Nina red a book, and her sister watched movies." },
+        { "en": "One evening, they took a taxi to a famous restaurant, but it was closed.", "zh": "有一天晚上，她们打车去一家有名的餐馆，可是餐馆关门了。", "say": null },
+        { "en": "They were hungry and a little angry.", "zh": "她们又饿又有点生气。", "say": null },
+        { "en": "Then they found a small restaurant across the street, and the noodles there were delicious.", "zh": "后来她们在街对面找到一家小饭馆，那里的面很好吃。", "say": null },
+        { "en": "On the last day, the weather was sunny again.", "zh": "最后一天，天又晴了。", "say": null },
+        { "en": "They got up early and walked along the beach.", "zh": "她们起了个大早，沿着海滩散步。", "say": null },
+        { "en": "Now Nina is back at work, and it's raining in Chengdu.", "zh": "现在 Nina 已经回来上班了，成都正在下雨。", "say": null },
+        { "en": "She is looking at her beach photos and smiling.", "zh": "她正看着海边的照片，脸上带着笑。", "say": null }
+      ],
+      "questions": [
+        { "id": "s2rd-6-q1", "prompt": "How did Nina and her sister go to the beach?", "options": ["by train", "by plane", "by bus"], "answer": 1,
+          "explainZh": "看这一句：\"This year, they flew to the beach for five days.\"。flew 是 fly 的过去式，就是坐飞机去的。" },
+        { "id": "s2rd-6-q2", "prompt": "What was the weather like on the first day?", "options": ["It rained.", "It was cold.", "It was sunny and hot."], "answer": 2,
+          "explainZh": "看这一句：\"On the first day, it was sunny and hot.\"。第二天才开始下雨。" },
+        { "id": "s2rd-6-q3", "prompt": "What did Nina do in the hotel?", "options": ["She read a book.", "She watched movies.", "She swam."], "answer": 0,
+          "explainZh": "看这一句：\"Nina read a book, and her sister watched movies.\"。这里的 read 是过去式，拼写和原形一样。看电影的是她妹妹。" },
+        { "id": "s2rd-6-q4", "prompt": "Why didn't they eat at the famous restaurant?", "options": ["It was too expensive.", "It was closed.", "It was crowded."], "answer": 1,
+          "explainZh": "看这一句：\"One evening, they took a taxi to a famous restaurant, but it was closed.\"。closed 是「关门了」。" },
+        { "id": "s2rd-6-q5", "prompt": "What is Nina doing now?", "options": ["She's swimming.", "She's walking along the beach.", "She's looking at her photos."], "answer": 2,
+          "explainZh": "看这一句：\"She is looking at her beach photos and smiling.\"。现在进行时说的是此刻，沿着海滩散步是假期最后一天的事。" }
+      ]
+    },
+    {
+      "id": "s2rd-7", "titleEn": "Ben Cooks Hot Pot", "titleZh": "Ben 做火锅",
+      "sentences": [
+        { "en": "Ben is from Canada, but he loves Chinese food.", "zh": "Ben 是加拿大人，可是他很爱吃中国菜。", "say": null },
+        { "en": "His favorite food is hot pot.", "zh": "他最喜欢吃火锅。", "say": null },
+        { "en": "Last Saturday, he invited four friends to his apartment for dinner.", "zh": "上周六，他请了四个朋友到他家吃晚饭。", "say": null },
+        { "en": "It was his first time making hot pot at home.", "zh": "这是他第一次在家做火锅。", "say": null },
+        { "en": "In the morning, he went to the supermarket and bought beef, tofu, mushrooms, potatoes and a lot of vegetables.", "zh": "早上他去超市买了牛肉、豆腐、蘑菇、土豆和很多蔬菜。", "say": null },
+        { "en": "At six, his friends arrived, and they sat around the table.", "zh": "六点钟朋友们到了，大家围着桌子坐下。", "say": null },
+        { "en": "The soup looked good, and everyone was hungry.", "zh": "锅里的汤看着很好，大家都饿了。", "say": null },
+        { "en": "But then Ben said, \"Oh no! Where's the beef?\"", "zh": "可是这时 Ben 说：「糟了！牛肉在哪儿？」", "say": null },
+        { "en": "He looked in the fridge and in his bags, but he couldn't find it.", "zh": "他在冰箱里和袋子里都找了，可是找不到。", "say": null },
+        { "en": "He left it at the supermarket!", "zh": "他把牛肉落在超市了！", "say": null },
+        { "en": "His friend Lee laughed and ran to a convenience store across the street.", "zh": "他的朋友 Lee 笑了，跑去街对面的便利店。", "say": null },
+        { "en": "Ten minutes later, he came back with some meat.", "zh": "十分钟后，他买了些肉回来。", "say": null },
+        { "en": "They ate a lot and talked until eleven.", "zh": "大家吃了很多，一直聊到十一点。", "say": null },
+        { "en": "His friends said his hot pot was great.", "zh": "朋友们都说他的火锅做得很棒。", "say": null },
+        { "en": "Now Ben always checks his bags before he leaves a store.", "zh": "现在 Ben 离开商店之前，总要检查一下袋子。", "say": null }
+      ],
+      "questions": [
+        { "id": "s2rd-7-q1", "prompt": "What is Ben's favorite food?", "options": ["dumplings", "hot pot", "noodles"], "answer": 1,
+          "explainZh": "看这一句：\"His favorite food is hot pot.\"。favorite 是「最喜欢的」。" },
+        { "id": "s2rd-7-q2", "prompt": "How many friends did Ben invite?", "options": ["two", "three", "four"], "answer": 2,
+          "explainZh": "看这一句：\"Last Saturday, he invited four friends to his apartment for dinner.\"。" },
+        { "id": "s2rd-7-q3", "prompt": "What was the problem?", "options": ["Ben left the beef at the supermarket.", "The soup was too spicy.", "His friends were late."], "answer": 0,
+          "explainZh": "看这两句：\"He looked in the fridge and in his bags, but he couldn't find it. He left it at the supermarket!\"。it 指的就是牛肉。" },
+        { "id": "s2rd-7-q4", "prompt": "Who went to the convenience store?", "options": ["Ben", "Lee", "Anna"], "answer": 1,
+          "explainZh": "看这一句：\"His friend Lee laughed and ran to a convenience store across the street.\"。ran 是 run 的过去式。" },
+        { "id": "s2rd-7-q5", "prompt": "What does Ben always do now?", "options": ["He cooks at home every day.", "He checks his bags before he leaves a store.", "He goes shopping with Lee."], "answer": 1,
+          "explainZh": "看最后一句：\"Now Ben always checks his bags before he leaves a store.\"。always 说的是他现在的习惯。" }
+      ]
+    },
+    {
+      "id": "s2rd-8", "titleEn": "The Lost Umbrella", "titleZh": "丢了的雨伞",
+      "sentences": [
+        { "en": "Last Wednesday, it rained all day in Chengdu.", "zh": "上周三，成都下了一整天雨。", "say": null },
+        { "en": "Anna took the subway to work, and she brought her blue umbrella.", "zh": "Anna 坐地铁上班，带着她的蓝色雨伞。", "say": null },
+        { "en": "It was a gift from her mother, so she loved it.", "zh": "那是她妈妈送她的礼物，所以她很喜欢。", "say": null },
+        { "en": "The subway was very crowded, and Anna was tired.", "zh": "地铁上人很多，Anna 又很累。", "say": null },
+        { "en": "She sat down and closed her eyes.", "zh": "她坐下来，闭上了眼睛。", "say": null },
+        { "en": "Then she heard, \"Next stop, People's Park.\"", "zh": "这时她听到：「下一站，人民公园。」", "say": null },
+        { "en": "She jumped up and got off the train.", "zh": "她一下子站起来，下了车。", "say": null },
+        { "en": "At the office, she looked for her umbrella, but it wasn't in her hand.", "zh": "到了办公室，她找她的雨伞，可是伞不在手里。", "say": null },
+        { "en": "She left it on the train!", "zh": "她把伞落在地铁上了！", "say": null },
+        { "en": "After work, she went to the lost and found at the station.", "zh": "下班后，她去了车站的失物招领处。", "say": null },
+        { "en": "\"Did you find a blue umbrella this morning?\" she asked.", "zh": "她问：「今天早上你们捡到一把蓝色的雨伞吗？」", "say": null },
+        { "en": "The man looked in a big box and found eight umbrellas.", "zh": "那位男士在一个大箱子里找了找，找出了八把雨伞。", "say": null },
+        { "en": "Her umbrella was one of them.", "zh": "她的伞就在里面。", "say": null },
+        { "en": "Anna was very happy, and she said thank you many times.", "zh": "Anna 很高兴，说了好多声谢谢。", "say": null },
+        { "en": "Now she always holds her umbrella on the subway.", "zh": "现在她在地铁上总是把伞握在手里。", "say": null }
+      ],
+      "questions": [
+        { "id": "s2rd-8-q1", "prompt": "What was the weather like last Wednesday?", "options": ["It was sunny.", "It rained all day.", "It snowed."], "answer": 1,
+          "explainZh": "看第一句：\"Last Wednesday, it rained all day in Chengdu.\"。" },
+        { "id": "s2rd-8-q2", "prompt": "Who gave Anna the umbrella?", "options": ["her mother", "her friend", "her boss"], "answer": 0,
+          "explainZh": "看这一句：\"It was a gift from her mother, so she loved it.\"。gift 是礼物。" },
+        { "id": "s2rd-8-q3", "prompt": "Where did Anna leave her umbrella?", "options": ["at the office", "on the train", "at the lost and found"], "answer": 1,
+          "explainZh": "看这一句：\"She left it on the train!\"。她在办公室才发现伞不在手里。" },
+        { "id": "s2rd-8-q4", "prompt": "Where did Anna go after work?", "options": ["to the mall", "to her mother's house", "to the lost and found"], "answer": 2,
+          "explainZh": "看这一句：\"After work, she went to the lost and found at the station.\"。lost and found 是失物招领处。" },
+        { "id": "s2rd-8-q5", "prompt": "How many umbrellas were in the box?", "options": ["three", "eight", "ten"], "answer": 1,
+          "explainZh": "看这一句：\"The man looked in a big box and found eight umbrellas.\"。" }
+      ]
+    }
+  ]
+}

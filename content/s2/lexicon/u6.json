@@ -1,0 +1,37 @@
+[
+  { "id": "lx_him", "en": "him", "pos": "pron", "zh": "他（宾格：放在动词或介词后面）", "ipa": "/hɪm/", "ipaAlt": null, "say": null, "audio": "words/him.mp3", "lessonId": "s2-u6-l1", "theme": "personal", "forms": [] },
+  { "id": "lx_us", "en": "us", "pos": "pron", "zh": "我们（宾格：放在动词或介词后面）", "ipa": "/ʌs/", "ipaAlt": null, "say": null, "audio": "words/us.mp3", "lessonId": "s2-u6-l1", "theme": "personal", "forms": [] },
+  { "id": "lx_her_obj", "en": "her", "pos": "pron", "zh": "她（宾格：放在动词或介词后面）", "ipa": "/hɝː/", "ipaAlt": "/hɜː/", "say": null, "audio": "words/her.mp3", "lessonId": "s2-u6-l1", "theme": "personal", "forms": [] },
+  { "id": "lx_gift", "en": "gift", "pos": "n", "zh": "礼物", "ipa": "/ɡɪft/", "ipaAlt": null, "say": null, "audio": "words/gift.mp3", "lessonId": "s2-u6-l1", "theme": "shopping", "forms": [] },
+  { "id": "lx_birthday", "en": "birthday", "pos": "n", "zh": "生日", "ipa": "/ˈbɝːθdeɪ/", "ipaAlt": "/ˈbɜːθdeɪ/", "say": null, "audio": "words/birthday.mp3", "lessonId": "s2-u6-l1", "theme": "family", "forms": [] },
+  { "id": "lx_mom", "en": "mom", "pos": "n", "zh": "妈妈", "ipa": "/mɑːm/", "ipaAlt": "/mɒm/", "say": null, "audio": "words/mom.mp3", "lessonId": "s2-u6-l1", "theme": "family", "forms": [] },
+  { "id": "lx_receipt", "en": "receipt", "pos": "n", "zh": "收据；小票", "ipa": "/rɪˈsiːt/", "ipaAlt": null, "say": null, "audio": "words/receipt.mp3", "lessonId": "s2-u6-l1", "theme": "shopping", "forms": [] },
+
+  { "id": "lx_whose", "en": "whose", "pos": "pron", "zh": "谁的", "ipa": "/huːz/", "ipaAlt": null, "say": null, "audio": "words/whose.mp3", "lessonId": "s2-u6-l2", "theme": "personal", "forms": [] },
+  { "id": "lx_coat", "en": "coat", "pos": "n", "zh": "外套；大衣", "ipa": "/koʊt/", "ipaAlt": "/kəʊt/", "say": null, "audio": "words/coat.mp3", "lessonId": "s2-u6-l2", "theme": "clothes", "forms": [] },
+  { "id": "lx_sweater", "en": "sweater", "pos": "n", "zh": "毛衣", "ipa": "/ˈswetər/", "ipaAlt": "/ˈswetə/", "say": null, "audio": "words/sweater.mp3", "lessonId": "s2-u6-l2", "theme": "clothes", "forms": [] },
+  { "id": "lx_pants", "en": "pants", "pos": "n", "zh": "裤子（美式说法）", "ipa": "/pænts/", "ipaAlt": null, "say": null, "audio": "words/pants.mp3", "lessonId": "s2-u6-l2", "theme": "clothes", "forms": [] },
+  { "id": "lx_jeans", "en": "jeans", "pos": "n", "zh": "牛仔裤", "ipa": "/dʒiːnz/", "ipaAlt": null, "say": null, "audio": "words/jeans.mp3", "lessonId": "s2-u6-l2", "theme": "clothes", "forms": [] },
+  { "id": "lx_skirt", "en": "skirt", "pos": "n", "zh": "裙子（半身裙）", "ipa": "/skɝːt/", "ipaAlt": "/skɜːt/", "say": null, "audio": "words/skirt.mp3", "lessonId": "s2-u6-l2", "theme": "clothes", "forms": [] },
+  { "id": "lx_scarf", "en": "scarf", "pos": "n", "zh": "围巾", "ipa": "/skɑːrf/", "ipaAlt": "/skɑːf/", "say": null, "audio": "words/scarf.mp3", "lessonId": "s2-u6-l2", "theme": "clothes", "forms": ["scarves"] },
+  { "id": "lx_price", "en": "price", "pos": "n", "zh": "价格", "ipa": "/praɪs/", "ipaAlt": null, "say": null, "audio": "words/price.mp3", "lessonId": "s2-u6-l2", "theme": "shopping", "forms": [] },
+  { "id": "lx_pair", "en": "pair", "pos": "n", "zh": "一双；一对；一条（裤子）", "ipa": "/per/", "ipaAlt": "/peə/", "say": null, "audio": "words/pair.mp3", "lessonId": "s2-u6-l2", "theme": "shopping", "forms": [] },
+
+  { "id": "lx_love", "en": "love", "pos": "v", "zh": "爱；非常喜欢", "ipa": "/lʌv/", "ipaAlt": null, "say": null, "audio": "words/love.mp3", "lessonId": "s2-u6-l3", "theme": "hobby", "forms": [] },
+  { "id": "lx_hate", "en": "hate", "pos": "v", "zh": "讨厌；很不喜欢", "ipa": "/heɪt/", "ipaAlt": null, "say": null, "audio": "words/hate.mp3", "lessonId": "s2-u6-l3", "theme": "hobby", "forms": [] },
+  { "id": "lx_swimming_pool", "en": "swimming pool", "pos": "n", "zh": "游泳池", "ipa": "/ˈswɪmɪŋ puːl/", "ipaAlt": null, "say": null, "audio": null, "lessonId": "s2-u6-l3", "theme": "hobby", "forms": [] },
+  { "id": "lx_lesson", "en": "lesson", "pos": "n", "zh": "课；一节课", "ipa": "/ˈlesən/", "ipaAlt": null, "say": null, "audio": "words/lesson.mp3", "lessonId": "s2-u6-l3", "theme": "hobby", "forms": [] },
+  { "id": "lx_yoga", "en": "yoga", "pos": "n", "zh": "瑜伽", "ipa": "/ˈjoʊɡə/", "ipaAlt": "/ˈjəʊɡə/", "say": null, "audio": "words/yoga.mp3", "lessonId": "s2-u6-l3", "theme": "hobby", "forms": [] },
+  { "id": "lx_tennis", "en": "tennis", "pos": "n", "zh": "网球", "ipa": "/ˈtenɪs/", "ipaAlt": null, "say": null, "audio": "words/tennis.mp3", "lessonId": "s2-u6-l3", "theme": "hobby", "forms": [] },
+  { "id": "lx_go_fishing", "en": "go fishing", "pos": "v", "zh": "去钓鱼", "ipa": "/ɡoʊ ˈfɪʃɪŋ/", "ipaAlt": "/ɡəʊ ˈfɪʃɪŋ/", "say": null, "audio": null, "lessonId": "s2-u6-l3", "theme": "hobby", "forms": [] },
+  { "id": "lx_climb", "en": "climb", "pos": "v", "zh": "爬；攀登", "ipa": "/klaɪm/", "ipaAlt": null, "say": null, "audio": "words/climb.mp3", "lessonId": "s2-u6-l3", "theme": "hobby", "forms": [] },
+
+  { "id": "lx_look_seem", "en": "look", "pos": "v", "zh": "看起来（后面接形容词）", "ipa": "/lʊk/", "ipaAlt": null, "say": null, "audio": "words/look.mp3", "lessonId": "s2-u6-l4", "theme": "emotion", "forms": [] },
+  { "id": "lx_happy", "en": "happy", "pos": "adj", "zh": "高兴的；开心的", "ipa": "/ˈhæpi/", "ipaAlt": null, "say": null, "audio": "words/happy.mp3", "lessonId": "s2-u6-l4", "theme": "emotion", "forms": [] },
+  { "id": "lx_sad", "en": "sad", "pos": "adj", "zh": "难过的；伤心的", "ipa": "/sæd/", "ipaAlt": null, "say": null, "audio": "words/sad.mp3", "lessonId": "s2-u6-l4", "theme": "emotion", "forms": [] },
+  { "id": "lx_angry", "en": "angry", "pos": "adj", "zh": "生气的", "ipa": "/ˈæŋɡri/", "ipaAlt": null, "say": null, "audio": "words/angry.mp3", "lessonId": "s2-u6-l4", "theme": "emotion", "forms": [] },
+  { "id": "lx_nervous", "en": "nervous", "pos": "adj", "zh": "紧张的", "ipa": "/ˈnɝːvəs/", "ipaAlt": "/ˈnɜːvəs/", "say": null, "audio": "words/nervous.mp3", "lessonId": "s2-u6-l4", "theme": "emotion", "forms": [] },
+  { "id": "lx_excited", "en": "excited", "pos": "adj", "zh": "兴奋的；激动的", "ipa": "/ɪkˈsaɪtɪd/", "ipaAlt": null, "say": null, "audio": "words/excited.mp3", "lessonId": "s2-u6-l4", "theme": "emotion", "forms": [] },
+  { "id": "lx_worried", "en": "worried", "pos": "adj", "zh": "担心的", "ipa": "/ˈwɝːid/", "ipaAlt": "/ˈwʌrid/", "say": null, "audio": "words/worried.mp3", "lessonId": "s2-u6-l4", "theme": "emotion", "forms": [] },
+  { "id": "lx_bored", "en": "bored", "pos": "adj", "zh": "（人）觉得无聊的", "ipa": "/bɔːrd/", "ipaAlt": "/bɔːd/", "say": null, "audio": "words/bored.mp3", "lessonId": "s2-u6-l4", "theme": "emotion", "forms": [] }
+]

@@ -1,0 +1,37 @@
+{
+  "id": "g_a_lot_of",
+  "stage": 2,
+  "titleZh": "a lot of、some、any 和 more：很多、一些、再来一些",
+  "titleEn": "a lot of, some, any, more",
+  "explainZh": [
+    "a lot of = 很多。能数的和不能数的都能用：a lot of eggs（能数，用复数）、a lot of rice（不能数）。它在口语的肯定句里最常用：We need a lot of potatoes. There's a lot of garlic in this soup.",
+    "S1 学过 some 和 any：肯定句用 some（We need some onions.），否定句和问句用 any（We don't have any garlic. Do we have any carrots?）。请别人吃、自己要东西时，问句里也用 some：Can I have some more rice?",
+    "说「不多」时，否定句里常用 not much / not many：不能数的用 much（We don't have much oil.），能数的用 many（We don't have many eggs.）。肯定句的「很多」一般不用 much，用 a lot of：We have a lot of milk.（不说 We have much milk.）",
+    "more = 更多、再来一些：some more（再来一些）、two more eggs（再两个鸡蛋）。数字放在 more 前面，more 后面能数的用复数：one more bottle, three more onions。",
+    "a lot of 读得很快：a 和 of 很轻，美式里 lot 的 t 变成一个很快的 d 音，听起来像 a-LA-dov。写的时候三个词都要写。"
+  ],
+  "table": {
+    "head": ["意思", "能数的（复数）", "不能数的"],
+    "rows": [
+      ["很多", "a lot of eggs", "a lot of rice"],
+      ["一些（肯定句）", "some onions", "some garlic"],
+      ["问有没有", "Do we have any carrots?", "Do we have any oil?"],
+      ["没有", "We don't have any eggs.", "We don't have any milk."],
+      ["不多", "not many eggs", "not much oil"],
+      ["再来一些", "two more eggs, some more eggs", "some more rice"]
+    ]
+  },
+  "examples": [
+    { "en": "We need a lot of potatoes for the hot pot.", "zh": "吃火锅要用很多土豆。" },
+    { "en": "There's a lot of garlic in this soup.", "zh": "这个汤里放了很多蒜。" },
+    { "en": "Do we have any carrots? — No, we don't.", "zh": "我们有胡萝卜吗？——没有。" },
+    { "en": "We don't have much oil. Let's buy some more.", "zh": "我们的油不多了，再买一些吧。" },
+    { "en": "Can I have two more eggs, please?", "zh": "可以再给我两个鸡蛋吗？" }
+  ],
+  "pitfallZh": "中文「很多」后面直接跟名词，所以常有人说 a lot eggs，或者把 lot 也加上 s：a lots of eggs。正确的是 a lot of eggs：a 和 of 都不能少，lot 不加 -s。另外，中文「再要两个」的「再」放在前面，英语的 more 要放在数字后面：two more eggs，不说 more two eggs。",
+  "quick": [
+    { "type": "choice", "prompt": "We need ___ eggs.", "options": ["a lot of", "a lot", "a lots of"], "answer": 0, "explainZh": "「很多」是 a lot of + 名词，lot 不加 -s。" },
+    { "type": "choice", "prompt": "Do we have ___ garlic?", "options": ["any", "a", "many"], "answer": 0, "explainZh": "问「有没有」用 any。garlic 不能数，不用 a 和 many。" },
+    { "type": "choice", "prompt": "「再来两个土豆。」", "options": ["Two more potatoes.", "More two potatoes.", "Two potatoes more."], "answer": 0, "explainZh": "数字 + more + 名词：two more potatoes。" }
+  ]
+}

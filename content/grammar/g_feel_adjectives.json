@@ -1,0 +1,36 @@
+{
+  "id": "g_feel_adjectives",
+  "stage": 2,
+  "titleZh": "feel / look + 形容词：说感受和样子",
+  "titleEn": "feel and look + adjective",
+  "explainZh": [
+    "S1 学过 be + 形容词：I'm tired. She's sick. 说「觉得怎么样」可以用 feel + 形容词：I feel tired. 说「看起来怎么样」用 look + 形容词：You look tired. feel 和 look 后面直接跟形容词，中间不加 be，也不加 like。",
+    "he / she 后面现在时加 -s：She looks happy. He feels sick. 过去时：feel → felt（U5 学过），look → looked。讲感受的变化常用 but：I was nervous, but I felt better after the meeting.",
+    "look 有两个意思：look at + 东西是「看」（S1 学过：Look at this.）；look + 形容词是「看起来」。You look tired. 中间没有 at。",
+    "很多说心情的形容词以 -ed 结尾：tired, bored, worried, excited。它们说的是人「觉得」怎么样：I'm bored.（我觉得无聊）。-ing 结尾的形容词说的是事情本身怎么样：The movie was interesting.（电影很有意思）。",
+    "问对方此刻的感受：How are you feeling? 回答 I feel much better. 或 I'm a little nervous. better 是 good / well 的比较级，「好多了」说 much better。"
+  ],
+  "table": {
+    "head": ["说法", "例子", "中文"],
+    "rows": [
+      ["be + 形容词", "I'm nervous.", "我很紧张。"],
+      ["feel + 形容词", "I feel much better.", "我感觉好多了。"],
+      ["look + 形容词", "You look tired.", "你看起来很累。"],
+      ["过去：was / felt / looked", "She looked sad yesterday.", "她昨天看起来很难过。"],
+      ["-ed 形容词：人的感受", "I'm bored.", "我觉得无聊。"]
+    ]
+  },
+  "examples": [
+    { "en": "You look tired. — Yes, I didn't sleep much.", "zh": "你看起来很累。——是啊，我没怎么睡。" },
+    { "en": "How are you feeling? — I feel much better, thanks.", "zh": "你现在感觉怎么样？——好多了，谢谢。" },
+    { "en": "Mia looks worried. Is she OK?", "zh": "Mia 看起来很担心，她没事吧？" },
+    { "en": "I was nervous before the meeting, but I felt great after it.", "zh": "开会前我很紧张，开完以后感觉好极了。" },
+    { "en": "The kids are excited. They're going to the zoo today.", "zh": "孩子们很兴奋，他们今天要去动物园。" }
+  ],
+  "pitfallZh": "中文说「你看起来很累」，很多人写成 You look like tired. 或 You are look tired.。look 后面直接接形容词：You look tired. 同样，「我觉得很无聊」说 I'm bored. 或 I feel bored.，不说 I'm boring.（boring 是「这个人、这件事很无聊」）。还有，「我感觉好多了」说 I feel much better.，不说 I feel very better.",
+  "quick": [
+    { "type": "choice", "prompt": "You look ___. Did you sleep last night?", "options": ["tired", "like tired", "at tired"], "answer": 0, "explainZh": "look + 形容词，中间不加 like，也不加 at。" },
+    { "type": "choice", "prompt": "She ___ happy at the party yesterday.", "options": ["felt", "feeled", "feels"], "answer": 0, "explainZh": "yesterday 是过去，feel 的过去式是 felt。" },
+    { "type": "choice", "prompt": "Lee had a good meeting. Now he ___ happy.", "options": ["looks", "looks like", "is look"], "answer": 0, "explainZh": "look + 形容词：looks happy。he 后面现在时加 -s；is look 多了 is。" }
+  ]
+}

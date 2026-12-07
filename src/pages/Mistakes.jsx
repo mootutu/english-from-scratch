@@ -14,6 +14,7 @@ import {
   KIND_ZH,
   categoriesById,
   exercisePrompt,
+  gateLabel,
   groupMistakes,
   isDueNow,
   itemDisplay,
@@ -104,7 +105,8 @@ function RedoPanel({ entry, id, onCleared, onClose }) {
 }
 
 function EntryMeta({ entry, now }) {
-  const lesson = lessonLabel(entry.lessonId)
+  // Where it was missed: a lesson, or a stage gate's grammar question (「S2 关卡」).
+  const lesson = lessonLabel(entry.lessonId) || gateLabel(entry.exercise)
   return (
     <p className="mistake__meta">
       <span>最近一次：{whenZh(entry.lastTs, now)}</span>
@@ -166,7 +168,9 @@ function MistakeEntry({ entry, srs, now, open, onToggle, onCleared, onPushed, cl
   return (
     <article className={`card mistake ${done ? 'is-cleared' : ''}`}>
       <div className="mistake__top">
-        <span className="chip">题目 · {EXERCISE_TYPE_ZH[ex.type] || '练习'}</span>
+        <span className="chip">
+          {ex.gateId ? '关卡题' : '题目'} · {EXERCISE_TYPE_ZH[ex.type] || '练习'}
+        </span>
         {done && (
           <span className="chip chip--ok">
             <IconCheck width={14} height={14} /> 已过关

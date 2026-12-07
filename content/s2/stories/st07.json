@@ -1,0 +1,169 @@
+{
+  "id": "s2-st07",
+  "stage": 2,
+  "unit": 3,
+  "order": 7,
+  "afterLessonId": "s2-u3-l4",
+  "titleEn": "Let's see the pandas!",
+  "titleZh": "去看熊猫吧！",
+  "episode": 7,
+  "sentences": [
+    {
+      "en": "On Friday evening, Mei and Jun are at Sam's Kitchen.",
+      "zh": "星期五晚上，陈美和 Jun 在 Sam's Kitchen。",
+      "say": null
+    },
+    {
+      "en": "\"Are you free on Saturday?\" Sam asks. \"I want to see the pandas.\"",
+      "zh": "「你们周六有空吗？」Sam 问，「我想去看熊猫。」",
+      "say": null
+    },
+    {
+      "en": "\"Chengdu is famous for its pandas,\" Jun says.",
+      "zh": "「成都的熊猫可有名了。」Jun 说。",
+      "say": null
+    },
+    {
+      "en": "\"How do we get there? By taxi?\" Sam asks.",
+      "zh": "「我们怎么去？打车吗？」Sam 问。",
+      "say": null
+    },
+    {
+      "en": "\"No, the subway is cheap,\" Mei says. \"Line 3 goes to the zoo.\"",
+      "zh": "「不用，坐地铁便宜。」陈美说，「3 号线就到动物园。」",
+      "say": "\"No, the subway is cheap,\" Mei says. \"Line three goes to the zoo.\""
+    },
+    {
+      "en": "\"The pandas sleep a lot in the afternoon, so let's go early,\" Jun says.",
+      "zh": "「熊猫下午老睡觉，我们早点去吧。」Jun 说。",
+      "say": null
+    },
+    {
+      "en": "\"See you at the station at eight.\"",
+      "zh": "「那八点地铁站见。」",
+      "say": null
+    },
+    {
+      "en": "\"I can't wait!\" Sam says.",
+      "zh": "「我都等不及了！」Sam 说。",
+      "say": null
+    },
+    {
+      "en": "On Saturday morning, Mei and Jun are at the station, but Sam isn't there.",
+      "zh": "星期六早上，陈美和 Jun 到了地铁站，可是 Sam 不在。",
+      "say": null
+    },
+    {
+      "en": "Then Sam calls. \"Sorry! I'm on my way!\"",
+      "zh": "这时 Sam 打来电话：「对不起！我在路上了！」",
+      "say": null
+    },
+    {
+      "en": "Jun laughs. \"Sam is never on time.\"",
+      "zh": "Jun 笑了：「Sam 从来不准时。」",
+      "say": null
+    },
+    {
+      "en": "They get on Line 3. It's very crowded.",
+      "zh": "他们上了 3 号线，车上人特别多。",
+      "say": "They get on Line three. It's very crowded."
+    },
+    {
+      "en": "They get off at the Zoo stop.",
+      "zh": "他们在动物园站下了车。",
+      "say": null
+    },
+    {
+      "en": "Two pandas are eating bamboo, and Sam is taking photos.",
+      "zh": "两只熊猫正在吃竹子，Sam 一直在拍照。",
+      "say": null
+    },
+    {
+      "en": "One panda is sleeping in a tree.",
+      "zh": "还有一只熊猫在树上睡觉。",
+      "say": null
+    },
+    {
+      "en": "\"That one is lazy, just like Sam!\" Jun says.",
+      "zh": "「那只好懒，跟 Sam 一模一样！」Jun 说。",
+      "say": null
+    }
+  ],
+  "glossary": [
+    {
+      "en": "bamboo",
+      "zh": "竹子",
+      "ipa": "/bæmˈbuː/",
+      "noteZh": "重音在第二个音节：bam-BOO。熊猫最爱吃竹子。不能数：eat bamboo，不说 a bamboo。"
+    },
+    {
+      "en": "crowded",
+      "zh": "拥挤的",
+      "ipa": "/ˈkraʊdɪd/",
+      "noteZh": "S1 读物学过：人很多、很挤。早高峰的地铁常常 very crowded。"
+    },
+    {
+      "en": "lazy",
+      "zh": "懒的；懒洋洋的",
+      "ipa": "/ˈleɪzi/",
+      "noteZh": "z 读 /z/，不读 /s/。说人或动物不爱动、不想干活。"
+    }
+  ],
+  "questions": [
+    {
+      "id": "s2-st07-q1",
+      "prompt": "Where are Mei and Jun on Friday evening?",
+      "options": [
+        "at the office",
+        "at Sam's Kitchen",
+        "at the zoo"
+      ],
+      "answer": 1,
+      "explainZh": "看这一句：\"On Friday evening, Mei and Jun are at Sam's Kitchen.\"。他们在 Sam 的咖啡店。去动物园是星期六的事。"
+    },
+    {
+      "id": "s2-st07-q2",
+      "prompt": "How do they get to the zoo?",
+      "options": [
+        "by taxi",
+        "by bus",
+        "by subway"
+      ],
+      "answer": 2,
+      "explainZh": "看这一句：\"No, the subway is cheap,\"。Sam 想打车，陈美说坐地铁便宜，3 号线就能到动物园。后面也说了 They get on Line 3。"
+    },
+    {
+      "id": "s2-st07-q3",
+      "prompt": "Why do they want to go early?",
+      "options": [
+        "The pandas sleep a lot in the afternoon.",
+        "The subway is crowded in the afternoon.",
+        "Sam works in the afternoon."
+      ],
+      "answer": 0,
+      "explainZh": "看这一句：\"The pandas sleep a lot in the afternoon, so let's go early,\"。so 后面是结果，前面是原因：熊猫下午老睡觉。"
+    },
+    {
+      "id": "s2-st07-q4",
+      "prompt": "Who is late on Saturday morning?",
+      "options": [
+        "Mei",
+        "Jun",
+        "Sam"
+      ],
+      "answer": 2,
+      "explainZh": "看这一句：\"On Saturday morning, Mei and Jun are at the station, but Sam isn't there.\"。Sam 打电话说 I'm on my way，Jun 还开玩笑说他从来不准时。"
+    },
+    {
+      "id": "s2-st07-q5",
+      "prompt": "What are two of the pandas doing?",
+      "options": [
+        "They are eating bamboo.",
+        "They are sleeping in a tree.",
+        "They are taking photos."
+      ],
+      "answer": 0,
+      "explainZh": "看这一句：\"Two pandas are eating bamboo, and Sam is taking photos.\"。在树上睡觉的只有一只熊猫，拍照的是 Sam。"
+    }
+  ]
+}

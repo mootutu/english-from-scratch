@@ -1,5 +1,5 @@
-// #/map 学习地图: stage → unit → lesson (and S1 readers / S2 stories), with lock / in-progress / done
-// states, stars and the S0 / S1 (/ S2, once it exists) gate cards.
+// #/map 学习地图: stage → unit → lesson (and S1 readers / S2 stories and diary tasks), with
+// lock / in-progress / done states, stars and the S0 / S1 / S2 gate cards; S3 is shown as being made.
 import { useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import PageHero from '../components/PageHero'
@@ -16,6 +16,7 @@ import {
   pairs,
   s1Lessons,
   s2Lessons,
+  s2LessonsById,
   s2Stories,
   sightWords,
   testsById,
@@ -30,7 +31,9 @@ import {
   nextS1Lesson,
   nextS2Lesson,
   s1Unlocked,
+  s2CourseComplete,
   s2Unlocked,
+  s3Unlocked,
 } from '../lib/learning'
 import { focusQuietly, scrollBehavior } from '../lib/motion'
 import { readersForUnit, readerStatus } from '../lib/readers'
@@ -41,6 +44,8 @@ import {
   s1AllDone,
   s1Finished,
   s2AllDone,
+  s2Finished,
+  stageWriteTasks,
   S0_GATE_ID,
   S1_GATE_ID,
   S1_PLANNED_LESSONS,
@@ -61,7 +66,7 @@ const S2_UNITS = {
 }
 
 const LATER_STAGES = [
-  { id: 'S3', name: '计划、比较与办事', cefr: 'A2.1', desc: '说计划和安排，比较选择，提建议，写短邮件。', weeks: '16–17 周' },
+  { id: 'S3', name: '计划、比较与办事', cefr: 'A2.1', desc: '说计划和安排，比较选择，提建议，写短邮件。', weeks: '16–17 周', making: true },
   { id: 'S4', name: '经历与连贯表达', cefr: 'A2.2', desc: '谈经历，用连接词把句子连成一段。', weeks: '16–17 周' },
   { id: 'S5', name: '独立使用者', cefr: 'B1', desc: '就熟悉话题表达观点，处理生活中的意外情况。', weeks: '20–22 周' },
 ]
@@ -226,6 +231,10 @@ function GateCard({ testId, progress, allDone, open = true }) {
     chip = <span className="chip chip--accent">{best ? `${best} · ` : ''}可以重测</span>
   }
   if (st.canSoftUnlock) note = `${note ? `${note} ` : ''}你也可以选择${info.softHint}，在关卡页里操作。`
+  // Passing S2 is the end of the course for now (content/README.md, M3b additions).
+  if (testId === S2_GATE_ID && (st.passed || st.softUnlocked) && allDone) {
+    note = `${note ? `${note} ` : ''}S3 正在制作，做好后会在下面打开。`
+  }
   const main = allDone && !st.passed && !st.softUnlocked
   return (
     <div className={`card map-gate ${main ? 'map-gate--main' : ''}`}>
@@ -276,6 +285,37 @@ function ReaderRow({ reader, progress }) {
   )
 }
 
+/** The S2 unit a diary task belongs to: its afterLessonId's unit (s2-u3-l4 → 3). */
+function taskUnit(task) {
+  const lesson = s2LessonsById[task.afterLessonId]
+  if (lesson) return lesson.unit
+  const m = /^s2-u(\d+)-/.exec(task.afterLessonId || '')
+  return m ? Number(m[1]) : null
+}
+
+/** A diary task (write/tasks.json) under its unit: locked until its lesson is done, then open / written. */
+function WriteRow({ task, index, progress, portfolio, drafts }) {
+  const lesson = allLessonsById[task.afterLessonId]
+  const open = progress.lessons[task.afterLessonId]?.status === 'done'
+  const written = portfolio.filter((e) => e && e.taskId === task.id).length
+  const draft = String(drafts?.[task.id]?.text || '').trim()
+  let chip
+  if (written) chip = <span className="chip chip--ok">已写{written > 1 ? ` ${written} 篇` : ''}</span>
+  else if (open) chip = <span className="chip chip--accent">{draft ? '有草稿' : '可以写'}</span>
+  else chip = <span className="chip">{lesson ? `学完第 ${lesson.order} 课` : '未解锁'}</span>
+  const range = task.minWords && task.maxWords ? `${task.minWords}–${task.maxWords} 词` : ''
+  return (
+    <LessonRow
+      to={`/write/${task.id}`}
+      unlocked={open || written > 0}
+      index={`W·${pad(index)}`}
+      title={task.titleZh || task.titleEn}
+      meta={[task.titleEn, lesson ? `第 ${lesson.order} 课后` : '', range].filter(Boolean).join(' · ')}
+      status={chip}
+    />
+  )
+}
+
 export default function MapPage() {
   const [state] = useStore()
   const { hash } = useLocation()
@@ -318,12 +358,18 @@ export default function MapPage() {
 
   const units = [...new Set(s1Lessons.map((l) => l.unit))].sort((a, b) => a - b)
   const s1Pilot = s1Lessons.length < S1_PLANNED_LESSONS
-  // S2 units: every unit that has a lesson, plus a unit that only has a story so far.
-  const s2Units = [...new Set([...s2Lessons, ...s2Stories].map((x) => x.unit))]
+  // S2 diary tasks (write/tasks.json, stage 2), each under the unit of its lesson.
+  const s2Tasks = stageWriteTasks(2).map((t, i) => ({ task: t, index: i + 1, unit: taskUnit(t) }))
+  // S2 units: every unit that has a lesson, plus a unit that only has a story or task so far.
+  const s2Units = [...new Set([...s2Lessons, ...s2Stories, ...s2Tasks].map((x) => x.unit))]
     .filter((u) => Number.isInteger(u))
     .sort((a, b) => a - b)
-  const s2Pilot = s2Lessons.length < S2_PLANNED_LESSONS
+  // Only while S2 lessons are genuinely missing (learning.s2CourseComplete).
+  const s2Pilot = !s2CourseComplete()
   const s2LessonsDone = inS2 && s2AllDone(progress)
+  // Lessons done and the S2 gate passed or soft-unlocked: S3 would be next (being made).
+  const s2Cleared = inS2 && s2Finished(progress)
+  const s3Open = s2Cleared && s3Unlocked(progress)
   const openMistakes = (state.mistakes || []).filter((m) => m && !m.clearedAt).length
   const s2Tools = [
     {
@@ -574,7 +620,9 @@ export default function MapPage() {
             name="日常生活与讲过去"
             cefr="A1.2"
             status={
-              s2LessonsDone ? (
+              s2Cleared ? (
+                <span className="chip chip--ok map-stage__chip">已完成</span>
+              ) : s2LessonsDone ? (
                 <span className="chip chip--ok map-stage__chip">课已学完</span>
               ) : inS2 ? (
                 <span className="chip chip--accent map-stage__chip">进行中</span>
@@ -605,6 +653,7 @@ export default function MapPage() {
             {s2Units.map((u) => {
               const group = s2Lessons.filter((l) => l.unit === u)
               const stories = readersForUnit(u, 2)
+              const tasks = s2Tasks.filter((t) => t.unit === u)
               return (
                 <div className="map-unit" key={u}>
                   <h3 className="map-unit__title">
@@ -641,14 +690,31 @@ export default function MapPage() {
                       </ul>
                     </>
                   )}
+                  {tasks.length > 0 && (
+                    <>
+                      <h4 className="map-readers__title">写作</h4>
+                      <ul className="entry-list map-readers">
+                        {tasks.map(({ task, index }) => (
+                          <WriteRow
+                            key={task.id}
+                            task={task}
+                            index={index}
+                            progress={progress}
+                            portfolio={state.portfolio || []}
+                            drafts={state.drafts}
+                          />
+                        ))}
+                      </ul>
+                    </>
+                  )}
                 </div>
               )
             })}
           </div>
           {s2Pilot && (
             <p className="muted map-coming">
-              共 {S2_PLANNED_LESSONS} 课，先上线 {s2Lessons.length} 课试点。其余 {S2_PLANNED_LESSONS - s2Lessons.length}{' '}
-              课和后面的故事正在制作，做好后会出现在这里。
+              共 {S2_PLANNED_LESSONS} 课，已上线 {s2Lessons.length} 课。其余{' '}
+              {Math.max(0, S2_PLANNED_LESSONS - s2Lessons.length)} 课和后面的故事正在制作，做好后会出现在这里。
             </p>
           )}
           {testsById[S2_GATE_ID] ? (
@@ -689,7 +755,7 @@ export default function MapPage() {
           )}
         </section>
 
-        {/* ---------------------------------------------------------------- S2–S5 */}
+        {/* ---------------------------------------------------------------- S3–S5 */}
         <section className="section" id="later" aria-labelledby="map-later-title" tabIndex={-1}>
           <div className="section__head">
             <h2 className="section__title" id="map-later-title">
@@ -697,6 +763,17 @@ export default function MapPage() {
             </h2>
             <span className="muted map-hint">A2.1 → B1</span>
           </div>
+          {s3Open && (
+            <div className="notice map-notice">
+              <p>
+                S2 学完了。S3 正在制作，做好后会在这里打开。这段时间每天做复习，读一读学过的故事，再听听站外的慢速英语，
+                别让学过的东西生疏。{' '}
+                <Link to="/links" className="text-link">
+                  看站外资源
+                </Link>
+              </p>
+            </div>
+          )}
           <ul className="card-grid">
             {LATER_STAGES.map((s) => (
               <li key={s.id}>
@@ -709,7 +786,9 @@ export default function MapPage() {
                   {s.noteZh && <p className="map-later__note">{s.noteZh}</p>}
                   <div className="topic-card__foot">
                     <span>{s.weeks}</span>
-                    <span className="chip">未解锁</span>
+                    <span className={`chip ${s.making && s3Open ? 'chip--accent' : ''}`}>
+                      {s.making ? '正在制作' : '未解锁'}
+                    </span>
                   </div>
                 </div>
               </li>

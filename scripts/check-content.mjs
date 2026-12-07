@@ -8,12 +8,40 @@ import { fileURLToPath } from 'node:url'
 // The page's own matcher (pure ESM, no React / DOM): a glossary word passes here only if the reader
 // page will find, underline and open it.
 import { missingGlossary } from '../src/components/reader/glossary.js'
+// M3b: the S2 gate's essay check (pure, no imports), so the pass anchor is scored as the gate scores it.
+import { checkEssay, pastTenseHits } from '../src/lib/writingCheck.js'
+// M3b: lib/lemma.js (the reader's word matcher) with its content import stubbed; S2 plan tables.
+import { loadLemma } from './lemma-node.mjs'
+import { readS2Syllabus } from './s2-syllabus.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'content')
 const errors = []
 const warnings = []
 const err = (msg) => errors.push(msg)
 const warn = (msg) => warnings.push(msg)
+// Repeated messages of one kind are printed as one line: `${category}: n — a, b, c …`.
+const grouped = new Map() // category → { level, items: [] }
+function group(level, category, item) {
+  if (!grouped.has(category)) grouped.set(category, { level, items: [] })
+  grouped.get(category).items.push(item)
+}
+const GROUP_SHOW = 12
+function flushGroups() {
+  for (const [category, { level, items }] of grouped) {
+    const shown = items.slice(0, GROUP_SHOW).join(', ')
+    const more = items.length > GROUP_SHOW ? ` … (+${items.length - GROUP_SHOW} more)` : ''
+    ;(level === 'error' ? err : warn)(`${category} (${items.length}): ${shown}${more}`)
+  }
+  grouped.clear()
+}
+
+let lemma = null
+try {
+  lemma = await loadLemma(join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'lib', 'lemma.js'))
+} catch (e) {
+  err(`src/lib/lemma.js: cannot load it for the word checks (${e.message})`)
+}
+const syllabus = readS2Syllabus(join(dirname(fileURLToPath(import.meta.url)), '..', 'content', 's2', 'SYLLABUS.md'))
 
 function readJson(rel) {
   const file = join(root, rel)
@@ -495,9 +523,15 @@ const MISTAKE_TAGS = new Set(
 )
 // Older S1 tags (written before the list); lib/mistakes.js maps each of them to a category. S1 only.
 const S1_LEGACY_TAGS = new Set('he-she time present-simple frequency some-any adjective and-but'.split(' '))
+// README "M3b additions > Mistake / grammar tags added for S2": valid in S2 lessons and the S2 gate bank.
+const S2_ADDED_TAGS = new Set('did countable some-any object-pron possessive verb-pattern connector phrasal-verb polite'.split(' '))
+const S2_TAGS = new Set([...MISTAKE_TAGS, ...S2_ADDED_TAGS])
+const tagAllowed = (tag, stage) => MISTAKE_TAGS.has(tag) || (stage === 1 ? S1_LEGACY_TAGS.has(tag) : S2_ADDED_TAGS.has(tag))
 const unknownTags = new Map() // "S1|tag" -> count
 /** S2: lessons per unit (content/s2/SYLLABUS.md: order = (U-1)*4 + L). */
 const S2_LESSONS_PER_UNIT = 4
+/** S2 has 28 lessons (7 units x 4). */
+const S2_BUDGET_LESSONS = 28
 
 /**
  * One standard lesson (S1 or S2, same schema). S1: order is the position in the sorted list;
@@ -553,6 +587,14 @@ function checkStageLesson({ file, name, data: l }, i, stage) {
   if (total > MAX_NEW_PER_LESSON) err(`${where}: ${total} new items (max ${MAX_NEW_PER_LESSON})`)
 
   if (!grammarIds.has(l.grammarCardId)) err(`${where}: unknown grammarCardId "${l.grammarCardId}"`)
+  if (stage === 2) {
+    // content/s2/SYLLABUS.md lesson table: the planned grammar card.
+    const plan = syllabus.lessons.get(l.id)
+    if (syllabus.found && !plan) warn(`${where}: ${l.id} is not in the SYLLABUS.md lesson table`)
+    else if (plan?.grammarCardId && l.grammarCardId !== plan.grammarCardId) {
+      warn(`${where}: grammarCardId "${l.grammarCardId}" but SYLLABUS.md plans "${plan.grammarCardId}"`)
+    }
+  }
   if (l.pron != null) {
     if (!isText(l.pron.titleZh) || !isTextList(l.pron.pointsZh)) err(`${where}: pron needs titleZh and pointsZh`)
     for (const ex of l.pron.examples || []) if (!isText(ex.en)) err(`${where}: pron example without en`)
@@ -566,7 +608,7 @@ function checkStageLesson({ file, name, data: l }, i, stage) {
     const ew = `${where} ${ex.id || `exercise ${k + 1}`} (${ex.type})`
     if (!DAYS.includes(ex.day)) err(`${ew}: day must be A, B or C`)
     checkExercise(ex, ew, lookup)
-    if (ex.tag != null && !MISTAKE_TAGS.has(ex.tag) && !(stage === 1 && S1_LEGACY_TAGS.has(ex.tag))) {
+    if (ex.tag != null && !tagAllowed(ex.tag, stage)) {
       const key = `S${stage}|${ex.tag}`
       unknownTags.set(key, (unknownTags.get(key) || 0) + 1)
     }
@@ -647,6 +689,7 @@ for (const [label, list] of [
 /* ---------- M2b: S1 graded readers ---------- */
 const READER_WORDS = [50, 80]
 const GLOSSARY_SIZE = [4, 8]
+const plainWordCount = (text) => String(text ?? '').trim().split(/\s+/).filter(Boolean).length
 const wordCount = (sentences) =>
   (sentences || []).reduce((n, s) => n + String(s?.en ?? '').trim().split(/\s+/).filter(Boolean).length, 0)
 function checkSentences(sentences, where, { minWords, maxWords }) {
@@ -735,6 +778,192 @@ const STORY_GLOSSARY = [3, 7]
 const STORY_QUESTIONS = [4, 5]
 const s2LessonById = new Map(s2Lessons.map((l) => [l.data.id, l.data]))
 const allLexEn = new Map([...s1Lexicon, ...s2Lexicon].map((w) => [norm(w.en), w.id]))
+
+/* ---------- M3b: what the learner knows after an S2 lesson (lib/lemma.js rules) ---------- */
+// Lesson order of an S2 lesson id (Infinity when it does not exist). An S2 item counts as taught from
+// the lesson whose newItems lists it (or its lessonId while no lesson lists it).
+const s2Order = (id) => s2LessonById.get(id)?.order ?? Infinity
+const itemOrder = (x) => s2Order(introducedIn.get(x.id) || x.lessonId)
+// Names the story bible and the course cast use (content/s2/SYLLABUS.md); not new words.
+const STORY_NAMES = "Mei Chen Tofu Sam Miller Jun Mom Tao Jenny Lily Lee Anna Ben Mia Nina Chengdu Seattle Qingcheng Sichuan Xi'an".split(' ')
+const nameEntries = STORY_NAMES.map((n) => ({ id: `name_${n}`, en: n, pos: 'name' }))
+/** Each word of a chunk as a pseudo lexicon entry: a word taught inside a chunk (please, sorry) is known. */
+const chunkWords = (list) =>
+  lemma
+    ? list.flatMap((c) =>
+        lemma
+          .tokenize(c.en)
+          .filter((t) => t.type === 'word')
+          .map((t) => ({ id: c.id, en: t.text, pos: null })),
+      )
+    : []
+// Multi-word lexicon items teach their words too (have dinner → dinner).
+const phraseWords = (list) => chunkWords(list.filter((x) => /\s/.test(String(x.en ?? '').trim())))
+const s0s1ChunkWords = [...chunkWords([...chunks, ...s1Chunks]), ...phraseWords(s1Lexicon)]
+const glossEntries = (glossary, tag) => glossary.filter((g) => isText(g?.en)).map((g) => ({ id: `${tag}_${norm(g.en)}`, en: g.en }))
+// S1 reader glossary words: S1 is finished before S2, and the reader page makes them tappable (rw_).
+const s1ReaderWords = s1Readers.flatMap((r) => glossEntries(r.data.glossary || [], 'rw'))
+/**
+ * lemma index of everything taught up to S2 lesson order `order` (Infinity: all of S0–S2), plus the
+ * story names, S1 reader words, the glossaries of the S2 stories before `storyOrder` (tappable rw_
+ * words the learner has met) and the given glossary (the text's own recognition words).
+ */
+function knownIndex(order, glossary = [], storyOrder = Infinity) {
+  if (!lemma) return null
+  const s2Taught = s2Lexicon.filter((x) => itemOrder(x) <= order)
+  return lemma.createLemmaIndex({
+    words: [...wordsById.values()],
+    sightWords,
+    lexicon: [
+      ...s1Lexicon,
+      ...s2Taught,
+      ...s0s1ChunkWords,
+      ...phraseWords(s2Taught),
+      ...chunkWords(s2Chunks.filter((c) => itemOrder(c) <= order)),
+      ...nameEntries,
+    ],
+    irregularVerbs: irregularVerbs.filter((v) => v && itemOrder(v) <= order),
+    readerWords: [
+      ...s1ReaderWords,
+      ...s2Stories.filter((s) => (s.data.order ?? Infinity) < storyOrder).flatMap((s) => glossEntries(s.data.glossary || [], 'rw')),
+      ...glossEntries(glossary, 'gl'),
+    ],
+  })
+}
+const enOf = (s) => (typeof s === 'string' ? s : s?.en || '')
+/** Word tokens of some sentences and the ones that map to no known item (digits are known). */
+function unknownWords(sentences, index) {
+  const unknown = []
+  let total = 0
+  if (!index) return { total, unknown }
+  for (const s of sentences || []) {
+    for (const tok of lemma.annotate(enOf(s), index)) {
+      if (tok.type !== 'word') continue
+      total += 1
+      if (/^\d/.test(tok.norm) || lemma.tokenCandidates(tok).length) continue
+      unknown.push(tok.norm)
+    }
+  }
+  return { total, unknown }
+}
+const uniq = (xs) => [...new Set(xs)]
+
+// Tense progression (README "M3b additions", SYLLABUS.md): U1–U3 and st01–st07 stay in the present;
+// was/were from s2-u4-l1, regular -ed from s2-u4-l2, did (questions / negatives) from s2-u5-l1, an
+// irregular past only from the lesson that introduces its iv_ verb (or in a glossary).
+const orderOf = (id, fallback) => syllabus.lessons.get(id)?.order ?? s2LessonById.get(id)?.order ?? fallback
+const PAST_FROM = {
+  be: { lessonId: 's2-u4-l1', order: orderOf('s2-u4-l1', 13) },
+  ed: { lessonId: 's2-u4-l2', order: orderOf('s2-u4-l2', 14) },
+  did: { lessonId: 's2-u5-l1', order: orderOf('s2-u5-l1', 17) },
+}
+const lexForms = new Set() // every single-word lexicon / sight / phonics spelling and listed form
+const nonVerbLex = new Set() // lexicon words that are not verbs (left, lost …): not a past form
+const verbBases = new Set() // verbs a regular -ed can come from
+for (const w of [...s1Lexicon, ...s2Lexicon]) {
+  const words = String(w.en ?? '').toLowerCase().trim().split(/\s+/)
+  if (words.length === 1) {
+    lexForms.add(words[0])
+    if (w.pos !== 'v') nonVerbLex.add(words[0])
+    for (const f of w.forms || []) lexForms.add(String(f).toLowerCase())
+  }
+  if (w.pos === 'v') verbBases.add(words[0]) // look for → look
+}
+for (const w of [...sightWords, ...wordsById.values()]) lexForms.add(String(w.en ?? '').toLowerCase())
+const irregularPast = new Map() // past → verb (only pasts spelt unlike the base)
+for (const v of irregularVerbs) {
+  if (!isText(v?.past) || !isText(v?.base)) continue
+  verbBases.add(norm(v.base))
+  if (norm(v.past) !== norm(v.base)) irregularPast.set(norm(v.past), v)
+}
+// After these an -ed word is an adjective or passive (is closed, feel tired), not a past verb.
+const ADJ_PREV = new Set('am is are be been being feel feels look looks get gets got very so too really quite a an the'.split(' '))
+const BE_FORMS = new Set('am is are was were be been being'.split(' '))
+const SUBJECTS = new Set('i you he she it we they this that there'.split(' '))
+// p: the word before; p2: the one before that ("are you lost", "is it closed": be + subject + adjective).
+const adjPrev = (p, p2 = '') => ADJ_PREV.has(p) || /'(s|re|m)$/.test(p) || (SUBJECTS.has(p) && BE_FORMS.has(p2))
+
+/**
+ * Past forms in a text that come before they are taught at S2 lesson order `order`.
+ * @returns {{ form: string, why: string }[]}
+ */
+function earlyPast(text, order, glossed = new Set()) {
+  if (!lemma) return []
+  const out = []
+  let prev = ''
+  let prev2 = ''
+  for (const tok of lemma.tokenize(text)) {
+    if (tok.type === 'space') continue
+    if (tok.type === 'punct') {
+      prev = ''
+      prev2 = ''
+      continue
+    }
+    const raw = lemma.normWord(tok.text)
+    const w = raw.endsWith("n't") ? raw.slice(0, -3) : raw
+    const p = prev
+    const p2 = prev2
+    prev2 = prev
+    prev = raw
+    if (glossed.has(w)) continue
+    if (w === 'was' || w === 'were') {
+      if (order < PAST_FROM.be.order) out.push({ form: w, why: `from ${PAST_FROM.be.lessonId}` })
+    } else if (w === 'did') {
+      if (order < PAST_FROM.did.order) out.push({ form: w, why: `from ${PAST_FROM.did.lessonId}` })
+    } else if (irregularPast.has(w)) {
+      const v = irregularPast.get(w)
+      const from = itemOrder(v)
+      // "I'm lost", "it's made in …": an adjective / passive after be, feel, get …, not a past verb.
+      if (!nonVerbLex.has(w) && !adjPrev(p, p2) && order < from) {
+        const at = introducedIn.get(v.id) || v.lessonId
+        out.push({ form: w, why: at ? `${v.id} from ${at}` : `${v.id}, in no lesson` })
+      }
+    } else if (/^[a-z]{3,}ed$/.test(w) && !lexForms.has(w) && !adjPrev(p, p2) && order < PAST_FROM.ed.order) {
+      if (lemma.deriveLemmas(w).some((d) => d.rule === 'ed' && verbBases.has(d.lemma))) {
+        out.push({ form: w, why: `-ed from ${PAST_FROM.ed.lessonId}` })
+      }
+    }
+  }
+  return out
+}
+/** The English an S2 lesson shows (dialogue, reader, exercises, output, pron), as [where, text]. */
+function lessonTexts(l) {
+  const out = []
+  const add = (where, x) => {
+    if (isText(x)) out.push([where, x])
+  }
+  add('titleEn', l.titleEn)
+  ;(l.dialogue?.lines || []).forEach((ln, k) => add(`dialogue ${k + 1}`, ln?.en))
+  add('reader', l.reader?.titleEn)
+  ;(l.reader?.sentences || []).forEach((s, k) => add(`reader ${k + 1}`, s?.en))
+  for (const ex of l.exercises || []) {
+    const w = ex?.id || ex?.type
+    for (const f of ['prompt', 'sentence', 'text', 'from']) add(w, ex?.[f])
+    add(w, ex?.promptAudio?.text)
+    for (const f of ['options', 'answers', 'alternatives', 'words', 'extra']) for (const x of ex?.[f] || []) add(w, x)
+    for (const pr of ex?.pairs || []) {
+      add(w, pr?.left)
+      add(w, pr?.right)
+    }
+  }
+  for (const x of l.output?.templates || []) add('output', x)
+  for (const k of ['fail', 'pass', 'good']) add(`output ${k}`, l.output?.anchors?.[k]?.en)
+  for (const ex of l.pron?.examples || []) add('pron', ex?.en)
+  return out
+}
+/** One warning per file: the past forms used before they are taught, with where each first occurs. */
+function reportEarlyPast(where, texts, order, glossed) {
+  const first = new Map()
+  for (const [at, text] of texts) {
+    for (const h of earlyPast(text, order, glossed)) if (!first.has(h.form)) first.set(h.form, `${h.form} (${h.why}; ${at})`)
+  }
+  if (first.size) warn(`${where}: past forms before they are taught: ${[...first.values()].join(', ')}`)
+}
+for (const { file, data: l } of s2Lessons) {
+  if (Number.isInteger(l.order)) reportEarlyPast(file, lessonTexts(l), l.order, new Set())
+}
+
+const STORY_NEW_WORDS = 0.05
 const storyAfter = new Map()
 let storyWords = 0
 let storyGlossaryWords = 0
@@ -759,8 +988,35 @@ for (const { file, name, data: r } of s2Stories) {
     if (storyAfter.has(r.afterLessonId)) err(`${where}: ${r.afterLessonId} already has story ${storyAfter.get(r.afterLessonId)}`)
     else storyAfter.set(r.afterLessonId, r.id)
   }
+  // M3b: the SYLLABUS.md story slot table fixes where each episode goes.
+  const slot = syllabus.stories.get(r.id)
+  if (syllabus.found && !slot) err(`${where}: ${r.id} is not in the SYLLABUS.md story slot table`)
+  else if (slot) {
+    if (r.afterLessonId !== slot.afterLessonId) err(`${where}: afterLessonId ${r.afterLessonId} but SYLLABUS.md puts ${r.id} after ${slot.afterLessonId}`)
+    if (Number.isInteger(r.episode) && r.episode !== slot.episode) err(`${where}: episode ${r.episode} but SYLLABUS.md says ${slot.episode}`)
+  }
 
   storyWords += checkSentences(r.sentences, where, { minWords: STORY_WORDS[0], maxWords: STORY_WORDS[1] })
+
+  // M3b: new words ≤ 5% (README: tokens that map to no item taught by afterLessonId, names and
+  // glossary words excluded, over all tokens) and the tense progression.
+  if (lesson && lemma) {
+    const glossary = (r.glossary || []).filter((g) => isText(g?.en))
+    const { total, unknown } = unknownWords(r.sentences, knownIndex(lesson.order, glossary, r.order))
+    if (total && unknown.length / total > STORY_NEW_WORDS) {
+      warn(
+        `${where}: ${unknown.length} of ${total} words (${((100 * unknown.length) / total).toFixed(1)}%) are not taught by ${lesson.id} ` +
+          `nor glossed (max ${STORY_NEW_WORDS * 100}%): ${uniq(unknown).join(', ')}`,
+      )
+    }
+    const glossed = new Set(glossary.flatMap((g) => norm(g.en).split(/\s+/)))
+    const texts = [
+      ['titleEn', r.titleEn],
+      ...(r.sentences || []).map((s, k) => [`sentence ${k + 1}`, s?.en]),
+      ...(r.questions || []).flatMap((q, k) => [[`question ${k + 1}`, q?.prompt], ...(q?.options || []).map((o) => [`question ${k + 1}`, o])]),
+    ].filter(([, t]) => isText(t))
+    reportEarlyPast(where, texts, lesson.order, glossed)
+  }
 
   const gl = r.glossary || []
   storyGlossaryWords += gl.length
@@ -773,10 +1029,21 @@ for (const { file, name, data: r } of s2Stories) {
     const gw = `${where} glossary ${k + 1}${isText(g?.en) ? ` "${g.en}"` : ''}`
     if (!isText(g?.en) || !isText(g?.zh) || !isText(g?.ipa)) err(`${gw}: needs en, zh and ipa`)
     if (isText(g?.en) && notInText.has(g.en)) err(`${gw}: not found in the text (the page highlights a phrase only when its words stand together; only its first word may change form)`)
-    if (isText(g?.en) && allLexEn.has(norm(g.en))) warn(`${gw}: also in the lexicon (${allLexEn.get(norm(g.en))}); glossary words are recognition only`)
+    // Glossing a word a later lesson teaches is right (the learner does not know it yet); glossing
+    // one already taught is not.
+    const lexId = isText(g?.en) ? allLexEn.get(norm(g.en)) : null
+    const lexItem = lexId && (lexById.get(lexId) || s2LexById.get(lexId))
+    if (lexItem && (!lesson || !s2LexById.has(lexId) || itemOrder(lexItem) <= lesson.order)) {
+      warn(`${gw}: already taught as ${lexId}${s2LexById.has(lexId) ? ` (${introducedIn.get(lexId) || lexItem.lessonId})` : ''}; glossary words are for words not taught yet`)
+    }
   })
 
   checkQuestions(r.questions, where, { count: STORY_QUESTIONS, idPrefix: r.id, seenIds: readerQuestionIds })
+}
+// M3b: stories the SYLLABUS.md slot table plans that do not exist yet.
+{
+  const have = new Set(s2Stories.map((s) => s.data.id))
+  for (const [id, slot] of syllabus.stories) if (!have.has(id)) group('warn', 's2/stories: planned in SYLLABUS.md but missing', `${id} (after ${slot.afterLessonId})`)
 }
 for (let i = 1; i < s2Stories.length; i++) {
   const a = s2LessonById.get(s2Stories[i - 1].data.afterLessonId)
@@ -817,11 +1084,16 @@ for (const { data: r } of [...s1Readers, ...s2Stories]) {
 
 /* ---------- M2a / M2b: gate tests ---------- */
 const SKILLS = new Set(['letter-sound', 'phonics', 'pairs', 'chunk-meaning', 'vocab', 'grammar', 'listening', 'reading', 'writing'])
+// M3b: skills only the S2 gate has (README "tests/s2.json").
+const S2_SKILLS = new Set(['irregular', 'dialogue', 'speaking'])
 const GRAMMAR_TAGS = new Set(['be', 'third-person-s', 'do-does', 'there-be', 'can', 'a-an', 'plural', 'this-that', 'have-has', 'wh', 'prep', 'imperative'])
 const LISTENING_TAGS = new Set(['number', 'price', 'time', 'personal'])
 const isRatio = (x) => typeof x === 'number' && x >= 0 && x <= 1
+const BANK_SKILLS = new Set(['grammar', 'reading', 'writing', 'dialogue', 'speaking'])
 for (const { file, data: t } of tests) {
   const where = file
+  const stage = Number.isInteger(t.stage) ? t.stage : t.id === 'test_s2' ? 2 : 1
+  const gTags = stage >= 2 ? S2_TAGS : GRAMMAR_TAGS
   if (!isText(t.titleZh)) err(`${where}: missing titleZh`)
   if (!isRatio(t.passTotal)) err(`${where}: passTotal must be between 0 and 1`)
   if (!(t.retestDays > 0)) err(`${where}: retestDays must be positive`)
@@ -834,21 +1106,56 @@ for (const { file, data: t } of tests) {
   for (const s of secs) {
     const sw = `${where} section ${s.id}`
     if (!isText(s.id) || !isText(s.titleZh)) err(`${sw}: needs id and titleZh`)
-    if (!SKILLS.has(s.skill)) err(`${sw}: unknown skill "${s.skill}"`)
+    if (S2_SKILLS.has(s.skill)) {
+      if (stage < 2) err(`${sw}: skill "${s.skill}" exists only in the S2 gate`)
+    } else if (!SKILLS.has(s.skill)) err(`${sw}: unknown skill "${s.skill}"`)
     if (!Number.isInteger(s.count) || s.count <= 0) err(`${sw}: count must be a positive integer`)
     if (s.passSub != null && !isRatio(s.passSub)) err(`${sw}: passSub must be between 0 and 1`)
     if (s.skill === 'grammar') {
       if (!isTextList(s.tags)) err(`${sw}: grammar sections need a non-empty tags list`)
-      else for (const tag of s.tags) if (!GRAMMAR_TAGS.has(tag)) err(`${sw}: unknown grammar tag "${tag}"`)
+      else for (const tag of s.tags) if (!gTags.has(tag)) err(`${sw}: unknown grammar tag "${tag}"`)
+    }
+    // M3b section fields: bank, draw, passages (lib/gates.js).
+    if (s.bank != null && s.bank !== 's1' && s.bank !== 's2') err(`${sw}: bank "${s.bank}" should be "s2" (or "s1")`)
+    // grammar / reading / writing fall back to the S1 bank without it (dialogue / speaking default to s2).
+    if (stage >= 2 && ['grammar', 'reading', 'writing'].includes(s.skill) && s.bank !== 's2') {
+      err(`${sw}: needs bank: "s2" (otherwise it draws from tests/s1-bank.json)`)
+    }
+    if (s.bank != null && !BANK_SKILLS.has(s.skill)) warn(`${sw}: bank is ignored for skill "${s.skill}"`)
+    if (s.draw != null) {
+      const d = s.draw
+      if (s.skill !== 'vocab') err(`${sw}: draw is only for vocab sections`)
+      if (!d || typeof d !== 'object' || Array.isArray(d)) err(`${sw}: draw must be an object { s1, s2 }`)
+      else {
+        for (const [k, n] of Object.entries(d)) {
+          if (k !== 's1' && k !== 's2') err(`${sw}: draw.${k} (only s1 and s2)`)
+          else if (!Number.isInteger(n) || n < 0) err(`${sw}: draw.${k} must be a non-negative integer`)
+        }
+        const sum = (d.s1 || 0) + (d.s2 || 0)
+        if (Number.isInteger(s.count) && sum !== s.count) err(`${sw}: draw adds up to ${sum}, count is ${s.count}`)
+      }
+    } else if (stage >= 2 && s.skill === 'vocab') warn(`${sw}: no draw ({ s1, s2 }); it would draw S1 items only`)
+    if (s.passages != null) {
+      if (s.skill !== 'reading') err(`${sw}: passages is only for reading sections`)
+      if (!Number.isInteger(s.passages) || s.passages < 1) err(`${sw}: passages must be a positive integer`)
+      else if (Number.isInteger(s.count) && s.count !== 5 * s.passages) err(`${sw}: count ${s.count} but ${s.passages} passage(s) x 5 questions = ${5 * s.passages}`)
     }
   }
   if (t.tagCards != null) {
+    // Cards must exist once every lesson of the stage is written; before that a missing card is planned.
+    const allLessons = stage >= 2 ? s2Lessons.length >= S2_BUDGET_LESSONS : s1Lessons.length >= 24
     if (typeof t.tagCards !== 'object' || Array.isArray(t.tagCards)) err(`${where}: tagCards must be an object`)
     else {
       for (const [tag, ids] of Object.entries(t.tagCards)) {
-        if (!GRAMMAR_TAGS.has(tag)) err(`${where} tagCards: unknown grammar tag "${tag}"`)
+        if (!gTags.has(tag)) err(`${where} tagCards: unknown grammar tag "${tag}"`)
         if (!isTextList(ids)) err(`${where} tagCards.${tag}: must be a non-empty list of grammar card ids`)
-        else for (const id of ids) if (!grammarIds.has(id)) warn(`${where} tagCards.${tag}: grammar card "${id}" does not exist yet`)
+        else {
+          for (const id of ids) {
+            if (grammarIds.has(id)) continue
+            if (allLessons) err(`${where} tagCards.${tag}: grammar card "${id}" does not exist (no content/grammar/${id}.json)`)
+            else warn(`${where} tagCards.${tag}: grammar card "${id}" does not exist yet`)
+          }
+        }
       }
       const used = new Set(secs.filter((s) => s.skill === 'grammar').flatMap((s) => s.tags || []))
       for (const tag of used) if (!t.tagCards[tag]) warn(`${where} tagCards: no cards for tag "${tag}"`)
@@ -939,6 +1246,238 @@ if (s1Bank) {
   warn('tests/s1.json: tests/s1-bank.json is missing')
 }
 
+/* ---------- M3b: S2 gate question bank (tests/s2-*-bank.json, merged like content/index.js s2TestBank) ---------- */
+const testS2 = tests.find((t) => t.data.id === 'test_s2')?.data || null
+const s2BankFiles = readDir('tests', /^s2-.+-bank\.json$/)
+// Irregular past forms for the essay check, as lib/gates.js passes them to checkEssay.
+const ESSAY_PAST_FORMS = uniq(irregularVerbs.map((v) => String(v?.past || '').toLowerCase()).filter(Boolean))
+const ESSAY_SAME_AS_BASE = ESSAY_PAST_FORMS.filter((p) => irregularVerbs.some((v) => String(v?.base || '').toLowerCase() === p))
+if (s2BankFiles.length || testS2) {
+  const S2_BANK_ARRAYS = ['grammar', 'listening', 'reading']
+  const S2_BANK_OBJECTS = ['writing', 'speaking']
+  // Arrays concatenate in file-name order, objects replace (content/index.js); keep each item's file.
+  const parts = { grammar: [], listening: [], reading: [] }
+  const objects = { writing: null, speaking: null }
+  for (const { file, data } of s2BankFiles) {
+    if (!data || typeof data !== 'object' || Array.isArray(data)) {
+      err(`${file}: must be an object ({ "grammar": [...] } etc.)`)
+      continue
+    }
+    for (const [key, val] of Object.entries(data)) {
+      if (S2_BANK_ARRAYS.includes(key)) {
+        if (!Array.isArray(val)) err(`${file}: ${key} must be an array`)
+        else parts[key].push(...val.map((item) => ({ file, item })))
+      } else if (S2_BANK_OBJECTS.includes(key)) {
+        if (val == null) continue
+        if (typeof val !== 'object' || Array.isArray(val)) err(`${file}: ${key} must be an object or null`)
+        else {
+          if (objects[key]) warn(`${file}: ${key} replaces the one in ${objects[key].file} (objects do not merge)`)
+          objects[key] = { file, item: val }
+        }
+      } else warn(`${file}: unknown key "${key}" (grammar, listening, reading, writing, speaking)`)
+    }
+  }
+  if (!s2BankFiles.length) warn('tests/s2.json: no tests/s2-*-bank.json files')
+
+  const bankIds = new Set()
+  const bankId = (id, w, re, shape) => {
+    if (!isText(id)) return err(`${w}: missing id`)
+    if (bankIds.has(id)) err(`${w}: duplicate id "${id}"`)
+    bankIds.add(id)
+    if (re && !re.test(id)) err(`${w}: id "${id}" should look like ${shape}`)
+  }
+  const allKnown = knownIndex(Infinity)
+  const untaught = [] // "word (item id)"
+  const noteUntaught = (texts, id) => {
+    for (const w of uniq(unknownWords(texts.filter(isText), allKnown).unknown)) untaught.push(`${w} (${id})`)
+  }
+  const secsBy = (skill) => (testS2?.sections || []).filter((s) => s.skill === skill)
+
+  /* grammar: choice / cloze items, s2g-NNN */
+  const grammar = parts.grammar
+  const gSecs = secsBy('grammar')
+  const drawnTags = new Set(gSecs.flatMap((s) => s.tags || []))
+  const seenText = new Map()
+  grammar.forEach(({ file, item: q }, k) => {
+    const qw = `${file} ${q?.id || `grammar ${k + 1}`}`
+    if (!q || typeof q !== 'object') return err(`${qw}: must be an object`)
+    bankId(q.id, qw, /^s2g-\d{3,}$/, 's2g-NNN')
+    if (!S2_TAGS.has(q.tag)) err(`${qw}: unknown tag "${q.tag}" (README: S2 tag list)`)
+    else if (drawnTags.size && !drawnTags.has(q.tag)) warn(`${qw}: tag "${q.tag}" is not drawn by any grammar section of tests/s2.json`)
+    if (q.type === 'choice') checkChoice(q, qw)
+    else if (q.type === 'cloze') checkExercise(q, qw)
+    else err(`${qw}: type must be choice or cloze (got "${q.type}")`)
+    if (!isText(q.explainZh)) err(`${qw}: missing explainZh (README: on every item)`)
+    const key = sentenceKey(q.type === 'cloze' ? q.sentence : q.prompt)
+    if (key) {
+      if (seenText.has(key)) warn(`${qw}: same ${q.type === 'cloze' ? 'sentence' : 'prompt'} as ${seenText.get(key)}`)
+      else seenText.set(key, q.id)
+    }
+    noteUntaught([q.prompt, q.sentence?.replace(/_{2,}/g, ' '), ...(q.options || []), ...(q.answers || [])], q.id)
+  })
+
+  /* listening: dialogues s2l-NN */
+  const DIALOGUE_TAGS = new Set('tense past did polite connector prep personal'.split(' '))
+  const CAST = new Set('Lee Anna Ben Mia Nina Mei Sam Jun Tao Jenny Lily Mom'.split(' '))
+  const NUMBER_WORDS = new Set(
+    'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred'.split(' '),
+  )
+  const listening = parts.listening
+  listening.forEach(({ file, item: d }, k) => {
+    const dw = `${file} ${d?.id || `listening ${k + 1}`}`
+    if (!d || typeof d !== 'object') return err(`${dw}: must be an object`)
+    bankId(d.id, dw, /^s2l-\d{2,}$/, 's2l-NN')
+    if (!isText(d.titleZh)) err(`${dw}: missing titleZh`)
+    if (!DIALOGUE_TAGS.has(d.tag)) err(`${dw}: tag "${d.tag}" should be one of ${[...DIALOGUE_TAGS].join(' ')}`)
+    const lines = Array.isArray(d.lines) ? d.lines : []
+    if (lines.length < 4 || lines.length > 8) err(`${dw}: ${lines.length} lines (should be 4–8)`)
+    lines.forEach((ln, j) => {
+      if (!isText(ln?.speaker) || !isText(ln?.en)) err(`${dw}: line ${j + 1} needs speaker and en`)
+      else if (/[\d$]/.test(ln.en) && !isText(ln.say)) err(`${dw}: line ${j + 1} "${ln.en}" has digits or $ and needs a say field`)
+    })
+    const speakers = uniq(lines.map((ln) => ln?.speaker).filter(isText))
+    if (speakers.length !== 2) err(`${dw}: ${speakers.length} speakers (should be 2)`)
+    for (const sp of speakers) if (!CAST.has(sp)) warn(`${dw}: speaker "${sp}" is not in the course cast (${[...CAST].join(', ')})`)
+    const n = lines.reduce((a, ln) => a + plainWordCount(ln?.en), 0)
+    if (lines.length && (n < 50 || n > 90)) err(`${dw}: ${n} words (should be 50–90)`)
+    noteUntaught(lines.map((ln) => ln?.en), d.id)
+    const qs = Array.isArray(d.questions) ? d.questions : []
+    if (qs.length < 2 || qs.length > 3) err(`${dw}: ${qs.length} questions (should be 2–3)`)
+    if (qs.length && !qs.some((q) => q?.type === 'cloze')) err(`${dw}: needs at least one cloze question`)
+    qs.forEach((q, j) => {
+      const qw = `${dw} question ${j + 1}`
+      bankId(q?.id, qw)
+      if (isText(q?.id) && isText(d.id) && q.id !== `${d.id}-q${j + 1}`) warn(`${qw}: id "${q.id}" should be "${d.id}-q${j + 1}"`)
+      if (!isText(q?.explainZh)) warn(`${qw}: missing explainZh`)
+      if (q?.type === 'cloze') {
+        if (gapCount(q.sentence) !== 1) err(`${qw}: sentence must contain exactly one ___ (found ${gapCount(q.sentence)})`)
+        if (!isTextList(q.answers)) return err(`${qw}: answers must be a non-empty list of strings`)
+        for (const a of q.answers) if (/\s/.test(a.trim())) warn(`${qw}: answer "${a}" is more than one word (README: one word or number)`)
+        const digits = q.answers.some((a) => /^\d+$/.test(a.trim()))
+        const words = q.answers.some((a) => NUMBER_WORDS.has(a.trim().toLowerCase()))
+        if (digits && !words) warn(`${qw}: answers have a number in digits but not in words (README: list both)`)
+        if (words && !digits) warn(`${qw}: answers have a number word but not its digits (README: list both)`)
+      } else if (q?.type === 'choice') {
+        checkChoice({ ...q, prompt: q.promptZh }, qw) // reports a missing promptZh as "missing prompt"
+        if (Array.isArray(q.options) && (q.options.length < 2 || q.options.length > 4)) err(`${qw}: needs 2–4 options`)
+      } else err(`${qw}: type must be choice or cloze (got "${q?.type}")`)
+    })
+  })
+
+  /* reading: passages s2rd-N */
+  const reading = parts.reading
+  const storyTitles = new Map(s2Stories.map((s) => [norm(s.data.titleEn), s.data.id]))
+  const storySentences = new Map()
+  for (const { data: s } of s2Stories) for (const x of s.sentences || []) if (isText(x?.en)) storySentences.set(sentenceKey(x.en), s.id)
+  reading.forEach(({ file, item: p }, k) => {
+    const pw = `${file} ${p?.id || `reading ${k + 1}`}`
+    if (!p || typeof p !== 'object') return err(`${pw}: must be an object`)
+    bankId(p.id, pw, /^s2rd-\d+$/, 's2rd-N')
+    if (!isText(p.titleEn) || !isText(p.titleZh)) err(`${pw}: needs titleEn and titleZh`)
+    checkSentences(p.sentences, pw, { minWords: 130, maxWords: 160 })
+    checkQuestions(p.questions, pw, { count: 5, idPrefix: p.id, seenIds: bankIds })
+    ;(p.questions || []).forEach((q, j) => {
+      if (!isText(q?.explainZh)) err(`${pw} question ${j + 1}: missing explainZh`)
+    })
+    const ss = (p.sentences || []).filter((s) => isText(s?.en))
+    const { total, unknown } = unknownWords(ss, allKnown)
+    if (total && unknown.length / total > 0.03) {
+      warn(`${pw}: ${unknown.length} of ${total} words (${((100 * unknown.length) / total).toFixed(1)}%) are not taught in S0–S2 (max 3%): ${uniq(unknown).join(', ')}`)
+    }
+    const qWords = uniq(unknownWords((p.questions || []).flatMap((q) => [q?.prompt, ...(q?.options || [])]).filter(isText), allKnown).unknown)
+    if (qWords.length) warn(`${pw}: questions use words not taught in S0–S2 (README: none): ${qWords.join(', ')}`)
+    const withPast = ss.filter((s) => pastTenseHits(s.en, { pastForms: ESSAY_PAST_FORMS, sameAsBase: ESSAY_SAME_AS_BASE }).length).length
+    if (ss.length && withPast < ss.length / 2) warn(`${pw}: only ${withPast} of ${ss.length} sentences use a past form (README: the past dominates)`)
+    if (isText(p.titleEn) && storyTitles.has(norm(p.titleEn))) warn(`${pw}: same title as story ${storyTitles.get(norm(p.titleEn))} (README: not one of the stories)`)
+    const copied = ss.filter((s) => storySentences.has(sentenceKey(s.en)))
+    if (copied.length >= 3) warn(`${pw}: ${copied.length} sentences are copied from ${storySentences.get(sentenceKey(copied[0].en))} (README: not one of the stories)`)
+  })
+
+  /* production: writing ("Last Weekend") and speaking */
+  const anchorCheck = (en, minWords) =>
+    checkEssay(en, { minWords, minPast: 4, pastForms: ESSAY_PAST_FORMS, sameAsBase: ESSAY_SAME_AS_BASE })
+  const wr = objects.writing
+  if (!wr) warn('tests/s2-production-bank.json: writing is not written yet')
+  else {
+    const w = wr.item
+    const ww = `${wr.file} writing`
+    if (!isText(w.titleEn)) err(`${ww}: missing titleEn`)
+    if (!isText(w.promptZh)) err(`${ww}: missing promptZh`)
+    const nums = ['minWords', 'targetWords', 'maxWords'].map((f) => w[f])
+    if (!nums.every((x) => Number.isInteger(x) && x > 0)) err(`${ww}: minWords, targetWords and maxWords must be positive integers`)
+    else if (!(nums[0] <= nums[1] && nums[1] <= nums[2])) err(`${ww}: needs minWords ≤ targetWords ≤ maxWords (got ${nums.join(', ')})`)
+    else if (nums[0] !== 40) warn(`${ww}: minWords ${nums[0]} (README: ≥40 words is the gate's word check)`)
+    if (!isTextList(w.checklistZh)) err(`${ww}: checklistZh must be a non-empty list`)
+    const minWords = Number.isInteger(w.minWords) ? w.minWords : 40
+    for (const k of ['fail', 'pass', 'good']) {
+      const a = w.anchors?.[k]
+      if (!isText(a?.en) || !isText(a?.noteZh)) {
+        err(`${ww}: anchor "${k}" needs en and noteZh`)
+        continue
+      }
+      if (k === 'fail') continue
+      const r = anchorCheck(a.en, minWords)
+      const failed = r.checks.filter((c) => !c.ok).map((c) => `${c.id} (${c.detailZh})`)
+      // The pass anchor meets every mechanical check (README); the good one should too.
+      if (failed.length) (k === 'pass' ? err : warn)(`${ww}: anchor "${k}" scores ${r.points}/${r.max} on the gate's checks: ${failed.join('; ')}`)
+      if (Number.isInteger(w.maxWords) && (r.words < minWords || r.words > w.maxWords)) {
+        warn(`${ww}: anchor "${k}" has ${r.words} words (task asks for ${minWords}–${w.maxWords})`)
+      }
+    }
+  }
+  const spk = objects.speaking
+  if (!spk) warn('tests/s2-production-bank.json: speaking is not written yet')
+  else {
+    const s = spk.item
+    const sw = `${spk.file} speaking`
+    if (!isText(s.promptZh)) err(`${sw}: missing promptZh`)
+    if (!Number.isInteger(s.count) || s.count <= 0) err(`${sw}: count must be a positive integer`)
+    if (!isTextList(s.hintsZh)) warn(`${sw}: hintsZh should be a non-empty list`)
+    if (!isTextList(s.checklistZh)) err(`${sw}: checklistZh must be a non-empty list`)
+    const en = s.sample?.en
+    if (!isTextList(en)) err(`${sw}: sample.en must be a non-empty list of sentences`)
+    else {
+      if (Number.isInteger(s.count) && en.length !== s.count) warn(`${sw}: sample has ${en.length} sentences, count is ${s.count}`)
+      if (!Array.isArray(s.sample.zh) || s.sample.zh.length !== en.length) warn(`${sw}: sample.zh should have one line per sample.en sentence`)
+      const noPast = en.filter((x) => !pastTenseHits(x, { pastForms: ESSAY_PAST_FORMS, sameAsBase: ESSAY_SAME_AS_BASE }).length)
+      if (noPast.length) warn(`${sw}: sample sentences without a past form: ${noPast.map((x) => `"${x}"`).join(', ')}`)
+      noteUntaught(en, 'speaking sample')
+    }
+    if (!isText(s.sample?.noteZh)) warn(`${sw}: sample.noteZh is missing`)
+    const sec = secsBy('speaking')[0]
+    if (sec && Number.isInteger(s.count) && sec.count !== s.count) warn(`tests/s2.json section ${sec.id}: count ${sec.count} but the speaking prompt asks for ${s.count} sentences`)
+  }
+  if (wr) noteUntaught([wr.item.anchors?.pass?.en, wr.item.anchors?.good?.en], 'writing anchors')
+
+  // Pool sizes (README): ≥ 3x what one attempt draws. Warnings while a part is empty, errors once it has items.
+  const pool = (filled) => (filled ? err : warn)
+  for (const s of gSecs) {
+    const tags = s.tags || []
+    const n = grammar.filter(({ item }) => tags.includes(item?.tag)).length
+    const need = 3 * (s.count || 0)
+    if (n < need) pool(grammar.length)(`S2 bank: grammar section "${s.id}" has ${n} items (need ≥ ${need})`)
+    const each = tags.every((t) => ['tense', 'past', 'did'].includes(t)) ? 10 : 4
+    const thin = tags.map((t) => [t, grammar.filter(({ item }) => item?.tag === t).length]).filter(([, c]) => c < each)
+    if (thin.length) pool(grammar.length)(`S2 bank: grammar tags with fewer than ${each} items: ${thin.map(([t, c]) => `${t} (${c})`).join(', ')}`)
+  }
+  const dSec = secsBy('dialogue')[0]
+  const dNeed = Math.max(15, 3 * (dSec?.count || 0))
+  if (listening.length < dNeed) pool(listening.length)(`S2 bank: listening has ${listening.length} dialogues (need ≥ ${dNeed})`)
+  const rSec = secsBy('reading')[0]
+  const rNeed = Math.max(6, 3 * (rSec?.passages || 1))
+  if (reading.length < rNeed) pool(reading.length)(`S2 bank: reading has ${reading.length} passages (need ≥ ${rNeed})`)
+  const iSec = secsBy('irregular')[0]
+  if (iSec) {
+    const drawable = irregularVerbs.filter((v) => isText(v?.past) && isText(v?.base) && norm(v.past) !== norm(v.base)).length
+    if (drawable < 3 * iSec.count) warn(`tests/s2.json section ${iSec.id}: draws ${iSec.count} but only ${drawable} irregular verbs have a past unlike the base`)
+  }
+  const vSec = (testS2?.sections || []).find((s) => s.skill === 'vocab')
+  if (vSec?.draw?.s2 && s2Lexicon.length + s2Chunks.length < 3 * vSec.draw.s2) {
+    warn(`tests/s2.json section ${vSec.id}: draws ${vSec.draw.s2} S2 items but S2 has only ${s2Lexicon.length + s2Chunks.length} words + chunks`)
+  }
+  for (const x of untaught) group('warn', 'S2 bank: words not taught in S0–S2 (README: only words taught in S1–S2)', x)
+}
+
 /* ---------- M3a: irregular verbs (s2/irregular-verbs.json) ---------- */
 const IRREGULAR_COUNT = 50
 if (irregularVerbs.length) {
@@ -983,7 +1522,19 @@ if (irregularVerbs.length) {
       }
     }
     const at = introducedIn.get(v.id)
-    if (at && at !== v.lessonId) err(`${vw}: introduced in ${at} but lessonId is ${v.lessonId === null ? 'null' : v.lessonId}`)
+    if (at && v.lessonId == null) group('error', `${where}: in a lesson's newItems but lessonId is null (set it)`, `${v.id} → ${at}`)
+    else if (at && at !== v.lessonId) err(`${vw}: introduced in ${at} but lessonId is ${v.lessonId}`)
+    // M3b: content/s2/SYLLABUS.md assigns each verb to a lesson.
+    const planned = isText(v.base) ? syllabus.irregular.get(norm(v.base)) : null
+    if (syllabus.found && syllabus.irregular.size) {
+      if (!planned) warn(`${vw}: not in the SYLLABUS.md irregular-verb table`)
+      else if (at && at !== planned) warn(`${vw}: introduced in ${at} but SYLLABUS.md plans ${planned}`)
+      else if (!at && s2LessonById.has(planned)) group('warn', `${where}: SYLLABUS.md plans these in a lesson whose newItems does not list them`, `${v.id} (${planned})`)
+    }
+  }
+  if (syllabus.irregular.size) {
+    const bases = new Set(irregularVerbs.map((v) => norm(v?.base)))
+    for (const [base, at] of syllabus.irregular) if (!bases.has(base)) warn(`${where}: SYLLABUS.md plans "${base}" for ${at} but it is not in the file`)
   }
   const groups = new Set(irregularVerbs.map((v) => v?.group).filter(isText))
   if (groups.size < 5 || groups.size > 10) warn(`${where}: ${groups.size} groups (README: 5–10)`)
@@ -1030,6 +1581,15 @@ for (const t of writeTasks) {
   }
   if (t.feedbackFocusZh == null) warn(`${where}: missing feedbackFocusZh (used by 导出求反馈)`)
   else if (!isTextList(t.feedbackFocusZh)) err(`${where}: feedbackFocusZh must be a non-empty list of strings`)
+  // M3b: the S2 diary tasks of content/s2/SYLLABUS.md open after the lesson it names.
+  const planned = syllabus.writeTasks.get(t.id)
+  if (planned && t.afterLessonId !== planned) warn(`${where}: afterLessonId ${t.afterLessonId} but SYLLABUS.md opens it after ${planned}`)
+  if (planned && t.stage !== 2) err(`${where}: stage ${t.stage} but it is an S2 task (SYLLABUS.md)`)
+  if (!planned && t.stage === 2 && syllabus.writeTasks.size) warn(`${where}: S2 task not in the SYLLABUS.md writing-task table`)
+}
+{
+  const have = new Set(writeTasks.map((t) => t?.id))
+  for (const [id, at] of syllabus.writeTasks) if (!have.has(id)) group('warn', 'write/tasks.json: S2 tasks planned in SYLLABUS.md but missing', `${id} (after ${at})`)
 }
 
 /* ---------- M3a: external links (links.json) ---------- */
@@ -1131,8 +1691,9 @@ if (s1Lessons.length >= S1_BUDGET.lessons) {
 }
 
 /* ---------- S2 vocabulary (content/s2/SYLLABUS.md: 28 lessons × ~12 words incl. 50 irregular verbs, 28 × 4 chunks, 20 stories) ---------- */
-const S2_BUDGET = { lessons: 28, stories: 20, words: 336, chunks: 112 }
-const s2IrrInLessons = irregularVerbs.filter((v) => v?.lessonId).length
+const S2_BUDGET = { lessons: S2_BUDGET_LESSONS, stories: 20, words: 336, chunks: 112 }
+// Irregular verbs a lesson introduces (its newItems, or the verb's lessonId while that is still null there).
+const s2IrrInLessons = irregularVerbs.filter((v) => v && (introducedIn.has(v.id) || s2LessonById.has(v.lessonId))).length
 const s2BudgetLine =
   `S2 vocabulary: ${s2Lexicon.length} + ${s2IrrInLessons} irregular / ${S2_BUDGET.words} lesson words, ${s2Chunks.length} / ${S2_BUDGET.chunks} chunks, ` +
   `${storyGlossaryWords} story glossary words, ${storyWords} story words (${s2Lessons.length} / ${S2_BUDGET.lessons} lessons, ` +
@@ -1147,6 +1708,7 @@ if (s2Lessons.length >= S2_BUDGET.lessons) {
 }
 
 /* ---------- report ---------- */
+flushGroups()
 for (const w of warnings) console.warn(`warn  ${w}`)
 for (const e of errors) console.error(`error ${e}`)
 console.log(budgetLine)

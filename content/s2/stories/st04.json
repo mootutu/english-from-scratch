@@ -1,0 +1,72 @@
+{
+  "id": "s2-st04",
+  "stage": 2,
+  "unit": 2,
+  "order": 4,
+  "afterLessonId": "s2-u2-l2",
+  "titleEn": "Sam's menu",
+  "titleZh": "Sam 的菜单",
+  "episode": 4,
+  "sentences": [
+    { "en": "Sam's new coffee shop is under Mei's apartment.", "zh": "Sam 的新咖啡店就在陈美家楼下。", "say": null },
+    { "en": "Its name is Sam's Kitchen.", "zh": "店名叫 Sam's Kitchen（Sam 的厨房）。", "say": null },
+    { "en": "On Sunday, Sam calls Mei. \"Can you help me? I need a menu in Chinese.\"", "zh": "星期天，Sam 给陈美打电话：「你能帮帮我吗？我需要一份中文菜单。」", "say": null },
+    { "en": "Mei and Tofu go downstairs.", "zh": "陈美带着 Tofu 下楼去了。", "say": null },
+    { "en": "Sam is writing the menu in English.", "zh": "Sam 正在用英文写菜单。", "say": null },
+    { "en": "Mei writes the Chinese next to the English.", "zh": "陈美在英文旁边写上中文。", "say": null },
+    { "en": "On the menu, there's coffee, tea and juice.", "zh": "菜单上有咖啡、茶和果汁。", "say": null },
+    { "en": "There are four sandwiches, too: egg, cheese, chicken and beef.", "zh": "还有四种三明治：鸡蛋的、奶酪的、鸡肉的和牛肉的。", "say": null },
+    { "en": "They look in the fridge.", "zh": "他们又看了看冰箱里有什么。", "say": null },
+    { "en": "There are six eggs and a big piece of cheese.", "zh": "有六个鸡蛋和一大块奶酪。", "say": null },
+    { "en": "There's some chicken, but there isn't any beef.", "zh": "有一些鸡肉，可是一点牛肉也没有。", "say": null },
+    { "en": "\"How much milk do you have?\" Mei asks.", "zh": "「你有多少牛奶？」陈美问。", "say": null },
+    { "en": "\"Only one bottle,\" Sam answers.", "zh": "「只有一瓶。」Sam 回答。", "say": null },
+    { "en": "There isn't any flour or butter.", "zh": "面粉和黄油都没有了。", "say": null },
+    { "en": "\"How many pancakes can you make?\" \"Not many!\"", "zh": "「那你能做几个松饼？」「做不了几个！」", "say": null },
+    { "en": "Mei makes a list: beef, milk, flour and butter.", "zh": "陈美列了一张清单：牛肉、牛奶、面粉和黄油。", "say": null },
+    { "en": "Now Sam is looking for his pen. Mei laughs. It's in his hand!", "zh": "这时 Sam 又在找他的笔。陈美笑了：笔就在他自己手里！", "say": null },
+    { "en": "Tofu isn't helping. He is sitting on the menu.", "zh": "Tofu 也不帮忙，它正坐在菜单上。", "say": null }
+  ],
+  "glossary": [
+    { "en": "downstairs", "zh": "到楼下；在楼下", "ipa": "/ˌdaʊnˈsterz/", "noteZh": "down（向下）+ stairs（楼梯）。go downstairs 是「下楼」，前面不加 to。" },
+    { "en": "flour", "zh": "面粉", "ipa": "/ˈflaʊər/", "noteZh": "和 flower（花）读音一样。面粉不能数，所以说 some flour、How much flour，不说 a flour。" },
+    { "en": "pancake", "zh": "松饼；薄煎饼", "ipa": "/ˈpænkeɪk/", "noteZh": "美式早餐常吃的圆饼，用面粉、鸡蛋和牛奶做。能数：a pancake, two pancakes。" }
+  ],
+  "questions": [
+    {
+      "id": "s2-st04-q1",
+      "prompt": "Where is Sam's coffee shop?",
+      "options": ["next to a bank", "under Mei's apartment", "near Mei's office"],
+      "answer": 1,
+      "explainZh": "看这一句：\"Sam's new coffee shop is under Mei's apartment.\"。under 是「在……下面」，店就在陈美家楼下。"
+    },
+    {
+      "id": "s2-st04-q2",
+      "prompt": "Why does Sam call Mei?",
+      "options": ["He needs a menu in Chinese.", "He is looking for Tofu.", "He needs some milk."],
+      "answer": 0,
+      "explainZh": "看这一句：\"Can you help me? I need a menu in Chinese.\"。Sam 请陈美帮他写中文菜单。"
+    },
+    {
+      "id": "s2-st04-q3",
+      "prompt": "How many sandwiches are on the menu?",
+      "options": ["two", "four", "six"],
+      "answer": 1,
+      "explainZh": "看这一句：\"There are four sandwiches, too: egg, cheese, chicken and beef.\"。six 是冰箱里鸡蛋的个数，不是三明治。"
+    },
+    {
+      "id": "s2-st04-q4",
+      "prompt": "What isn't in the fridge?",
+      "options": ["eggs", "cheese", "beef"],
+      "answer": 2,
+      "explainZh": "看这一句：\"There's some chicken, but there isn't any beef.\"。鸡蛋有六个，奶酪有一大块，牛肉一点也没有。"
+    },
+    {
+      "id": "s2-st04-q5",
+      "prompt": "Where is Sam's pen?",
+      "options": ["in his hand", "on the menu", "in the fridge"],
+      "answer": 0,
+      "explainZh": "看这一句：\"It's in his hand!\"。Sam 在找笔，其实笔就在他手里。坐在菜单上的是 Tofu。"
+    }
+  ]
+}

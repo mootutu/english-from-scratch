@@ -1,0 +1,115 @@
+{
+  "id": "s2-u6-l3",
+  "stage": 2,
+  "unit": 6,
+  "order": 23,
+  "titleZh": "我爱游泳",
+  "titleEn": "I love swimming",
+  "canDo": [
+    "我能说自己喜欢、非常喜欢、讨厌做什么：I love swimming. I hate running.",
+    "我能问别人的爱好，并邀请别人一起：What do you like doing? Do you want to join us?",
+    "我能讲上一次做运动的经历：Last Sunday, I swam for two hours."
+  ],
+  "dialogue": {
+    "titleZh": "语言交换，聊周末的爱好",
+    "lines": [
+      { "speaker": "A", "name": "Nina", "en": "Lee, what do you like doing on the weekend?", "zh": "Lee，你周末喜欢做什么？", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "I like playing basketball, and I love watching movies. What about you?", "zh": "我喜欢打篮球，也特别爱看电影。你呢？", "say": null },
+      { "speaker": "A", "name": "Nina", "en": "I love swimming. Last Sunday, I swam for two hours at the swimming pool near my apartment.", "zh": "我特别喜欢游泳。上周日我在家附近的游泳池游了两个小时。", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Two hours! I can swim, but I'm not good at it. And I don't like running.", "zh": "两个小时！我会游泳，但游得不好。我也不喜欢跑步。", "say": null },
+      { "speaker": "A", "name": "Nina", "en": "Me neither. I hate running. But Ben enjoys it. He ran in the park for an hour yesterday.", "zh": "我也不喜欢，我讨厌跑步。不过 Ben 很喜欢。他昨天在公园跑了一个小时。", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "That's Ben. And he rode a bike to work today, too.", "zh": "Ben 就是这样。他今天还是骑车去上班的。", "say": null },
+      { "speaker": "A", "name": "Nina", "en": "My friends and I swim every Sunday morning. Do you want to join us?", "zh": "我和朋友们每个星期天早上都去游泳。你要不要和我们一起？", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Sure, I can try. And I want to take a swimming lesson, too.", "zh": "好啊，我可以试试。我还想去上游泳课。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_what_do_you_like_doing", "ch_im_not_good_at_it", "ch_me_neither", "ch_do_you_want_to_join_us", "lx_love", "lx_hate", "lx_swimming_pool", "lx_lesson"],
+    "B": ["lx_yoga", "lx_tennis", "lx_go_fishing", "lx_climb", "iv_swim", "iv_run", "iv_ride", "iv_sing"]
+  },
+  "grammarCardId": "g_like_doing",
+  "pron": {
+    "titleZh": "love /lʌv/ 和 like /laɪk/；-ing 词的重音",
+    "pointsZh": [
+      "love 的 o 读 /ʌ/，和 cup、run 的元音一样，嘴巴放松、短促，别读成「楼夫」/loʊf/。结尾的 v 是上齿轻碰下唇，声带振动，不要读成 f。",
+      "like 的 i 读 /aɪ/，从「啊」滑到「一」；结尾的 k 很轻，后面不加元音，不读成「来克」。",
+      "动词加 -ing 以后，重音还在原来的地方，-ing 读得轻：SWIM-ming、RUN-ning、DAN-cing。-ing 的 /ɪŋ/ 在 U1 学过，结尾不加 g 音。",
+      "swimming pool 这样的组合词，重音在前一个词上：SWIMming pool。"
+    ],
+    "examples": [
+      { "en": "I love swimming.", "ipa": "/aɪ ˈlʌv ˈswɪmɪŋ/" },
+      { "en": "I like running.", "ipa": "/aɪ ˈlaɪk ˈrʌnɪŋ/" },
+      { "en": "I hate climbing.", "ipa": "/aɪ ˈheɪt ˈklaɪmɪŋ/" },
+      { "en": "the swimming pool", "ipa": "/ðə ˈswɪmɪŋ puːl/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s2-u6-l3-e1", "day": "A", "type": "listenPick", "itemId": "ch_what_do_you_like_doing", "optionIds": ["ch_what_do_you_like_doing", "ch_what_do_you_want_to_do", "ch_what_do_you_do", "ch_what_did_you_do_last_weekend"], "explainZh": "What do you like doing? 问平时的爱好。What do you do? 问职业，What do you want to do? 问想做什么。", "tag": "listening" },
+    { "id": "s2-u6-l3-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "love", "right": "爱；非常喜欢" },
+      { "left": "hate", "right": "讨厌" },
+      { "left": "swimming pool", "right": "游泳池" },
+      { "left": "lesson", "right": "课；一节课" }
+    ], "tag": "vocab" },
+    { "id": "s2-u6-l3-e3", "day": "A", "type": "choice", "prompt": "朋友说：I don't like running. 你也不喜欢。你说：", "options": ["Me neither.", "Me, too.", "I'm not good at it."], "answer": 0, "explainZh": "对方说的是否定句，你也一样，就说 Me neither.。Me, too. 用来接肯定句：I like running. — Me, too.", "tag": "chunk" },
+    { "id": "s2-u6-l3-e4", "day": "A", "type": "choice", "prompt": "你和朋友周六要去游泳，想叫 Lee 一起来。你说：", "options": ["Do you want to join us?", "Do you want to join with us?", "Do you join us?"], "answer": 0, "explainZh": "join 后面直接跟人，不加 with：join us。邀请别人用 Do you want to …?", "tag": "chunk" },
+    { "id": "s2-u6-l3-e5", "day": "A", "type": "builder", "zh": "我会游泳，但游得不好。", "words": ["I", "can", "swim,", "but", "I'm", "not", "good", "at", "it."], "extra": ["in", "no"], "explainZh": "be good at + 东西：擅长。说自己不擅长：I'm not good at it.，比只说 I can't 更自然。", "tag": "chunk" },
+
+    { "id": "s2-u6-l3-e6", "day": "B", "type": "choice", "prompt": "I love ___ in the lake.", "options": ["swimming", "swim", "swims"], "answer": 0, "explainZh": "love 后面接动词的 -ing 形式：love swimming。swim 是短元音加一个辅音结尾，先双写 m 再加 -ing。", "tag": "verb-pattern" },
+    { "id": "s2-u6-l3-e7", "day": "B", "type": "choice", "prompt": "Mia enjoys ___ yoga in the morning.", "options": ["doing", "to do", "do"], "answer": 0, "explainZh": "enjoy 后面只能接 -ing，不能接 to：enjoy doing yoga。瑜伽用动词 do。", "tag": "verb-pattern" },
+    { "id": "s2-u6-l3-e8", "day": "B", "type": "cloze", "sentence": "Nina hates ___ (run).", "answers": ["running", "to run"], "hintZh": "hate 后面的动词要变形。", "explainZh": "hate 后面接 -ing：hate running。run 以短元音加一个辅音结尾，双写 n。hate to run 也对。", "tag": "verb-pattern" },
+    { "id": "s2-u6-l3-e9", "day": "B", "type": "cloze", "sentence": "Last Sunday, Nina ___ (swim) for two hours.", "answers": ["swam"], "hintZh": "last Sunday 是过去的事，swim 的过去式不规则。", "explainZh": "swim → swam，和 drink → drank 一样，i 变成 a，读 /æ/。", "tag": "past" },
+    { "id": "s2-u6-l3-e10", "day": "B", "type": "transform", "from": "Lee plays basketball on Saturdays.", "instructionZh": "改成「Lee 非常喜欢打篮球」，用 love。", "answers": ["Lee loves playing basketball.", "Lee loves to play basketball.", "Lee loves playing basketball on Saturdays.", "Lee loves to play basketball on Saturdays."], "hintZh": "love 后面的 play 要变成什么形式？", "explainZh": "love + -ing：loves playing。Lee 是一个人，love 要加 -s：loves。", "tag": "verb-pattern" },
+    { "id": "s2-u6-l3-e11", "day": "B", "type": "transform", "from": "I enjoy to dance.", "instructionZh": "这句话有一个错误，改正它：我喜欢跳舞。", "answers": ["I enjoy dancing."], "hintZh": "enjoy 后面能不能接 to？", "explainZh": "enjoy 后面只能接 -ing：I enjoy dancing。dance 去掉 e 再加 -ing。", "tag": "verb-pattern" },
+    { "id": "s2-u6-l3-e12", "day": "B", "type": "transform", "from": "Ben likes climbing mountains.", "instructionZh": "改成一般疑问句：Ben 喜欢爬山吗？", "answers": ["Does Ben like climbing mountains?", "Does Ben like to climb mountains?"], "hintZh": "用 Does 开头，like 用原形。", "explainZh": "一般现在时的问句：Does + Ben + like + -ing？有了 Does，likes 去掉 -s。climbing 不变。", "tag": "do-does" },
+    { "id": "s2-u6-l3-e13", "day": "B", "type": "matching", "promptZh": "把动词原形和过去式配成对。", "pairs": [
+      { "left": "swim", "right": "swam" },
+      { "left": "run", "right": "ran" },
+      { "left": "ride", "right": "rode" },
+      { "left": "sing", "right": "sang" }
+    ], "explainZh": "swim、sing、run 的过去式都是中间换成 a；ride → rode 换成 o，读 /oʊ/。", "tag": "past" },
+    { "id": "s2-u6-l3-e14", "day": "B", "type": "choice", "prompt": "「我们周末常去钓鱼。」英语怎么说？", "options": ["We often go fishing on the weekend.", "We often go to fishing on the weekend.", "We often play fishing on the weekend."], "answer": 0, "explainZh": "go + -ing 表示去做某项活动：go fishing、go swimming、go hiking，中间不加 to。", "tag": "verb-pattern" },
+    { "id": "s2-u6-l3-e15", "day": "B", "type": "cloze", "sentence": "My friends and I ___ tennis every Friday.", "answers": ["play"], "options": ["play", "go", "do"], "explainZh": "球类运动用 play：play tennis、play basketball。瑜伽用 do yoga，游泳、钓鱼用 go swimming、go fishing。", "tag": "vocab" },
+    { "id": "s2-u6-l3-e16", "day": "B", "type": "listenPick", "itemId": "lx_climb", "optionIds": ["lx_climb", "lx_swim", "lx_ride_a_bike", "lx_run"], "explainZh": "climb 的 b 不发音，读 /klaɪm/，和 time 押韵。", "tag": "listening" },
+
+    { "id": "s2-u6-l3-e17", "day": "C", "type": "dictation", "text": "I love swimming, but I hate running.", "hintZh": "七个词，一个喜欢，一个讨厌。", "explainZh": "swimming 和 running 都双写最后一个辅音；love 和 hate 后面都用 -ing。", "tag": "dictation" },
+    { "id": "s2-u6-l3-e18", "day": "C", "type": "dictation", "text": "Ben ran in the park and swam in the lake.", "hintZh": "十个词，说 Ben 做了两项运动。", "explainZh": "ran 和 swam 是 run、swim 的过去式，中间都是 a，读 /æ/。", "tag": "dictation" },
+    { "id": "s2-u6-l3-e19", "day": "C", "type": "transform", "from": "Nina swims every Sunday.", "instructionZh": "改成过去时，把 every Sunday 换成 last Sunday：Nina 上周日去游泳了。", "answers": ["Nina swam last Sunday.", "Last Sunday Nina swam.", "Last Sunday, Nina swam."], "hintZh": "swim 的过去式不规则；last Sunday 前面不加 on。", "explainZh": "every Sunday 是习惯，用 swims；last Sunday 是过去，用 swam，不加 -s。", "tag": "past" },
+    { "id": "s2-u6-l3-e20", "day": "C", "type": "choice", "prompt": "读物里，Mia 讨厌什么？", "options": ["跑步", "游泳", "做瑜伽"], "answer": 0, "explainZh": "读物里说：But Mia hates running. 她很喜欢瑜伽和游泳。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Mia's free time",
+    "titleZh": "Mia 的空闲时间",
+    "sentences": [
+      { "en": "Mia works at night, so she has free time in the morning.", "zh": "Mia 上夜班，所以早上有空。" },
+      { "en": "She loves doing yoga.", "zh": "她特别喜欢做瑜伽。" },
+      { "en": "She does yoga at home every morning before she has breakfast.", "zh": "她每天早上吃早饭前都在家做瑜伽。" },
+      { "en": "She also enjoys swimming.", "zh": "她也喜欢游泳。" },
+      { "en": "Last year, she took swimming lessons at the swimming pool near the hospital.", "zh": "去年，她在医院附近的游泳池上了游泳课。" },
+      { "en": "Now she swims twice a week.", "zh": "现在她一周游两次。" },
+      { "en": "But Mia hates running.", "zh": "不过 Mia 讨厌跑步。" },
+      { "en": "Last month, she ran in the park with Ben, and she was very tired.", "zh": "上个月，她和 Ben 在公园跑了一次步，累坏了。" },
+      { "en": "She doesn't like tennis. She isn't good at it.", "zh": "她不喜欢网球，因为打得不好。" },
+      { "en": "Mia's father loves going fishing.", "zh": "Mia 的爸爸很爱钓鱼。" },
+      { "en": "When Mia was a child, she often went fishing with him.", "zh": "Mia 小时候常常跟他一起去钓鱼。" },
+      { "en": "Her father rode a bike to the lake with Mia, and they sang on the way.", "zh": "爸爸骑车带着 Mia 去湖边，两个人一路唱着歌。" },
+      { "en": "Next month, Mia wants to go fishing with him again.", "zh": "下个月，Mia 想再和他去钓一次鱼。" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 4–5 句话介绍你的爱好：你喜欢、非常喜欢、讨厌做什么，多久做一次，上一次是什么时候。至少用一次 love，一次 hate 或 don't like。空格里写完整的动词形式，比如 swimming、reading。go 后面直接跟 -ing，中间不加 to：I go swimming once a week.",
+    "templates": ["I love ___.", "I also enjoy ___.", "I don't like ___, and I hate ___.", "I go ___ once a week.", "Last ___, I ___."],
+    "checklistZh": [
+      "like / love / hate / enjoy 后面用 -ing：I love reading.",
+      "enjoy 后面不接 to；want 后面接 to + 原形：I want to try yoga.",
+      "he / she 后面 likes、loves、enjoys 要加 -s",
+      "讲上一次做的事用过去式：swam, ran, rode",
+      "句首大写，句末用英文句号"
+    ],
+    "anchors": {
+      "fail": { "en": "I very like swim. I enjoy to read books. My brother love play basketball.", "noteZh": "I very like 要改成 I really like；like、enjoy、love 后面用 -ing：swimming、reading、playing；My brother 是一个人，love 加 -s：loves。" },
+      "pass": { "en": "I really like swimming. I enjoy reading books. My brother loves playing basketball.", "noteZh": "达标：三个动词后面都用了 -ing；brother 后面的 loves 加了 -s。" },
+      "good": { "en": "I love swimming. I go to the swimming pool near my office twice a week, and last Sunday I swam for an hour. I also enjoy cooking for my friends. But I hate running. I'm not good at it.", "noteZh": "优秀：love、enjoy、hate 都接了 -ing；twice a week 说习惯，last Sunday 用过去式 swam；最后用 I'm not good at it. 说原因很自然。" }
+    }
+  }
+}

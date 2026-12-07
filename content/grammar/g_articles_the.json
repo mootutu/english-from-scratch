@@ -1,0 +1,36 @@
+{
+  "id": "g_articles_the",
+  "stage": 2,
+  "titleZh": "a 和 the：第一次提到、再次提到和泛指",
+  "titleEn": "a / an and the",
+  "explainZh": [
+    "S1 学过：说职业要加 a / an（I'm a teacher.）。a / an 还有一个常用的用法：第一次提到一样东西，对方还不知道是哪一个时，用 a / an：I have a recipe.（我有一个菜谱）",
+    "再次提到同一样东西，对方已经知道是哪一个了，就换成 the：I have a recipe. The recipe is easy.（就是刚才说的那个菜谱）There's an egg in the fridge. Fry the egg.",
+    "说话的人都知道是哪一个时，第一次提到也用 the：the fridge（家里那台冰箱）、the kitchen、the menu（这家饭馆的菜单）。Can I have the check, please? 里的 the 也是这样。",
+    "泛泛地说一类东西（「我喜欢西红柿」，不是说哪几个），不用冠词：能数的用复数（I like tomatoes.），不能数的直接用（I like cheese. Rice is cheap.）。",
+    "the 有两种读音：辅音前读 /ðə/（the recipe），元音前读 /ði/（the egg, the onion）。"
+  ],
+  "table": {
+    "head": ["情况", "用", "例子"],
+    "rows": [
+      ["第一次提到，对方不知道是哪一个", "a / an", "I have a recipe."],
+      ["再次提到同一个", "the", "The recipe is easy."],
+      ["双方都知道是哪一个", "the", "What's in the fridge?"],
+      ["泛指一类（能数的）", "复数，不加冠词", "I like tomatoes."],
+      ["泛指一类（不能数的）", "不加冠词", "Cheese is expensive."]
+    ]
+  },
+  "examples": [
+    { "en": "I have a recipe. The recipe is very easy.", "zh": "我有一个菜谱，这个菜谱很简单。" },
+    { "en": "There's an egg and a tomato. Fry the egg, then add the tomato.", "zh": "有一个鸡蛋和一个西红柿。先炒鸡蛋，再放西红柿。" },
+    { "en": "I like tomatoes, but I don't like onions.", "zh": "我喜欢西红柿，但不喜欢洋葱。" },
+    { "en": "Rice is cheap, but cheese is expensive.", "zh": "米饭便宜，奶酪贵。" },
+    { "en": "Excuse me, can I have the menu, please?", "zh": "不好意思，可以给我菜单吗？" }
+  ],
+  "pitfallZh": "中文没有冠词：「我有个菜谱，菜谱很简单」，第二次直接说「菜谱」。英语第二次提到时要加 the：The recipe is easy.，不能只说 Recipe is easy.，也不说 A recipe is easy.。另一个常见错误是泛指时加 the：「我喜欢西红柿」说 I like tomatoes.，不说 I like the tomatoes.（那是「我喜欢这些西红柿」），也不说 I like tomato.",
+  "quick": [
+    { "type": "choice", "prompt": "I have a recipe. ___ recipe is easy.", "options": ["The", "A", "（不填）"], "answer": 0, "explainZh": "第二次提到同一个菜谱，用 The。" },
+    { "type": "choice", "prompt": "「我喜欢西红柿。」（泛指）", "options": ["I like tomatoes.", "I like the tomato.", "I like tomato."], "answer": 0, "explainZh": "泛指一类能数的东西：复数，不加冠词。" },
+    { "type": "choice", "prompt": "There's an egg in the fridge. Fry ___ egg.", "options": ["the", "an", "a"], "answer": 0, "explainZh": "说的就是冰箱里那个鸡蛋，用 the。" }
+  ]
+}

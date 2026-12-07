@@ -1,0 +1,45 @@
+{
+  "id": "g_past_regular",
+  "stage": 2,
+  "titleZh": "一般过去时：规则动词加 -ed",
+  "titleEn": "Past simple: regular verbs (-ed)",
+  "explainZh": [
+    "说已经发生、已经结束的事，动词用过去式。大部分动词在原形后面加 -ed：work → worked，watch → watched，visit → visited，stay → stayed。上一课的 was / were 是 be 的过去式，这一课是普通动词的过去式。",
+    "过去式不分人称：I worked, she worked, they worked。S1 学的三单 -s（见「三单 -s：he / she / it 后面的动词加 -s」）只用在现在时：She works here.（现在）/ She worked here.（过去）。不写 she workeds。",
+    "拼写第一步：以不发音的 e 结尾的动词只加 -d：move → moved, arrive → arrived, invite → invited, use → used, decide → decided。travel 美式写 traveled（一个 l），英式写 travelled。更多拼写规则（stopped, studied）下一课学。",
+    "-ed 写法一样，读音有三种：/t/（worked, watched），/d/（stayed, moved），/ɪd/（visited, decided）。只有 t、d 后面的 -ed 多读一个音节。",
+    "过去的事常和 yesterday、on Saturday、in May 一起出现，时间放在句末或句首：I watched a movie on Saturday. 用 was 问「怎么样」：How was the movie? — It was great. 普通动词过去时的问句和否定要借助另一个词，U5 再学；这个单元先用 was / were 来问。"
+  ],
+  "table": {
+    "head": ["原形", "过去式", "-ed 读音", "拼写"],
+    "rows": [
+      ["work", "worked", "/t/", "直接加 -ed"],
+      ["watch", "watched", "/t/", "直接加 -ed"],
+      ["stay", "stayed", "/d/", "元音 + y：直接加 -ed"],
+      ["move", "moved", "/d/", "e 结尾：只加 -d"],
+      ["visit", "visited", "/ɪd/", "直接加 -ed"],
+      ["decide", "decided", "/ɪd/", "e 结尾：只加 -d"]
+    ]
+  },
+  "timeline": {
+    "now": "现在",
+    "marks": [
+      { "label": "I work every day.", "kind": "habit", "zh": "习惯：每天都这样，用一般现在时" },
+      { "label": "I'm working now.", "kind": "now", "zh": "正在：说话这一刻，用 am / is / are + -ing" },
+      { "label": "I worked late yesterday.", "kind": "past", "zh": "过去：已经结束，用 -ed" }
+    ]
+  },
+  "examples": [
+    { "en": "I worked late yesterday.", "zh": "我昨天加班到很晚。" },
+    { "en": "We watched a movie on Saturday.", "zh": "我们星期六看了一场电影。" },
+    { "en": "Nina visited her sister in Xi'an.", "zh": "Nina 去西安看了她姐姐。" },
+    { "en": "My sister moved to Xi'an in May.", "zh": "我姐姐五月搬到了西安。" },
+    { "en": "Ben invited us, and we stayed at his apartment.", "zh": "Ben 邀请了我们，我们住在他的公寓里。" }
+  ],
+  "pitfallZh": "中文靠「了」「过」和时间词表示过去，动词本身不变，而且很多过去的事中文连「了」都不加（「我以前住在北京」）。英语只看时间：事情已经过去，动词就要变：I lived in Beijing. 另一个常见错是把 was 和 -ed 放在一起：I was worked late. 一句话里过去式只出现一次：I worked late.",
+  "quick": [
+    { "type": "choice", "prompt": "She ___ in Xi'an in May.", "options": ["stayed", "stays", "was stay"], "answer": 0, "explainZh": "in May 说的是过去，用 stayed；过去式不加 -s，也不和 was 放在一起。" },
+    { "type": "choice", "prompt": "arrive 的过去式是：", "options": ["arrived", "arriveed", "arrives"], "answer": 0, "explainZh": "arrive 以不发音的 e 结尾，只加 -d。" },
+    { "type": "choice", "prompt": "哪一句是对的？", "options": ["We watched a movie yesterday.", "We was watched a movie yesterday.", "We watch a movie yesterday."], "answer": 0, "explainZh": "yesterday 是过去，动词用 watched，前面不加 was。" }
+  ]
+}

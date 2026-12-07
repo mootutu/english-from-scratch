@@ -1,0 +1,71 @@
+{
+  "id": "s2-st05",
+  "stage": 2,
+  "unit": 2,
+  "order": 5,
+  "afterLessonId": "s2-u2-l4",
+  "titleEn": "Try the new food!",
+  "titleZh": "来尝尝新菜",
+  "episode": 5,
+  "sentences": [
+    { "en": "It's Saturday evening, and Sam's Kitchen is noisy.", "zh": "星期六晚上，Sam's Kitchen 里热热闹闹的。", "say": null },
+    { "en": "Sam has a lot of new food, and his neighbors are trying it.", "zh": "Sam 做了好多新菜，邻居们正在试吃。", "say": null },
+    { "en": "Mei and her coworker Jun are there.", "zh": "陈美来了，她的同事 Jun 也来了。", "say": null },
+    { "en": "Jun always makes jokes.", "zh": "Jun 总爱开玩笑。", "say": null },
+    { "en": "On the table, there's a big bowl of soup, a fish and some dumplings.", "zh": "桌上有一大碗汤、一条鱼和一些饺子。", "say": null },
+    { "en": "The soup is sweet and sour, and the fish is spicy.", "zh": "汤是酸甜口的，鱼是辣的。", "say": null },
+    { "en": "Jun tries the soup. \"It's delicious! How do you make it?\"", "zh": "Jun 尝了尝汤：「真好喝！这个怎么做？」", "say": null },
+    { "en": "\"It's easy,\" Sam answers. \"The recipe is from my mother.\"", "zh": "「很简单。」Sam 回答，「菜谱是我妈妈的。」", "say": null },
+    { "en": "Then Mei tries a dumpling and stops.", "zh": "接着陈美尝了一个饺子，一下子停住了。", "say": null },
+    { "en": "There's a lot of cilantro in the dumplings.", "zh": "饺子里有很多香菜。", "say": null },
+    { "en": "Mei doesn't like cilantro, so she drinks a lot of water.", "zh": "陈美不喜欢香菜，所以她喝了好多水。", "say": null },
+    { "en": "Jun laughs and eats her dumplings, too.", "zh": "Jun 哈哈大笑，把她的饺子也吃了。", "say": null },
+    { "en": "\"Where's the fish?\" Sam asks.", "zh": "「鱼呢？」Sam 问。", "say": null },
+    { "en": "Everyone looks under the table.", "zh": "大家都往桌子底下看。", "say": null },
+    { "en": "Tofu is there, and he is eating the fish!", "zh": "Tofu 就在那儿，正在吃那条鱼呢！", "say": null },
+    { "en": "Sam laughs. \"Tofu likes my food, too.\"", "zh": "Sam 笑了：「Tofu 也喜欢我做的菜。」", "say": null },
+    { "en": "Then he writes on the menu: \"No cats in the kitchen!\"", "zh": "然后他在菜单上写了一句：「厨房里不许有猫！」", "say": null }
+  ],
+  "glossary": [
+    { "en": "neighbor", "zh": "邻居", "ipa": "/ˈneɪbər/", "noteZh": "第 2 集学过。gh 不发音，读 NEI-bor。复数是 neighbors。" },
+    { "en": "joke", "zh": "笑话；玩笑", "ipa": "/dʒoʊk/", "noteZh": "能数：a joke, jokes。make a joke 和 tell a joke 都是「开玩笑；讲笑话」。" },
+    { "en": "cilantro", "zh": "香菜", "ipa": "/sɪˈlæntroʊ/", "noteZh": "美式说法，重音在第二个音节：ci-LAN-tro。英式叫 coriander。香菜不能数：a lot of cilantro。" }
+  ],
+  "questions": [
+    {
+      "id": "s2-st05-q1",
+      "prompt": "Who is Jun?",
+      "options": ["Sam's brother", "Mei's coworker", "Mei's neighbor"],
+      "answer": 1,
+      "explainZh": "看这一句：\"Mei and her coworker Jun are there.\"。coworker 是「同事」，Jun 是陈美的同事。"
+    },
+    {
+      "id": "s2-st05-q2",
+      "prompt": "What is the soup like?",
+      "options": ["sweet and sour", "spicy", "salty"],
+      "answer": 0,
+      "explainZh": "看这一句：\"The soup is sweet and sour, and the fish is spicy.\"。sweet and sour 是「酸甜」。辣的是鱼，不是汤。"
+    },
+    {
+      "id": "s2-st05-q3",
+      "prompt": "Where is the recipe from?",
+      "options": ["from a book", "from Sam's mother", "from Mei"],
+      "answer": 1,
+      "explainZh": "看这一句：\"The recipe is from my mother.\"。这是 Sam 说的，my mother 就是 Sam 的妈妈。"
+    },
+    {
+      "id": "s2-st05-q4",
+      "prompt": "Why does Mei drink a lot of water?",
+      "options": ["The fish is spicy.", "She doesn't like cilantro.", "The soup is salty."],
+      "answer": 1,
+      "explainZh": "看这一句：\"Mei doesn't like cilantro, so she drinks a lot of water.\"。饺子里有很多香菜，她不喜欢。"
+    },
+    {
+      "id": "s2-st05-q5",
+      "prompt": "Who is eating the fish?",
+      "options": ["Jun", "Sam", "Tofu"],
+      "answer": 2,
+      "explainZh": "看这一句：\"Tofu is there, and he is eating the fish!\"。Jun 吃的是陈美的饺子，不是鱼。"
+    }
+  ]
+}

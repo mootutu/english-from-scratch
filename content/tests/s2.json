@@ -1,0 +1,35 @@
+{
+  "id": "test_s2",
+  "stage": 2,
+  "titleZh": "S2 关卡：日常生活与讲过去",
+  "minutes": 40,
+  "passTotal": 0.75,
+  "retestDays": 3,
+  "softUnlock": { "fails": 2, "days": 7 },
+  "sections": [
+    { "id": "vocab", "titleZh": "词汇和语块", "skill": "vocab", "count": 40, "draw": { "s1": 10, "s2": 30 } },
+    { "id": "grammar-tense", "titleZh": "时态辨析：平时、正在、过去", "skill": "grammar", "bank": "s2", "tags": ["tense", "past", "did"], "count": 15, "passSub": 0.7 },
+    { "id": "irregular", "titleZh": "不规则动词过去式", "skill": "irregular", "count": 10, "passSub": 0.85 },
+    { "id": "grammar", "titleZh": "其他语法", "skill": "grammar", "bank": "s2", "tags": ["countable", "some-any", "article", "prep", "object-pron", "possessive", "verb-pattern", "connector", "word-order", "phrasal-verb", "polite"], "count": 20 },
+    { "id": "listening", "titleZh": "听力：5 段慢速对话", "skill": "dialogue", "bank": "s2", "count": 5 },
+    { "id": "reading", "titleZh": "阅读：2 篇故事", "skill": "reading", "bank": "s2", "passages": 2, "count": 10 },
+    { "id": "speaking", "titleZh": "口语：讲讲上周末（自评，不计分）", "skill": "speaking", "bank": "s2", "count": 6 },
+    { "id": "writing", "titleZh": "写作：Last Weekend，约 50 词", "skill": "writing", "bank": "s2", "count": 5 }
+  ],
+  "tagCards": {
+    "tense": ["g_simple_vs_continuous", "g_present_continuous", "g_three_tenses"],
+    "past": ["g_was_were", "g_past_regular", "g_past_irregular"],
+    "did": ["g_did_questions", "g_didnt", "g_past_wh_questions"],
+    "countable": ["g_countable_uncountable"],
+    "some-any": ["g_a_lot_of", "g_some_any"],
+    "article": ["g_articles_the", "g_articles_a_an"],
+    "prep": ["g_prep_place_2", "g_prep_time_2"],
+    "object-pron": ["g_object_pronouns"],
+    "possessive": ["g_possessive_s"],
+    "verb-pattern": ["g_like_doing", "g_want_to", "g_feel_adjectives"],
+    "connector": ["g_because_so", "g_sequencers"],
+    "word-order": ["g_word_order", "g_frequency_adverbs"],
+    "phrasal-verb": ["g_phrasal_verbs"],
+    "polite": ["g_id_like", "g_could_you"]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "g_three_tenses",
+  "stage": 2,
+  "titleZh": "三种时态放在一起：平时、此刻、过去",
+  "titleEn": "Present simple, present continuous and past simple together",
+  "explainZh": [
+    "S2 学过三种时态，这一课把它们放在一起用。一般现在时说平时的习惯和一直如此的事：I usually stay home on vacation. Mia works at a hospital. S1 学过它的形式（见「一般现在时：I / you / we / they + 动词原形」和「三单 -s：he / she / it 后面的动词加 -s」）。",
+    "现在进行时说此刻正在发生、或者这段时间暂时这样的事：I'm booking a flight at the moment. Mia is working in the morning this week.（见「一般现在时和现在进行时：平时 vs 此刻」）",
+    "一般过去时说已经结束的事：be 用 was / were，规则动词加 -ed，不规则动词要单独记：Last year I went to Xi'an. We stayed at a hotel. It was beautiful. 这个单元学完最后几个不规则动词：drive → drove, grow → grew, fly → flew, write → wrote。",
+    "选时态先看时间词：usually、every year、on weekends → 一般现在时；now、at the moment、this week → 现在进行时；yesterday、last year、two days ago → 过去时。this year、today 两种都可能：今年的旅行已经结束了，用过去时（This year I went to Sanya.）；今天此刻正在做，用进行时（Today I'm working from home.）。",
+    "否定和问句也跟着时态走：don't / doesn't 和 Do …?；am not / isn't 和 Are you …ing?；didn't 和 Did …?。do、does、did 后面的动词一律用原形：Did you fly? I didn't fly.（见「过去时的问句：Did you…? Yes, I did. / No, I didn't.」）"
+  ],
+  "table": {
+    "head": ["", "一般现在时", "现在进行时", "一般过去时"],
+    "rows": [
+      ["说什么", "平时、习惯、一直如此", "此刻；这段时间", "已经结束的事"],
+      ["时间词", "usually, every year, on weekends", "now, at the moment, this week", "yesterday, last year, ago"],
+      ["肯定", "I stay home.", "I'm booking a flight.", "I went to Xi'an."],
+      ["否定", "I don't fly.", "I'm not working.", "I didn't fly."],
+      ["问句", "Do you travel a lot?", "Are you working?", "Did you fly?"]
+    ]
+  },
+  "timeline": {
+    "now": "现在",
+    "marks": [
+      { "label": "I usually stay home on vacation.", "kind": "habit", "zh": "平时：每个假期都这样" },
+      { "label": "Last year I went to Xi'an.", "kind": "past", "zh": "去年：已经结束" },
+      { "label": "I'm booking a flight now.", "kind": "now", "zh": "此刻：正在做" }
+    ]
+  },
+  "examples": [
+    { "en": "I usually stay home, but this year I went to Xi'an.", "zh": "我平时都待在家里，不过今年去了西安。" },
+    { "en": "Mia usually works at night. This week she's working in the morning.", "zh": "Mia 平时上夜班。这周她上早班。" },
+    { "en": "Last month Mia flew to Sanya. It was her first time on a plane.", "zh": "上个月 Mia 坐飞机去了三亚。那是她第一次坐飞机。" },
+    { "en": "Do you travel a lot? — No, I don't. But I'm booking a hotel now.", "zh": "你常旅行吗？——不常。不过我现在正在订酒店。" },
+    { "en": "Did you write to Nina? — Yes, I wrote an email to her yesterday.", "zh": "你给 Nina 写信了吗？——写了，我昨天给她发了一封邮件。" }
+  ],
+  "pitfallZh": "中文的动词不变形：「我平时待在家」「我去年去了西安」「我正在订机票」，靠「平时」「去年」「正在」区分时间，动词都一样。英语里动词本身要变：stay / went / am booking。最常见的错是讲过去的事时忘了变：Last year I go to Xi'an.；或者看到 this year 就用现在时：This year I go to Sanya.（已经去过了，要用 went）。写完一段话，把每个动词和它的时间词对一遍。",
+  "quick": [
+    { "type": "choice", "prompt": "Last summer we ___ to the beach.", "options": ["went", "go", "are going"], "answer": 0, "explainZh": "last summer 说的是已经结束的事，用过去时 went。" },
+    { "type": "choice", "prompt": "Look! Lee ___ a flight at the moment.", "options": ["is booking", "books", "booked"], "answer": 0, "explainZh": "Look! 和 at the moment 说的是此刻，用现在进行时 is booking。" },
+    { "type": "choice", "prompt": "___ you fly to Sanya last month?", "options": ["Did", "Do", "Are"], "answer": 0, "explainZh": "last month 是过去，问句用 Did 开头，后面的 fly 用原形。" }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "g_past_wh_questions",
+  "stage": 2,
+  "titleZh": "过去时的特殊疑问句：Where did you go? What happened?",
+  "titleEn": "Past simple wh- questions",
+  "explainZh": [
+    "S1 学过 wh- 问句：疑问词放在句首。问过去的具体信息，语序是：疑问词 + did + 主语 + 动词原形？Where did you go? What did you buy? Who did you meet?",
+    "和 Did you…? 一样，有了 did，后面的动词用原形：What did you say?（不说 What did you said?）When did you find out?（不说 When did you found out?）",
+    "常用的疑问词：what（什么）、where（哪里）、who（谁）、when（什么时候）、what time（几点）、how（怎么）。How did you get there? 问「怎么去的」，回答 By subway. 或 On foot.",
+    "问「谁做了……」「发生了什么」时，who / what 自己就是主语，后面直接接过去式，不用 did：What happened? Who told you? 比较：Who told you?（谁告诉你的？）和 Who did you tell?（你告诉了谁？）",
+    "be 动词的过去问句不用 did，把 was / were 放到主语前面：Where were you? Who was there? What was the news?"
+  ],
+  "table": {
+    "head": ["疑问词", "did", "主语", "动词原形 + 其他"],
+    "rows": [
+      ["Where", "did", "you", "go last night?"],
+      ["What", "did", "Anna", "say?"],
+      ["Who", "did", "they", "meet?"],
+      ["When", "did", "you", "find out?"],
+      ["How", "did", "Ben", "get there?"]
+    ]
+  },
+  "examples": [
+    { "en": "Where did you go last weekend? — I went to the mountains.", "zh": "你上周末去哪儿了？——我进山了。" },
+    { "en": "What did Nina say? — She said, \"See you soon.\"", "zh": "Nina 说了什么？——她说：「回头见。」" },
+    { "en": "Who did you see at the party? — I saw Anna and Ben.", "zh": "你在聚会上见到谁了？——我见到了 Anna 和 Ben。" },
+    { "en": "How did you find out? — Mia told me.", "zh": "你是怎么知道的？——Mia 告诉我的。" },
+    { "en": "What happened? — I heard something in the kitchen.", "zh": "出什么事了？——我听到厨房里有动静。" }
+  ],
+  "pitfallZh": "中文的疑问词留在原地：「你去了哪儿？」「她说了什么？」所以容易说成 You went where? 或 Where you went? 英语要把疑问词放到句首，再加 did，动词回到原形：Where did you go? 另一个常见错误是过去说了两次：Where did you went? 还有，问「发生了什么」不加 did：What happened?（不说 What did happen?）",
+  "quick": [
+    { "type": "choice", "prompt": "Where ___ you go yesterday?", "options": ["did", "were", "do"], "answer": 0, "explainZh": "yesterday 是过去，句子里有动词 go，用 did。" },
+    { "type": "choice", "prompt": "哪一句是对的？", "options": ["What did you buy?", "What did you bought?", "What you bought?"], "answer": 0, "explainZh": "疑问词 + did + 主语 + 动词原形。" },
+    { "type": "choice", "prompt": "「发生什么事了？」", "options": ["What happened?", "What did happen?", "What happen?"], "answer": 0, "explainZh": "what 是主语，直接用过去式 happened，不加 did。" }
+  ]
+}

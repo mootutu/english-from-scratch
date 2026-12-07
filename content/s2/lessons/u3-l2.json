@@ -1,0 +1,114 @@
+{
+  "id": "s2-u3-l2",
+  "stage": 2,
+  "unit": 3,
+  "order": 10,
+  "titleZh": "请问怎么走",
+  "titleEn": "Could you tell me the way?",
+  "canDo": [
+    "我能用 Excuse me, could you tell me the way to …? 得体地问路，而不是直接说 Where is …?",
+    "我能听懂简单的指路：Go along this street. Turn left at the first traffic light.",
+    "没听清的时候，我能说 Could you say that again?"
+  ],
+  "dialogue": {
+    "titleZh": "Ben 在街上问路",
+    "lines": [
+      { "speaker": "A", "name": "Ben", "en": "Excuse me. Could you tell me the way to the station?", "zh": "打扰一下，请问去车站怎么走？", "say": null },
+      { "speaker": "B", "name": "Nina", "en": "Sure. Go along this street and turn left at the first traffic light.", "zh": "好的。沿着这条街走，在第一个红绿灯左转。", "say": null },
+      { "speaker": "A", "name": "Ben", "en": "Sorry, could you say that again?", "zh": "不好意思，你能再说一遍吗？", "say": null },
+      { "speaker": "B", "name": "Nina", "en": "Go along this street. At the first traffic light, turn left. Then cross the street.", "zh": "沿着这条街一直走。到第一个红绿灯往左拐，然后过马路。", "say": null },
+      { "speaker": "A", "name": "Ben", "en": "Is it far? I'm new here, and I think I'm lost.", "zh": "远吗？我刚来这儿，好像迷路了。", "say": null },
+      { "speaker": "B", "name": "Nina", "en": "No, it's only about three hundred meters. Let me show you on your phone.", "zh": "不远，大概只有三百米。我在你手机上指给你看。", "say": null },
+      { "speaker": "A", "name": "Ben", "en": "Thank you. And where's the entrance?", "zh": "谢谢。那入口在哪儿？", "say": null },
+      { "speaker": "B", "name": "Nina", "en": "It's across from the mall, next to a big bank. It's just around the corner.", "zh": "在商场对面，一家大银行旁边。拐个弯就到了。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_could_you_tell_me_the_way_to_the_station", "ch_could_you_say_that_again", "ch_im_lost", "ch_its_just_around_the_corner", "lx_could", "lx_along", "lx_traffic_light", "lx_first"],
+    "B": ["lx_way", "lx_cross", "lx_far", "lx_show", "lx_address", "lx_second", "lx_entrance", "lx_meter"]
+  },
+  "grammarCardId": "g_could_you",
+  "pron": {
+    "titleZh": "Could you /kʊdʒu/ 的连读和礼貌请求的语调",
+    "pointsZh": [
+      "could 末尾的 /d/ 碰上 you 开头的 /j/，两个音合成 /dʒ/（很像拼音 j）：Could you → /kʊdʒu/。Would you 也一样：/wʊdʒu/。",
+      "Could you 在句首不重读，读得轻而快；重音放在后面的动词和关键词上：Could you SAY that aGAIN?",
+      "请求的语调要柔和：Could you …? 句末微微上扬 ↗，再加上 please 更客气。读得又快又硬、句末往下砸，听起来就像命令。"
+    ],
+    "examples": [
+      { "en": "Could you say that again?", "ipa": "/kʊdʒu ˈseɪ ðæt əˈɡen/" },
+      { "en": "Could you tell me the way to the station?", "ipa": "/kʊdʒu ˈtel mi ðə ˈweɪ tə ðə ˈsteɪʃən/" },
+      { "en": "Could you help me, please?", "ipa": "/kʊdʒu ˈhelp mi ˈpliːz/" },
+      { "en": "Would you like a drink?", "ipa": "/wʊdʒu ˈlaɪk ə ˈdrɪŋk/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s2-u3-l2-e1", "day": "A", "type": "listenPick", "itemId": "ch_could_you_tell_me_the_way_to_the_station", "optionIds": ["ch_could_you_tell_me_the_way_to_the_station", "ch_could_you_say_that_again", "ch_how_do_i_get_there", "ch_is_there_a_bank_near_here"], "explainZh": "听关键词：the way to the station 是「去车站的路」。Could you say that again? 是请人再说一遍。", "tag": "listening" },
+    { "id": "s2-u3-l2-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "along", "right": "沿着" },
+      { "left": "traffic light", "right": "红绿灯" },
+      { "left": "first", "right": "第一（个）" },
+      { "left": "I'm lost.", "right": "我迷路了。" }
+    ], "tag": "vocab" },
+    { "id": "s2-u3-l2-e3", "day": "A", "type": "choice", "prompt": "对方说得太快，你没听清。你说：", "options": ["Could you say that again?", "I'm lost.", "It's just around the corner."], "answer": 0, "explainZh": "Could you say that again? 请对方再说一遍，比 Again, please. 更客气。", "tag": "chunk" },
+    { "id": "s2-u3-l2-e4", "day": "A", "type": "choice", "prompt": "「在第一个红绿灯左转。」英语怎么说？", "options": ["Turn left at the first traffic light.", "Turn left in first traffic light.", "At first traffic light left turn."], "answer": 0, "explainZh": "指路用动词原形开头：Turn left。在红绿灯那儿用 at，first 前面要有 the：at the first traffic light。", "tag": "prep" },
+    { "id": "s2-u3-l2-e5", "day": "A", "type": "builder", "zh": "请问去车站怎么走？", "words": ["Could", "you", "tell", "me", "the", "way", "to", "the", "station?"], "extra": ["where", "is"], "explainZh": "得体的问路：Could you tell me the way to + 地方？前面再加 Excuse me 更客气。", "tag": "polite" },
+
+    { "id": "s2-u3-l2-e6", "day": "B", "type": "choice", "prompt": "在街上问陌生人去邮局的路，哪一句最得体？", "options": ["Excuse me, could you tell me the way to the post office?", "Where is post office?", "Tell me the way to the post office."], "answer": 0, "explainZh": "对陌生人先说 Excuse me，再用 Could you …? 提问。Tell me … 像命令；Where is post office? 少了 the，听起来也很生硬。", "tag": "polite" },
+    { "id": "s2-u3-l2-e7", "day": "B", "type": "choice", "prompt": "Could you ___ me the way to the bank?", "options": ["tell", "to tell", "tells"], "answer": 0, "explainZh": "could 后面直接接动词原形：Could you tell …? 不加 to，也不加 -s。", "tag": "polite" },
+    { "id": "s2-u3-l2-e8", "day": "B", "type": "cloze", "sentence": "Could you ___ me on the map?", "answers": ["show"], "options": ["show", "say", "look"], "explainZh": "show me 是「给我看；指给我看」。say 后面不直接接人；look 要说 look at。", "tag": "vocab" },
+    { "id": "s2-u3-l2-e9", "day": "B", "type": "transform", "from": "Can you help me?", "instructionZh": "对陌生人说，改成更客气的问法：您能帮我一下吗？", "answers": ["Could you help me?", "Could you help me, please?", "Could you please help me?", "Excuse me, could you help me?", "Excuse me, could you help me, please?", "Excuse me, could you please help me?", "Could you help me please?", "Excuse me could you help me?", "Excuse me. Could you help me?", "Excuse me, could you help me please?", "Excuse me could you help me please?", "Excuse me could you help me, please?", "Excuse me. Could you help me please?", "Excuse me. Could you help me, please?", "Excuse me. Could you please help me?", "Excuse me could you please help me?"], "hintZh": "换掉句首的 Can", "explainZh": "Can you …? 比较随便。Could you …? 更客气，后面照样接动词原形 help。", "tag": "polite" },
+    { "id": "s2-u3-l2-e10", "day": "B", "type": "transform", "from": "Where is the post office?", "instructionZh": "改成更得体的问路方式，用 Could you tell me the way to …?", "answers": ["Could you tell me the way to the post office?", "Excuse me, could you tell me the way to the post office?", "Could you tell me the way to the post office, please?", "Excuse me, could you tell me the way to the post office, please?", "Could you please tell me the way to the post office?", "Excuse me, could you please tell me the way to the post office?", "Excuse me. Could you tell me the way to the post office?", "Excuse me could you tell me the way to the post office?", "Could you tell me the way to the post office please?", "Excuse me. Could you tell me the way to the post office, please?", "Excuse me could you tell me the way to the post office, please?", "Excuse me, could you tell me the way to the post office please?", "Excuse me. Could you tell me the way to the post office please?", "Excuse me could you tell me the way to the post office please?", "Excuse me could you please tell me the way to the post office?", "Excuse me. Could you please tell me the way to the post office?"], "hintZh": "the post office 放在 to 后面", "explainZh": "Where is …? 没有错，但对陌生人有点生硬。Could you tell me the way to the post office? 更得体，地点放在 to 后面。", "tag": "polite" },
+    { "id": "s2-u3-l2-e11", "day": "B", "type": "matching", "promptZh": "问路时常用的词，把英文和中文配成对。", "pairs": [
+      { "left": "far", "right": "远的" },
+      { "left": "address", "right": "地址" },
+      { "left": "second", "right": "第二（个）" },
+      { "left": "entrance", "right": "入口；大门" },
+      { "left": "meter", "right": "米（长度单位）" }
+    ], "explainZh": "meter 是美式拼写，英式写 metre。300 米说 three hundred meters，meter 要加 -s。", "tag": "vocab" },
+    { "id": "s2-u3-l2-e12", "day": "B", "type": "listenPick", "itemId": "lx_address", "optionIds": ["lx_address", "lx_entrance", "lx_meter", "lx_far"], "explainZh": "address 美式重音常在前面：/ˈædres/，开头的 a 嘴张大，读 /æ/。", "tag": "listening" },
+    { "id": "s2-u3-l2-e13", "day": "B", "type": "cloze", "sentence": "Don't turn at the first traffic light. Turn left at the ___ one.", "answers": ["second", "next"], "hintZh": "first 后面的那个序数词：第二个", "explainZh": "first 第一个，second 第二个。前面都要有 the：the second traffic light。这里的 one 代替 traffic light。说 the next one（下一个）也对。", "tag": "vocab" },
+    { "id": "s2-u3-l2-e14", "day": "B", "type": "choice", "prompt": "Is the station far? — No, ___", "options": ["it's just around the corner.", "I'm lost.", "could you say that again?"], "answer": 0, "explainZh": "It's just around the corner. 是「拐个弯就到了」，正好回答「不远」。", "tag": "chunk" },
+    { "id": "s2-u3-l2-e15", "day": "B", "type": "choice", "prompt": "Go along this street and ___ the street at the traffic light.", "options": ["cross", "across", "along"], "answer": 0, "explainZh": "这里需要一个动词「穿过」：cross the street（过马路）。across 不是动词，用在 across from 和 across the street 里。", "tag": "vocab" },
+
+    { "id": "s2-u3-l2-e16", "day": "C", "type": "dictation", "text": "Could you say that again?", "hintZh": "五个词，没听清时说。", "explainZh": "Could you 连读成 /kʊdʒu/，听起来像一个词，写的时候要分开写两个词。", "tag": "dictation" },
+    { "id": "s2-u3-l2-e17", "day": "C", "type": "dictation", "text": "Turn left at the first traffic light.", "hintZh": "七个词，说在哪儿拐弯。", "explainZh": "at the 读得很轻；traffic light 是两个词，first 的 st 结尾要写全。", "tag": "dictation" },
+    { "id": "s2-u3-l2-e18", "day": "C", "type": "transform", "from": "Show me the way.", "instructionZh": "改成客气的请求：你能给我指一下路吗？", "answers": ["Could you show me the way?", "Could you show me the way, please?", "Could you please show me the way?", "Excuse me, could you show me the way?", "Excuse me, could you show me the way, please?", "Excuse me, could you please show me the way?", "Could you show me the way please?", "Excuse me could you show me the way?", "Excuse me. Could you show me the way?", "Excuse me. Could you show me the way, please?", "Excuse me, could you show me the way please?", "Excuse me could you show me the way, please?", "Excuse me. Could you show me the way please?", "Excuse me could you show me the way please?", "Excuse me. Could you please show me the way?", "Excuse me could you please show me the way?"], "hintZh": "把命令改成问句", "explainZh": "Show me the way. 是祈使句，像命令。在前面加 Could you，句末改成问号，就成了客气的请求。", "tag": "polite" },
+    { "id": "s2-u3-l2-e19", "day": "C", "type": "choice", "prompt": "读物里，从车站出发，在哪儿右转？", "options": ["第二个红绿灯", "第一个红绿灯", "公园旁边"], "answer": 0, "explainZh": "读物里说：Then turn right at the second traffic light. 在第一个红绿灯是过马路。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "The way to my home",
+    "titleZh": "去我家的路",
+    "sentences": [
+      { "en": "Hi Ben, here is the way to my home.", "zh": "Ben，你好，这是去我家的路。" },
+      { "en": "My address is 18 Green Street.", "zh": "我的地址是格林街 18 号。", "say": "My address is eighteen Green Street." },
+      { "en": "It's not far from the station.", "zh": "离车站不远。" },
+      { "en": "From the station, go along Park Street.", "zh": "从车站出来，沿着公园街走。" },
+      { "en": "At the first traffic light, cross the street.", "zh": "到第一个红绿灯，过马路。" },
+      { "en": "Then turn right at the second traffic light.", "zh": "然后在第二个红绿灯右转。" },
+      { "en": "That's Green Street.", "zh": "那条就是格林街。" },
+      { "en": "Go straight for about two hundred meters.", "zh": "一直往前走大概两百米。" },
+      { "en": "My building is on your left, across from a small park.", "zh": "我住的楼在你左手边，对面是一个小公园。" },
+      { "en": "The entrance is on the corner, next to a convenience store.", "zh": "入口在拐角，旁边是一家便利店。" },
+      { "en": "Are you lost? Call me.", "zh": "迷路了吗？给我打电话。" },
+      { "en": "I can come to the station.", "zh": "我可以去车站。" },
+      { "en": "See you on Saturday!", "zh": "周六见！" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 4–6 句话，告诉朋友从车站（或地铁站、公司）到你家怎么走。用动词原形开头指路（Go … Turn … Cross …），至少用一次 first 或 second，最后说清楚楼或入口在哪儿。",
+    "templates": ["From the station, go along ___.", "Turn left at the ___ traffic light.", "Cross the street at ___.", "My building is on your ___, next to ___.", "It's about ___ meters from the station."],
+    "checklistZh": [
+      "指路用动词原形开头：Go / Turn / Cross，不加 You",
+      "在红绿灯那儿用 at：at the first traffic light，first / second 前面加 the",
+      "cross 是动词（过马路），across 是介词（across from）",
+      "位置用 next to / across from / between … and …",
+      "句首大写，句末用英文句号"
+    ],
+    "anchors": {
+      "fail": { "en": "You go along the street, you turn left in first traffic light. Then across the street. My home is the bank next to.", "noteZh": "指路直接用 Go …，不用 You go …；in first traffic light 改成 at the first traffic light；across 不是动词，过马路说 cross the street；the bank next to 语序反了，改成 next to the bank。" },
+      "pass": { "en": "From the station, go along Park Street. Turn left at the first traffic light. Cross the street. My building is next to the bank.", "noteZh": "达标：每句都用动词原形开头，at the first traffic light、cross the street、next to the bank 都对。" },
+      "good": { "en": "From the station, go along Park Street for about two hundred meters. Turn right at the second traffic light. That's Green Street. My building is on your left, across from a small park. The entrance is on the corner. Are you lost? Call me.", "noteZh": "优秀：有距离（two hundred meters）、有第几个红绿灯、有左右和对面，朋友照着就能走到；最后一句考虑到对方可能迷路，很贴心。" }
+    }
+  }
+}

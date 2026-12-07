@@ -1,0 +1,36 @@
+{
+  "id": "g_word_order",
+  "stage": 2,
+  "titleZh": "语序：谁 + 做什么 + 在哪儿 + 什么时候",
+  "titleEn": "Word order: subject, verb, object, place, time",
+  "explainZh": [
+    "英语句子的常规顺序是：主语 + 动词 + 宾语 + 地点 + 时间。I played basketball in the park yesterday. 中文习惯说「我昨天在公园打篮球」，把时间和地点放在动词前面；英语把它们都放到动词和宾语后面。",
+    "地点在前，时间在后：We practiced English online until midnight. She worked at the hospital last night. 时间也可以放在句首，后面的逗号可加可不加：Yesterday, I worked late. 但时间不能放在主语和动词中间（I yesterday worked late），也不能放在动词和宾语中间（I played yesterday basketball）。",
+    "频率副词是例外：usually、always、never 放在普通动词前面（见「频率副词的位置和 How often?」）：I usually walk to work. 这一课说的是 yesterday、last week 这类「具体什么时候」的词。",
+    "过去的时间词：yesterday（昨天）、the day before yesterday（前天）、last night / last week / last Monday（昨晚、上周、上周一）、two days ago（两天前）、this morning（今天早上）、just now（刚才）、the other day（前几天）。last 和 this、next、every 一样，前面不加 in / on / at（见「介词进阶：on Monday morning、next week 和 by bus」）。ago 放在时间段后面：two days ago，不说 before two days。",
+    "-ed 拼写进阶，和 -ing 的规则是一套（见「现在进行时：am / is / are + 动词-ing」）：辅音字母 + y → 变 i 加 -ed（study → studied, try → tried, cry → cried, hurry → hurried）；元音 + y 直接加（play → played, stay → stayed）；一个元音 + 一个辅音结尾的短词，双写最后的辅音（stop → stopped, drop → dropped, chat → chatted）；w、x、y 结尾不双写（fix → fixed）。"
+  ],
+  "table": {
+    "head": ["谁", "做什么", "什么", "在哪儿", "什么时候"],
+    "rows": [
+      ["I", "played", "basketball", "in the park", "yesterday."],
+      ["Ben", "fixed", "my phone", "at the office", "two days ago."],
+      ["We", "practiced", "English", "online", "until midnight."],
+      ["Mia", "studied", "Chinese", "at the library", "last week."]
+    ]
+  },
+  "examples": [
+    { "en": "I played basketball in the park yesterday.", "zh": "我昨天在公园打了篮球。" },
+    { "en": "Yesterday, I played basketball in the park.", "zh": "昨天，我在公园打了篮球。" },
+    { "en": "Lee dropped his phone outside the station this morning.", "zh": "Lee 今天早上在车站外面把手机摔了。" },
+    { "en": "We chatted online until midnight.", "zh": "我们在网上聊到半夜。" },
+    { "en": "Ben stopped at a restaurant two days ago.", "zh": "Ben 两天前去了一家饭馆。" },
+    { "en": "I studied English last week.", "zh": "我上周学了英语。" }
+  ],
+  "pitfallZh": "最典型的错是照着中文的顺序说：I yesterday in the park played basketball.（我昨天在公园打篮球。）改的方法：先说「谁做了什么」——I played basketball，再把地点和时间按顺序挂在后面——in the park yesterday。另外两个常见错：in last week（last 前面不加介词）和 before two days（要说 two days ago）。",
+  "quick": [
+    { "type": "choice", "prompt": "哪一句是对的？", "options": ["I studied English at home last night.", "I last night studied English at home.", "I studied last night English at home."], "answer": 0, "explainZh": "谁 + 做什么 + 什么 + 在哪儿 + 什么时候：时间 last night 放最后。" },
+    { "type": "choice", "prompt": "「三天前」英语怎么说？", "options": ["three days ago", "before three days", "three days before ago"], "answer": 0, "explainZh": "ago 放在时间段后面：three days ago。" },
+    { "type": "choice", "prompt": "stop 的过去式是：", "options": ["stopped", "stoped", "stopt"], "answer": 0, "explainZh": "stop 是一个元音 + 一个辅音结尾的短词，双写 p 再加 -ed。" }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "id": "s2-st11",
+  "stage": 2,
+  "unit": 5,
+  "order": 11,
+  "afterLessonId": "s2-u5-l1",
+  "titleEn": "Did you buy the tickets?",
+  "titleZh": "票买了吗？",
+  "episode": 11,
+  "sentences": [
+    { "en": "On Thursday, Jun came to Mei's desk.", "zh": "星期四，Jun 走到陈美的办公桌旁。", "say": null },
+    { "en": "\"Let's go hiking on Saturday. How about Qingcheng Mountain?\"", "zh": "「星期六去爬山吧。去青城山怎么样？」", "say": null },
+    { "en": "On Friday evening, Jun called Mei. \"Did you buy the tickets?\"", "zh": "星期五晚上，Jun 给陈美打电话：「票买了吗？」", "say": null },
+    { "en": "\"Yes, I did. I bought three train tickets online.\"", "zh": "「买了。我在网上买了三张火车票。」", "say": null },
+    { "en": "\"Did you call Sam?\"", "zh": "「你给 Sam 打电话了吗？」", "say": null },
+    { "en": "\"Yes, I did. But he's never on time!\"", "zh": "「打了。可他从来不准时！」", "say": null },
+    { "en": "On Saturday, Mei got up at five thirty.", "zh": "星期六，陈美五点半就起床了。", "say": null },
+    { "en": "Jun was at the station, but Sam wasn't.", "zh": "Jun 已经在车站了，可 Sam 还没来。", "say": null },
+    { "en": "\"Did he sleep in again?\" Jun asked.", "zh": "「他是不是又睡懒觉了？」Jun 问。", "say": null },
+    { "en": "Then Sam arrived with a big bag. \"Sorry! I made sandwiches for everyone!\"", "zh": "这时 Sam 拎着一个大包赶到了。「对不起！我给大家做了三明治！」", "say": null },
+    { "en": "They got on the early train just in time.", "zh": "他们刚好赶上了早班火车。", "say": null },
+    { "en": "On the train, Sam slept, and Jun read about the mountain.", "zh": "在火车上，Sam 一路睡觉，Jun 在看关于这座山的介绍。", "say": "On the train, Sam slept, and Jun red about the mountain." },
+    { "en": "An hour later, they arrived. They took a bus to the entrance and started hiking.", "zh": "一个小时后他们到了，又坐公交车到了山门口，开始往上爬。", "say": null },
+    { "en": "There were tall trees, and the air was cool and fresh.", "zh": "山上都是高高的树，空气又凉快又新鲜。", "say": null },
+    { "en": "Mei took a lot of photos with her phone.", "zh": "陈美用手机拍了好多照片。", "say": null },
+    { "en": "At twelve, they had Sam's sandwiches next to a small temple.", "zh": "十二点，他们在一座小庙旁边吃了 Sam 做的三明治。", "say": null }
+  ],
+  "glossary": [
+    { "en": "just in time", "zh": "刚好赶上；正好来得及", "ipa": "/dʒʌst ɪn ˈtaɪm/", "noteZh": "再晚一点就来不及了。和 on time（准时）不一样。" },
+    { "en": "tall", "zh": "高的（人、树、楼）", "ipa": "/tɑːl/", "noteZh": "说人、树和楼「高」用 tall；说山「高」一般用 high。" },
+    { "en": "air", "zh": "空气", "ipa": "/er/", "noteZh": "不可数名词，前面不加 a：the air is fresh。" }
+  ],
+  "questions": [
+    {
+      "id": "s2-st11-q1",
+      "prompt": "Who bought the train tickets?",
+      "options": ["Mei", "Jun", "Sam"],
+      "answer": 0,
+      "explainZh": "Jun 问陈美 Did you buy the tickets?，陈美回答：\"Yes, I did. I bought three train tickets online.\"。"
+    },
+    {
+      "id": "s2-st11-q2",
+      "prompt": "Was Sam at the station before Jun?",
+      "options": ["Yes, he was.", "No, he wasn't."],
+      "answer": 1,
+      "explainZh": "看这一句：\"Jun was at the station, but Sam wasn't.\"。后来 Sam 才拎着大包赶到。"
+    },
+    {
+      "id": "s2-st11-q3",
+      "prompt": "What did Sam make for everyone?",
+      "options": ["dumplings", "pancakes", "sandwiches"],
+      "answer": 2,
+      "explainZh": "看这一句：\"Sorry! I made sandwiches for everyone!\"。made 是 make 的过去式。"
+    },
+    {
+      "id": "s2-st11-q4",
+      "prompt": "What did Jun do on the train?",
+      "options": ["He slept.", "He read about the mountain.", "He took photos."],
+      "answer": 1,
+      "explainZh": "看这一句：\"On the train, Sam slept, and Jun read about the mountain.\"。在火车上睡觉的是 Sam，拍照的是到了山上的陈美。"
+    },
+    {
+      "id": "s2-st11-q5",
+      "prompt": "Where did they have lunch?",
+      "options": ["on the train", "next to a small temple", "at the station"],
+      "answer": 1,
+      "explainZh": "看这一句：\"At twelve, they had Sam's sandwiches next to a small temple.\"。have 在这里是「吃」的意思。"
+    }
+  ]
+}

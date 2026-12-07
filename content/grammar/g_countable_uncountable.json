@@ -1,0 +1,36 @@
+{
+  "id": "g_countable_uncountable",
+  "stage": 2,
+  "titleZh": "能数的和不能数的：a tomato、some cheese、a cup of tea",
+  "titleEn": "Countable and uncountable nouns",
+  "explainZh": [
+    "英语的名词分两类。能数的（可数名词）一个一个分得开：单数前面用 a / an，两个以上加 -s：a tomato, two tomatoes, an egg, three bananas。以 o 结尾的 tomato 复数加 -es：tomatoes。",
+    "不能数的（不可数名词）多半是液体、粉末或者一整块、一大堆的东西：milk, water, tea, oil, salt, cheese, butter, meat, rice, bread。它们前面不用 a，后面不加 -s，动词用 is：There is some cheese. There isn't any milk.（S1 的 some / any 规则照样用。）",
+    "想数不能数的东西，就借一个容器或量词，像中文的「一杯、一瓶、一块」：a cup of tea, a glass of water, a bottle of milk, a bowl of rice, a piece of cheese。两个以上时 -s 加在容器上：two bottles of milk（不说 two bottle of milks）。",
+    "问「有多少」：能数的用 How many + 复数（How many tomatoes do we need?），不能数的用 How much（How much milk is there?）。S1 学过 How much is it? 问价钱，这里的 How much 问的是数量。",
+    "在咖啡店、饭馆点饮料是个例外：a coffee、two teas 就是「一杯咖啡」「两杯茶」，S1 和上一课已经这样用过。"
+  ],
+  "table": {
+    "head": ["", "能数的（可数）", "不能数的（不可数）"],
+    "rows": [
+      ["例子", "tomato, banana, egg, vegetable", "milk, cheese, butter, oil, salt, meat, rice"],
+      ["一个 / 一份", "a tomato, an egg", "a piece of cheese, a glass of milk"],
+      ["两个以上 / 一些", "two tomatoes, some eggs", "some cheese, two glasses of milk"],
+      ["There is / are", "There are some eggs.", "There is some milk."],
+      ["问多少", "How many eggs …?", "How much milk …?"]
+    ]
+  },
+  "examples": [
+    { "en": "There are three tomatoes in the fridge.", "zh": "冰箱里有三个西红柿。" },
+    { "en": "There's some cheese, but there isn't any milk.", "zh": "有一些奶酪，但是没有牛奶。" },
+    { "en": "Can I have a glass of water, please?", "zh": "可以给我一杯水吗？" },
+    { "en": "How many bananas do we need? — Two.", "zh": "我们要几根香蕉？——两根。" },
+    { "en": "How much oil is there? — Just a little.", "zh": "油还有多少？——只有一点点。" }
+  ],
+  "pitfallZh": "中文几乎每个名词都要配量词：「一个西红柿、一块奶酪、一杯水」。英语只有不能数的东西才需要 a piece of、a glass of 这样的量词；能数的直接说 a tomato、two eggs，不说 two pieces of eggs。反过来，不能数的东西不能直接加 a 或 -s：不说 a cheese、two milks、some salts。还要注意 vegetable 能数（some vegetables），fruit 一般当不能数用（some fruit）。",
+  "quick": [
+    { "type": "choice", "prompt": "There ___ some cheese in the fridge.", "options": ["is", "are"], "answer": 0, "explainZh": "cheese 不能数，用 is。" },
+    { "type": "choice", "prompt": "How ___ eggs do we need?", "options": ["many", "much"], "answer": 0, "explainZh": "eggs 能数，是复数，用 How many。" },
+    { "type": "choice", "prompt": "「两瓶牛奶」怎么说？", "options": ["two bottles of milk", "two bottle of milks", "two bottles of milks"], "answer": 0, "explainZh": "-s 加在容器 bottle 上；milk 不能数，不加 -s。" }
+  ]
+}

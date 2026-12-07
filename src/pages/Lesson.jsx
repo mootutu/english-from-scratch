@@ -10,8 +10,9 @@ import NextButton from '../components/lesson/NextButton'
 import OutputTask from '../components/lesson/OutputTask'
 import PronPoint from '../components/lesson/PronPoint'
 import Reader from '../components/lesson/Reader'
-import { grammarById, s1LessonsById, s2LessonsById, stageLessons, writeTasks } from '../content'
+import { grammarById, s1LessonsById, s2LessonsById, stageLessons, testsById, writeTasks } from '../content'
 import { stopAll } from '../lib/audio'
+import { testStatus } from '../lib/gates'
 import {
   completeS1Day,
   isStageLessonUnlocked,
@@ -19,6 +20,7 @@ import {
   nextS1Lesson,
   nextS2Lesson,
   s1Unlocked,
+  s2CourseComplete,
   s2Unlocked,
   startLesson,
 } from '../lib/learning'
@@ -26,6 +28,7 @@ import { focusQuietly, scrollBehavior } from '../lib/motion'
 import { KIND_ZH } from '../lib/portfolio'
 import { readerAfterLesson } from '../lib/readers'
 import { recordMistake, useStore } from '../lib/storage'
+import { formatShortDate, S1_GATE_ID, s1AllDone, S2_GATE_ID, s2AllDone } from '../lib/today'
 import './Lesson.css'
 
 const DAYS = ['A', 'B', 'C']
@@ -577,6 +580,7 @@ function LessonPlayer({ lesson, progress }) {
               lesson={lesson}
               final={ds.final}
               stars={ds.final.score == null ? rec?.stars || 1 : starsFor(ds.final.score)}
+              progress={progress}
               onRestart={restartPractice}
             />
           )}
@@ -640,13 +644,30 @@ function DaySummary({ lesson, day, final, onNextDay, onRestart }) {
   )
 }
 
-function LessonSummary({ lesson, final, stars, onRestart }) {
+/** The gate after each stage's lessons, and "every lesson of the stage is done" (lib/today). */
+const STAGE_GATE = {
+  1: { id: S1_GATE_ID, allDone: s1AllDone, minutes: 25 },
+  2: { id: S2_GATE_ID, allDone: s2AllDone, minutes: 30 },
+}
+
+function LessonSummary({ lesson, final, stars, progress, onRestart }) {
   const stage = stageOf(lesson)
   const list = stageList(lesson)
   const idx = list.findIndex((l) => l.id === lesson.id)
   const after = list[idx + 1]
   // Last lesson online while the stage is still being made: say so instead of a bare map link.
-  const moreComing = !after && list.length < (PLANNED[stage] || 0)
+  // S2 counts as complete once its last planned lesson exists (learning.s2CourseComplete).
+  const moreComing = !after && (stage === 2 ? !s2CourseComplete() : list.length < (PLANNED[stage] || 0))
+  // Every lesson of the stage is done now: the stage gate is next (tomorrow, like Today says).
+  const gate = STAGE_GATE[stage]
+  const test = gate && testsById[gate.id]
+  const gateNext = !after && !moreComing && Boolean(test) && gate.allDone(progress)
+  const gateRec = progress.tests?.[gate?.id]
+  const gatePassed = gateNext && Boolean(gateRec?.passedAt)
+  // Passed or soft-unlocked: the gate is behind the learner, no need to send them there.
+  const gateCleared = gateNext && Boolean(gateRec?.passedAt || gateRec?.softUnlocked)
+  // An earlier attempt (the gate is open before every lesson is done) may hold it closed a few more days.
+  const retestAt = gateNext && !gateCleared ? testStatus(gate.id, progress).canRetestAt : null
   const onlyC = final.days?.length === 1 && final.days[0] === 'C'
   const reader = readerAfterLesson(lesson.id)
   const task = writeTasks.find((t) => t.afterLessonId === lesson.id)
@@ -668,6 +689,15 @@ function LessonSummary({ lesson, final, stars, onRestart }) {
             这是 S{stage} 目前上线的最后一课，后面的课正在制作。这段时间每天做复习{stage === 2 ? '，读一读故事' : ''}。
           </p>
         )}
+        {gateNext && !gateCleared && (
+          <p className="muted">
+            S{stage} 的课都学完了。下一步是 S{stage} 关卡，约 {test.minutes || gate.minutes} 分钟。
+            {retestAt
+              ? `${formatShortDate(retestAt)} 起可以重测，这几天先做复习。`
+              : '建议明天先做复习，再去参加。'}
+          </p>
+        )}
+        {gatePassed && <p className="muted">S{stage} 的课都学完了，S{stage} 关卡你也已经通过。</p>}
         {(lesson.canDo || []).length > 0 && (
           <div className="lesson-summary__cando">
             <p className="lesson__cando-title">现在你能：</p>
@@ -696,6 +726,10 @@ function LessonSummary({ lesson, final, stars, onRestart }) {
         {after ? (
           <Link to={`/lesson/${after.id}`} className="btn btn--block">
             下一课：{after.titleZh}
+          </Link>
+        ) : gateNext && !gateCleared ? (
+          <Link to={`/test/${gate.id}`} className="btn btn--block">
+            去看 S{stage} 关卡
           </Link>
         ) : (
           <Link to="/map" className="btn btn--block">

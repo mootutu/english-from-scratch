@@ -1,0 +1,36 @@
+{
+  "id": "g_prep_time_2",
+  "stage": 2,
+  "titleZh": "介词进阶：on Monday morning、next week 和 by bus",
+  "titleEn": "More prepositions: time and transport",
+  "explainZh": [
+    "S1 学过：钟点用 at（at eight），星期几用 on（on Monday），早上、下午、晚上用 in（in the morning）。两个放在一起时：只要说出了是星期几（或哪一天），就用 on：on Monday morning, on Friday night。钟点和早上一起说时，先说钟点，用 at：at seven in the morning。",
+    "「晚上」有两种说法：in the evening 是下班后到睡觉前，at night 是夜里。说具体某一天的晚上用 on：on Friday night, on Sunday evening。",
+    "this、next、every 开头的时间，前面什么介词都不加：this morning, next week, every day, next Monday。不说 in this morning，也不说 on next Monday。这些时间一般放在句末，也可以放在句首。",
+    "说交通方式：by + 交通工具，中间不加 a / the / my：by bus, by subway, by taxi, by car。走路说 on foot，不说 by foot。也可以直接用动词：take the subway, take a taxi, drive, walk。用 take 时要加 the 或 a。"
+  ],
+  "table": {
+    "head": ["说什么", "用什么", "例子"],
+    "rows": [
+      ["钟点", "at", "at eight, at seven in the morning"],
+      ["早上 / 下午 / 晚上", "in", "in the morning, in the evening"],
+      ["夜里", "at", "at night"],
+      ["某一天的早上、晚上", "on", "on Monday morning, on Friday night"],
+      ["this / next / every …", "不加介词", "this morning, next week, every day"],
+      ["交通方式", "by / on", "by subway, by taxi, on foot"]
+    ]
+  },
+  "examples": [
+    { "en": "I have a meeting on Monday morning.", "zh": "我周一早上有个会。" },
+    { "en": "Mia works at night.", "zh": "Mia 上夜班。" },
+    { "en": "I take the subway every day.", "zh": "我每天坐地铁。" },
+    { "en": "See you next week.", "zh": "下周见。" },
+    { "en": "Lee goes to work by subway, but Anna goes on foot.", "zh": "Lee 坐地铁上班，Anna 走路去。" }
+  ],
+  "pitfallZh": "中文的「在」可以放在任何时间前面，所以容易说成 in Monday morning、in this week、on next Monday。记住两条：具体到哪一天，用 on（on Monday morning）；有 this / next / every，就什么都不加（next Monday）。说交通时也容易多加词：说 by bus，不说 by the bus 或 by my car；走路是 on foot，不说 by foot。",
+  "quick": [
+    { "type": "choice", "prompt": "I have a meeting ___ Monday morning.", "options": ["on", "in", "at"], "answer": 0, "explainZh": "具体某一天的早上用 on。" },
+    { "type": "choice", "prompt": "I go to work ___ foot.", "options": ["on", "by", "in"], "answer": 0, "explainZh": "走路说 on foot。坐车才用 by：by bus。" },
+    { "type": "choice", "prompt": "哪一句是对的？", "options": ["See you next week.", "See you in next week.", "See you on next week."], "answer": 0, "explainZh": "next week 前面不加介词。" }
+  ]
+}

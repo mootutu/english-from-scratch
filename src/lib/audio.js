@@ -8,6 +8,7 @@ import { speak, stopSpeaking } from './speech'
 const available = new Set(manifest.files)
 let current = null
 let settleCurrent = null // resolves the pending playFile() promise when playback is cut off
+let externalStop = null // stops a sound played outside this module (claimPlayback)
 
 /** Pre-generated word / chunk audio exists (the fallback for devices without an English voice). */
 /** Recorded (or pre-generated) audio for the phonics words. */
@@ -24,6 +25,11 @@ export function hasRecording(path) {
 }
 
 export function stopAll() {
+  if (externalStop) {
+    const stop = externalStop
+    externalStop = null
+    stop()
+  }
   if (current) {
     current.pause()
     current = null
@@ -33,6 +39,19 @@ export function stopAll() {
     settleCurrent = null
   }
   stopSpeaking()
+}
+
+/**
+ * A sound played outside this module (the learner's own recording in an <audio> of its own): stop
+ * everything else now, and let the next stopAll() — another sound starting, a page leaving — call
+ * `stop` too. Returns a release function to call when that sound ends by itself.
+ */
+export function claimPlayback(stop) {
+  stopAll()
+  externalStop = stop
+  return () => {
+    if (externalStop === stop) externalStop = null
+  }
 }
 
 function playFile(path, rate = 1) {

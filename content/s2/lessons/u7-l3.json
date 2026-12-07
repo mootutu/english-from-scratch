@@ -1,0 +1,114 @@
+{
+  "id": "s2-u7-l3",
+  "stage": 2,
+  "unit": 7,
+  "order": 27,
+  "titleZh": "穿上、脱下、关掉",
+  "titleEn": "Put it on, turn it off",
+  "canDo": [
+    "我能用 put on、take off、turn on、turn off、pick up 说穿脱衣物、开关电器、捡东西和接人。",
+    "我知道代词要放在中间：Put it on. Pick me up. 不说 Put on it.；别人打喷嚏时会说 Bless you."
+  ],
+  "dialogue": {
+    "titleZh": "刮风的星期天，Lee 去 Nina 家上语言交换课",
+    "lines": [
+      { "speaker": "A", "name": "Nina", "en": "Hi, Lee. Come in. Take off your shoes, please.", "zh": "嗨，Lee。进来吧，请换鞋。", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Sure. Achoo! Oh, sorry!", "zh": "好的。阿嚏！哎，不好意思！", "say": "Sure. Ah-choo! Oh, sorry!" },
+      { "speaker": "A", "name": "Nina", "en": "Bless you! Are you OK?", "zh": "（对打喷嚏的人）保重！你没事吧？", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "I think I'm catching a cold. It was very windy this morning, and I didn't put on a coat.", "zh": "我好像要感冒了。今天早上风特别大，我又没穿外套。", "say": null },
+      { "speaker": "A", "name": "Nina", "en": "It's cold in here, too. Let me turn off the air conditioner. And here's a warm sweater. Put it on.", "zh": "屋里也挺冷的，我把空调（冷气）关了吧。这儿有件暖和的毛衣，穿上吧。", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Thanks. That's much better.", "zh": "谢谢，好多了。", "say": null },
+      { "speaker": "A", "name": "Nina", "en": "Do you want to go home? I can call Ben. He can pick you up in his car.", "zh": "你要不要回家？我可以给 Ben 打电话，他可以开车来接你。", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "No, I'm OK. Let's start the lesson. Last week you taught me \"catch a cold\", and now I have one!", "zh": "不用，我没事。我们开始上课吧。上周你刚教我 catch a cold（感冒），这周我就感冒了！", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_take_off_your_shoes", "ch_put_it_on", "ch_bless_you", "lx_put_on", "lx_take_off", "lx_turn_on", "lx_turn_off", "lx_light"],
+    "B": ["ch_can_you_pick_me_up", "lx_pick_up", "lx_air_conditioner", "lx_catch_a_cold", "lx_windy", "iv_put", "iv_catch", "iv_teach"]
+  },
+  "grammarCardId": "g_phrasal_verbs",
+  "pron": {
+    "titleZh": "连读：pick it up、put it on",
+    "pointsZh": [
+      "前一个词以辅音结尾、后一个词以元音开头，两个词要连起来读：pick it up 读成 pi-ki-tup，turn it on 读成 tur-ni-ton，中间不停顿。",
+      "美式英语里，t 夹在两个元音之间（跨词也算）会变成很快的 /t̬/，听起来像轻轻的 d：put it on 像 pu-di-don，get up 像 ge-dup。听到这种声音，要想到原来是 t。",
+      "动词短语里，on、off、up 这个小词通常重读：put ON your coat，turn OFF the light。代词 it、me、them 读得又轻又短：PUT it ON，PICK me UP。"
+    ],
+    "examples": [
+      { "en": "Pick it up.", "ipa": "/ˈpɪkɪˈt̬ʌp/" },
+      { "en": "Put it on.", "ipa": "/ˈpʊt̬ɪˈt̬ɑːn/" },
+      { "en": "Turn it off.", "ipa": "/ˈtɝːnɪˈt̬ɑːf/" },
+      { "en": "Can you pick me up?", "ipa": "/kən jə ˈpɪk mi ˈʌp/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s2-u7-l3-e1", "day": "A", "type": "listenPick", "itemId": "ch_bless_you", "optionIds": ["ch_bless_you", "ch_take_off_your_shoes", "ch_put_it_on", "ch_thank_you"], "explainZh": "Bless you. 是别人打喷嚏时随口说的一句。对方一般回答 Thank you.", "tag": "listening" },
+    { "id": "s2-u7-l3-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "put on", "right": "穿上；戴上" },
+      { "left": "take off", "right": "脱下" },
+      { "left": "turn on", "right": "打开（电器）" },
+      { "left": "turn off", "right": "关掉（电器）" },
+      { "left": "light", "right": "灯" }
+    ], "tag": "vocab" },
+    { "id": "s2-u7-l3-e3", "day": "A", "type": "choice", "prompt": "外面很冷，朋友要出门。你把外套递给他，说：", "options": ["Put it on.", "Put on it.", "Take it off."], "answer": 0, "explainZh": "put on 的宾语是 it 这样的代词时，要放在 put 和 on 中间：Put it on. 不说 Put on it. Take it off. 是「脱下来」，意思反了。", "tag": "phrasal-verb" },
+    { "id": "s2-u7-l3-e4", "day": "A", "type": "choice", "prompt": "你去朋友家，朋友说：Take off your shoes, please. 意思是：", "options": ["请换鞋（把鞋脱了）。", "请穿上鞋。", "请把鞋拿走。"], "answer": 0, "explainZh": "take off 是「脱下」，和 put on（穿上）意思相反。很多中国家庭进门要换鞋，主人就会这样说。", "tag": "chunk" },
+    { "id": "s2-u7-l3-e5", "day": "A", "type": "builder", "zh": "请把灯打开。", "words": ["Please", "turn", "on", "the", "light."], "extra": ["open", "off"], "alternatives": ["Please turn the light on.", "Turn on the light, please.", "Turn the light on, please."], "explainZh": "开灯、开电视用 turn on，不用 open（open 是打开门、窗、盒子）。the light 可以放在 on 后面，也可以放在 turn 和 on 中间。", "tag": "phrasal-verb" },
+    { "id": "s2-u7-l3-e6", "day": "A", "type": "choice", "prompt": "I'm going to bed. Can you ___ the light?", "options": ["turn off", "take off", "put on"], "answer": 0, "explainZh": "关灯、关电器用 turn off。take off 是脱衣服、脱鞋，put on 是穿上，都不能用在灯上。", "tag": "phrasal-verb" },
+
+    { "id": "s2-u7-l3-e7", "day": "B", "type": "cloze", "sentence": "Your coat is on the floor. Please pick ___ up.", "answers": ["it"], "options": ["it", "on", "them"], "explainZh": "coat 是一件东西，代词用 it，放在 pick 和 up 中间：pick it up。them 指好几样东西。", "tag": "phrasal-verb" },
+    { "id": "s2-u7-l3-e8", "day": "B", "type": "choice", "prompt": "哪一句是对的？", "options": ["Can you pick me up at the airport?", "Can you pick up me at the airport?", "Can you pick me at the airport up?"], "answer": 0, "explainZh": "代词 me 放在 pick 和 up 中间，地点 at the airport 放在最后：pick me up at the airport。", "tag": "word-order" },
+    { "id": "s2-u7-l3-e9", "day": "B", "type": "cloze", "sentence": "It was very cold yesterday, so I ___ on my scarf.", "answers": ["put"], "options": ["put", "putted", "puts"], "explainZh": "yesterday 说的是过去。put 的过去式还是 put，不加 -ed；也不加 -s，因为讲的是过去。", "tag": "past" },
+    { "id": "s2-u7-l3-e10", "day": "B", "type": "cloze", "sentence": "Last week Ben ___ (catch) a cold, so he stayed home.", "answers": ["caught"], "hintZh": "last week 是过去；catch 的过去式不加 -ed。", "explainZh": "catch → caught，和 teach → taught、buy → bought 是同一组，结尾读 /ɑːt/（美式）。gh 不发音。", "tag": "past" },
+    { "id": "s2-u7-l3-e11", "day": "B", "type": "transform", "from": "Put on your jacket.", "instructionZh": "把 your jacket 换成代词 it：穿上吧。", "answers": ["Put it on."], "hintZh": "代词的位置和名词不一样。", "explainZh": "宾语换成代词 it 以后，只能放在 put 和 on 中间：Put it on. 不说 Put on it.", "tag": "phrasal-verb" },
+    { "id": "s2-u7-l3-e12", "day": "B", "type": "transform", "from": "I turn off the air conditioner at night.", "instructionZh": "改成过去时，把 at night 换成 last night：我昨晚把空调关了。", "answers": ["I turned off the air conditioner last night.", "I turned the air conditioner off last night.", "Last night I turned off the air conditioner.", "Last night, I turned off the air conditioner.", "Last night I turned the air conditioner off.", "Last night, I turned the air conditioner off."], "hintZh": "只变 turn，off 不动。", "explainZh": "动词短语变过去时，只变前面的动词：turn → turned，off 不变。last night 前面不加 at 或 in。", "tag": "past" },
+    { "id": "s2-u7-l3-e13", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "pick up", "right": "捡起；接（人）" },
+      { "left": "air conditioner", "right": "空调" },
+      { "left": "catch a cold", "right": "感冒" },
+      { "left": "windy", "right": "刮风的" },
+      { "left": "taught", "right": "教了（teach 的过去式）" }
+    ], "explainZh": "catch a cold 字面是「抓住一个冷」，意思是感冒、着凉。wind（风）加 -y 就是 windy，和 sunny、cloudy 一样。", "tag": "vocab" },
+    { "id": "s2-u7-l3-e14", "day": "B", "type": "choice", "prompt": "Last week Nina ___ me some English.", "options": ["taught", "teached", "teaches"], "answer": 0, "explainZh": "last week 说的是过去。teach 是不规则动词：teach → taught，不加 -ed。", "tag": "past" },
+    { "id": "s2-u7-l3-e15", "day": "B", "type": "listenPick", "itemId": "lx_windy", "optionIds": ["lx_windy", "lx_sunny", "lx_cloudy", "lx_warm"], "explainZh": "windy /ˈwɪndi/ 的 i 是短音 /ɪ/，和 S1 学过的 window 开头一样；结尾的 y 读 /i/。", "tag": "listening" },
+
+    { "id": "s2-u7-l3-e16", "day": "C", "type": "dictation", "text": "Can you pick me up?", "hintZh": "五个词，请别人来接你。", "explainZh": "pick me up 连得很紧；代词 me 在 pick 和 up 中间，up 的 p 很轻，但要写出来。", "tag": "dictation" },
+    { "id": "s2-u7-l3-e17", "day": "C", "type": "dictation", "text": "Please turn off the light.", "hintZh": "五个词，请别人关灯。", "explainZh": "turn off 连读，听起来像 tur-noff；light 的 gh 不发音。", "tag": "dictation" },
+    { "id": "s2-u7-l3-e18", "day": "C", "type": "transform", "from": "Take off your shoes.", "instructionZh": "把 your shoes 换成代词：把它们脱了吧。", "answers": ["Take them off."], "hintZh": "shoes 是复数。", "explainZh": "shoes 是复数，代词用 them，放在 take 和 off 中间：Take them off. 不说 Take off them.", "tag": "phrasal-verb" },
+    { "id": "s2-u7-l3-e19", "day": "C", "type": "choice", "prompt": "读物里，Lee 昨晚怎么了？", "options": ["他觉得自己感冒了", "他吃得太多了", "他工作到很晚"], "answer": 0, "explainZh": "读物里 Lee 说：\"I think I caught a cold.\" 所以他给姐姐打了电话，早早睡了。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "A cold night",
+    "titleZh": "一个冷夜",
+    "sentences": [
+      { "en": "Last night was very cold and windy.", "zh": "昨晚又冷风又大。" },
+      { "en": "Lee got home at nine and turned on the light.", "zh": "Lee 九点到家，打开了灯。" },
+      { "en": "He took off his shoes and put on a warm sweater.", "zh": "他脱了鞋，穿上一件暖和的毛衣。" },
+      { "en": "Then he closed the window and sat on the sofa.", "zh": "然后他关上窗户，坐在沙发上。" },
+      { "en": "But he didn't feel well.", "zh": "可是他觉得不舒服。" },
+      { "en": "\"I think I caught a cold,\" he said.", "zh": "「我好像感冒了。」他说。" },
+      { "en": "He called his sister, and she brought him some medicine.", "zh": "他给姐姐打了电话，姐姐给他送来了一些药。" },
+      { "en": "\"Take this and go to bed early,\" she said.", "zh": "「把这个吃了，早点睡。」她说。" },
+      { "en": "At ten, Lee turned off the light and went to bed.", "zh": "十点，Lee 关了灯，上床睡觉了。" },
+      { "en": "This morning he feels much better.", "zh": "今天早上他感觉好多了。" },
+      { "en": "It's sunny today, so he is walking to work.", "zh": "今天是晴天，所以他走路去上班。" },
+      { "en": "But it's still cold, so he is wearing a coat and a scarf.", "zh": "不过天还是很冷，所以他穿着外套，戴着围巾。" },
+      { "en": "His mom taught him this when he was a kid: in winter, always put on a coat!", "zh": "他小时候，妈妈就这样教过他：冬天一定要穿上外套！" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 4–5 句话：昨天回到家以后，你脱了什么、穿了什么、打开或关掉了什么；今天天气怎么样，最后提醒朋友穿上或带上一样东西。代词放在中间：Put it on.",
+    "templates": ["Yesterday I got home at ___.", "First, I took off ___.", "Then I turned on ___.", "This morning I put on ___, because it was ___.", "It's ___ today. Put ___ on!"],
+    "checklistZh": [
+      "穿上用 put on，脱下用 take off；开电器用 turn on，关电器用 turn off",
+      "代词 it / them / me 放在中间：put it on, pick me up",
+      "昨天的事用过去式：put → put, take → took, turn → turned",
+      "开灯、开空调不用 open，用 turn on",
+      "句首大写，句末用英文句号"
+    ],
+    "anchors": {
+      "fail": { "en": "Yesterday I get home at eight. I took off my shoes and open the light. It was cold, so I put on it.", "noteZh": "get 要改成过去式 got；开灯用 turned on the light，不用 open；代词 it 要放在中间：I put it on." },
+      "pass": { "en": "Yesterday I got home at eight. I took off my shoes and turned on the light. It was cold, so I put on a sweater.", "noteZh": "达标：过去式都对；开灯用了 turn on；put on、take off 用得正确。" },
+      "good": { "en": "Yesterday I got home at eight. First, I took off my shoes and turned on the light. It was cold and windy, so I closed the window and put on a warm sweater. This morning it was still windy, so I put on my coat and my scarf. I don't want to catch a cold!", "noteZh": "优秀：动词短语用得多而且准确；First 和 so 让顺序和原因很清楚；最后一句用一般现在时说自己的想法，时态没有混。" }
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "s2-st14",
+  "stage": 2,
+  "unit": 6,
+  "order": 14,
+  "afterLessonId": "s2-u6-l1",
+  "titleEn": "A gift for Mom",
+  "titleZh": "给妈妈的礼物",
+  "episode": 14,
+  "sentences": [
+    { "en": "Mei's mom lives outside Chengdu, and her birthday was last Sunday.", "zh": "陈美的妈妈住在成都郊区，上周日是她的生日。", "say": null },
+    { "en": "On Saturday, Mei went to the mall with Sam.", "zh": "星期六，陈美和 Sam 一起去了商场。", "say": null },
+    { "en": "\"What do you want to buy for her?\" Sam asked.", "zh": "「你想给她买什么？」Sam 问。", "say": null },
+    { "en": "Then Mei saw a tablet.", "zh": "后来陈美看到了一台平板电脑。", "say": null },
+    { "en": "\"Mom only sees Lily in photos,\" Mei said.", "zh": "「我妈只能在照片里看到 Lily。」陈美说。", "say": null },
+    { "en": "\"With this, she can see Lily on a big screen.\"", "zh": "「有了这个，她就能在大屏幕上看到 Lily 了。」", "say": null },
+    { "en": "The tablet wasn't cheap, but Mei bought it. She paid with her phone.", "zh": "平板电脑不便宜，不过陈美还是买了。她是用手机付的钱。", "say": null },
+    { "en": "Sam found a nice cup for his mom in the US.", "zh": "Sam 给在美国的妈妈挑到了一个好看的杯子。", "say": null },
+    { "en": "He didn't bring his wallet, so Mei paid for him.", "zh": "可他没带钱包，所以陈美替他付了钱。", "say": null },
+    { "en": "On Sunday morning, Sam gave Mei some flowers. \"They're for your mom.\"", "zh": "星期天早上，Sam 给了陈美一束花。「这是给你妈妈的。」", "say": null },
+    { "en": "At Mom's house, Mei gave her the tablet and the flowers.", "zh": "到了妈妈家，陈美把平板电脑和花送给了她。", "say": null },
+    { "en": "Mom didn't know how to use it, so Mei showed her.", "zh": "妈妈不会用平板电脑，陈美就教她怎么用。", "say": null },
+    { "en": "That evening, they called Tao in Seattle.", "zh": "那天晚上，她们给在西雅图的 Tao 打了电话。", "say": null },
+    { "en": "Lily waved and said happy birthday to her grandma in Chinese.", "zh": "Lily 挥着手，用中文祝奶奶生日快乐。", "say": null },
+    { "en": "Mom smiled. \"This is the best gift!\" she told Mei.", "zh": "妈妈笑了。「这是我收到的最好的礼物。」她对陈美说。", "say": null }
+  ],
+  "glossary": [
+    { "en": "tablet", "zh": "平板电脑", "ipa": "/ˈtæblət/", "noteZh": "重音在前面：TAB-let。" },
+    { "en": "screen", "zh": "屏幕", "ipa": "/skriːn/", "noteZh": "手机、电脑、电视上显示画面的那一块。on a big screen 在大屏幕上。" },
+    { "en": "flower", "zh": "花", "ipa": "/ˈflaʊər/", "noteZh": "文中是复数 flowers。一束花可以说 some flowers。" }
+  ],
+  "questions": [
+    {
+      "id": "s2-st14-q1",
+      "prompt": "Who went to the mall with Mei?",
+      "options": ["Jun", "Sam", "her mom"],
+      "answer": 1,
+      "explainZh": "看这一句：\"On Saturday, Mei went to the mall with Sam.\"。妈妈住在成都郊区，礼物是第二天才送去的。"
+    },
+    {
+      "id": "s2-st14-q2",
+      "prompt": "Why did Mei buy the tablet?",
+      "options": ["Her mom's phone was broken.", "It was very cheap.", "Her mom can see Lily on it."],
+      "answer": 2,
+      "explainZh": "看这一句：\"With this, she can see Lily on a big screen.\"。文中还说平板电脑不便宜，也没有说妈妈的手机坏了。"
+    },
+    {
+      "id": "s2-st14-q3",
+      "prompt": "Why did Mei pay for Sam's cup?",
+      "options": ["He didn't bring his wallet.", "It was a gift for her.", "He lost his phone."],
+      "answer": 0,
+      "explainZh": "看这一句：\"He didn't bring his wallet, so Mei paid for him.\"。him 指 Sam：他没带钱包。"
+    },
+    {
+      "id": "s2-st14-q4",
+      "prompt": "Who gave Mei the flowers?",
+      "options": ["Lily", "Tao", "Sam"],
+      "answer": 2,
+      "explainZh": "看这一句：\"On Sunday morning, Sam gave Mei some flowers.\"。花是 Sam 送给陈美妈妈的。"
+    },
+    {
+      "id": "s2-st14-q5",
+      "prompt": "What did Lily do on the call?",
+      "options": ["She said happy birthday in Chinese.", "She showed her grandma a tablet.", "She talked to Sam."],
+      "answer": 0,
+      "explainZh": "看这一句：\"Lily waved and said happy birthday to her grandma in Chinese.\"。her grandma 就是陈美的妈妈。"
+    }
+  ]
+}

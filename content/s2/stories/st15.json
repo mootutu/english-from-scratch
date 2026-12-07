@@ -1,0 +1,71 @@
+{
+  "id": "s2-st15",
+  "stage": 2,
+  "unit": 6,
+  "order": 15,
+  "afterLessonId": "s2-u6-l3",
+  "titleEn": "Swimming lessons",
+  "titleZh": "游泳课",
+  "episode": 15,
+  "sentences": [
+    { "en": "It was a hot Saturday in June.", "zh": "那是六月一个很热的星期六。", "say": null },
+    { "en": "Sam came to Mei's door with a big bag.", "zh": "Sam 拎着一个大包来敲陈美的门。", "say": null },
+    { "en": "\"Let's go swimming! There's a swimming pool near the park.\"", "zh": "「我们去游泳吧！公园附近有个游泳池。」", "say": null },
+    { "en": "\"I love swimming. In the US, I swam every morning.\"", "zh": "「我特别爱游泳。在美国的时候，我每天早上都去游。」", "say": null },
+    { "en": "\"Sorry, Sam. I can't swim,\" Mei said.", "zh": "「不好意思，Sam。我不会游泳。」陈美说。", "say": null },
+    { "en": "\"I was always afraid of water.\"", "zh": "「我一直都怕水。」", "say": null },
+    { "en": "At the pool, Mei watched from a chair.", "zh": "到了游泳池，陈美只坐在椅子上看。", "say": null },
+    { "en": "Sam swam very quickly, like a fish.", "zh": "Sam 游得很快，像一条鱼。", "say": null },
+    { "en": "Then Mei saw a little girl in the water. She was about five, like Lily.", "zh": "后来陈美看见水里有个小女孩，大概五岁，跟 Lily 一样大。", "say": null },
+    { "en": "Mei thought about Seattle.", "zh": "陈美想到了西雅图。", "say": null },
+    { "en": "\"Lily loves swimming. This summer, I want to swim with her.\"", "zh": "「Lily 很爱游泳。今年夏天，我想和她一起游。」", "say": null },
+    { "en": "Near the pool, there was a sign: \"Swimming lessons for adults, Saturday mornings.\"", "zh": "泳池旁边有一块牌子：「成人游泳课，每周六上午。」", "say": null },
+    { "en": "Ten lessons cost eight hundred yuan.", "zh": "十节课要八百元。", "say": null },
+    { "en": "\"You can do it,\" Sam said.", "zh": "「你能学会的。」Sam 说。", "say": null },
+    { "en": "Mei paid for the lessons that afternoon.", "zh": "那天下午，陈美就交了学费。", "say": null },
+    { "en": "That evening, she bought a swimsuit online.", "zh": "当天晚上，她在网上买了一件泳衣。", "say": null },
+    { "en": "When it arrived, Tofu slept on it.", "zh": "泳衣到了以后，Tofu 就在上面睡起了觉。", "say": null }
+  ],
+  "glossary": [
+    { "en": "afraid", "zh": "害怕的", "ipa": "/əˈfreɪd/", "noteZh": "be afraid of … 害怕……：I'm afraid of dogs. 我怕狗。" },
+    { "en": "yuan", "zh": "元（人民币单位）", "ipa": "/juˈɑːn/", "noteZh": "复数也是 yuan：eight hundred yuan 八百元。" },
+    { "en": "swimsuit", "zh": "泳衣", "ipa": "/ˈswɪmsuːt/", "noteZh": "swim（游泳）+ suit（一套衣服）。" }
+  ],
+  "questions": [
+    {
+      "id": "s2-st15-q1",
+      "prompt": "What did Sam do every morning in the US?",
+      "options": ["He went swimming.", "He ran in the park.", "He did yoga."],
+      "answer": 0,
+      "explainZh": "看这一句：\"In the US, I swam every morning.\"。swam 是 swim 的过去式。"
+    },
+    {
+      "id": "s2-st15-q2",
+      "prompt": "Why didn't Mei swim at the pool?",
+      "options": ["She didn't bring a swimsuit.", "She can't swim.", "The pool was closed."],
+      "answer": 1,
+      "explainZh": "看这一句：\"I can't swim\"。陈美不会游泳，而且一直怕水，所以她只在旁边看。"
+    },
+    {
+      "id": "s2-st15-q3",
+      "prompt": "Why does Mei want to learn to swim?",
+      "options": ["Sam wants to swim with her.", "She wants to swim with Lily this summer.", "Jun loves swimming."],
+      "answer": 1,
+      "explainZh": "看这一句：\"This summer, I want to swim with her.\"。her 指 Lily，陈美想今年夏天去西雅图看她。"
+    },
+    {
+      "id": "s2-st15-q4",
+      "prompt": "How much did the lessons cost?",
+      "options": ["eighty yuan", "five hundred yuan", "eight hundred yuan"],
+      "answer": 2,
+      "explainZh": "看这一句：\"Ten lessons cost eight hundred yuan.\"。这里的 cost 是过去式，和原形一样。"
+    },
+    {
+      "id": "s2-st15-q5",
+      "prompt": "What did Tofu do with the swimsuit?",
+      "options": ["He slept on it.", "He took it to Sam.", "He played with it in the water."],
+      "answer": 0,
+      "explainZh": "看这一句：\"When it arrived, Tofu slept on it.\"。it 指陈美在网上买的泳衣。"
+    }
+  ]
+}

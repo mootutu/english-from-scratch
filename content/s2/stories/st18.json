@@ -1,0 +1,70 @@
+{
+  "id": "s2-st18",
+  "stage": 2,
+  "unit": 7,
+  "order": 18,
+  "afterLessonId": "s2-u7-l2",
+  "titleEn": "Flying to Seattle",
+  "titleZh": "飞往西雅图",
+  "episode": 18,
+  "sentences": [
+    { "en": "In August, Mei flew to Seattle. It was her first trip to the US.", "zh": "八月，陈美飞去了西雅图。这是她第一次去美国。", "say": null },
+    { "en": "Tofu stayed with Sam. \"Have a good trip!\" Sam said.", "zh": "Tofu 留在 Sam 那儿。「一路顺风！」Sam 说。", "say": null },
+    { "en": "At the airport, Mei couldn't find her gate.", "zh": "在机场，陈美找不到她的登机口。", "say": null },
+    { "en": "\"Excuse me. Could you tell me the way to Gate 12?\" she asked a woman.", "zh": "「打扰一下，请问 12 号登机口怎么走？」她问一位女士。", "say": "\"Excuse me. Could you tell me the way to Gate twelve?\" she asked a woman." },
+    { "en": "\"Go along here and turn right. It's next to a coffee shop.\"", "zh": "「沿着这边走，然后右转。就在一家咖啡店旁边。」", "say": null },
+    { "en": "On the plane, Mei sat next to an American tourist.", "zh": "在飞机上，陈美旁边坐着一位美国游客。", "say": null },
+    { "en": "At dinner time, a flight attendant asked, \"Chicken or beef?\"", "zh": "到了吃晚饭的时候，空乘问：「鸡肉还是牛肉？」", "say": null },
+    { "en": "\"I'd like the chicken, please. Could I have some water, too?\"", "zh": "「我要鸡肉，谢谢。能再给我一点水吗？」", "say": null },
+    { "en": "The tourist smiled. \"Your English is very good.\"", "zh": "那位游客笑了：「你的英语真好。」", "say": null },
+    { "en": "\"Thanks. I'm visiting my brother's family. My niece is five.\"", "zh": "「谢谢。我这次是去看我弟弟一家。我侄女五岁了。」", "say": null },
+    { "en": "Mei didn't sleep much. She watched two movies and wrote new words in her notebook.", "zh": "陈美没怎么睡。她看了两部电影，还把新学的单词写在笔记本上。", "say": null },
+    { "en": "After eleven hours, the plane landed in Seattle.", "zh": "飞了十一个小时，飞机在西雅图降落了。", "say": null },
+    { "en": "Tao, Jenny and Lily were at the airport.", "zh": "Tao、Jenny 和 Lily 都在机场等她。", "say": null },
+    { "en": "Lily had a big sign: \"Welcome, Auntie Mei!\"", "zh": "Lily 举着一块大牌子：「欢迎姑姑！」", "say": null }
+  ],
+  "glossary": [
+    { "en": "gate", "zh": "登机口", "ipa": "/ɡeɪt/", "noteZh": "机场里每个登机口都有号码，比如 Gate 12（12 号登机口）。gate 也指「大门」。" },
+    { "en": "flight attendant", "zh": "空乘；空中乘务员", "ipa": "/ˈflaɪt əˌtendənt/", "noteZh": "flight（航班）+ attendant（服务人员）。" },
+    { "en": "niece", "zh": "侄女；外甥女", "ipa": "/niːs/", "noteZh": "英语不分侄女和外甥女，兄弟姐妹的女儿都叫 niece。" },
+    { "en": "land", "zh": "（飞机）降落", "ipa": "/lænd/", "noteZh": "文中是过去式 landed。「起飞」是 take off。" },
+    { "en": "couldn't", "zh": "（过去）不能；没能；不会", "ipa": "/ˈkʊdənt/", "noteZh": "can't 的过去式：I couldn't find it. 我当时找不到。肯定句是 could：She could swim. 她（那时）会游泳。和 Could you…? 的客气用法不一样。" }
+  ],
+  "questions": [
+    {
+      "id": "s2-st18-q1",
+      "prompt": "Who did Tofu stay with?",
+      "options": ["Jun", "Sam", "Mei's mom"],
+      "answer": 1,
+      "explainZh": "看这一句：\"Tofu stayed with Sam.\"。陈美去西雅图的这些天，Tofu 住在 Sam 那儿。"
+    },
+    {
+      "id": "s2-st18-q2",
+      "prompt": "Where was Mei's gate?",
+      "options": ["next to a coffee shop", "across from the hotel", "at the end of the airport"],
+      "answer": 0,
+      "explainZh": "看这一句：\"Go along here and turn right. It's next to a coffee shop.\"。这是那位女士给她指的路。"
+    },
+    {
+      "id": "s2-st18-q3",
+      "prompt": "What did Mei have for dinner on the plane?",
+      "options": ["beef", "noodles", "chicken"],
+      "answer": 2,
+      "explainZh": "看这一句：\"I'd like the chicken, please.\"。空乘问 Chicken or beef?，她选了鸡肉。"
+    },
+    {
+      "id": "s2-st18-q4",
+      "prompt": "What did Mei do on the plane?",
+      "options": ["She slept all the time.", "She watched movies and wrote new words.", "She talked to Tao on the phone."],
+      "answer": 1,
+      "explainZh": "看这一句：\"She watched two movies and wrote new words in her notebook.\"。前一句也说了她 didn't sleep much（没怎么睡）。"
+    },
+    {
+      "id": "s2-st18-q5",
+      "prompt": "What did Lily have at the airport?",
+      "options": ["a big sign", "a cake", "a kite"],
+      "answer": 0,
+      "explainZh": "看这一句：\"Lily had a big sign\"。牌子上写着 Welcome, Auntie Mei!（欢迎姑姑！）。"
+    }
+  ]
+}

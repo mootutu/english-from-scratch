@@ -1,11 +1,18 @@
 import { itemById } from '../../content'
+import { irrPastSound } from '../../lib/srs'
 import AudioButton from '../AudioButton'
 import IpaText from '../IpaText'
 
 const POS_ZH = { n: '名词', v: '动词', adj: '形容词', adv: '副词', pron: '代词', prep: '介词', conj: '连词', num: '数词', det: '限定词', int: '感叹词', aux: '助动词' }
 
-/** An irregular verb (iv_, S2): base → past, both with sound, plus its example sentence. */
+/**
+ * An irregular verb (iv_, S2 U4–U7): base → past, both with sound, plus its example sentence.
+ * The past button plays the past form's own sound (srs.irrPastSound: read → /red/ never plays the
+ * base recording); the example is read with example.say when TTS would misread it.
+ */
 function IrregularCard({ item }) {
+  const past = irrPastSound(item)
+  const exampleSay = item.example?.say || item.example?.en
   return (
     <li className="card lesson-item lesson-item--irr">
       <div className="lesson-item__head">
@@ -34,13 +41,8 @@ function IrregularCard({ item }) {
       )}
       <div className="lesson-item__audio lesson-item__audio--pair">
         <AudioButton audio={item.audio} text={item.say || item.base} slow label="原形" ariaLabel={`播放原形 ${item.base}`} />
-        <AudioButton
-          audio={item.audioPast}
-          text={item.sayPast || item.past}
-          slow
-          label="过去式"
-          ariaLabel={`播放过去式 ${item.past}`}
-        />
+        <AudioButton audio={past.audio} text={past.say} slow label="过去式" ariaLabel={`播放过去式 ${item.past}`} />
+        {exampleSay && <AudioButton text={exampleSay} label="例句" ariaLabel={`播放例句 ${item.example.en}`} />}
       </div>
     </li>
   )

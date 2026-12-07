@@ -1,0 +1,36 @@
+{
+  "id": "g_weather_it",
+  "stage": 2,
+  "titleZh": "说天气：It's sunny. It's raining.",
+  "titleEn": "Talking about the weather with it",
+  "explainZh": [
+    "说天气，英语要用 it 作主语。这个 it 不指任何东西，只是占住主语的位置：It's sunny.（晴天。）It's cold.（很冷。）中文「下雨了」「好冷」可以没有主语，英语不行。",
+    "天气形容词放在 be 后面：It's sunny / cloudy / warm / cold / hot. 不少天气形容词是名词加 -y 变来的：sun → sunny（n 要双写）、cloud → cloudy、rain → rainy、snow → snowy。说过去就把 is 换成 was：It was cloudy yesterday.（见「was / were：be 动词的过去式」）",
+    "rain（下雨）和 snow（下雪）是普通动词，三种时间都能说：It rains a lot in summer.（规律，加 -s）It's raining now.（此刻，见「一般现在时和现在进行时：平时 vs 此刻」）It rained yesterday.（过去，加 -ed）。问规律用 Does：Does it snow in Chengdu? 不说 Is it snow? 也不说 It's rain.",
+    "问天气用 What's the weather like?，这里的 like 是「像」，不是「喜欢」。问昨天就把 is 换成 was：What was the weather like yesterday? — It was sunny. 地点放在句末：It's raining in Chengdu.（不说 Chengdu is raining.）",
+    "四个季节 spring、summer、fall（英式说 autumn）、winter 不用大写，前面用 in：in spring, in summer, in the fall（美式也常说 in fall）, in winter。S1 学过月份前面用 in（见「时间介词：at / on / in」），季节也一样。"
+  ],
+  "table": {
+    "head": ["", "规律（一般现在时）", "此刻（进行时）", "过去（过去时）"],
+    "rows": [
+      ["下雨 rain", "It rains a lot.", "It's raining.", "It rained."],
+      ["下雪 snow", "It snows in winter.", "It's snowing.", "It snowed."],
+      ["形容词", "It's often sunny.", "It's cloudy now.", "It was cold."],
+      ["问句", "Does it rain a lot?", "Is it raining?", "Was it sunny?"]
+    ]
+  },
+  "examples": [
+    { "en": "What's the weather like today? — It's sunny and warm.", "zh": "今天天气怎么样？——晴天，挺暖和的。" },
+    { "en": "It's raining. Take your umbrella.", "zh": "下雨了，带上伞。" },
+    { "en": "It was cold and cloudy yesterday.", "zh": "昨天又冷又阴。" },
+    { "en": "It rains a lot in Chengdu in summer.", "zh": "成都夏天经常下雨。" },
+    { "en": "Does it snow in your hometown? — Yes, it does.", "zh": "你老家下雪吗？——下。" },
+    { "en": "Ben grew up in Canada. It snows a lot there.", "zh": "Ben 在加拿大长大，那里雪下得很多。" }
+  ],
+  "pitfallZh": "中文说「今天下雨」「成都在下雨」，是拿「今天」「成都」开头的，直接翻过来就成了 Today is raining. 或 Chengdu is raining.，这两句都不对。下雨、下雪的主语只能是 it，时间和地点放在后面：It's raining today. It's raining in Chengdu. 另外 rain 是动词，It's rain. 不对，要说 It's raining.（此刻）或 It rains.（规律）。",
+  "quick": [
+    { "type": "choice", "prompt": "___ raining. Take your umbrella.", "options": ["It's", "Today is", "Is"], "answer": 0, "explainZh": "下雨要用 it 作主语：It's raining. today 不能当「下雨」的主语。" },
+    { "type": "choice", "prompt": "It ___ a lot here in summer.", "options": ["rains", "is rain", "rain"], "answer": 0, "explainZh": "in summer 说规律，用一般现在时；it 后面的动词加 -s：rains。" },
+    { "type": "choice", "prompt": "What was the weather like yesterday? — ___", "options": ["It was sunny.", "It's sunny.", "I liked it."], "answer": 0, "explainZh": "问的是昨天，用 It was … 回答。这里的 like 是「像」，不是问你喜不喜欢。" }
+  ]
+}

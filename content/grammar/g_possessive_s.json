@@ -1,0 +1,36 @@
+{
+  "id": "g_possessive_s",
+  "stage": 2,
+  "titleZh": "所有格 's 和 Whose…?：这是谁的",
+  "titleEn": "Possessive 's and whose",
+  "explainZh": [
+    "S1 学过 my / your / his / her 表示「我的、你的、他的、她的」。说「某个人的」时，在人名或名词后面加 's，再放东西：Ben's coat（Ben 的外套）、my sister's skirt（我姐姐的裙子）。's 相当于中文的「的」。",
+    "名词复数已经以 s 结尾时，只加一撇：my parents' house（我父母的家）。读音不变，还是 parents。不以 s 结尾的复数照样加 's：the children's books。",
+    "问「谁的」用 whose，后面紧跟东西：Whose bag is this? Whose jeans are these? 回答时东西已经说过了，可以只说 It's Mia's. / They're Ben's.，后面不再重复 bag、jeans。",
+    "Is this yours? 里的 yours 是「你的（东西）」，后面不再跟名词。回答 Yes, it is. 或 No, it isn't. It's Ben's.",
+    "注意 's 有三个意思：Ben's coat（Ben 的外套）、Ben's tired.（= Ben is tired）、It's Mia's.（It is + Mia 的）。看后面跟的是名词、形容词还是什么都没有，就能分清。"
+  ],
+  "table": {
+    "head": ["说法", "例子", "中文"],
+    "rows": [
+      ["人名 + 's", "Lee's phone", "Lee 的手机"],
+      ["名词 + 's", "my mom's birthday", "我妈妈的生日"],
+      ["以 s 结尾的复数 + '", "my parents' house", "我父母的家"],
+      ["Whose + 名词 …?", "Whose scarf is this?", "这是谁的围巾？"],
+      ["只说 's，不重复东西", "It's Anna's.", "是 Anna 的。"]
+    ]
+  },
+  "examples": [
+    { "en": "Whose jeans are these? — They're Ben's.", "zh": "这是谁的牛仔裤？——是 Ben 的。" },
+    { "en": "This is Mia's coat, and that's her scarf.", "zh": "这是 Mia 的外套，那是她的围巾。" },
+    { "en": "My sister's skirt was on sale.", "zh": "我姐姐的裙子是打折时买的。" },
+    { "en": "Is this yours? — No, it's my brother's.", "zh": "这是你的吗？——不是，是我哥哥的。" },
+    { "en": "The boss's sweater cost a hundred dollars.", "zh": "老板的那件毛衣花了一百美元。" }
+  ],
+  "pitfallZh": "中文「Ben 的外套」中间有个「的」，很多人照着写成 Ben coat（漏了 's），或者写成 the coat of Ben（说人的东西时不这样说）。英语直接说 Ben's coat。另一个常见错误是问「这是谁的」时写成 Who's bag is this?。who's 是 who is 的缩写，读音和 whose 一样，但「谁的」只能写 whose：Whose bag is this?",
+  "quick": [
+    { "type": "choice", "prompt": "___ bag is this? — It's Lee's.", "options": ["Whose", "Who", "Who's"], "answer": 0, "explainZh": "问「谁的包」用 Whose bag。Who's 是 Who is，不能放在这里。" },
+    { "type": "choice", "prompt": "「我妈妈的生日」用英语说：", "options": ["my mom's birthday", "my mom birthday", "my birthday's mom"], "answer": 0, "explainZh": "人 + 's + 东西：my mom's birthday。" },
+    { "type": "choice", "prompt": "Is this your scarf? — No, it's ___.", "options": ["Nina's", "Nina", "Ninas"], "answer": 0, "explainZh": "「是 Nina 的」用 Nina's，东西已经说过了，后面不用再说 scarf。" }
+  ]
+}

@@ -131,7 +131,7 @@
       },
       {
         "labelZh": "事件",
-        "hintZh": "先说平时（一般现在时 + 频率副词），再说今天或这周有什么不一样，此刻大家在做什么（am / is / are + -ing）。空格里写完整的 -ing 形式：working, making, sitting。",
+        "hintZh": "先说平时（一般现在时 + 频率副词），再说今天或这周有什么不一样，此刻大家在做什么（am / is / are + -ing）。usually、hardly ever 后面写动词原形；I'm、is 后面的空格写完整的 -ing 形式：working, making, sitting。",
         "starters": ["On weekdays, I usually ___.", "I hardly ever ___.", "But this week, I'm ___.", "At the moment, my ___ is ___."]
       },
       {
@@ -160,7 +160,7 @@
         "noteZh": "达标：时间、事件、感受都有；平时用 usually + 动词原形，这周和此刻用进行时，this week 前面没有介词。感受只有一句，可以再多写一点。"
       },
       "good": {
-        "en": "It's four o'clock on Sunday afternoon. On weekdays, I usually get up at six and take the bus to work. I hardly ever see my family before dinner. But this week, I'm working from home. At the moment, my husband is cooking noodles, and my daughter and I are playing cards. I'm a little tired, but I'm happy today.",
+        "en": "It's four o'clock on Sunday afternoon. On weekdays, I usually get up at six and take the bus to work. I hardly ever have dinner with my family. But this week, I'm working from home. At the moment, my husband is cooking noodles, and my daughter and I are playing cards. I'm a little tired, but I'm happy today.",
         "noteZh": "优秀：按「时间 → 事件 → 感受」写；usually、hardly ever 放在动词前面；用 But this week 从平时转到这周，此刻的两个动作用 and 连起来；最后用 but 写出两种感受。"
       }
     },
@@ -170,6 +170,291 @@
       "am / is / are 有没有漏掉或多加",
       "-ing 的拼写",
       "today、this week 前面有没有多加介词"
+    ]
+  },
+  {
+    "id": "wt_s2_a_meal",
+    "stage": 2,
+    "afterLessonId": "s2-u2-l4",
+    "kind": "diary",
+    "titleZh": "我常去的一家饭馆",
+    "titleEn": "A restaurant I like",
+    "promptZh": "写一篇 40–60 词的日记：先写现在的时间和你在哪家饭馆，再介绍这家饭馆、你常和谁来、今天在吃什么、有什么没有，最后写一句感受。第一次提到一样东西用 a / an，再提到它用 the；注意哪些名词可以加 -s，哪些不能。",
+    "steps": [
+      {
+        "labelZh": "时间",
+        "hintZh": "从现在的时间和地点开头：星期几、几点、在哪家饭馆。第一次提到这家饭馆用 a：a small restaurant。",
+        "starters": ["It's ___ o'clock on ___.", "I'm at a ___ restaurant near ___."]
+      },
+      {
+        "labelZh": "事件",
+        "hintZh": "再提到这家饭馆就用 the restaurant。平时的事用一般现在时，今天在吃的用 am / is / are + -ing。能数的东西复数加 -s（noodles, dumplings），不能数的不加（soup, rice, food）；否定句用 any。",
+        "starters": ["The restaurant is ___, and the food is ___.", "I often come here with ___.", "Today I'm having ___ and some ___.", "I'd like a bowl of ___, too.", "They don't have any ___ today."]
+      },
+      {
+        "labelZh": "感受",
+        "hintZh": "用一两句说说味道和你的感受，可以用学过的 delicious、spicy、sweet、happy。",
+        "starters": ["It tastes ___.", "It's my favorite restaurant, and I'm happy here."]
+      }
+    ],
+    "minWords": 40,
+    "maxWords": 60,
+    "checklistZh": [
+      "第一次提到用 a / an，再提到同一样东西用 the：I'm at a small restaurant. The restaurant isn't big.",
+      "能数的名词复数加 -s：noodles, dumplings, two tomatoes",
+      "不能数的名词不加 -s，也不加 a：some soup, a bowl of rice, the food is great（不写 foods）",
+      "肯定句用 some，否定句和疑问句用 any：They don't have any dumplings.",
+      "平时的事用一般现在时，今天在吃的用 am / is / are + -ing：I often come here. Today I'm having noodles.",
+      "按「时间 → 事件 → 感受」的顺序写，40–60 词"
+    ],
+    "anchors": {
+      "fail": {
+        "en": "It's seven o'clock on Friday. I'm at the small restaurant near my office. A restaurant isn't big, but the foods are great. Today I'm have beef noodle and some soups. They don't have some dumplings. I very happy.",
+        "noteZh": "第一次提到这家饭馆用 a small restaurant，再提到它才用 The restaurant；food 和 soup 不能数，写 the food is great、some soup；noodles 要用复数；I'm have 写成 I'm having；否定句用 any：They don't have any dumplings；I very happy 少了 am，写 I'm very happy；全文不到 40 词。"
+      },
+      "pass": {
+        "en": "It's seven o'clock on Friday. I'm at a small restaurant near my office. I often come here with my coworkers. The restaurant isn't big, but the food is great. Today I'm having beef noodles and some soup. They don't have any dumplings today. I'm very happy.",
+        "noteZh": "达标：时间、事件、感受都有；a small restaurant 和 The restaurant 用对了；food、soup 没有加 -s，noodles、dumplings 加了；否定句用 any。感受只有一句，可以再说说味道。"
+      },
+      "good": {
+        "en": "It's seven o'clock on Friday evening. I'm at a hot pot restaurant near my office. I come here with my coworkers once a week. The restaurant is small, but the vegetables are always fresh. Today we're having a lot of beef, some tofu and a bowl of rice. The beef is spicy, but it's delicious.",
+        "noteZh": "优秀：按「时间 → 事件 → 感受」写；a hot pot restaurant 第二次提到时变成 The restaurant；用 a lot of beef、some tofu、a bowl of rice 说清楚吃了多少；once a week 放在句末；最后用 but 把辣和好吃连起来。"
+      }
+    },
+    "feedbackFocusZh": [
+      "a / an 和 the 有没有用对（第二次提到用 the）",
+      "能数和不能数的名词：复数 -s、a / some",
+      "some 和 any",
+      "一般现在时和现在进行时有没有用对",
+      "am / is / are 有没有漏掉或多加"
+    ]
+  },
+  {
+    "id": "wt_s2_my_neighborhood",
+    "stage": 2,
+    "afterLessonId": "s2-u3-l4",
+    "kind": "diary",
+    "titleZh": "我家附近和我怎么上班",
+    "titleEn": "My neighborhood",
+    "promptZh": "写一篇 40–60 词的日记：先写现在的时间和你在哪里，再介绍你家附近有什么、你平时怎么去上班，说一件这周末想做的事，最后写一句感受。注意 on Monday morning、across from、by subway 这些介词，want to 后面用动词原形。",
+    "steps": [
+      {
+        "labelZh": "时间",
+        "hintZh": "从现在的时间开头。几点用 at，星期几和某一天的早上用 on：on Monday morning；this、next、every 前面不加介词。",
+        "starters": ["It's ___ o'clock on ___ morning.", "I'm on the ___ now."]
+      },
+      {
+        "labelZh": "事件",
+        "hintZh": "先说你家附近有什么、在哪儿（on the corner, across from, next to, between … and …），再说你怎么上班（by subway, by bus, on foot），最后说这周末想做什么（want to + 动词原形）。",
+        "starters": ["I live in a ___ neighborhood near ___.", "There's a ___ on the corner, and a ___ across from it.", "I usually go to work by ___.", "I get on at ___ and get off at ___.", "It takes about ___ minutes.", "This Saturday, I want to ___."]
+      },
+      {
+        "labelZh": "感受",
+        "hintZh": "用一两句说说你喜不喜欢你家附近，可以用学过的 quiet、noisy、busy、great。",
+        "starters": ["I like my neighborhood. It's quiet and ___.", "I can't wait."]
+      }
+    ],
+    "minWords": 40,
+    "maxWords": 60,
+    "checklistZh": [
+      "某一天的早上用 on：on Monday morning；几点用 at：at eight",
+      "this、next、every 前面不加介词：This Saturday, I want to …",
+      "方位短语写完整：across from it、next to the bank、between A and B、on the corner",
+      "交通方式 by 后面直接跟交通工具，不加 the：by subway, by bus；走路说 on foot",
+      "want to 后面跟动词原形：I want to see the pandas.",
+      "按「时间 → 事件 → 感受」的顺序写，40–60 词"
+    ],
+    "anchors": {
+      "fail": {
+        "en": "It's eight o'clock in Monday morning. I live in a quiet neighborhood near downtown. There's a convenience store in the corner, and a bank across it. I usually go to work by the subway. On this Saturday, I want see the pandas.",
+        "noteZh": "某一天的早上用 on：on Monday morning；街角是 on the corner；across 后面要有 from：across from it；by 后面不加 the：by subway；this Saturday 前面不加 On；want 后面要加 to：I want to see the pandas；最后少了感受。"
+      },
+      "pass": {
+        "en": "It's eight o'clock on Monday morning. I live in a quiet neighborhood near downtown. There's a convenience store on the corner, and a bank across from it. I usually go to work by subway. It takes about thirty minutes. This Saturday, I want to see the pandas. I like my neighborhood.",
+        "noteZh": "达标：时间、事件、感受都有；on Monday morning、on the corner、across from it、by subway 都对；This Saturday 前面没有介词，want to 后面是动词原形。感受只有一句，可以说说为什么喜欢。"
+      },
+      "good": {
+        "en": "It's eight o'clock on Monday morning, and I'm on the subway now. I live in a quiet neighborhood near downtown. The bus stop is between a bank and a post office. I usually go to work by subway, and it takes about forty minutes. This Saturday, I want to take my son to the zoo. I can't wait.",
+        "noteZh": "优秀：开头用 and I'm on the subway now 写出此刻在哪里；between a bank and a post office 说清楚位置；用 and 把交通和时间连成一句；want to take my son to the zoo 是一个具体的计划；最后的 I can't wait 很自然。"
+      }
+    },
+    "feedbackFocusZh": [
+      "时间介词：at / on / in，this、next、every 前面不加介词",
+      "方位介词：on the corner、across from、next to、between … and …",
+      "交通方式：by subway、on foot，by 后面不加 the",
+      "want to / would like to 后面的动词原形",
+      "一般现在时和现在进行时有没有用对"
+    ]
+  },
+  {
+    "id": "wt_s2_yesterday",
+    "stage": 2,
+    "afterLessonId": "s2-u4-l4",
+    "kind": "diary",
+    "titleZh": "昨天",
+    "titleEn": "Yesterday",
+    "promptZh": "写一篇 40–60 词的日记，讲讲你的昨天：先说昨天是星期几、几点起床，再按早上、下午、晚上说你做了什么，最后写一句感受。全部用过去时：was / were，规则动词加 -ed，不规则动词用 went、had、got、came、saw、made、ate、took。时间放在句首或句末。",
+    "steps": [
+      {
+        "labelZh": "时间",
+        "hintZh": "先说昨天是星期几、几点起床。时间放在句首或句末，不放在主语和动词中间。",
+        "starters": ["Yesterday was ___.", "I got up at ___."]
+      },
+      {
+        "labelZh": "事件",
+        "hintZh": "按早上、下午、晚上说你做了什么。动词都用过去式：规则动词加 -ed（cleaned, visited, stopped），不规则动词用学过的过去式（went, had, took, made）。I 后面的空格写你做的事，其他空格填吃的东西、去的地方、一起去的人和交通工具。",
+        "starters": ["In the morning, I ___.", "I had ___ for lunch.", "After lunch, I went to ___ with ___.", "We took ___.", "In the evening, I ___ at home."]
+      },
+      {
+        "labelZh": "感受",
+        "hintZh": "用一两句说说这一天怎么样，感受也用过去时：It was …, I was …。",
+        "starters": ["It was a long day, but I had a great time.", "I was tired, but I was happy."]
+      }
+    ],
+    "minWords": 40,
+    "maxWords": 60,
+    "checklistZh": [
+      "昨天的事都用过去时：Yesterday was Saturday. It was a long day.",
+      "规则动词加 -ed，拼写对：cleaned, visited, stopped, studied",
+      "不规则动词用过去式：went, had, got, came, saw, made, ate, took（不写 goed、maked）",
+      "过去式前面不加 was / were：写 I took the bus，不写 I was took the bus",
+      "时间放在句首或句末：I got up at nine yesterday. / Yesterday I got up at nine.（不写 I yesterday got up …）",
+      "按「时间 → 事件 → 感受」的顺序写，40–60 词"
+    ],
+    "anchors": {
+      "fail": {
+        "en": "Yesterday is Saturday. I yesterday got up at nine. In the morning, I clean my apartment. After lunch, I goed to the supermarket with my sister. We were took the bus. In the evening, I maked dumplings at home. It was a long day.",
+        "noteZh": "昨天的事用过去时：Yesterday was Saturday；时间不放在主语和动词中间，写 Yesterday I got up at nine.；clean 写成 cleaned；go 的过去式是 went，make 的过去式是 made；We were took 多了 were，写 We took the bus；感受只有一句，可以再多写一点。"
+      },
+      "pass": {
+        "en": "Yesterday was Saturday. I got up at nine. In the morning, I cleaned my apartment. After lunch, I went to the supermarket with my sister. We took the bus. In the evening, I made dumplings at home. It was a long day, but I had a great time.",
+        "noteZh": "达标：时间、事件、感受都有；was、cleaned、went、took、made、had 都是过去式，没有多加 was；时间放在句首。每句都是「我做了什么」，可以再加一两个细节。"
+      },
+      "good": {
+        "en": "Yesterday was Saturday, and I got up at nine. After breakfast, my sister and I took the subway downtown. We visited a famous temple, but it was very crowded. In the evening, I made dumplings, and two friends came to my apartment. We ate a lot and played cards until midnight. I was tired, but I was happy.",
+        "noteZh": "优秀：按「时间 → 事件 → 感受」写；规则和不规则的过去式都用对了（visited, played, took, made, came, ate）；用 but 写出人多的小麻烦，until midnight 放在句末；最后用 but 写出两种感受。"
+      }
+    },
+    "feedbackFocusZh": [
+      "过去时有没有用对：was / were、规则动词 -ed",
+      "不规则动词的过去式（went, had, got, made, took …）",
+      "过去式前面有没有多加 was / were",
+      "时间词的位置：放在句首或句末",
+      "-ed 的拼写"
+    ]
+  },
+  {
+    "id": "wt_s2_last_weekend",
+    "stage": 2,
+    "afterLessonId": "s2-u5-l4",
+    "kind": "diary",
+    "titleZh": "上周末",
+    "titleEn": "Last weekend",
+    "promptZh": "写一篇 40–60 词的日记，讲讲你的上周末：先说周末过得怎么样，再说星期六、星期天做了什么、没做什么，用 because 或 so 说一次原因或结果，最后写一句感受。全部用过去时，didn't 后面用动词原形。S2 关卡的写作题也是写上周末，要求一样。",
+    "steps": [
+      {
+        "labelZh": "时间",
+        "hintZh": "先用一句话说上周末怎么样。",
+        "starters": ["Last weekend was ___.", "On Saturday morning, I ___."]
+      },
+      {
+        "labelZh": "事件",
+        "hintZh": "说星期六、星期天做了什么、没做什么。做了的事用过去式；didn't 和 wanted to 后面写动词原形，I was 后面写形容词。because 后面是原因，so 后面是结果，一句话里只用一个。",
+        "starters": ["On Saturday, I ___ because ___.", "I was ___, so I ___.", "On Sunday, I didn't ___.", "I wanted to ___, but ___."]
+      },
+      {
+        "labelZh": "感受",
+        "hintZh": "用一两句说说这个周末你感觉怎么样：I felt …, It was …。",
+        "starters": ["I felt ___ on Sunday night.", "It was a lazy weekend, but I had a good time."]
+      }
+    ],
+    "minWords": 40,
+    "maxWords": 60,
+    "checklistZh": [
+      "周末的事都用过去时：was, went, bought, slept, stayed",
+      "didn't 后面用动词原形：I didn't go out.（不写 I didn't went out.）",
+      "because 和 so 只用一个：I was tired, so I slept. / I slept because I was tired.",
+      "because 引出的原因不单独成句，要和前面的句子连在一起",
+      "至少用 4 个过去式（was / were、-ed 或不规则过去式），S2 关卡的写作题也这样检查",
+      "按「时间 → 事件 → 感受」的顺序写，40–60 词"
+    ],
+    "anchors": {
+      "fail": {
+        "en": "Last weekend is busy. On Saturday, I go shopping with my sister, and I buyed a jacket. Because I was tired, so I sleep for an hour. On Sunday, I didn't went out. I read a book at home. I feel happy.",
+        "noteZh": "上周末的事用过去时：Last weekend was busy；go 写成 went，buy 的过去式是 bought；because 和 so 只用一个：I was tired, so I slept for an hour.；didn't 后面用原形：I didn't go out；感受也用过去时：I felt happy。"
+      },
+      "pass": {
+        "en": "Last weekend was busy but fun. On Saturday morning, I went shopping with my sister, and I bought a jacket. In the afternoon, I was tired, so I slept for an hour. On Sunday, I didn't go out because I felt lazy. I read a book at home. I felt happy.",
+        "noteZh": "达标：时间、事件、感受都有；was、went、bought、slept、felt、read 都是过去式；didn't 后面是原形 go；so 和 because 各用了一次，没有放在同一句里。感受可以再多写一点。"
+      },
+      "good": {
+        "en": "Last weekend was short but fun. On Saturday, I went hiking with two friends. We took a train to the mountains. It was a long walk, so we were hungry and ate a lot of noodles. On Sunday, I didn't go out because I was tired. I slept in and read a book. I felt lazy but happy.",
+        "noteZh": "优秀：按「时间 → 事件 → 感受」写；过去式用得多又对（went, took, was, were, ate, slept, read, felt）；用 so 讲结果、用 because 讲原因，都只用一个；didn't go out 后面是原形；slept in 写出了周日的轻松，最后用 I felt … 说出感受。"
+      }
+    },
+    "feedbackFocusZh": [
+      "过去时有没有用对（was / were、-ed、不规则过去式）",
+      "didn't 后面有没有用动词原形",
+      "because 和 so 有没有连在一起用",
+      "because 引出的原因有没有单独成句",
+      "句首大写、I 大写和句末标点"
+    ]
+  },
+  {
+    "id": "wt_s2_a_trip",
+    "stage": 2,
+    "afterLessonId": "s2-u7-l2",
+    "kind": "diary",
+    "titleZh": "一次难忘的出行",
+    "titleEn": "A trip",
+    "promptZh": "写一篇 40–60 词的日记，讲一次难忘的出行：先说你平时假期怎么过、这次去了哪里，再用 First … Then … 讲你们做了什么、天气怎么样，最后说说当时的感受和你现在在做什么。平时的事用一般现在时，那次出行用过去时，此刻的事用 am / is / are + -ing。",
+    "steps": [
+      {
+        "labelZh": "时间",
+        "hintZh": "先说平时（一般现在时），再说这次什么时候、和谁去了哪里（过去时）。",
+        "starters": ["I usually ___ on vacation.", "But last ___, I went to ___ with ___."]
+      },
+      {
+        "labelZh": "事件",
+        "hintZh": "用 First … Then … 按顺序讲你们做了什么。we 后面的空格写过去式：flew, visited, ate；其他空格写地点或形容词。first time 后面接 in + 地点，不接过去式：It was my first time in Sanya.",
+        "starters": ["First, we ___.", "Then we ___.", "We stayed at ___.", "The weather was ___.", "It was my first time in ___."]
+      },
+      {
+        "labelZh": "感受",
+        "hintZh": "说说当时的感受（I was nervous, I felt excited），再说你现在在做什么（Now I'm …）。说人的感受用 excited、bored、tired。",
+        "starters": ["At first, I was ___, but then I felt ___.", "Now I'm ___."]
+      }
+    ],
+    "minWords": 40,
+    "maxWords": 60,
+    "checklistZh": [
+      "平时的习惯用一般现在时：I usually stay home on vacation.",
+      "那次出行用过去时：went, flew, stayed, was / were",
+      "此刻在做的事用 am / is / are + -ing：Now I'm looking at the photos.",
+      "感受用 feel / look / be + 形容词，说人的感受用 -ed：I felt excited.（不写 I felt exciting.）",
+      "用 First, … Then … 把几件事按顺序串起来，First 后面加逗号",
+      "按「时间 → 事件 → 感受」的顺序写，40–60 词"
+    ],
+    "anchors": {
+      "fail": {
+        "en": "I usually stayed home on vacation, but last summer I go to the beach with my family. First, we fly there. Then we stayed at a small hotel. The weather is warm and sunny. I felt exciting at the beach. Now I look at the photos.",
+        "noteZh": "平时的习惯用一般现在时：I usually stay home；那次出行用过去时：I went to the beach、we flew there、The weather was warm；说人的感受用 excited：I felt excited；此刻在做的事用进行时：Now I'm looking at the photos。"
+      },
+      "pass": {
+        "en": "I usually stay home on vacation, but last summer I went to the beach with my family. First, we flew there. Then we stayed at a small hotel. The weather was warm and sunny. I was nervous on the plane, but I felt excited at the beach. Now I'm looking at the photos.",
+        "noteZh": "达标：三种时态都用对了：平时 stay、那次 went / flew / stayed / was、此刻 I'm looking；用了 First … Then …；nervous、excited 说清楚了感受。事件可以再多一个细节。"
+      },
+      "good": {
+        "en": "I usually stay home on vacation, but last fall I took my parents to Xi'an by train. First, we visited a famous temple. Then we walked along the old streets and ate a lot of noodles. My father looked tired, but my mom was very excited. Now I'm looking at the photos. I want to go back next year.",
+        "noteZh": "优秀：平时、那次出行和此刻三种时态切换得很清楚；First … Then … 把事情串起来；用 looked tired 和 was very excited 写出两个人不同的感受；最后用 want to 说出下一次的打算。"
+      }
+    },
+    "feedbackFocusZh": [
+      "一般现在时、过去时和现在进行时有没有用对",
+      "不规则动词的过去式（went, flew, took, ate …）",
+      "感受形容词：feel / look + 形容词，excited 和 exciting",
+      "First … Then … 的用法和逗号",
+      "am / is / are 有没有漏掉或多加"
     ]
   }
 ]
