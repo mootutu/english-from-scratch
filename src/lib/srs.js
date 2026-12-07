@@ -1,7 +1,7 @@
 // Spaced repetition on top of ts-fsrs (docs/ROADMAP.md, 贯穿主线 → SRS).
 // Cards are keyed "itemId:face". One face per item per session.
 import { createEmptyCard, fsrs, generatorParameters, Rating, State } from 'ts-fsrs'
-import { FACES, itemById } from '../content'
+import { FACES, itemById, readerWordOfCourseItem } from '../content'
 import { isSilent } from './audio'
 import { getState, update, logActivity } from './storage'
 
@@ -39,12 +39,26 @@ export function cardKey(itemId, face) {
  */
 export function enroll({ itemId, kind, faces }, now = new Date()) {
   let added = 0
+  // The learner may already review this word as a reader glossary word (rw_busy, added in an S1
+  // reader) when a lesson teaches it (lx_busy). Same faces: the rw_ cards become this item's cards,
+  // keeping their schedule, so the word is not reviewed twice.
+  const twin = kind !== 'rw' && String(FACES[kind]) === String(FACES.rw) ? readerWordOfCourseItem[itemId] : null
   update((s) => {
     for (const face of faces) {
       const key = cardKey(itemId, face)
       if (s.srs[key]) continue
+      const old = twin ? s.srs[cardKey(twin, face)] : null
+      if (old) {
+        s.srs[key] = { ...old, kind }
+        delete s.srs[cardKey(twin, face)]
+        continue
+      }
       s.srs[key] = { kind, card: serialize(createEmptyCard(now)) }
       added += 1
+    }
+    if (twin && s.exposure?.[twin]) {
+      s.exposure[itemId] = (s.exposure[itemId] || 0) + s.exposure[twin]
+      delete s.exposure[twin]
     }
   })
   return added
@@ -61,6 +75,18 @@ function isLive(itemId, face) {
   return Boolean(item) && Boolean(FACES[kind]?.includes(face))
 }
 
+/**
+ * What plays for an irregular verb's past form (bought): its recording, else TTS of sayPast || past.
+ * A recording shared with the base form is only trusted when both forms sound the same
+ * (put → put); read → read (/riːd/ → /red/) would otherwise play the present-tense sound.
+ * @returns {{ audio: string | null, say: string }}
+ */
+export function irrPastSound(verb) {
+  const sharedButDifferent =
+    verb.audioPast && verb.audioPast === verb.audio && verb.ipaPast && verb.ipaBase && verb.ipaPast !== verb.ipaBase
+  return { audio: sharedButDifferent ? null : verb.audioPast || null, say: verb.sayPast || verb.past }
+}
+
 const LISTENING_FACES = new Set(['sound', 'listen', 'discriminate'])
 
 /**
@@ -74,6 +100,11 @@ export function isSilentFace(itemId, face, canSpeak) {
   if (kind === 'letter') return isSilent({ audio: item.audioSound, fallbackText: item.example?.en }, false)
   if (kind === 'pair') {
     return ['a', 'b'].some((side) => item[side] && isSilent({ audio: item[side].audio, fallbackText: item[side].en }, false))
+  }
+  // Irregular verb 'listen' plays the past form (bought), not the base.
+  if (kind === 'irr') {
+    const p = irrPastSound(item)
+    return isSilent({ audio: p.audio, fallbackText: p.say }, false)
   }
   return isSilent({ audio: item.audio, fallbackText: item.say || item.en }, false)
 }

@@ -1,8 +1,19 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { useParams } from 'react-router-dom'
 import { hasRecording } from '../../lib/audio'
 import { useCanSpeak } from '../../lib/capability'
+import { scrollBehavior } from '../../lib/motion'
 import { IconSpeaker } from '../Icons'
-import { dialogueVoices, playLine, speakerIndexMap } from './dialogueSpeech'
+import '../exercises/exercises.css'
+import { getState } from '../../lib/storage'
+import {
+  dialogueRates,
+  dialogueVoices,
+  initialDialogueRate,
+  playLine,
+  shadowPauseMs,
+  speakerIndexMap,
+} from './dialogueSpeech'
 import NextButton from './NextButton'
 import SilentNote from './SilentNote'
 import usePlaySequence from './usePlaySequence'
@@ -10,23 +21,68 @@ import usePlaySequence from './usePlaySequence'
 const PASSES = [
   { id: 1, zh: '只听', lead: '先不看文字，只听。听不懂没关系，注意有几个人、语气怎么样。' },
   { id: 2, zh: '中文提示', lead: '看着中文意思再听一遍，试着把听到的声音和意思对上。' },
-  { id: 3, zh: '原文', lead: '现在看英文原文。点任意一句可以单独听，听完试着跟读。' },
+  {
+    id: 3,
+    zh: '原文',
+    lead: '现在看英文原文。点任意一句可以单独听，听完试着跟读。想多开口，可以试试第 4 遍「影子跟读」。',
+  },
+  {
+    id: 4,
+    zh: '影子跟读',
+    lead: '可选。每句先听，停下来时你跟着说一遍，停顿是这句话长度的 1.5 倍。也可以选一个角色，轮到这个角色时由你来说。',
+  },
 ]
 
+const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now())
+const rateLabel = (r) => `${r === 1 ? '1.0' : r}×`
+
 /**
- * Scene dialogue in three passes (docs/ROADMAP.md: 先只听，再看中文提示，最后看原文).
- * Props: dialogue {titleZh, lines:[{speaker, name?, en, zh, say?, audio?}]}, onDone()
+ * Scene dialogue in three passes (docs/ROADMAP.md: 先只听，再看中文提示，最后看原文) plus an optional
+ * fourth pass, shadowing (影子跟读): each line plays, then a pause of its duration × 1.5 for the learner
+ * to repeat it; with role-play one speaker's lines are not played and the learner says them in the pause.
+ * Speed 0.7 / 0.85 / 1.0 applies to every pass. In S2 lessons the Chinese is collapsed by default
+ * (ROADMAP: S2–S3 中文提示默认收起，可以点开).
+ * Props:
+ *  - dialogue {titleZh, lines:[{speaker, name?, en, zh, say?, audio?}]}
+ *  - onDone()
+ *  - lessonId?: lesson id (default: the :id route param); ids starting with s2- are stage 2
+ *  - stage?: lesson stage (default: from the lesson id)
  */
-export default function DialoguePlayer({ dialogue, onDone }) {
+export default function DialoguePlayer({ dialogue, onDone, lessonId, stage }) {
+  const params = useParams()
+  const id = String(lessonId ?? params.id ?? '')
+  const lessonStage = stage ?? (id.startsWith('s2-') ? 2 : id.startsWith('s1-') ? 1 : null)
+  const zhCollapsed = lessonStage === 2
+
   const lines = useMemo(() => dialogue?.lines || [], [dialogue])
   const [pass, setPass] = useState(1)
   const [heard, setHeard] = useState(false)
   const [voices, setVoices] = useState([])
+  // The learner's 默认语速 (Settings) sets the starting speed when they changed it; else the stage's.
+  const [rates] = useState(() => dialogueRates(getState().settings.rate))
+  const [rate, setRate] = useState(() => initialDialogueRate(lessonStage ?? 1, getState().settings.rate))
+  const [showZh, setShowZh] = useState(!zhCollapsed)
+  const [revealed, setRevealed] = useState(() => new Set())
+  const [role, setRole] = useState(null)
+  const [shadowDone, setShadowDone] = useState(false)
   const canSpeak = useCanSpeak()
   const seq = usePlaySequence()
   const speakers = useMemo(() => speakerIndexMap(lines), [lines])
+  const speakerNames = useMemo(() => {
+    const names = {}
+    for (const l of lines) if (names[l.speaker] === undefined || (!names[l.speaker] && l.name)) names[l.speaker] = l.name || ''
+    return names
+  }, [lines])
   const anyRecording = lines.some((l) => hasRecording(l.audio))
   const silent = canSpeak === false && !anyRecording
+
+  // Read by the running sequence, so a new speed or role applies from the next line on.
+  const rateRef = useRef(rate)
+  const roleRef = useRef(role)
+  const durationsRef = useRef(new Map()) // `${i}@${rate}` → measured ms
+  const lineRefs = useRef([])
+  const rateLabelId = useId()
+  const roleLabelId = useId()
 
   useEffect(() => {
     let alive = true
@@ -36,7 +92,43 @@ export default function DialoguePlayer({ dialogue, onDone }) {
     }
   }, [canSpeak])
 
-  const playOne = (i) => playLine(lines[i], voices, speakers[lines[i].speaker] || 0)
+  // Keep the shadowing line in view on small screens.
+  const currentLine = seq.current
+  useEffect(() => {
+    if (pass !== 4 || currentLine == null) return
+    lineRefs.current[currentLine]?.scrollIntoView?.({ block: 'nearest', behavior: scrollBehavior() })
+  }, [pass, currentLine])
+
+  async function playOne(i) {
+    const r = rateRef.current
+    const t0 = now()
+    const used = await playLine(lines[i], voices, speakers[lines[i].speaker] || 0, r)
+    if (used !== 'none') durationsRef.current.set(`${i}@${r}`, now() - t0)
+    return used
+  }
+
+  async function shadowStep(i) {
+    const line = lines[i]
+    const r = rateRef.current
+    if (roleRef.current != null && line.speaker === roleRef.current) {
+      return { used: 'role', pauseMs: shadowPauseMs(line, durationsRef.current.get(`${i}@${r}`) ?? null, r) }
+    }
+    const t0 = now()
+    const used = await playLine(line, voices, speakers[line.speaker] || 0, r)
+    const ms = now() - t0
+    if (used !== 'none') durationsRef.current.set(`${i}@${r}`, ms)
+    return { used, pauseMs: shadowPauseMs(line, used === 'none' ? null : ms, r) }
+  }
+
+  function chooseRate(r) {
+    rateRef.current = r
+    setRate(r)
+  }
+
+  function chooseRole(r) {
+    roleRef.current = r
+    setRole(r)
+  }
 
   async function playAll() {
     if (seq.running) {
@@ -47,12 +139,28 @@ export default function DialoguePlayer({ dialogue, onDone }) {
     if (done) setHeard(true)
   }
 
+  async function startShadow() {
+    setShadowDone(false)
+    const done = await seq.runShadow(lines.length, shadowStep)
+    if (done) setShadowDone(true)
+  }
+
+  async function resumeShadow() {
+    const done = await seq.resume()
+    if (done) setShadowDone(true)
+  }
+
   function goPass(p, autoplay = false) {
     seq.stop()
     setPass(p)
+    setShadowDone(false)
     if (autoplay && !silent) {
       seq.run(lines.length, playOne).then((done) => done && setHeard(true))
     }
+  }
+
+  function reveal(i) {
+    setRevealed((s) => new Set(s).add(i))
   }
 
   if (!lines.length) {
@@ -68,7 +176,15 @@ export default function DialoguePlayer({ dialogue, onDone }) {
   // One button whose label and action follow the pass: the same DOM node keeps keyboard focus.
   const next =
     pass === 1
-      ? { label: silent ? '显示中文提示' : '第二遍：看中文提示再听', run: () => goPass(2, true) }
+      ? {
+          // Silent device: nothing to listen to, so this opens the Chinese (expanded even in S2,
+          // where it is collapsed by default) instead of promising a hint that stays hidden.
+          label: silent ? '显示中文提示' : '第二遍：看中文提示再听',
+          run: () => {
+            if (silent) setShowZh(true)
+            goPass(2, true)
+          },
+        }
       : pass === 2
         ? { label: '第三遍：看原文', run: () => goPass(3) }
         : {
@@ -79,11 +195,36 @@ export default function DialoguePlayer({ dialogue, onDone }) {
             },
           }
 
+  const nameOf = (speaker) => speakerNames[speaker] || speaker
+  const shadowing = pass === 4
+  const shadowActive = shadowing && (seq.phase != null || seq.paused != null)
+  const shadowStatus = !shadowing
+    ? ''
+    : seq.paused
+      ? `已暂停在第 ${seq.paused.index + 1} 句。`
+      : seq.phase === 'listen'
+        ? `第 ${seq.current + 1} 句：先听。`
+        : seq.phase === 'repeat'
+          ? `第 ${seq.current + 1} 句：现在跟着说一遍。`
+          : seq.phase === 'say'
+            ? `第 ${seq.current + 1} 句：轮到你说。`
+            : shadowDone
+              ? '跟读完了。可以换个语速或角色，再来一遍。'
+              : ''
+  const zhVisible = showZh || !zhCollapsed
+  const shadowMode = !shadowActive ? 'start' : seq.paused == null ? 'pause' : 'resume'
+  const shadowLabel = { start: shadowDone ? '再跟读一遍' : '开始跟读', pause: '暂停', resume: '继续' }[shadowMode]
+  function onShadowPrimary() {
+    if (shadowMode === 'start') startShadow()
+    else if (shadowMode === 'pause') seq.pause()
+    else resumeShadow()
+  }
+
   return (
     <div className="lesson-dialogue">
       {dialogue.titleZh && <p className="lesson-dialogue__scene">场景：{dialogue.titleZh}</p>}
 
-      <div className="lesson-passes" role="group" aria-label="听对话的三遍">
+      <div className="lesson-passes lesson-passes--four" role="group" aria-label="听对话的几种方式">
         {PASSES.map((p) => (
           <button
             key={p.id}
@@ -102,8 +243,79 @@ export default function DialoguePlayer({ dialogue, onDone }) {
         第 {pass} 遍 · {info.lead}
       </p>
 
+      {(!silent || (zhCollapsed && pass >= 2)) && (
+        <div className="dlg-options">
+          {!silent && (
+            <div className="dlg-option">
+              <span className="dlg-option__label" id={rateLabelId}>
+                语速
+              </span>
+              <div className="segmented dlg-segmented" role="group" aria-labelledby={rateLabelId}>
+                {rates.map((r) => (
+                  <button key={r} type="button" aria-pressed={rate === r} onClick={() => chooseRate(r)}>
+                    <span className="mono">{rateLabel(r)}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+          {zhCollapsed && pass >= 2 && (
+            <button
+              type="button"
+              className="btn btn--sm btn--ghost dlg-zh-toggle"
+              aria-pressed={showZh}
+              onClick={() => setShowZh((v) => !v)}
+            >
+              {showZh ? '收起中文' : '展开中文'}
+            </button>
+          )}
+        </div>
+      )}
+
       {silent ? (
-        <SilentNote what="对话" then="可以直接看中文提示和原文，对着文字自己读。" />
+        <SilentNote
+          what="对话"
+          then={shadowing ? '影子跟读需要声音，可以看着原文一句一句自己大声读。' : '可以直接看中文提示和原文，对着文字自己读。'}
+        />
+      ) : shadowing ? (
+        <div className="dlg-shadow">
+          {Object.keys(speakers).length > 1 && (
+            <div className="dlg-option">
+              <span className="dlg-option__label" id={roleLabelId}>
+                角色扮演
+              </span>
+              <div className="segmented dlg-segmented dlg-roles" role="group" aria-labelledby={roleLabelId}>
+                <button type="button" aria-pressed={role == null} onClick={() => chooseRole(null)}>
+                  不扮演
+                </button>
+                {Object.keys(speakers).map((s) => (
+                  <button key={s} type="button" aria-pressed={role === s} onClick={() => chooseRole(s)}>
+                    我说 <span lang="en">{nameOf(s)}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+          {/* One primary button whose label and action follow the state (开始 → 暂停 → 继续), and 停止
+              always mounted: the focused button never unmounts, so keyboard focus stays put. */}
+          <div className="btn-row lesson-dialogue__controls">
+            <button type="button" className="btn btn--primary" onClick={onShadowPrimary}>
+              {shadowMode === 'start' && <IconSpeaker width={18} height={18} />}
+              {shadowLabel}
+            </button>
+            <button
+              type="button"
+              className="btn"
+              aria-disabled={!shadowActive || undefined}
+              onClick={() => shadowActive && seq.stop()}
+            >
+              停止
+            </button>
+          </div>
+          <p className="dlg-shadow__status" role="status" aria-live="polite">
+            {shadowStatus}
+          </p>
+        </div>
       ) : (
         <div className="btn-row lesson-dialogue__controls">
           <button type="button" className="btn btn--primary" onClick={playAll}>
@@ -119,15 +331,23 @@ export default function DialoguePlayer({ dialogue, onDone }) {
       <ol className="lesson-lines" aria-label="对话">
         {lines.map((line, i) => {
           const side = (speakers[line.speaker] || 0) % 2 === 1 ? 'is-right' : ''
-          const current = seq.current === i
-          const who = line.name || line.speaker
+          const current = seq.current === i || (shadowing && seq.paused?.index === i)
+          const who = nameOf(line.speaker)
+          const mine = shadowing && role != null && line.speaker === role
+          const phaseClass = shadowing && current ? `is-${seq.paused ? seq.paused.phase : seq.phase}` : ''
           return (
             <li
               key={i}
-              className={`lesson-line ${side} ${current ? 'is-current' : ''}`}
+              ref={(el) => {
+                lineRefs.current[i] = el
+              }}
+              className={`lesson-line ${side} ${current ? 'is-current' : ''} ${mine ? 'dlg-line--mine' : ''} ${phaseClass}`}
               aria-current={current ? 'true' : undefined}
             >
-              <span className="lesson-line__who">{who}</span>
+              <span className="lesson-line__who">
+                {who}
+                {mine && <span className="dlg-line__you">（你）</span>}
+              </span>
               {pass === 1 && (
                 <span className="lesson-line__bubble lesson-line__bubble--blank">
                   <span className="sr-only">{`说的第 ${i + 1} 句${current ? '，正在说' : ''}`}</span>
@@ -136,11 +356,21 @@ export default function DialoguePlayer({ dialogue, onDone }) {
                   </span>
                 </span>
               )}
-              {pass === 2 && (
-                <span className="lesson-line__bubble">
-                  <span className="lesson-line__zh">{line.zh}</span>
-                </span>
-              )}
+              {pass === 2 &&
+                (zhVisible || revealed.has(i) ? (
+                  <span className="lesson-line__bubble">
+                    <span className="lesson-line__zh">{line.zh}</span>
+                  </span>
+                ) : (
+                  <button
+                    type="button"
+                    className="lesson-line__bubble lesson-line__bubble--btn dlg-reveal"
+                    onClick={() => reveal(i)}
+                  >
+                    <span className="sr-only">{`第 ${i + 1} 句，`}</span>
+                    <span className="dlg-reveal__label">点开看中文</span>
+                  </button>
+                ))}
               {pass === 3 && (
                 <button
                   type="button"
@@ -151,13 +381,46 @@ export default function DialoguePlayer({ dialogue, onDone }) {
                   <span className="lesson-line__en" lang="en">
                     {line.en}
                   </span>
-                  <span className="lesson-line__zh">{line.zh}</span>
+                  {zhVisible && <span className="lesson-line__zh">{line.zh}</span>}
                   {!silent && (
                     <span className="lesson-line__icon" aria-hidden="true">
                       <IconSpeaker width={16} height={16} />
                     </span>
                   )}
                 </button>
+              )}
+              {pass === 4 && (
+                <span className="lesson-line__bubble dlg-line__bubble">
+                  <span className="lesson-line__en" lang="en">
+                    {line.en}
+                  </span>
+                  {zhVisible && <span className="lesson-line__zh">{line.zh}</span>}
+                  {current && (seq.phase === 'repeat' || seq.phase === 'say' || seq.paused) && (
+                    <span className="dlg-line__cue">
+                      <span className="dlg-line__cue-text">
+                        {seq.paused
+                          ? '已暂停'
+                          : seq.phase === 'say'
+                            ? '轮到你说'
+                            : '跟着说'}
+                      </span>
+                      {!seq.paused && (
+                        <span className="dlg-timer" aria-hidden="true">
+                          <span
+                            key={seq.stepKey}
+                            className="dlg-timer__bar"
+                            style={{ animationDuration: `${seq.pauseMs}ms` }}
+                          />
+                        </span>
+                      )}
+                    </span>
+                  )}
+                  {current && seq.phase === 'listen' && !seq.paused && (
+                    <span className="dlg-line__cue">
+                      <span className="dlg-line__cue-text">先听</span>
+                    </span>
+                  )}
+                </span>
               )}
             </li>
           )
@@ -168,4 +431,3 @@ export default function DialoguePlayer({ dialogue, onDone }) {
     </div>
   )
 }
-

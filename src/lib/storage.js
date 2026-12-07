@@ -2,7 +2,7 @@
 // Usage in React: const [state, update] = useStore(); update(draft => { draft.x = 1 })
 import { useSyncExternalStore } from 'react'
 import idManifest from '../../content/id-manifest.json'
-import { FACES, allLessonsById, itemById, pairsById, s1ReadersById } from '../content'
+import { FACES, allLessonsById, allReadersById, itemById, pairsById } from '../content'
 
 export const STORAGE_KEY = 'efs:v1'
 /** Data that could not be read is copied here (with a timestamp) instead of being overwritten. */
@@ -18,6 +18,8 @@ export function defaultState() {
       dailyGoalMin: 45,
       lastBackupAt: null,
       persisted: null,
+      // 错题本: when lib/mistakes.pushDueMistakes last pushed recent mistakes back into review (ISO), at most every 3 days
+      mistakesPushedAt: null,
       // 我的名片 (#/me): { name, from, city, job, family, like } — all optional strings
       profile: {},
     },
@@ -33,10 +35,17 @@ export function defaultState() {
       // readers[readerId] = { doneAt, score }   S1 graded readers (see lib/readers.js)
       readers: {},
     },
+    // exposure[itemId] = number of times the learner met a learnt word in a finished reader/story
+    exposure: {},
+    // portfolio: [{ id, taskId, title, text, words, selfLevel, createdAt, updatedAt }] newest last (#/portfolio)
+    portfolio: [],
+    // drafts[taskId] = { text, updatedAt, entryId?, selfLevel? }  unsaved writing drafts (#/write);
+    //   entryId: the portfolio entry being edited (lib/portfolio.js)
+    drafts: {},
     // pairs[pairId] = { seen, wrong, last }
     pairs: {},
-    mistakes: [], // [{ itemId, tag, lessonId, ts }] newest last, capped at 500
-    // log['YYYY-MM-DD'] = { minutes, reviews, newItems, pairsRounds? }
+    mistakes: [], // [{ itemId, tag, lessonId, ts, clearedAt? }] newest last, capped at 500 (lib/mistakes.js)
+    // log['YYYY-MM-DD'] = { minutes, reviews, newItems, pairsRounds?, external?: { listen, read, speak } (minutes, also counted in minutes), externalLinks?: { linkId: minutes } }
     log: {},
   }
 }
@@ -100,7 +109,7 @@ function migrate(s) {
   const readers = {}
   for (const [id, rec] of Object.entries(s.progress.readers)) {
     const to = resolveId(id)
-    if (s1ReadersById[to] && isPlainObject(rec) && !readers[to]) readers[to] = rec
+    if (allReadersById[to] && isPlainObject(rec) && !readers[to]) readers[to] = rec
   }
   s.progress.readers = readers
 
@@ -130,6 +139,9 @@ function normalize(parsed) {
     srs: obj(parsed.srs, base.srs),
     progress: { ...base.progress, ...progress, lessons: obj(progress.lessons, {}), tests: obj(progress.tests, {}), readers: obj(progress.readers, {}) },
     pairs: obj(parsed.pairs, base.pairs),
+    exposure: obj(parsed.exposure, base.exposure),
+    portfolio: Array.isArray(parsed.portfolio) ? parsed.portfolio : [],
+    drafts: obj(parsed.drafts, base.drafts),
     mistakes: Array.isArray(parsed.mistakes) ? parsed.mistakes : [],
     log: obj(parsed.log, base.log),
   })

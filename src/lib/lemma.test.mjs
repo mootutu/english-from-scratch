@@ -1,0 +1,311 @@
+// Tests for src/lib/lemma.js and the exposure / unlock rules in src/lib/readers.js.
+// Run: node src/lib/lemma.test.mjs   (loads the modules through Vite's SSR loader, so the real
+// content index with import.meta.glob works; no port is opened).
+import assert from 'node:assert/strict'
+import { fileURLToPath } from 'node:url'
+import { createServer } from 'vite'
+
+const root = fileURLToPath(new URL('../..', import.meta.url))
+const server = await createServer({
+  root,
+  configFile: false,
+  logLevel: 'error',
+  server: { middlewareMode: true, hmr: false, ws: false },
+  appType: 'custom',
+  optimizeDeps: { noDiscovery: true, include: [] },
+})
+
+let failed = 0
+let passed = 0
+function test(name, fn) {
+  try {
+    fn()
+    passed += 1
+  } catch (e) {
+    failed += 1
+    console.error(`✗ ${name}\n  ${e.message.split('\n').join('\n  ')}`)
+  }
+}
+
+try {
+  // A tiny in-memory localStorage so lib/storage.js can load.
+  const mem = new Map()
+  globalThis.localStorage = {
+    getItem: (k) => (mem.has(k) ? mem.get(k) : null),
+    setItem: (k, v) => mem.set(k, String(v)),
+    removeItem: (k) => mem.delete(k),
+    key: (i) => [...mem.keys()][i] ?? null,
+    get length() {
+      return mem.size
+    },
+  }
+
+  const L = await server.ssrLoadModule('/src/lib/lemma.js')
+  const C = await server.ssrLoadModule('/src/content/index.js')
+  const ids = (tok) => L.lookup(tok).map((c) => c.itemId)
+  const has = (tok, id) => assert.ok(ids(tok).includes(id), `${tok} → ${JSON.stringify(ids(tok))}, expected ${id}`)
+  const hasNot = (tok, id) => assert.ok(!ids(tok).includes(id), `${tok} → ${JSON.stringify(ids(tok))}, did not expect ${id}`)
+  const none = (tok) => assert.deepEqual(ids(tok), [], `${tok} should match nothing`)
+
+  /* ---------------- tokenize */
+  test('tokenize keeps punctuation separate and covers the text', () => {
+    const s = 'Hi, I’m Anna. At 9:30 she buys a T-shirt for $3.50 (cheap!).'
+    const toks = L.tokenize(s)
+    assert.equal(toks.map((t) => t.text).join(''), s)
+    const words = toks.filter((t) => t.type === 'word').map((t) => t.text)
+    assert.deepEqual(words, ['Hi', 'I’m', 'Anna', 'At', '9:30', 'she', 'buys', 'a', 'T-shirt', 'for', '3.50', 'cheap'])
+    assert.ok(toks.some((t) => t.type === 'punct' && t.text === '$'))
+    assert.ok(toks.some((t) => t.type === 'punct' && t.text === '!).'))
+  })
+  test("tokenize: trailing plural possessive apostrophe is punctuation; o'clock is one word", () => {
+    const words = L.tokenize("My parents' car. It's six o'clock.").filter((t) => t.type === 'word').map((t) => t.text)
+    assert.deepEqual(words, ['My', 'parents', 'car', "It's", 'six', "o'clock"])
+  })
+
+  /* ---------------- case, punctuation */
+  test('case and surrounding punctuation', () => {
+    has('The', 'sw_the')
+    has('"Teacher,"', 'lx_teacher')
+    has('I', 'sw_i')
+    has('Chinese', 'lx_chinese')
+  })
+
+  /* ---------------- contractions */
+  test("I'm → I + am", () => {
+    const a = L.analyzeWord('I’m')
+    assert.deepEqual(a.parts.map((p) => p.text), ['i', 'am'])
+    has("I'm", 'sw_i')
+  })
+  test("don't / doesn't / can't / won't / isn't", () => {
+    assert.deepEqual(L.expandContraction("don't"), ['do', 'not'])
+    has("don't", 'sw_do')
+    has("don't", 'w_not')
+    has("doesn't", 'sw_does')
+    assert.deepEqual(L.expandContraction("can't"), ['can', 'not'])
+    has("can't", 'lx_can')
+    assert.deepEqual(L.expandContraction("won't"), ['will', 'not'])
+    has("isn't", 'sw_is')
+  })
+  test("it's = it is, let's = let us, Mei's / mom's = possessive", () => {
+    assert.deepEqual(L.expandContraction("it's"), ['it', 'is'])
+    has("It's", 'sw_it')
+    has("It's", 'sw_is')
+    assert.deepEqual(L.expandContraction("let's"), ['let', 'us'])
+    assert.deepEqual(L.expandContraction("Mei's"), ['mei'])
+    none("Mei's")
+    has("teacher's", 'lx_teacher')
+    hasNot("teacher's", 'sw_is')
+  })
+  test("you're / we've / they'll", () => {
+    assert.deepEqual(L.expandContraction("you're"), ['you', 'are'])
+    has("you're", 'sw_you')
+    has("you're", 'sw_are')
+    assert.deepEqual(L.expandContraction("we've"), ['we', 'have'])
+    has("we've", 'sw_have')
+    assert.deepEqual(L.expandContraction("they'll"), ['they', 'will'])
+  })
+  test("o'clock is an exact entry, not a contraction", () => {
+    assert.deepEqual(ids("o'clock"), ['lx_o_clock'])
+  })
+
+  /* ---------------- regular inflections */
+  test('-s / -es / -ies / -ves', () => {
+    has('works', 'lx_work')
+    has('teachers', 'lx_teacher')
+    has('buses', 'w_bus')
+    has('boxes', 'w_box')
+    has('studies', 'lx_study')
+    has('cities', 'lx_city')
+    has('shelves', 'lx_shelf')
+    has('goes', 'iv_go')
+  })
+  test('-ed / -d / -ied, with consonant doubling', () => {
+    has('worked', 'lx_work')
+    has('liked', 'lx_like')
+    has('stopped', 'w_stop')
+    has('studied', 'lx_study')
+    has('danced', 'lx_dance')
+  })
+  test('-ing with e-drop and doubling', () => {
+    has('working', 'lx_work')
+    has('making', 'iv_make')
+    has('dancing', 'lx_dance')
+    has('running', 'lx_run')
+    has('swimming', 'lx_swim')
+    has('shopping', 'w_shop')
+    has('sitting', 'w_sit')
+  })
+  test('short CVC stems would double: hoped / hates / notes are not hop / hat / not', () => {
+    for (const [tok, id] of [
+      ['hoped', 'w_hop'],
+      ['hoping', 'w_hop'],
+      ['hopes', 'w_hop'],
+      ['hated', 'w_hat'],
+      ['hates', 'w_hat'],
+      ['notes', 'w_not'],
+      ['noted', 'w_not'],
+      ['noting', 'w_not'],
+      ['mated', 'w_mat'],
+      ['pines', 'w_pin'],
+      ['cuted', 'iv_cut'],
+    ])
+      hasNot(tok, id)
+    has('hopped', 'w_hop')
+    has('hats', 'w_hat')
+    has('coming', 'sw_come')
+    has('played', 'lx_play')
+    has('dishes', 'w_dish')
+    assert.deepEqual(
+      L.deriveLemmas('hopes').map((d) => d.lemma),
+      ['hope'],
+    )
+  })
+  test('-er / -est / -ly only for adjectives', () => {
+    has('bigger', 'w_big')
+    has('cheaper', 'lx_cheap')
+    has('cuter', 'lx_cute')
+    has('earliest', 'lx_early')
+    // not adjectives: no -er
+    hasNot('teacher', 'lx_teach')
+    hasNot('mother', 'w_moth')
+    hasNot('matter', 'w_mat')
+  })
+  test('function words never take endings', () => {
+    none('as') // not a + s
+    hasNot('its', 'sw_it') // its is its own word
+    has('its', 'lx_its')
+    hasNot('this', 'sw_the')
+    hasNot('news', 'lx_new') // adjectives take no -s
+  })
+  test('no false short stems', () => {
+    hasNot('bed', 'sw_a')
+    none('sing'.slice(0, 1))
+    hasNot('evening', 'lx_even')
+  })
+
+  /* ---------------- irregular */
+  test('irregular verbs: past and base map to the iv_ item, several senses kept', () => {
+    has('went', 'iv_go')
+    has('bought', 'iv_buy')
+    const left = ids('left')
+    assert.ok(left.includes('lx_left') && left.includes('iv_leave'), `left → ${left}`)
+    const read = L.lookup('read').filter((c) => c.itemId === 'iv_read')
+    assert.equal(read.length, 2, 'read: base and past senses')
+    assert.ok(L.lookup('bought').find((c) => c.itemId === 'iv_buy').isPast)
+  })
+  test('irregular plurals and be / have forms', () => {
+    has('children', 'lx_child')
+    has('people', 'lx_people')
+    has('women', 'lx_woman')
+    has('has', 'lx_has')
+    has('has', 'sw_have')
+    has('was', 'sw_was')
+  })
+  test('lexicon forms[] are indexed (fixture index)', () => {
+    const idx = L.createLemmaIndex({
+      lexicon: [{ id: 'lx_child', en: 'child', pos: 'n', zh: '孩子', forms: ['kiddos'] }],
+    })
+    assert.deepEqual(L.lookup('kiddos', idx).map((c) => c.itemId), ['lx_child'])
+    assert.deepEqual(L.lookup('childs', idx).map((c) => c.itemId), ['lx_child'])
+  })
+
+  /* ---------------- reader words, phrases */
+  test('glossary words (rw_) with inflections', () => {
+    has('classes', 'rw_class')
+    has('funnier', 'rw_funny')
+    has('candles', 'rw_candle')
+    has('crowded', 'rw_crowded')
+  })
+  test('phrases: get up / gets up / went home / watched TV / the US / looks after', () => {
+    const phraseOf = (s, word) => L.annotate(s).find((t) => t.norm === word)?.phrase?.candidates.map((c) => c.itemId) || []
+    assert.deepEqual(phraseOf('I get up at seven.', 'get'), ['lx_get_up'])
+    assert.deepEqual(phraseOf('She gets up early.', 'up'), ['lx_get_up'])
+    assert.deepEqual(phraseOf('He went home late.', 'went'), ['lx_go_home'])
+    assert.deepEqual(phraseOf('We watched TV.', 'tv'), ['lx_watch_tv'])
+    assert.deepEqual(phraseOf('Tom is from the US.', 'us'), ['lx_the_us'])
+    assert.deepEqual(phraseOf('Mei looks after the cat.', 'after'), ['rw_look_after'])
+    assert.deepEqual(phraseOf('I get. Up!', 'get'), [], 'punctuation breaks a phrase')
+    assert.deepEqual(phraseOf('Take the bus home.', 'bus'), ['lx_take_the_bus'])
+  })
+
+  test('inside a phrase, a word keeps only its exact readings', () => {
+    const living = L.itemIdsInText(['We sit in the living room.'])
+    assert.ok(living.has('lx_living_room'))
+    assert.ok(!living.has('lx_live'), 'living room is not the verb live')
+    const has2 = L.itemIdsInText(['She has breakfast at seven.'])
+    assert.ok(has2.has('lx_have_breakfast'))
+    assert.ok(!has2.has('iv_have') && !has2.has('sw_have'), `has breakfast → ${[...has2]}`)
+    assert.ok(L.itemIdsInText(['She has a cat.']).has('sw_have'), 'outside a phrase has → have stays')
+    assert.equal(L.countWordsForItems(['He has a dog. She has a cat.'], new Set(['lx_has', 'sw_have', 'iv_have'])), 1)
+  })
+
+  /* ---------------- real readers */
+  test('every S1 reader / S2 story glossary word is found in its text as an rw_ item', () => {
+    const rid = (en) => `rw_${en.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '')}`
+    for (const r of Object.values(C.allReadersById)) {
+      const found = L.itemIdsInText(r.sentences)
+      for (const g of r.glossary || []) assert.ok(found.has(rid(g.en)), `${r.id}: glossary "${g.en}" not found in the text`)
+    }
+  })
+  test('most words of the S1 readers match something', () => {
+    let total = 0
+    let hit = 0
+    const misses = new Map()
+    for (const r of C.s1Readers) {
+      for (const s of r.sentences) {
+        for (const t of L.annotate(s.en)) {
+          if (t.type !== 'word' || /^\d/.test(t.norm)) continue
+          total += 1
+          if (L.tokenCandidates(t).length) hit += 1
+          else misses.set(t.norm, (misses.get(t.norm) || 0) + 1)
+        }
+      }
+    }
+    const share = hit / total
+    if (process.env.VERBOSE) console.log(`S1 reader coverage ${(share * 100).toFixed(1)}%`, [...misses].sort((a, b) => b[1] - a[1]))
+    assert.ok(share > 0.8, `coverage ${share}`)
+  })
+
+  /* ---------------- readers.js: exposure, unlock */
+  const S = await server.ssrLoadModule('/src/lib/storage.js')
+  const R = await server.ssrLoadModule('/src/lib/readers.js')
+  const srs = await server.ssrLoadModule('/src/lib/srs.js')
+  test('completeReader records one exposure per enrolled item, once per reading', () => {
+    const r = C.s1Readers[0]
+    S.update((s) => {
+      s.progress.tests.test_s0 = { passedAt: '2026-01-01' }
+      s.progress.lessons[r.afterLessonId] = { status: 'done' }
+    })
+    assert.equal(R.readerStatus(r.id), 'open')
+    const inText = [...L.itemIdsInText(r.sentences)]
+    const enrolled = inText.filter((id) => /^(lx|sw)_/.test(id)).slice(0, 3)
+    const { kind } = C.itemById(enrolled[0])
+    for (const id of enrolled) srs.enroll({ itemId: id, kind: C.itemById(id).kind, faces: C.FACES[C.itemById(id).kind] })
+    assert.ok(kind)
+    const res = R.completeReader(r.id, { score: 1 })
+    assert.deepEqual([...res.exposed].sort(), [...enrolled].sort())
+    for (const id of enrolled) assert.equal(S.getState().exposure[id], 1)
+    R.completeReader(r.id, { score: 1, countExposure: false })
+    for (const id of enrolled) assert.equal(S.getState().exposure[id], 1)
+    R.completeReader(r.id, { score: 0.5 })
+    for (const id of enrolled) assert.equal(S.getState().exposure[id], 2)
+    assert.equal(S.getState().progress.readers[r.id].score, 1)
+    const notEnrolled = inText.find((id) => !enrolled.includes(id))
+    if (notEnrolled) assert.equal(S.getState().exposure[notEnrolled], undefined)
+  })
+  test('S2 stories need S2 and their lesson; readersForUnit stays S1 by default', () => {
+    for (const st of C.s2Stories) {
+      const p = { tests: {}, lessons: { [st.afterLessonId]: { status: 'done' } }, readers: {} }
+      assert.equal(R.readerStatus(st.id, p), 'locked')
+      p.tests.test_s1 = { passedAt: 'x' }
+      assert.equal(R.readerStatus(st.id, p), 'open')
+    }
+    assert.ok(R.readersForUnit(1).every((r) => r.stage !== 2 && r.id.startsWith('s1-')))
+    assert.equal(R.readerAfterLesson('nope'), null)
+  })
+} finally {
+  await server.close()
+}
+
+console.log(`${passed} passed, ${failed} failed`)
+process.exit(failed ? 1 : 0)

@@ -1,4 +1,5 @@
-/* S1 graded readers: #/reader (list) and #/reader/:id, plus src/components/reader/. Prefixes: readers, reader */
+/* Graded readers (S1) and series stories (S2): #/reader (list) and #/reader/:id, plus src/components/reader/.
+   Prefixes: readers, reader */
 
 /* ---------- List ---------- */
 
@@ -12,6 +13,26 @@
 
 .readers__notice {
   margin-bottom: 20px;
+}
+
+.readers-stage + .readers-stage {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.readers-stage__title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 14px;
+  font-size: 1.3rem;
+}
+
+.readers-stage__en {
+  font-size: 0.78rem;
+  font-weight: 400;
 }
 
 .readers__count {
@@ -173,7 +194,48 @@
 /* ---------- Text ---------- */
 
 .reader-text__controls {
-  margin-bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.reader-rate {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.reader-rate__label {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.reader-rate .segmented button {
+  min-width: 44px;
+  height: 34px;
+}
+
+.reader-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0 0 12px;
+  font-size: 0.82rem;
+}
+
+.reader-legend__item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.reader-legend__sample {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  color: var(--text);
+  cursor: default;
 }
 
 .reader-text__list {
@@ -257,7 +319,8 @@
   color: var(--muted);
 }
 
-/* Glossary word inside the text: looks like text, underlined, opens its entry. */
+/* Every word of the text is a button that looks like text. Known (enrolled) words: a faint solid
+   underline; glossary words not in review yet: the dotted accent underline. */
 .reader-word-wrap {
   white-space: nowrap;
 }
@@ -272,47 +335,188 @@
   color: inherit;
   font: inherit;
   line-height: inherit;
+  text-align: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.reader-word.is-known {
+  text-decoration: underline;
+  text-decoration-style: solid;
+  text-decoration-color: var(--line-strong);
+  text-decoration-color: color-mix(in srgb, var(--ok) 55%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.reader-word.is-new {
   text-decoration: underline;
   text-decoration-style: dotted;
   text-decoration-color: var(--accent);
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
 }
 
-.reader-word:hover,
+@media (hover: hover) {
+  .reader-word:hover {
+    background: var(--accent-wash);
+  }
+}
+
 .reader-word.is-open {
   background: var(--accent-wash);
   color: var(--accent-ink);
 }
 
-.reader-gloss-pop {
+/* The word panel (WordPopover): in the flow under its sentence, pointing at the word. */
+.reader-pop {
+  position: relative;
   grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 8px 12px;
-  margin: 4px 0 8px;
-  padding: 12px 14px;
+  margin: 8px 0 10px;
+  padding: 12px 14px 14px;
   border: 1px solid var(--line-strong);
-  border-left: 3px solid var(--accent);
-  border-radius: 0 var(--radius) var(--radius) 0;
+  border-radius: var(--radius);
   background: var(--surface);
-}
-
-.reader-sent.is-silent .reader-gloss-pop {
-  margin-left: -10px;
-}
-
-.reader-gloss-pop .reader-gloss {
-  flex: 1 1 200px;
+  box-shadow: var(--shadow);
   min-width: 0;
 }
 
-.reader-gloss-pop__close {
-  flex: none;
+.reader-pop:focus {
+  outline: none;
+}
+
+.reader-pop:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.reader-pop__caret {
+  position: absolute;
+  top: -7px;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-top: 1px solid var(--line-strong);
+  border-left: 1px solid var(--line-strong);
+  background: var(--surface);
+  transform: rotate(45deg);
+}
+
+.reader-pop__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.reader-pop__word {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.reader-pop__close {
+  margin-left: auto;
+}
+
+.reader-pop__expand {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+
+.reader-pop__expand [lang='en'] {
+  font-family: var(--font-serif);
+}
+
+.reader-pop__group {
+  margin-top: 10px;
+}
+
+.reader-pop__label {
+  margin: 0 0 4px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.reader-pop__label [lang='en'] {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  color: var(--text-soft);
+}
+
+.reader-pop__senses {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reader-sense {
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+.reader-sense__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+}
+
+.reader-sense__en {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.reader-sense__ipa {
+  font-size: 0.88rem;
+}
+
+.reader-sense__form {
+  font-size: 0.8rem;
+}
+
+.reader-sense__zh {
+  margin: 2px 0 0;
+  color: var(--text-soft);
+}
+
+.reader-sense__note {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.reader-sense__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.reader-sense__status:empty {
+  display: none;
+}
+
+/* 加入复习 */
+.reader-add {
+  gap: 6px;
+}
+
+.reader-add.is-added {
+  border-color: transparent;
+  background: var(--ok-wash);
+  color: var(--ok-ink);
+  cursor: default;
+}
+
+.reader-add__chip {
+  white-space: nowrap;
 }
 
 .reader-text__tip {
@@ -358,6 +562,11 @@
 
 .reader-gloss__ipa {
   font-size: 0.9rem;
+}
+
+.reader-gloss__add {
+  display: inline-flex;
+  margin-left: auto;
 }
 
 .reader-gloss__zh {
@@ -456,5 +665,15 @@
 @media (prefers-reduced-motion: reduce) {
   .reader-sent {
     transition: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .reader-sent__en {
+    font-size: 1.1rem;
+  }
+
+  .reader-pop {
+    padding: 10px 12px 12px;
   }
 }

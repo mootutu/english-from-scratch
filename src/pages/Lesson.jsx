@@ -10,17 +10,20 @@ import NextButton from '../components/lesson/NextButton'
 import OutputTask from '../components/lesson/OutputTask'
 import PronPoint from '../components/lesson/PronPoint'
 import Reader from '../components/lesson/Reader'
-import { grammarById, s1Lessons, s1LessonsById } from '../content'
+import { grammarById, s1LessonsById, s2LessonsById, stageLessons, writeTasks } from '../content'
 import { stopAll } from '../lib/audio'
 import {
   completeS1Day,
-  isS1LessonUnlocked,
+  isStageLessonUnlocked,
   nextS1Day,
   nextS1Lesson,
+  nextS2Lesson,
   s1Unlocked,
+  s2Unlocked,
   startLesson,
 } from '../lib/learning'
 import { focusQuietly, scrollBehavior } from '../lib/motion'
+import { KIND_ZH } from '../lib/portfolio'
 import { readerAfterLesson } from '../lib/readers'
 import { recordMistake, useStore } from '../lib/storage'
 import './Lesson.css'
@@ -71,26 +74,109 @@ const stepIndex = (day, id) => DAY_INFO[day].steps.findIndex((s) => s.id === id)
 const starsFor = (score) => (score >= 0.9 ? 3 : score >= 0.7 ? 2 : 1)
 const starText = (n = 0) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 3 - n))
 
+/** Planned lessons per stage (docs/ROADMAP.md, content/s2/SYLLABUS.md). */
+const PLANNED = { 1: 24, 2: 28 }
+
+/** 1 or 2: from the lesson's stage field, else its id (s1-… / s2-…). */
+function stageOf(lesson) {
+  return lesson.stage || (String(lesson.id).startsWith('s2-') ? 2 : 1)
+}
+
+/** The lessons of this lesson's stage, in order. */
+function stageList(lesson) {
+  return stageLessons[stageOf(lesson)] || []
+}
+
 function lessonNumber(lesson) {
-  const inUnit = s1Lessons.filter((l) => l.unit === lesson.unit)
+  const inUnit = stageList(lesson).filter((l) => l.unit === lesson.unit)
   const i = inUnit.findIndex((l) => l.id === lesson.id)
   return i >= 0 ? i + 1 : lesson.order
 }
 
 function eyebrowFor(lesson) {
-  return `S1 · UNIT ${lesson.unit} · LESSON ${lessonNumber(lesson)}`
+  return `S${stageOf(lesson)} · UNIT ${lesson.unit} · LESSON ${lessonNumber(lesson)}`
+}
+
+/** The lesson-locked page: the stage itself is closed (gate not passed) or an earlier lesson isn't done. */
+function LockedLesson({ lesson, progress }) {
+  const stage = stageOf(lesson)
+  if (stage === 2 && !s2Unlocked(progress)) {
+    const inS1 = s1Unlocked(progress)
+    return (
+      <PageHero
+        eyebrow={eyebrowFor(lesson)}
+        title="S1 关卡还没通过"
+        titleZh={lesson.titleZh}
+        lead={
+          inS1
+            ? 'S2 的课会用到 S1 学过的句子和语法。学完 S1 的课，再做一次 S1 关卡，大约 25 分钟。通过后，S2 的课会按顺序打开。'
+            : 'S2 的课在 S1 之后。先学完 S0 的拼读和 S1 的课，通过 S1 关卡后，S2 就会打开。'
+        }
+      >
+        <div className="btn-row lesson-hero__actions">
+          {inS1 && (
+            <Link to="/test/test_s1" className="btn btn--primary">
+              去看 S1 关卡
+            </Link>
+          )}
+          <Link to="/map" className={`btn ${inS1 ? '' : 'btn--primary'}`}>
+            看学习地图
+          </Link>
+        </div>
+      </PageHero>
+    )
+  }
+  if (stage === 1 && !s1Unlocked(progress)) {
+    return (
+      <PageHero
+        eyebrow={eyebrowFor(lesson)}
+        title="S0 关卡还没通过"
+        titleZh={lesson.titleZh}
+        lead="S1 的课会用到 S0 学过的字母音、拼读和救命句。先做一次 S0 关卡，大约 15 分钟。通过后，S1 的课会按顺序打开。"
+      >
+        <div className="btn-row lesson-hero__actions">
+          <Link to="/test/test_s0" className="btn btn--primary">
+            去做 S0 关卡
+          </Link>
+          <Link to="/map" className="btn">
+            看学习地图
+          </Link>
+        </div>
+      </PageHero>
+    )
+  }
+  const open = stage === 2 ? nextS2Lesson(progress) : nextS1Lesson(progress)
+  return (
+    <PageHero
+      eyebrow={eyebrowFor(lesson)}
+      title="这一课还没解锁"
+      titleZh={lesson.titleZh}
+      lead={`S${stage} 的课要按顺序学，后面的课会用到前面的句子。学完前一课的 A、B、C 三天，这一课就会打开。`}
+    >
+      <div className="btn-row lesson-hero__actions">
+        {open && (
+          <Link to={`/lesson/${open.id}`} className="btn btn--primary">
+            去第 {lessonNumber(open)} 课：{open.titleZh}
+          </Link>
+        )}
+        <Link to="/map" className="btn">
+          看学习地图
+        </Link>
+      </div>
+    </PageHero>
+  )
 }
 
 /* ------------------------------------------------------------------ */
 
 export default function Lesson() {
   const { id } = useParams()
-  const lesson = s1LessonsById[id]
+  const lesson = s1LessonsById[id] || s2LessonsById[id]
   const [progress] = useStore((s) => s.progress)
 
   if (!lesson) {
     return (
-      <PageHero eyebrow="S1" title="找不到这节课" lead="链接里的课号可能写错了。回到学习地图，从那里进入。">
+      <PageHero eyebrow="LESSON" title="找不到这节课" lead="链接里的课号可能写错了。回到学习地图，从那里进入。">
         <div className="btn-row lesson-hero__actions">
           <Link to="/map" className="btn btn--primary">
             打开学习地图
@@ -103,47 +189,7 @@ export default function Lesson() {
     )
   }
 
-  if (!isS1LessonUnlocked(lesson.id, progress)) {
-    if (!s1Unlocked(progress)) {
-      return (
-        <PageHero
-          eyebrow={eyebrowFor(lesson)}
-          title="S0 关卡还没通过"
-          titleZh={lesson.titleZh}
-          lead="S1 的课会用到 S0 学过的字母音、拼读和救命句。先做一次 S0 关卡，大约 15 分钟。通过后，S1 的课会按顺序打开。"
-        >
-          <div className="btn-row lesson-hero__actions">
-            <Link to="/test/test_s0" className="btn btn--primary">
-              去做 S0 关卡
-            </Link>
-            <Link to="/map" className="btn">
-              看学习地图
-            </Link>
-          </div>
-        </PageHero>
-      )
-    }
-    const open = nextS1Lesson(progress)
-    return (
-      <PageHero
-        eyebrow={eyebrowFor(lesson)}
-        title="这一课还没解锁"
-        titleZh={lesson.titleZh}
-        lead="S1 的课要按顺序学，后面的课会用到前面的句子。学完前一课的 A、B、C 三天，这一课就会打开。"
-      >
-        <div className="btn-row lesson-hero__actions">
-          {open && (
-            <Link to={`/lesson/${open.id}`} className="btn btn--primary">
-              去第 {lessonNumber(open)} 课：{open.titleZh}
-            </Link>
-          )}
-          <Link to="/map" className="btn">
-            看学习地图
-          </Link>
-        </div>
-      </PageHero>
-    )
-  }
+  if (!isStageLessonUnlocked(lesson.id, progress)) return <LockedLesson lesson={lesson} progress={progress} />
 
   return <LessonPlayer key={lesson.id} lesson={lesson} progress={progress} />
 }
@@ -452,7 +498,9 @@ function LessonPlayer({ lesson, progress }) {
             </span>
           </div>
 
-          {stepId === 'dialogue' && <DialoguePlayer dialogue={lesson.dialogue} onDone={goNext} />}
+          {stepId === 'dialogue' && (
+            <DialoguePlayer dialogue={lesson.dialogue} onDone={goNext} lessonId={lesson.id} stage={stageOf(lesson)} />
+          )}
 
           {stepId === 'items' && (
             <>
@@ -487,7 +535,7 @@ function LessonPlayer({ lesson, progress }) {
 
           {stepId === 'reader' && (
             <>
-              <Reader reader={lesson.reader} />
+              <Reader reader={lesson.reader} stage={stageOf(lesson)} />
               <NextButton label="下一步：练习" onClick={goNext} />
             </>
           )}
@@ -593,10 +641,15 @@ function DaySummary({ lesson, day, final, onNextDay, onRestart }) {
 }
 
 function LessonSummary({ lesson, final, stars, onRestart }) {
-  const idx = s1Lessons.findIndex((l) => l.id === lesson.id)
-  const after = s1Lessons[idx + 1]
+  const stage = stageOf(lesson)
+  const list = stageList(lesson)
+  const idx = list.findIndex((l) => l.id === lesson.id)
+  const after = list[idx + 1]
+  // Last lesson online while the stage is still being made: say so instead of a bare map link.
+  const moreComing = !after && list.length < (PLANNED[stage] || 0)
   const onlyC = final.days?.length === 1 && final.days[0] === 'C'
   const reader = readerAfterLesson(lesson.id)
+  const task = writeTasks.find((t) => t.afterLessonId === lesson.id)
   return (
     <div className="lesson-summary">
       <div className="card lesson-summary__card">
@@ -608,7 +661,12 @@ function LessonSummary({ lesson, final, stars, onRestart }) {
         {onlyC && final.scored > 0 && <p className="muted">A、B 日是在之前学的，这次的分数只算 C 日的练习。</p>}
         <SkippedLine final={final} />
         {final.missed?.length > 0 && (
-          <p className="muted">错的 {final.missed.length} 题，可以回到那一天的练习里再练一遍。</p>
+          <p className="muted">错的 {final.missed.length} 题，可以回到那一天的练习里再练一遍，也会记进错题本。</p>
+        )}
+        {moreComing && (
+          <p className="muted">
+            这是 S{stage} 目前上线的最后一课，后面的课正在制作。这段时间每天做复习{stage === 2 ? '，读一读故事' : ''}。
+          </p>
         )}
         {(lesson.canDo || []).length > 0 && (
           <div className="lesson-summary__cando">
@@ -627,7 +685,12 @@ function LessonSummary({ lesson, final, stars, onRestart }) {
         </Link>
         {reader && (
           <Link to={`/reader/${reader.id}`} className="btn btn--block">
-            读一篇读物：{reader.titleEn}
+            {stage === 2 ? '读故事' : '读一篇读物'}：{reader.titleEn}
+          </Link>
+        )}
+        {task && (
+          <Link to={`/write/${task.id}`} className="btn btn--block">
+            写一篇{KIND_ZH[task.kind] || '短文'}：{task.titleZh}
           </Link>
         )}
         {after ? (

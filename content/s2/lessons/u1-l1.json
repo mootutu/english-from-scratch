@@ -1,0 +1,112 @@
+{
+  "id": "s2-u1-l1",
+  "stage": 2,
+  "unit": 1,
+  "order": 1,
+  "titleZh": "多久一次",
+  "titleEn": "How often?",
+  "canDo": [
+    "我能用 How often do you …? 问别人多久做一次某件事，并用 once a week、twice a week、hardly ever 回答。",
+    "我能把频率副词放对位置：I usually cook. I'm always tired."
+  ],
+  "dialogue": {
+    "titleZh": "同事的小调查",
+    "lines": [
+      { "speaker": "A", "name": "Anna", "en": "Lee, can I ask you some questions? It's for a survey at work.", "zh": "Lee，我能问你几个问题吗？是公司的一个小调查。", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Sure. Go ahead.", "zh": "好啊，你问吧。", "say": null },
+      { "speaker": "A", "name": "Anna", "en": "How often do you exercise?", "zh": "你多久锻炼一次？", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Not very often. I go to the gym once a week. I hardly ever exercise on weekdays.", "zh": "不太经常。我一周去一次健身房，工作日几乎从不锻炼。", "say": null },
+      { "speaker": "A", "name": "Anna", "en": "OK. And how often do you cook?", "zh": "好。那你多久做一次饭？", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Twice a week, I think. On weekdays, I usually have dinner at work.", "zh": "大概一周两次吧。工作日我一般在公司吃晚饭。", "say": null },
+      { "speaker": "A", "name": "Anna", "en": "How many hours do you sleep?", "zh": "你每天睡几个小时？", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "About six. I know, it's not enough. I'm always tired in the morning.", "zh": "六个小时左右。我知道，不够。我早上总是很累。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_how_often_do_you_exercise", "ch_go_ahead", "ch_once_a_week", "lx_exercise", "lx_twice", "lx_hardly_ever", "lx_weekday", "lx_enough"],
+    "B": ["ch_it_depends", "lx_do_the_dishes", "lx_do_the_laundry", "lx_get_dressed", "lx_brush_my_teeth", "lx_take_out_the_trash", "lx_go_for_a_walk", "lx_check"]
+  },
+  "grammarCardId": "g_frequency_adverbs",
+  "pron": {
+    "titleZh": "schwa /ə/：不重读的音节轻轻带过",
+    "pointsZh": [
+      "英语单词里，不重读的音节常常读成一个又轻又短的 /ə/：嘴巴放松，像轻轻带过的「呃」。这个音叫 schwa，是英语里出现最多的元音。",
+      "从拼写看不出来，a、e、o、er 都可能读 /ə/：about 的 a、exercise 的 er、breakfast 的 a。不要把每个字母都读得清清楚楚，重音音节读响，其他音节轻轻带过。",
+      "句子里的小词也常常弱读成 /ə/：a /ə/、to /tə/、for /fər/。I go to the gym once a week. 重音落在 go、gym、once、week 上，to、the、a 都很轻。"
+    ],
+    "examples": [
+      { "en": "about", "ipa": "/əˈbaʊt/" },
+      { "en": "exercise", "ipa": "/ˈeksərsaɪz/" },
+      { "en": "breakfast", "ipa": "/ˈbrekfəst/" },
+      { "en": "I go to the gym once a week.", "ipa": "/aɪ ˈɡoʊ tə ðə ˈdʒɪm ˈwʌns ə ˈwiːk/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s2-u1-l1-e1", "day": "A", "type": "listenPick", "itemId": "ch_how_often_do_you_exercise", "optionIds": ["ch_how_often_do_you_exercise", "ch_what_time_do_you_get_up", "ch_what_do_you_do_on_the_weekend", "ch_how_old_are_you"], "tag": "listening" },
+    { "id": "s2-u1-l1-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "exercise", "right": "锻炼；运动" },
+      { "left": "weekday", "right": "工作日" },
+      { "left": "enough", "right": "足够的" },
+      { "left": "hardly ever", "right": "几乎从不" },
+      { "left": "twice", "right": "两次" }
+    ], "tag": "vocab" },
+    { "id": "s2-u1-l1-e3", "day": "A", "type": "choice", "prompt": "同事问：Can I ask you a question? 你愿意回答。你说：", "options": ["Sure. Go ahead.", "It's not enough.", "Let's go."], "answer": 0, "explainZh": "Go ahead. 是「你说吧」，表示可以问。Let's go. 是「我们走吧」。", "tag": "chunk" },
+    { "id": "s2-u1-l1-e4", "day": "A", "type": "choice", "prompt": "「我一周去一次健身房。」英语怎么说？", "options": ["I go to the gym once a week.", "I once a week go to the gym.", "I go to the gym a week once."], "answer": 0, "explainZh": "once a week 是一个整体，放在句末，顺序不能倒。", "tag": "word-order" },
+    { "id": "s2-u1-l1-e5", "day": "A", "type": "builder", "zh": "我工作日几乎从不锻炼。", "words": ["I", "hardly", "ever", "exercise", "on", "weekdays."], "extra": ["don't", "in"], "alternatives": ["On weekdays I hardly ever exercise.", "On weekdays, I hardly ever exercise."], "explainZh": "hardly ever 放在动词 exercise 前面，它已经是否定的意思，不加 don't。「在工作日」用 on weekdays。", "tag": "word-order" },
+
+    { "id": "s2-u1-l1-e6", "day": "B", "type": "choice", "prompt": "哪一句是对的？", "options": ["I'm always tired in the morning.", "I always am tired in the morning.", "I always tired in the morning."], "answer": 0, "explainZh": "句子里有 am 时，always 放在 am 后面。第三句少了 am：中文说「我总是很累」，英语要有 be。", "tag": "word-order" },
+    { "id": "s2-u1-l1-e7", "day": "B", "type": "cloze", "sentence": "Ben ___ late for work.", "answers": ["is never"], "options": ["is never", "never is", "never"], "explainZh": "late 是形容词，前面要有 is；never 放在 is 后面：Ben is never late.", "tag": "word-order" },
+    { "id": "s2-u1-l1-e8", "day": "B", "type": "transform", "from": "I do the laundry on Sunday.", "instructionZh": "加上 usually，写出整句：我通常星期天洗衣服。", "answers": ["I usually do the laundry on Sunday.", "On Sunday I usually do the laundry.", "On Sunday, I usually do the laundry.", "Usually I do the laundry on Sunday.", "Usually, I do the laundry on Sunday."], "hintZh": "usually 放在动词 do 前面", "explainZh": "频率副词一般放在普通动词前面：I usually do …。不要放在句末。（usually / sometimes 也可以放在句首，但 always / never 不行。）", "tag": "word-order" },
+    { "id": "s2-u1-l1-e9", "day": "B", "type": "transform", "from": "Lee is tired in the morning.", "instructionZh": "加上 always，写出整句：Lee 早上总是很累。", "answers": ["Lee is always tired in the morning.", "Lee's always tired in the morning.", "In the morning Lee is always tired.", "In the morning, Lee is always tired.", "In the morning Lee's always tired.", "In the morning, Lee's always tired."], "hintZh": "句子里有 is", "explainZh": "有 am / is / are 时，频率副词放在 be 后面：is always tired。", "tag": "word-order" },
+    { "id": "s2-u1-l1-e10", "day": "B", "type": "matching", "promptZh": "家务和起居，把英文和中文配成对。", "pairs": [
+      { "left": "do the dishes", "right": "洗碗" },
+      { "left": "do the laundry", "right": "洗衣服" },
+      { "left": "get dressed", "right": "穿衣服" },
+      { "left": "brush my teeth", "right": "刷牙" },
+      { "left": "take out the trash", "right": "倒垃圾" }
+    ], "explainZh": "洗碗、洗衣服都用 do：do the dishes, do the laundry。「洗澡」是 S1 学过的 take a shower。", "tag": "vocab" },
+    { "id": "s2-u1-l1-e11", "day": "B", "type": "choice", "prompt": "朋友问：How often do you cook? 你有时候做、有时候不做，要看工作忙不忙。你说：", "options": ["It depends.", "Go ahead.", "That's early."], "answer": 0, "explainZh": "It depends. 是「看情况」，没法简单回答时用。Go ahead. 是请对方说下去。", "tag": "chunk" },
+    { "id": "s2-u1-l1-e12", "day": "B", "type": "listenPick", "itemId": "lx_check", "optionIds": ["lx_check", "lx_cook", "lx_clean", "lx_call"], "explainZh": "check /tʃek/ 开头是 ch 的 /tʃ/，元音是短的 /e/，和「切」差不多，结尾的 k 要发出来。", "tag": "listening" },
+    { "id": "s2-u1-l1-e13", "day": "B", "type": "choice", "prompt": "How often do you go for a walk? 哪个回答最合适？", "options": ["Every evening, after dinner.", "At seven.", "Yes, I do."], "answer": 0, "explainZh": "How often 问的是多久一次，回答 every evening、once a week 这样的频率。At seven. 回答的是几点，Yes, I do. 回答的是 Do you …?", "tag": "wh" },
+
+    { "id": "s2-u1-l1-e14", "day": "C", "type": "dictation", "text": "How often do you exercise?", "hintZh": "五个词，问对方多久锻炼一次。", "explainZh": "How often 是两个词；exercise 拼写注意 x 和 c：e-x-e-r-c-i-s-e。", "tag": "dictation" },
+    { "id": "s2-u1-l1-e15", "day": "C", "type": "dictation", "text": "I do the laundry once a week.", "hintZh": "七个词，说你多久洗一次衣服。", "explainZh": "once a week 里的 a 读得很轻，像 /ə/，写的时候不能漏。laundry 的 au 读 /ɑː/。", "tag": "dictation" },
+    { "id": "s2-u1-l1-e16", "day": "C", "type": "transform", "from": "Mia cooks on weekdays.", "instructionZh": "加上 hardly ever，写出整句：Mia 工作日几乎从不做饭。", "answers": ["Mia hardly ever cooks on weekdays.", "On weekdays Mia hardly ever cooks.", "On weekdays, Mia hardly ever cooks."], "hintZh": "hardly ever 放在动词前面，动词的 -s 留着", "explainZh": "hardly ever 放在 cooks 前面。它不是 don't，所以 Mia 后面的动词照样加 -s：cooks。", "tag": "word-order" },
+    { "id": "s2-u1-l1-e17", "day": "C", "type": "choice", "prompt": "读物里，Mia 多久洗一次衣服？", "options": ["一周一次", "一周两次", "一周三次"], "answer": 0, "explainZh": "读物里说：She does the laundry once a week, on Sunday. 一周两次的是倒垃圾，一周三次的是锻炼。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Mia's week",
+    "titleZh": "Mia 的一周",
+    "sentences": [
+      { "en": "Mia is a nurse, and she works at night.", "zh": "Mia 是护士，上夜班。" },
+      { "en": "She usually gets up at two in the afternoon.", "zh": "她一般下午两点起床。" },
+      { "en": "She brushes her teeth, gets dressed and checks her phone.", "zh": "她刷牙、穿衣服，再看看手机。" },
+      { "en": "Then she has lunch.", "zh": "然后她吃午饭。" },
+      { "en": "Mia exercises three times a week. She goes for a walk in the park.", "zh": "Mia 一周锻炼三次，她去公园散步。" },
+      { "en": "She does the laundry once a week, on Sunday.", "zh": "她一周洗一次衣服，在星期天。" },
+      { "en": "She takes out the trash twice a week.", "zh": "她一周倒两次垃圾。" },
+      { "en": "She hardly ever cooks on weekdays.", "zh": "工作日她几乎从不做饭。" },
+      { "en": "But she always does the dishes after dinner.", "zh": "不过晚饭后她总是会洗碗。" },
+      { "en": "Is Mia always tired?", "zh": "Mia 总是很累吗？" },
+      { "en": "It depends.", "zh": "看情况。" },
+      { "en": "After a night at the hospital, she is very tired.", "zh": "在医院上完一个夜班，她非常累。" },
+      { "en": "But on Sunday, she is never tired.", "zh": "可是星期天她从来不累。" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 4–5 句话，说说你多久做一次这些事：锻炼、做饭、洗衣服、看手机、散步。至少用两个频率副词和一个 once / twice a week。",
+    "templates": ["I ___ once a week.", "I usually ___ on weekdays.", "I hardly ever ___.", "I'm always ___ in the morning.", "I check my phone ___."],
+    "checklistZh": [
+      "频率副词放在普通动词前面：I usually cook.",
+      "句子里有 am / is / are 时，副词放在后面：I'm always tired.",
+      "once a week、twice a week 放在句末",
+      "hardly ever 和 never 前面不再加 don't",
+      "句首大写，I 永远大写，句末用英文句号"
+    ],
+    "anchors": {
+      "fail": { "en": "i exercise always. I once a week do the laundry. I always tired in the morning. I don't never cook.", "noteZh": "i 要大写；always 要放在动词前：I always exercise.；once a week 放句末：I do the laundry once a week.；I always tired 少了 am，要写 I'm always tired.；never 已经是否定，去掉 don't。" },
+      "pass": { "en": "I usually cook on weekdays. I do the laundry once a week. I'm always tired in the morning.", "noteZh": "达标：三句话的副词位置都对，once a week 放在句末，be 后面的 always 也对。可以再加一句 hardly ever。" },
+      "good": { "en": "I exercise twice a week. I usually go for a walk after dinner. I hardly ever cook on weekdays, but I always cook on Sunday. I do the laundry once a week. I check my phone too often.", "noteZh": "优秀：五句话，频率副词和次数说法的位置都对；用 but 对比工作日和星期天；最后一句是一句真话，很自然。" }
+    }
+  }
+}

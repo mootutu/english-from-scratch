@@ -333,3 +333,124 @@
 .review-done__actions {
   margin-top: 16px;
 }
+
+/* ---------- Irregular verbs (irr:spell / listen / sentence) ---------- */
+
+.review-irr__front {
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 0 4px;
+}
+
+.review-irr__zh {
+  font-size: 1.05rem;
+  color: var(--text-soft);
+  text-align: center;
+}
+
+.review-irr__form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.review-irr__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.review-irr__actions .btn {
+  min-height: 44px;
+}
+
+.review-irr__actions .btn--primary {
+  flex: 1 1 140px;
+}
+
+.review-irr__feedback {
+  gap: 12px;
+}
+
+.review-irr__after {
+  display: grid;
+  gap: 8px;
+}
+
+.review-irr__note {
+  margin: 0;
+}
+
+/* base → past with IPA and play buttons */
+.review-verb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.review-verb__form {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-width: 0;
+}
+
+.review-verb__word {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.review-verb__word--past {
+  color: var(--accent-ink);
+}
+
+.review-verb__arrow {
+  color: var(--muted);
+}
+
+.review-irr__sentence {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+}
+
+.review-irr__use {
+  margin: 0;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--text-soft);
+}
+
+.review-irr__use strong {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.review-irr__input {
+  font-size: 1.05rem;
+}
+
+.review-irr__example {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.review-irr__mark {
+  padding: 0 0.15em;
+  border-radius: 4px;
+  background: var(--accent-wash);
+  color: var(--accent-ink);
+}
+
+.review-irr__diff {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+}

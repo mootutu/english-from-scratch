@@ -1,0 +1,21 @@
+[
+  { "id": "ch_how_often_do_you_exercise", "en": "How often do you exercise?", "zh": "你多久锻炼一次？", "say": null, "noteZh": "问频率：How often do you + 动作？回答可以说 every day、once a week、hardly ever。", "audio": "chunks/how_often_do_you_exercise.mp3", "lessonId": "s2-u1-l1" },
+  { "id": "ch_go_ahead", "en": "Go ahead.", "zh": "你说吧；请便。", "say": null, "noteZh": "别人问 Can I ask you something? 时回答，意思是「可以，你说吧」。也可以让别人先走、先用。", "audio": "chunks/go_ahead.mp3", "lessonId": "s2-u1-l1" },
+  { "id": "ch_once_a_week", "en": "once a week", "zh": "一周一次", "say": null, "noteZh": "放在句末：I go to the gym once a week. 两次是 twice a week，三次以上说 three times a week。", "audio": "chunks/once_a_week.mp3", "lessonId": "s2-u1-l1" },
+  { "id": "ch_it_depends", "en": "It depends.", "zh": "看情况。", "say": null, "noteZh": "没法简单回答时说。想说看什么情况，就在后面加 on：It depends on my work.", "audio": "chunks/it_depends.mp3", "lessonId": "s2-u1-l1" },
+
+  { "id": "ch_whats_up", "en": "What's up?", "zh": "怎么了？有什么事？", "say": null, "noteZh": "朋友之间很随意的说法，问对方找你什么事，也可以当「最近怎么样」。对上司和不熟的人少用。", "audio": "chunks/whats_up.mp3", "lessonId": "s2-u1-l2" },
+  { "id": "ch_hold_on", "en": "Hold on.", "zh": "稍等。", "say": null, "noteZh": "打电话或当面让对方等一下。正式一点说 Just a moment, please.", "audio": "chunks/hold_on.mp3", "lessonId": "s2-u1-l2" },
+  { "id": "ch_im_on_my_way", "en": "I'm on my way.", "zh": "我在路上了。", "say": null, "noteZh": "告诉对方你已经出发了，或者马上就出发。", "audio": "chunks/im_on_my_way.mp3", "lessonId": "s2-u1-l2" },
+  { "id": "ch_see_you_soon", "en": "See you soon.", "zh": "一会儿见。", "say": null, "noteZh": "很快就要见面时说。S0 学过的 See you. 不说什么时候见。", "audio": "chunks/see_you_soon.mp3", "lessonId": "s2-u1-l2" },
+
+  { "id": "ch_what_are_you_doing_here", "en": "What are you doing here?", "zh": "你怎么在这儿？", "say": null, "noteZh": "在想不到的地方碰到熟人时说，语气是意外和惊喜，不是不欢迎。", "audio": "chunks/what_are_you_doing_here.mp3", "lessonId": "s2-u1-l3" },
+  { "id": "ch_at_the_moment", "en": "at the moment", "zh": "此刻；目前", "say": null, "noteZh": "和 now 意思差不多，常和现在进行时一起用：I'm busy at the moment.", "audio": "chunks/at_the_moment.mp3", "lessonId": "s2-u1-l3" },
+  { "id": "ch_this_week", "en": "this week", "zh": "这周", "say": null, "noteZh": "前面不加 in 或 on：I'm working from home this week. this month、this year 也一样。", "audio": "chunks/this_week.mp3", "lessonId": "s2-u1-l3" },
+  { "id": "ch_talk_to_you_later", "en": "Talk to you later.", "zh": "回头再聊。", "say": null, "noteZh": "结束聊天或电话时说。朋友之间常省成 Talk later.", "audio": "chunks/talk_to_you_later.mp3", "lessonId": "s2-u1-l3" },
+
+  { "id": "ch_are_you_having_fun", "en": "Are you having fun?", "zh": "玩得开心吗？", "say": null, "noteZh": "have fun 是「玩得开心」。分开时可以说 Have fun!（玩得开心！）", "audio": "chunks/are_you_having_fun.mp3", "lessonId": "s2-u1-l4" },
+  { "id": "ch_why_dont_you_come", "en": "Why don't you come?", "zh": "你也来吧？", "say": null, "noteZh": "Why don't you …? 在这里不是问「为什么」，而是热情地建议、邀请对方。", "audio": "chunks/why_dont_you_come.mp3", "lessonId": "s2-u1-l4" },
+  { "id": "ch_sounds_good", "en": "Sounds good.", "zh": "好啊。", "say": null, "noteZh": "答应别人的建议或安排。S1 学过的 Sounds fun. 是「听起来很好玩」。", "audio": "chunks/sounds_good.mp3", "lessonId": "s2-u1-l4" },
+  { "id": "ch_wait_for_me", "en": "Wait for me.", "zh": "等等我。", "say": null, "noteZh": "wait for + 人：等某人。for 不能少，不说 Wait me.", "audio": "chunks/wait_for_me.mp3", "lessonId": "s2-u1-l4" }
+]

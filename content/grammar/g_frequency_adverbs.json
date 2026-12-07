@@ -1,0 +1,34 @@
+{
+  "id": "g_frequency_adverbs",
+  "stage": 2,
+  "titleZh": "频率副词的位置和 How often?",
+  "titleEn": "Frequency adverbs and How often?",
+  "explainZh": [
+    "S1 学过 always / usually / often / sometimes / never。它们放在普通动词前面：I usually cook at home. 主语是 he / she 时，动词照样加 -s：She never drinks coffee.",
+    "句子里有 am / is / are 时，频率副词放在 be 后面：I'm always tired. He is often late. 否定句放在 don't / doesn't 后面：I don't usually cook.",
+    "hardly ever 是「几乎从不」，位置和 never 一样，放在普通动词前、be 后面。它本身已经是否定的意思，前面不再加 don't：I hardly ever exercise.",
+    "问「多久一次」用 How often do you …? 回答可以用 every day、once a week（一周一次）、twice a week（一周两次）、three times a month（一个月三次）。这些说法一般放在句末。"
+  ],
+  "table": {
+    "head": ["句子里有……", "频率副词放在哪", "例子"],
+    "rows": [
+      ["普通动词", "动词前面", "I usually walk to work."],
+      ["am / is / are", "be 后面", "I'm always busy on Monday."],
+      ["don't / doesn't", "don't / doesn't 后面", "She doesn't often cook."],
+      ["once / twice a week 等次数", "句末", "I go to the gym once a week."]
+    ]
+  },
+  "examples": [
+    { "en": "I usually have breakfast at home.", "zh": "我通常在家吃早饭。" },
+    { "en": "Mia is never late for work.", "zh": "Mia 上班从不迟到。" },
+    { "en": "We hardly ever watch TV.", "zh": "我们几乎从不看电视。" },
+    { "en": "How often do you do the laundry? — Twice a week.", "zh": "你多久洗一次衣服？——一周两次。" },
+    { "en": "He goes to the gym three times a week.", "zh": "他一周去三次健身房。" }
+  ],
+  "pitfallZh": "中文说「我总是很累」，句子里没有「是」，所以很多人写成 I always tired.，少了 be。英语要说 I'm always tired.，always 放在 am 后面。另外，always、usually 这些词不要放在句末：不说 I go to the gym always.，说 I always go to the gym.。「一周一次」是 once a week，顺序不能倒，不说 a week once。",
+  "quick": [
+    { "type": "choice", "prompt": "She ___ late for work.", "options": ["is often", "often is", "often"], "answer": 0, "explainZh": "有 is 时，often 放在 is 后面：She is often late. 只写 often 就少了 be。" },
+    { "type": "choice", "prompt": "How often do you cook? — ___", "options": ["Twice a week.", "At seven.", "Yes, I do."], "answer": 0, "explainZh": "How often 问的是次数，回答 twice a week 这样的频率。At seven. 回答的是 What time。" },
+    { "type": "choice", "prompt": "哪一句是对的？", "options": ["I hardly ever exercise.", "I don't hardly ever exercise.", "I exercise hardly ever."], "answer": 0, "explainZh": "hardly ever 本身就是否定意思，不加 don't；它放在动词 exercise 前面。" }
+  ]
+}

@@ -1,34 +1,65 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import PageHero from '../components/PageHero'
+import AnswerInput from '../components/AnswerInput'
 import AudioButton from '../components/AudioButton'
 import IpaText from '../components/IpaText'
 import { IconArrow } from '../components/Icons'
+import DiffView from '../components/exercises/DiffView'
 import ListenPick from '../components/exercises/ListenPick'
 import SpellTiles from '../components/exercises/SpellTiles'
 import ReviewIllo from '../illustrations/ReviewIllo'
 import NoVoiceNotice from '../components/NoVoiceNotice'
-import { FACES, chunks, itemById, lessons, lessonsById, s1Chunks, s1Lexicon, sightWords, wordsById } from '../content'
+import {
+  FACES,
+  allReadersById,
+  chunks,
+  irregularVerbs,
+  itemById,
+  lessons,
+  lessonsById,
+  readerWordsById,
+  s1Chunks,
+  s1Lexicon,
+  s2Lexicon,
+  sightWords,
+  wordsById,
+} from '../content'
 import { hasRecording, isSilent, playAudio, stopAll } from '../lib/audio'
 import { canSpeakEnglish, useCanSpeak } from '../lib/capability'
-import { meaningZh } from '../lib/compare'
+import { diffSummaryZh, meaningZh, wordDiff } from '../lib/compare'
 import { recordPairAnswer } from '../lib/learning'
 import { letterOptions as pickLetterOptions, letterSoundPrompt } from '../lib/letterQuiz'
 import { focusQuietly, scrollBehavior } from '../lib/motion'
+import { normalizeAnswer } from '../lib/normalize'
 import {
   Rating,
   dueCards,
   estimateReviewMinutes,
   formatInterval,
   grade,
+  irrPastSound,
   previewIntervals,
 } from '../lib/srs'
-import { recordMistake, streak, useStore } from '../lib/storage'
+import { getState, recordMistake, streak, useStore } from '../lib/storage'
 import './Review.css'
 
 const SESSION_CAP = 60
 
-const KIND_ZH = { letter: '字母', word: '单词', sight: '视觉词', pair: '听辨', chunk: '语块', lex: 'S1 单词' }
+const KIND_ZH = {
+  letter: '字母',
+  word: '单词',
+  sight: '视觉词',
+  pair: '听辨',
+  chunk: '语块',
+  lex: '课文单词',
+  irr: '不规则动词',
+  rw: '阅读生词',
+}
+
+/** Mistake-book tag for a forgotten card (content/README.md M3a "Mistake tags"). */
+const MISTAKE_TAG = { irr: 'past', rw: 'vocab' }
+const mistakeTag = (kind) => MISTAKE_TAG[kind] || 'review'
 
 const GRADES = [
   { rating: Rating.Again, zh: '忘了', tone: 'again' },
@@ -182,20 +213,29 @@ function sightOptions(word) {
   }))
 }
 
+const readerWords = Object.values(readerWordsById)
+
 /**
- * Three Chinese-meaning distractors for an S1 word. Leaves out other senses of the same
- * English word and homophones (they sound identical), and any gloss sharing a meaning.
- * Words from the same lesson come first: the learner has met them together.
+ * Three Chinese-meaning distractors for a lesson word (lx_) or a reader word (rw_). Leaves out
+ * other senses of the same English word and homophones (they sound identical), and any gloss
+ * sharing a meaning. Words from the same lesson / reader come first: the learner has met them
+ * together. S1 words only draw from S1 words (an S1 learner hasn't seen S2 ones).
  */
 function lexOptions(word) {
   const others = []
   const seen = [word.zh]
+  const isRw = word.id.startsWith('rw_')
+  const isS2 = /^s2-/.test(word.lessonId || '')
+  const source = isRw ? [...readerWords, ...s1Lexicon] : isS2 ? [...s1Lexicon, ...s2Lexicon] : s1Lexicon
   const pool = shuffle(
-    s1Lexicon.filter(
+    source.filter(
       (w) => w.id !== word.id && normEn(w.en) !== normEn(word.en) && (!w.ipa || w.ipa !== word.ipa) && w.zh,
     ),
   )
-  const ordered = [...pool.filter((w) => w.lessonId === word.lessonId), ...pool.filter((w) => w.lessonId !== word.lessonId)]
+  const near = (w) => (isRw ? w.readerId === word.readerId : w.lessonId === word.lessonId)
+  // Reader words: other reader words before lesson words, so the options look alike.
+  const rank = (w) => (near(w) ? 0 : isRw && !w.id.startsWith('rw_') ? 2 : 1)
+  const ordered = [0, 1, 2].flatMap((r) => pool.filter((w) => rank(w) === r))
   for (const w of ordered) {
     if (others.length >= 3) break
     if (seen.some((z) => z === w.zh || zhOverlaps(z, w.zh))) continue
@@ -212,6 +252,91 @@ function lexOptions(word) {
   }))
 }
 
+/** What plays for an irregular verb's past form (bought): recording, else TTS of sayPast || past. */
+const pastSound = irrPastSound
+const baseSound = (v) => ({ audio: v.audio, say: v.say || v.base })
+
+/**
+ * Three other irregular verbs to pick from after hearing a past form. Never one whose past
+ * sounds or is spelt the same, or whose meaning overlaps. Verbs the learner is already
+ * reviewing come first (they know those); the rest fill up.
+ * Options show base + meaning; their sound is the past form, so 比较 plays (and is labelled)
+ * bought vs brought.
+ */
+function irrOptions(verb) {
+  const srs = getState().srs
+  const enrolled = (v) => Object.keys(srs).some((k) => k.startsWith(`${v.id}:`))
+  const pool = shuffle(
+    irregularVerbs.filter(
+      (v) =>
+        v.id !== verb.id &&
+        normEn(v.past) !== normEn(verb.past) &&
+        normEn(v.base) !== normEn(verb.base) &&
+        (!v.ipaPast || v.ipaPast !== verb.ipaPast) &&
+        !zhOverlaps(v.zh, verb.zh),
+    ),
+  )
+  const others = [...pool.filter(enrolled), ...pool.filter((v) => !enrolled(v))].slice(0, 3)
+  return shuffle([verb, ...others]).map((v) => ({
+    id: v.id,
+    label: v.base,
+    sub: meaningZh(v.zh),
+    // What plays is the past form: the feedback says 听到的是 brought（bring 的过去式）, never "bring".
+    heard: v.past,
+    heardNote: `${v.base} 的过去式`,
+    ...pastSound(v),
+  }))
+}
+
+/** Typed past form → is it right? Exact form, case-insensitive (spaces / final punctuation ignored). */
+function isPastForm(typed, verb) {
+  const clean = normalizeAnswer(typed).replace(/[.!?,;:]+$/g, '')
+  return clean === normalizeAnswer(verb.past)
+}
+
+/** The past forms a learner would make by the regular rule: go → goed, make → maked, buy → buyed / buied, sit → sitted. */
+function regularPastGuesses(b) {
+  const out = new Set([`${b}ed`, `${b}d`])
+  if (b.endsWith('e')) out.add(`${b.slice(0, -1)}ed`)
+  if (b.endsWith('y')) out.add(`${b.slice(0, -1)}ied`)
+  out.add(`${b}${b.slice(-1)}ed`)
+  return out
+}
+
+/** A short Chinese explanation for a wrong past form (DESIGN.md §6: explain, don't scold). */
+function pastMistakeZh(typed, verb) {
+  const t = normalizeAnswer(typed).replace(/[.!?,;:]+$/g, '')
+  const { base, past } = verb
+  const same = normalizeAnswer(base) === normalizeAnswer(past)
+  // read → read: same spelling, different sound (/red/); put → put: same in every way.
+  const sameNote = same
+    ? verb.ipaBase && verb.ipaPast && verb.ipaBase !== verb.ipaPast
+      ? `${base} 的过去式拼法不变，还是 ${past}，但读音变了。`
+      : `${base} 的过去式和原形一模一样，还是 ${past}。`
+    : ''
+  if (!t) return same ? sameNote : `${base} 的过去式是 ${past}。`
+  const b = normalizeAnswer(base)
+  if (t === b) return `${base} 是原形。讲过去的事要换成过去式 ${past}。`
+  // Spelling the sound: read → "red" (sayPast). Not an -ed mistake.
+  if (verb.sayPast && t === normalizeAnswer(verb.sayPast) && t !== normalizeAnswer(past)) {
+    return `${base} 的过去式读作 ${verb.ipaPast || verb.sayPast}，和 ${verb.sayPast} 同音，但拼法还是 ${past}。`
+  }
+  if (regularPastGuesses(b).has(t)) {
+    return same ? `${base} 不加 -ed。${sameNote}` : `${base} 是不规则动词，过去式不加 -ed，要写 ${past}。`
+  }
+  const other = irregularVerbs.find((v) => v.id !== verb.id && normalizeAnswer(v.past) === t)
+  if (other) return `${other.past} 是 ${other.base}（${meaningZh(other.zh)}）的过去式。${base} 的过去式是 ${past}。`
+  return `你写的是 ${typed.trim()}，${base} 的过去式拼作 ${past}。`
+}
+
+/** The example sentence split around the first whole-word past form, for highlighting. */
+function splitOnPast(sentence, past) {
+  const esc = past.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const m = new RegExp(`\\b${esc}\\b`, 'i').exec(sentence)
+  if (!m) return [sentence, null, '']
+  return [sentence.slice(0, m.index), m[0], sentence.slice(m.index + m[0].length)]
+}
+
 /** The audio a listening face depends on, or null for faces that work without sound. */
 function listeningAudio(card) {
   const { item } = card
@@ -225,7 +350,12 @@ function listeningAudio(card) {
     case 'chunk:listen':
     case 'sight:listen':
     case 'lex:listen':
+    case 'rw:listen':
       return { audio: item.audio, fallbackText: item.say || item.en }
+    case 'irr:listen': {
+      const p = pastSound(item)
+      return { audio: p.audio, fallbackText: p.say }
+    }
     default:
       return null
   }
@@ -279,7 +409,22 @@ function buildCard(due) {
       return options.length >= 2 ? { ...base, options } : null
     }
     case 'lex:zh2en':
-      return item.zh ? base : null
+    case 'rw:zh2en':
+      return item.zh && item.en ? base : null
+    case 'rw:listen': {
+      if (!item.zh || !item.en) return null
+      const options = lexOptions(item)
+      return options.length >= 2 ? { ...base, options } : null
+    }
+    case 'irr:spell':
+      return item.base && item.past ? base : null
+    case 'irr:listen': {
+      if (!item.past) return null
+      const options = irrOptions(item)
+      return options.length >= 2 ? { ...base, options } : null
+    }
+    case 'irr:sentence':
+      return item.example?.en && item.example?.zh ? base : null
     default:
       return null
   }
@@ -341,7 +486,7 @@ function useFirstAnswer(card, onAnswered) {
     if (firstRef.current !== null) return
     firstRef.current = correct
     setFirst(correct)
-    if (!correct) recordMistake({ itemId: card.itemId, tag: 'review' })
+    if (!correct) recordMistake({ itemId: card.itemId, tag: mistakeTag(card.kind) })
     onAnswered?.(correct)
   }
   return [first, handle]
@@ -485,7 +630,7 @@ function SelfGradeCard({ card, prompt, front, back, onReveal, onGrade }) {
 
   function choose(rating) {
     const ok = rating !== Rating.Again
-    if (!ok) recordMistake({ itemId: card.itemId, tag: 'review' })
+    if (!ok) recordMistake({ itemId: card.itemId, tag: mistakeTag(card.kind) })
     onGrade(rating, ok, preview?.at)
   }
 
@@ -632,6 +777,8 @@ function SightReadCard({ card, onGrade }) {
 function LexZhCard({ card, onGrade }) {
   const w = card.item
   const text = w.say || w.en
+  // Reader words (rw_) say which reader they came from.
+  const source = w.readerId ? allReadersById[w.readerId]?.titleZh : null
   return (
     <SelfGradeCard
       card={card}
@@ -649,6 +796,208 @@ function LexZhCard({ card, onGrade }) {
             <IpaText ipa={w.ipa} ipaAlt={w.ipaAlt} className="review-answer__ipa" />
           </div>
           {meaningZh(w.zh) !== w.zh && <p className="review-answer__note muted">{w.zh}</p>}
+          {w.noteZh && <p className="review-answer__note muted">{w.noteZh}</p>}
+          {source && <p className="review-answer__note muted">来自阅读《{source}》</p>}
+        </div>
+      }
+    />
+  )
+}
+
+/* ---------- irregular verbs (iv_) ---------- */
+
+/** base → past, each with its IPA and a play button (shown once the card is answered). */
+function VerbForms({ verb }) {
+  const b = baseSound(verb)
+  const p = pastSound(verb)
+  return (
+    <div className="review-verb" lang="en">
+      <span className="review-verb__form">
+        <span className="review-verb__word">{verb.base}</span>
+        <IpaText ipa={verb.ipaBase} ipaAlt={verb.ipaBaseAlt} className="review-answer__ipa" />
+        <AudioButton audio={b.audio} text={b.say} ariaLabel={`播放原形 ${verb.base}`} />
+      </span>
+      <span className="review-verb__arrow" aria-hidden="true">
+        →
+      </span>
+      <span className="sr-only">过去式</span>
+      <span className="review-verb__form">
+        <span className="review-verb__word review-verb__word--past">{verb.past}</span>
+        <IpaText ipa={verb.ipaPast} ipaAlt={verb.ipaPastAlt} className="review-answer__ipa" />
+        <AudioButton audio={p.audio} text={p.say} ariaLabel={`播放过去式 ${verb.past}`} />
+      </span>
+    </div>
+  )
+}
+
+/** See base + meaning, type the past form. */
+function IrrSpellCard({ card, onGrade }) {
+  const v = card.item
+  const [typed, setTyped] = useState('')
+  const [result, setResult] = useState(null) // { correct, given }
+  const [first, handle] = useFirstAnswer(card)
+  const inputId = useId()
+
+  // Focus goes to the footer's 继续 (ObjectiveFooter); the live region below reads the verdict.
+  function finish(given) {
+    if (result) return
+    const correct = isPastForm(given, v)
+    setResult({ correct, given })
+    handle(correct)
+    const p = pastSound(v)
+    playAudio({ audio: p.audio, fallbackText: p.say }).catch(() => {})
+  }
+
+  function check(e) {
+    e.preventDefault()
+    if (typed.trim()) finish(typed)
+  }
+
+  const verdict = !result ? '' : result.correct ? `写对了：${v.past}` : pastMistakeZh(result.given, v)
+
+  return (
+    <>
+      <div className="ex">
+        <p className="ex__prompt">写出这个动词的过去式。</p>
+        <div className="review-self__front review-irr__front">
+          <div className="review-word" lang="en">
+            {v.base}
+          </div>
+          <div className="review-irr__zh">{v.zh}</div>
+        </div>
+        <form className="review-irr__form" onSubmit={check}>
+          <label className="sr-only" htmlFor={inputId}>
+            {v.base} 的过去式
+          </label>
+          <AnswerInput
+            id={inputId}
+            value={typed}
+            onChange={(e) => setTyped(e.target.value)}
+            disabled={Boolean(result)}
+            placeholder="过去式"
+          />
+          {!result && (
+            <div className="review-irr__actions">
+              <button type="submit" className="btn btn--primary" disabled={!typed.trim()}>
+                检查
+              </button>
+              <button type="button" className="btn btn--ghost" onClick={() => finish('')}>
+                想不起来，看答案
+              </button>
+            </div>
+          )}
+        </form>
+        <p className="sr-only" role="status" aria-live="polite">
+          {verdict}
+        </p>
+        {result && (
+          <div
+            className={`feedback ${result.correct ? 'feedback--ok' : 'feedback--bad'} ex__feedback review-irr__feedback`}
+          >
+            <p className="ex__feedback-text">
+              {result.correct ? (
+                <>
+                  写对了：<span lang="en">{v.base}</span> 的过去式是 <strong lang="en">{v.past}</strong>。
+                </>
+              ) : (
+                pastMistakeZh(result.given, v)
+              )}
+            </p>
+            <VerbForms verb={v} />
+            {!result.correct && v.groupZh && <p className="review-answer__note muted">记法：{v.groupZh}</p>}
+          </div>
+        )}
+      </div>
+      {first !== null && <ObjectiveFooter cardKey={card.key} correct={first} onGrade={(r, at) => onGrade(r, first, at)} />}
+    </>
+  )
+}
+
+/** Hear the past form, pick which verb it belongs to. */
+function IrrListenCard({ card, onGrade }) {
+  const v = card.item
+  const p = pastSound(v)
+  const [first, handle] = useFirstAnswer(card)
+  return (
+    <>
+      <ListenPick
+        target={{ en: v.past, say: v.sayPast || undefined, audio: p.audio }}
+        options={card.options}
+        correctId={v.id}
+        onResult={(ok) => handle(ok)}
+        prompt="听一个过去式，选出它是哪个动词变来的。"
+        showSubBefore
+      />
+      {first !== null && (
+        <div className="review-irr__after">
+          <p className="review-card__note muted review-irr__note">刚才听到的是 {v.past}：</p>
+          <VerbForms verb={v} />
+        </div>
+      )}
+      {first !== null && <ObjectiveFooter cardKey={card.key} correct={first} onGrade={(r, at) => onGrade(r, first, at)} />}
+    </>
+  )
+}
+
+/** See the example's Chinese and the base verb; say or write it in English; reveal and self-grade. */
+function IrrSentenceCard({ card, onGrade }) {
+  const v = card.item
+  const ex = v.example
+  const exText = ex.say || ex.en
+  const [typed, setTyped] = useState('')
+  const [revealed, setRevealed] = useState(false)
+  const inputId = useId()
+  const [before, hit, after] = splitOnPast(ex.en, v.past)
+  const given = typed.trim()
+  const diff = revealed && given ? wordDiff(given, ex.en) : null
+  return (
+    <SelfGradeCard
+      card={card}
+      onGrade={onGrade}
+      prompt="用英语说出这句话（讲的是过去的事）。可以说出声，也可以写下来，再看答案。"
+      front={
+        <div className="review-irr__sentence">
+          <div className="review-zh">{ex.zh}</div>
+          <p className="review-irr__use">
+            用到的动词：<strong lang="en">{v.base}</strong>
+            <span className="muted">（{meaningZh(v.zh)}）</span>
+          </p>
+          <label className="sr-only" htmlFor={inputId}>
+            写下你的英语句子（选填）
+          </label>
+          <AnswerInput
+            id={inputId}
+            className="review-irr__input"
+            value={typed}
+            onChange={(e) => setTyped(e.target.value)}
+            disabled={revealed}
+            placeholder="写下来（选填）"
+          />
+        </div>
+      }
+      onReveal={() => {
+        setRevealed(true)
+        playAudio({ audio: ex.audio, fallbackText: exText }).catch(() => {})
+      }}
+      back={
+        <div className="review-answer review-answer--stack">
+          <p className="review-answer__en review-irr__example" lang="en">
+            {before}
+            {hit ? <mark className="review-irr__mark">{hit}</mark> : null}
+            {after}
+          </p>
+          <AudioButton audio={ex.audio} text={exText} slow label="听例句" />
+          <VerbForms verb={v} />
+          {diff && (
+            <div className="review-irr__diff">
+              <p className="review-answer__note muted">
+                {diff.correct
+                  ? '你写的和例句一样。'
+                  : `和例句对照：${diffSummaryZh(diff)}。意思对、过去式 ${v.past} 用对了，就算记得。`}
+              </p>
+              {!diff.correct && <DiffView diff={diff} />}
+            </div>
+          )}
         </div>
       }
     />
@@ -667,6 +1016,11 @@ const CARD_VIEWS = {
   'sight:listen': SightListenCard,
   'lex:listen': LexListenCard,
   'lex:zh2en': LexZhCard,
+  'rw:listen': LexListenCard,
+  'rw:zh2en': LexZhCard,
+  'irr:spell': IrrSpellCard,
+  'irr:listen': IrrListenCard,
+  'irr:sentence': IrrSentenceCard,
 }
 
 /* ---------- page ---------- */
@@ -774,7 +1128,7 @@ export default function Review() {
       due.length > SESSION_CAP ? `每轮最多 ${SESSION_CAP} 张，做完可以再来一轮。` : ''
     }`
   else if (hasCards) lead = '现在没有到期的卡片。按遗忘规律，快忘的时候再复习，记得最牢。'
-  else lead = '学过的字母、单词、视觉词、语块和 S1 课文单词会自动进入这里，按遗忘规律安排复习。'
+  else lead = '学过的字母、单词、视觉词、语块和课文单词会自动进入这里，不规则动词和阅读里的生词也可以手动加入。系统按遗忘规律安排复习。'
 
   return (
     <>

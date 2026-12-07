@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useUpdateReady } from '../lib/appUpdate'
-import { s1Unlocked } from '../lib/learning'
 import { focusQuietly } from '../lib/motion'
 import { useStore } from '../lib/storage'
-import { courseTarget } from '../lib/today'
+import { courseTarget, currentStage } from '../lib/today'
 import CapabilityNotice from './CapabilityNotice'
 import ErrorBoundary from './ErrorBoundary'
 import ThemeToggle from './ThemeToggle'
@@ -42,24 +41,29 @@ const IconBook = (p) => (
   </svg>
 )
 
-/** Paths that belong to the "课程" tab (its link target changes with progress). */
+/** Paths that belong to the "课程" tab (its link target changes with progress): S0 phonics, S1 and S2
+ * lessons (/lesson/s1-… and /lesson/s2-…), gates, readers and S2 stories. */
 const COURSE_PREFIXES = ['/phonics', '/lesson/', '/test/', '/reader']
 const isCoursePath = (pathname) => COURSE_PREFIXES.some((p) => pathname === p || pathname.startsWith(p.endsWith('/') ? p : `${p}/`))
 
 /**
  * Navigation. `tab`: shown in the mobile tab bar (keep ≤ 6). `wide`: header nav only from 1024px
  * (760–1023px shows the core set). `course`: link target and active state computed from progress.
+ * stage: 0 (phonics), 1 (S1 open) or 2 (S2 open), see lib/today.currentStage.
  */
-function navItems(inS1, coursePath) {
+function navItems(stage, coursePath) {
+  const inS1 = stage >= 1
+  const inS2 = stage >= 2
   return [
     { to: '/', label: '今日', icon: IconHome, end: true, tab: true },
     { to: coursePath, label: '课程', icon: IconBlocks, tab: true, course: true },
     { to: '/map', label: '地图', icon: IconMap, tab: true },
-    { to: '/alphabet', label: '字母', wide: true },
+    // S2 swaps the S0 helpers (字母, 语块) in the wide header for the mistakes book and the diary.
+    inS2 ? { to: '/mistakes', label: '错题本', wide: true } : { to: '/alphabet', label: '字母', wide: true },
     { to: '/pairs', label: '听辨', icon: IconEar, tab: true },
-    // The 6th tab follows the stage: S0 survival chunks, then the S1 grammar cards.
+    // The 6th tab follows the stage: S0 survival chunks, then the grammar cards (S1 and S2).
     // The current stage's one is part of the core set at 760–1023px too (not `wide`).
-    { to: '/chunks', label: '语块', icon: IconChat, tab: !inS1, wide: inS1 },
+    inS2 ? { to: '/write', label: '写作', wide: true } : { to: '/chunks', label: '语块', icon: IconChat, tab: !inS1, wide: inS1 },
     { to: '/grammar', label: '语法', icon: IconBook, tab: inS1, wide: !inS1 },
     { to: '/review', label: '复习', icon: IconCards, tab: true },
   ]
@@ -80,6 +84,11 @@ const TITLES = {
   '/sounds': '单音',
   '/me': '我的名片',
   '/reader': '读物',
+  '/mistakes': '错题本',
+  '/write': '写作',
+  '/portfolio': '我的作品集',
+  '/links': '站外资源',
+  '/irregular': '不规则动词',
 }
 
 const PREFIX_TITLES = [
@@ -88,6 +97,7 @@ const PREFIX_TITLES = [
   ['/grammar/', '语法卡'],
   ['/test/', '关卡'],
   ['/reader/', '读物'],
+  ['/write/', '写作'],
 ]
 
 function pageZh(pathname) {
@@ -133,7 +143,7 @@ function SvgDefs() {
 export default function Layout() {
   const { pathname } = useLocation()
   const [progress] = useStore((st) => st.progress)
-  const nav = navItems(s1Unlocked(progress), courseTarget(progress))
+  const nav = navItems(currentStage(progress), courseTarget(progress))
   const [scrolled, setScrolled] = useState(false)
   const mainRef = useRef(null)
   const firstRoute = useRef(true)

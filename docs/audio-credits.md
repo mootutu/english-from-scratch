@@ -4,8 +4,8 @@
 
 本文件由 `npm run fetch:audio`（scripts/fetch-commons-audio.mjs）根据 `content/audio-sources.json` 自动生成，请不要手工修改。
 
-- 共 419 个文件：CC BY-SA 3.0 344 个，CC0 17 个，Public domain 25 个，CC BY 4.0 28 个，CC BY-SA 4.0 5 个
-- **单词**（S0 拼读词、对立词、高频词和 S1 词汇）：美式英语真人录音，默认用 Commons 上的 `En-us-<单词>` 系列。没有 En-us 录音或录音有问题的词，改用其他美式录音（见 `content/audio-sources.json` 的 `wordOverrides`）；American、black、cheap、come、fan、food、fool、glasses、gym、look、piano、school、to、wallet 是 Lingua Libre 上 Grendelkhan 的录音，美国 Connecticut 口音（据 Wiktionary 对其录音的口音标注）；T-shirt 是 Lingua Libre 上 Persent101 的录音，美国口音（据 Wiktionary 对其录音的口音标注）；cookie、supermarket 是 Lingua Libre 上 Simplificationalizer 的录音，美国 New Jersey 口音（据 Wiktionary 对其录音的口音标注）；shelf 是 Lingua Libre 上 Naomi Persephone Amethyst (NaomiAmethyst) 的录音，美国通用口音（General American，据 Wiktionary 对其录音的口音标注）；soccer 是 Lingua Libre 上 StalJosA 的录音，美国通用口音（General American，据 Wiktionary 对其录音的口音标注）。
+- 共 523 个文件：CC BY-SA 3.0 439 个，CC0 19 个，Public domain 31 个，CC BY 4.0 28 个，CC BY-SA 4.0 6 个
+- **单词**（S0 拼读词、对立词、高频词、S1/S2 词汇和不规则动词的原形与过去式）：美式英语真人录音，默认用 Commons 上的 `En-us-<单词>` 系列。没有 En-us 录音或录音有问题的词，改用其他美式录音（见 `content/audio-sources.json` 的 `wordOverrides`）；American、black、cheap、come、did、fan、food、fool、glasses、gym、look、piano、school、to、wallet 是 Lingua Libre 上 Grendelkhan 的录音，美国 Connecticut 口音（据 Wiktionary 对其录音的口音标注）；T-shirt 是 Lingua Libre 上 Persent101 的录音，美国口音（据 Wiktionary 对其录音的口音标注）；cookie、picnic、supermarket 是 Lingua Libre 上 Simplificationalizer 的录音，美国 New Jersey 口音（据 Wiktionary 对其录音的口音标注）；shelf 是 Lingua Libre 上 Naomi Persephone Amethyst (NaomiAmethyst) 的录音，美国通用口音（General American，据 Wiktionary 对其录音的口音标注）；soccer 是 Lingua Libre 上 StalJosA 的录音，美国通用口音（General American，据 Wiktionary 对其录音的口音标注）。
 - **the、a**：用弱读录音（En-us-the-unstressed /ðə/、En-us-a-unstressed /ə/），和高频词页面上的音标一致。
 - **音素和字母音**：美式英语的单音录音（每个文件只有一个音，来自 Feed the Monster，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，许可声明见其 [LICENSE](https://github.com/curiouslearning/FeedTheMonster/blob/60ab8c058026a2543c8187bdd59e4218358db6b6/LICENSE)），用于字母音、拼读和拼写题。
 - **/θ/、/ð/、/ŋ/、/ə/**：Feed the Monster 没有这几个音，暂用语音学的 IPA 标准音样本（不是美式英语录音；辅音样本约 2 秒，把这个辅音放在几个音节里示范，所以拼读时这三个辅音只高亮、不发声）。双元音还没有样本，继续用例词代读。
@@ -21,7 +21,7 @@
 - **notebook**：Commons 上只有英格兰南部口音的 Lingua Libre 录音（Vealhurl），没有美式录音。
 - **hobby**：Commons 上只有英国口音的 Lingua Libre 录音，没有美式录音。
 - **drugstore**：Commons 上只有英式录音（En-uk-drugstore.ogg），没有美式录音。
-- 多词词条（the US、the UK、living room、next to、get up、take a shower、have breakfast、go to work、go home、have dinner、go to bed、at home、have lunch、watch TV、take the bus、do homework、wake up、video game、stay home、listen to music、go out、ride a bike）：只有单词有录音，多词词条一律用 TTS。
+- 多词词条（the US、the UK、living room、next to、get up、take a shower、have breakfast、go to work、go home、have dinner、go to bed、at home、have lunch、watch TV、take the bus、do homework、wake up、video game、stay home、listen to music、go out、ride a bike、hardly ever、do the dishes、do the laundry、get dressed、brush my teeth、take out the trash、go for a walk、look for、wait for、bus stop、work from home、take a nap、lunch break、take photos、play cards、fly a kite）：只有单词有录音，多词词条一律用 TTS。
 
 ## 单词与对立词（S0 拼读）
 
@@ -148,7 +148,7 @@
 | `words/yes.mp3` | [En-us-yes.ogg](https://commons.wikimedia.org/wiki/File:En-us-yes.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/zip.mp3` | [En-us-zip.ogg](https://commons.wikimedia.org/wiki/File:En-us-zip.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 
-## 高频词与 S1 词汇
+## 高频词与 S1/S2 词汇
 
 | 文件 | 来源 | 作者 | 许可证 |
 |---|---|---|---|
@@ -189,11 +189,14 @@
 | `words/behind.mp3` | [En-us-behind.ogg](https://commons.wikimedia.org/wiki/File:En-us-behind.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/bird.mp3` | [En-us-bird.ogg](https://commons.wikimedia.org/wiki/File:En-us-bird.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/blue.mp3` | [En-us-blue.ogg](https://commons.wikimedia.org/wiki/File:En-us-blue.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/boat.mp3` | [En-us-boat.ogg](https://commons.wikimedia.org/wiki/File:En-us-boat.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/book.mp3` | [En-us-book.ogg](https://commons.wikimedia.org/wiki/File:En-us-book.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/boss.mp3` | [En-us-boss.ogg](https://commons.wikimedia.org/wiki/File:En-us-boss.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/bottle.mp3` | [En-us-bottle.ogg](https://commons.wikimedia.org/wiki/File:En-us-bottle.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/boy.mp3` | [En-us-boy.ogg](https://commons.wikimedia.org/wiki/File:En-us-boy.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/bread.mp3` | [En-us-bread.ogg](https://commons.wikimedia.org/wiki/File:En-us-bread.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/brother.mp3` | [En-us-brother.ogg](https://commons.wikimedia.org/wiki/File:En-us-brother.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/busy.mp3` | [En-us-busy.ogg](https://commons.wikimedia.org/wiki/File:En-us-busy.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/but.mp3` | [En-us-but.ogg](https://commons.wikimedia.org/wiki/File:En-us-but.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/buy.mp3` | [En-us-buy.ogg](https://commons.wikimedia.org/wiki/File:En-us-buy.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/call.mp3` | [En-us-call.ogg](https://commons.wikimedia.org/wiki/File:En-us-call.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
@@ -204,6 +207,7 @@
 | `words/cent.mp3` | [En-us-cent.ogg](https://commons.wikimedia.org/wiki/File:En-us-cent.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/chair.mp3` | [En-us-chair.ogg](https://commons.wikimedia.org/wiki/File:En-us-chair.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/cheap.mp3` | [LL-Q1860 (eng)-Grendelkhan-cheap.wav](https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-cheap.wav) | Grendelkhan | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
+| `words/check.mp3` | [En-us-check.ogg](https://commons.wikimedia.org/wiki/File:En-us-check.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/chicken.mp3` | [En-us-chicken.ogg](https://commons.wikimedia.org/wiki/File:En-us-chicken.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/child.mp3` | [En-us-child.ogg](https://commons.wikimedia.org/wiki/File:En-us-child.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/city.mp3` | [En-us-city.ogg](https://commons.wikimedia.org/wiki/File:En-us-city.ogg) | Muke Tever (User:Muke) | Public domain |
@@ -215,10 +219,13 @@
 | `words/cook.mp3` | [En-us-cook.ogg](https://commons.wikimedia.org/wiki/File:En-us-cook.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/cookie.mp3` | [LL-Q1860 (eng)-Simplificationalizer-cookie.wav](https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Simplificationalizer-cookie.wav) | Simplificationalizer | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
 | `words/country.mp3` | [En-us-country.ogg](https://commons.wikimedia.org/wiki/File:En-us-country.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/coworker.mp3` | [En-us-coworker.ogg](https://commons.wikimedia.org/wiki/File:En-us-coworker.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/cry.mp3` | [En-us-cry.ogg](https://commons.wikimedia.org/wiki/File:En-us-cry.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/cute.mp3` | [En-us-cute.ogg](https://commons.wikimedia.org/wiki/File:En-us-cute.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/dance.mp3` | [En-us-dance.ogg](https://commons.wikimedia.org/wiki/File:En-us-dance.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/day.mp3` | [En-us-day.ogg](https://commons.wikimedia.org/wiki/File:En-us-day.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/desk.mp3` | [En-us-desk.ogg](https://commons.wikimedia.org/wiki/File:En-us-desk.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/different.mp3` | [En-us-different.ogg](https://commons.wikimedia.org/wiki/File:En-us-different.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/do.mp3` | [En-us-do-verb.ogg](https://commons.wikimedia.org/wiki/File:En-us-do-verb.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/doctor.mp3` | [En-us-doctor.ogg](https://commons.wikimedia.org/wiki/File:En-us-doctor.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/does.mp3` | [En-us-does-todo.ogg](https://commons.wikimedia.org/wiki/File:En-us-does-todo.ogg) | Dvortygirl | Public domain |
@@ -233,8 +240,12 @@
 | `words/eat.mp3` | [En-us-eat.ogg](https://commons.wikimedia.org/wiki/File:En-us-eat.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/egg.mp3` | [En-us-egg.ogg](https://commons.wikimedia.org/wiki/File:En-us-egg.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/eighty.mp3` | [En-us-eighty.ogg](https://commons.wikimedia.org/wiki/File:En-us-eighty.ogg) | TheDaveRoss | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/email.mp3` | [En-us-email.ogg](https://commons.wikimedia.org/wiki/File:En-us-email.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/engineer.mp3` | [En-us-engineer.ogg](https://commons.wikimedia.org/wiki/File:En-us-engineer.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/enough.mp3` | [En-us-enough.ogg](https://commons.wikimedia.org/wiki/File:En-us-enough.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/evening.mp3` | [En-us-evening (noun).ogg](https://commons.wikimedia.org/wiki/File:En-us-evening_(noun).ogg) | Muke Tever (User:Muke) | Public domain |
+| `words/everyone.mp3` | [En-us-everyone.ogg](https://commons.wikimedia.org/wiki/File:En-us-everyone.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/exercise.mp3` | [En-us-exercise.ogg](https://commons.wikimedia.org/wiki/File:En-us-exercise.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/expensive.mp3` | [En-us-expensive.ogg](https://commons.wikimedia.org/wiki/File:En-us-expensive.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/eye.mp3` | [En-us-eye.ogg](https://commons.wikimedia.org/wiki/File:En-us-eye.ogg) | Muke Tever (User:Muke) | Public domain |
 | `words/family.mp3` | [En-us-family.ogg](https://commons.wikimedia.org/wiki/File:En-us-family.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
@@ -264,6 +275,7 @@
 | `words/her.mp3` | [En-us-her.ogg](https://commons.wikimedia.org/wiki/File:En-us-her.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/here.mp3` | [En-us-here.ogg](https://commons.wikimedia.org/wiki/File:En-us-here.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/his.mp3` | [En-us-his.ogg](https://commons.wikimedia.org/wiki/File:En-us-his.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/hold.mp3` | [En-us-hold.ogg](https://commons.wikimedia.org/wiki/File:En-us-hold.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/hospital.mp3` | [En-us-hospital.ogg](https://commons.wikimedia.org/wiki/File:En-us-hospital.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/hour.mp3` | [En-us-hour.ogg](https://commons.wikimedia.org/wiki/File:En-us-hour.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/how.mp3` | [En-us-how.ogg](https://commons.wikimedia.org/wiki/File:En-us-how.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
@@ -280,21 +292,25 @@
 | `words/key.mp3` | [En-us-key.ogg](https://commons.wikimedia.org/wiki/File:En-us-key.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/kitchen.mp3` | [En-us-kitchen.ogg](https://commons.wikimedia.org/wiki/File:En-us-kitchen.ogg) | EncycloPetey | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/know.mp3` | [En-us-know.ogg](https://commons.wikimedia.org/wiki/File:En-us-know.ogg) | Dvortygirl | Public domain |
+| `words/lake.mp3` | [En-us-lake.ogg](https://commons.wikimedia.org/wiki/File:En-us-lake.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/lamp.mp3` | [En-us-lamp.ogg](https://commons.wikimedia.org/wiki/File:En-us-lamp.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/laptop.mp3` | [En-us-laptop.ogg](https://commons.wikimedia.org/wiki/File:En-us-laptop.ogg) | G. Allen Morris III | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | `words/large.mp3` | [En-us-large.ogg](https://commons.wikimedia.org/wiki/File:En-us-large.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/late.mp3` | [En-us-late.ogg](https://commons.wikimedia.org/wiki/File:En-us-late.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/laugh.mp3` | [En-us-laugh.ogg](https://commons.wikimedia.org/wiki/File:En-us-laugh.ogg) | Dvortygirl | Public domain |
 | `words/learn.mp3` | [En-us-learn.ogg](https://commons.wikimedia.org/wiki/File:En-us-learn.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/left.mp3` | [En-us-left.ogg](https://commons.wikimedia.org/wiki/File:En-us-left.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/library.mp3` | [En-us-library.ogg](https://commons.wikimedia.org/wiki/File:En-us-library.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/like.mp3` | [En-us-like.ogg](https://commons.wikimedia.org/wiki/File:En-us-like.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/live.mp3` | [En-us-live-verb.ogg](https://commons.wikimedia.org/wiki/File:En-us-live-verb.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/look.mp3` | [LL-Q1860 (eng)-Grendelkhan-look.wav](https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-look.wav) | Grendelkhan | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
+| `words/make.mp3` | [En-us-make.ogg](https://commons.wikimedia.org/wiki/File:En-us-make.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/manager.mp3` | [En-us-manager.ogg](https://commons.wikimedia.org/wiki/File:En-us-manager.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/many.mp3` | [En-us-many.ogg](https://commons.wikimedia.org/wiki/File:En-us-many.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/me.mp3` | [En-us-me.ogg](https://commons.wikimedia.org/wiki/File:En-us-me.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/medicine.mp3` | [En-us-medicine.ogg](https://commons.wikimedia.org/wiki/File:En-us-medicine.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/medium.mp3` | [En-us-medium.ogg](https://commons.wikimedia.org/wiki/File:En-us-medium.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/meeting.mp3` | [En-us-meeting.ogg](https://commons.wikimedia.org/wiki/File:En-us-meeting.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/milk.mp3` | [En-us-milk.ogg](https://commons.wikimedia.org/wiki/File:En-us-milk.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/minute.mp3` | [En-us-minute-noun.ogg](https://commons.wikimedia.org/wiki/File:En-us-minute-noun.ogg) | Dvortygirl | Public domain |
 | `words/money.mp3` | [En-us-money.ogg](https://commons.wikimedia.org/wiki/File:En-us-money.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
@@ -312,16 +328,19 @@
 | `words/night.mp3` | [En-us-night.ogg](https://commons.wikimedia.org/wiki/File:En-us-night.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/ninety.mp3` | [En-us-ninety.ogg](https://commons.wikimedia.org/wiki/File:En-us-ninety.ogg) | TheDaveRoss | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/no.mp3` | [En-us-no.ogg](https://commons.wikimedia.org/wiki/File:En-us-no.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/noisy.mp3` | [En-us-noisy.ogg](https://commons.wikimedia.org/wiki/File:En-us-noisy.ogg) | Neskaya | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/noodles.mp3` | [En-us-noodles.ogg](https://commons.wikimedia.org/wiki/File:En-us-noodles.ogg) | Dvortygirl | Public domain |
 | `words/now.mp3` | [En-us-now.ogg](https://commons.wikimedia.org/wiki/File:En-us-now.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/number.mp3` | [En-us-number.ogg](https://commons.wikimedia.org/wiki/File:En-us-number.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/nurse.mp3` | [En-us-nurse.ogg](https://commons.wikimedia.org/wiki/File:En-us-nurse.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/o_clock.mp3` | [En-us-o'clock.ogg](https://commons.wikimedia.org/wiki/File:En-us-o%27clock.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/of.mp3` | [En-us-of.ogg](https://commons.wikimedia.org/wiki/File:En-us-of.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/office.mp3` | [En-us-office.ogg](https://commons.wikimedia.org/wiki/File:En-us-office.ogg) | Dvortygirl | Public domain |
 | `words/often.mp3` | [En-us-often.ogg](https://commons.wikimedia.org/wiki/File:En-us-often.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/old.mp3` | [En-us-old.ogg](https://commons.wikimedia.org/wiki/File:En-us-old.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/on.mp3` | [En-us-on.ogg](https://commons.wikimedia.org/wiki/File:En-us-on.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/one.mp3` | [En-us-one.ogg](https://commons.wikimedia.org/wiki/File:En-us-one.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/online.mp3` | [En-us-online.ogg](https://commons.wikimedia.org/wiki/File:En-us-online.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/only.mp3` | [En-us-only.ogg](https://commons.wikimedia.org/wiki/File:En-us-only.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/paint.mp3` | [En-us-paint.ogg](https://commons.wikimedia.org/wiki/File:En-us-paint.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/parents.mp3` | [En-us-parents.ogg](https://commons.wikimedia.org/wiki/File:En-us-parents.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
@@ -333,11 +352,14 @@
 | `words/phone.mp3` | [En-us-phone.ogg](https://commons.wikimedia.org/wiki/File:En-us-phone.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/photo.mp3` | [En-us-photo.ogg](https://commons.wikimedia.org/wiki/File:En-us-photo.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/piano.mp3` | [LL-Q1860 (eng)-Grendelkhan-piano.wav](https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-piano.wav) | Grendelkhan | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
+| `words/picnic.mp3` | [LL-Q1860 (eng)-Simplificationalizer-picnic.wav](https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Simplificationalizer-picnic.wav) | Simplificationalizer | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
 | `words/ping-pong.mp3` | [En-us-ping-pong.ogg](https://commons.wikimedia.org/wiki/File:En-us-ping-pong.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/play.mp3` | [En-us-play.ogg](https://commons.wikimedia.org/wiki/File:En-us-play.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/question.mp3` | [En-us-question.ogg](https://commons.wikimedia.org/wiki/File:En-us-question.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/quiet.mp3` | [En-us-quiet.ogg](https://commons.wikimedia.org/wiki/File:En-us-quiet.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/rabbit.mp3` | [En-us-rabbit.ogg](https://commons.wikimedia.org/wiki/File:En-us-rabbit.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/read.mp3` | [En-us-read.ogg](https://commons.wikimedia.org/wiki/File:En-us-read.ogg) | Dvortygirl | Public domain |
+| `words/relax.mp3` | [En-us-relax.ogg](https://commons.wikimedia.org/wiki/File:En-us-relax.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/rest.mp3` | [En-us-rest.ogg](https://commons.wikimedia.org/wiki/File:En-us-rest.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/rice.mp3` | [En-us-rice.ogg](https://commons.wikimedia.org/wiki/File:En-us-rice.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/right.mp3` | [En-us-right.ogg](https://commons.wikimedia.org/wiki/File:En-us-right.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
@@ -358,6 +380,7 @@
 | `words/size.mp3` | [En-us-size.ogg](https://commons.wikimedia.org/wiki/File:En-us-size.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/sleep.mp3` | [En-us-sleep.ogg](https://commons.wikimedia.org/wiki/File:En-us-sleep.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/small.mp3` | [En-us-small.ogg](https://commons.wikimedia.org/wiki/File:En-us-small.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/smile.mp3` | [En-us-smile.ogg](https://commons.wikimedia.org/wiki/File:En-us-smile.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/so.mp3` | [En-us-so.ogg](https://commons.wikimedia.org/wiki/File:En-us-so.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/soccer.mp3` | [LL-Q1860 (eng)-StalJosA-Soccer.wav](https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-StalJosA-Soccer.wav) | StalJosA | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
 | `words/sofa.mp3` | [En-us-sofa.ogg](https://commons.wikimedia.org/wiki/File:En-us-sofa.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
@@ -367,6 +390,7 @@
 | `words/sport.mp3` | [En-us-sport.ogg](https://commons.wikimedia.org/wiki/File:En-us-sport.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/start.mp3` | [En-us-start.ogg](https://commons.wikimedia.org/wiki/File:En-us-start.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/station.mp3` | [En-us-station.ogg](https://commons.wikimedia.org/wiki/File:En-us-station.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/still.mp3` | [En-us-still.ogg](https://commons.wikimedia.org/wiki/File:En-us-still.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/stomach.mp3` | [En-us-stomach.ogg](https://commons.wikimedia.org/wiki/File:En-us-stomach.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/street.mp3` | [En-us-street.ogg](https://commons.wikimedia.org/wiki/File:En-us-street.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/student.mp3` | [En-us-student.ogg](https://commons.wikimedia.org/wiki/File:En-us-student.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
@@ -376,6 +400,7 @@
 | `words/swim.mp3` | [En-us-swim.ogg](https://commons.wikimedia.org/wiki/File:En-us-swim.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/table.mp3` | [En-us-table.ogg](https://commons.wikimedia.org/wiki/File:En-us-table.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/tail.mp3` | [En-us-tail.ogg](https://commons.wikimedia.org/wiki/File:En-us-tail.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/talk.mp3` | [En-us-talk.ogg](https://commons.wikimedia.org/wiki/File:En-us-talk.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/tea.mp3` | [En-us-tea.ogg](https://commons.wikimedia.org/wiki/File:En-us-tea.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/teach.mp3` | [En-us-teach.ogg](https://commons.wikimedia.org/wiki/File:En-us-teach.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/teacher.mp3` | [En-us-teacher.ogg](https://commons.wikimedia.org/wiki/File:En-us-teacher.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
@@ -389,14 +414,18 @@
 | `words/tired.mp3` | [En-us-tired.ogg](https://commons.wikimedia.org/wiki/File:En-us-tired.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/to.mp3` | [LL-Q1860 (eng)-Grendelkhan-to.wav](https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-to.wav) | Grendelkhan | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
 | `words/today.mp3` | [En-us-today.ogg](https://commons.wikimedia.org/wiki/File:En-us-today.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/together.mp3` | [En-us-together.ogg](https://commons.wikimedia.org/wiki/File:En-us-together.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/tomorrow.mp3` | [En-us-tomorrow.ogg](https://commons.wikimedia.org/wiki/File:En-us-tomorrow.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/too.mp3` | [En-us-too.ogg](https://commons.wikimedia.org/wiki/File:En-us-too.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/tree.mp3` | [En-us-tree.ogg](https://commons.wikimedia.org/wiki/File:En-us-tree.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/turn.mp3` | [En-us-turn.ogg](https://commons.wikimedia.org/wiki/File:En-us-turn.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/turtle.mp3` | [En-us-turtle.ogg](https://commons.wikimedia.org/wiki/File:En-us-turtle.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/twice.mp3` | [En-us-twice.ogg](https://commons.wikimedia.org/wiki/File:En-us-twice.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/two.mp3` | [En-us-two.ogg](https://commons.wikimedia.org/wiki/File:En-us-two.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/umbrella.mp3` | [En-us-umbrella.ogg](https://commons.wikimedia.org/wiki/File:En-us-umbrella.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/under.mp3` | [En-us-under.ogg](https://commons.wikimedia.org/wiki/File:En-us-under.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/understand.mp3` | [En-us-understand.ogg](https://commons.wikimedia.org/wiki/File:En-us-understand.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/uniform.mp3` | [En-us-uniform.ogg](https://commons.wikimedia.org/wiki/File:En-us-uniform.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/usually.mp3` | [En-us-usually.ogg](https://commons.wikimedia.org/wiki/File:En-us-usually.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/walk.mp3` | [En-us-walk.ogg](https://commons.wikimedia.org/wiki/File:En-us-walk.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/wall.mp3` | [En-us-wall.ogg](https://commons.wikimedia.org/wiki/File:En-us-wall.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
@@ -404,8 +433,11 @@
 | `words/was.mp3` | [En-us-was.ogg](https://commons.wikimedia.org/wiki/File:En-us-was.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/wash.mp3` | [En-us-wash.ogg](https://commons.wikimedia.org/wiki/File:En-us-wash.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/water.mp3` | [En-us-water.ogg](https://commons.wikimedia.org/wiki/File:En-us-water.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/wave.mp3` | [En-us-wave.ogg](https://commons.wikimedia.org/wiki/File:En-us-wave.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/we.mp3` | [En-us-we.ogg](https://commons.wikimedia.org/wiki/File:En-us-we.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/wear.mp3` | [En-us-wear.ogg](https://commons.wikimedia.org/wiki/File:En-us-wear.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/week.mp3` | [En-us-week.ogg](https://commons.wikimedia.org/wiki/File:En-us-week.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/weekday.mp3` | [En-us-weekday.ogg](https://commons.wikimedia.org/wiki/File:En-us-weekday.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/weekend.mp3` | [En-us-weekend.ogg](https://commons.wikimedia.org/wiki/File:En-us-weekend.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/well.mp3` | [En-us-well.ogg](https://commons.wikimedia.org/wiki/File:En-us-well.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/what.mp3` | [En-us-what.ogg](https://commons.wikimedia.org/wiki/File:En-us-what.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
@@ -419,6 +451,85 @@
 | `words/year.mp3` | [En-us-year.ogg](https://commons.wikimedia.org/wiki/File:En-us-year.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/you.mp3` | [En-us-you.ogg](https://commons.wikimedia.org/wiki/File:En-us-you.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `words/your.mp3` | [En-us-your.ogg](https://commons.wikimedia.org/wiki/File:En-us-your.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+
+## 不规则动词（S2，原形和过去式）
+
+和上面词汇共用的文件（如 make、come）只列在上面一次。
+
+| 文件 | 来源 | 作者 | 许可证 |
+|---|---|---|---|
+| `words/ate.mp3` | [En-us-ate.ogg](https://commons.wikimedia.org/wiki/File:En-us-ate.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/bought.mp3` | [En-us-bought.ogg](https://commons.wikimedia.org/wiki/File:En-us-bought.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/bring.mp3` | [En-us-bring.ogg](https://commons.wikimedia.org/wiki/File:En-us-bring.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/brought.mp3` | [En-us-brought.ogg](https://commons.wikimedia.org/wiki/File:En-us-brought.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/came.mp3` | [En-us-came.ogg](https://commons.wikimedia.org/wiki/File:En-us-came.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/catch.mp3` | [En-us-catch.ogg](https://commons.wikimedia.org/wiki/File:En-us-catch.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/caught.mp3` | [En-us-caught.ogg](https://commons.wikimedia.org/wiki/File:En-us-caught.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/cost.mp3` | [En-us-cost.ogg](https://commons.wikimedia.org/wiki/File:En-us-cost.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/cut.mp3` | [En-us-cut.ogg](https://commons.wikimedia.org/wiki/File:En-us-cut.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/did.mp3` | [LL-Q1860 (eng)-Grendelkhan-did.wav](https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-did.wav) | Grendelkhan | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
+| `words/drank.mp3` | [En-us-drank.ogg](https://commons.wikimedia.org/wiki/File:En-us-drank.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/draw.mp3` | [En-us-draw.ogg](https://commons.wikimedia.org/wiki/File:En-us-draw.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/drew.mp3` | [En-us-drew.ogg](https://commons.wikimedia.org/wiki/File:En-us-drew.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/drove.mp3` | [En-us-drove.ogg](https://commons.wikimedia.org/wiki/File:En-us-drove.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/feel.mp3` | [En-us-feel.ogg](https://commons.wikimedia.org/wiki/File:En-us-feel.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/felt.mp3` | [En-us-felt.ogg](https://commons.wikimedia.org/wiki/File:En-us-felt.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/find.mp3` | [En-us-find.ogg](https://commons.wikimedia.org/wiki/File:En-us-find.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/flew.mp3` | [En-us-flew.ogg](https://commons.wikimedia.org/wiki/File:En-us-flew.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/fly.mp3` | [En-us-fly.ogg](https://commons.wikimedia.org/wiki/File:En-us-fly.ogg) | Dvortygirl | Public domain |
+| `words/forget.mp3` | [En-us-forget.ogg](https://commons.wikimedia.org/wiki/File:En-us-forget.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/forgot.mp3` | [En-us-forgot.ogg](https://commons.wikimedia.org/wiki/File:En-us-forgot.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/found.mp3` | [En-us-found.ogg](https://commons.wikimedia.org/wiki/File:En-us-found.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/gave.mp3` | [En-us-gave.ogg](https://commons.wikimedia.org/wiki/File:En-us-gave.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/get.mp3` | [En-us-get.ogg](https://commons.wikimedia.org/wiki/File:En-us-get.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/give.mp3` | [En-us-give.ogg](https://commons.wikimedia.org/wiki/File:En-us-give.ogg) | Muke Tever (User:Muke) | Public domain |
+| `words/go.mp3` | [En-us-go.ogg](https://commons.wikimedia.org/wiki/File:En-us-go.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/got.mp3` | [En-us-got.ogg](https://commons.wikimedia.org/wiki/File:En-us-got.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/grew.mp3` | [En-us-grew.ogg](https://commons.wikimedia.org/wiki/File:En-us-grew.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/grow.mp3` | [En-us-grow.ogg](https://commons.wikimedia.org/wiki/File:En-us-grow.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/had.mp3` | [En-us-had.ogg](https://commons.wikimedia.org/wiki/File:En-us-had.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/hear.mp3` | [En-us-hear.ogg](https://commons.wikimedia.org/wiki/File:En-us-hear.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/heard.mp3` | [En-us-heard.ogg](https://commons.wikimedia.org/wiki/File:En-us-heard.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/keep.mp3` | [En-us-keep.ogg](https://commons.wikimedia.org/wiki/File:En-us-keep.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/kept.mp3` | [En-us-kept.ogg](https://commons.wikimedia.org/wiki/File:En-us-kept.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/knew.mp3` | [En-us-knew.ogg](https://commons.wikimedia.org/wiki/File:En-us-knew.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/leave.mp3` | [En-us-leave.ogg](https://commons.wikimedia.org/wiki/File:En-us-leave.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/lose.mp3` | [En-us-lose.ogg](https://commons.wikimedia.org/wiki/File:En-us-lose.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/lost.mp3` | [En-us-lost.ogg](https://commons.wikimedia.org/wiki/File:En-us-lost.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/made.mp3` | [En-us-made.ogg](https://commons.wikimedia.org/wiki/File:En-us-made.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/meet.mp3` | [En-us-meet.ogg](https://commons.wikimedia.org/wiki/File:En-us-meet.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/met.mp3` | [En-us-met.ogg](https://commons.wikimedia.org/wiki/File:En-us-met.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/paid.mp3` | [En-us-paid.ogg](https://commons.wikimedia.org/wiki/File:En-us-paid.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/pay.mp3` | [En-us-pay.ogg](https://commons.wikimedia.org/wiki/File:En-us-pay.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/put.mp3` | [En-us-put.ogg](https://commons.wikimedia.org/wiki/File:En-us-put.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/ran.mp3` | [En-us-ran.ogg](https://commons.wikimedia.org/wiki/File:En-us-ran.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/read_past.mp3` | [En-us-read-past.ogg](https://commons.wikimedia.org/wiki/File:En-us-read-past.ogg) | Dvortygirl | Public domain |
+| `words/ride.mp3` | [En-us-ride.ogg](https://commons.wikimedia.org/wiki/File:En-us-ride.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/rode.mp3` | [En-us-rode.ogg](https://commons.wikimedia.org/wiki/File:En-us-rode.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/sang.mp3` | [En-us-sang.ogg](https://commons.wikimedia.org/wiki/File:En-us-sang.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/sat.mp3` | [En-us-sat.ogg](https://commons.wikimedia.org/wiki/File:En-us-sat.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/saw.mp3` | [En-us-saw.ogg](https://commons.wikimedia.org/wiki/File:En-us-saw.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/say.mp3` | [En-us-say.ogg](https://commons.wikimedia.org/wiki/File:En-us-say.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/see.mp3` | [En-us-see.ogg](https://commons.wikimedia.org/wiki/File:En-us-see.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/send.mp3` | [En-us-send.ogg](https://commons.wikimedia.org/wiki/File:En-us-send.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/sent.mp3` | [En-us-sent.ogg](https://commons.wikimedia.org/wiki/File:En-us-sent.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/slept.mp3` | [En-us-slept.ogg](https://commons.wikimedia.org/wiki/File:En-us-slept.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/spend.mp3` | [En-us-spend.ogg](https://commons.wikimedia.org/wiki/File:En-us-spend.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/spent.mp3` | [En-us-spent.ogg](https://commons.wikimedia.org/wiki/File:En-us-spent.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/spoke.mp3` | [En-us-spoke.ogg](https://commons.wikimedia.org/wiki/File:En-us-spoke.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/stood.mp3` | [En-us-stood.ogg](https://commons.wikimedia.org/wiki/File:En-us-stood.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/swam.mp3` | [En-us-swam.ogg](https://commons.wikimedia.org/wiki/File:En-us-swam.ogg) | Sylvanmoon | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `words/take.mp3` | [En-us-take.ogg](https://commons.wikimedia.org/wiki/File:En-us-take.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/taught.mp3` | [En-us-taught.ogg](https://commons.wikimedia.org/wiki/File:En-us-taught.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/tell.mp3` | [En-us-tell.ogg](https://commons.wikimedia.org/wiki/File:En-us-tell.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/thought.mp3` | [En-us-thought.ogg](https://commons.wikimedia.org/wiki/File:En-us-thought.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/told.mp3` | [En-us-told.ogg](https://commons.wikimedia.org/wiki/File:En-us-told.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/took.mp3` | [En-us-took.ogg](https://commons.wikimedia.org/wiki/File:En-us-took.ogg) | Dvortygirl | Public domain |
+| `words/understood.mp3` | [En-us-understood.ogg](https://commons.wikimedia.org/wiki/File:En-us-understood.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/wake.mp3` | [En-us-wake.ogg](https://commons.wikimedia.org/wiki/File:En-us-wake.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/went.mp3` | [En-us-went.ogg](https://commons.wikimedia.org/wiki/File:En-us-went.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/woke.mp3` | [En-us-woke.ogg](https://commons.wikimedia.org/wiki/File:En-us-woke.ogg) | Neskaya | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `words/wrote.mp3` | [En-us-wrote.ogg](https://commons.wikimedia.org/wiki/File:En-us-wrote.ogg) | Dvortygirl | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 
 ## 单音录音（Feed the Monster，音素和字母音）
 

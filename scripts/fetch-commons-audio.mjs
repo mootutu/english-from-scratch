@@ -25,28 +25,57 @@ const wordTitle = (en) => sources.wordOverrides[en] || `File:En-us-${en}.ogg`
 for (const lesson of lessons) for (const w of lesson.words) if (w.audio) targets.set(w.audio, { title: wordTitle(w.en), kind: 'word' })
 for (const p of pairs) for (const side of [p.a, p.b]) if (side.audio) targets.set(side.audio, { title: wordTitle(side.en), kind: 'word' })
 
-// S0 sight words and S1 lexicon: single words only. Multi-word entries (audio null, or a space in
-// the spoken form) stay on TTS, and so do the words listed in "ttsOnly" (no trustworthy US recording).
+// S0 sight words, S1/S2 lexicon and S2 irregular verbs: single words only. Multi-word entries (audio
+// null, or a space in the spoken form) stay on TTS, and so do the words listed in "ttsOnly" (no
+// trustworthy US recording).
 const sightWords = existsSync(join(C, 'sight-words.json')) ? json('sight-words.json') : []
-const lexDir = join(C, 's1', 'lexicon')
-const lexicon = existsSync(lexDir)
-  ? readdirSync(lexDir).filter((f) => f.endsWith('.json')).sort().flatMap((f) => json(`s1/lexicon/${f}`))
-  : []
+const lexiconOf = (stage) => {
+  const dir = join(C, stage, 'lexicon')
+  return existsSync(dir)
+    ? readdirSync(dir).filter((f) => f.endsWith('.json')).sort().flatMap((f) => json(`${stage}/lexicon/${f}`))
+    : []
+}
+const irregularVerbs = existsSync(join(C, 's2', 'irregular-verbs.json')) ? json('s2/irregular-verbs.json') : []
 const ttsOnly = sources.ttsOnly || {}
+// An audio path that needs a recording other than the word's usual one (words/read_past.mp3 →
+// File:En-us-read-past.ogg, while "read" itself maps to the present-tense En-us-read.ogg).
+const pathOverrides = sources.pathOverrides || {}
 const ttsWords = new Map() // spoken word → reason it stays on TTS
 const multiWord = new Set() // entries that are not a single word
-for (const e of [...sightWords, ...lexicon]) {
+const SINGLE_WORD = /^[A-Za-z][A-Za-z'-]*$/
+/** Queue the recording of one word for an audio path (a path already queued keeps its entry: same word, same recording). */
+function addWord(word, path, kind) {
+  if (ttsOnly[word]) {
+    ttsWords.set(word, ttsOnly[word])
+    return
+  }
+  if (!targets.has(path)) targets.set(path, { title: pathOverrides[path] || wordTitle(word), kind })
+}
+for (const e of [...sightWords, ...lexiconOf('s1'), ...lexiconOf('s2')]) {
   const word = e.say || e.en
-  if (!e.audio || !/^[A-Za-z][A-Za-z'-]*$/.test(word)) {
+  if (!e.audio || !SINGLE_WORD.test(word)) {
     multiWord.add(e.en) // multi-word, digits, punctuation → TTS
     continue
   }
-  if (ttsOnly[word]) {
-    ttsWords.set(word, ttsOnly[word])
+  addWord(word, e.audio, 'vocab')
+}
+// Irregular verbs: the base form (audio) and the past form (audioPast). A past form without its own
+// file (audioPast null) is spoken by TTS from sayPast (src/lib/srs.js irrPastSound); check-content
+// forbids sharing the base form's file when the two sound different (read /riːd/ → read /red/). A past
+// form spelt like the base gets its own path and a "pathOverrides" entry for its recording.
+for (const v of irregularVerbs) {
+  if (v.audio && SINGLE_WORD.test(v.say || v.base)) addWord(v.say || v.base, v.audio, 'irr')
+  if (!v.audioPast) {
+    if (SINGLE_WORD.test(v.past)) {
+      ttsWords.set(
+        `${v.past}（${v.base} 的过去式${v.ipaPast ? ` ${v.ipaPast}` : ''}）`,
+        `没有单独的过去式录音；用 TTS 读「${v.sayPast || v.past}」。`,
+      )
+    }
     continue
   }
-  // A path shared with a phonics word keeps that entry (same word, same recording).
-  if (!targets.has(e.audio)) targets.set(e.audio, { title: wordTitle(word), kind: 'vocab' })
+  if (!SINGLE_WORD.test(v.past)) continue
+  addWord(v.past, v.audioPast, 'irr')
 }
 const iso = sources.isolatedSounds
 const isoTitle = (phonemeId) => iso?.files[phonemeId] && `FTM:${iso.files[phonemeId]}`
@@ -185,7 +214,9 @@ for (let i = 0; i < titles.length; i += 40) {
 // Fill in authors that extmetadata leaves out (e.g. the IPA samples by Peter Isotalo).
 for (const [title, m] of meta) {
   if (m && !m.artist) {
-    m.artist = await authorFromWikitext(title)
+    const fromText = await authorFromWikitext(title)
+    // "Recorded by Dvortygirl, 13 August 2005" → "Dvortygirl"
+    m.artist = fromText && normalizeArtist(fromText)
     if (!m.artist && !NEEDS_ATTRIBUTION(m.license)) m.artist = 'unknown'
   }
 }
@@ -286,7 +317,7 @@ const byLicense = credits.reduce((acc, c) => ((acc[c.license] = (acc[c.license] 
 const row = (c) => `| \`${c.path}\` | [${c.title.replace(/^File:/, '').replace(/^FTM:/, 'Feed the Monster · ')}](${c.page}) | ${c.artist.replace(/\|/g, '/')} | ${c.licenseUrl ? `[${c.license}](${c.licenseUrl})` : c.license} |`
 // Lingua Libre recordings, grouped by speaker, with the speaker's accent from audio-sources.json.
 const llBySpeaker = {}
-for (const c of credits.filter((x) => x.kind === 'word' || x.kind === 'vocab')) {
+for (const c of credits.filter((x) => x.kind === 'word' || x.kind === 'vocab' || x.kind === 'irr')) {
   // The word comes from the path (words may contain hyphens, e.g. T-shirt), the speaker is what lies between.
   const word = c.path.replace(/^.*\//, '').replace(/\.mp3$/, '')
   const m = c.title.match(/^File:LL-Q\d+ \([a-z]+\)-(.+)\.wav$/)
@@ -308,7 +339,7 @@ const md = `# 音频来源
 本文件由 \`npm run fetch:audio\`（scripts/fetch-commons-audio.mjs）根据 \`content/audio-sources.json\` 自动生成，请不要手工修改。
 
 - 共 ${credits.length} 个文件：${Object.entries(byLicense).map(([k, v]) => `${k} ${v} 个`).join('，')}
-- **单词**（S0 拼读词、对立词、高频词和 S1 词汇）：美式英语真人录音，默认用 Commons 上的 \`En-us-<单词>\` 系列。没有 En-us 录音或录音有问题的词，改用其他美式录音（见 \`content/audio-sources.json\` 的 \`wordOverrides\`）${llNote}。
+- **单词**（S0 拼读词、对立词、高频词、S1/S2 词汇和不规则动词的原形与过去式）：美式英语真人录音，默认用 Commons 上的 \`En-us-<单词>\` 系列。没有 En-us 录音或录音有问题的词，改用其他美式录音（见 \`content/audio-sources.json\` 的 \`wordOverrides\`）${llNote}。
 - **the、a**：用弱读录音（En-us-the-unstressed /ðə/、En-us-a-unstressed /ə/），和高频词页面上的音标一致。
 - **音素和字母音**：美式英语的单音录音（每个文件只有一个音，来自 Feed the Monster，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，许可声明见其 [LICENSE](https://github.com/${iso.repo}/blob/${iso.ref}/LICENSE)），用于字母音、拼读和拼写题。
 - **/θ/、/ð/、/ŋ/、/ə/**：Feed the Monster 没有这几个音，暂用语音学的 IPA 标准音样本（不是美式英语录音；辅音样本约 2 秒，把这个辅音放在几个音节里示范，所以拼读时这三个辅音只高亮、不发声）。双元音还没有样本，继续用例词代读。
@@ -328,11 +359,19 @@ ${ttsList}
 |---|---|---|---|
 ${credits.filter((c) => c.kind === 'word').map(row).join('\n')}
 
-## 高频词与 S1 词汇
+## 高频词与 S1/S2 词汇
 
 | 文件 | 来源 | 作者 | 许可证 |
 |---|---|---|---|
 ${credits.filter((c) => c.kind === 'vocab').map(row).join('\n')}
+
+## 不规则动词（S2，原形和过去式）
+
+和上面词汇共用的文件（如 make、come）只列在上面一次。
+
+| 文件 | 来源 | 作者 | 许可证 |
+|---|---|---|---|
+${credits.filter((c) => c.kind === 'irr').map(row).join('\n')}
 
 ## 单音录音（Feed the Monster，音素和字母音）
 

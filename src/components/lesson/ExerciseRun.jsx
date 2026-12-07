@@ -13,6 +13,7 @@ const TYPE_ZH = {
   matching: '配对',
   dictation: '听写',
   listenPick: '听音选意',
+  transform: '句子变形',
 }
 
 /** What the learner has to hear to answer, or null when the exercise doesn't depend on sound. */

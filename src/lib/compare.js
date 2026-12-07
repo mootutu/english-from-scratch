@@ -151,3 +151,87 @@ export function meaningZh(zh) {
     .trim()
   return /[㐀-鿿]/.test(short) ? short : full
 }
+
+/* ---------- Transform exercises (content/README.md, "Exercise type transform") ---------- */
+
+const FINAL_MARKS = /[.?!]+$/
+
+/**
+ * A full sentence split for the transform comparison: full-width punctuation and curly quotes
+ * normalized, spaces collapsed ("here ." → "here."), the first letter lower-cased (only the first
+ * letter is case-insensitive) and the final . ? ! taken off.
+ * @returns {{ body: string, mark: string }} mark: '.' / '?' / '!' ('??' and '?!' count as '?'), '' when
+ *   none, or the whole run when it has both '.' and '?' ('?.'), which is never the right type
+ */
+export function sentenceParts(text) {
+  const s = tidySpacing(normalizeAnswer(text, { keepCase: true }))
+  const m = s.match(FINAL_MARKS)
+  const body = (m ? s.slice(0, m.index) : s).trimEnd().replace(/\p{L}/u, (c) => c.toLowerCase())
+  if (!m) return { body, mark: '' }
+  // "??" / "..." are one mark, and "!" next to another mark is only emphasis ("?!?" is a question).
+  // A run with both "." and "?" ("?." ".?") is kept whole: it matches no expected mark, so a
+  // statement-vs-question slip is never accepted.
+  const run = m[0]
+  const mark = run.includes('.') && run.includes('?') ? run : run.includes('?') ? '?' : run.includes('.') ? '.' : '!'
+  return { body, mark }
+}
+
+/**
+ * Check a typed transform answer against every accepted sentence.
+ * Rules: trim, collapse spaces, normalize full-width punctuation and curly quotes, case-insensitive on
+ * the first letter only; a final . / ? / ! must be the same type as the first answer's (missing final
+ * punctuation is accepted).
+ * @param {string} given what the learner typed
+ * @param {string[]} answers accepted full sentences (the first one sets the expected final mark)
+ * @returns {{
+ *   correct: boolean,
+ *   matchIndex: number,        // index of the accepted sentence that matched, -1 when wrong
+ *   closest: string,           // the matched sentence, or the accepted sentence with the fewest word errors
+ *   diff: ReturnType<typeof wordDiff>, // word diff of given against closest
+ *   wordsOk: boolean,          // every word matches closest (only punctuation / capitals differ)
+ *   markWrong: boolean,        // the final mark is present and of the wrong type
+ *   capitalMissed: boolean,    // accepted, but the first letter was not capitalised like the answer
+ *   markMissing: boolean,      // accepted, but without the final . / ? / !
+ * }}
+ */
+export function transformMatch(given, answers = []) {
+  const list = (Array.isArray(answers) ? answers : [answers]).filter((a) => String(a ?? '').trim())
+  const g = sentenceParts(given)
+  const expectedMark = list.length ? sentenceParts(list[0]).mark : ''
+  const markOk = !g.mark || !expectedMark || g.mark === expectedMark
+  const empty = !g.body
+
+  let matchIndex = -1
+  if (!empty && markOk) matchIndex = list.findIndex((a) => sentenceParts(a).body === g.body)
+  const correct = matchIndex >= 0
+
+  let closest = correct ? list[matchIndex] : list[0] || ''
+  let diff = wordDiff(given, closest)
+  if (!correct && !empty) {
+    // Fewest word errors; on a tie, the most words in common; on a tie again, the earlier answer.
+    const score = (d) => [diffErrors(d), -d.tokens.filter((t) => t.status === 'ok').length]
+    let best = score(diff)
+    for (const a of list.slice(1)) {
+      const d = wordDiff(given, a)
+      const sc = score(d)
+      if (sc[0] < best[0] || (sc[0] === best[0] && sc[1] < best[1])) {
+        best = sc
+        closest = a
+        diff = d
+      }
+    }
+  }
+
+  const typed = normalizeAnswer(given, { keepCase: true })
+  const firstLetter = (s) => (String(s).match(/\p{L}/u) || [''])[0]
+  return {
+    correct,
+    matchIndex,
+    closest,
+    diff,
+    wordsOk: !empty && diff.correct,
+    markWrong: !markOk,
+    capitalMissed: correct && firstLetter(typed) !== firstLetter(closest),
+    markMissing: correct && !g.mark && Boolean(sentenceParts(closest).mark),
+  }
+}
