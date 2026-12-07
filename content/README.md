@@ -409,3 +409,83 @@ enrolled (lx_, iv_, rw_, sw_, w_) counts one exposure: `exposure[itemId] += 1` (
 ```
 `kind`: `habit` (repeated dots across the line), `now` (a bracket around the now point), `past` (a point left of now),
 `future` (right of now, for later stages). GrammarCard renders it as a static inline SVG.
+
+---
+
+# M3b additions (rest of Stage S2 + S2 gate)
+
+Syllabus, unit vocabulary split, irregular-verb lessons, story bible and slots, writing tasks: **content/s2/SYLLABUS.md**.
+
+## S2 lessons U2–U7, stories st04–st20
+
+Same schemas and rules as M3a (lessons `s2/lessons/uU-lL.json`, words `s2/lexicon/uN.json`, chunks `s2/chunks/uN.json`,
+stories `s2/stories/stNN.json`). Additions:
+- Irregular verbs enter through lesson `newItems` as `iv_` ids, in the lesson SYLLABUS.md assigns. They count toward the
+  ≤8 per day / ≤16 per lesson limits. `irregular-verbs.json` `lessonId` must then name that lesson (check-content enforces it).
+- U1–U3 lessons and stories st01–st07 stay in the present; was/were from s2-u4-l1; regular -ed from s2-u4-l2; an
+  irregular past form only once its verb was introduced (its `iv_` lessonId is done) or in a glossary.
+- Stories: new-word ratio ≤5% (check-content counts it with lib/lemma.js rules: tokens that map to no item taught by the
+  story's `afterLessonId`, excluding names in the story bible and glossary words, over all tokens).
+
+### Mistake / grammar tags added for S2
+
+Lesson exercises and the S2 gate bank may use these tags in addition to the M3a list:
+`did` (did questions and negatives), `countable` (countable/uncountable, how much/many, containers), `some-any`
+(some/any/a lot of), `object-pron` (me/him/her/us/them), `possessive` ('s, whose), `verb-pattern` (like/love/hate + -ing,
+want to, would like to, feel/look + adjective), `connector` (and/but/because/so, first/then/after that/finally),
+`phrasal-verb`, `polite` (I'd like, Would you like, Could you/Could I). `tense` = choosing between present simple,
+present continuous and past; `past` = past forms (was/were, -ed spelling, irregular forms in context).
+
+## tests/s2.json — S2 gate config
+
+Same shape as tests/s1.json. Sections:
+
+| section | skill | draws from | scoring |
+|---|---|---|---|
+| `vocab` (40) | `vocab` | `draw: { s1: 10, s2: 30 }`: listen-pick meaning and typed spelling (as S1), S2 items from s2/lexicon + s2/chunks | 1 per question |
+| `grammar-tense` (15, passSub 0.7) | `grammar` | `bank: "s2"` → `s2-grammar-bank.json` items with tags tense/past/did | 1 per question |
+| `irregular` (10, passSub 0.85) | `irregular` | generated from `s2/irregular-verbs.json`: typed past form from base + zh, or a cloze from the verb's example sentence (`I ___ (buy) a coffee …`) | 1 per question |
+| `grammar` (20) | `grammar` | `bank: "s2"`, the other S2 tags | 1 per question |
+| `listening` (5) | `dialogue` | 5 dialogues from `s2-listening-bank.json`, TTS at 0.85 (a voice per speaker when the device has several), each played up to 3 times; the text is shown after answering | 1 per question (2–3 per dialogue) |
+| `reading` (10) | `reading` | `bank: "s2"`, `passages: 2` → 2 random passages of `s2-reading-bank.json`, 5 questions each | 1 per question |
+| `speaking` (6) | `speaking` | `s2-production-bank.json` `speaking`: tell last weekend in 6 sentences, record (RecordCompare / MediaRecorder; without a microphone: say it aloud), play back, then tick the checklist and pick a level against the sample. Saved, **not scored** | 0 |
+| `writing` (5) | `writing` | `bank: "s2"` → `s2-production-bank.json` `writing`: ~50 words "Last Weekend". Points = mechanical checks passed out of 5: ≥40 words; every sentence starts with a capital; `I` capitalised; half-width punctuation and final marks; ≥4 past-tense verb forms (was/were, -ed, or a past form from irregular-verbs.json). Self-assessment against the 3 anchors is saved, not scored | 0–5 |
+
+Pass: total ≥ 0.75 and every passSub. Fail: weak tags link to `tagCards` grammar cards and their lessons, the missed
+items go to review, retest after `retestDays`, new draws avoid the last attempt (`seenItemIds`), soft unlock after
+`softUnlock.fails` fails and `softUnlock.days` days — all as the S1 gate. Passing S2 is the end of the shipped course
+until S3 exists: Today and the Map say S3 is being made.
+
+## tests/s2-*-bank.json — S2 gate question bank (merged in src/content/index.js `s2TestBank`)
+
+One file per part so they can be written separately; arrays concatenate, objects replace.
+
+**s2-grammar-bank.json** `{ "grammar": [...] }` — same item shapes as the S1 bank (`choice`, `cloze`), ids `s2g-NNN`,
+`tag` from the S2 tag list, `explainZh` on every item. Pool: tags tense+past+did ≥ 45 items (≥10 each), the other 11 tags
+≥ 60 items together (≥4 each). Only grammar and words taught in S1–S2. Every item has exactly one defensible answer
+(cloze `answers` lists every accepted form, contractions included).
+
+**s2-listening-bank.json** `{ "listening": [...] }` — ≥ 15 dialogues:
+```json
+{ "id": "s2l-01", "titleZh": "周一早上在公司", "tag": "past",
+  "lines": [ { "speaker": "Anna", "en": "Hi Lee. How was your weekend?", "say": null }, { "speaker": "Lee", "en": "…", "say": null } ],
+  "questions": [
+    { "id": "s2l-01-q1", "type": "choice", "promptZh": "Lee 周六去了哪里？", "options": ["the park", "the zoo", "a museum"], "answer": 0, "explainZh": "Lee 说：I went to the park on Saturday." },
+    { "id": "s2l-01-q2", "type": "cloze", "sentence": "Lee went home at ___ o'clock.", "answers": ["six", "6"], "explainZh": "…" } ] }
+```
+4–8 lines, 50–90 words, 2 speakers from the course cast, 2–3 questions with at least one `cloze` (one word or number;
+`answers` lists digits and words). `say` for digits, times and prices. Tags: `tense past did polite connector prep personal`.
+
+**s2-reading-bank.json** `{ "reading": [...] }` — ≥ 6 passages, same shape as S1 bank reading
+(`id` `s2rd-N`, `titleEn`, `titleZh`, `sentences[{en, zh}]`, exactly 5 choice `questions` with `explainZh`), 130–160 words,
+new words ≤3% (none in the questions), mixed tenses with the past dominant, not one of the s2/stories.
+
+**s2-production-bank.json**
+```json
+{ "writing": { "titleEn": "Last Weekend", "promptZh": "…", "minWords": 40, "targetWords": 50, "maxWords": 80,
+    "checklistZh": ["…"], "anchors": { "fail": { "en": "…", "noteZh": "…" }, "pass": { "en": "…", "noteZh": "…" }, "good": { "en": "…", "noteZh": "…" } } },
+  "speaking": { "promptZh": "用 6 句话讲讲你的上周末：……", "count": 6, "hintsZh": ["…"],
+    "checklistZh": ["每句都用了过去式", "…"],
+    "sample": { "en": ["Last Saturday I got up at nine.", "…"], "zh": ["…"], "noteZh": "…" } } }
+```
+Anchors: fail / pass / good samples of about 50 words with notes in Chinese; the pass anchor meets every mechanical check.
