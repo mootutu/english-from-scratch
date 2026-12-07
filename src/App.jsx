@@ -25,6 +25,8 @@ import Write from './pages/Write'
 import Portfolio from './pages/Portfolio'
 import Links from './pages/Links'
 import Irregular from './pages/Irregular'
+import Dialogue from './pages/Dialogue'
+import Progress from './pages/Progress'
 
 function NotFound() {
   return (
@@ -70,6 +72,8 @@ export default function App() {
         <Route path="portfolio" element={<Portfolio />} />
         <Route path="links" element={<Links />} />
         <Route path="irregular" element={<Irregular />} />
+        <Route path="dialogue/:id" element={<Dialogue />} />
+        <Route path="progress" element={<Progress />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
