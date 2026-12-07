@@ -1,0 +1,34 @@
+[
+  { "id": "lx_go_shopping", "en": "go shopping", "pos": "v", "zh": "去购物；去逛街", "ipa": "/ɡoʊ ˈʃɑːpɪŋ/", "ipaAlt": "/ɡəʊ ˈʃɒpɪŋ/", "say": null, "audio": null, "lessonId": "s2-u5-l1", "theme": "hobby", "forms": [] },
+  { "id": "lx_go_hiking", "en": "go hiking", "pos": "v", "zh": "去徒步；去爬山", "ipa": "/ɡoʊ ˈhaɪkɪŋ/", "ipaAlt": "/ɡəʊ ˈhaɪkɪŋ/", "say": null, "audio": null, "lessonId": "s2-u5-l1", "theme": "hobby", "forms": [] },
+  { "id": "lx_mountain", "en": "mountain", "pos": "n", "zh": "山；高山", "ipa": "/ˈmaʊntən/", "ipaAlt": "/ˈmaʊntɪn/", "say": null, "audio": "words/mountain.mp3", "lessonId": "s2-u5-l1", "theme": "town", "forms": [] },
+  { "id": "lx_sleep_in", "en": "sleep in", "pos": "v", "zh": "睡懒觉", "ipa": "/sliːp ˈɪn/", "ipaAlt": null, "say": null, "audio": null, "lessonId": "s2-u5-l1", "theme": "phrasal-verb", "forms": [] },
+  { "id": "lx_hang_out", "en": "hang out", "pos": "v", "zh": "（和朋友）出去玩；待在一起", "ipa": "/hæŋ ˈaʊt/", "ipaAlt": null, "say": null, "audio": null, "lessonId": "s2-u5-l1", "theme": "phrasal-verb", "forms": ["hung out"] },
+  { "id": "lx_something", "en": "something", "pos": "pron", "zh": "某样东西；某件事", "ipa": "/ˈsʌmθɪŋ/", "ipaAlt": null, "say": null, "audio": "words/something.mp3", "lessonId": "s2-u5-l1", "theme": "personal", "forms": [] },
+  { "id": "lx_anything", "en": "anything", "pos": "pron", "zh": "（问句、否定句里）什么东西；任何事", "ipa": "/ˈeniθɪŋ/", "ipaAlt": null, "say": null, "audio": "words/anything.mp3", "lessonId": "s2-u5-l1", "theme": "personal", "forms": [] },
+
+  { "id": "lx_remember", "en": "remember", "pos": "v", "zh": "记得；想起来", "ipa": "/rɪˈmembər/", "ipaAlt": "/rɪˈmembə/", "say": null, "audio": "words/remember.mp3", "lessonId": "s2-u5-l2", "theme": "action", "forms": [] },
+  { "id": "lx_lost_and_found", "en": "lost and found", "pos": "n", "zh": "失物招领处", "ipa": "/ˌlɑːst ən ˈfaʊnd/", "ipaAlt": "/ˌlɒst ən ˈfaʊnd/", "say": null, "audio": null, "lessonId": "s2-u5-l2", "theme": "city", "forms": [] },
+  { "id": "lx_go_back", "en": "go back", "pos": "v", "zh": "回去；返回", "ipa": "/ɡoʊ ˈbæk/", "ipaAlt": "/ɡəʊ ˈbæk/", "say": null, "audio": null, "lessonId": "s2-u5-l2", "theme": "phrasal-verb", "forms": [] },
+  { "id": "lx_everywhere", "en": "everywhere", "pos": "adv", "zh": "到处；处处", "ipa": "/ˈevriwer/", "ipaAlt": "/ˈevriweə/", "say": null, "audio": "words/everywhere.mp3", "lessonId": "s2-u5-l2", "theme": "place-prep", "forms": [] },
+  { "id": "lx_pocket", "en": "pocket", "pos": "n", "zh": "口袋；衣兜", "ipa": "/ˈpɑːkɪt/", "ipaAlt": "/ˈpɒkɪt/", "say": null, "audio": "words/pocket.mp3", "lessonId": "s2-u5-l2", "theme": "clothes", "forms": [] },
+  { "id": "lx_backpack", "en": "backpack", "pos": "n", "zh": "双肩包；背包", "ipa": "/ˈbækpæk/", "ipaAlt": null, "say": null, "audio": "words/backpack.mp3", "lessonId": "s2-u5-l2", "theme": "object", "forms": [] },
+  { "id": "lx_charger", "en": "charger", "pos": "n", "zh": "充电器", "ipa": "/ˈtʃɑːrdʒər/", "ipaAlt": "/ˈtʃɑːdʒə/", "say": null, "audio": "words/charger.mp3", "lessonId": "s2-u5-l2", "theme": "object", "forms": [] },
+
+  { "id": "lx_happen", "en": "happen", "pos": "v", "zh": "发生", "ipa": "/ˈhæpən/", "ipaAlt": null, "say": null, "audio": "words/happen.mp3", "lessonId": "s2-u5-l3", "theme": "action", "forms": [] },
+  { "id": "lx_find_out", "en": "find out", "pos": "v", "zh": "发现；查明；打听到", "ipa": "/faɪnd ˈaʊt/", "ipaAlt": null, "say": null, "audio": null, "lessonId": "s2-u5-l3", "theme": "phrasal-verb", "forms": [] },
+  { "id": "lx_story", "en": "story", "pos": "n", "zh": "故事；经历", "ipa": "/ˈstɔːri/", "ipaAlt": null, "say": null, "audio": "words/story.mp3", "lessonId": "s2-u5-l3", "theme": "object", "forms": [] },
+  { "id": "lx_news", "en": "news", "pos": "n", "zh": "消息；新闻", "ipa": "/nuːz/", "ipaAlt": "/njuːz/", "say": null, "audio": "words/news.mp3", "lessonId": "s2-u5-l3", "theme": "object", "forms": [] },
+  { "id": "lx_suddenly", "en": "suddenly", "pos": "adv", "zh": "突然", "ipa": "/ˈsʌdənli/", "ipaAlt": null, "say": null, "audio": "words/suddenly.mp3", "lessonId": "s2-u5-l3", "theme": "time", "forms": [] },
+  { "id": "lx_someone", "en": "someone", "pos": "pron", "zh": "某人；有人", "ipa": "/ˈsʌmwʌn/", "ipaAlt": null, "say": null, "audio": "words/someone.mp3", "lessonId": "s2-u5-l3", "theme": "personal", "forms": [] },
+  { "id": "lx_strange", "en": "strange", "pos": "adj", "zh": "奇怪的", "ipa": "/streɪndʒ/", "ipaAlt": null, "say": null, "audio": "words/strange.mp3", "lessonId": "s2-u5-l3", "theme": "adjective", "forms": [] },
+
+  { "id": "lx_because", "en": "because", "pos": "conj", "zh": "因为", "ipa": "/bɪˈkɑːz/", "ipaAlt": "/bɪˈkɒz/", "say": null, "audio": "words/because.mp3", "lessonId": "s2-u5-l4", "theme": "connector", "forms": [] },
+  { "id": "lx_also", "en": "also", "pos": "adv", "zh": "也；还", "ipa": "/ˈɑːlsoʊ/", "ipaAlt": "/ˈɔːlsəʊ/", "say": null, "audio": "words/also.mp3", "lessonId": "s2-u5-l4", "theme": "connector", "forms": [] },
+  { "id": "lx_get_back", "en": "get back", "pos": "v", "zh": "回到（家、某地）", "ipa": "/ɡet ˈbæk/", "ipaAlt": null, "say": null, "audio": null, "lessonId": "s2-u5-l4", "theme": "phrasal-verb", "forms": [] },
+  { "id": "lx_stay_up", "en": "stay up", "pos": "v", "zh": "熬夜；不睡觉", "ipa": "/steɪ ˈʌp/", "ipaAlt": null, "say": null, "audio": null, "lessonId": "s2-u5-l4", "theme": "phrasal-verb", "forms": [] },
+  { "id": "lx_fall_asleep", "en": "fall asleep", "pos": "v", "zh": "睡着", "ipa": "/fɑːl əˈsliːp/", "ipaAlt": "/fɔːl əˈsliːp/", "say": null, "audio": null, "lessonId": "s2-u5-l4", "theme": "routine", "forms": ["fell asleep", "fallen asleep"] },
+  { "id": "lx_traffic", "en": "traffic", "pos": "n", "zh": "路上的车流；交通（堵车时常说）", "ipa": "/ˈtræfɪk/", "ipaAlt": null, "say": null, "audio": "words/traffic.mp3", "lessonId": "s2-u5-l4", "theme": "transport", "forms": [] },
+  { "id": "lx_lazy", "en": "lazy", "pos": "adj", "zh": "懒的；懒洋洋的", "ipa": "/ˈleɪzi/", "ipaAlt": null, "say": null, "audio": "words/lazy.mp3", "lessonId": "s2-u5-l4", "theme": "adjective", "forms": [] },
+  { "id": "lx_hungry", "en": "hungry", "pos": "adj", "zh": "饿的", "ipa": "/ˈhʌŋɡri/", "ipaAlt": null, "say": null, "audio": "words/hungry.mp3", "lessonId": "s2-u5-l4", "theme": "health", "forms": [] }
+]

@@ -1,0 +1,115 @@
+{
+  "id": "s2-u6-l1",
+  "stage": 2,
+  "unit": 6,
+  "order": 21,
+  "titleZh": "给家人买礼物",
+  "titleEn": "A gift for Mom",
+  "canDo": [
+    "我能说清楚礼物是给谁的、送了谁什么：It's for my mom. I gave her a bag.",
+    "我能把代词放在动词和介词后面时换成 me / him / her / us / them，不说 I gave she a bag.",
+    "我能在店里请人包装礼物、问能不能用手机付钱：Can you wrap it for me? Can I pay with my phone?"
+  ],
+  "dialogue": {
+    "titleZh": "周六下午，在商场",
+    "lines": [
+      { "speaker": "A", "name": "Mia", "en": "Ben? What are you doing at the mall?", "zh": "Ben？你怎么在商场？", "say": null },
+      { "speaker": "B", "name": "Ben", "en": "Hi, Mia. I'm looking for a gift. It's for my mom. Her birthday is next Friday.", "zh": "嗨，Mia。我在找礼物，是给我妈妈的。她下周五过生日。", "say": null },
+      { "speaker": "A", "name": "Mia", "en": "Nice. What did you give her last year?", "zh": "真好。你去年送了她什么？", "say": null },
+      { "speaker": "B", "name": "Ben", "en": "I sent her some tea from Chengdu. She liked it, but I paid a lot to send it to Canada.", "zh": "我给她寄了些成都的茶。她挺喜欢的，可是寄到加拿大花了我不少钱。", "say": null },
+      { "speaker": "A", "name": "Mia", "en": "Look at this bag. It's small, so it's cheap to send.", "zh": "你看这个包。它小，寄起来不贵。", "say": null },
+      { "speaker": "B", "name": "Ben", "en": "And it's blue. That's her favorite color. Excuse me, can you wrap it for me? And can I pay with my phone?", "zh": "而且是蓝色的，她最喜欢蓝色。你好，能帮我包一下吗？可以用手机付钱吗？", "say": null },
+      { "speaker": "C", "name": "Clerk", "en": "Sure. Here's your receipt.", "zh": "可以。这是您的小票。", "say": null },
+      { "speaker": "A", "name": "Mia", "en": "Great. She'll love it. Tell her happy birthday from me!", "zh": "太好了，她一定会喜欢的。替我祝她生日快乐！", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_its_for_my_mom", "ch_can_i_pay_with_my_phone", "ch_can_you_wrap_it_for_me", "ch_shell_love_it", "lx_gift", "lx_birthday", "lx_mom", "lx_receipt"],
+    "B": ["lx_him", "lx_her_obj", "lx_us", "iv_give", "iv_send", "iv_bring", "iv_pay", "iv_spend"]
+  },
+  "grammarCardId": "g_object_pronouns",
+  "pron": {
+    "titleZh": "him / her 的弱读：tell him 听起来像 /ˈtelɪm/",
+    "pointsZh": [
+      "him、her 在句子里一般不重读，h 常常不发出来，和前面的动词连在一起：tell him → /ˈtelɪm/，give her → /ˈɡɪvər/。听的时候别以为少了一个词。",
+      "them 和 us 在句子里也常读得很轻：call them → /ˈkɑːl ðəm/，send us → /ˈsend əs/。",
+      "自己说的时候，h 读出来也没问题，读轻一点就行。只有强调「是他，不是她」时才重读：I gave it to HIM, not her.",
+      "her 有两个意思，读音一样：her bag（她的包）和 give her（给她）。听的时候看后面有没有名词。"
+    ],
+    "examples": [
+      { "en": "Tell him.", "ipa": "/ˈtelɪm/" },
+      { "en": "I gave her a bag.", "ipa": "/aɪ ˈɡeɪvər ə ˈbæɡ/" },
+      { "en": "Can you call them?", "ipa": "/kən jə ˈkɑːl ðəm/" },
+      { "en": "Send us a photo.", "ipa": "/ˈsend əs ə ˈfoʊtoʊ/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s2-u6-l1-e1", "day": "A", "type": "listenPick", "itemId": "ch_its_for_my_mom", "optionIds": ["ch_its_for_my_mom", "ch_shell_love_it", "ch_can_you_wrap_it_for_me", "ch_can_i_pay_with_my_phone"], "explainZh": "It's for my mom. 是「这是给我妈妈的」。for + 人：给某人的。", "tag": "listening" },
+    { "id": "s2-u6-l1-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "gift", "right": "礼物" },
+      { "left": "birthday", "right": "生日" },
+      { "left": "receipt", "right": "收据；小票" },
+      { "left": "mom", "right": "妈妈" }
+    ], "tag": "vocab" },
+    { "id": "s2-u6-l1-e3", "day": "A", "type": "choice", "prompt": "店员问你：Cash or card? 你想用手机付钱。你说：", "options": ["Can I pay with my phone?", "Can I pay for my phone?", "Can I buy a phone?"], "answer": 0, "explainZh": "用手机付钱说 pay with my phone（用我的手机付）；刷卡是 pay by card。pay for 后面跟买的东西：pay for the bag。", "tag": "chunk" },
+    { "id": "s2-u6-l1-e4", "day": "A", "type": "choice", "prompt": "你买了一个礼物，想请店员帮你包装。你说：", "options": ["Can you wrap it for me?", "Can I wrap it for you?", "Can you give it for me?"], "answer": 0, "explainZh": "Can you … for me? 是请别人帮你做事。Can I wrap it for you? 是你要帮别人包。", "tag": "chunk" },
+    { "id": "s2-u6-l1-e5", "day": "A", "type": "builder", "zh": "这是给我妈妈的生日礼物。", "words": ["It's", "a", "birthday", "gift", "for", "my", "mom."], "extra": ["to", "of"], "explainZh": "for + 人：给谁的。birthday gift（生日礼物）里 birthday 放在 gift 前面，像中文一样。", "tag": "chunk" },
+
+    { "id": "s2-u6-l1-e6", "day": "B", "type": "choice", "prompt": "This is my brother. I call ___ every Sunday.", "options": ["him", "he", "his"], "answer": 0, "explainZh": "call 后面放宾格 him。he 只能放在动词前面做主语；his 是「他的」，后面要跟名词。", "tag": "object-pron" },
+    { "id": "s2-u6-l1-e7", "day": "B", "type": "choice", "prompt": "Mia is a nurse. I often have lunch with ___.", "options": ["her", "she", "him"], "answer": 0, "explainZh": "with 是介词，后面用宾格。Mia 是女性，所以是 her；him 说的是男性。", "tag": "object-pron" },
+    { "id": "s2-u6-l1-e8", "day": "B", "type": "cloze", "sentence": "Anna invited Lee and me to her party. She invited ___.", "answers": ["us"], "options": ["us", "we", "them"], "explainZh": "Lee and me 就是「我们」。放在动词 invited 后面用 us，不用 we。", "tag": "object-pron" },
+    { "id": "s2-u6-l1-e9", "day": "B", "type": "cloze", "sentence": "Last year, Ben ___ (send) his mom some tea.", "answers": ["sent"], "hintZh": "last year 说的是过去，send 的过去式是不规则的。", "explainZh": "send → sent：d 换成 t，spend → spent 也一样。", "tag": "past" },
+    { "id": "s2-u6-l1-e10", "day": "B", "type": "transform", "from": "I gave a bag to my mom.", "instructionZh": "把 my mom 换成代词，放在 gave 后面：我送了她一个包。", "answers": ["I gave her a bag."], "hintZh": "人放在东西前面时，不用 to。", "explainZh": "my mom 是女性，放在动词后面用 her。人在东西前面：gave her a bag，不加 to；人在东西后面才加 to：gave a bag to her。", "tag": "object-pron" },
+    { "id": "s2-u6-l1-e11", "day": "B", "type": "transform", "from": "Ben brings his mom some tea.", "instructionZh": "改成过去时，并把 his mom 换成代词：Ben 给他妈妈带了些茶。", "answers": ["Ben brought her some tea.", "Ben brought some tea for her.", "Ben brought some tea to her."], "hintZh": "bring 的过去式是不规则的；his mom 换成哪个宾格代词？", "explainZh": "bring → brought，gh 不发音，读 /brɑːt/。his mom 放在动词后面用 her：brought her some tea。", "tag": "past" },
+    { "id": "s2-u6-l1-e12", "day": "B", "type": "transform", "from": "Can you call Lee and Anna?", "instructionZh": "把 Lee and Anna 换成一个代词。", "answers": ["Can you call them?"], "hintZh": "两个人，放在 call 后面。", "explainZh": "Lee and Anna 是「他们」，放在动词后面用 them，不用 they。", "tag": "object-pron" },
+    { "id": "s2-u6-l1-e13", "day": "B", "type": "matching", "promptZh": "把动词原形和过去式配成对。", "pairs": [
+      { "left": "give", "right": "gave" },
+      { "left": "send", "right": "sent" },
+      { "left": "bring", "right": "brought" },
+      { "left": "pay", "right": "paid" },
+      { "left": "spend", "right": "spent" }
+    ], "explainZh": "send 和 spend 都是把 d 换成 t；pay 的过去式写 paid，不写 payed；brought 的 gh 不发音。", "tag": "past" },
+    { "id": "s2-u6-l1-e14", "day": "B", "type": "choice", "prompt": "I ___ fifty dollars on her birthday gift.", "options": ["spent", "paid", "gave"], "answer": 0, "explainZh": "spend + 钱 + on + 东西：在……上花了多少钱。pay 要说 paid fifty dollars for the gift，介词用 for。", "tag": "vocab" },
+    { "id": "s2-u6-l1-e15", "day": "B", "type": "listenPick", "itemId": "lx_him", "optionIds": ["lx_him", "lx_her_obj", "lx_us", "lx_mom"], "explainZh": "him 读 /hɪm/，元音短而轻，和 her /hɝː/ 的卷舌音不一样。在句子里 h 常常听不到：tell him → /ˈtelɪm/。", "tag": "listening" },
+
+    { "id": "s2-u6-l1-e16", "day": "C", "type": "dictation", "text": "I gave him a book for his birthday.", "hintZh": "八个词，说你送了他什么。", "explainZh": "gave him 连起来读，him 的 h 很轻，写的时候别漏；his birthday 是「他的生日」。", "tag": "dictation" },
+    { "id": "s2-u6-l1-e17", "day": "C", "type": "dictation", "text": "Can you wrap it for me? It's for my mom.", "hintZh": "两句话，在店里买礼物时说。", "explainZh": "wrap 的 w 不发音，读 /ræp/；for me、for my mom 里的 for 都读得很轻 /fər/。", "tag": "dictation" },
+    { "id": "s2-u6-l1-e18", "day": "C", "type": "transform", "from": "Lee gave Mia and me some cookies.", "instructionZh": "把 Mia and me 换成一个代词：Lee 给了我们一些饼干。", "answers": ["Lee gave us some cookies."], "hintZh": "包括「我」在内的几个人，放在动词后面。", "explainZh": "Mia and me 就是「我们」，放在 gave 后面用 us，不用 we。", "tag": "object-pron" },
+    { "id": "s2-u6-l1-e19", "day": "C", "type": "choice", "prompt": "读物里，Lee 和姐姐送了妈妈什么？", "options": ["一个相机", "一个包", "一些茶"], "answer": 0, "explainZh": "读物里说：Then Lee saw a small camera. 妈妈的手机很旧，所以他们买了相机。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "A camera for Mom",
+    "titleZh": "给妈妈的相机",
+    "sentences": [
+      { "en": "Lee's mom had a birthday last Sunday.", "zh": "Lee 的妈妈上周日过生日。" },
+      { "en": "Lee and his sister wanted to give her something nice.", "zh": "Lee 和姐姐想送她一件好东西。" },
+      { "en": "On Saturday, they went to the mall together.", "zh": "星期六，他们一起去了商场。" },
+      { "en": "They looked at a lot of bags and clothes.", "zh": "他们看了很多包和衣服。" },
+      { "en": "\"Mom has a lot of clothes,\" his sister said.", "zh": "「妈妈的衣服已经很多了。」姐姐说。" },
+      { "en": "Then Lee saw a small camera.", "zh": "后来 Lee 看到一个小相机。" },
+      { "en": "\"Mom often takes photos, but her phone is very old,\" he said.", "zh": "「妈妈常常拍照，可她的手机太旧了。」他说。" },
+      { "en": "The camera was expensive, so they paid for it together.", "zh": "相机很贵，所以他们俩一起付的钱。" },
+      { "en": "The woman at the shop gave them a nice box for it.", "zh": "女店员给了他们一个好看的盒子装相机。" },
+      { "en": "On Sunday, they brought the gift to Mom's house.", "zh": "星期天，他们把礼物带到了妈妈家。" },
+      { "en": "Mom opened the box and smiled. \"It's great! Thank you,\" she said.", "zh": "妈妈打开盒子笑了。「太好了！谢谢你们。」她说。" },
+      { "en": "That afternoon, she took photos of Lee and his sister with her new camera.", "zh": "那天下午，她用新相机给 Lee 和姐姐拍了照片。" },
+      { "en": "Then she sent them to Lee's brother in Beijing.", "zh": "然后她把照片发给了在北京的 Lee 的哥哥。" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 4–5 句话：你最近送过谁什么礼物？在哪儿买的，花了多少钱，对方喜不喜欢。至少用两个宾格代词（me / him / her / us / them）。",
+    "templates": ["Last ___, my ___ had a birthday.", "I gave ___ a ___.", "I bought it at ___, and I paid ___ for it.", "___ liked it a lot.", "It's for ___."],
+    "checklistZh": [
+      "动词和介词后面用 me / him / her / us / them：I gave her …, It's for him.",
+      "说男的用 him，说女的用 her，别弄混",
+      "gave her a bag 不加 to；gave a bag to her 要加 to",
+      "讲过去的事用过去式：gave, bought, paid, sent",
+      "句首大写，句末用英文句号"
+    ],
+    "anchors": {
+      "fail": { "en": "Last week my father have a birthday. I gave he a book. I buy it for he at the mall.", "noteZh": "上周的事要用过去式：had、bought；gave 和 for 后面要用宾格，he 改成 him：I gave him a book. I bought it for him." },
+      "pass": { "en": "Last week, my father had a birthday. I gave him a book. I bought it at the mall, and he liked it.", "noteZh": "达标：gave him 用对了宾格；had、bought、liked 都是过去式。" },
+      "good": { "en": "My mom had a birthday last Friday. I wanted to give her something nice, so I went to the mall with my brother. We bought her a blue bag, and we paid for it together. That night, Mom called us. She liked it a lot!", "noteZh": "优秀：her、us 两个宾格代词都用对了；so、and 把句子连得自然；bought her a blue bag 先说人再说东西，不加 for。" }
+    }
+  }
+}

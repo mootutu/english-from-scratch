@@ -337,8 +337,8 @@ S1 lessons also use older tags from before this list (`he-she`, `time`, `present
 - `audioPast` may equal `audio` only when both forms sound the same (put, cut); otherwise use its own file or null (TTS then reads `sayPast || past`). check-content enforces this.
   A past form spelt like its base but said differently (read) uses its own file, `words/read_past.mp3`,
   mapped to its Commons recording in content/audio-sources.json `pathOverrides` (audio path → Commons file).
-- `lessonId` stays null until the lesson that lists the verb in newItems exists (content/s2/SYLLABUS.md plans s2-u4-l4 … s2-u7-l3); check-content errors when the two disagree.
-- `lessonId`: the S2 lesson that introduces it in newItems, or null (then it is only learnt from #/irregular).
+- `lessonId`: the S2 lesson that introduces it in newItems (content/s2/SYLLABUS.md table, s2-u4-l4 … s2-u7-l3; all 50 are set
+  since M3b), or null (then it is only learnt from #/irregular). check-content errors when the two disagree.
 - SRS faces (content/index.js FACES.irr): `spell` (see base + zh, type the past), `listen` (hear the past, pick the verb), `sentence` (see the example's Chinese, say/write the English with the past form, then reveal and self-grade). One face per session, rotating.
 
 ## s2/stories/stNN.json — series stories (id `s2-stNN`)

@@ -1,1 +1,71 @@
-{ "writing": null, "speaking": null }
+{
+  "writing": {
+    "titleEn": "Last Weekend",
+    "promptZh": "用 50 个左右的英文单词写写你的上周末。按「时间 → 事件 → 感受」的顺序：先说什么时候（Last Saturday …），再说你做了什么、在哪里、和谁一起，最后说说感觉怎么样。讲过去的事，动词要用过去式。",
+    "minWords": 40,
+    "targetWords": 50,
+    "maxWords": 80,
+    "checklistZh": [
+      "写够 40 个词，50 个左右最好",
+      "每句句首大写，I 永远大写",
+      "用英文半角标点，每句以 . ? 或 ! 结尾",
+      "至少用 4 个过去式：was / were、-ed（played, watched），或者 went、ate、saw 这样的不规则过去式",
+      "否定用 didn't + 动词原形：I didn't go out，不写 I didn't went",
+      "按顺序讲：时间 → 事件 → 感受，可以用 first / then / after that",
+      "用一次 because 或 so 说原因或结果，两个不放在同一句里"
+    ],
+    "anchors": {
+      "fail": {
+        "en": "last saturday i get up at ten. i go to the park with my friend,we play badminton. after that we eat noodles in a small restaurant. it is very fun。on sunday i didn't went out because i was tired so i stay home and watch TV. i am happy",
+        "noteZh": "未达标：五项机械检查只过了一项（够 40 个词）。① 句首没大写：last、after、it、on 都要大写。② i 没大写，要写成 I。③ 标点：「。」是中文句号，要换成英文的 .；friend,we 逗号后面少了空格；最后一句 i am happy 没有句号。④ 过去式不够：get、go、play、eat、is、stay、watch 都还是现在时，要写成 got、went、played、ate、was、stayed、watched。另外两个语法问题：didn't 后面用原形，I didn't went 要改成 I didn't go；because 和 so 不要连在一起用，留一个就行：I was tired, so I stayed home."
+      },
+      "pass": {
+        "en": "Last Saturday I got up at nine. I cleaned my apartment and did the laundry. In the afternoon, I went to the park with my friend. We played badminton. On Sunday I stayed home because it rained. I watched a movie and cooked noodles. It was a quiet weekend.",
+        "noteZh": "达标：49 个词，句首和 I 都大写，标点是英文半角，每句有句号；过去式用得很多：got、cleaned、did、went、played、stayed、rained、watched、cooked、was。按时间顺序讲，也用 because 说了原因。可以更好的地方：每句只有一个信息，句子都差不多长；可以加上和谁、感觉怎么样，再用 first / then 把事情串起来。"
+      },
+      "good": {
+        "en": "Last weekend was busy, but it was fun. On Saturday morning, I met my friend Anna at a teahouse, and we talked for two hours. Then we went shopping, and I bought a warm scarf for my mom. On Sunday it rained all day, so I didn't go out. First, I cleaned my room. After that, I made dumplings and watched a movie. I was tired, but I felt happy.",
+        "noteZh": "优秀：开头一句先总说（busy, but fun），中间按时间讲，结尾说感受。用了不规则过去式 met、went、bought、made、felt，也用了 didn't go out（didn't 后面是原形）；用 so 说结果，用 then、first、after that 把事情连起来，还有 for my mom、for two hours 这样的小细节。句子都不难，但内容具体，读起来很自然。"
+      }
+    }
+  },
+  "speaking": {
+    "promptZh": "用 6 句话讲讲你的上周末：什么时候、去了哪里、做了什么、和谁一起、感觉怎么样。先录音，再听一遍，然后对照清单自查。",
+    "count": 6,
+    "hintsZh": [
+      "开头说时间：Last Saturday … / Last weekend …",
+      "做了什么：I went to … / I played … / I watched … / I met …",
+      "和谁一起：with my friend / with my parents",
+      "没做的事：I didn't go out because … / It rained, so I didn't …",
+      "最后说感受：I was tired, but happy. / It was a lot of fun.",
+      "想不起某个词，就换一个简单的说法，接着往下说"
+    ],
+    "checklistZh": [
+      "每句都用了过去式",
+      "说了时间：last Saturday / on Sunday morning",
+      "至少用了一次 didn't + 动词原形",
+      "用 because 或 so 说了一次原因或结果",
+      "用 and then / after that 把事情连起来",
+      "说得不快，但中间没有长时间停顿"
+    ],
+    "sample": {
+      "en": [
+        "Last Saturday I got up at nine.",
+        "I had breakfast, and then I went to the park with my sister.",
+        "We played badminton for an hour, and it was a lot of fun.",
+        "In the afternoon, it rained, so we didn't go out.",
+        "We stayed home and watched a movie.",
+        "I was a little tired, but I had a great weekend."
+      ],
+      "zh": [
+        "上周六我九点起床。",
+        "我吃了早饭，然后和妹妹去了公园。",
+        "我们打了一个小时羽毛球，特别开心。",
+        "下午下雨了，所以我们没出门。",
+        "我们待在家里看了一部电影。",
+        "我有点累，但这个周末过得很好。"
+      ],
+      "noteZh": "6 句都用了过去式：got、had、went、played、was、rained、didn't go、stayed、watched。and then、so、but 把句子连了起来，didn't 后面是原形 go。说的时候在逗号处稍停一下，句末降调；didn't 要重读，got up、had a、went to 可以连起来读。"
+    }
+  }
+}

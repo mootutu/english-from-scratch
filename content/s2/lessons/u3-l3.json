@@ -1,0 +1,114 @@
+{
+  "id": "s2-u3-l3",
+  "stage": 2,
+  "unit": 3,
+  "order": 11,
+  "titleZh": "坐地铁坐公交",
+  "titleEn": "By subway or by bus",
+  "canDo": [
+    "我能说自己怎么上班：I go to work by subway. I get on at … and get off at …",
+    "我能说路上要多久：It takes about twenty minutes.",
+    "我能用对 on Monday morning、at night、next week 这些时间说法。"
+  ],
+  "dialogue": {
+    "titleZh": "Nina 和 Lee 聊上班路上",
+    "lines": [
+      { "speaker": "A", "name": "Nina", "en": "How do you get to work, Lee?", "zh": "Lee，你怎么去上班？", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Usually by subway. I get on at People's Park and get off at Tianfu Square. It takes about twenty minutes.", "zh": "一般坐地铁。我在人民公园上车，在天府广场下车。大概要二十分钟。", "say": null },
+      { "speaker": "A", "name": "Nina", "en": "That's quick. I go by bus, and it takes about an hour in the morning.", "zh": "挺快的。我坐公交，早上大概要一个小时。", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "An hour? Why don't you take the subway? Line 3 is near your home.", "zh": "一个小时？你怎么不坐地铁？3 号线就在你家附近。", "say": "An hour? Why don't you take the subway? Line three is near your home." },
+      { "speaker": "A", "name": "Nina", "en": "I know, but at eight the subway is very busy. Sometimes I can't get on.", "zh": "我知道，可是八点的地铁特别挤，有时候我都上不去。", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Then get on at seven. It's quiet, and you're always on time.", "zh": "那就七点上车。那时候人少，你上班也总能准时。", "say": null },
+      { "speaker": "A", "name": "Nina", "en": "At seven in the morning? No, thanks. I'm never up at seven.", "zh": "早上七点？算了吧。我七点从来起不来。", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "OK. Then take the bus and take a nap on it.", "zh": "好吧，那就坐公交，在车上睡一觉。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_how_do_you_get_to_work", "ch_it_takes_about_twenty_minutes", "ch_on_time", "lx_subway", "lx_line", "lx_get_on", "lx_get_off", "lx_by"],
+    "B": ["lx_change", "lx_exit", "lx_ticket", "lx_taxi", "lx_car", "lx_on_foot", "lx_next", "ch_get_off_at_the_next_stop"]
+  },
+  "grammarCardId": "g_prep_time_2",
+  "pron": {
+    "titleZh": "连读入门：get on、an hour",
+    "pointsZh": [
+      "前一个词以辅音结尾、后一个词以元音开头时，这个辅音会「搬」到后面去，两个词连成一个：get on → ge-ton，get off → ge-toff，an apple → a-napple。",
+      "美式英语里，t 夹在两个元音中间时读得又轻又快，很像轻轻的 d：get on 听起来像 ge-don，get off 像 ge-doff。",
+      "hour 的 h 不发音，hour 以元音开头，所以说 an hour，并且连读成 a-nour /əˈnaʊr/。"
+    ],
+    "examples": [
+      { "en": "Get on at People's Park.", "ipa": "/ˌɡet̬ ˈɑːn ət ˈpiːpəlz ˈpɑːrk/" },
+      { "en": "Get off at the next stop.", "ipa": "/ˌɡet̬ ˈɑːf ət ðə ˈnekst ˈstɑːp/" },
+      { "en": "an apple", "ipa": "/ən ˈæpəl/" },
+      { "en": "It takes about an hour.", "ipa": "/ɪt ˈteɪks əˌbaʊt̬ ən ˈaʊr/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s2-u3-l3-e1", "day": "A", "type": "listenPick", "itemId": "ch_how_do_you_get_to_work", "optionIds": ["ch_how_do_you_get_to_work", "ch_how_do_i_get_there", "ch_where_do_you_live", "ch_what_time_do_you_get_up"], "explainZh": "How do you get to work? 问的是怎么去上班（坐什么车）。How do I get there? 是问路：我怎么去那儿？", "tag": "listening" },
+    { "id": "s2-u3-l3-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "subway", "right": "地铁" },
+      { "left": "line", "right": "（地铁）线" },
+      { "left": "get on", "right": "上（车）" },
+      { "left": "get off", "right": "下（车）" }
+    ], "tag": "vocab" },
+    { "id": "s2-u3-l3-e3", "day": "A", "type": "choice", "prompt": "How do you get to work? — ___", "options": ["By subway.", "At eight.", "Every day."], "answer": 0, "explainZh": "How 问的是方式，回答坐什么车：By subway. At eight. 回答的是 What time。", "tag": "chunk" },
+    { "id": "s2-u3-l3-e4", "day": "A", "type": "choice", "prompt": "I go to work ___ bus.", "options": ["by", "on", "in"], "answer": 0, "explainZh": "说坐什么交通工具，用 by：by bus, by subway。by 和 bus 中间不加 a 或 the。", "tag": "prep" },
+    { "id": "s2-u3-l3-e5", "day": "A", "type": "builder", "zh": "坐地铁大概要二十分钟。", "words": ["It", "takes", "about", "twenty", "minutes", "by", "subway."], "extra": ["take", "the"], "explainZh": "说路上花多少时间：It takes about + 时间。主语是 it，所以是 takes。", "tag": "chunk" },
+
+    { "id": "s2-u3-l3-e6", "day": "B", "type": "choice", "prompt": "I have a meeting ___ Monday morning.", "options": ["on", "in", "at"], "answer": 0, "explainZh": "具体到星期几的早上，用 on：on Monday morning。只说早上才用 in：in the morning。", "tag": "prep" },
+    { "id": "s2-u3-l3-e7", "day": "B", "type": "cloze", "sentence": "Mia works ___ night.", "answers": ["at"], "options": ["at", "in", "on"], "explainZh": "「夜里」说 at night。in the evening 是下班后到睡觉前那段时间。", "tag": "prep" },
+    { "id": "s2-u3-l3-e8", "day": "B", "type": "choice", "prompt": "哪一句是对的？", "options": ["See you next week.", "See you in next week.", "See you on next week."], "answer": 0, "explainZh": "next、this、every 开头的时间前面什么介词都不加：next week, this morning, every day。", "tag": "prep" },
+    { "id": "s2-u3-l3-e9", "day": "B", "type": "transform", "from": "I take the bus to work.", "instructionZh": "用 by 改写：我坐公交去上班。", "answers": ["I go to work by bus.", "I get to work by bus."], "hintZh": "go to work + by + 交通工具", "explainZh": "take the bus 要有 the；换成 by 以后不加 the：by bus。动词用 go，放在 to work 前面。", "tag": "prep" },
+    { "id": "s2-u3-l3-e10", "day": "B", "type": "transform", "from": "I walk to work.", "instructionZh": "用 on foot 改写：我走路去上班。", "answers": ["I go to work on foot.", "I get to work on foot."], "hintZh": "go to work + 走路的说法", "explainZh": "走路说 on foot，不说 by foot。动词换成 go：I go to work on foot.", "tag": "prep" },
+    { "id": "s2-u3-l3-e11", "day": "B", "type": "transform", "from": "I take the subway in the morning.", "instructionZh": "改成「每天早上」：我每天早上坐地铁。", "answers": ["I take the subway every morning.", "Every morning I take the subway.", "Every morning, I take the subway."], "hintZh": "把 in the morning 换掉", "explainZh": "every morning 前面不加 in：I take the subway every morning. 也可以放在句首。", "tag": "prep" },
+    { "id": "s2-u3-l3-e12", "day": "B", "type": "matching", "promptZh": "出行常用的词，把英文和中文配成对。", "pairs": [
+      { "left": "change", "right": "换乘" },
+      { "left": "exit", "right": "出口" },
+      { "left": "ticket", "right": "票" },
+      { "left": "taxi", "right": "出租车" },
+      { "left": "car", "right": "小汽车" }
+    ], "explainZh": "地铁换乘说 change：change to Line 1。出口是 exit，入口是上一课学的 entrance。", "tag": "vocab" },
+    { "id": "s2-u3-l3-e13", "day": "B", "type": "listenPick", "itemId": "lx_exit", "optionIds": ["lx_exit", "lx_entrance", "lx_ticket", "lx_line"], "explainZh": "exit 重音在前：/ˈeɡzɪt/，x 在这里读 /ɡz/。", "tag": "listening" },
+    { "id": "s2-u3-l3-e14", "day": "B", "type": "choice", "prompt": "朋友问你：Where do I get off? 下一站就到。你说：", "options": ["Get off at the next stop.", "Get on at the next stop.", "Change at the next stop."], "answer": 0, "explainZh": "get off 是下车，get on 是上车，change 是换乘。下一站下车：Get off at the next stop.", "tag": "chunk" },
+    { "id": "s2-u3-l3-e15", "day": "B", "type": "cloze", "sentence": "I take Line 2 and ___ to Line 1 at Tianfu Square.", "answers": ["change"], "options": ["change", "get", "take"], "explainZh": "从一条线换到另一条线：change to + 线路。I 后面用原形 change。", "tag": "vocab" },
+
+    { "id": "s2-u3-l3-e16", "day": "C", "type": "dictation", "text": "It takes about twenty minutes.", "hintZh": "五个词，说路上要多久。", "explainZh": "takes 有 -s，因为主语是 it。about 的第一个音很轻，别漏写 a。", "tag": "dictation" },
+    { "id": "s2-u3-l3-e17", "day": "C", "type": "dictation", "text": "I go to work on foot every day.", "hintZh": "八个词，说怎么上班、多久一次。", "explainZh": "on foot 是「走路」；every day 前面不加介词，写成两个词。", "tag": "dictation" },
+    { "id": "s2-u3-l3-e18", "day": "C", "type": "transform", "from": "Lee drives to work.", "instructionZh": "用 by car 改写：Lee 开车上班。", "answers": ["Lee goes to work by car.", "Lee gets to work by car."], "hintZh": "Lee 后面的动词要加 -s 或 -es", "explainZh": "Lee 是一个人，go 要变成 goes。by car 中间不加 a 或 my。", "tag": "prep" },
+    { "id": "s2-u3-l3-e19", "day": "C", "type": "choice", "prompt": "读物里，Mia 早上下班以后怎么回家？", "options": ["坐出租车", "坐地铁", "走路"], "answer": 0, "explainZh": "读物里说：She goes home by taxi. 早上她太累了，所以不坐地铁。周日早上她才走路去公园。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Mia's way to work",
+    "titleZh": "Mia 上下班的路",
+    "sentences": [
+      { "en": "Mia is a nurse, and she works at night.", "zh": "Mia 是护士，上夜班。" },
+      { "en": "She starts work at seven in the evening.", "zh": "她晚上七点开始上班。" },
+      { "en": "On weekdays, she goes to the hospital by subway.", "zh": "工作日她坐地铁去医院。" },
+      { "en": "She gets on Line 2 near her home.", "zh": "她在家附近坐上 2 号线。", "say": "She gets on Line two near her home." },
+      { "en": "She changes to Line 1 at Tianfu Square and gets off at the next stop.", "zh": "她在天府广场换乘 1 号线，下一站就下车。", "say": "She changes to Line one at Tianfu Square and gets off at the next stop." },
+      { "en": "The hospital is across from Exit B.", "zh": "医院就在 B 出口对面。" },
+      { "en": "It takes about thirty minutes, and she is always on time.", "zh": "大概要三十分钟，她总是很准时。" },
+      { "en": "She doesn't buy a ticket. She has a subway card.", "zh": "她不买票，她有一张地铁卡。" },
+      { "en": "Mia finishes work at seven in the morning.", "zh": "Mia 早上七点下班。" },
+      { "en": "At that time, she is very tired.", "zh": "那时候她特别累。" },
+      { "en": "So she doesn't take the subway. She goes home by taxi.", "zh": "所以她不坐地铁，坐出租车回家。" },
+      { "en": "On Sunday morning, Mia doesn't work.", "zh": "周日早上 Mia 不上班。" },
+      { "en": "She goes to the park near her home on foot and has breakfast there.", "zh": "她走路去家附近的公园，在那儿吃早饭。" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 4–5 句话：你怎么上班或上学？坐什么车，在哪儿上车、下车，路上要多久。再说说某一天（比如周五晚上、周日早上）有什么不一样。",
+    "templates": ["I usually go to work by ___.", "I get on at ___ and get off at ___.", "It takes about ___ minutes.", "On ___ morning, I ___.", "Every ___, I ___."],
+    "checklistZh": [
+      "交通方式用 by + 交通工具，中间不加 a / the：by bus；走路说 on foot",
+      "某一天的早上、晚上用 on：on Friday night, on Sunday morning",
+      "this / next / every 前面不加介词",
+      "说路上多久用 It takes about …",
+      "he / she 后面的动词加 -s：She goes to work by taxi."
+    ],
+    "anchors": {
+      "fail": { "en": "I go to work by the subway. I get on in People's Park and get off in Tianfu Square. It take about twenty minutes. In Friday night I go home by foot.", "noteZh": "by the subway 去掉 the；在某一站上下车用 at：get on at People's Park；It take 要加 -s：It takes；In Friday night 改成 On Friday night；走路是 on foot，不说 by foot。" },
+      "pass": { "en": "I go to work by subway. I get on at People's Park and get off at Tianfu Square. It takes about twenty minutes. On Friday night, I go home by taxi.", "noteZh": "达标：by subway、get on at、It takes、On Friday night 都用对了。" },
+      "good": { "en": "I usually go to work by subway. I get on near my home and change at Tianfu Square. It takes about forty minutes, and I'm always on time. But on Friday night, I go home on foot with Anna. We talk all the way, and it's a nice walk.", "noteZh": "优秀：平时怎么走、在哪儿换乘、要多久都说清楚了；用 But on Friday night 带出不一样的一天；on foot 用得对，最后一句让短文更有生活感。" }
+    }
+  }
+}

@@ -1,7 +1,7 @@
 // #/test/:id — stage gate (content/tests/*.json, lib/gates.js).
 // Intro → one question at a time (no right/wrong shown, only 已作答) → result.
-// test_s0 and test_s1 share the flow; texts that differ per stage come from gateCopy().
-// S1 question bodies and result pieces live in components/test/.
+// test_s0, test_s1 and test_s2 share the flow; texts that differ per stage come from gateCopy().
+// S1 / S2 question bodies and result pieces live in components/test/.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import AudioButton from '../components/AudioButton'
@@ -17,11 +17,24 @@ import {
   TypeWordQuestion,
 } from '../components/test/S1Questions'
 import WritingQuestion from '../components/test/WritingQuestion'
-import { itemById, lessons, s1Lessons, testsById } from '../content'
+import EssayQuestion from '../components/test/EssayQuestion'
+import { DialogueQuestion, IrregularQuestion } from '../components/test/S2Questions'
+import { MAX_PLAYS } from '../components/test/s2Shared'
+import { EssaySummary, IrregularLink, SpeakingSummary } from '../components/test/S2Result'
+import SpeakingQuestion from '../components/test/SpeakingQuestion'
+import { itemById, lessons, s1Lessons, s2Lessons, s2TestBank, testsById } from '../content'
 import { isSilent, playAudio, stopAll } from '../lib/audio'
 import { useCanSpeak } from '../lib/capability'
-import { buildTest, formatGateDate, recordAttempt, scoreTest, scoreWriting, softUnlock, testStatus } from '../lib/gates'
-import { s1Unlocked } from '../lib/learning'
+import {
+  buildTest,
+  formatGateDate,
+  gateOpen,
+  recordAttempt,
+  scoreTest,
+  scoreWriting,
+  softUnlock,
+  testStatus,
+} from '../lib/gates'
 import { focusQuietly, scrollBehavior } from '../lib/motion'
 import { getState, logActivity, useStore } from '../lib/storage'
 import './Test.css'
@@ -36,6 +49,10 @@ function passRuleText(test) {
 }
 
 function typeLabel(q) {
+  if (q.type === 'irregular') return '不规则动词'
+  if (q.type === 'dialogue-choice' || q.type === 'dialogue-cloze') return '听力对话'
+  if (q.type === 'speaking') return '口语'
+  if (q.type === 'essay') return '写作'
   if (q.type === 'type-word') return '看中文写单词'
   if (q.type === 'choice' || q.type === 'cloze') return '语法'
   if (q.type === 'reading') return '阅读'
@@ -49,8 +66,18 @@ function typeLabel(q) {
   return '听力'
 }
 
-/** Sections whose questions are S1-style (missed questions are listed on the result). */
-const S1_SKILLS = new Set(['grammar', 'listening', 'reading'])
+/** Sections whose missed questions are listed on the result (S1 style; S2 adds irregular and dialogue). */
+const S1_SKILLS = new Set(['grammar', 'listening', 'reading', 'irregular', 'dialogue'])
+
+/** "40 题" / "写 5 句" / S2: "5 段对话" / "2 篇，10 题" / "讲 6 句" / "写约 50 词". */
+function sectionAmount(s) {
+  if (s.skill === 'writing' && s.bank === 's2') return `写约 ${s2TestBank?.writing?.targetWords || 50} 词`
+  if (s.skill === 'writing') return `写 ${s.count} 句`
+  if (s.skill === 'speaking') return `讲 ${s2TestBank?.speaking?.count || s.count} 句`
+  if (s.skill === 'dialogue') return `${s.count} 段对话`
+  if (s.skill === 'reading' && s.passages > 1) return `${s.passages} 篇，${s.count} 题`
+  return `${s.count} 题`
+}
 
 /** Number of questions, counting a writing section as its sentences. */
 function questionCount(test) {
@@ -85,6 +112,7 @@ function gateCopy(test) {
       extraRules: [],
     }
   }
+  if (test.stage === 2) return s2Copy(test)
   const { objective, writing } = questionCount(test)
   // A pass means the total and the sections with their own pass line (passSub) made it; the
   // other sections only have a reference line, so the note doesn't claim them.
@@ -119,6 +147,43 @@ function gateCopy(test) {
   }
 }
 
+/** S2 texts (README "M3b additions"): passing S2 is the end of the course until S3 exists. */
+function s2Copy(test) {
+  const subNames = test.sections
+    .filter((s) => s.passSub != null)
+    .map((s) => `「${s.titleZh}」`)
+    .join('、')
+  const has = (skill) => test.sections.some((s) => s.skill === skill)
+  return {
+    lead: `约 ${test.minutes} 分钟，${test.sections.length} 个部分：词汇、语法、不规则动词、听力对话、阅读，再讲一段、写一段你的上周末。看看 S2 学过的日常生活和讲过去是不是已经稳了。不小心离开或刷新了页面，回到这里可以接着做；点「退出测试」会放弃这次的作答。`,
+    nextLesson: null,
+    nextLessonShort: '',
+    statusSoft: '已选择以后再考',
+    softButton: '先不考了（以后再来重测）',
+    softNoteIntro: '已记下。S3 还在制作中，这段时间继续复习、读故事、写日记，以后记得回来重测。',
+    softNoteResult: '已记下。S3 还在制作中，这段时间继续复习、读故事、写日记，以后记得回来重测。',
+    softRule: '可以选择先不考',
+    noVoice:
+      '这台设备没有英语发音。有录音的词照常做；听力对话和没有录音的词需要语音合成，做不了的会跳过，不计分。换到 iPhone 的 Safari 或电脑上的 Edge 可以做全部题目。',
+    remedyRule: `没通过也没关系：没答对的词、语块和不规则动词会马上加入复习，错得多的语法点会列出对应的语法卡和课，${test.retestDays} 天后可以重测。`,
+    passedNote: `${subNames ? `总分和${subNames}都过了通过线。` : '总分过了通过线。'}你已经能用英语说日常生活，也能讲过去发生的事。上面各部分里没到参考线的，复习时多练一练。S3 还在制作中：这段时间每天做完复习，读读系列故事，写写日记，S3 做好后会出现在今日任务和学习地图里。`,
+    alreadyPassed: '你之前已经通过了这个关卡。这次的结果只用来找出要复习的内容。',
+    weakReviewed: (n) => (
+      <>
+        没答对的 <span className="mono">{n}</span> 个词、语块和不规则动词已经加入复习，现在就可以练。
+      </>
+    ),
+    extraRules: [
+      has('dialogue') &&
+        `听力部分：每段对话最多播 ${MAX_PLAYS} 次，语速稍慢；设备有两个英语声音时，两个人用不同的声音。先看题再播放。答完一段的题可以看原文，看了以后这段的答案就不能再改。`,
+      has('reading') && '阅读部分：2 篇短文，每篇 5 题。短文一直显示在题目上方，可以边看边答。',
+      has('speaking') && '口语部分：讲讲你的上周末，能录音就录下来听一听，再对照范文自评。不计分，只记下来。',
+      has('writing') &&
+        '写作部分：约 50 词，5 项检查各 1 分：够 40 个词、句首大写、I 大写、半角标点和句末标点、至少 4 个过去式。写完后对照 3 篇范文给自己评一级，自评不计分。',
+    ].filter(Boolean),
+  }
+}
+
 /* ------------------------------------------------------------------ page */
 
 export default function Test() {
@@ -141,10 +206,29 @@ export default function Test() {
   return <GateOrLock key={test.id} test={test} />
 }
 
-/** S1 and later: open once the stage itself is open (S0 passed or soft-unlocked). */
+/** S1 and later: open once the stage itself is open (S0 / S1 passed or soft-unlocked). */
 function GateOrLock({ test }) {
   const [progress] = useStore((s) => s.progress)
-  if (test.stage === 1 && !s1Unlocked(progress)) {
+  if (test.stage === 2 && !gateOpen(test.id, progress)) {
+    return (
+      <PageHero
+        eyebrow={`GATE · STAGE ${test.stage}`}
+        title={test.titleZh}
+        lead="这个关卡在 S2 打开以后才能参加。先通过 S1 关卡，再学 S2 的课。"
+      >
+        <div className="btn-row test-hero__actions">
+          <Link to="/test/test_s1" className="btn btn--primary">
+            去 S1 关卡
+            <IconArrow width={18} height={18} />
+          </Link>
+          <Link to="/" className="btn">
+            回到今日任务
+          </Link>
+        </div>
+      </PageHero>
+    )
+  }
+  if (test.stage === 1 && !gateOpen(test.id, progress)) {
     return (
       <PageHero
         eyebrow={`GATE · STAGE ${test.stage}`}
@@ -283,16 +367,32 @@ function Gate({ test }) {
     saveRun(test.id, null)
     const r = scoreTest(test.id, built, finalAnswers)
     recordAttempt(test.id, r)
-    const minutes = Math.min(40, (Date.now() - startedRef.current) / 60000)
+    const minutes = Math.min(Math.max(40, (test.minutes || 0) * 1.5), (Date.now() - startedRef.current) / 60000)
     logActivity({ minutes: Math.round(minutes * 10) / 10 })
     setResult(r)
     setPhase('result')
   }
 
   function next() {
-    stopAll()
+    // The next question of the same dialogue keeps the dialogue playing (the player stays mounted).
+    const dlg = flat[idx]?.q.dialogueId
+    if (!dlg || flat[idx + 1]?.q.dialogueId !== dlg) stopAll()
     if (idx < flat.length - 1) setIdx(idx + 1)
     else finish(answers)
+  }
+
+  /** Nothing can be heard (S2 listening): skip every unanswered question of the section and move on. */
+  function skipSection(si) {
+    stopAll()
+    const updated = { ...answers }
+    for (const q of built.sections[si].questions) {
+      const a = updated[q.id]
+      if (!a || (!a.skipped && a.value == null)) updated[q.id] = { skipped: true }
+    }
+    setAnswers(updated)
+    const after = flat.findIndex((f) => f.si > si)
+    if (after >= 0) setIdx(after)
+    else finish(updated)
   }
 
   return (
@@ -317,6 +417,12 @@ function Gate({ test }) {
           }
           onSkip={(qid) => setAnswers((a) => ({ ...a, [qid]: { skipped: true } }))}
           onDraft={(qid, draft) => setAnswers((a) => ({ ...a, [qid]: { draft } }))}
+          // value may be a function of the current value, so a late callback can't overwrite newer meta.
+          onMeta={(key, value) =>
+            setAnswers((a) => ({ ...a, [key]: typeof value === 'function' ? value(a[key]) : value }))
+          }
+          onSkipSection={skipSection}
+          testId={test.id}
           onNext={next}
           onQuit={quit}
         />
@@ -441,6 +547,7 @@ function Intro({ test, status, progress, onStart, savedRun, onResume }) {
   const copy = gateCopy(test)
   const phonicsDone = lessons.every((l) => progress.lessons[l.id]?.status === 'done')
   const s1Left = s1Lessons.filter((l) => progress.lessons[l.id]?.status !== 'done').length
+  const s2Left = s2Lessons.filter((l) => progress.lessons[l.id]?.status !== 'done').length
   const rule = test.softUnlock
 
   return (
@@ -470,6 +577,13 @@ function Intro({ test, status, progress, onStart, savedRun, onResume }) {
               </p>
             </div>
           )}
+          {test.stage === 2 && s2Left > 0 && !status.passed && (
+            <div className="notice test-block">
+              <p>
+                S2 还有 {s2Left} 节课没学完。建议先学完全部 {s2Lessons.length} 节课再来。你也可以现在就试一试，看看哪里还要加强。
+              </p>
+            </div>
+          )}
           {canSpeak === false && (
             <div className="notice notice--warn test-block">
               <p>{copy.noVoice}</p>
@@ -487,7 +601,7 @@ function Intro({ test, status, progress, onStart, savedRun, onResume }) {
                   <span className="mono test-intro__index">{i + 1}</span>
                   <span className="test-intro__name">{s.titleZh}</span>
                   <span className="muted test-intro__meta">
-                    {s.skill === 'writing' ? `写 ${s.count} 句` : `${s.count} 题`}
+                    {sectionAmount(s)}
                     {s.passSub != null ? ` · 需要 ≥ ${pct(s.passSub)}%` : ''}
                     {status.subs?.[s.id] != null ? ` · 上次 ${pct(status.subs[s.id])}%` : ''}
                   </span>
@@ -501,7 +615,10 @@ function Intro({ test, status, progress, onStart, savedRun, onResume }) {
               <h2 className="section__title">规则</h2>
             </div>
             <ul className="test-intro__rules">
-              <li>通过标准：{passRuleText(test)}。</li>
+              <li>
+                通过标准：{passRuleText(test)}。
+                {test.sections.some((s) => s.skill === 'speaking') ? '口语部分不计分。' : ''}
+              </li>
               <li>一题一题做。做题时不显示对错，只显示「已作答」。声音可以重听。</li>
               {copy.extraRules.map((r) => (
                 <li key={r}>{r}</li>
@@ -536,7 +653,7 @@ function Intro({ test, status, progress, onStart, savedRun, onResume }) {
 
 /* ------------------------------------------------------------------ run */
 
-function Run({ built, flat, idx, answers, onAnswer, onSkip, onDraft, onNext, onQuit }) {
+function Run({ built, flat, idx, answers, onAnswer, onSkip, onDraft, onMeta, onSkipSection, testId, onNext, onQuit }) {
   const { q, si, qi, section } = flat[idx]
   const answer = answers[q.id]
   // A draft (writing not finished yet) is not an answer.
@@ -599,10 +716,19 @@ function Run({ built, flat, idx, answers, onAnswer, onSkip, onDraft, onNext, onQ
         </div>
 
         {section.passage && <ReadingPassage passage={section.passage} />}
+        {!section.passage && q.passageId && section.passages && (
+          <ReadingPassage passage={section.passages.find((p) => p.id === q.passageId)} />
+        )}
 
+        {/* A dialogue's questions share one card, so its player keeps playing from question to question. */}
         <QuestionCard
-          key={q.id}
+          key={q.dialogueId ? `dialogue:${q.dialogueId}` : q.id}
           q={q}
+          section={section}
+          answers={answers}
+          testId={testId}
+          onMeta={onMeta}
+          onSkipSection={() => onSkipSection(si)}
           answer={answer}
           onDraft={(draft) => onDraft(q.id, draft)}
           onAnswer={(value, moveFocus) => {
@@ -639,7 +765,7 @@ function Run({ built, flat, idx, answers, onAnswer, onSkip, onDraft, onNext, onQ
   )
 }
 
-function QuestionCard({ q, answer, onAnswer, onSkip, onDraft }) {
+function QuestionCard({ q, section, answers, testId, onMeta, onSkipSection, answer, onAnswer, onSkip, onDraft }) {
   const canSpeak = useCanSpeak()
   const silent = q.sounds.some((s) => isSilent(s, canSpeak))
   const [playing, setPlaying] = useState(null)
@@ -685,6 +811,24 @@ function QuestionCard({ q, answer, onAnswer, onSkip, onDraft }) {
       <div className="card test-q">
         <span className="chip test-q__type">{typeLabel(q)}</span>
         <p className="muted">这题已跳过，不计分。</p>
+      </div>
+    )
+  }
+
+  // S2 listening: the dialogue handles a silent device itself (skip the whole section).
+  if (q.type === 'dialogue-choice' || q.type === 'dialogue-cloze') {
+    return (
+      <div className="card test-q">
+        <span className="chip test-q__type">{typeLabel(q)}</span>
+        <DialogueQuestion
+          q={q}
+          section={section}
+          answer={answer}
+          answers={answers}
+          onAnswer={onAnswer}
+          onMeta={onMeta}
+          onSkipSection={onSkipSection}
+        />
       </div>
     )
   }
@@ -805,6 +949,11 @@ function QuestionCard({ q, answer, onAnswer, onSkip, onDraft }) {
       {q.type === 'cloze' && <ClozeQuestion q={q} answer={answer} onAnswer={onAnswer} />}
       {q.type === 'reading' && <ReadingQuestion q={q} answer={answer} onAnswer={onAnswer} />}
       {q.type === 'writing' && <WritingQuestion q={q} answer={answer} onAnswer={onAnswer} onDraft={onDraft} />}
+      {q.type === 'irregular' && <IrregularQuestion q={q} answer={answer} onAnswer={onAnswer} />}
+      {q.type === 'essay' && <EssayQuestion q={q} answer={answer} onAnswer={onAnswer} onDraft={onDraft} />}
+      {q.type === 'speaking' && (
+        <SpeakingQuestion q={q} testId={testId} answer={answer} onAnswer={onAnswer} onDraft={onDraft} />
+      )}
 
       {failedPlays > 0 && !answered && (
         <div className="btn-row test-q__skip">
@@ -866,15 +1015,19 @@ function Result({ test, result, status, onAgain, built, answers = {} }) {
       .map((d) => questionsById[d.questionId])
       .filter(Boolean)
   const writingQ = result.writing ? questionsById[result.writing.questionId] : null
-  const writingSentences = result.writing
-    ? scoreWriting(result.writing.text, result.writing.max).sentences.slice(0, result.writing.max)
-    : []
+  const essay = writingQ?.type === 'essay'
+  const writingSentences =
+    result.writing && !essay ? scoreWriting(result.writing.text, result.writing.max).sentences.slice(0, result.writing.max) : []
+  const speakingQ = result.speaking ? questionsById[result.speaking.questionId] : null
+  const sectionsById = Object.fromEntries((built?.sections || []).map((s) => [s.id, s]))
   const weighted = result.maxPoints != null && result.maxPoints !== result.scored
-  // S1: the grammar to review and the writing (shown whether passed or not).
+  // S1 / S2: the grammar to review, the writing and the speaking (shown whether passed or not).
   const extras = (
     <>
       {result.weakTags?.length > 0 && <GrammarReview testId={test.id} weakTags={result.weakTags} />}
-      {writingQ && <WritingSummary writing={result.writing} sentences={writingSentences} />}
+      {writingQ && !essay && <WritingSummary writing={result.writing} sentences={writingSentences} />}
+      {writingQ && essay && <EssaySummary writing={result.writing} q={writingQ} />}
+      {speakingQ && <SpeakingSummary speaking={result.speaking} q={speakingQ} testId={test.id} />}
     </>
   )
   const markOf = (s) => (s.passSub != null ? s.passSub : test.passTotal)
@@ -912,7 +1065,7 @@ function Result({ test, result, status, onAgain, built, answers = {} }) {
           {weighted ? (
             <p className="test-result__count">
               得分 <span className="mono">{result.points}</span> / <span className="mono">{result.maxPoints}</span>
-              （写作按句计分）
+              {essay ? '（写作按 5 项检查计分）' : '（写作按句计分）'}
             </p>
           ) : (
             <p className="test-result__count">
@@ -932,6 +1085,26 @@ function Result({ test, result, status, onAgain, built, answers = {} }) {
             {result.sections.map((s) => {
               const mark = markOf(s)
               const ok = s.score != null && s.score >= mark
+              if (s.unscored) {
+                const self = result.speaking?.self
+                return (
+                  <li key={s.id} className="test-result__row">
+                    <div className="test-result__row-head">
+                      <span className="test-result__name">{s.titleZh}</span>
+                      <span className="muted">不计分</span>
+                    </div>
+                    <div className="test-result__row-foot muted">
+                      <span>
+                        {result.speaking?.mode === 'none'
+                          ? '这次跳过了'
+                          : self
+                            ? `自评：${{ fail: '未达标', pass: '达标', good: '优秀' }[self]}`
+                            : '没有自评'}
+                      </span>
+                    </div>
+                  </li>
+                )
+              }
               return (
                 <li key={s.id} className="test-result__row">
                   <div className="test-result__row-head">
@@ -1015,11 +1188,18 @@ function Result({ test, result, status, onAgain, built, answers = {} }) {
                         </div>
                         {s.skill === 'writing' ? (
                           <p className="muted">
-                            格式得分 {s.points} / {s.maxPoints}。每句话怎么改，看下面的「你的写作」。
+                            {essay
+                              ? `检查得分 ${s.points} / ${s.maxPoints}。哪一项没做到、怎么改，看下面的「你的写作」。`
+                              : `格式得分 ${s.points} / ${s.maxPoints}。每句话怎么改，看下面的「你的写作」。`}
                           </p>
                         ) : (
-                          <MissedQuestions questions={missedQuestions(s.id)} answers={answers} />
+                          <MissedQuestions
+                            questions={missedQuestions(s.id)}
+                            answers={answers}
+                            dialogues={sectionsById[s.id]?.dialogues || null}
+                          />
                         )}
+                        {s.skill === 'irregular' && missedQuestions(s.id).length > 0 && <IrregularLink />}
                       </div>
                     )
                   }

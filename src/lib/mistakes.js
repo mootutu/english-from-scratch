@@ -1,10 +1,14 @@
 // Mistakes book (#/mistakes, docs/ROADMAP.md: 错题本). Mistakes are stored by storage.recordMistake as
 // [{ itemId, tag, lessonId, ts, clearedAt? }] (newest last). This module groups them by category
-// (content/README.md, "M3a additions > Mistake tags"), resolves each to something showable and
-// pushes SRS items back into review.
-import { allLessonsById, exercisesById, FACES, itemById } from '../content'
+// (content/README.md, "M3a additions > Mistake tags" and "M3b additions > Mistake / grammar tags"),
+// resolves each to something showable and pushes SRS items back into review.
+// Stage gates (lib/gates.recordAttempt) record every wrong question as { itemId, tag: 'gate' }: SRS items
+// (words, chunks, irregular verbs) show as items; grammar-bank questions (s1g-…, s2g-…) show as
+// exercises the learner can redo here, filed under their own bank tag. Other gate questions
+// (listening dialogues, reading passages) need their audio / passage and are skipped.
+import { allLessonsById, exercisesById, FACES, itemById, s1TestBank, s2TestBank, testsById } from '../content'
 import { enrollItem } from './learning'
-import { State } from './srs'
+import { irrPastSound, State } from './srs'
 import { getState, update } from './storage'
 
 const DAY_MS = 24 * 60 * 60 * 1000
@@ -16,11 +20,16 @@ export const PUSH_WINDOW_MS = 30 * DAY_MS
 /** Categories in display order. */
 export const CATEGORIES = [
   { id: 'third', zh: '三单', descZh: '第三人称单数：he / she / it 后面的动词加 -s，does / has。' },
-  { id: 'tense', zh: '时态与过去式', descZh: '现在、正在、过去，用哪个时态，动词怎么变。' },
+  { id: 'tense', zh: '时态与过去式', descZh: '现在、正在、过去，用哪个时态，动词怎么变；did 问句和 didn\'t 否定句。' },
   { id: 'article', zh: '冠词', descZh: 'a / an / the 用不用、用哪个。' },
-  { id: 'order', zh: '语序', descZh: '词放在句子里的位置，比如频率副词、问句的顺序。' },
+  { id: 'order', zh: '语序', descZh: '词放在句子里的位置，比如频率副词、时间和地点、问句的顺序。' },
   { id: 'prep', zh: '介词', descZh: 'in / on / at / to 这类小词。' },
-  { id: 'grammar', zh: '其他语法', descZh: 'be 动词、there be、can、复数、代词等。' },
+  { id: 'count', zh: '可数与数量', descZh: '可数和不可数、复数，some / any / a lot of，How much / How many，a bottle of。' },
+  { id: 'pronoun', zh: '代词与所有格', descZh: 'he / she，me / him / her / us / them，Ben\'s、whose。' },
+  { id: 'pattern', zh: '动词搭配', descZh: 'like doing、want to do、feel + 形容词，put on / take off 这类动词短语。' },
+  { id: 'connector', zh: '连接词', descZh: 'and / but / because / so，first / then / after that / finally。' },
+  { id: 'polite', zh: '礼貌表达', descZh: 'I\'d like…、Would you like…?、Could you…?、Could I…?' },
+  { id: 'grammar', zh: '其他语法', descZh: 'be 动词、there be、can、this / that、特殊疑问句、祈使句等。' },
   { id: 'pron', zh: '发音', descZh: '字母音、拼读、容易混的音。' },
   { id: 'vocab', zh: '词汇与语块', descZh: '单词和整句语块的意思、拼写。' },
   { id: 'listen', zh: '听写与听力', descZh: '听音选意、听写句子。' },
@@ -36,6 +45,7 @@ const TAG_CATEGORY = {
   'have-has': 'third',
   tense: 'tense',
   past: 'tense',
+  did: 'tense',
   'present-simple': 'tense',
   'present-continuous': 'tense',
   article: 'article',
@@ -43,17 +53,24 @@ const TAG_CATEGORY = {
   'word-order': 'order',
   frequency: 'order',
   prep: 'prep',
+  countable: 'count',
+  'some-any': 'count',
+  plural: 'count',
+  'object-pron': 'pronoun',
+  possessive: 'pronoun',
+  'he-she': 'pronoun',
+  'verb-pattern': 'pattern',
+  'phrasal-verb': 'pattern',
+  connector: 'connector',
+  'and-but': 'connector',
+  polite: 'polite',
   be: 'grammar',
   'there-be': 'grammar',
   can: 'grammar',
   'this-that': 'grammar',
   wh: 'grammar',
   imperative: 'grammar',
-  'he-she': 'grammar',
-  plural: 'grammar',
-  'some-any': 'grammar',
   adjective: 'grammar',
-  'and-but': 'grammar',
   pron: 'pron',
   phonics: 'pron',
   pair: 'pron',
@@ -87,24 +104,62 @@ const KIND_CATEGORY = {
   rw: 'vocab',
 }
 
-/** Category id for one mistake record. `kind` is the SRS item kind, if the mistake is an item. */
-export function categoryOf(tag, kind = null) {
+/**
+ * Category id for one mistake record. `kind` is the SRS item kind, if the mistake is an item;
+ * `ownTag` the tag of the exercise itself, used when the record's tag says nothing (a gate miss is
+ * recorded with tag 'gate'; its bank question keeps its grammar tag).
+ */
+export function categoryOf(tag, kind = null, ownTag = null) {
   if (tag && TAG_CATEGORY[tag]) return TAG_CATEGORY[tag]
+  if (ownTag && TAG_CATEGORY[ownTag]) return TAG_CATEGORY[ownTag]
   if (kind && KIND_CATEGORY[kind]) return KIND_CATEGORY[kind]
   return 'other'
 }
 
+const validChoice = (x) =>
+  Array.isArray(x.options) && x.options.length >= 2 && Number.isInteger(x.answer) && x.options[x.answer] != null
+
 /**
- * What a mistake points at: an SRS item ({ type: 'item', kind, item }), a lesson exercise
- * ({ type: 'exercise', exercise }) or null (content that no longer exists, gate questions: skipped).
+ * Gate grammar-bank questions by id (content/tests/s1-bank.json, s2-grammar-bank.json), as
+ * exercises ExerciseRenderer can show: choice { prompt, options, answer } or cloze { sentence,
+ * answers, options? }, plus gateId. Only well-formed ones (a broken item is skipped, not shown).
+ */
+const gateExercises = (() => {
+  const out = {}
+  const add = (list, gateId) => {
+    for (const x of Array.isArray(list) ? list : []) {
+      if (!x?.id || out[x.id]) continue
+      const ok =
+        (x.type === 'choice' && x.prompt && validChoice(x)) ||
+        (x.type === 'cloze' && /_{2,}/.test(x.sentence || '') && Array.isArray(x.answers) && x.answers.length > 0)
+      if (ok) out[x.id] = { ...x, gateId }
+    }
+  }
+  add(s1TestBank?.grammar, 'test_s1')
+  add(s2TestBank?.grammar, 'test_s2')
+  return out
+})()
+
+/**
+ * What a mistake points at: an SRS item ({ type: 'item', kind, item }), a lesson exercise or a gate
+ * grammar question ({ type: 'exercise', exercise }), or null (content that no longer exists, other
+ * gate questions: skipped).
  */
 export function resolveMistake(itemId) {
   if (typeof itemId !== 'string' || !itemId) return null
   const { kind, item } = itemById(itemId)
   if (item && FACES[kind]) return { type: 'item', kind, item }
-  const exercise = exercisesById[itemId]
+  const exercise = exercisesById[itemId] || gateExercises[itemId]
   if (exercise) return { type: 'exercise', exercise }
   return null
+}
+
+/** 「S2 关卡」 for a gate question's exercise, or null. */
+export function gateLabel(exercise) {
+  const id = exercise?.gateId
+  if (!id) return null
+  const stage = testsById[id]?.stage
+  return stage != null ? `S${stage} 关卡` : '关卡'
 }
 
 /**
@@ -184,7 +239,7 @@ export function groupMistakes(mistakes = getState().mistakes, srs = getState().s
     }
     if (!e.lessonId && m.lessonId) e.lessonId = m.lessonId
     if (m.tag && !e.tags.includes(m.tag)) e.tags.push(m.tag)
-    const cat = categoryOf(m.tag, e.kind)
+    const cat = categoryOf(m.tag, e.kind, e.exercise?.tag)
     const vote = (e.catVotes[cat] = e.catVotes[cat] || { n: 0, ts: 0 })
     vote.n += 1
     vote.ts = Math.max(vote.ts, ts)
@@ -388,8 +443,11 @@ export function itemDisplay(kind, item) {
         en: `${item.a?.en} / ${item.b?.en}`,
         zh: item.focusZh || `${item.a?.zh} / ${item.b?.zh}`,
       }
-    case 'irr':
-      return { en: `${item.base} → ${item.past}`, zh: item.zh, audio: item.audioPast, say: item.sayPast || item.past }
+    case 'irr': {
+      // The past form's own sound (read → /red/ never plays the base recording).
+      const past = irrPastSound(item)
+      return { en: `${item.base} → ${item.past}`, zh: item.zh, audio: past.audio, say: past.say, audioLabel: `播放过去式 ${item.past}` }
+    }
     default:
       return { en: item.en, zh: item.zh, audio: item.audio, say: item.say || item.en }
   }

@@ -1,0 +1,36 @@
+{
+  "id": "g_phrasal_verbs",
+  "stage": 2,
+  "titleZh": "动词短语：put on、take off、turn on / off、pick up",
+  "titleEn": "Phrasal verbs: put it on, pick me up",
+  "explainZh": [
+    "动词加一个小词（on、off、up 等），常常组成一个意思固定的短语，要整体记：put on（穿上；戴上）、take off（脱下）、turn on（打开电器）、turn off（关掉电器）、pick up（捡起；去接人）。前面已经学过不少这样的短语：S1 的 get up、wake up、go out，S2 的 get on / get off、stay up、find out。",
+    "宾语是名词时，放在小词后面或者中间都可以：Put on your coat. = Put your coat on. Turn off the light. = Turn the light off.",
+    "宾语是代词 it、them、me、him、her、us 时，只能放在中间：Put it on.（不说 Put on it.）Pick me up.（不说 Pick up me.）Take them off. 这些代词就是 U6 学过的宾格代词。",
+    "不是所有短语都能拆开。look for、wait for 里的 for 是介词，宾语一定放在 for 后面：Look for it. Wait for me.（不说 Look it for.）这一课的 put on、take off、turn on / off、pick up 都要把代词放在中间。",
+    "变时态只变前面的动词，小词不动：put on → put on（put 的过去式还是 put）、take off → took off、turn on → turned on、pick up → picked up、catch a cold → caught a cold。进行时也一样：I'm putting it on."
+  ],
+  "table": {
+    "head": ["短语", "意思", "宾语是名词", "宾语是代词"],
+    "rows": [
+      ["put on", "穿上；戴上", "Put on your coat. / Put your coat on.", "Put it on."],
+      ["take off", "脱下", "Take off your shoes. / Take your shoes off.", "Take them off."],
+      ["turn on / off", "打开 / 关掉（电器）", "Turn off the light. / Turn the light off.", "Turn it off."],
+      ["pick up", "捡起；接（人）", "Pick up your phone. / Pick your phone up.", "Pick it up. / Pick me up."]
+    ]
+  },
+  "examples": [
+    { "en": "It's cold. Put on your coat. — OK, I'm putting it on.", "zh": "很冷，穿上外套。——好，我正在穿。" },
+    { "en": "Take off your shoes, please.", "zh": "请换鞋。" },
+    { "en": "Can you turn on the air conditioner? It's hot in here.", "zh": "你能把空调打开吗？屋里好热。" },
+    { "en": "I dropped my key. Can you pick it up?", "zh": "我的钥匙掉了，你能帮我捡起来吗？" },
+    { "en": "Can you pick me up at the station at six?", "zh": "你六点能来车站接我吗？" },
+    { "en": "I didn't put on my coat, and I caught a cold.", "zh": "我没穿外套，结果感冒了。" }
+  ],
+  "pitfallZh": "中文说「穿上它」「把它关掉」「来接我」，代词放在最后，所以容易说成 Put on it. Turn off it. Pick up me. 英语里代词一定放在动词和小词中间：Put it on. Turn it off. Pick me up. 另外，中文「开灯」「开空调」和「开门」用的是同一个「开」，英语不一样：电器用 turn on / turn off，门、窗、盒子才用 open / close。",
+  "quick": [
+    { "type": "choice", "prompt": "This is your coat. Put ___.", "options": ["it on", "on it", "it"], "answer": 0, "explainZh": "代词 it 放在 put 和 on 中间：Put it on." },
+    { "type": "choice", "prompt": "It's late. Please ___ the air conditioner.", "options": ["turn off", "open", "take off"], "answer": 0, "explainZh": "关空调、关灯这类电器用 turn off。open 用于门、窗，take off 是脱衣服、脱鞋。" },
+    { "type": "choice", "prompt": "哪一句是对的？", "options": ["Can you pick me up?", "Can you pick up me?", "Can you up pick me?"], "answer": 0, "explainZh": "代词 me 放在 pick 和 up 中间：pick me up。" }
+  ]
+}

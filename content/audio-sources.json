@@ -28,7 +28,20 @@
     "shelf": "File:LL-Q1860 (eng)-Naomi Persephone Amethyst (NaomiAmethyst)-shelf.wav",
     "soccer": "File:LL-Q1860 (eng)-StalJosA-Soccer.wav",
     "picnic": "File:LL-Q1860 (eng)-Simplificationalizer-picnic.wav",
-    "did": "File:LL-Q1860 (eng)-Grendelkhan-did.wav"
+    "did": "File:LL-Q1860 (eng)-Grendelkhan-did.wav",
+    "address": "File:LL-Q1860 (eng)-Grendelkhan-address.wav",
+    "invite": "File:LL-Q1860 (eng)-Grendelkhan-invite.wav",
+    "house": "File:En-us-house-noun.ogg",
+    "entrance": "File:En-us-entrance-noun.ogg",
+    "beef": "File:LL-Q1860 (eng)-Grendelkhan-beef.wav",
+    "bored": "File:LL-Q1860 (eng)-Grendelkhan-bored.wav",
+    "concert": "File:LL-Q1860 (eng)-Grendelkhan-concert.wav",
+    "downtown": "File:LL-Q1860 (eng)-Grendelkhan-downtown.wav",
+    "restaurant": "File:LL-Q1860 (eng)-Grendelkhan-restaurant.wav",
+    "boil": "File:LL-Q1860 (eng)-Simplificationalizer-boil.wav",
+    "charger": "File:LL-Q1860 (eng)-Simplificationalizer-charger.wav",
+    "karaoke": "File:LL-Q1860 (eng)-Simplificationalizer-karaoke.wav",
+    "tofu": "File:LL-Q1860 (eng)-Simplificationalizer-tofu.wav"
   },
   "pathOverrides": {
     "words/read_past.mp3": "File:En-us-read-past.ogg"
@@ -43,13 +56,31 @@
     "live": "En-us-live.ogg does not exist; S1 teaches the verb /lɪv/ (En-us-live-adj.ogg is /laɪv/).",
     "minute": "En-us-minute.ogg does not exist; S1 teaches the noun /ˈmɪnɪt/ (En-us-minute-adjective.ogg is /maɪˈnuːt/).",
     "to, look, American, cheap, food, glasses, gym, piano, school, wallet, T-shirt, cookie, supermarket, shelf, soccer": "No En-us file on Commons; a Lingua Libre recording by a US speaker (see \"speakers\").",
-    "picnic, did": "No En-us file on Commons; a Lingua Libre recording by a US speaker (see \"speakers\")."
+    "picnic, did": "No En-us file on Commons; a Lingua Libre recording by a US speaker (see \"speakers\").",
+    "address": "En-us-address.ogg is /əˈdɹɛs/ (Wiktionary lists it under that IPA); S2 teaches /ˈædres/. Grendelkhan's recording stresses the first syllable (louder, longer first vowel; checked against his concert and insist/instead).",
+    "invite": "En-us-invite.ogg is the noun /ˈɪnvaɪt/ (Wiktionary, Etymology 2); S2 teaches the verb /ɪnˈvaɪt/. Grendelkhan's recording stresses the second syllable (same pitch and loudness pattern as his insist/instead, unlike his address/concert).",
+    "house, entrance": "En-us-house.ogg and En-us-entrance.ogg do not exist; En-us-house-noun.ogg (/haʊs/) and En-us-entrance-noun.ogg (/ˈentrəns/, not the verb /ɪnˈtræns/) are the nouns S2 teaches.",
+    "beef, bored, concert, downtown, restaurant, boil, charger, karaoke, tofu": "No En-us file on Commons; a Lingua Libre recording by a US speaker (see \"speakers\"). concert is the noun (first-syllable stress)."
   },
   "ttsOnly": {
     "Canadian": "Commons 只有加拿大口音的录音（En-ca-Canadian.oga，En-us-Canadian.ogg 只是跳转到它），没有美式录音。",
     "drugstore": "Commons 上只有英式录音（En-uk-drugstore.ogg），没有美式录音。",
     "hobby": "Commons 上只有英国口音的 Lingua Libre 录音，没有美式录音。",
-    "notebook": "Commons 上只有英格兰南部口音的 Lingua Libre 录音（Vealhurl），没有美式录音。"
+    "notebook": "Commons 上只有英格兰南部口音的 Lingua Libre 录音（Vealhurl），没有美式录音。",
+    "backpack": "Commons 上只有英式录音（En-uk-backpack.ogg），没有美式录音。",
+    "chili": "Commons 上只有英格兰南部口音的 Lingua Libre 录音（Vealhurl）和口音未核实的录音（En-us 只有 chili pepper 等词组），没有可确认的美式录音。",
+    "fridge": "Commons 上只有英式录音（En-uk-fridge.ogg）和口音未核实的 Lingua Libre 录音，没有可确认的美式录音。",
+    "garlic": "Commons 上只有英式录音（En-uk-garlic.ogg）和口音未核实的录音，没有可确认的美式录音。",
+    "hometown": "Commons 上只有英格兰南部口音的 Lingua Libre 录音（Vealhurl），没有美式录音。",
+    "jeans": "Commons 上只有英格兰南部口音的 Lingua Libre 录音（Vealhurl）和口音未核实的录音，没有可确认的美式录音。",
+    "kilo": "Commons 上只有英格兰南部口音的 Lingua Libre 录音（Vealhurl）和口音未核实的录音，没有可确认的美式录音。",
+    "oversleep": "Commons 上只有英格兰南部口音的 Lingua Libre 录音（Vealhurl），没有美式录音。",
+    "salty": "Commons 上只有澳大利亚口音的录音（En-au-salty.ogg），没有美式录音。",
+    "scarf": "Commons 上只有澳大利亚口音的录音（En-au-scarf.ogg）和口音未核实的 Lingua Libre 录音，没有可确认的美式录音。",
+    "spicy": "Commons 上只有英格兰南部口音的 Lingua Libre 录音（Vealhurl）和口音未核实的录音，没有可确认的美式录音。",
+    "tennis": "Commons 上只有英格兰南部口音的 Lingua Libre 录音（Vealhurl）和口音未核实的录音，没有可确认的美式录音。",
+    "tourist": "Commons 上只有英格兰南部口音的 Lingua Libre 录音（Vealhurl）和口音未核实的录音，没有可确认的美式录音。",
+    "windy": "Commons 上只有澳大利亚口音的录音（En-au-windy.ogg）和口音未核实的 Lingua Libre 录音，没有可确认的美式录音。"
   },
   "speakers": {
     "Grendelkhan": "美国 Connecticut 口音（据 Wiktionary 对其录音的口音标注）",

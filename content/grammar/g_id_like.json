@@ -1,0 +1,36 @@
+{
+  "id": "g_id_like",
+  "stage": 2,
+  "titleZh": "I'd like 和 Would you like：客气地点餐、请客",
+  "titleEn": "I'd like / Would you like",
+  "explainZh": [
+    "在饭馆、咖啡店点东西，说 I'd like + 东西：I'd like the beef noodles, please. I'd like 是 I would like 的缩写，意思是「我想要」，比直接说「我要」客气。S1 学过的 Can I have …? 也一样礼貌，两种说法都可以用。",
+    "I'd like 和 I like 只差一个 'd，意思完全不同：I like noodles.（我平时喜欢吃面）I'd like the noodles.（我现在想点这碗面）。写的时候 'd 不能丢，说的时候 /d/ 要轻轻带出来。",
+    "客气地问别人要不要某样东西，用 Would you like + 东西？Would you like a drink? 回答最常用 Yes, please.（要，谢谢）或 No, thanks.（不用了，谢谢）。Do you like tea? 问的是平时喜不喜欢，意思不一样。",
+    "like 后面直接接东西，东西前面一般有 a / an、some 或 the：I'd like a tea. I'd like some dumplings. 点菜单上的那道菜常用 the：I'd like the chicken soup. 不会说菜名时，指着菜单说 I'd like this one, please."
+  ],
+  "table": {
+    "head": ["你想", "怎么说"],
+    "rows": [
+      ["点一道菜", "I'd like the beef noodles, please."],
+      ["点一个饮料", "I'd like a tea, please. / Can I have a tea, please?"],
+      ["指着菜单点", "I'd like this one, please."],
+      ["问别人要不要", "Would you like a drink? / Would you like some soup?"],
+      ["回答", "Yes, please. / No, thanks."],
+      ["结账", "Can I have the check, please?"]
+    ]
+  },
+  "examples": [
+    { "en": "I'd like the chicken soup, please.", "zh": "我要鸡汤。" },
+    { "en": "I'd like this one, please.", "zh": "我要这个。" },
+    { "en": "Would you like a drink? — Yes, please. A tea.", "zh": "您想喝点什么吗？——要，来一杯茶。" },
+    { "en": "Would you like a dessert? — No, thanks.", "zh": "要甜点吗？——不用了，谢谢。" },
+    { "en": "I like dumplings, and I'd like some pork dumplings today.", "zh": "我喜欢吃饺子，今天想点一份猪肉饺子。" }
+  ],
+  "pitfallZh": "中文点菜说「给我来一碗牛肉面」「我要一杯茶」很自然，直译成 Give me the beef noodles. 或 I want a tea. 在英语里听起来像命令，服务员会觉得你不太客气。换成 I'd like …, please. 或 Can I have …, please? 就好了。还有一个常见错误是漏掉 'd：I like the beef noodles. 是「我喜欢牛肉面」，不是在点菜。",
+  "quick": [
+    { "type": "choice", "prompt": "在饭馆点菜，哪一句最客气？", "options": ["I'd like the soup, please.", "Give me the soup.", "I like the soup."], "answer": 0, "explainZh": "I'd like …, please. 客气地点菜。Give me 像命令；I like 是「我喜欢」。" },
+    { "type": "choice", "prompt": "___ you like a drink?", "options": ["Would", "Do", "Are"], "answer": 0, "explainZh": "问对方现在要不要：Would you like …? Do you like …? 问的是平时喜不喜欢。" },
+    { "type": "choice", "prompt": "Would you like some tea? — 你不想要。你说：", "options": ["No, thanks.", "No, I wouldn't like.", "No, I don't like."], "answer": 0, "explainZh": "不要的时候说 No, thanks.，简单又客气。" }
+  ]
+}

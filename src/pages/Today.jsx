@@ -118,8 +118,11 @@ function MapSummary({ stats, progress }) {
   const s1Pct = Math.round((stats.s1Done / S1_PLANNED_LESSONS) * 100)
   const s1Gate = stats.s1Unlocked && (s1AllDone(progress) || stats.s2Unlocked) ? gateText(progress, S1_GATE_ID) : ''
   const s2Pct = Math.round((stats.s2Done / S2_PLANNED_LESSONS) * 100)
-  const s2Gate = stats.s2Unlocked && s2AllDone(progress) ? gateText(progress, S2_GATE_ID) : ''
-  const s2Pilot = stats.s2Total < S2_PLANNED_LESSONS ? ` · 已上线 ${stats.s2Total} 课` : ''
+  // The S2 gate once every lesson is done, or once it was taken / passed early.
+  const s2Gate =
+    stats.s2Unlocked && (s2AllDone(progress) || stats.s3Unlocked) ? gateText(progress, S2_GATE_ID) : ''
+  // Only while S2 lessons are genuinely missing (learning.s2CourseComplete).
+  const s2Pilot = stats.s2Coming ? ` · 已上线 ${stats.s2Total} 课` : ''
   return (
     <Link to="/map" className="card today-mapcard">
       <span className="today-mapcard__row">
@@ -180,8 +183,21 @@ function MapSummary({ stats, progress }) {
           </span>
         </span>
       )}
+      {stats.s3Unlocked && s2AllDone(progress) && (
+        <span className="today-mapcard__row today-mapcard__row--locked">
+          <span className="today-mapcard__stage mono">S3 · A2.1</span>
+          <span className="today-mapcard__name">计划、比较与办事</span>
+          <span className="today-mapcard__meta">正在制作，做好后会在这里打开</span>
+        </span>
+      )}
       <span className="today-mapcard__foot">
-        <span>{stats.s2Unlocked ? 'S3–S5 · A2.1 → B1，学完一段开一段' : 'S2–S5 · A1.2 → B1，学完一段开一段'}</span>
+        <span>
+          {stats.s3Unlocked && s2AllDone(progress)
+            ? 'S4–S5 · A2.2 → B1，学完一段开一段'
+            : stats.s2Unlocked
+              ? 'S3–S5 · A2.1 → B1，学完一段开一段'
+              : 'S2–S5 · A1.2 → B1，学完一段开一段'}
+        </span>
         <span className="today-mapcard__go">
           看完整地图
           <span className="arrow-btn" aria-hidden="true">
@@ -232,6 +248,11 @@ export default function Today() {
   const coreDone = steps.filter((s) => !s.optional).every((s) => s.done || s.blocked || !s.to)
   const inS1 = stats.s1Unlocked
   const inS2 = stats.s2Unlocked
+  // S2 finished (every lesson done, gate passed or soft-unlocked): S3 is being made.
+  const s2Over = inS2 && stats.s3Unlocked && s2AllDone(state.progress)
+  // No story open today: the reading step points outside, so the 站外学习 log starts open.
+  // Decided once per visit, so logging minutes (which marks the step done) doesn't fold it away.
+  const [extOpen] = useState(() => steps.some((s) => s.id === 'reader' && s.to === '/links' && !s.done))
   const openMistakes = (state.mistakes || []).filter((m) => m && !m.clearedAt).length
   const written = (state.portfolio || []).length
   // 站外资源 for this stage first (links.json levels), the rest after.
@@ -274,12 +295,22 @@ export default function Today() {
   return (
     <>
       <PageHero
-        eyebrow={inS2 ? 'Stage 2 · 日常生活与讲过去' : inS1 ? 'Stage 1 · 我和我的身边' : 'Stage 0 · 发音地基'}
+        eyebrow={
+          s2Over
+            ? 'Stage 2 · 已学完'
+            : inS2
+              ? 'Stage 2 · 日常生活与讲过去'
+              : inS1
+                ? 'Stage 1 · 我和我的身边'
+                : 'Stage 0 · 发音地基'
+        }
         title="English from Scratch"
         titleZh="从零开始学英语"
         lead={
-          inS2
-            ? '写给零基础的中文母语者。现在进入 S2：讲日常，也讲过去。课文里的中文默认收起，需要时点开。每天按「复习 → 今天的课 → 读故事」走一遍就好。'
+          s2Over
+            ? '写给零基础的中文母语者。S2 学完了：你能讲日常，也能讲过去。S3 正在制作，这段时间每天复习，再读一点故事或站外的慢速英语，别让学过的东西生疏。'
+            : inS2
+              ? '写给零基础的中文母语者。现在进入 S2：讲日常，也讲过去。课文里的中文默认收起，需要时点开。每天按「复习 → 今天的课 → 读故事」走一遍就好。'
             : inS1
               ? '写给零基础的中文母语者。现在进入 S1：每课分 A、B、C 三天，学对话、语块和一点语法。每天按「复习 → 今天的课」走一遍就好。'
               : '写给零基础的中文母语者。先把发音和拼读打牢，再开口说第一句英语。每天按「复习 → 新课 → 听辨」走一遍就好。'
@@ -356,7 +387,7 @@ export default function Today() {
           </ol>
 
           {inS2 && (
-            <details className="card today-ext">
+            <details className="card today-ext" open={extOpen || undefined}>
               <summary className="today-ext__summary">
                 <span className="today-ext__title">站外学习</span>
                 <span className="muted today-ext__hint">听慢速英语、读分级读物，用了多少分钟记在这里</span>
@@ -388,7 +419,7 @@ export default function Today() {
               我的进度
             </h2>
             <Link to={courseTarget(state.progress)} className="text-link today-map__hint">
-              {inS2 ? '去 S2 课程' : inS1 ? '去 S1 课程' : '去拼读课'}
+              {s2Over ? '看后面的阶段' : inS2 ? '去 S2 课程' : inS1 ? '去 S1 课程' : '去拼读课'}
             </Link>
           </div>
           <div className="today-progress">

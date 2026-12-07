@@ -1,0 +1,114 @@
+{
+  "id": "s2-u5-l2",
+  "stage": 2,
+  "unit": 5,
+  "order": 18,
+  "titleZh": "我没……",
+  "titleEn": "I didn't lose it",
+  "canDo": [
+    "我能用 didn't + 动词原形说过去没做的事：I didn't lose it. I left it at home.",
+    "我能说东西找不到了，也能帮别人找：I can't find it. Did you check your bag? Let's go back and look."
+  ],
+  "dialogue": {
+    "titleZh": "星期一早上，Lee 的充电器不见了",
+    "lines": [
+      { "speaker": "A", "name": "Lee", "en": "Oh no! I can't find my laptop charger.", "zh": "糟了！我的电脑充电器找不到了。", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "Did you check your bag?", "zh": "你包里看过了吗？", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Yes, I did. I looked everywhere: in my bag, in my backpack, in my pockets.", "zh": "看过了。到处都找了：包里、背包里、口袋里。", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "Did you leave it at home?", "zh": "是不是落在家里了？", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "No, I didn't. I didn't take it home on Friday. I remember that.", "zh": "没有。星期五我没把它带回家，这个我记得。", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "OK. Did you have a meeting on Friday afternoon?", "zh": "好吧。你星期五下午开会了吗？", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Yes, I did. I used my laptop in the meeting room, and I didn't take the charger with me. I left it there!", "zh": "开了。我在会议室用了电脑，走的时候没把充电器带上。我把它落在那儿了！", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "Good, you didn't lose it. Let's go back and look. Or we can check the lost and found.", "zh": "那还好，你没弄丢。我们回去找找吧。要不然也可以去失物招领处问问。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_oh_no", "ch_i_cant_find_it", "ch_did_you_check_your_bag", "lx_pocket", "lx_backpack", "lx_charger", "lx_everywhere", "iv_lose"],
+    "B": ["ch_i_left_it_at_home", "lx_remember", "lx_lost_and_found", "lx_go_back", "iv_do", "iv_forget", "iv_find", "iv_leave"]
+  },
+  "grammarCardId": "g_didnt",
+  "pron": {
+    "titleZh": "didn't 的 t 和否定词重读",
+    "pointsZh": [
+      "didn't 有两个音节 /ˈdɪdənt/，中间的 /ə/ 很轻，常常听起来是 /ˈdɪdn̩t/：发完 d，舌尖不离开上牙床，气直接从鼻子出来发 n。",
+      "didn't 在句末时，t 要轻轻读出来：No, I didn't. 后面紧跟辅音时，t 常常只做口型、不出声：I didn't find it 听起来像 /aɪ ˈdɪdn̩ ˈfaɪnd ɪt/。听的时候，靠那个 n 的鼻音和重音判断是否定。",
+      "否定句里 didn't 要重读，这是听出「没」的关键：I DIDN'T lose it. 问句开头的 Did 读得轻（Did you…?），否定的 didn't 读得重。",
+      "lose /luːz/ 和 lost /lɑːst/ 元音不一样：lose 是长长的 /uː/，结尾是浊音 /z/；lost 的 o 读 /ɑː/，结尾是 /st/。"
+    ],
+    "examples": [
+      { "en": "I didn't lose it.", "ipa": "/aɪ ˈdɪdn̩ ˈluːz ɪt/" },
+      { "en": "I didn't find it.", "ipa": "/aɪ ˈdɪdn̩ ˈfaɪnd ɪt/" },
+      { "en": "No, I didn't.", "ipa": "/ˈnoʊ aɪ ˈdɪdn̩t/" },
+      { "en": "I left it at home.", "ipa": "/aɪ ˈleft ɪt ət ˈhoʊm/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s2-u5-l2-e1", "day": "A", "type": "listenPick", "itemId": "ch_i_cant_find_it", "optionIds": ["ch_i_cant_find_it", "ch_wheres_my_phone", "ch_i_dont_know", "ch_im_lost"], "explainZh": "can't find 是「找不到」。can't 的 t 很轻，要靠 a 的元音 /æ/ 和重音听出否定。", "tag": "listening" },
+    { "id": "s2-u5-l2-e2", "day": "A", "type": "matching", "promptZh": "找东西的时候，把英文和中文配成对。", "pairs": [
+      { "left": "pocket", "right": "口袋；衣兜" },
+      { "left": "backpack", "right": "双肩包；背包" },
+      { "left": "charger", "right": "充电器" },
+      { "left": "everywhere", "right": "到处" },
+      { "left": "lose", "right": "丢失；弄丢" }
+    ], "tag": "vocab" },
+    { "id": "s2-u5-l2-e3", "day": "A", "type": "choice", "prompt": "出门前你发现钥匙不见了。你脱口而出：", "options": ["Oh no!", "Not bad.", "Sounds fun."], "answer": 0, "explainZh": "Oh no! 是发现出了小麻烦时说的「糟了」。Not bad. 是「还不错」，Sounds fun. 是「听起来很好玩」。", "tag": "chunk" },
+    { "id": "s2-u5-l2-e4", "day": "A", "type": "choice", "prompt": "Anna can't find her phone. You ask:", "options": ["Did you check your bag?", "Did you checked your bag?", "Are you check your bag?"], "answer": 0, "explainZh": "上一课学过：Did 后面用动词原形 check。", "tag": "did" },
+    { "id": "s2-u5-l2-e5", "day": "A", "type": "builder", "zh": "我昨天丢了钱包。", "words": ["I", "lost", "my", "wallet", "yesterday."], "extra": ["lose", "the"], "alternatives": ["Yesterday I lost my wallet.", "Yesterday, I lost my wallet."], "explainZh": "lost 是 lose 的过去式。yesterday 一般放在句末，也可以放在句首。", "tag": "past" },
+
+    { "id": "s2-u5-l2-e6", "day": "B", "type": "choice", "prompt": "I looked for my keys, but I didn't ___ them.", "options": ["find", "found", "look for"], "answer": 0, "explainZh": "didn't 后面用原形 find。look for 是「找」这个动作，find 是「找到」这个结果：找了，但没找到。", "tag": "did" },
+    { "id": "s2-u5-l2-e7", "day": "B", "type": "choice", "prompt": "哪一句是对的？", "options": ["I didn't go to work yesterday.", "I didn't went to work yesterday.", "I wasn't go to work yesterday."], "answer": 0, "explainZh": "didn't 后面用原形 go，过去只说一次。wasn't 是 be 的否定，后面不能直接接 go。", "tag": "did" },
+    { "id": "s2-u5-l2-e8", "day": "B", "type": "cloze", "sentence": "Mia ___ at home last night. She was at the hospital.", "answers": ["wasn't", "was not"], "hintZh": "后半句用的是 was。这里要的是它的否定。", "explainZh": "at home 前面没有普通动词，用 be 的否定 wasn't，不用 didn't：Mia wasn't at home.", "tag": "past" },
+    { "id": "s2-u5-l2-e9", "day": "B", "type": "cloze", "sentence": "I ___ (not / do) the dishes last night.", "answers": ["didn't do", "did not do"], "hintZh": "两个词：过去的否定，再加上「做」。", "explainZh": "didn't 是帮手，后面的 do 才是「做」：I didn't do the dishes. 不说 I didn't did。", "tag": "did" },
+    { "id": "s2-u5-l2-e10", "day": "B", "type": "transform", "from": "I left my charger at home.", "instructionZh": "改成否定句：我没把充电器落在家里。", "answers": ["I didn't leave my charger at home.", "I did not leave my charger at home."], "hintZh": "否定的帮手放在动词前面，动词用什么形式？", "explainZh": "过去的否定：didn't + 动词原形。left 变回原形 leave，其他不变。", "tag": "did" },
+    { "id": "s2-u5-l2-e11", "day": "B", "type": "transform", "from": "Lee found his umbrella.", "instructionZh": "改成否定句：Lee 没找到他的雨伞。", "answers": ["Lee didn't find his umbrella.", "Lee did not find his umbrella."], "hintZh": "Lee 是一个人，但这是过去的事。", "explainZh": "过去的否定对所有人都用 didn't，没有 doesn't 那样的变化：Lee didn't find… found 变回原形 find。", "tag": "did" },
+    { "id": "s2-u5-l2-e12", "day": "B", "type": "transform", "from": "Anna forgot the meeting.", "instructionZh": "改成一般疑问句：Anna 忘了那个会吗？", "answers": ["Did Anna forget the meeting?"], "hintZh": "上一课的问句：句首放什么？", "explainZh": "Did + 主语 + 动词原形：forgot 变回 forget。", "tag": "did" },
+    { "id": "s2-u5-l2-e13", "day": "B", "type": "choice", "prompt": "Did you lose your phone? — No, I didn't. ___", "options": ["I left it at home.", "I lost it at home.", "I leave it at home."], "answer": 0, "explainZh": "left it at home 是「落在家里了」：东西没丢，只是忘了带。说的是过去的事，用 left，不用 leave。", "tag": "chunk" },
+    { "id": "s2-u5-l2-e14", "day": "B", "type": "matching", "promptZh": "把动词原形和过去式配成对。", "pairs": [
+      { "left": "do", "right": "did" },
+      { "left": "forget", "right": "forgot" },
+      { "left": "lose", "right": "lost" },
+      { "left": "find", "right": "found" },
+      { "left": "leave", "right": "left" }
+    ], "explainZh": "lost 和 left 都是 l 开头，别弄混：lose → lost（丢了），leave → left（落下；离开）。", "tag": "past" },
+    { "id": "s2-u5-l2-e15", "day": "B", "type": "listenPick", "itemId": "lx_lost_and_found", "optionIds": ["lx_lost_and_found", "lx_police_station", "lx_post_office", "lx_convenience_store"], "explainZh": "lost and found：and 弱读成 /ən/，和 lost 连起来，听起来像 los-tən-found。", "tag": "listening" },
+
+    { "id": "s2-u5-l2-e16", "day": "C", "type": "dictation", "text": "I didn't lose it. I left it at home.", "hintZh": "两句话，九个词，didn't 算一个词。", "explainZh": "didn't 后面是原形 lose（一个 o），不是 lost。left it at 连读，听起来像 lef-ti-tat。", "tag": "dictation" },
+    { "id": "s2-u5-l2-e17", "day": "C", "type": "dictation", "text": "Did you check your pockets?", "hintZh": "五个词，问对方的衣兜。", "explainZh": "Did you 连读成 /dɪdʒə/；pockets 是复数，结尾的 s 要写。", "tag": "dictation" },
+    { "id": "s2-u5-l2-e18", "day": "C", "type": "transform", "from": "I remembered the address.", "instructionZh": "改成否定句：我没记住那个地址。", "answers": ["I didn't remember the address.", "I did not remember the address."], "hintZh": "规则动词也一样：否定时 -ed 去哪儿了？", "explainZh": "remembered 是规则的过去式。用了 didn't，-ed 就去掉：didn't remember。", "tag": "did" },
+    { "id": "s2-u5-l2-e19", "day": "C", "type": "choice", "prompt": "读物里，Mia 的钥匙最后是在哪儿找到的？", "options": ["地铁站的失物招领处", "医院里", "她的背包里"], "answer": 0, "explainZh": "读物里说：She asked at the lost and found. Her keys were there! 有个男的在地铁上捡到了她的钥匙。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Where are my keys?",
+    "titleZh": "我的钥匙呢？",
+    "sentences": [
+      { "en": "Last Tuesday, Mia finished work at seven in the morning.", "zh": "上周二，Mia 早上七点下班。" },
+      { "en": "She was very tired, and she wanted to go home and sleep.", "zh": "她特别累，只想回家睡觉。" },
+      { "en": "She took the subway and got off at her stop.", "zh": "她坐地铁，到站下了车。" },
+      { "en": "At her door, she looked for her keys.", "zh": "到了家门口，她找钥匙。" },
+      { "en": "They weren't in her pockets, and they weren't in her backpack.", "zh": "口袋里没有，背包里也没有。" },
+      { "en": "\"Oh no! Did I leave them at the hospital?\" she asked.", "zh": "「糟了！是不是落在医院了？」她问自己。" },
+      { "en": "She called the hospital.", "zh": "她给医院打了电话。" },
+      { "en": "\"Sorry, we didn't find any keys,\" a nurse answered.", "zh": "「不好意思，我们没看到钥匙。」一位护士回答。" },
+      { "en": "Mia didn't want to go back, but she went back to the station.", "zh": "Mia 不想再跑回去，但她还是回了地铁站。" },
+      { "en": "She asked at the lost and found.", "zh": "她去失物招领处问了问。" },
+      { "en": "Her keys were there! A man found them on the train.", "zh": "钥匙就在那儿！有个男的在地铁上捡到了。" },
+      { "en": "Mia got home at nine and slept all day.", "zh": "Mia 九点到家，睡了一整天。" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 4–5 句话：讲一次你丢东西或忘带东西的经历。丢了什么、在哪儿找过、最后找到了没有。至少用两次 didn't，didn't 后面写动词原形。",
+    "templates": ["Last ___, I lost my ___.", "I looked everywhere: ___.", "I didn't ___.", "I found it ___.", "I left it ___."],
+    "checklistZh": [
+      "讲过去的事用过去式：lost, found, left, forgot, looked",
+      "didn't 后面用动词原形：I didn't find it.（不说 I didn't found it.）",
+      "没有普通动词时用 wasn't / weren't：It wasn't in my bag.",
+      "分清 look for（找）和 find（找到）",
+      "句首大写，句末用英文句号"
+    ],
+    "anchors": {
+      "fail": { "en": "Last week I lose my phone. I didn't found it in my bag. It didn't in my pocket.", "noteZh": "上周的事要用过去式 lost；didn't 后面用原形 find；It didn't in my pocket 里没有普通动词，要用 It wasn't in my pocket." },
+      "pass": { "en": "Last week, I lost my phone. I didn't find it in my bag. It wasn't in my pocket. I found it in the kitchen.", "noteZh": "达标：lost、found 用对了；didn't 后面是原形 find；没有普通动词的一句用了 wasn't。" },
+      "good": { "en": "Last Friday, my wallet wasn't in my backpack. I looked everywhere: in my pockets, in my bag and under my desk. But I didn't lose it. I left it at a coffee shop, and the waiter found it. I went back after work and got it.", "noteZh": "优秀：looked everywhere 后面用冒号列出地方；I didn't lose it. I left it… 把「没丢」和「落下」分得很清楚；wasn't 和 didn't 各用在该用的地方；最后一句交代了结果。" }
+    }
+  }
+}

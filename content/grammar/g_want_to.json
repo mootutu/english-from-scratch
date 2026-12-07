@@ -1,0 +1,36 @@
+{
+  "id": "g_want_to",
+  "stage": 2,
+  "titleZh": "want to / would like to + 动词原形",
+  "titleEn": "want to and would like to",
+  "explainZh": [
+    "want 后面可以直接接东西：I want a ticket. 想「做」某件事，用 want to + 动词原形：I want to see the pandas. to 后面永远是原形，不说 want to seeing，也不说 want to sees。",
+    "主语是 he / she 时，-s 加在 want 上，to 后面的动词不变：Ben wants to go to the zoo. 否定句和问句用 do / does 帮忙，want 回到原形：I don't want to go. Does Anna want to come? What do you want to do?",
+    "U2 学过 I'd like + 东西（I'd like the noodles.）。would like to + 动词原形 和 want to 意思一样，但更客气：I'd like to see the temple. 邀请别人用 Would you like to …?，回答 Sure. / I'd like that. / Sorry, I'm busy.",
+    "want 和 like、know 一样，一般不用进行时：说 I want to go.，不说 I'm wanting to go. 还要分清：I like to … 是「我喜欢……」，I'd like to … 才是「我想……」。"
+  ],
+  "table": {
+    "head": ["想说", "句型", "例子"],
+    "rows": [
+      ["想要东西", "want + 东西", "I want a ticket."],
+      ["想做某事", "want to + 动词原形", "I want to see the pandas."],
+      ["他 / 她想做", "wants to + 动词原形", "Ben wants to go to the zoo."],
+      ["不想做", "don't / doesn't want to + 动词原形", "Anna doesn't want to come."],
+      ["客气地说想做", "would like to（'d like to）+ 动词原形", "I'd like to see the temple."],
+      ["邀请别人", "Would you like to + 动词原形 …?", "Would you like to come?"]
+    ]
+  },
+  "examples": [
+    { "en": "I want to see the pandas.", "zh": "我想去看熊猫。" },
+    { "en": "Ben wants to take a day trip.", "zh": "Ben 想去玩一天。" },
+    { "en": "What do you want to do on Sunday?", "zh": "你周日想做什么？" },
+    { "en": "I'd like to go to the museum.", "zh": "我想去博物馆。" },
+    { "en": "Would you like to come with me? — Sure. I'd like that.", "zh": "你想和我一起去吗？——好啊，我很乐意。" }
+  ],
+  "pitfallZh": "中文说「我想去」「我想看」，「想」后面直接跟动词，所以很多人说成 I want go. 或 I'd like see. 英语在 want 和 would like 后面要加 to，再接动词原形：I want to go. I'd like to see. 主语是 he / she 时也别把 -s 加错地方：说 She wants to go.，不说 She want to goes.",
+  "quick": [
+    { "type": "choice", "prompt": "I want ___ the museum.", "options": ["to see", "see", "seeing"], "answer": 0, "explainZh": "want to + 动词原形：want to see。" },
+    { "type": "choice", "prompt": "Anna ___ to come with me.", "options": ["wants", "want", "wanting"], "answer": 0, "explainZh": "Anna 是一个人，want 加 -s：wants to come。" },
+    { "type": "choice", "prompt": "___ you like to come to the zoo?", "options": ["Would", "Do", "Are"], "answer": 0, "explainZh": "邀请别人：Would you like to …?" }
+  ]
+}

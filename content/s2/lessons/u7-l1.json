@@ -1,0 +1,116 @@
+{
+  "id": "s2-u7-l1",
+  "stage": 2,
+  "unit": 7,
+  "order": 25,
+  "titleZh": "今天天气怎么样",
+  "titleEn": "What's the weather like?",
+  "canDo": [
+    "我能问天气、说天气：What's the weather like? It's raining. It was sunny yesterday.",
+    "我能说出四个季节和自己最喜欢的季节，并说说那时候的天气。"
+  ],
+  "dialogue": {
+    "titleZh": "星期六上午，和在加拿大的 Ben 视频",
+    "lines": [
+      { "speaker": "A", "name": "Lee", "en": "Hi, Ben. How's Canada? What's the weather like there?", "zh": "嗨，Ben。加拿大怎么样？那边天气如何？", "say": null },
+      { "speaker": "B", "name": "Ben", "en": "It's snowing at the moment, and it's very cold. But I love it.", "zh": "这会儿正在下雪，特别冷。不过我很喜欢。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Snow! It's raining in Chengdu today. It was warm and sunny yesterday.", "zh": "下雪啊！成都今天在下雨。昨天还又暖和又晴朗呢。", "say": null },
+      { "speaker": "B", "name": "Ben", "en": "I grew up here, so I like cold weather. Yesterday my father drove us to a lake, and we went for a walk in the snow.", "zh": "我是在这儿长大的，所以喜欢冷天。昨天我爸爸开车带我们去了一个湖边，我们在雪里散了步。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Sounds cold! It hardly ever snows in Chengdu.", "zh": "听着就冷！成都几乎从来不下雪。", "say": null },
+      { "speaker": "B", "name": "Ben", "en": "What's your favorite season, Lee?", "zh": "Lee，你最喜欢哪个季节？", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Spring. It's warm, and the trees are green. I don't like winter in Chengdu. It's cold and cloudy every day.", "zh": "春天。天气暖和，树都绿了。我不喜欢成都的冬天，每天又冷又阴。", "say": null },
+      { "speaker": "B", "name": "Ben", "en": "Winter is my favorite. It snows a lot here, and we play in the snow every day.", "zh": "我最喜欢冬天。这里雪下得多，我们每天都在雪里玩。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_whats_the_weather_like", "ch_its_raining", "lx_weather", "lx_sunny", "lx_cloudy", "lx_rain", "lx_cold", "lx_warm"],
+    "B": ["ch_whats_your_favorite_season", "lx_snow", "lx_spring", "lx_summer", "lx_fall_n", "lx_winter", "iv_drive", "iv_grow"]
+  },
+  "grammarCardId": "g_weather_it",
+  "pron": {
+    "titleZh": "weather 的 /ð/，和 whether 同音",
+    "pointsZh": [
+      "weather /ˈweðər/ 中间的 th 是浊音 /ð/：舌尖轻轻放在上下牙之间，往外送气，同时声带振动。别读成 /z/（wezer）或 /d/（weder）。它和 S0 学过的 this、that、them 开头是同一个音。",
+      "weather（天气）和 whether（是否）读音完全一样，美式都读 /ˈweðər/：wh 开头的词，美式一般只读 /w/。听的时候靠前后文分辨，What's the weather like? 说的一定是天气。",
+      "词尾的 -er 在美式英语里是很轻的卷舌 /ər/：weather、summer、winter 的最后一个音节都是 /ər/，舌尖往后卷一下就行，不要读成重重的「儿」。",
+      "sunny /ˈsʌni/ 的 u 和 sun 一样读 /ʌ/；cloudy /ˈklaʊdi/ 的 ou 读 /aʊ/，和 how 的元音一样。"
+    ],
+    "examples": [
+      { "en": "What's the weather like?", "ipa": "/ˈwʌts ðə ˈweðər laɪk/" },
+      { "en": "The weather is warm.", "ipa": "/ðə ˈweðər ɪz ˈwɔːrm/" },
+      { "en": "It's cold in winter.", "ipa": "/ɪts ˈkoʊld ɪn ˈwɪntər/" },
+      { "en": "It's cold and cloudy.", "ipa": "/ɪts ˈkoʊld ən ˈklaʊdi/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s2-u7-l1-e1", "day": "A", "type": "listenPick", "itemId": "ch_whats_the_weather_like", "optionIds": ["ch_whats_the_weather_like", "ch_how_was_your_weekend", "ch_what_food_do_you_like", "ch_whats_up"], "explainZh": "What's the weather like? 问天气怎么样。这里的 like 是「像」，不是「喜欢」，和 What food do you like?（你喜欢吃什么）不一样。", "tag": "listening" },
+    { "id": "s2-u7-l1-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "weather", "right": "天气" },
+      { "left": "sunny", "right": "晴朗的" },
+      { "left": "cloudy", "right": "多云的；阴天的" },
+      { "left": "cold", "right": "冷的" },
+      { "left": "warm", "right": "暖和的" }
+    ], "tag": "vocab" },
+    { "id": "s2-u7-l1-e3", "day": "A", "type": "choice", "prompt": "你往窗外一看，外面正在下雨。你说：", "options": ["It's raining.", "It's rain.", "Today is raining."], "answer": 0, "explainZh": "下雨要用 it 作主语，rain 在这里是动词「下雨」，此刻正在下就用 is raining。It's rain. 少了 -ing；today 不能当「下雨」的主语。", "tag": "tense" },
+    { "id": "s2-u7-l1-e4", "day": "A", "type": "choice", "prompt": "朋友问：What's the weather like in Chengdu today? 你回答：", "options": ["It's cloudy and warm.", "Yes, I like it.", "I like the weather."], "answer": 0, "explainZh": "What's the weather like? 问的是天气怎么样，不是问你喜不喜欢。用 It's + 形容词回答：It's cloudy and warm.", "tag": "chunk" },
+    { "id": "s2-u7-l1-e5", "day": "A", "type": "builder", "zh": "昨天又暖和又晴朗。", "words": ["It", "was", "warm", "and", "sunny", "yesterday."], "extra": ["is", "sun"], "alternatives": ["Yesterday it was warm and sunny.", "Yesterday, it was warm and sunny."], "explainZh": "说天气也用 it 作主语；昨天的天气用 was。sunny 是形容词「晴朗的」，sun 是名词「太阳」。", "tag": "past" },
+
+    { "id": "s2-u7-l1-e6", "day": "B", "type": "choice", "prompt": "It ___ a lot in Chengdu in summer.", "options": ["rains", "is raining", "raining"], "answer": 0, "explainZh": "in summer 说的是每年夏天的规律，用一般现在时；it 是第三人称单数，rain 加 -s：rains。", "tag": "tense" },
+    { "id": "s2-u7-l1-e7", "day": "B", "type": "cloze", "sentence": "It ___ (rain) all day yesterday, so we stayed home.", "answers": ["rained"], "hintZh": "看 yesterday 和后半句的 stayed。", "explainZh": "yesterday 说的是过去。rain 是规则动词，加 -ed：rained。后半句的 stayed 也是过去时。", "tag": "past" },
+    { "id": "s2-u7-l1-e8", "day": "B", "type": "transform", "from": "It's sunny and warm today.", "instructionZh": "改成说昨天的天气：昨天天气晴朗、暖和。", "answers": ["It was sunny and warm yesterday.", "Yesterday it was sunny and warm.", "Yesterday, it was sunny and warm."], "hintZh": "把 today 换成 yesterday，be 也要跟着变。", "explainZh": "说过去的天气，is 变成 was，主语还是 it。yesterday 放在句末或句首都可以。", "tag": "past" },
+    { "id": "s2-u7-l1-e9", "day": "B", "type": "transform", "from": "It snows in Chengdu.", "instructionZh": "改成一般疑问句：成都下雪吗？", "answers": ["Does it snow in Chengdu?"], "hintZh": "snow 在这里是普通动词，问句要借一个助动词。", "explainZh": "snow（下雪）是普通动词，一般现在时的问句用 Does 开头，snows 变回原形 snow。不说 Is it snow in Chengdu?", "tag": "do-does" },
+    { "id": "s2-u7-l1-e10", "day": "B", "type": "matching", "promptZh": "四个季节，再加一个天气词，把英文和中文配成对。", "pairs": [
+      { "left": "spring", "right": "春天" },
+      { "left": "summer", "right": "夏天" },
+      { "left": "fall", "right": "秋天" },
+      { "left": "winter", "right": "冬天" },
+      { "left": "snow", "right": "下雪；雪" }
+    ], "explainZh": "美式英语说「秋天」用 fall，英式用 autumn。季节名称不用大写，前面用 in：in spring, in the fall。", "tag": "vocab" },
+    { "id": "s2-u7-l1-e11", "day": "B", "type": "choice", "prompt": "Ben ___ up in Canada, so he loves snow.", "options": ["grew", "growed", "grows"], "answer": 0, "explainZh": "grow up 是「长大」，长大是过去的事，用过去式。grow 是不规则动词：grow → grew，和 know → knew 一样变成 -ew，读 /ɡruː/。", "tag": "past" },
+    { "id": "s2-u7-l1-e12", "day": "B", "type": "cloze", "sentence": "Yesterday my father ___ us to the lake.", "answers": ["drove"], "options": ["drove", "drived", "drives"], "explainZh": "yesterday 说的是过去。drive 的过去式不规则：drove，i 变成 o，读 /droʊv/，和 ride → rode 是同一组。", "tag": "past" },
+    { "id": "s2-u7-l1-e13", "day": "B", "type": "cloze", "sentence": "We often go hiking ___ the fall.", "answers": ["in"], "options": ["in", "on", "at"], "explainZh": "季节前面用 in：in spring, in summer, in the fall, in winter。S1 学过月份前面用 in（in May），季节也一样。", "tag": "prep" },
+    { "id": "s2-u7-l1-e14", "day": "B", "type": "listenPick", "itemId": "lx_winter", "optionIds": ["lx_winter", "lx_summer", "lx_warm", "lx_weather"], "explainZh": "winter /ˈwɪntər/ 的 i 是短音 /ɪ/，summer /ˈsʌmər/ 的 u 是 /ʌ/。两个词结尾都是很轻的 /ər/。", "tag": "listening" },
+    { "id": "s2-u7-l1-e15", "day": "B", "type": "choice", "prompt": "「成都在下雨。」哪一句是对的？", "options": ["It's raining in Chengdu.", "Chengdu is raining.", "Chengdu is rain."], "answer": 0, "explainZh": "中文拿「成都」开头，英语不行：下雨的主语只能是 it，地点放在后面：It's raining in Chengdu.", "tag": "word-order" },
+
+    { "id": "s2-u7-l1-e16", "day": "C", "type": "dictation", "text": "It was cold and cloudy yesterday.", "hintZh": "六个词，说昨天的天气。", "explainZh": "was 在句子中间读得很轻 /wəz/，但要写出来；cloudy 的 ou 读 /aʊ/。", "tag": "dictation" },
+    { "id": "s2-u7-l1-e17", "day": "C", "type": "dictation", "text": "It snows a lot in winter.", "hintZh": "六个词，说一个季节的规律。", "explainZh": "snows 结尾的 -s 不能漏：it 后面的一般现在时动词要加 -s。winter 前面用 in。", "tag": "dictation" },
+    { "id": "s2-u7-l1-e18", "day": "C", "type": "transform", "from": "It's raining today.", "instructionZh": "改成否定句：今天没在下雨。", "answers": ["It isn't raining today.", "It's not raining today.", "It is not raining today."], "hintZh": "在 is 后面加 not。", "explainZh": "进行时的否定在 is 后面加 not：It isn't raining. 或 It's not raining. 不用 doesn't。", "tag": "tense" },
+    { "id": "s2-u7-l1-e19", "day": "C", "type": "choice", "prompt": "读物里，Anna 今天早上为什么没带伞？", "options": ["因为昨天是晴天", "因为她不喜欢伞", "因为她开车上班"], "answer": 0, "explainZh": "读物里说：It was sunny yesterday, so she didn't bring her umbrella this morning. 开车上班的是 Lee。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Anna's favorite season",
+    "titleZh": "Anna 最喜欢的季节",
+    "sentences": [
+      { "en": "Every season in Chengdu is different.", "zh": "成都的每个季节都不一样。" },
+      { "en": "In spring, it's warm, and the trees are green.", "zh": "春天很暖和，树都绿了。" },
+      { "en": "Summer is very hot, and it rains a lot.", "zh": "夏天很热，经常下雨。" },
+      { "en": "Winter isn't very cold, but it's often cloudy.", "zh": "冬天不算很冷，但常常是阴天。" },
+      { "en": "It hardly ever snows in Chengdu.", "zh": "成都几乎从来不下雪。" },
+      { "en": "Anna's favorite season is the fall.", "zh": "Anna 最喜欢秋天。" },
+      { "en": "In the fall, it's often sunny, and she goes hiking in the mountains.", "zh": "秋天常常是晴天，她会去山里徒步。" },
+      { "en": "But today is a cold, wet day.", "zh": "可是今天又冷又湿。" },
+      { "en": "It's raining, and Anna is waiting for the bus.", "zh": "正在下雨，Anna 在等公交车。" },
+      { "en": "It was sunny yesterday, so she didn't bring her umbrella this morning.", "zh": "昨天是晴天，所以她今天早上没带伞。" },
+      { "en": "Now she is cold and wet.", "zh": "现在她又冷又湿。" },
+      { "en": "Then a car stops next to the bus stop. It's Lee.", "zh": "这时，一辆车停在了公交站旁边，是 Lee。" },
+      { "en": "\"Hi, Anna! I drove to work today. Get in!\"", "zh": "「嗨，Anna！我今天开车上班。上车吧！」" },
+      { "en": "Anna smiles. \"Thanks, Lee. I love the fall, but I hate the rain!\"", "zh": "Anna 笑了：「谢谢你，Lee。我爱秋天，可我讨厌下雨！」" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 4–5 句话，说说你所在城市的天气：今天怎么样，昨天怎么样，一年里有什么规律，你最喜欢哪个季节、为什么。至少用一次 It's …，一次 It was …。",
+    "templates": ["Today it's ___ in ___.", "Yesterday it was ___.", "In ___, it ___ a lot.", "My favorite season is ___, because ___.", "I don't like ___, because ___."],
+    "checklistZh": [
+      "说天气用 it 作主语：It's sunny. It's raining.",
+      "此刻在下雨、下雪用 is raining / is snowing",
+      "昨天的天气用 It was …",
+      "一年里的规律用一般现在时：It rains a lot in summer.",
+      "季节前面用 in，季节名称不用大写"
+    ],
+    "anchors": {
+      "fail": { "en": "Today is rain in Chengdu. Yesterday is sunny. Chengdu summer very hot. My favorite season is Spring.", "noteZh": "Today is rain 要改成 It's raining today.；昨天的天气用 It was sunny yesterday.；Chengdu summer very hot 少了 be 和 in，改成 It's very hot in Chengdu in summer.；spring 不用大写。" },
+      "pass": { "en": "It's raining in Chengdu today. Yesterday it was sunny. It rains a lot in summer. My favorite season is spring, because it's warm.", "noteZh": "达标：都用 it 作主语；今天、昨天、平时分别用了 is raining、was、rains，时态清楚；summer 前面有 in。" },
+      "good": { "en": "Today it's cloudy and cold in Chengdu, and it's raining. Yesterday it was warm and sunny, so I went for a walk in the park. It hardly ever snows here in winter. My favorite season is the fall, because it's often sunny, and I can go hiking.", "noteZh": "优秀：此刻、昨天、规律三种时态都用对了；用 so 和 because 说清结果和原因；hardly ever 放在 snows 前面，位置正确。" }
+    }
+  }
+}

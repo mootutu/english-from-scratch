@@ -1,0 +1,21 @@
+[
+  { "id": "ch_where_were_you_yesterday", "en": "Where were you yesterday?", "zh": "你昨天在哪儿？", "say": null, "noteZh": "问过去在哪儿：Where + was / were + 主语？回答 I was at home. 或 I was at work.", "audio": "chunks/where_were_you_yesterday.mp3", "lessonId": "s2-u4-l1" },
+  { "id": "ch_how_was_your_weekend", "en": "How was your weekend?", "zh": "你周末过得怎么样？", "say": null, "noteZh": "周一见到同事时常这样打招呼。回答 It was great. 或 Not bad. 换一个词就能问别的：How was your day? How was the party?", "audio": "chunks/how_was_your_weekend.mp3", "lessonId": "s2-u4-l1" },
+  { "id": "ch_not_bad", "en": "Not bad.", "zh": "还不错。", "say": null, "noteZh": "回答 How are you? 或 How was …? 都可以用，意思是「挺好的」，不是「不坏但也不好」。", "audio": "chunks/not_bad.mp3", "lessonId": "s2-u4-l1" },
+  { "id": "ch_it_was_a_long_day", "en": "It was a long day.", "zh": "这一天真够累的。", "say": null, "noteZh": "下班后说这一天事情多、很累。不一定是时间长，而是感觉很长。", "audio": "chunks/it_was_a_long_day.mp3", "lessonId": "s2-u4-l1" },
+
+  { "id": "ch_i_worked_late", "en": "I worked late.", "zh": "我加班到很晚。", "say": null, "noteZh": "中文的「加班」常常就这样说。late 放在动词后面：work late，不说 late work。", "audio": "chunks/i_worked_late.mp3", "lessonId": "s2-u4-l2" },
+  { "id": "ch_long_time_no_see", "en": "Long time no see.", "zh": "好久不见。", "say": null, "noteZh": "很久没见的朋友之间说，比较随意。正式一点说 It's good to see you again.", "audio": "chunks/long_time_no_see.mp3", "lessonId": "s2-u4-l2" },
+  { "id": "ch_welcome_back", "en": "Welcome back.", "zh": "欢迎回来。", "say": null, "noteZh": "对出差、旅行或休假回来的人说。对方常回答 Thanks. It's good to be back.", "audio": "chunks/welcome_back.mp3", "lessonId": "s2-u4-l2" },
+  { "id": "ch_it_was_nice_to_see_you", "en": "It was nice to see you.", "zh": "见到你真高兴。", "say": null, "noteZh": "见面结束、要分开时说，用过去式 was。刚见面时说 Nice to see you.", "audio": "chunks/it_was_nice_to_see_you.mp3", "lessonId": "s2-u4-l2" },
+
+  { "id": "ch_two_days_ago", "en": "two days ago", "zh": "两天前", "say": null, "noteZh": "ago 放在时间段的后面：three weeks ago、a year ago。不说 before two days。", "audio": "chunks/two_days_ago.mp3", "lessonId": "s2-u4-l3" },
+  { "id": "ch_the_other_day", "en": "the other day", "zh": "前几天", "say": null, "noteZh": "不说具体哪天，只说是最近的某一天：I called her the other day. 放在句末。", "audio": "chunks/the_other_day.mp3", "lessonId": "s2-u4-l3" },
+  { "id": "ch_just_now", "en": "just now", "zh": "刚才", "say": null, "noteZh": "说刚刚发生的事，动词用过去式，放在句末：She called just now.", "audio": "chunks/just_now.mp3", "lessonId": "s2-u4-l3" },
+  { "id": "ch_this_morning", "en": "this morning", "zh": "今天早上", "say": null, "noteZh": "前面不加 in。说今天早上已经做完的事，用过去式：I called him this morning.；说现在的情况或安排，用现在时：I'm busy this morning.", "audio": "chunks/this_morning.mp3", "lessonId": "s2-u4-l3" },
+
+  { "id": "ch_i_had_a_great_time", "en": "I had a great time.", "zh": "我玩得很开心。", "say": null, "noteZh": "讲完一次聚会、旅行或周末时说。have a great time 是「玩得很开心」，过去式用 had。", "audio": "chunks/i_had_a_great_time.mp3", "lessonId": "s2-u4-l4" },
+  { "id": "ch_what_a_day", "en": "What a day!", "zh": "这一天可真够呛！", "say": null, "noteZh": "一天里事情很多、很乱或很累时感叹。What a … ! 表示「真是……啊」：What a nice day!", "audio": "chunks/what_a_day.mp3", "lessonId": "s2-u4-l4" },
+  { "id": "ch_i_missed_the_bus", "en": "I missed the bus.", "zh": "我没赶上公交车。", "say": null, "noteZh": "miss 在这里是「错过、没赶上」。换一个词也能用：miss the train、miss the meeting。", "audio": "chunks/i_missed_the_bus.mp3", "lessonId": "s2-u4-l4" },
+  { "id": "ch_i_got_home_late", "en": "I got home late.", "zh": "我很晚才到家。", "say": null, "noteZh": "get home 是「到家」，home 前面不加 to。过去式用 got：I got home at ten.", "audio": "chunks/i_got_home_late.mp3", "lessonId": "s2-u4-l4" }
+]

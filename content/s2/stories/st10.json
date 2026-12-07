@@ -1,0 +1,71 @@
+{
+  "id": "s2-st10",
+  "stage": 2,
+  "unit": 4,
+  "order": 10,
+  "afterLessonId": "s2-u4-l4",
+  "titleEn": "A bad Monday",
+  "titleZh": "糟糕的星期一",
+  "episode": 10,
+  "sentences": [
+    { "en": "On Monday morning, Mei looked at her phone.", "zh": "星期一早上，陈美看了一眼手机。", "say": null },
+    { "en": "It was eight o'clock! She overslept.", "zh": "已经八点了！她睡过头了。", "say": null },
+    { "en": "Her meeting was at nine. No time for breakfast!", "zh": "她九点要开会。早饭是来不及吃了！", "say": null },
+    { "en": "She hurried to the bus stop.", "zh": "她急急忙忙赶到公交车站。", "say": null },
+    { "en": "She saw her bus, but she missed it.", "zh": "她看见了自己要坐的那趟车，可还是没赶上。", "say": null },
+    { "en": "So she took a taxi.", "zh": "她只好打了一辆出租车。", "say": null },
+    { "en": "But there was a lot of traffic, and the taxi was very slow.", "zh": "可路上车特别多，出租车开得很慢。", "say": null },
+    { "en": "Mei got to the office at nine thirty.", "zh": "陈美九点半才到公司。", "say": null },
+    { "en": "Everyone was already in the meeting room.", "zh": "大家都已经在会议室里了。", "say": null },
+    { "en": "After the meeting, Jun smiled. \"Long night?\"", "zh": "开完会，Jun 笑着问：「昨晚睡得很晚吧？」", "say": null },
+    { "en": "Mei talked about the oven, the screw and Tofu.", "zh": "陈美把烤箱、螺丝和 Tofu 的事讲了一遍。", "say": null },
+    { "en": "Jun laughed. \"So Tofu fixed the oven!\"", "zh": "Jun 笑了：「这么说，是 Tofu 把烤箱修好的！」", "say": null },
+    { "en": "At lunch, Mei was sleepy, but she ate two big bowls of noodles.", "zh": "午饭的时候，陈美困得不行，可还是吃了两大碗面。", "say": null },
+    { "en": "In the evening, she got home late again.", "zh": "晚上她又很晚才到家。", "say": null },
+    { "en": "Sam was at the door of his shop with a cake.", "zh": "Sam 拿着一个蛋糕，站在他的店门口。", "say": null },
+    { "en": "\"I made it in the old oven. Thank you, Mei!\"", "zh": "「这是用那台旧烤箱做的。谢谢你，陈美！」", "say": null },
+    { "en": "What a day! Mei ate the cake and went to bed at nine.", "zh": "这一天可真够呛！陈美吃了蛋糕，九点就上床睡觉了。", "say": null }
+  ],
+  "glossary": [
+    { "en": "traffic", "zh": "路上的车流；交通", "ipa": "/ˈtræfɪk/", "noteZh": "a lot of traffic 是「路上车很多」，也就是堵车。traffic 不能数，不加 -s。" },
+    { "en": "slow", "zh": "慢的", "ipa": "/sloʊ/", "noteZh": "反义词是 fast（快的）。" },
+    { "en": "sleepy", "zh": "困的；想睡觉的", "ipa": "/ˈsliːpi/", "noteZh": "sleep（睡觉）+ -y。sleepy 是「困」，asleep 是「已经睡着了」。" }
+  ],
+  "questions": [
+    {
+      "id": "s2-st10-q1",
+      "prompt": "What time was it on Mei's phone?",
+      "options": ["seven o'clock", "eight o'clock", "nine o'clock"],
+      "answer": 1,
+      "explainZh": "看这一句：\"It was eight o'clock! She overslept.\"。九点是开会的时间，她八点才醒，睡过头了。"
+    },
+    {
+      "id": "s2-st10-q2",
+      "prompt": "Mei went to the office by ___.",
+      "options": ["bus", "subway", "taxi"],
+      "answer": 2,
+      "explainZh": "看这两句：\"She saw her bus, but she missed it.\" 和 \"So she took a taxi.\"。公交车没赶上，她只好打车。"
+    },
+    {
+      "id": "s2-st10-q3",
+      "prompt": "Mei got to the office at ___.",
+      "options": ["eight thirty", "nine", "nine thirty"],
+      "answer": 2,
+      "explainZh": "看这一句：\"Mei got to the office at nine thirty.\"。会议九点开始，她到的时候大家已经在会议室里了。"
+    },
+    {
+      "id": "s2-st10-q4",
+      "prompt": "At lunch, Mei ate ___.",
+      "options": ["two bowls of noodles", "a cake", "a sandwich"],
+      "answer": 0,
+      "explainZh": "看这一句：\"At lunch, Mei was sleepy, but she ate two big bowls of noodles.\"。蛋糕是晚上 Sam 给她的，不是午饭。"
+    },
+    {
+      "id": "s2-st10-q5",
+      "prompt": "Sam made the cake in ___.",
+      "options": ["a new oven", "the old oven", "Mei's kitchen"],
+      "answer": 1,
+      "explainZh": "看这一句：\"I made it in the old oven.\"。就是昨晚陈美帮他修好的那台旧烤箱。"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "g_sequencers",
+  "stage": 2,
+  "titleZh": "讲故事的顺序：first、then、after that、finally",
+  "titleEn": "Telling a story in order: first, then, after that, finally",
+  "explainZh": [
+    "讲一件过去的事，用这几个词把事情按先后串起来：First（先；首先）→ Then（然后）→ After that（之后）→ Later（后来）→ Finally（最后）。S1 学过 and、but 和语块 After that,（见「and 和 but：把两句话连起来」），这一课把一整套放在一起用。",
+    "标点：First、After that、Later、Finally 放在句首时，后面一般加逗号：First, we went for a drive. Then 后面通常不加逗号：Then we had lunch. 也可以用 and then 把两件事放在一句里：We had lunch, and then we played mahjong.",
+    "finally 有两个意思：一连串事情的最后一步（最后：Finally, we went home.），或者等了很久终于发生（终于：The bus finally came.）。later 是「后来；过一会儿」，前面可以加一段时间：Two hours later, we got home.",
+    "讲过去的事，「第二天」说 the next day，不说 tomorrow；tomorrow 是从今天算起的明天。the next day 的 the 不能省：The next day, I slept in.",
+    "U4 学过的 before / after + 名词（after dinner, before work）和 U5 学过的 because / so 也能让故事更清楚：After lunch, we went to a teahouse. I was tired, so I went to bed early.（见「because 和 so：说原因、说结果」）记住：连接词不改变时态，故事里每一个动作都用过去式。"
+  ],
+  "table": {
+    "head": ["顺序", "用词", "例子"],
+    "rows": [
+      ["第一步", "First,", "First, we went for a drive."],
+      ["接下来", "Then / After that,", "Then we had lunch. After that, we played mahjong."],
+      ["过了一段时间", "Later, / Two hours later,", "Later, we sang karaoke."],
+      ["第二天", "The next day,", "The next day, I slept in."],
+      ["最后一步", "Finally,", "Finally, we got home at midnight."]
+    ]
+  },
+  "examples": [
+    { "en": "First, Lee and I went for a drive.", "zh": "先是我和 Lee 开车出去兜风。" },
+    { "en": "Then we stopped at a teahouse.", "zh": "然后我们在一家茶馆停了下来。" },
+    { "en": "After that, we played mahjong at the teahouse.", "zh": "之后，我们在茶馆打了麻将。" },
+    { "en": "Later, we sang karaoke.", "zh": "后来，我们去唱了 K。" },
+    { "en": "Finally, we got home at midnight.", "zh": "最后，我们半夜才到家。" },
+    { "en": "The next day, I slept in until ten.", "zh": "第二天，我睡懒觉睡到十点。" }
+  ],
+  "pitfallZh": "中文讲事情爱用「然后……然后……然后……」，翻成英语就成了 and then, and then, and then。换着用 First、Then、After that、Later、Finally，听起来清楚得多。另外，连接词后面很容易忘了过去式：Then I go to the park. 要写 Then I went to the park. 讲过去的「第二天」用 the next day，不是 tomorrow。",
+  "quick": [
+    { "type": "choice", "prompt": "We got to Xi'an on Friday. ___, we visited a museum.", "options": ["The next day", "Tomorrow", "Next week"], "answer": 0, "explainZh": "讲过去的「第二天」用 the next day。tomorrow、next week 都是从现在往后算的。" },
+    { "type": "choice", "prompt": "First, we had lunch. Then we ___ to a concert.", "options": ["went", "go", "going"], "answer": 0, "explainZh": "Then 不改变时态，讲过去的事照样用过去式 went。" },
+    { "type": "choice", "prompt": "讲一连串事情的最后一步，用哪个词开头？", "options": ["Finally,", "First,", "Then"], "answer": 0, "explainZh": "Finally 用在最后一步；First 是第一步，Then 是接下来。" }
+  ]
+}

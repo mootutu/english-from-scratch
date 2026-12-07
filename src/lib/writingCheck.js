@@ -5,6 +5,10 @@
 //   checkWriting(text) → { ok, empty, sentences, issues: [{ type, titleZh, detailZh, count, samples, fixable }] }
 //   fixIssue(text, type) → text with every problem of that type fixed
 //   fixAll(text) → text with every fixable problem fixed (in a safe order)
+//   countWords(text) → number of words (tokens with a letter or digit)
+//   pastTenseHits(text, opts) → the past-tense verb forms in a text (was/were, -ed, listed past forms)
+//   checkEssay(text, opts) → { words, past, points, max, formatCounts, checks: [{ id, ok, titleZh, detailZh }] }
+//                            the S2 gate's five word-based writing checks (content/README.md, M3b)
 
 const FULLWIDTH_MAP = {
   '，': ',',
@@ -230,4 +234,154 @@ export function fixAll(text) {
     t = fixIssue(t, type)
   }
   return t
+}
+
+/* ---------------------------------------------------------------- word-based checks (S2 gate) */
+
+/** Words in a text: whitespace-separated tokens with a letter or digit in them. */
+export function countWords(text) {
+  return String(text ?? '')
+    .split(/[\s　]+/)
+    .filter((w) => /[\p{L}\p{N}]/u.test(w)).length
+}
+
+const WORD_RE = /[A-Za-z]+(?:['’][A-Za-z]+)*/g
+// -ed words that are not past forms.
+const NOT_PAST_ED = new Set([
+  'need', 'feed', 'seed', 'weed', 'shed', 'sled', 'bred', 'speed', 'bleed', 'breed', 'greed', 'indeed',
+  'hundred', 'naked', 'wicked', 'sacred', 'ragged', 'rugged', 'beloved', 'kindred', 'fred', 'ted', 'ned',
+  'jed', 'red', 'bed', 'wed', 'fed',
+])
+// After these an -ed word is an adjective or passive (was tired, feel bored), not one more past verb.
+const ADJ_BEFORE = new Set([
+  'am', 'is', 'are', 'was', 'were', 'be', 'been', 'being', 'very', 'so', 'too', 'really', 'quite', 'a', 'an',
+  'the', 'feel', 'feels', 'felt', 'get', 'gets', 'got', 'look', 'looks', 'looked', 'seem', 'seems', 'seemed',
+  'not', 'bit', 'more', 'most',
+  // Contracted and negative be-forms (the text's ’ is read as '): I'm tired, it's closed, I wasn't bored.
+  "i'm", "you're", "we're", "they're", "he's", "she's", "it's", "that's", "there's", "isn't", "aren't",
+  "wasn't", "weren't",
+])
+// After these a past form spelt like its base (put, read, cut …) is the base form.
+const BASE_BEFORE = new Set([
+  'to', 'will', 'can', 'could', 'would', 'should', 'must', 'may', 'might', 'do', 'does', 'did', "don't",
+  "doesn't", "didn't", "can't", "won't", "let's", 'please',
+])
+
+/**
+ * Past-tense verb forms in a text, in order: was / were (also wasn't / weren't), any form in
+ * `pastForms` (didn't counts as did), and -ed words, except an -ed word right after a be-verb or
+ * feel / get / look / very … (I was tired: one past form, not two) and a few -ed words that are no
+ * verbs (need, red, hundred). A form in `sameAsBase` (put, read) counts unless it follows to / can /
+ * will / do / didn't … (to read, didn't put). The check is lenient: "I read every day" still counts.
+ * @param {string} text
+ * @param {{ pastForms?: string[], sameAsBase?: string[] }} opts
+ * @returns {string[]} the words as written
+ */
+export function pastTenseHits(text, { pastForms = [], sameAsBase = [] } = {}) {
+  const past = new Set(['was', 'were', ...pastForms.map((p) => String(p).toLowerCase())])
+  const same = new Set(sameAsBase.map((p) => String(p).toLowerCase()))
+  const hits = []
+  let prev = ''
+  for (const m of String(text ?? '').matchAll(WORD_RE)) {
+    const word = m[0]
+    const t = word.toLowerCase().replace(/’/g, "'")
+    const head = t.endsWith("n't") ? t.slice(0, -3) : t
+    let hit = false
+    if (past.has(head)) hit = !(same.has(head) && head === t && BASE_BEFORE.has(prev))
+    else if (head === t && /^[a-z]{2,}ed$/.test(t) && !NOT_PAST_ED.has(t) && !ADJ_BEFORE.has(prev)) hit = true
+    if (hit) hits.push(word)
+    prev = t
+  }
+  return hits
+}
+
+const TITLE_SMALL_WORDS = /^(?:a|an|the|of|in|on|at|to|and|or|for|with|my|our)$/
+const normTitle = (x) =>
+  String(x ?? '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+
+/**
+ * A title on the first line ("Last Weekend", as the task shows it), followed by the text: a line of
+ * at most 6 words with no punctuation that is the task's title (any case) or, up to 4 words, in Title
+ * Case. A heading takes no full stop, so the checks leave it out. → { title, body } or null.
+ */
+function splitTitle(text, title) {
+  const m = /^[\s　]*([^\n]*)\n/.exec(text)
+  if (!m) return null
+  const line = m[1].replace(/[\s　]+$/, '')
+  const body = text.slice(m[0].length)
+  if (!/[\p{L}\p{N}]/u.test(body) || !/[A-Za-z]/.test(line) || /[.?!,;:。？！，；：]/.test(line)) return null
+  const words = line.split(/[\s　]+/).filter(Boolean)
+  if (words.length > 6) return null
+  const isTaskTitle = Boolean(normTitle(title)) && normTitle(line) === normTitle(title)
+  const titleCase = words.length <= 4 && /^[A-Z]/.test(words[0]) && words.every((w) => /^[A-Z]/.test(w) || TITLE_SMALL_WORDS.test(w))
+  return isTaskTitle || titleCase ? { title: line, body } : null
+}
+
+/**
+ * The S2 gate's writing checks (content/README.md, M3b "s2.json" writing): one point each for
+ * the text after a title line, if the learner copied the title (splitTitle; it doesn't count):
+ *  words   ≥ minWords words
+ *  capital every sentence starts with a capital
+ *  i       I capitalised
+ *  punct   half-width punctuation, and every sentence / line ends with . ? or !
+ *  past    ≥ minPast past-tense verb forms (pastTenseHits)
+ * The three format checks only count once the text has half of minWords: a few tidy words are not
+ * a piece of writing (formatCounts false → they show as not met, with that reason).
+ * @param {string} text
+ * @param {{ minWords?: number, minPast?: number, pastForms?: string[], sameAsBase?: string[], title?: string }} opts
+ */
+export function checkEssay(text, { minWords = 40, minPast = 4, pastForms = [], sameAsBase = [], title = '' } = {}) {
+  const whole = String(text ?? '')
+  const titled = splitTitle(whole, title)
+  const t = titled ? titled.body : whole
+  const words = countWords(t)
+  const minFormat = Math.ceil(minWords / 2)
+  const formatCounts = words >= minFormat
+  const mech = checkWriting(t)
+  const issue = (type) => mech.issues.find((i) => i.type === type) || null
+  const sampleText = (i) => (i?.samples?.length ? `比如：${i.samples.join(' / ')}` : '')
+  const past = pastTenseHits(t, { pastForms, sameAsBase })
+  const tooShort = `先写到 ${minFormat} 个词以上，这一项才算分。`
+  const fmt = (ok, okText, badIssues) => {
+    if (!formatCounts) return { ok: false, detailZh: tooShort }
+    if (ok) return { ok: true, detailZh: okText }
+    return {
+      ok: false,
+      detailZh: badIssues
+        .filter(Boolean)
+        .map((i) => `${i.titleZh}。${sampleText(i)}`.trim())
+        .join(' '),
+    }
+  }
+  const capital = issue('capital')
+  const lowerI = issue('lowerI')
+  const fullwidth = issue('fullwidth')
+  const final = issue('final')
+  const checks = [
+    {
+      id: 'words',
+      ok: words >= minWords,
+      titleZh: `至少 ${minWords} 个词`,
+      detailZh: `${words >= minWords ? `写了 ${words} 个词` : `现在 ${words} 个词，还差 ${minWords - words} 个`}${titled ? '（标题不算）' : ''}。`,
+    },
+    { id: 'capital', titleZh: '每句句首大写', ...fmt(!capital, '每句的第一个字母都大写了。', [capital]) },
+    { id: 'i', titleZh: '「我」写成大写 I', ...fmt(!lowerI, '没有小写的 i。', [lowerI]) },
+    {
+      id: 'punct',
+      titleZh: '半角标点，每句有句末标点',
+      ...fmt(!fullwidth && !final, '标点都是英文半角，句末都有标点。', [fullwidth, final]),
+    },
+    {
+      id: 'past',
+      ok: past.length >= minPast,
+      titleZh: `至少 ${minPast} 个过去式动词`,
+      detailZh: past.length
+        ? `找到 ${past.length} 个：${past.join(', ')}${past.length >= minPast ? '' : `。还差 ${minPast - past.length} 个`}。`
+        : '还没有找到过去式。讲上周末要用 was / were、-ed 或 went、saw 这样的过去式。',
+    },
+  ]
+  return { words, past, title: titled?.title || null, formatCounts, points: checks.filter((c) => c.ok).length, max: checks.length, checks }
 }

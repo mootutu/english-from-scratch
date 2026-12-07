@@ -1,0 +1,69 @@
+{
+  "id": "s2-st08",
+  "stage": 2,
+  "unit": 4,
+  "order": 8,
+  "afterLessonId": "s2-u4-l2",
+  "titleEn": "Opening day",
+  "titleZh": "开张那天",
+  "episode": 8,
+  "sentences": [
+    { "en": "Yesterday was a big day. Sam's Kitchen opened!", "zh": "昨天是个大日子：Sam's Kitchen 开张了！", "say": null },
+    { "en": "Mei arrived at seven in the morning and helped Sam in the kitchen.", "zh": "陈美早上七点就到了，在厨房里给 Sam 帮忙。", "say": null },
+    { "en": "Sam invited all the neighbors, and Mei invited Jun.", "zh": "Sam 请了所有的邻居，陈美请了 Jun。", "say": null },
+    { "en": "At nine, the coffee shop was very crowded.", "zh": "到了九点，咖啡店里挤满了人。", "say": null },
+    { "en": "There were customers at every table, and there were more at the door.", "zh": "每张桌子都坐满了客人，门口还有人在等。", "say": null },
+    { "en": "Sam was busy all day.", "zh": "Sam 忙了一整天。", "say": null },
+    { "en": "He cooked, washed cups and answered questions in English and Chinese.", "zh": "他又做饭，又洗杯子，还用英语和中文回答大家的问题。", "say": null },
+    { "en": "Then he looked for his phone. It was in the fridge!", "zh": "后来他又在找手机。手机在冰箱里！", "say": null },
+    { "en": "Jun ordered pancakes, but there weren't any eggs.", "zh": "Jun 点了松饼，可是鸡蛋一个也没有了。", "say": null },
+    { "en": "Mei quickly walked to the supermarket and carried back two big bags.", "zh": "陈美快步走到超市，拎回来两大袋东西。", "say": null },
+    { "en": "Tofu wasn't helpful. He stayed in the window and watched the people.", "zh": "Tofu 一点忙也没帮。它一直待在窗台上看人。", "say": null },
+    { "en": "The coffee shop closed at eight in the evening.", "zh": "晚上八点，咖啡店关门了。", "say": null },
+    { "en": "Sam and Mei were tired but happy.", "zh": "Sam 和陈美都很累，可是很开心。", "say": null },
+    { "en": "Sam smiled. \"Thank you, Mei. I really enjoyed today.\"", "zh": "Sam 笑了：「谢谢你，陈美。今天我过得特别开心。」", "say": null },
+    { "en": "Mei laughed. \"Me, too. But I need a new pair of feet!\"", "zh": "陈美笑了：「我也是。不过我得换一双新脚了！」", "say": null }
+  ],
+  "glossary": [
+    { "en": "customer", "zh": "顾客；客人", "ipa": "/ˈkʌstəmər/", "noteZh": "来店里买东西、吃东西的人。customers 是复数。" },
+    { "en": "helpful", "zh": "帮得上忙的；有用的", "ipa": "/ˈhelpfəl/", "noteZh": "help（帮忙）+ -ful。wasn't helpful 就是「没帮上忙」。" },
+    { "en": "pair", "zh": "一双；一对", "ipa": "/per/", "noteZh": "a pair of shoes 一双鞋，a pair of feet 一双脚。和 pear（梨）读音一样。" }
+  ],
+  "questions": [
+    {
+      "id": "s2-st08-q1",
+      "prompt": "Mei arrived at the coffee shop ___.",
+      "options": ["at seven in the morning", "at nine in the morning", "at eight in the evening"],
+      "answer": 0,
+      "explainZh": "看这一句：\"Mei arrived at seven in the morning and helped Sam in the kitchen.\"。arrive 是「到达」。九点是店里挤满人的时候，晚上八点是关门的时候。"
+    },
+    {
+      "id": "s2-st08-q2",
+      "prompt": "Who invited Jun?",
+      "options": ["Sam", "Mei", "Tao"],
+      "answer": 1,
+      "explainZh": "看这一句：\"Sam invited all the neighbors, and Mei invited Jun.\"。Sam 请的是邻居们，请 Jun 来的是陈美。"
+    },
+    {
+      "id": "s2-st08-q3",
+      "prompt": "Where was Sam's phone?",
+      "options": ["in the kitchen", "in the fridge", "on a table"],
+      "answer": 1,
+      "explainZh": "看这一句：\"It was in the fridge!\"。Sam 找了半天，手机在冰箱里。"
+    },
+    {
+      "id": "s2-st08-q4",
+      "prompt": "Why was Mei at the supermarket?",
+      "options": ["There weren't any eggs.", "She wanted some coffee.", "Tofu was there."],
+      "answer": 0,
+      "explainZh": "看这一句：\"Jun ordered pancakes, but there weren't any eggs.\"。做松饼要鸡蛋，店里没有了，所以陈美赶紧去超市买。"
+    },
+    {
+      "id": "s2-st08-q5",
+      "prompt": "Was Tofu helpful?",
+      "options": ["Yes, he was. He washed cups.", "No, he wasn't. He watched the people.", "Yes, he was. He answered questions."],
+      "answer": 1,
+      "explainZh": "看这一句：\"Tofu wasn't helpful. He stayed in the window and watched the people.\"。洗杯子、回答问题的是 Sam。"
+    }
+  ]
+}

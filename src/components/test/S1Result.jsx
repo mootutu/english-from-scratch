@@ -1,14 +1,16 @@
 // S1 gate result pieces: the questions missed in a section (with the answer and a Chinese note),
 // the grammar to review (cards + lessons from tests/s1.json tagCards), and the writing summary.
+// The S2 gate reuses the first two (its question types irregular / dialogue-* are handled here too).
 import { Link } from 'react-router-dom'
 import { fillGap, langOf } from '../../lib/compare'
 import { WRITING_LEVELS, weakTagLinks } from '../../lib/gates'
 import AudioButton from '../AudioButton'
 
-/** "第 1 单元第 3 课：你做什么工作" from the lesson id s1-u1-l3. */
+/** "第 1 单元第 3 课：你做什么工作" from the lesson id s1-u1-l3 (S2 lessons: "S2 第 1 单元…"). */
 function lessonName(lesson) {
   const m = /-u(\d+)-l(\d+)$/.exec(lesson.id)
-  return m ? `第 ${m[1]} 单元第 ${m[2]} 课：${lesson.titleZh}` : lesson.titleZh
+  const stage = lesson.id.startsWith('s2-') ? 'S2 ' : ''
+  return m ? `${stage}第 ${m[1]} 单元第 ${m[2]} 课：${lesson.titleZh}` : lesson.titleZh
 }
 
 const optionLabel = (q, id) => q.options?.find((o) => o.id === id)?.label ?? id
@@ -22,18 +24,31 @@ function Given({ value }) {
   )
 }
 
-/** One missed grammar / listening / reading question. */
-function MissedQuestion({ q, given }) {
-  const right = q.type === 'cloze' ? q.answers[0] : optionLabel(q, q.answer)
-  const yours = q.type === 'cloze' ? given : given != null ? optionLabel(q, given) : null
+const TYPED = new Set(['cloze', 'irregular', 'dialogue-cloze'])
+
+/** One missed grammar / listening / reading question (S2 also irregular verbs and dialogues). */
+function MissedQuestion({ q, given, dialogue }) {
+  const typed = TYPED.has(q.type)
+  const right = typed ? q.answers[0] : optionLabel(q, q.answer)
+  const yours = typed ? given : given != null ? optionLabel(q, given) : null
   return (
     <li className="test-miss">
-      {q.type === 'cloze' && (
+      {(q.type === 'cloze' || q.type === 'dialogue-cloze' || (q.type === 'irregular' && q.kind === 'cloze')) && (
         <p className="test-miss__sentence" lang="en">
           {fillGap(q.sentence, right)}
         </p>
       )}
       {q.type === 'choice' && (
+        <p className="test-miss__sentence" lang={langOf(q.prompt) === 'en' ? 'en' : undefined}>
+          {q.prompt}
+        </p>
+      )}
+      {q.type === 'irregular' && q.kind !== 'cloze' && (
+        <p className="test-miss__sentence">
+          <span lang="en">{q.base}</span>（{q.zh}）的过去式
+        </p>
+      )}
+      {q.type === 'dialogue-choice' && (
         <p className="test-miss__sentence" lang={langOf(q.prompt) === 'en' ? 'en' : undefined}>
           {q.prompt}
         </p>
@@ -60,18 +75,36 @@ function MissedQuestion({ q, given }) {
         </strong>
       </p>
       {q.explainZh && <p className="test-miss__explain">{q.explainZh}</p>}
+      {dialogue && (
+        <details className="test-miss__dialogue">
+          <summary>看对话原文{dialogue.titleZh ? `：${dialogue.titleZh}` : ''}</summary>
+          <ol className="test-dlg__lines">
+            {dialogue.lines.map((l, i) => (
+              <li key={`${i}-${l.en}`} className="test-dlg__line">
+                {l.speaker && <span className="test-dlg__speaker">{l.speaker}</span>}
+                <span lang="en">{l.en}</span>
+              </li>
+            ))}
+          </ol>
+        </details>
+      )}
     </li>
   )
 }
 
-/** Up to `limit` missed questions of a section. */
-export function MissedQuestions({ questions, answers, limit = 4 }) {
+/** Up to `limit` missed questions of a section (`dialogues`: the S2 listening section's dialogues). */
+export function MissedQuestions({ questions, answers, limit = 4, dialogues = null }) {
   if (!questions.length) return <p className="muted">这一部分全部答对了。</p>
   return (
     <>
       <ul className="test-miss__list">
         {questions.slice(0, limit).map((q) => (
-          <MissedQuestion key={q.id} q={q} given={answers[q.id]?.value ?? null} />
+          <MissedQuestion
+            key={q.id}
+            q={q}
+            given={answers[q.id]?.value ?? null}
+            dialogue={dialogues && q.dialogueId ? dialogues.find((d) => d.id === q.dialogueId) || null : null}
+          />
         ))}
       </ul>
       {questions.length > limit && <p className="muted test-weak__more">还有 {questions.length - limit} 题，没有全部列出。</p>}

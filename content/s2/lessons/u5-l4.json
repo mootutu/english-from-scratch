@@ -1,0 +1,114 @@
+{
+  "id": "s2-u5-l4",
+  "stage": 2,
+  "unit": 5,
+  "order": 20,
+  "titleZh": "因为……所以……",
+  "titleEn": "Because… so…",
+  "canDo": [
+    "我能用 because 说原因、用 so 说结果，讲清楚上周末为什么这样过：I stayed home because I was tired. I was hungry, so I ordered some dumplings.",
+    "我能接住别人讲的周末：What did you do last weekend? — Not much. 听到坏消息说 That's too bad.，听懂原因后说 That's why."
+  ],
+  "dialogue": {
+    "titleZh": "星期一，医院的休息室",
+    "lines": [
+      { "speaker": "A", "name": "Ben", "en": "Hi, Mia. What did you do last weekend?", "zh": "嗨，Mia。你上周末做什么了？", "say": null },
+      { "speaker": "B", "name": "Mia", "en": "Not much. I stayed up late on Friday because I watched a long movie.", "zh": "没干什么。星期五我熬夜了，因为看了一部很长的电影。", "say": null },
+      { "speaker": "A", "name": "Ben", "en": "Did you sleep in on Saturday?", "zh": "那你星期六睡懒觉了吗？", "say": null },
+      { "speaker": "B", "name": "Mia", "en": "Yes, I did. I woke up at twelve, and I felt lazy all day. I was hungry, so I ordered some dumplings.", "zh": "睡了。我十二点才醒，一整天都懒洋洋的。我饿了，所以点了些饺子。", "say": null },
+      { "speaker": "A", "name": "Ben", "en": "Sounds good. My weekend wasn't great. I went to the mountains, but the traffic was terrible.", "zh": "听起来不错。我的周末就不太好了。我去了山里，可是路上堵得厉害。", "say": null },
+      { "speaker": "B", "name": "Mia", "en": "That's too bad.", "zh": "真倒霉。", "say": null },
+      { "speaker": "A", "name": "Ben", "en": "We got back at midnight, so I didn't sleep much. I also fell asleep at my desk this morning!", "zh": "我们半夜才回到家，所以我没怎么睡。今天早上我还在桌子上睡着了！", "say": null },
+      { "speaker": "B", "name": "Mia", "en": "That's why you're tired today.", "zh": "怪不得你今天这么累。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_what_did_you_do_last_weekend", "ch_not_much", "ch_thats_too_bad", "lx_stay_up", "lx_fall_asleep", "lx_lazy", "lx_hungry", "iv_feel"],
+    "B": ["ch_thats_why", "lx_because", "lx_also", "lx_get_back", "lx_traffic", "iv_wake", "iv_understand", "iv_keep"]
+  },
+  "grammarCardId": "g_because_so",
+  "pron": {
+    "titleZh": "because 的弱读，so 前面的停顿",
+    "pointsZh": [
+      "because 的重音在第二个音节：/bɪˈkɑːz/。在句子中间常常读得又轻又快，像 /bɪˈkəz/；口语里有时只剩 'cause /kəz/。听懂就行，写的时候要写完整的 because。",
+      "because 和后面的原因连成一个意群，前面一般不停：I stayed home | because I was tired.",
+      "so 表示「所以」时，前面有一个小停顿（写的时候是逗号），so 本身读得清楚：I was tired, | so I stayed home. ↘",
+      "so 别读成「所」suǒ：美式是 /soʊ/，从 o 滑到 u，嘴唇越收越圆，和拼音 sou（搜）很接近。"
+    ],
+    "examples": [
+      { "en": "I stayed home because I was tired.", "ipa": "/aɪ ˈsteɪd ˈhoʊm bɪˈkəz aɪ wəz ˈtaɪərd/" },
+      { "en": "I was tired, so I stayed home.", "ipa": "/aɪ wəz ˈtaɪərd | soʊ aɪ ˈsteɪd ˈhoʊm/" },
+      { "en": "That's why.", "ipa": "/ˈðæts ˈwaɪ/" },
+      { "en": "That's too bad.", "ipa": "/ˈðæts tuː ˈbæd/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s2-u5-l4-e1", "day": "A", "type": "listenPick", "itemId": "ch_thats_too_bad", "optionIds": ["ch_thats_too_bad", "ch_thats_late", "ch_not_bad", "ch_thats_a_lot"], "explainZh": "That's too bad. 是听到别人遇到不顺的事时说的「真可惜；真倒霉」。Not bad. 是「还不错」。", "tag": "listening" },
+    { "id": "s2-u5-l4-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "stay up", "right": "熬夜" },
+      { "left": "fall asleep", "right": "睡着" },
+      { "left": "lazy", "right": "懒洋洋的" },
+      { "left": "hungry", "right": "饿的" }
+    ], "tag": "vocab" },
+    { "id": "s2-u5-l4-e3", "day": "A", "type": "choice", "prompt": "朋友问：What did you do last weekend? 你周末一直在家，没做什么特别的。你说：", "options": ["Not much. I stayed home.", "Not bad. I stayed home.", "That's too bad. I stayed home."], "answer": 0, "explainZh": "Not much. 回答「做了什么」：没做什么。Not bad. 回答「过得怎么样」：还不错。", "tag": "chunk" },
+    { "id": "s2-u5-l4-e4", "day": "A", "type": "builder", "zh": "我昨晚熬夜了。", "words": ["I", "stayed", "up", "late", "last", "night."], "extra": ["stay", "in"], "alternatives": ["Last night I stayed up late.", "Last night, I stayed up late."], "explainZh": "stay up 的过去式是 stayed up（规则的 -ed）。last night 放句末或句首都可以，前面不加 in。", "tag": "past" },
+    { "id": "s2-u5-l4-e5", "day": "A", "type": "choice", "prompt": "Last Saturday, Mia ___ lazy all day.", "options": ["felt", "feeled", "feels"], "answer": 0, "explainZh": "讲上周六，用过去式。feel 的过去式不规则：felt，和 slept 一样，ee 变成短 e 再加 t。", "tag": "past" },
+
+    { "id": "s2-u5-l4-e6", "day": "B", "type": "choice", "prompt": "I was tired, ___ I went to bed early.", "options": ["so", "because", "but"], "answer": 0, "explainZh": "「累」是原因，「早早睡」是结果。结果前面用 so。", "tag": "connector" },
+    { "id": "s2-u5-l4-e7", "day": "B", "type": "choice", "prompt": "I went to bed early ___ I was tired.", "options": ["because", "so", "also"], "answer": 0, "explainZh": "这次结果在前、原因在后。原因前面用 because。", "tag": "connector" },
+    { "id": "s2-u5-l4-e8", "day": "B", "type": "choice", "prompt": "哪一句是对的？", "options": ["Because the traffic was bad, we got back late.", "Because the traffic was bad, so we got back late.", "The traffic was bad, because we got back late."], "answer": 0, "explainZh": "一句话里 because 和 so 只用一个。第三句把原因和结果放反了：不是因为回来晚了才堵车。", "tag": "connector" },
+    { "id": "s2-u5-l4-e9", "day": "B", "type": "cloze", "sentence": "Mia ___ (feel) lazy on Saturday, so she stayed home.", "answers": ["felt"], "hintZh": "不规则过去式，和 slept、kept 是一组。", "explainZh": "上周六的事，用过去式 felt。", "tag": "past" },
+    { "id": "s2-u5-l4-e10", "day": "B", "type": "transform", "from": "I was hungry. I ordered some dumplings.", "instructionZh": "用 so 把两句话连成一句：我饿了，所以点了些饺子。", "answers": ["I was hungry, so I ordered some dumplings.", "I was hungry so I ordered some dumplings."], "hintZh": "so 放在结果前面，前面加个逗号。", "explainZh": "so 后面是结果。so 连接两个完整的句子时，前面一般加逗号。", "tag": "connector" },
+    { "id": "s2-u5-l4-e11", "day": "B", "type": "transform", "from": "We got back late. The traffic was terrible.", "instructionZh": "用 because 把两句话连成一句：我们回来得很晚，因为路上堵得厉害。", "answers": ["We got back late because the traffic was terrible.", "Because the traffic was terrible, we got back late.", "Because the traffic was terrible we got back late."], "hintZh": "because 放在原因前面。", "explainZh": "because 后面是原因：because the traffic was terrible。because 这半句放后面不加逗号；放前面时，后面加逗号。", "tag": "connector" },
+    { "id": "s2-u5-l4-e12", "day": "B", "type": "transform", "from": "Because I stayed up late, so I slept in.", "instructionZh": "这句话把「因为」和「所以」都用上了。去掉 because，只用 so，把句子改对：", "answers": ["I stayed up late, so I slept in.", "I stayed up late so I slept in."], "hintZh": "英语里 because 和 so 只能留一个。", "explainZh": "英语不说 Because…, so…。只留 so：I stayed up late, so I slept in. 也可以只留 because：I slept in because I stayed up late.", "tag": "connector" },
+    { "id": "s2-u5-l4-e13", "day": "B", "type": "cloze", "sentence": "I didn't ___ the movie. It was in English.", "answers": ["understand"], "options": ["understand", "understood", "keep"], "explainZh": "didn't 后面用原形 understand，不用过去式 understood。", "tag": "did" },
+    { "id": "s2-u5-l4-e14", "day": "B", "type": "matching", "promptZh": "把动词原形和过去式配成对。", "pairs": [
+      { "left": "feel", "right": "felt" },
+      { "left": "wake", "right": "woke" },
+      { "left": "understand", "right": "understood" },
+      { "left": "keep", "right": "kept" }
+    ], "explainZh": "felt、kept 和 slept 是一组：ee 变成短 e 再加 t。understand → understood，和 stand → stood 一样变化。", "tag": "past" },
+    { "id": "s2-u5-l4-e15", "day": "B", "type": "choice", "prompt": "I bought a jacket. I ___ bought some shoes.", "options": ["also", "too", "so"], "answer": 0, "explainZh": "also（也；还）放在普通动词前面：I also bought… too 要放在句末：I bought some shoes, too.", "tag": "connector" },
+    { "id": "s2-u5-l4-e16", "day": "B", "type": "listenPick", "itemId": "lx_get_back", "optionIds": ["lx_get_back", "lx_get_off", "lx_get_up", "lx_get_on"], "explainZh": "get back：get 的 t 几乎不出声，重音在 back 上：/ɡet ˈbæk/。", "tag": "listening" },
+
+    { "id": "s2-u5-l4-e17", "day": "C", "type": "dictation", "text": "I was tired, so I fell asleep early.", "hintZh": "八个词，so 前面有个逗号。", "explainZh": "fell 是 fall 的过去式，fell asleep = 睡着了。so 前面停一下，写逗号。", "tag": "dictation" },
+    { "id": "s2-u5-l4-e18", "day": "C", "type": "dictation", "text": "We were late because the traffic was terrible.", "hintZh": "八个词，说为什么迟到了。", "explainZh": "because 读得很轻 /bɪˈkəz/，写的时候别漏；traffic 有两个 f。", "tag": "dictation" },
+    { "id": "s2-u5-l4-e19", "day": "C", "type": "transform", "from": "Why did you stay home?", "instructionZh": "用 because 回答这个问题，原因是「我觉得很懒」。", "answers": ["Because I felt lazy.", "I stayed home because I felt lazy."], "hintZh": "回答 Why…? 可以直接用 because 开头。", "explainZh": "回答 Why…? 时可以只说 because 这半句：Because I felt lazy. 讲过去的感觉用 felt。", "tag": "connector" },
+    { "id": "s2-u5-l4-e20", "day": "C", "type": "choice", "prompt": "读物里，Nina 星期天为什么迟到了？", "options": ["路上车很多", "她睡过头了", "她又看了一遍电影"], "answer": 0, "explainZh": "读物里说：There was a lot of traffic, so she was late. so 后面是结果，前面就是原因。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Nina's lazy weekend",
+    "titleZh": "Nina 懒洋洋的周末",
+    "sentences": [
+      { "en": "Last weekend, Nina had a lazy Saturday and a busy Sunday.", "zh": "上周末，Nina 过了一个懒洋洋的星期六和一个忙碌的星期天。" },
+      { "en": "On Friday night, she stayed up late because she watched an English movie.", "zh": "星期五晚上她熬夜了，因为她看了一部英语电影。" },
+      { "en": "She didn't understand the story, so she watched it again.", "zh": "她没看懂情节，所以又看了一遍。" },
+      { "en": "She fell asleep at two in the morning.", "zh": "她凌晨两点才睡着。" },
+      { "en": "On Saturday, she woke up at eleven.", "zh": "星期六，她十一点才醒。" },
+      { "en": "She felt lazy, so she stayed home all day.", "zh": "她觉得懒洋洋的，所以一整天都待在家里。" },
+      { "en": "She also kept her phone in a drawer all day.", "zh": "她还把手机在抽屉里放了一整天。" },
+      { "en": "On Sunday, she met Lee at a coffee shop downtown.", "zh": "星期天，她和 Lee 在市中心的一家咖啡店见面。" },
+      { "en": "There was a lot of traffic, so she was late.", "zh": "路上车很多，所以她迟到了。" },
+      { "en": "Lee waited for Nina, and they practiced English for two hours.", "zh": "Lee 一直等着 Nina，然后他们练了两个小时英语。" },
+      { "en": "Nina told Lee about the movie, and he wanted to see it, too.", "zh": "Nina 给 Lee 讲了那部电影，他也想去看。" },
+      { "en": "He was hungry, so they ordered some dessert.", "zh": "他饿了，所以他们点了些甜点。" },
+      { "en": "Nina got back home at six. She was tired, but she felt good.", "zh": "Nina 六点回到家。她很累，但心情不错。" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 5–6 句话讲讲你的上周末：做了什么、为什么。至少用一次 because、一次 so、一次 but。这是「上周末」日记和 S2 关卡写作的热身。",
+    "templates": ["Last weekend was ___.", "On Saturday, I ___ because ___.", "I was ___, so I ___.", "On Sunday, I wanted to ___, but ___.", "I also ___."],
+    "checklistZh": [
+      "because 后面是原因，so 后面是结果",
+      "一句话里 because 和 so 只用一个",
+      "so 前面加逗号；because 在句子中间时前面不加逗号",
+      "讲上周末用过去式：stayed, felt, woke up, fell asleep；didn't 后面用原形",
+      "句首大写，句末用英文句号"
+    ],
+    "anchors": {
+      "fail": { "en": "Last weekend I very tired. Because I stay up late on Friday, so I sleep in on Saturday. I want to go out, but the traffic is terrible.", "noteZh": "I very tired 少了 was；because 和 so 不能一起用，二选一；讲上周末要用过去式：stayed up、slept in、wanted、was。" },
+      "pass": { "en": "Last weekend, I was very tired because I stayed up late on Friday. On Saturday, I slept in, so I didn't go out. On Sunday, I wanted to see a movie, but the traffic was terrible.", "noteZh": "达标：because、so、but 各用了一次，位置都对；过去式和 didn't + 原形都用对了。" },
+      "good": { "en": "Last weekend was lazy but nice. On Friday, I stayed up late because I watched a long movie. On Saturday, I woke up at eleven. I felt hungry, so I ordered some dumplings. On Sunday, I wanted to go hiking, but the traffic was terrible. That's why I stayed home and read a book.", "noteZh": "优秀：第一句先总说周末的感觉；because、so、but 把原因和结果讲得很清楚；woke、felt、read 这些不规则过去式都用对了；最后用 That's why 收尾很自然。" }
+    }
+  }
+}

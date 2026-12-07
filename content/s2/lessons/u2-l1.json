@@ -1,0 +1,113 @@
+{
+  "id": "s2-u2-l1",
+  "stage": 2,
+  "unit": 2,
+  "order": 5,
+  "titleZh": "我想点……",
+  "titleEn": "I'd like the noodles",
+  "canDo": [
+    "我能在饭馆用 I'd like … 点菜点饮料，问一问菜辣不辣，最后用 Can I have the check, please? 结账。",
+    "我能听懂服务员的 Are you ready to order? 和 Would you like a drink?，并用 Yes, please. / No, thanks. 回答。"
+  ],
+  "dialogue": {
+    "titleZh": "中午在一家面馆",
+    "lines": [
+      { "speaker": "A", "name": "Waiter", "en": "Hi. Here's the menu. Are you ready to order?", "zh": "你们好，这是菜单。可以点菜了吗？", "say": null },
+      { "speaker": "B", "name": "Ben", "en": "Yes. I'd like the beef noodles, please. Are they spicy?", "zh": "可以了。我要牛肉面。辣吗？", "say": null },
+      { "speaker": "A", "name": "Waiter", "en": "Yes, they're very spicy.", "zh": "辣，很辣。", "say": null },
+      { "speaker": "B", "name": "Ben", "en": "Oh. Then I'd like the chicken soup and some pork dumplings.", "zh": "哦，那我要鸡汤和猪肉饺子。", "say": null },
+      { "speaker": "A", "name": "Waiter", "en": "Sure. Would you like a drink?", "zh": "好的。您想喝点什么吗？", "say": null },
+      { "speaker": "B", "name": "Ben", "en": "Yes, a tea, please.", "zh": "好，来一杯茶。", "say": null },
+      { "speaker": "C", "name": "Lee", "en": "And I'd like this one, please. I like spicy food.", "zh": "我要这个。我爱吃辣。", "say": null },
+      { "speaker": "A", "name": "Waiter", "en": "The beef noodles? Sure.", "zh": "牛肉面是吧？好的。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_are_you_ready_to_order", "ch_id_like_this_one", "ch_would_you_like_a_drink", "lx_restaurant", "lx_menu", "lx_waiter", "lx_order", "lx_would"],
+    "B": ["ch_can_i_have_the_check", "lx_beef", "lx_pork", "lx_soup", "lx_dumpling", "lx_hot_pot", "lx_spicy", "lx_dessert"]
+  },
+  "grammarCardId": "g_id_like",
+  "pron": {
+    "titleZh": "I'd 的 'd 和 would you 的连读",
+    "pointsZh": [
+      "I'd 是 I would 的缩读，读 /aɪd/。'd 很短，舌尖碰一下上齿龈就过去了，但不能丢：I'd like（我想要）和 I like（我喜欢）意思不一样。",
+      "would 的 l 不发音，读 /wʊd/，ou 读短短的 /ʊ/，和 good 的元音一样。它在句子里读得很轻，常常只剩 /wəd/。",
+      "would you 连起来读：d 和 y 碰在一起变成 /dʒ/，听起来像 /wʊdʒu/，有点像中文的「伍久」。",
+      "点餐时最重的音放在你要的东西上：I'd like the BEEF noodles, please. please 的语调轻轻往上扬，听起来更客气。"
+    ],
+    "examples": [
+      { "en": "I'd like the beef noodles, please.", "ipa": "/aɪd ˈlaɪk ðə ˈbiːf ˈnuːdəlz pliːz/" },
+      { "en": "Would you like a drink?", "ipa": "/wʊdʒu ˈlaɪk ə ˈdrɪŋk/" },
+      { "en": "I'd like this one.", "ipa": "/aɪd ˈlaɪk ˈðɪs wʌn/" },
+      { "en": "I like noodles.", "ipa": "/aɪ ˈlaɪk ˈnuːdəlz/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s2-u2-l1-e1", "day": "A", "type": "listenPick", "itemId": "ch_would_you_like_a_drink", "optionIds": ["ch_would_you_like_a_drink", "ch_are_you_ready_to_order", "ch_what_can_i_get_you", "ch_anything_else"], "tag": "listening" },
+    { "id": "s2-u2-l1-e2", "day": "A", "type": "matching", "promptZh": "在饭馆里，把英文和中文配成对。", "pairs": [
+      { "left": "restaurant", "right": "饭馆；餐厅" },
+      { "left": "menu", "right": "菜单" },
+      { "left": "waiter", "right": "服务员" },
+      { "left": "order", "right": "点（菜）" }
+    ], "tag": "vocab" },
+    { "id": "s2-u2-l1-e3", "day": "A", "type": "choice", "prompt": "服务员问：Are you ready to order? 你还没想好吃什么。你说：", "options": ["Just a minute, please.", "Yes, I'd like the soup.", "Can I have the check, please?"], "answer": 0, "explainZh": "Just a minute, please. 是「请稍等一下」，还没想好时这样说。想好了再说 I'd like …。Can I have the check? 是吃完饭结账时说的。", "tag": "chunk" },
+    { "id": "s2-u2-l1-e4", "day": "A", "type": "choice", "prompt": "菜单上的菜名你看不懂，就指着其中一道菜。最自然、最客气的说法是：", "options": ["I'd like this one, please.", "I like this one.", "Give me this one."], "answer": 0, "explainZh": "I'd like this one, please. 是「我要这个」。I like this one. 意思是「我喜欢这个」，不是点菜。Give me … 听起来像命令，不客气。", "tag": "polite" },
+    { "id": "s2-u2-l1-e5", "day": "A", "type": "builder", "zh": "您想喝点什么吗？", "words": ["Would", "you", "like", "a", "drink?"], "extra": ["Are", "to"], "explainZh": "客气地问对方要不要：Would you like + 东西？would 放在句首。", "tag": "polite" },
+
+    { "id": "s2-u2-l1-e6", "day": "B", "type": "choice", "prompt": "在饭馆点菜：「我要牛肉面。」", "options": ["I'd like the beef noodles, please.", "I like the beef noodles, please.", "I'm like the beef noodles, please."], "answer": 0, "explainZh": "点菜说 I'd like（= I would like）。I like 是「我喜欢」，说的是平时的爱好；I'm like 不能这样用。", "tag": "polite" },
+    { "id": "s2-u2-l1-e7", "day": "B", "type": "cloze", "sentence": "Waiter: ___ you like a drink? Ben: Yes, a tea, please.", "answers": ["Would"], "options": ["Would", "Do", "Are"], "explainZh": "服务员客气地问「您想喝点什么吗」：Would you like …? 如果说 Do you like a drink?，意思变成「你平时喜欢喝饮料吗」。Are 不能和 like 这样搭配。", "tag": "polite" },
+    { "id": "s2-u2-l1-e8", "day": "B", "type": "choice", "prompt": "Would you like some soup? 你想要。你回答：", "options": ["Yes, please.", "Yes, I like.", "Yes, I'd."], "answer": 0, "explainZh": "回答 Would you like …? 最常用 Yes, please.（要）或 No, thanks.（不用了）。I like 后面要有东西；I'd 不能单独放在句末。", "tag": "polite" },
+    { "id": "s2-u2-l1-e9", "day": "B", "type": "transform", "from": "Give me the chicken soup.", "instructionZh": "这句话在饭馆里听起来像命令。用 I'd like 改得客气一点：我要鸡汤。", "answers": ["I'd like the chicken soup, please.", "I'd like the chicken soup.", "I would like the chicken soup, please.", "I would like the chicken soup."], "hintZh": "Give me 要换掉，句末可以加 please", "explainZh": "点菜用 I'd like + 菜名，比 Give me 客气得多。the chicken soup 不变，句末加上 please 更好。", "tag": "polite" },
+    { "id": "s2-u2-l1-e10", "day": "B", "type": "transform", "from": "Do you like tea?", "instructionZh": "这句问的是「你平时喜欢喝茶吗」。改成请客人喝茶时说的话：您要来点茶吗？", "answers": ["Would you like some tea?", "Would you like a tea?", "Would you like tea?"], "hintZh": "把 Do 换掉", "explainZh": "问对方现在要不要某样东西，用 Would you like …? Do you like …? 问的是平时的喜好。tea 前面可以加 some 或 a，也可以不加。", "tag": "polite" },
+    { "id": "s2-u2-l1-e11", "day": "B", "type": "matching", "promptZh": "菜单上的词，把英文和中文配成对。", "pairs": [
+      { "left": "beef", "right": "牛肉" },
+      { "left": "pork", "right": "猪肉" },
+      { "left": "soup", "right": "汤" },
+      { "left": "dumpling", "right": "饺子" },
+      { "left": "dessert", "right": "甜点" }
+    ], "explainZh": "dessert（甜点）重音在后面 /dɪˈzɝːt/，中间的 ss 读 /z/。别和 desert（沙漠）弄混，沙漠重音在前面。", "tag": "vocab" },
+    { "id": "s2-u2-l1-e12", "day": "B", "type": "listenPick", "itemId": "lx_spicy", "optionIds": ["lx_spicy", "lx_cheap", "lx_busy", "lx_quiet"], "explainZh": "spicy /ˈspaɪsi/：s 后面的 p 不送气，听起来有点像「斯败西」。", "tag": "listening" },
+    { "id": "s2-u2-l1-e13", "day": "B", "type": "choice", "prompt": "吃完饭了，你想结账。你对服务员说：", "options": ["Can I have the check, please?", "Are you ready to order?", "Would you like a drink?"], "answer": 0, "explainZh": "中文说「买单」，英语说 Can I have the check, please?（英式说 bill）。另外两句是服务员问客人的话。", "tag": "chunk" },
+    { "id": "s2-u2-l1-e14", "day": "B", "type": "cloze", "sentence": "Hot pot in Chengdu is very ___. Have some water!", "answers": ["spicy"], "options": ["spicy", "quiet", "online"], "explainZh": "成都的火锅很辣，所以要喝点水：spicy（辣的）。quiet 是安静的，online 是在网上的。", "tag": "vocab" },
+
+    { "id": "s2-u2-l1-e15", "day": "C", "type": "dictation", "text": "I'd like the beef noodles, please.", "hintZh": "六个词，I'd 算一个词，点菜的话。", "explainZh": "I'd 的 'd 很轻，但写的时候不能漏；noodles 是复数，结尾有 s。please 前面有逗号。", "tag": "dictation" },
+    { "id": "s2-u2-l1-e16", "day": "C", "type": "dictation", "text": "Would you like a drink?", "hintZh": "五个词，服务员客气地问你。", "explainZh": "Would you 连读成 /wʊdʒu/，would 的 l 不发音，写的时候要写上。句末是问号。", "tag": "dictation" },
+    { "id": "s2-u2-l1-e17", "day": "C", "type": "transform", "from": "I like the hot pot.", "instructionZh": "这句是「我喜欢这个火锅」。加一个 'd，改成在饭馆点菜：我要火锅。", "answers": ["I'd like the hot pot.", "I'd like the hot pot, please.", "I would like the hot pot.", "I would like the hot pot, please."], "hintZh": "'d 加在 I 后面", "explainZh": "I like 是「我喜欢」，I'd like 是「我想要」。点菜用 I'd like，句末加 please 更客气。", "tag": "polite" },
+    { "id": "s2-u2-l1-e18", "day": "C", "type": "choice", "prompt": "读物里，最后谁点了甜点？", "options": ["Anna", "Lee", "服务员"], "answer": 0, "explainZh": "读物里说：After that, Anna orders a dessert. Lee 没要甜点，他说的是 Can I have the check, please?", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Hot pot on Friday",
+    "titleZh": "星期五的火锅",
+    "sentences": [
+      { "en": "Lee and Anna are coworkers.", "zh": "Lee 和 Anna 是同事。" },
+      { "en": "They usually have dinner together once a week.", "zh": "他们一般每周一起吃一次晚饭。" },
+      { "en": "They often go to a hot pot restaurant near the office.", "zh": "他们常去办公室附近的一家火锅店。" },
+      { "en": "It's always busy on Friday.", "zh": "那家店星期五总是很忙。" },
+      { "en": "Today they are sitting at a small table next to the window.", "zh": "今天他们坐在窗边的一张小桌子旁。" },
+      { "en": "A waiter comes to the table with the menu.", "zh": "一位服务员拿着菜单走到桌前。" },
+      { "en": "\"Are you ready to order?\" he asks.", "zh": "「可以点菜了吗？」他问。" },
+      { "en": "Lee says, \"I'd like the spicy hot pot, please.\"", "zh": "Lee 说：「我要辣锅。」" },
+      { "en": "Anna doesn't eat very spicy food, so she'd like some soup, too.", "zh": "Anna 不太能吃辣，所以她还想要一份汤。" },
+      { "en": "\"Would you like a drink?\" the waiter asks.", "zh": "「想喝点什么吗？」服务员问。" },
+      { "en": "Lee orders a tea, and Anna orders a juice.", "zh": "Lee 点了一杯茶，Anna 点了一杯果汁。" },
+      { "en": "The food is great, and they talk about work.", "zh": "菜很好吃，他们边吃边聊工作。" },
+      { "en": "After that, Anna orders a dessert.", "zh": "吃完以后，Anna 又点了一份甜点。" },
+      { "en": "Then Lee says, \"Can I have the check, please?\"", "zh": "然后 Lee 说：「请帮我们结账。」" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 4–5 句话：你在一家饭馆点餐。点一道菜和一个饮料，问一问辣不辣，最后结账。至少用两次 I'd like。",
+    "templates": ["Is the ___ spicy?", "I'd like the ___, please.", "I'd like a ___, too.", "Would you like ___?", "Can I have the check, please?"],
+    "checklistZh": [
+      "点餐用 I'd like …，不用 Give me …",
+      "I'd like 的 'd 不能丢：I'd like（我想要）≠ I like（我喜欢）",
+      "Would you like …? 的回答：Yes, please. / No, thanks.",
+      "句首大写，问句用问号，please 前面加逗号"
+    ],
+    "anchors": {
+      "fail": { "en": "Give me beef noodles. I like a tea. Check!", "noteZh": "Give me 听起来像命令，改成 I'd like the beef noodles, please.；I like a tea 少了 'd，意思变成「我喜欢一杯茶」；结账要说 Can I have the check, please?" },
+      "pass": { "en": "I'd like the beef noodles, please. I'd like a tea, too. Can I have the check, please?", "noteZh": "达标：两次 I'd like 都用对了，结账的说法也对，每句都有 please，很客气。" },
+      "good": { "en": "Excuse me. Is the pork soup spicy? OK, I'd like the pork soup and some dumplings, please. I'd like a bottle of water, too. Would you like a dessert, Nina? Can I have the check, please?", "noteZh": "优秀：先问辣不辣再点菜；用 some dumplings、a bottle of water 说数量；还用 Would you like …? 客气地问朋友，最后结账。" }
+    }
+  }
+}

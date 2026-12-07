@@ -1,0 +1,114 @@
+{
+  "id": "s2-u5-l1",
+  "stage": 2,
+  "unit": 5,
+  "order": 17,
+  "titleZh": "你周末买了什么",
+  "titleEn": "Did you buy anything?",
+  "canDo": [
+    "我能用 Did you…? 问别人上周末做了什么，并用 Yes, I did. / No, I didn't. 回答。",
+    "我能说出周末常做的事：go shopping, go hiking, sleep in, hang out，并用 bought, met, slept, read 讲上周末。"
+  ],
+  "dialogue": {
+    "titleZh": "星期一早上在办公室",
+    "lines": [
+      { "speaker": "A", "name": "Lee", "en": "Hi, Anna. How was your weekend? Did you do anything fun?", "zh": "嗨，Anna。周末过得怎么样？做了什么好玩的事吗？", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "Yes, I did. I went shopping with Mia on Saturday.", "zh": "做了。星期六我和 Mia 去逛街了。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Did you buy anything?", "zh": "买东西了吗？", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "Just a jacket. Then we met Ben downtown and hung out at a coffee shop all afternoon.", "zh": "就买了一件外套。然后我们在市中心见了 Ben，在咖啡店待了一下午。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Did you have a good time?", "zh": "玩得开心吗？", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "Yes, we did. Ben drank three cups of coffee! What about you? Did you go out?", "zh": "很开心。Ben 喝了三杯咖啡！你呢？你出去了吗？", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "No, I didn't. I slept in and read a book. But I bought something online. Look, two train tickets! Do you want to go hiking with me on Saturday?", "zh": "没有。我睡了个懒觉，看了本书。不过我在网上买了样东西。你看，两张火车票！星期六你想和我去爬山吗？", "say": "No, I didn't. I slept in and red a book. But I bought something online. Look, two train tickets! Do you want to go hiking with me on Saturday?" },
+      { "speaker": "B", "name": "Anna", "en": "Go hiking in the mountains? Sure! I can't wait.", "zh": "去山里徒步？好啊！我都等不及了。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_did_you_do_anything_fun", "lx_go_shopping", "lx_go_hiking", "lx_mountain", "lx_sleep_in", "lx_hang_out", "iv_buy", "iv_meet"],
+    "B": ["ch_did_you_have_a_good_time", "ch_yes_i_did", "ch_no_i_didnt", "lx_something", "lx_anything", "iv_drink", "iv_sleep", "iv_read"]
+  },
+  "grammarCardId": "g_did_questions",
+  "pron": {
+    "titleZh": "Did you /dɪdʒu/ 连读",
+    "pointsZh": [
+      "did 末尾的 /d/ 碰上 you 开头的 /j/，连成一个 /dʒ/，很像拼音 j：Did you → /ˈdɪdʒu/。说快了，you 还会弱成 /dʒə/：Did you go? /dɪdʒə ˈɡoʊ/。",
+      "U3 学过的 Could you /kʊdʒu/、U2 的 Would you /wʊdʒu/ 也是这样连。听到句首一个轻轻的 /dɪdʒə/，多半就是 Did you…?",
+      "问句里的 did 读得轻，重音放在后面的动词上：Did you BUY anything? ↗ 句末往上扬。简短回答里 did 在句末，要读完整、读重：Yes, I DID.",
+      "Did he 说快了，he 的 h 常常不出声：Did he go? 听起来像 /dɪdi ˈɡoʊ/。"
+    ],
+    "examples": [
+      { "en": "Did you buy anything?", "ipa": "/dɪdʒə ˈbaɪ ˈeniθɪŋ/" },
+      { "en": "Did you have a good time?", "ipa": "/dɪdʒə ˈhæv ə ɡʊd ˈtaɪm/" },
+      { "en": "Did he go hiking?", "ipa": "/dɪdi ˈɡoʊ ˈhaɪkɪŋ/" },
+      { "en": "Yes, I did.", "ipa": "/ˈjes aɪ ˈdɪd/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s2-u5-l1-e1", "day": "A", "type": "listenPick", "itemId": "ch_did_you_do_anything_fun", "optionIds": ["ch_did_you_do_anything_fun", "ch_how_was_your_weekend", "ch_what_do_you_do_on_the_weekend", "ch_are_you_having_fun"], "explainZh": "Did you 开头，问的是已经过去的事：你（上周末）做了什么好玩的事吗？", "tag": "listening" },
+    { "id": "s2-u5-l1-e2", "day": "A", "type": "matching", "promptZh": "周末做的事，把英文和中文配成对。", "pairs": [
+      { "left": "go shopping", "right": "去逛街；去购物" },
+      { "left": "go hiking", "right": "去徒步；去爬山" },
+      { "left": "sleep in", "right": "睡懒觉" },
+      { "left": "hang out", "right": "（和朋友）出去玩" },
+      { "left": "mountain", "right": "山" }
+    ], "tag": "vocab" },
+    { "id": "s2-u5-l1-e3", "day": "A", "type": "choice", "prompt": "Last Saturday, Anna ___ a jacket.", "options": ["bought", "buys", "buyed"], "answer": 0, "explainZh": "Last Saturday 是上周六，已经过去了，用过去式。buy 的过去式不规则：bought /bɑːt/，没有 buyed 这个词。", "tag": "past" },
+    { "id": "s2-u5-l1-e4", "day": "A", "type": "builder", "zh": "我们在市中心见了 Ben。", "words": ["We", "met", "Ben", "downtown."], "extra": ["meet", "in"], "explainZh": "met 是 meet 的过去式：两个 e 变成一个短 e /e/，别的不变。downtown 前面不加 in。", "tag": "past" },
+    { "id": "s2-u5-l1-e5", "day": "A", "type": "choice", "prompt": "朋友说她昨天去了一个聚会。你想问她玩得开不开心，你说：", "options": ["Did you have a good time?", "Are you having fun?", "Do you have a good time?"], "answer": 0, "explainZh": "聚会已经结束了，用 Did you have a good time? 对方正在玩的时候，才问 Are you having fun?", "tag": "chunk" },
+
+    { "id": "s2-u5-l1-e6", "day": "B", "type": "choice", "prompt": "___ you go out last night?", "options": ["Did", "Do", "Were"], "answer": 0, "explainZh": "last night 是过去；句子里有 go 这样的普通动词，问句用 Did。Were you…? 后面接地点或形容词：Were you at home?", "tag": "did" },
+    { "id": "s2-u5-l1-e7", "day": "B", "type": "choice", "prompt": "Did you meet Ben? — ___", "options": ["Yes, I did.", "Yes, I met.", "Yes, I do."], "answer": 0, "explainZh": "Did you…? 的简短回答也用 did：Yes, I did. met 后面要接人（I met Ben），不能单独放在句末；Yes, I do. 是回答现在的 Do you…?", "tag": "did" },
+    { "id": "s2-u5-l1-e8", "day": "B", "type": "choice", "prompt": "哪一句是对的？", "options": ["Did you buy anything?", "Did you bought anything?", "Do you bought anything?"], "answer": 0, "explainZh": "did 已经表示过去，后面的动词变回原形 buy。过去只说一次，不说 Did you bought。", "tag": "did" },
+    { "id": "s2-u5-l1-e9", "day": "B", "type": "cloze", "sentence": "Did Mia ___ any coffee yesterday?", "answers": ["drink", "have"], "hintZh": "「喝」。想一想：句首已经有 Did 了。", "explainZh": "Did 后面用动词原形 drink（说 have 也对），不用过去式 drank。Mia 是一个人，也不加 -s。", "tag": "did" },
+    { "id": "s2-u5-l1-e10", "day": "B", "type": "transform", "from": "You slept in on Sunday.", "instructionZh": "改成一般疑问句：你星期天睡懒觉了吗？", "answers": ["Did you sleep in on Sunday?", "On Sunday, did you sleep in?", "On Sunday did you sleep in?"], "hintZh": "过去的问句，句首放什么？后面的动词用什么形式？", "explainZh": "过去时的问句：Did + 主语 + 动词原形。slept 变回原形 sleep，in 和 on Sunday 不变。", "tag": "did" },
+    { "id": "s2-u5-l1-e11", "day": "B", "type": "transform", "from": "Ben read a book last night.", "instructionZh": "改成一般疑问句：Ben 昨晚看书了吗？", "answers": ["Did Ben read a book last night?", "Last night, did Ben read a book?", "Last night did Ben read a book?"], "hintZh": "read 的原形和过去式拼法一样，只是读音不同。", "explainZh": "Did Ben + 原形 read？拼法不变，读音变了：这句里的过去式 read 读 /red/，问句里的原形 read 读 /riːd/。", "tag": "did" },
+    { "id": "s2-u5-l1-e12", "day": "B", "type": "cloze", "sentence": "I bought ___ online. Look!", "answers": ["something"], "options": ["something", "anything"], "explainZh": "肯定句用 something（某样东西）。anything 多用在问句和否定句里：Did you buy anything?", "tag": "some-any" },
+    { "id": "s2-u5-l1-e13", "day": "B", "type": "choice", "prompt": "Did Anna go hiking? — No, ___", "options": ["she didn't.", "she doesn't.", "she wasn't."], "answer": 0, "explainZh": "问句用 Did，回答也用 did：No, she didn't. doesn't 回答现在的 Does…?，wasn't 回答 Was…?", "tag": "did" },
+    { "id": "s2-u5-l1-e14", "day": "B", "type": "matching", "promptZh": "把动词原形和过去式配成对。", "pairs": [
+      { "left": "buy", "right": "bought" },
+      { "left": "drink", "right": "drank" },
+      { "left": "meet", "right": "met" },
+      { "left": "sleep", "right": "slept" }
+    ], "explainZh": "read 的过去式还是 read，只是读音从 /riːd/ 变成 /red/。meet → met、sleep → slept 都是 ee 变成短 e。", "tag": "past" },
+    { "id": "s2-u5-l1-e15", "day": "B", "type": "listenPick", "itemId": "lx_hang_out", "optionIds": ["lx_hang_out", "lx_go_hiking", "lx_stay_home", "lx_take_a_nap"], "explainZh": "hang out 连起来读：/hæŋ ˈaʊt/，ng 的鼻音直接接上 out。", "tag": "listening" },
+
+    { "id": "s2-u5-l1-e16", "day": "C", "type": "dictation", "text": "Did you do anything fun?", "hintZh": "五个词，问别人周末过得怎么样。", "explainZh": "Did you 连读成 /dɪdʒə/，听起来像一个词，写的时候是两个词。did 后面的 do 用原形。", "tag": "dictation" },
+    { "id": "s2-u5-l1-e17", "day": "C", "type": "dictation", "text": "I went shopping and bought a jacket.", "hintZh": "七个词，说上周末做的两件事。", "explainZh": "went 是 go 的过去式，bought 是 buy 的过去式。bought 的 gh 不发音，整个词读 /bɑːt/。", "tag": "dictation" },
+    { "id": "s2-u5-l1-e18", "day": "C", "type": "transform", "from": "Do you go hiking on Saturdays?", "instructionZh": "不问平时了，问上周六。把 on Saturdays 换成 last Saturday：你上周六去爬山了吗？", "answers": ["Did you go hiking last Saturday?", "Last Saturday, did you go hiking?", "Last Saturday did you go hiking?"], "hintZh": "平时的问句用 Do，过去的呢？", "explainZh": "on Saturdays 是平时的习惯，用 Do；last Saturday 是过去，换成 Did，go 还是原形。last 前面不加 on。", "tag": "tense" },
+    { "id": "s2-u5-l1-e19", "day": "C", "type": "choice", "prompt": "读物里，Ben 星期天上午做了什么？", "options": ["睡懒觉，一直睡到十点", "去山里徒步", "在咖啡店见 Lee"], "answer": 0, "explainZh": "读物里说：On Sunday, Ben slept in until ten. 去爬山是星期六，见 Lee 是星期天下午。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Ben's weekend",
+    "titleZh": "Ben 的周末",
+    "sentences": [
+      { "en": "Ben usually goes hiking on the weekend.", "zh": "Ben 周末一般会去徒步。" },
+      { "en": "Last Saturday, he got up at six and took the train to the mountains.", "zh": "上周六，他六点起床，坐火车进了山。" },
+      { "en": "He went hiking with two friends from the hospital.", "zh": "他和医院的两个朋友一起去徒步。" },
+      { "en": "It was a long day, but they had a great time.", "zh": "那一天很长，但他们玩得很开心。" },
+      { "en": "On Sunday, Ben slept in until ten.", "zh": "星期天，Ben 睡了个懒觉，一直睡到十点。" },
+      { "en": "Then he read a book and drank a big cup of coffee.", "zh": "然后他看了会儿书，喝了一大杯咖啡。", "say": "Then he red a book and drank a big cup of coffee." },
+      { "en": "In the afternoon, he met Lee downtown.", "zh": "下午，他在市中心见了 Lee。" },
+      { "en": "\"Did you go hiking again?\" Lee asked.", "zh": "「你又去爬山了？」Lee 问。" },
+      { "en": "\"Yes, I did. Did you do anything fun?\" Ben asked.", "zh": "「是啊。你做了什么好玩的事吗？」Ben 问。" },
+      { "en": "\"No, I didn't. I just stayed home,\" Lee answered.", "zh": "「没有。我就在家待着。」Lee 回答。" },
+      { "en": "Then they hung out at a coffee shop.", "zh": "然后他们在一家咖啡店待了一会儿。" },
+      { "en": "Ben showed Lee his photos of the mountains.", "zh": "Ben 给 Lee 看了他拍的山里的照片。" },
+      { "en": "Now Lee wants to go hiking, too.", "zh": "现在 Lee 也想去爬山了。" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 4–5 句话：上周末你做了什么（去哪儿、买了什么、见了谁），最后用 Did you…? 问朋友 1–2 个问题。讲自己时用过去式：went, bought, met, slept；问别人时 Did 后面用原形。",
+    "templates": ["Last weekend, I ___.", "On Saturday, I went ___.", "On Sunday, I ___.", "I bought ___.", "Did you ___ last weekend?"],
+    "checklistZh": [
+      "讲上周末的事用过去式：went, bought, met, slept, read",
+      "Did 开头的问句里，动词用原形：Did you go…?（不说 Did you went…?）",
+      "简短回答用 Yes, I did. / No, I didn't.",
+      "last weekend、last Saturday 前面不加 on / in",
+      "句首大写，问句末尾用英文问号"
+    ],
+    "anchors": {
+      "fail": { "en": "Last weekend I go shopping and buyed a T-shirt. On Sunday I sleep in. Did you went hiking?", "noteZh": "go、sleep 说的是上周末，要用过去式 went、slept；buy 的过去式是 bought，没有 buyed；Did 后面用原形：Did you go hiking?" },
+      "pass": { "en": "Last weekend, I went shopping and bought a T-shirt. On Sunday, I slept in. Did you go hiking?", "noteZh": "达标：自己的事都用了过去式，bought 拼对了，Did 后面是原形 go。" },
+      "good": { "en": "Last Saturday, I met my friends downtown. We hung out at a coffee shop, and I bought a book. On Sunday, I slept in and read it at home. Did you do anything fun? Did you go hiking again?", "noteZh": "优秀：met、hung out、bought、slept、read 都用对了；and 把两件事连起来；最后两个 Did you…? 问句很自然。" }
+    }
+  }
+}

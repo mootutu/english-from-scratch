@@ -1,0 +1,114 @@
+{
+  "id": "s2-u2-l3",
+  "stage": 2,
+  "unit": 2,
+  "order": 7,
+  "titleZh": "买菜做饭",
+  "titleEn": "We need a lot of eggs",
+  "canDo": [
+    "我能列购物清单，说需要多少：We need a lot of potatoes. We need some more. Do we have any garlic?",
+    "我能在菜市场问价钱、说要多少：How much is a kilo? Half a kilo, please. That's enough."
+  ],
+  "dialogue": {
+    "titleZh": "星期六早上在菜市场",
+    "lines": [
+      { "speaker": "A", "name": "Lee", "en": "Here's the list. We need a lot of vegetables for the hot pot.", "zh": "这是我们的清单。吃火锅要用很多蔬菜。", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "OK. We need some potatoes and carrots. Do we have any garlic?", "zh": "好。我们要买些土豆和胡萝卜。家里有蒜吗？", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Yes, we have a lot of garlic. But we don't have any mushrooms.", "zh": "有，蒜有很多。不过没有蘑菇。", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "These mushrooms are very fresh. Excuse me, how much is a kilo?", "zh": "这些蘑菇很新鲜。请问，一公斤多少钱？", "say": null },
+      { "speaker": "C", "name": "Seller", "en": "Twelve a kilo.", "zh": "十二块一公斤。", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "Half a kilo, please.", "zh": "要半公斤。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Half a kilo? We need some more. Everyone likes mushrooms. And a lot of chilies!", "zh": "半公斤？我们还得多买一些，大家都爱吃蘑菇。再来好多辣椒！", "say": null },
+      { "speaker": "B", "name": "Anna", "en": "OK, a kilo of mushrooms, please. But no more chilies, Lee. We have a lot.", "zh": "好吧，要一公斤蘑菇。不过别再买辣椒了，Lee，家里有很多。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_lets_make_a_list", "ch_we_need_some_more", "ch_how_much_is_a_kilo", "lx_a_lot_of", "lx_more", "lx_potato", "lx_onion", "lx_carrot"],
+    "B": ["ch_thats_enough", "lx_garlic", "lx_chili", "lx_tofu", "lx_mushroom", "lx_fresh", "lx_kilo", "lx_half"]
+  },
+  "grammarCardId": "g_a_lot_of",
+  "pron": {
+    "titleZh": "some 的弱读和 a lot of 的美式闪音",
+    "pointsZh": [
+      "some 放在名词前面时读得很轻，元音变成 /ə/：some eggs /səm ˈeɡz/，some more /səm ˈmɔːr/。重音落在后面的名词上。",
+      "美式发音里，t 夹在两个元音中间时，会变成一个很快的、像 d 一样的音（闪音）：a lot of /ə ˈlɑːt̬ əv/，听起来像 a-LA-dov。写的时候还是写 a lot of。",
+      "a lot of 的 a 和 of 都读得很轻，三个词连成一串，重音只在 lot 上。of 后面接辅音时，v 常常听不见：a lot of carrots 像 /ə ˈlɑːt̬ ə ˈkerəts/。",
+      "half 的 l 不发音，读 /hæf/；half a kilo 连起来读：/ˈhæf ə ˈkiːloʊ/。"
+    ],
+    "examples": [
+      { "en": "We need a lot of eggs.", "ipa": "/wi ˈniːd ə ˈlɑːt̬ əv ˈeɡz/" },
+      { "en": "We need some more.", "ipa": "/wi ˈniːd səm ˈmɔːr/" },
+      { "en": "some onions", "ipa": "/səm ˈʌnjənz/" },
+      { "en": "half a kilo", "ipa": "/ˈhæf ə ˈkiːloʊ/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s2-u2-l3-e1", "day": "A", "type": "listenPick", "itemId": "ch_how_much_is_a_kilo", "optionIds": ["ch_how_much_is_a_kilo", "ch_how_much_is_it", "ch_how_many_do_we_need", "ch_how_much_are_they"], "tag": "listening" },
+    { "id": "s2-u2-l3-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "potato", "right": "土豆" },
+      { "left": "onion", "right": "洋葱" },
+      { "left": "carrot", "right": "胡萝卜" },
+      { "left": "a lot of", "right": "很多" }
+    ], "tag": "vocab" },
+    { "id": "s2-u2-l3-e3", "day": "A", "type": "choice", "prompt": "去超市之前，你想先写下要买什么。你对家人说：", "options": ["Let's make a list.", "Let's eat.", "We're out of milk."], "answer": 0, "explainZh": "Let's make a list. 是「我们列个清单吧」。Let's eat. 是「开吃吧」。", "tag": "chunk" },
+    { "id": "s2-u2-l3-e4", "day": "A", "type": "choice", "prompt": "We need ___ potatoes.", "options": ["a lot of", "a lot", "a lots of"], "answer": 0, "explainZh": "「很多」是 a lot of + 名词：a 和 of 都不能少，lot 不加 -s。", "tag": "some-any" },
+    { "id": "s2-u2-l3-e5", "day": "A", "type": "builder", "zh": "我们还要再买一些。", "words": ["We", "need", "some", "more."], "extra": ["any", "many"], "explainZh": "some more 是「再多一些」，放在 need 后面。肯定句用 some，不用 any。", "tag": "some-any" },
+
+    { "id": "s2-u2-l3-e6", "day": "B", "type": "choice", "prompt": "We don't have ___ onions.", "options": ["any", "some", "a lot"], "answer": 0, "explainZh": "否定句（don't）里用 any：We don't have any onions. a lot 后面接名词时要加 of。", "tag": "some-any" },
+    { "id": "s2-u2-l3-e7", "day": "B", "type": "cloze", "sentence": "There's a ___ of garlic in this soup.", "answers": ["lot"], "hintZh": "a … of 表示「很多」", "explainZh": "a lot of garlic（很多蒜）。garlic 不能数，a lot of 照样能用；lot 不加 -s。", "tag": "some-any" },
+    { "id": "s2-u2-l3-e8", "day": "B", "type": "choice", "prompt": "Is there any oil? — Yes, but not ___.", "options": ["much", "many", "a lot of"], "answer": 0, "explainZh": "oil 不能数，「不多」说 not much。not many 用在能数的复数前面；a lot of 后面要有名词。", "tag": "some-any" },
+    { "id": "s2-u2-l3-e9", "day": "B", "type": "cloze", "sentence": "Can I have two ___ eggs, please?", "answers": ["more"], "options": ["more", "much", "any"], "explainZh": "「再要两个」：two more eggs。数字放在 more 前面，more 后面接复数。", "tag": "some-any" },
+    { "id": "s2-u2-l3-e10", "day": "B", "type": "transform", "from": "We need some onions.", "instructionZh": "改成否定句：我们不需要洋葱。", "answers": ["We don't need any onions.", "We do not need any onions."], "hintZh": "否定句里 some 也要换掉", "explainZh": "否定句：don't + need。some 在否定句里换成 any：We don't need any onions.", "tag": "some-any" },
+    { "id": "s2-u2-l3-e11", "day": "B", "type": "transform", "from": "We have a lot of garlic.", "instructionZh": "改成问句：我们有蒜吗？", "answers": ["Do we have any garlic?", "Do we have garlic?"], "hintZh": "用 Do 开头", "explainZh": "问句用 Do we have …？问「有没有」用 any：Do we have any garlic? 如果保留 a lot of，意思就变成「我们有很多蒜吗」。", "tag": "some-any" },
+    { "id": "s2-u2-l3-e12", "day": "B", "type": "matching", "promptZh": "菜市场里，把英文和中文配成对。", "pairs": [
+      { "left": "garlic", "right": "蒜" },
+      { "left": "chili", "right": "辣椒" },
+      { "left": "tofu", "right": "豆腐" },
+      { "left": "mushroom", "right": "蘑菇" },
+      { "left": "fresh", "right": "新鲜的" }
+    ], "explainZh": "garlic 和 tofu 不能数：some garlic, a lot of tofu。chili 和 mushroom 能数：two chilies, some mushrooms。", "tag": "vocab" },
+    { "id": "s2-u2-l3-e13", "day": "B", "type": "choice", "prompt": "朋友在给你盛饭，已经够多了。你说：", "options": ["That's enough, thanks.", "We need some more.", "How much is a kilo?"], "answer": 0, "explainZh": "That's enough, thanks. 是「够了，谢谢」。We need some more. 是「还要再来一些」，意思正好相反。", "tag": "chunk" },
+    { "id": "s2-u2-l3-e14", "day": "B", "type": "cloze", "sentence": "I need ___ a kilo of tomatoes.", "answers": ["half"], "options": ["half", "a lot", "more"], "explainZh": "half a kilo 是「半公斤」，也就是中国的一斤。a 放在 half 后面，不说 a half kilo。", "tag": "vocab" },
+    { "id": "s2-u2-l3-e15", "day": "B", "type": "listenPick", "itemId": "lx_mushroom", "optionIds": ["lx_mushroom", "lx_onion", "lx_carrot", "lx_potato"], "explainZh": "mushroom 重音在前面：MUSH-room /ˈmʌʃruːm/，sh 读 /ʃ/，oo 读长音 /uː/。", "tag": "listening" },
+
+    { "id": "s2-u2-l3-e16", "day": "C", "type": "dictation", "text": "We need a lot of potatoes.", "hintZh": "六个词，说需要很多土豆。", "explainZh": "a lot of 连读时 t 像轻轻的 d，写的时候 a、lot、of 三个词都要写。potato 的复数加 -es：potatoes。", "tag": "dictation" },
+    { "id": "s2-u2-l3-e17", "day": "C", "type": "dictation", "text": "How much is a kilo?", "hintZh": "五个词，在菜市场问价钱。", "explainZh": "How much is a kilo? 问一公斤多少钱。is a 连在一起读 /ɪz ə/。kilo 的 i 读长音 /iː/。", "tag": "dictation" },
+    { "id": "s2-u2-l3-e18", "day": "C", "type": "transform", "from": "We need two eggs.", "instructionZh": "加上 more：我们还要再买两个鸡蛋。", "answers": ["We need two more eggs."], "hintZh": "more 放在数字的前面还是后面？", "explainZh": "数字 + more + 名词：two more eggs（再两个鸡蛋）。不说 more two eggs，也不说 two eggs more。", "tag": "some-any" },
+    { "id": "s2-u2-l3-e19", "day": "C", "type": "choice", "prompt": "读物里，Mia 想买什么，但是没买到？", "options": ["辣椒", "土豆", "蘑菇"], "answer": 0, "explainZh": "读物里卖菜的人说：Sorry, we don't have any today. 他们今天没有辣椒，不过 Mia 家里还有一些。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Mia's shopping list",
+    "titleZh": "Mia 的购物清单",
+    "sentences": [
+      { "en": "Mia works at night, so she usually buys food on Sunday morning.", "zh": "Mia 上夜班，所以她一般在星期天上午买菜。" },
+      { "en": "She always makes a list at home.", "zh": "她总是先在家里列好清单。" },
+      { "en": "This week she needs a lot of vegetables.", "zh": "这周她要买很多蔬菜。" },
+      { "en": "There's a big supermarket near her apartment, and the vegetables there are always fresh.", "zh": "她家附近有一家大超市，那里的蔬菜总是很新鲜。" },
+      { "en": "\"I'd like a kilo of potatoes, please,\" she says.", "zh": "「我要一公斤土豆。」她说。" },
+      { "en": "She buys some carrots and two onions, too.", "zh": "她还买了一些胡萝卜和两个洋葱。" },
+      { "en": "Garlic is cheap this week, so she buys a lot of garlic.", "zh": "这周蒜很便宜，所以她买了很多。" },
+      { "en": "Mia doesn't eat much meat.", "zh": "Mia 不怎么吃肉。" },
+      { "en": "She buys some tofu and half a kilo of mushrooms.", "zh": "她买了一些豆腐和半公斤蘑菇。" },
+      { "en": "\"Do you have any chilies?\" she asks.", "zh": "「有辣椒吗？」她问。" },
+      { "en": "\"Sorry, we don't have any today,\" the man says.", "zh": "「不好意思，今天没有。」那个男店员说。" },
+      { "en": "That's OK. Mia has some chilies at home.", "zh": "没关系，Mia 家里还有一些辣椒。" },
+      { "en": "In the evening, she cooks a big bowl of tofu and mushroom soup.", "zh": "晚上，她做了一大碗豆腐蘑菇汤。" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 4–5 句话：你要做一顿饭，说说需要买什么、家里有什么没什么。用 a lot of、some 和 any，至少写一个 Do we have any …? 的问句。",
+    "templates": ["We need a lot of ___.", "We need some ___.", "Do we have any ___?", "We don't have any ___.", "We need some more ___."],
+    "checklistZh": [
+      "a lot of：a 和 of 都不能少，lot 不加 -s",
+      "肯定句用 some，否定句和问句用 any",
+      "能数的东西用复数：a lot of onions, some carrots",
+      "不能数的东西不加 -s：a lot of garlic, some tofu",
+      "问句用问号，句首大写"
+    ],
+    "anchors": {
+      "fail": { "en": "We need a lots of potato. We don't have some garlic. Do we have a tofu?", "noteZh": "a lots of 去掉 s，potato 要用复数 potatoes；否定句用 any：We don't have any garlic.；tofu 不能数，问句说 Do we have any tofu?" },
+      "pass": { "en": "We need a lot of potatoes. We need some carrots, too. We don't have any garlic. Do we have any tofu?", "noteZh": "达标：a lot of 后面用复数；肯定句用 some，否定句和问句用 any。" },
+      "good": { "en": "Let's make hot pot on Saturday. We need a lot of vegetables: potatoes, carrots and some fresh mushrooms. We have some tofu, but we don't have any garlic. Do we have any chilies? We need some more rice, too.", "noteZh": "优秀：开头用 Let's 提出计划；a lot of 后面用冒号列出具体的菜；some 和 any 都用对了，还用了 some more。" }
+    }
+  }
+}

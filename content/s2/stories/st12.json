@@ -1,0 +1,71 @@
+{
+  "id": "s2-st12",
+  "stage": 2,
+  "unit": 5,
+  "order": 12,
+  "afterLessonId": "s2-u5-l3",
+  "titleEn": "Where is my phone?",
+  "titleZh": "我的手机呢？",
+  "episode": 12,
+  "sentences": [
+    { "en": "After lunch, Mei, Jun and Sam walked up the mountain.", "zh": "吃完午饭，陈美、Jun 和 Sam 接着往山上爬。", "say": null },
+    { "en": "At the top, Sam wanted a photo of everyone.", "zh": "到了山顶，Sam 想给大家拍张合照。", "say": null },
+    { "en": "Mei looked in her bag, but her phone wasn't there.", "zh": "陈美在包里找，可是手机不在里面。", "say": null },
+    { "en": "It wasn't in her pockets, either.", "zh": "口袋里也没有。", "say": null },
+    { "en": "\"What happened?\" Jun asked.", "zh": "「怎么了？」Jun 问。", "say": null },
+    { "en": "\"I can't find my phone! I lost it!\" Mei said.", "zh": "「我的手机找不到了！我把它弄丢了！」陈美说。", "say": null },
+    { "en": "\"Don't worry. Where did you take your last photo?\"", "zh": "「别着急。你最后一张照片是在哪儿拍的？」", "say": null },
+    { "en": "Mei thought about it. \"At the temple, after lunch.\"", "zh": "陈美想了想：「在那座庙那儿，吃完午饭以后。」", "say": null },
+    { "en": "\"Did you use it after that?\" Sam asked. \"No, I didn't.\"", "zh": "「那以后你还用过手机吗？」Sam 问。「没有。」", "say": null },
+    { "en": "So they went back down to the temple.", "zh": "于是他们又下山回到了那座庙。", "say": null },
+    { "en": "They looked everywhere: under the trees, near the temple and on the steps.", "zh": "他们到处找：树底下、庙旁边、台阶上。", "say": null },
+    { "en": "But they didn't find the phone.", "zh": "可是没找到手机。", "say": null },
+    { "en": "Mei didn't say anything. All her photos and messages were on it.", "zh": "陈美一句话也没说。她所有的照片和消息都在那部手机里。", "say": null },
+    { "en": "Then Sam said, \"Jun, call Mei's phone!\"", "zh": "这时 Sam 说：「Jun，给陈美的手机打个电话！」", "say": null },
+    { "en": "Jun called it, and they listened. They didn't hear anything.", "zh": "Jun 打了过去，大家竖起耳朵听，什么声音也没听到。", "say": null },
+    { "en": "Then suddenly, someone answered.", "zh": "突然，有人接了电话。", "say": null },
+    { "en": "\"Hello? Who is this?\" a woman asked.", "zh": "「喂？您是哪位？」一个女人问。", "say": null }
+  ],
+  "glossary": [
+    { "en": "either", "zh": "也（用在否定句末尾）", "ipa": "/ˈiːðər/", "noteZh": "肯定句说「也」用 too，否定句用 either：It wasn't there, either. 它也不在那儿。" },
+    { "en": "down", "zh": "向下；往下", "ipa": "/daʊn/", "noteZh": "和 up 相反：walk up the mountain 往山上走，go down 往下走。" },
+    { "en": "message", "zh": "消息；信息", "ipa": "/ˈmesɪdʒ/", "noteZh": "手机上的短信、聊天消息都可以叫 message。" }
+  ],
+  "questions": [
+    {
+      "id": "s2-st12-q1",
+      "prompt": "Where was Mei when she looked for her phone?",
+      "options": ["on the train", "at the top of the mountain", "at the station"],
+      "answer": 1,
+      "explainZh": "看这一句：\"At the top, Sam wanted a photo of everyone.\"。就在山顶上，陈美发现手机不在包里。"
+    },
+    {
+      "id": "s2-st12-q2",
+      "prompt": "Where did Mei take her last photo?",
+      "options": ["at the temple", "at the top", "on the steps"],
+      "answer": 0,
+      "explainZh": "Jun 问她最后一张照片在哪儿拍的，她想了想说：\"At the temple, after lunch.\"。"
+    },
+    {
+      "id": "s2-st12-q3",
+      "prompt": "Did they find the phone near the temple?",
+      "options": ["Yes, they did.", "No, they didn't."],
+      "answer": 1,
+      "explainZh": "看这一句：\"But they didn't find the phone.\"。他们在树底下、庙旁边和台阶上都找过了。"
+    },
+    {
+      "id": "s2-st12-q4",
+      "prompt": "Who called Mei's phone?",
+      "options": ["Sam", "Jun", "Mei"],
+      "answer": 1,
+      "explainZh": "给陈美的手机打电话是 Sam 出的主意，打电话的是 Jun：\"Jun called it, and they listened.\"。"
+    },
+    {
+      "id": "s2-st12-q5",
+      "prompt": "Who answered Mei's phone?",
+      "options": ["a woman", "Mei's mom", "Sam"],
+      "answer": 0,
+      "explainZh": "看最后一句：\"Hello? Who is this?\"，后面说是 a woman asked，接电话的是一个女人。她是谁，下一集才知道。"
+    }
+  ]
+}

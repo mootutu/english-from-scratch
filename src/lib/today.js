@@ -3,15 +3,31 @@
 // The ② slot follows the learner through the course:
 //   S0 phonics lessons → the S0 gate (test_s0) → S1 lessons, one day (A/B/C) at a time
 //   → the S1 gate (test_s1) once all 24 lessons are done → S2 lessons (same A/B/C days)
-//   → "the rest of S2 is being made" while fewer than 28 exist → the S2 gate (test_s2) once it exists.
-// In S1 an optional 读物 step follows when a graded reader is open and not read yet; in S2 the same
-// for the series stories, plus an optional 写作 step when a diary task is open and not written yet.
+//   → the S2 gate (test_s2) once every S2 lesson is done ("the rest of S2 is being made" only while
+//   S2 lessons are genuinely missing, see learning.s2CourseComplete) → "S3 is being made" once the
+//   S2 gate is passed or soft-unlocked, with review + reading + outside input every day.
+// In S1 an optional 读物 step follows when a graded reader is open and not read yet. S2 reads every
+// day (docs/ROADMAP.md ④ 阅读): one series story a day while one is open, otherwise an optional
+// outside reading / listening step (#/links + 记录站外分钟); plus an optional 写作 step when a diary
+// task is open and not written yet.
 // Pure function of (state, now) so the home page can render it from useStore().
-import { FACES, chunks, lessons, s1Lessons, s2Lessons, testsById, writeTasks } from '../content'
+import { FACES, allLessonsById, chunks, lessons, s1Lessons, s2Lessons, s2Stories, testsById, writeTasks } from '../content'
 
 const S0_CHUNK_IDS = new Set(chunks.map((c) => c.id))
 import { testStatus } from './gates'
-import { nextS1Day, nextS1Lesson, nextS2Lesson, s1Unlocked, s2Unlocked } from './learning'
+import { externalToday } from './externalLog'
+import {
+  nextS1Day,
+  nextS1Lesson,
+  nextS2Lesson,
+  S2_GATE_ID,
+  S2_PLANNED_LESSONS,
+  s1Unlocked,
+  s2AllLessonsDone,
+  s2CourseComplete,
+  s2Unlocked,
+  s3Unlocked,
+} from './learning'
 import { nextReader, readersForStage, readerStatus } from './readers'
 import { dueCards, SECONDS_PER_REVIEW } from './srs'
 import { todayKey } from './storage'
@@ -20,11 +36,14 @@ export const S0_GATE_ID = 'test_s0'
 export const S1_GATE_ID = 'test_s1'
 /** Planned S1 lessons (docs/ROADMAP.md). The S1 gate opens once all of them exist and are done. */
 export const S1_PLANNED_LESSONS = 24
-export const S2_GATE_ID = 'test_s2'
-/** Planned S2 lessons (content/s2/SYLLABUS.md: 7 units × 4 lessons). */
-export const S2_PLANNED_LESSONS = 28
+/** test_s2 and the 28 planned S2 lessons (content/s2/SYLLABUS.md) live in lib/learning.js. */
+export { S2_GATE_ID, S2_PLANNED_LESSONS }
 
 const READER_MINUTES = 5
+/** Planned S2 series stories (content/s2/SYLLABUS.md, 故事圣经). */
+const S2_PLANNED_STORIES = 20
+/** ④ 阅读 outside the site (docs/ROADMAP.md: 10 minutes) when no S2 story is open. */
+const OUTSIDE_READING_MINUTES = 10
 const WRITE_MINUTES = 15
 
 const LESSON_MINUTES = 15
@@ -75,11 +94,12 @@ export function s1AllDone(progress) {
   )
 }
 
-/** Every planned S2 lesson exists as content and is done (the S2 gate can open). */
+/**
+ * Every S2 lesson is done and none is still being made (all 28 exist, or the last one, s2-u7-l4,
+ * does): the S2 gate can open. See learning.s2AllLessonsDone.
+ */
 export function s2AllDone(progress) {
-  return (
-    s2Lessons.length >= S2_PLANNED_LESSONS && s2Lessons.every((l) => progress.lessons[l.id]?.status === 'done')
-  )
+  return s2AllLessonsDone(progress)
 }
 
 /** A stage gate passed, or the learner chose to go on without passing. False when the test doesn't exist. */
@@ -92,6 +112,19 @@ function gateCleared(testId, progress, now = new Date()) {
 /** S1 gate passed, or the learner chose to go on without passing. */
 export function s1GateCleared(progress, now = new Date()) {
   return gateCleared(S1_GATE_ID, progress, now)
+}
+
+/** S2 gate passed, or the learner chose to go on without passing (learning.s3Unlocked). */
+export function s2GateCleared(progress, now = new Date()) {
+  return gateCleared(S2_GATE_ID, progress, now)
+}
+
+/**
+ * S2 is finished: every lesson done and the S2 gate passed or soft-unlocked. Passing the gate early
+ * alone doesn't finish S2 (the lessons still come first), as for S1.
+ */
+export function s2Finished(progress, now = new Date()) {
+  return s2AllDone(progress) && s2GateCleared(progress, now)
 }
 
 /**
@@ -122,7 +155,10 @@ export function courseTarget(progress) {
   if (s2Unlocked(progress)) {
     const next2 = nextS2Lesson(progress)
     if (next2) return `/lesson/${next2.id}`
-    if (s2AllDone(progress) && testsById[S2_GATE_ID] && !gateCleared(S2_GATE_ID, progress)) return `/test/${S2_GATE_ID}`
+    if (s2AllDone(progress) && testsById[S2_GATE_ID]) {
+      // S2 finished: S3 is being made (the map's "later stages" part says so).
+      return s2GateCleared(progress) ? '/map#later' : `/test/${S2_GATE_ID}`
+    }
     return '/map#s2'
   }
   const next = nextS1Lesson(progress)
@@ -188,6 +224,10 @@ export function learningStats(state, now = new Date()) {
     s2Done,
     s2Total: s2Lessons.length,
     s2Unlocked: s2Unlocked(state.progress),
+    // S2 lessons still being made (fewer than planned and the last one missing)
+    s2Coming: !s2CourseComplete(),
+    // The S2 gate passed or soft-unlocked: S3 would be next (it is being made)
+    s3Unlocked: s3Unlocked(state.progress),
     letters: items.letter.size,
     // 已学单词: S0 phonics words + S1/S2 lexicon words + reader words the learner chose to learn
     words: items.word.size + items.lex.size + items.rw.size,
@@ -248,15 +288,15 @@ export function buildTodayPlan(state, now = new Date(), canSpeak = null) {
   const inS1 = s1Unlocked(progress)
   const inS2 = s2Unlocked(progress)
   if (inS2) {
-    // S2 lesson days → the S2 gate once all 28 lessons are done and the gate exists
+    // S2 lesson days → the S2 gate once every S2 lesson is done and the gate exists
     // (not on the day the last one was finished) → "S3 is being made" once it is cleared.
     const s2Done = s2AllDone(progress) && testsById[S2_GATE_ID]
     if (s2Done && gateCleared(S2_GATE_ID, progress, now)) steps.push(laterStep(S2_GATE_ID, progress, now))
     else if (s2Done && !stageLessonDoneToday(s2Lessons, state, now)) steps.push(gateStep(S2_GATE_ID, progress, now))
     else steps.push(stageLessonStep(2, state, now, throttled))
-    // Optional story and diary: open and not done yet; they never block the lesson.
-    const reader = readerStep(progress, now, 2)
-    if (reader) steps.push(reader)
+    // ④ 阅读 every day: today's story, or outside reading when no story is open.
+    steps.push(s2ReadingStep(state, now))
+    // Optional diary: open and not written yet; it never blocks the lesson.
     const write = writeStep(state, now, 2)
     if (write) steps.push(write)
   } else if (inS1) {
@@ -266,7 +306,7 @@ export function buildTodayPlan(state, now = new Date(), canSpeak = null) {
     if (s1Done && !stageLessonDoneToday(s1Lessons, state, now)) steps.push(gateStep(S1_GATE_ID, progress, now))
     else steps.push(stageLessonStep(1, state, now, throttled))
     // Optional reader: one that is open (its lesson done) and not read yet; never blocks the lesson.
-    const reader = readerStep(progress, now, 1)
+    const reader = readerStep(progress, now)
     if (reader) steps.push(reader)
   } else if (phonicsAllDone(progress) && !phonicsDoneToday(progress, now)) steps.push(gateStep(S0_GATE_ID, progress, now))
   else steps.push(phonicsStep(progress, now, throttled))
@@ -330,7 +370,10 @@ function phonicsStep(progress, now, throttled) {
   if (doneToday) {
     if (next) step.detail = `今天学完了「${doneToday.titleZh}」。下一课「${next.titleZh}」可以明天再学`
     else {
-      step.detail = `今天学完了最后一课「${doneToday.titleZh}」。明天可以参加 S0 关卡`
+      const retestAt = testStatus(S0_GATE_ID, progress, now).canRetestAt
+      step.detail = retestAt
+        ? `今天学完了最后一课「${doneToday.titleZh}」。${formatShortDate(retestAt)} 起可以重测 S0 关卡`
+        : `今天学完了最后一课「${doneToday.titleZh}」。明天可以参加 S0 关卡`
       step.to = `/test/${S0_GATE_ID}`
     }
   } else if (!next) {
@@ -367,7 +410,7 @@ const GATE_TEXT = {
   [S2_GATE_ID]: {
     title: 'S2 关卡',
     minutes: 30,
-    first: (m) => `${S2_PLANNED_LESSONS} 课都学完了。测词汇、三种时态、听力、阅读、口语和写作，约 ${m} 分钟`,
+    first: (m) => `S2 的课都学完了。测词汇、三种时态、不规则动词、听力、阅读、口语和写作，约 ${m} 分钟`,
     soft: '也可以选择先往下走，同时继续复习薄弱的时态和不规则动词',
     takenToday: '错的词和不规则动词已经放进复习',
     waiting: '这几天先做复习，清一清错题本，把关卡结果里提到的语法卡再看一遍',
@@ -423,11 +466,79 @@ function laterStep(testId, progress, now) {
   return {
     id: 'lesson',
     title: 'S3 正在制作',
-    detail: `${head}S3「计划、比较与办事」正在制作，这段时间每天做复习，重读学过的故事`,
+    detail: `${head}S3「计划、比较与办事」正在制作。这段时间每天做复习，再读一读故事或站外的慢速英语，保持手感`,
     to: '/map#later',
     done: true,
     minutes: 0,
   }
+}
+
+/**
+ * S2 ④ 阅读 (docs/ROADMAP.md: S2 reads every day), one story a day:
+ * - a story finished today → done;
+ * - else the first open story not read yet → today's story (part of the day's core plan);
+ * - else (no story open: waiting for the next lesson, or every story read) → optional outside reading
+ *   or slow English from #/links, done once outside 读 / 听 minutes are logged today.
+ */
+function s2ReadingStep(state, now) {
+  const progress = state.progress
+  const readToday = s2Stories.find((r) => isToday(progress.readers?.[r.id]?.doneAt, now))
+  if (readToday) {
+    return {
+      id: 'reader',
+      title: '读故事',
+      detail: `今天读了${storyName(readToday)}。${afterStoryText(progress)}`,
+      to: `/reader/${readToday.id}`,
+      done: true,
+      minutes: 0,
+    }
+  }
+  const open = nextReader(progress, 2)
+  if (open) {
+    const lesson = s2Lessons.find((l) => l.id === open.afterLessonId)
+    return {
+      id: 'reader',
+      title: '读故事',
+      detail: `${storyName(open)}${lesson ? `，第 ${lesson.order} 课之后的故事` : ''}`,
+      to: `/reader/${open.id}`,
+      done: false,
+      minutes: READER_MINUTES,
+    }
+  }
+  const ext = externalToday(state.log, now)
+  const outside = Math.round(ext.read + ext.listen)
+  const anyRead = s2Stories.some((r) => progress.readers?.[r.id]?.doneAt)
+  const why = anyRead ? `${afterStoryText(progress)}。` : ''
+  return {
+    id: 'reader',
+    title: '阅读',
+    detail: outside
+      ? `今天在站外读和听了 ${outside} 分钟`
+      : `${why}去站外资源找一篇分级读物或一段慢速英语，读完回来点「记录站外分钟」${anyRead ? '；也可以重读学过的故事' : ''}`,
+    to: '/links',
+    done: outside > 0,
+    minutes: outside ? 0 : OUTSIDE_READING_MINUTES,
+    optional: true,
+  }
+}
+
+/**
+ * What comes after the stories read so far: the next one is open (read it tomorrow), still locked
+ * behind its lesson, or there is none left (every story read).
+ */
+function afterStoryText(progress) {
+  if (nextReader(progress, 2)) return '下一集明天再读'
+  const locked = s2Stories.find((r) => readerStatus(r.id, progress) === 'locked')
+  const lockedAfter = locked && s2Lessons.find((l) => l.id === locked.afterLessonId)
+  if (lockedAfter) return `下一集学完第 ${lockedAfter.order} 课后开放`
+  if (locked) return '下一集学完后面的课再开放'
+  return s2Stories.length >= S2_PLANNED_STORIES ? `${S2_PLANNED_STORIES} 集故事都读完了` : '已上线的故事都读完了'
+}
+
+/** 第 4 集「Sam's Menu」· Sam 的菜单 (S2 titles may end in ？ / ！, which reads badly before a ，). */
+function storyName(story) {
+  const zh = String(story.titleZh || '').replace(/[？?！!。]+$/, '')
+  return `${story.episode ? `第 ${story.episode} 集` : ''}「${story.titleEn}」${zh ? `· ${zh}` : ''}`
 }
 
 /** Was a day of any of these lessons finished today? (The gate waits until the next day, like S0.) */
@@ -435,21 +546,17 @@ function stageLessonDoneToday(list, state, now) {
   return list.some((lesson) => s1DayDoneToday(lesson, state, now))
 }
 
-/** Optional 读物 (S1) / 故事 (S2) step: the first open reader of the stage not read yet, or the one read today. */
-function readerStep(progress, now, stage) {
-  const list = readersForStage(stage)
-  const lessonsOfStage = stage === 2 ? s2Lessons : s1Lessons
-  const title = stage === 2 ? '读故事' : '读物'
-  const open = nextReader(progress, stage)
+/** Optional S1 读物 step: the first open reader not read yet, or the one read today. (S2: s2ReadingStep.) */
+function readerStep(progress, now) {
+  const list = readersForStage(1)
+  const title = '读物'
+  const open = nextReader(progress, 1)
   if (open) {
-    const lesson = lessonsOfStage.find((l) => l.id === open.afterLessonId)
-    const head = stage === 2 && open.episode ? `第 ${open.episode} 集` : ''
-    // S2 titles may end in ？ / ！, which reads badly before the ，that follows.
-    const zh = stage === 2 ? String(open.titleZh || '').replace(/[？?！!。]+$/, '') : open.titleZh
+    const lesson = s1Lessons.find((l) => l.id === open.afterLessonId)
     return {
       id: 'reader',
       title,
-      detail: `${head}「${open.titleEn}」${zh ? `· ${zh}` : ''}${lesson ? `，第 ${lesson.order} 课之后的${stage === 2 ? '故事' : '短文'}` : ''}`,
+      detail: `「${open.titleEn}」${open.titleZh ? `· ${open.titleZh}` : ''}${lesson ? `，第 ${lesson.order} 课之后的短文` : ''}`,
       to: `/reader/${open.id}`,
       done: false,
       minutes: READER_MINUTES,
@@ -477,6 +584,12 @@ function writeTaskOpen(task, progress) {
   return task.stage === 2 ? s2Unlocked(progress) : task.stage === 1 ? s1Unlocked(progress) : false
 }
 
+/** A stage's diary tasks (write/tasks.json) in course order: by their afterLessonId lesson. */
+export function stageWriteTasks(stage) {
+  const orderOf = (t) => allLessonsById[t.afterLessonId]?.order ?? Number.MAX_SAFE_INTEGER
+  return (writeTasks || []).filter((t) => t && t.stage === stage).sort((a, b) => orderOf(a) - orderOf(b))
+}
+
 /**
  * Optional 写作 step: the first open diary task of the stage with nothing in the portfolio yet,
  * or the one written today.
@@ -484,7 +597,7 @@ function writeTaskOpen(task, progress) {
 function writeStep(state, now, stage) {
   const progress = state.progress
   const portfolio = Array.isArray(state.portfolio) ? state.portfolio : []
-  const tasks = (writeTasks || []).filter((t) => t && t.stage === stage)
+  const tasks = stageWriteTasks(stage)
   const written = (taskId) => portfolio.some((e) => e && e.taskId === taskId)
   const open = tasks.find((t) => writeTaskOpen(t, progress) && !written(t.id))
   if (open) {
@@ -516,8 +629,22 @@ function writeStep(state, now, stage) {
 
 /** Per-stage texts and lists for the lesson-day step. */
 const STAGE_COURSE = {
-  1: { lessons: s1Lessons, planned: S1_PLANNED_LESSONS, next: nextS1Lesson, gate: S1_GATE_ID, map: '/map#s1' },
-  2: { lessons: s2Lessons, planned: S2_PLANNED_LESSONS, next: nextS2Lesson, gate: S2_GATE_ID, map: '/map#s2' },
+  1: {
+    lessons: s1Lessons,
+    next: nextS1Lesson,
+    gate: S1_GATE_ID,
+    map: '/map#s1',
+    allDone: s1AllDone,
+    complete: () => s1Lessons.length >= S1_PLANNED_LESSONS,
+  },
+  2: {
+    lessons: s2Lessons,
+    next: nextS2Lesson,
+    gate: S2_GATE_ID,
+    map: '/map#s2',
+    allDone: s2AllDone,
+    complete: s2CourseComplete,
+  },
 }
 
 /** S1 / S2: the next day (A/B/C) of the stage's next lesson, or "done for today". */
@@ -528,7 +655,9 @@ function stageLessonStep(stage, state, now, throttled) {
   const progress = state.progress
   const next = cfg.next(progress)
   const day = next ? nextS1Day(next.id, progress) : null
-  const allDone = list.length >= cfg.planned && list.every((l) => progress.lessons[l.id]?.status === 'done')
+  const allDone = cfg.allDone(progress)
+  // Lessons of this stage still being made (S2: only while some are genuinely missing).
+  const coming = !cfg.complete()
   const finished = list.map((lesson) => ({ lesson, day: s1DayDoneToday(lesson, state, now) })).find((x) => x.day)
   const step = {
     id: 'lesson',
@@ -544,14 +673,18 @@ function stageLessonStep(stage, state, now, throttled) {
     const what = `第 ${finished.lesson.order} 课 · ${finished.day} 日「${finished.lesson.titleZh}」`
     if (next && day) step.detail = `今天学完了${what}。第 ${next.order} 课 · ${day} 日可以明天再学`
     else if (allDone && testsById[cfg.gate]) {
-      step.detail = `今天学完了最后一课：${what}。明天可以参加 ${label} 关卡`
+      // An earlier attempt may still hold the gate closed for a few days (retestDays).
+      const retestAt = testStatus(cfg.gate, progress, now).canRetestAt
+      step.detail = retestAt
+        ? `今天学完了最后一课：${what}。${formatShortDate(retestAt)} 起可以重测 ${label} 关卡`
+        : `今天学完了最后一课：${what}。明天可以参加 ${label} 关卡`
       step.to = `/test/${cfg.gate}`
-    } else if (stage === 2 && !next && list.length < cfg.planned) {
+    } else if (stage === 2 && !next && coming) {
       step.detail = `今天学完了${what}。S2 后面的课正在制作，这段时间每天做复习、读故事`
     } else step.detail = `今天学完了${what}`
   } else if (!next || !day) {
     step.done = true
-    if (list.length < cfg.planned) {
+    if (coming) {
       step.detail =
         stage === 2
           ? `S2 已上线的 ${list.length} 课都学完了，后面的课正在制作。这段时间每天做复习，读一读故事`

@@ -1,0 +1,113 @@
+{
+  "id": "s2-u3-l4",
+  "stage": 2,
+  "unit": 3,
+  "order": 12,
+  "titleZh": "周末想去哪儿",
+  "titleEn": "What do you want to do?",
+  "canDo": [
+    "我能约朋友周末出去：Are you free on Saturday? How about Sunday?",
+    "我能用 want to / would like to + 动词原形说想做什么：I want to see the pandas.",
+    "我能用 Would you like to …? 邀请别人。"
+  ],
+  "dialogue": {
+    "titleZh": "约好周日去看熊猫",
+    "lines": [
+      { "speaker": "A", "name": "Ben", "en": "Lee, are you free on Saturday? I want to see the pandas at the zoo.", "zh": "Lee，你周六有空吗？我想去动物园看熊猫。", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Sorry, I'm busy on Saturday. How about Sunday?", "zh": "不好意思，我周六有事。周日怎么样？", "say": null },
+      { "speaker": "A", "name": "Ben", "en": "Sunday is good. Let's go early. The pandas sleep a lot in the afternoon.", "zh": "周日可以。我们早点去吧，熊猫下午老是在睡觉。", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "OK. And what do you want to do in the afternoon?", "zh": "好。那下午你想做什么？", "say": null },
+      { "speaker": "A", "name": "Ben", "en": "I'd like to see a famous temple. Is there one near the zoo?", "zh": "我想去看一座有名的寺庙。动物园附近有吗？", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Yes, Zhaojue Temple. It's next to the zoo, and it's open every day.", "zh": "有，昭觉寺。就在动物园旁边，而且每天都开门。", "say": null },
+      { "speaker": "A", "name": "Ben", "en": "Great. I can't wait.", "zh": "太好了。我都等不及了。", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Me, too. See you at the zoo entrance at eight.", "zh": "我也是。八点动物园门口见。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_are_you_free_on_saturday", "ch_how_about_sunday", "ch_what_do_you_want_to_do", "ch_i_cant_wait", "lx_want", "lx_zoo", "lx_panda", "lx_temple"],
+    "B": ["lx_plan", "lx_day_trip", "lx_train", "lx_animal", "lx_museum", "lx_famous", "lx_open", "lx_closed"]
+  },
+  "grammarCardId": "g_want_to",
+  "pron": {
+    "titleZh": "want to 听起来像 wanna（只要求听懂）",
+    "pointsZh": [
+      "want to 慢慢说是 /ˈwɑːnt tə/：两个 t 碰在一起只读一个，to 弱读成 /tə/。",
+      "美国人说得快时，want to 常连成 /ˈwɑːnə/，听起来像 wanna：What do you wanna do? 听到要能听懂，但自己说话和写作都用 want to，不写 wanna。",
+      "wants to 不会变成 wanna：She wants to go. 另外，I'd like to 里的 'd 很轻，但要读出来：/aɪd ˈlaɪk tə/，不然就变成了 I like to（我喜欢）。"
+    ],
+    "examples": [
+      { "en": "I want to see the pandas.", "ipa": "/aɪ ˈwɑːnt tə ˈsiː ðə ˈpændəz/" },
+      { "en": "What do you want to do?", "ipa": "/ˈwʌt də jə ˈwɑːnə ˈduː/" },
+      { "en": "She wants to come.", "ipa": "/ʃi ˈwɑːnts tə ˈkʌm/" },
+      { "en": "I'd like to see the temple.", "ipa": "/aɪd ˈlaɪk tə ˈsiː ðə ˈtempəl/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s2-u3-l4-e1", "day": "A", "type": "listenPick", "itemId": "ch_are_you_free_on_saturday", "optionIds": ["ch_are_you_free_on_saturday", "ch_have_a_good_weekend", "ch_what_do_you_do_on_the_weekend", "ch_how_about_sunday"], "explainZh": "Are you free …? 问有没有空，句末上扬。free 在这里是「有空的」。", "tag": "listening" },
+    { "id": "s2-u3-l4-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "want", "right": "想要；想（做）" },
+      { "left": "zoo", "right": "动物园" },
+      { "left": "panda", "right": "熊猫" },
+      { "left": "temple", "right": "寺庙" }
+    ], "tag": "vocab" },
+    { "id": "s2-u3-l4-e3", "day": "A", "type": "choice", "prompt": "朋友约你周六出去。你周六没空，想改到周日。你说：", "options": ["Sorry, I'm busy. How about Sunday?", "I can't wait.", "Sounds good."], "answer": 0, "explainZh": "How about + 时间？用来提议另一个时间。I can't wait. 和 Sounds good. 都是答应。", "tag": "chunk" },
+    { "id": "s2-u3-l4-e4", "day": "A", "type": "choice", "prompt": "I want ___ the pandas.", "options": ["to see", "see", "seeing"], "answer": 0, "explainZh": "「想做某事」是 want to + 动词原形：want to see。to 不能少，后面也不加 -ing。", "tag": "verb-pattern" },
+    { "id": "s2-u3-l4-e5", "day": "A", "type": "builder", "zh": "你想做什么？", "words": ["What", "do", "you", "want", "to", "do?"], "extra": ["are", "doing"], "explainZh": "问句用 do 帮忙：What do you want to do? 第二个 do 是「做」，是 to 后面的动词原形。", "tag": "verb-pattern" },
+
+    { "id": "s2-u3-l4-e6", "day": "B", "type": "choice", "prompt": "Ben ___ to see the pandas.", "options": ["wants", "want", "is want"], "answer": 0, "explainZh": "Ben 是一个人，want 要加 -s：Ben wants to see … to 后面的 see 不变。want 前面也不加 is。", "tag": "third-person-s" },
+    { "id": "s2-u3-l4-e7", "day": "B", "type": "cloze", "sentence": "I'd like ___ the temple, too.", "answers": ["to see"], "options": ["to see", "see", "seeing"], "explainZh": "would like 和 want 一样，后面接 to + 动词原形：I'd like to see …", "tag": "verb-pattern" },
+    { "id": "s2-u3-l4-e8", "day": "B", "type": "choice", "prompt": "___ you like to come with me?", "options": ["Would", "Do", "Are"], "answer": 0, "explainZh": "邀请别人：Would you like to …? Do you like to …? 问的是「你喜欢不喜欢」，意思不一样。", "tag": "polite" },
+    { "id": "s2-u3-l4-e9", "day": "B", "type": "transform", "from": "I want to go to the zoo.", "instructionZh": "改成更客气的说法：我想去动物园。", "answers": ["I'd like to go to the zoo.", "I would like to go to the zoo."], "hintZh": "把 want 换成更客气的说法", "explainZh": "want to 很直接，would like to 更客气，常缩写成 I'd like to。to go 不变。", "tag": "verb-pattern" },
+    { "id": "s2-u3-l4-e10", "day": "B", "type": "transform", "from": "Anna wants to see the museum.", "instructionZh": "改成否定句：Anna 不想去看博物馆。", "answers": ["Anna doesn't want to see the museum.", "Anna does not want to see the museum."], "hintZh": "doesn't + 动词原形", "explainZh": "否定句用 doesn't，后面的 want 去掉 -s：Anna doesn't want to see … 不说 doesn't wants。", "tag": "verb-pattern" },
+    { "id": "s2-u3-l4-e11", "day": "B", "type": "transform", "from": "You want to see the pandas.", "instructionZh": "改成一般疑问句：你想去看熊猫吗？", "answers": ["Do you want to see the pandas?"], "hintZh": "句首加一个帮忙的词", "explainZh": "want 是普通动词，问句在句首加 Do，句末用问号：Do you want to see the pandas?", "tag": "verb-pattern" },
+    { "id": "s2-u3-l4-e12", "day": "B", "type": "matching", "promptZh": "出去玩常用的词，把英文和中文配成对。", "pairs": [
+      { "left": "plan", "right": "计划；打算" },
+      { "left": "day trip", "right": "一日游" },
+      { "left": "train", "right": "火车" },
+      { "left": "animal", "right": "动物" },
+      { "left": "museum", "right": "博物馆" }
+    ], "explainZh": "museum 重音在中间：/mjuˈziːəm/，读成 mu-SEE-um。", "tag": "vocab" },
+    { "id": "s2-u3-l4-e13", "day": "B", "type": "listenPick", "itemId": "lx_closed", "optionIds": ["lx_closed", "lx_open", "lx_famous", "lx_quiet"], "explainZh": "closed 的 -ed 读 /d/，和前面的 z 音连在一起：/kloʊzd/。", "tag": "listening" },
+    { "id": "s2-u3-l4-e14", "day": "B", "type": "choice", "prompt": "The museum is ___ on Mondays. You can't go in.", "options": ["closed", "open", "famous"], "answer": 0, "explainZh": "不能进去，说明不营业：closed。open 是开着的、营业的。", "tag": "vocab" },
+
+    { "id": "s2-u3-l4-e15", "day": "C", "type": "dictation", "text": "I want to see the pandas.", "hintZh": "六个词，说想去看什么。", "explainZh": "want to 说快了像 wanna，写的时候要写 want to。pandas 是复数，有 -s。", "tag": "dictation" },
+    { "id": "s2-u3-l4-e16", "day": "C", "type": "dictation", "text": "The temple is open every day.", "hintZh": "六个词，说寺庙什么时候开门。", "explainZh": "open 在这里是形容词「开着的」，前面要有 is。every day 写成两个词。", "tag": "dictation" },
+    { "id": "s2-u3-l4-e17", "day": "C", "type": "transform", "from": "What do you want to do?", "instructionZh": "改成更客气的问法：您想做什么？", "answers": ["What would you like to do?"], "hintZh": "把 want 换成更客气的说法", "explainZh": "do you want to 换成 would you like to：What would you like to do? would 已经在前面，就不再用 do 帮忙了。", "tag": "polite" },
+    { "id": "s2-u3-l4-e18", "day": "C", "type": "choice", "prompt": "读物里，Anna 午饭想吃什么？", "options": ["火锅", "面条", "饺子"], "answer": 0, "explainZh": "读物里说：Anna would like to have hot pot for lunch. 重庆的火锅很有名。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Anna's day trip",
+    "titleZh": "Anna 的一日游计划",
+    "sentences": [
+      { "en": "Anna is free next Saturday, and she has a plan.", "zh": "Anna 下周六有空，她有一个计划。" },
+      { "en": "She wants to take a day trip to Chongqing.", "zh": "她想去重庆玩一天。" },
+      { "en": "She wants to go by train.", "zh": "她想坐火车去。" },
+      { "en": "The train is quick, and the tickets are cheap.", "zh": "火车很快，票也便宜。" },
+      { "en": "Chongqing is famous for hot pot.", "zh": "重庆的火锅很有名。" },
+      { "en": "Anna would like to have hot pot for lunch.", "zh": "Anna 中午想吃火锅。" },
+      { "en": "She wants to see a museum, too.", "zh": "她还想去看一个博物馆。" },
+      { "en": "The museum is closed on Mondays, but it's open on Saturday.", "zh": "那个博物馆周一闭馆，不过周六开门。" },
+      { "en": "Lee wants to come, too.", "zh": "Lee 也想去。" },
+      { "en": "But he doesn't want to see the museum.", "zh": "但他不想看博物馆。" },
+      { "en": "He wants to walk along the old streets and take photos.", "zh": "他想沿着老街走走，拍拍照。" },
+      { "en": "The train is at seven in the morning.", "zh": "火车是早上七点的。" },
+      { "en": "That's early for Lee, but he can't wait.", "zh": "这对 Lee 来说有点早，但他已经等不及了。" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 4–6 句话，安排一个周末的一日游：你哪天有空、想去哪儿、想做什么、怎么去。最后邀请一个朋友一起去。want to / would like to 后面写动词原形。",
+    "templates": ["I'm free on ___.", "I want to ___.", "I'd like to ___, too.", "We can go by ___.", "Would you like to ___?"],
+    "checklistZh": [
+      "want to / would like to 后面用动词原形：want to see，不说 want to seeing",
+      "he / she 后面用 wants；否定和问句用 doesn't / does，want 不加 -s",
+      "邀请别人用 Would you like to …?",
+      "星期几前面用 on；next Saturday 前面不加介词",
+      "句首大写，问句用问号"
+    ],
+    "anchors": {
+      "fail": { "en": "I am free in Saturday. I want go to the zoo. I like see the pandas. Would you like come with me?", "noteZh": "in Saturday 改成 on Saturday；want go 少了 to；I like see 意思不对，「想看」要说 I'd like to see；Would you like come 也少了 to。" },
+      "pass": { "en": "I'm free on Saturday. I want to go to the zoo. I'd like to see the pandas. Would you like to come with me?", "noteZh": "达标：want to、would like to 后面都是动词原形，邀请用了 Would you like to …?" },
+      "good": { "en": "I'm free next Saturday, and I have a plan. I want to take a day trip to Leshan by train. The tickets are cheap, and it's not far. I'd like to see the famous temple there. Would you like to come with me?", "noteZh": "优秀：时间、地点、交通、想做的事都有；next Saturday 前面没加介词；want to 和 I'd like to 换着用，最后用 Would you like to …? 邀请，很得体。" }
+    }
+  }
+}

@@ -30,7 +30,7 @@ export function TestOptions({ options, picked, onPick, zh = false, label = '选�
  * A typed answer: kept as the learner types (trimmed and with full-width punctuation normalised);
  * Enter moves on to 下一题.
  */
-function TypedAnswer({ initial, onAnswer, label, placeholder = '在这里输入' }) {
+export function TypedAnswer({ initial, onAnswer, label, placeholder = '在这里输入' }) {
   const [text, setText] = useState(initial || '')
   const id = useId()
   return (

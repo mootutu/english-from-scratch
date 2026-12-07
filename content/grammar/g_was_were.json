@@ -1,0 +1,44 @@
+{
+  "id": "g_was_were",
+  "stage": 2,
+  "titleZh": "was / were：be 动词的过去式",
+  "titleEn": "Past of be: was, were",
+  "explainZh": [
+    "S1 学过 be 的现在式 am / is / are（见「be 动词：am / is / are」）。说过去，be 只有两个形式：am 和 is 变成 was，are 变成 were。I / he / she / it 和单数名词用 was，you / we / they 和复数名词用 were：I was at home. They were at work.",
+    "中文说过去，动词不变，靠「昨天」「那时候」表示时间：「我昨天在家」「昨天很累」。英语除了加 yesterday，be 本身也要变：I was at home yesterday. 不说 I am at home yesterday.",
+    "否定在 was / were 后面加 not：I wasn't at work. They weren't online. 问句把 was / were 放到主语前面：Were you at home? — Yes, I was. / No, I wasn't. 规则和 S1 的 Are you …? 一样（见「be 动词：否定、疑问和简短回答」），不用 do。",
+    "There is / There are 说过去变成 There was / There were：There was a party. There were thirty people. 问「怎么样」用 How was …?：How was your weekend? — It was great.",
+    "「出生」英语说 be born，出生是过去的事，所以说自己用 was：I was born in Chengdu. Where were you born?"
+  ],
+  "table": {
+    "head": ["主语", "现在", "过去", "否定", "问句"],
+    "rows": [
+      ["I", "am", "was", "I wasn't …", "Was I …?"],
+      ["he / she / it", "is", "was", "She wasn't …", "Was she …?"],
+      ["you / we / they", "are", "were", "They weren't …", "Were you …?"],
+      ["there", "is / are", "was / were", "There wasn't …", "Was there …?"]
+    ]
+  },
+  "timeline": {
+    "now": "现在",
+    "marks": [
+      { "label": "I was at home yesterday.", "kind": "past", "zh": "昨天：已经过去" },
+      { "label": "I was born in Chengdu.", "kind": "past", "zh": "很久以前：也是过去，同样用 was" },
+      { "label": "I'm at work now.", "kind": "now", "zh": "现在：用 am / is / are" }
+    ]
+  },
+  "examples": [
+    { "en": "I was in my hometown yesterday.", "zh": "我昨天在老家。" },
+    { "en": "My parents were at home all day.", "zh": "我爸妈一整天都在家。" },
+    { "en": "Ben wasn't at the party.", "zh": "Ben 当时不在聚会上。" },
+    { "en": "Were you at work yesterday? — No, I wasn't.", "zh": "你昨天上班了吗？——没有。" },
+    { "en": "There were thirty people in the house.", "zh": "房子里有三十个人。" },
+    { "en": "Where were you born? — I was born in Chengdu.", "zh": "你在哪儿出生的？——我在成都出生。" }
+  ],
+  "pitfallZh": "三个常见错：一是有了 yesterday，be 却没变：I am tired yesterday. 要写 I was tired yesterday. 二是「我出生在……」漏掉 be：I born in 1990. 要写 I was born in 1990. 三是 you 用了 was：Where was you? you 不管指一个人还是几个人，都用 were：Where were you?",
+  "quick": [
+    { "type": "choice", "prompt": "We ___ at the zoo yesterday.", "options": ["were", "was", "are"], "answer": 0, "explainZh": "yesterday 是过去，we 用 were。" },
+    { "type": "choice", "prompt": "哪一句是对的？", "options": ["I was born in Chengdu.", "I born in Chengdu.", "I am born in Chengdu."], "answer": 0, "explainZh": "出生说 be born，说自己用 was born。" },
+    { "type": "choice", "prompt": "Was Anna at home? — Yes, ___", "options": ["she was.", "she is.", "she were."], "answer": 0, "explainZh": "问句用 Was，回答也用 was；she 不用 were。" }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "g_could_you",
+  "stage": 2,
+  "titleZh": "Could you …? 礼貌地请别人帮忙",
+  "titleEn": "Polite requests: Could you …? Could I …?",
+  "explainZh": [
+    "S1 学过用 Can I have …? 礼貌地要东西。请别人帮你做一件事，用 Could you + 动词原形 …?：Could you say that again? Could you help me? 这里的 could 不是说过去，是比 can 更客气的「能不能」。",
+    "Can you …? 也可以，但比较随便，适合朋友和家人。对陌生人、服务员、同事，用 Could you …? 更得体。句首加 Excuse me，句末加 please，会更客气：Excuse me, could you help me, please?",
+    "问路时，Where is the station? 没有错，但对陌生人这样问有点生硬。更得体的说法是：Excuse me, could you tell me the way to the station? 对方一般先说 Sure.，再用动词原形开头指路：Go along this street. Turn left at the first traffic light.",
+    "请求让自己做某事，用 Could I + 动词原形 …?：Could I have the menu, please? 回答别人的请求：可以就说 Sure. / OK.，不知道路就说 Sorry, I don't know."
+  ],
+  "table": {
+    "head": ["想说", "句型", "例子"],
+    "rows": [
+      ["请别人做事（客气）", "Could you + 动词原形 …?", "Could you say that again?"],
+      ["请别人做事（随便）", "Can you + 动词原形 …?", "Can you help me?"],
+      ["问路（得体）", "Excuse me, could you tell me the way to …?", "… the way to the bank?"],
+      ["让自己做某事（客气）", "Could I + 动词原形 …?", "Could I have the menu, please?"],
+      ["回答", "Sure. / Sorry, I don't know.", "Sure. Go along this street."]
+    ]
+  },
+  "examples": [
+    { "en": "Excuse me, could you tell me the way to the post office?", "zh": "打扰一下，请问去邮局怎么走？" },
+    { "en": "Could you say that again, please?", "zh": "你能再说一遍吗？" },
+    { "en": "Could you show me on the map?", "zh": "你能在地图上指给我看吗？" },
+    { "en": "Could I have a glass of water, please?", "zh": "可以给我一杯水吗？" },
+    { "en": "Is it far? — No, it's just around the corner.", "zh": "远吗？——不远，拐个弯就到了。" }
+  ],
+  "pitfallZh": "中文说「告诉我去车站的路」「你再说一遍」很自然，直接翻成 Tell me the way to the station. 或 Say again. 听起来像命令。请别人做事，用 Could you …? 开头。还要注意：could 后面直接接动词原形，不加 to，也不加 -s：说 Could you tell me …?，不说 Could you to tell me …? 或 Could you tells me …?",
+  "quick": [
+    { "type": "choice", "prompt": "___ you say that again, please?", "options": ["Could", "Do", "Are"], "answer": 0, "explainZh": "请别人做事，客气的说法是 Could you + 动词原形 …?" },
+    { "type": "choice", "prompt": "在街上问陌生人，哪一句最得体？", "options": ["Excuse me, could you tell me the way to the bank?", "Where is bank?", "Tell me the way to the bank."], "answer": 0, "explainZh": "Excuse me + Could you …? 最客气。Tell me … 像命令。" },
+    { "type": "choice", "prompt": "Could you ___ me the way?", "options": ["tell", "to tell", "tells"], "answer": 0, "explainZh": "could 后面接动词原形 tell。" }
+  ]
+}

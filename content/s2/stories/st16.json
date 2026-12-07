@@ -1,0 +1,73 @@
+{
+  "id": "s2-st16",
+  "stage": 2,
+  "unit": 6,
+  "order": 16,
+  "afterLessonId": "s2-u6-l4",
+  "titleEn": "Mei's first presentation",
+  "titleZh": "第一次英语汇报",
+  "episode": 16,
+  "sentences": [
+    { "en": "On Tuesday, Mei's boss came to her desk.", "zh": "星期二，老板走到陈美的办公桌前。", "say": null },
+    { "en": "\"Two clients from the US have a meeting with us on Friday.\"", "zh": "「星期五有两位美国客户要来和我们开会。」", "say": null },
+    { "en": "\"Can you give a presentation in English?\"", "zh": "「你能用英语做个汇报吗？」", "say": null },
+    { "en": "Mei felt nervous, but she said yes.", "zh": "陈美心里很紧张，但还是答应了。", "say": null },
+    { "en": "Every evening, she practiced with her slides at Sam's Kitchen.", "zh": "每天晚上，她都拿着幻灯片在 Sam's Kitchen 练习。", "say": null },
+    { "en": "Sam sat at a table and listened.", "zh": "Sam 坐在一张桌子旁边听。", "say": null },
+    { "en": "\"Speak slowly and smile,\" he said.", "zh": "「说慢一点，记得微笑。」他说。", "say": null },
+    { "en": "On Friday morning, Mei didn't eat breakfast. She was too worried.", "zh": "星期五早上，陈美没吃早饭。她太担心了。", "say": null },
+    { "en": "\"You look tired,\" Jun said. \"Are you OK?\"", "zh": "「你看起来很累，」Jun 说，「没事吧？」", "say": null },
+    { "en": "\"I'm so nervous. My head hurts.\"", "zh": "「我太紧张了，头都疼了。」", "say": null },
+    { "en": "\"Good luck!\" Jun said.", "zh": "「祝你好运！」Jun 说。", "say": null },
+    { "en": "At ten, Mei stood in front of the clients.", "zh": "十点，陈美站到了客户面前。", "say": null },
+    { "en": "At first, she spoke too quickly.", "zh": "一开始，她说得太快了。", "say": null },
+    { "en": "Then she smiled and spoke slowly.", "zh": "后来她笑了笑，放慢了语速。", "say": null },
+    { "en": "The clients asked a lot of questions, and she understood them.", "zh": "客户问了很多问题，她都听懂了。", "say": null },
+    { "en": "After the meeting, one client said, \"That was very interesting.\"", "zh": "会后，一位客户说：「讲得很有意思。」", "say": null },
+    { "en": "That evening, Sam asked, \"How are you feeling?\"", "zh": "那天晚上，Sam 问：「你现在感觉怎么样？」", "say": null },
+    { "en": "\"I feel great! Now I'm hungry.\"", "zh": "「感觉好极了！不过我现在饿了。」", "say": null },
+    { "en": "Sam laughed and cooked her some noodles.", "zh": "Sam 笑了，给她煮了一碗面。", "say": null }
+  ],
+  "glossary": [
+    { "en": "client", "zh": "客户", "ipa": "/ˈklaɪənt/", "noteZh": "来和公司谈生意、买服务的人。复数 clients。" },
+    { "en": "presentation", "zh": "汇报；演示；发言", "ipa": "/ˌpriːzənˈteɪʃən/", "noteZh": "give a presentation 做汇报。重音在 -TA- 上。" },
+    { "en": "slide", "zh": "幻灯片（PPT 的一页）", "ipa": "/slaɪd/", "noteZh": "文中是复数 slides。" }
+  ],
+  "questions": [
+    {
+      "id": "s2-st16-q1",
+      "prompt": "Who asked Mei to give a presentation?",
+      "options": ["Jun", "her boss", "Sam"],
+      "answer": 1,
+      "explainZh": "看这两句：\"On Tuesday, Mei's boss came to her desk.\"，然后老板问：\"Can you give a presentation in English?\"。"
+    },
+    {
+      "id": "s2-st16-q2",
+      "prompt": "Where did Mei practice every evening?",
+      "options": ["at Sam's Kitchen", "at the office", "at her mom's house"],
+      "answer": 0,
+      "explainZh": "看这一句：\"Every evening, she practiced with her slides at Sam's Kitchen.\"。Sam 坐在旁边听她讲。"
+    },
+    {
+      "id": "s2-st16-q3",
+      "prompt": "Why didn't Mei eat breakfast on Friday?",
+      "options": ["She got up late.", "She was too worried.", "She wasn't hungry after the meeting."],
+      "answer": 1,
+      "explainZh": "看这一句：\"On Friday morning, Mei didn't eat breakfast. She was too worried.\"。她是因为担心汇报才没吃早饭。"
+    },
+    {
+      "id": "s2-st16-q4",
+      "prompt": "At first, Mei spoke too quickly. What did she do then?",
+      "options": ["She stopped and sat down.", "She asked Jun for help.", "She smiled and spoke slowly."],
+      "answer": 2,
+      "explainZh": "看这一句：\"Then she smiled and spoke slowly.\"。她想起了 Sam 说的「说慢一点，记得微笑」。"
+    },
+    {
+      "id": "s2-st16-q5",
+      "prompt": "How did Mei feel in the evening?",
+      "options": ["She felt great.", "She felt sad.", "She felt angry."],
+      "answer": 0,
+      "explainZh": "看这一句：\"I feel great! Now I'm hungry.\"。这是她晚上回答 Sam 的话。"
+    }
+  ]
+}

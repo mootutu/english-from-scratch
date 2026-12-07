@@ -1,0 +1,40 @@
+{
+  "id": "g_past_irregular",
+  "stage": 2,
+  "titleZh": "不规则动词的过去式（第一批 8 个）",
+  "titleEn": "Past simple: irregular verbs (1)",
+  "explainZh": [
+    "有些最常用的动词，过去式不加 -ed，要单独记：go → went，have → had，get → got，come → came，see → saw，make → made，eat → ate，take → took。用法和规则动词完全一样：说已经结束的事，不分人称，she went、they went 都一样，不加 -s。",
+    "按读音分组记更容易：come → came、eat → ate 变成 /eɪ/；have → had、make → made 元音不变，结尾换成 d；take → took 变成短的 /ʊ/；get → got 元音变成 o；go → went、see → saw 完全不规则，只能整体记。「不规则动词」页面按组列出了全部 50 个，这一课先学 8 个。",
+    "固定搭配跟着一起变，后面的词不动：get up → got up，have breakfast → had breakfast，take the bus → took the bus，take a nap → took a nap，go to bed → went to bed，go home → went home，get home → got home（home 前面不加 to）。",
+    "过去式自己就表示过去，前面不加 was，也不再加 -ed：I went home.（不写 I was went home. 或 I wented home.）上一课的语序照样用：I had lunch at a restaurant yesterday.",
+    "before 和 after 说事情的先后：before work（上班前）、after dinner（晚饭后）。可以放在句首，后面加逗号：After breakfast, we went to the supermarket. 也可以放在句末：I took a nap before dinner."
+  ],
+  "table": {
+    "head": ["原形", "过去式", "中文", "例子"],
+    "rows": [
+      ["go", "went", "去", "I went home at six."],
+      ["have", "had", "有；吃", "We had hot pot."],
+      ["get", "got", "得到；到达", "I got up late."],
+      ["come", "came", "来", "Twenty people came."],
+      ["see", "saw", "看见", "I saw Ben there."],
+      ["make", "made", "做", "Ben made dumplings."],
+      ["eat", "ate", "吃", "I ate a banana."],
+      ["take", "took", "坐（车）；拿", "She took the subway."]
+    ]
+  },
+  "examples": [
+    { "en": "I overslept, and I missed the bus.", "zh": "我睡过头了，没赶上公交车。" },
+    { "en": "I took a taxi to work.", "zh": "我打车去上班。" },
+    { "en": "We went to Ben's party last night.", "zh": "我们昨晚去了 Ben 的聚会。" },
+    { "en": "Ben made dumplings, and we ate a lot.", "zh": "Ben 包了饺子，我们吃了很多。" },
+    { "en": "I saw Mia at the supermarket.", "zh": "我在超市碰到了 Mia。" },
+    { "en": "Before work, I had a coffee.", "zh": "上班前，我喝了一杯咖啡。" }
+  ],
+  "pitfallZh": "学了 -ed 以后，很容易把规则套到不规则动词上：goed、eated、taked、seed。这 8 个动词每天都用得到，一定要整体记住过去式。另一个常见错是在过去式前面加 was：I was went to the party. 过去式一个词就够了：I went to the party.",
+  "quick": [
+    { "type": "choice", "prompt": "Yesterday Lee ___ a taxi to work.", "options": ["took", "taked", "takes"], "answer": 0, "explainZh": "take 是不规则动词，过去式是 took。" },
+    { "type": "choice", "prompt": "eat 的过去式是：", "options": ["ate", "eated", "eats"], "answer": 0, "explainZh": "eat → ate，读音和 eight 一样。" },
+    { "type": "choice", "prompt": "哪一句是对的？", "options": ["I went home at ten.", "I was went home at ten.", "I went to home at ten."], "answer": 0, "explainZh": "过去式前面不加 was；go home 的 home 前面不加 to。" }
+  ]
+}

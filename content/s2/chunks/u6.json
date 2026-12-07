@@ -1,0 +1,21 @@
+[
+  { "id": "ch_its_for_my_mom", "en": "It's for my mom.", "zh": "这是给我妈妈的。", "say": null, "noteZh": "for + 人：给某人的。for 后面的代词用宾格：It's for him. It's for them. 不说 It's for he.", "audio": "chunks/its_for_my_mom.mp3", "lessonId": "s2-u6-l1" },
+  { "id": "ch_can_i_pay_with_my_phone", "en": "Can I pay with my phone?", "zh": "可以用手机付钱吗？", "say": null, "noteZh": "用手机付说 pay with my phone。刷卡说 pay by card，付现金说 pay in cash：by、in 后面直接跟付款方式，不加 a 或 my。", "audio": "chunks/can_i_pay_with_my_phone.mp3", "lessonId": "s2-u6-l1" },
+  { "id": "ch_can_you_wrap_it_for_me", "en": "Can you wrap it for me?", "zh": "能帮我包一下吗？", "say": null, "noteZh": "买礼物时请店员包装。wrap 的 w 不发音，读 /ræp/。", "audio": "chunks/can_you_wrap_it_for_me.mp3", "lessonId": "s2-u6-l1" },
+  { "id": "ch_shell_love_it", "en": "She'll love it.", "zh": "她一定会喜欢的。", "say": null, "noteZh": "She'll 是 She will 的缩写。挑礼物时常说，表示很有把握她会喜欢。说男性用 He'll love it.", "audio": "chunks/shell_love_it.mp3", "lessonId": "s2-u6-l1" },
+
+  { "id": "ch_whose_bag_is_this", "en": "Whose bag is this?", "zh": "这是谁的包？", "say": null, "noteZh": "Whose + 东西 + is this? 问东西是谁的。回答用 's：It's Ben's. 或 It's my sister's.", "audio": "chunks/whose_bag_is_this.mp3", "lessonId": "s2-u6-l2" },
+  { "id": "ch_is_this_yours", "en": "Is this yours?", "zh": "这是你的吗？", "say": null, "noteZh": "yours 是「你的（东西）」，后面不再加名词。回答 Yes, it's mine.（是我的）或 No, it isn't.", "audio": "chunks/is_this_yours.mp3", "lessonId": "s2-u6-l2" },
+  { "id": "ch_how_much_does_it_cost", "en": "How much does it cost?", "zh": "这个要多少钱？", "say": null, "noteZh": "和 S1 学过的 How much is it? 意思一样。问过去买的东西：How much did it cost?", "audio": "chunks/how_much_does_it_cost.mp3", "lessonId": "s2-u6-l2" },
+  { "id": "ch_its_on_sale", "en": "It's on sale.", "zh": "这个在打折。", "say": null, "noteZh": "on sale 是「打折；减价」。想说打几折，可以说 It's 20% off.（打八折），20% 读 twenty percent。", "audio": "chunks/its_on_sale.mp3", "lessonId": "s2-u6-l2" },
+
+  { "id": "ch_what_do_you_like_doing", "en": "What do you like doing?", "zh": "你平时喜欢做什么？", "say": null, "noteZh": "like 后面跟动词 -ing，表示平时喜欢做的事：I like swimming. 回答时也可以用 love 或 enjoy。", "audio": "chunks/what_do_you_like_doing.mp3", "lessonId": "s2-u6-l3" },
+  { "id": "ch_im_not_good_at_it", "en": "I'm not good at it.", "zh": "我不太擅长。", "say": null, "noteZh": "be good at + 名词或动词 -ing：I'm good at cooking. 说自己不擅长时，这句比 I can't. 更自然。", "audio": "chunks/im_not_good_at_it.mp3", "lessonId": "s2-u6-l3" },
+  { "id": "ch_me_neither", "en": "Me neither.", "zh": "我也不。", "say": null, "noteZh": "对方说否定句（I don't like running.）时，你也一样，就说这句。对方说肯定句时用 S1 学过的 Me, too.", "audio": "chunks/me_neither.mp3", "lessonId": "s2-u6-l3" },
+  { "id": "ch_do_you_want_to_join_us", "en": "Do you want to join us?", "zh": "要不要和我们一起？", "say": null, "noteZh": "邀请别人加入你们正在做或打算做的事。join 后面直接跟人，不加 with：join us、join them。", "audio": "chunks/do_you_want_to_join_us.mp3", "lessonId": "s2-u6-l3" },
+
+  { "id": "ch_you_look_tired", "en": "You look tired.", "zh": "你看起来很累。", "say": null, "noteZh": "look + 形容词：看起来怎么样。中间不加 like，不说 You look like tired.", "audio": "chunks/you_look_tired.mp3", "lessonId": "s2-u6-l4" },
+  { "id": "ch_how_are_you_feeling", "en": "How are you feeling?", "zh": "你现在感觉怎么样？", "say": null, "noteZh": "关心对方此刻的身体或心情，比如对方生病或紧张的时候。回答 I'm OK. 或 I feel a little nervous.", "audio": "chunks/how_are_you_feeling.mp3", "lessonId": "s2-u6-l4" },
+  { "id": "ch_i_feel_much_better", "en": "I feel much better.", "zh": "我感觉好多了。", "say": null, "noteZh": "better 是 good / well 的比较级，much 表示「多得多」。也可以说过去：I felt much better after that.", "audio": "chunks/i_feel_much_better.mp3", "lessonId": "s2-u6-l4" },
+  { "id": "ch_good_luck", "en": "Good luck!", "zh": "祝你好运！", "say": null, "noteZh": "别人要考试、面试、做汇报之前说。对方一般回答 Thanks!", "audio": "chunks/good_luck.mp3", "lessonId": "s2-u6-l4" }
+]

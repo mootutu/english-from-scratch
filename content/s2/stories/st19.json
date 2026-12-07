@@ -1,0 +1,68 @@
+{
+  "id": "s2-st19",
+  "stage": 2,
+  "unit": 7,
+  "order": 19,
+  "afterLessonId": "s2-u7-l3",
+  "titleEn": "A week in Seattle",
+  "titleZh": "在西雅图的一周",
+  "episode": 19,
+  "sentences": [
+    { "en": "Mei stayed with Tao's family for a week.", "zh": "陈美在 Tao 家住了一个星期。", "say": null },
+    { "en": "Tao and Jenny went to work, so Mei spent the days with Lily.", "zh": "Tao 和 Jenny 白天要上班，所以陈美每天陪着 Lily。", "say": null },
+    { "en": "On Tuesday, it was cloudy and windy. \"Let's go to the park!\" Lily said.", "zh": "星期二，天阴着，风很大。「我们去公园吧！」Lily 说。", "say": null },
+    { "en": "She picked up a red raincoat. \"Put it on, Auntie Mei. It often rains here.\"", "zh": "她拿起一件红色的雨衣：「姑姑，穿上吧。这里常常下雨。」", "say": null },
+    { "en": "In the park, it started to rain, and Lily jumped in every puddle.", "zh": "到了公园，果然下起雨来，Lily 见到水坑就往里跳。", "say": null },
+    { "en": "\"Come on, Auntie! Jump!\" Mei jumped, too, and they laughed.", "zh": "「快来呀，姑姑！跳！」陈美也跳了进去，两个人笑个不停。", "say": null },
+    { "en": "At home, they took off the wet raincoats, and Jenny made hot soup.", "zh": "回到家，她们脱下湿漉漉的雨衣，Jenny 煮了热汤。", "say": null },
+    { "en": "But on Wednesday, Mei caught a cold.", "zh": "可是到了星期三，陈美感冒了。", "say": null },
+    { "en": "When she sneezed, Lily said, \"Bless you!\"", "zh": "她一打喷嚏，Lily 就说：「保重！」", "say": null },
+    { "en": "In the evenings, Lily taught Mei a game, and Mei taught her some Chinese.", "zh": "每天晚上，Lily 教陈美玩一个游戏，陈美教 Lily 说几句中文。", "say": null },
+    { "en": "On Saturday, it was sunny, so they all went to a swimming pool.", "zh": "星期六天晴了，一家人一起去了游泳池。", "say": null },
+    { "en": "Mei swam with Lily, and Lily couldn't believe it.", "zh": "陈美和 Lily 一起游泳，Lily 简直不敢相信。", "say": null },
+    { "en": "\"Auntie Mei, you can swim!\" \"I learned this summer, for you,\" Mei said.", "zh": "「姑姑，你会游泳！」「我今年夏天学的，就是为了你。」陈美说。", "say": null }
+  ],
+  "glossary": [
+    { "en": "raincoat", "zh": "雨衣", "ipa": "/ˈreɪnkoʊt/", "noteZh": "rain（雨）+ coat（外套）。" },
+    { "en": "puddle", "zh": "水坑（下雨后地上的积水）", "ipa": "/ˈpʌdəl/", "noteZh": null },
+    { "en": "jump", "zh": "跳", "ipa": "/dʒʌmp/", "noteZh": "文中是过去式 jumped。jump in a puddle：跳进水坑。" },
+    { "en": "sneeze", "zh": "打喷嚏", "ipa": "/sniːz/", "noteZh": "文中是过去式 sneezed。别人打喷嚏时，英语里常说 Bless you!" }
+  ],
+  "questions": [
+    {
+      "id": "s2-st19-q1",
+      "prompt": "Why did Mei spend the days with Lily?",
+      "options": ["Lily was sick.", "Tao and Jenny went to work.", "It rained every day."],
+      "answer": 1,
+      "explainZh": "看这一句：\"Tao and Jenny went to work, so Mei spent the days with Lily.\"。so 前面是原因：Tao 和 Jenny 要上班。"
+    },
+    {
+      "id": "s2-st19-q2",
+      "prompt": "What did Lily give Mei before they went to the park?",
+      "options": ["an umbrella", "a red raincoat", "a warm sweater"],
+      "answer": 1,
+      "explainZh": "看这一句：\"She picked up a red raincoat.\"。接着她说 Put it on, Auntie Mei.（姑姑，穿上吧。）"
+    },
+    {
+      "id": "s2-st19-q3",
+      "prompt": "What did Lily do in the rain?",
+      "options": ["She jumped in every puddle.", "She went home.", "She sat under a tree."],
+      "answer": 0,
+      "explainZh": "看这一句：\"In the park, it started to rain, and Lily jumped in every puddle.\"。她见到水坑就跳。"
+    },
+    {
+      "id": "s2-st19-q4",
+      "prompt": "What happened to Mei on Wednesday?",
+      "options": ["She lost her phone.", "She went to the airport.", "She caught a cold."],
+      "answer": 2,
+      "explainZh": "看这一句：\"But on Wednesday, Mei caught a cold.\"。caught 是 catch 的过去式，catch a cold 是「感冒」。"
+    },
+    {
+      "id": "s2-st19-q5",
+      "prompt": "Why couldn't Lily believe it?",
+      "options": ["Mei could swim.", "Mei spoke very fast.", "Mei sang very well."],
+      "answer": 0,
+      "explainZh": "看这一句：\"Auntie Mei, you can swim!\"。陈美今年夏天专门学了游泳，Lily 没想到姑姑会游。"
+    }
+  ]
+}

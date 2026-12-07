@@ -1,0 +1,36 @@
+{
+  "id": "g_because_so",
+  "stage": 2,
+  "titleZh": "because 和 so：说原因、说结果",
+  "titleEn": "because and so",
+  "explainZh": [
+    "S1 学过 and（而且）和 but（但是）。这一课再加两个连接词：because（因为）后面接原因，so（所以）后面接结果。",
+    "because + 原因：I stayed home because I was tired. because 后面要跟一个完整的句子，有主语也有动词。回答 Why…? 时，可以只说 because 这半句：Why were you late? — Because the traffic was terrible.",
+    "so + 结果：I was tired, so I stayed home. so 连接两个句子时，前面一般加逗号。同一件事有两种说法：原因在前，用 so；结果在前，用 because。",
+    "一句话里 because 和 so 只能用一个。中文说「因为……所以……」，英语不说 Because I was tired, so I stayed home. 二选一：Because I was tired, I stayed home. 或 I was tired, so I stayed home. because 那半句放在句首时，后面加逗号。",
+    "also 也是常用的连接词，意思是「也；还」。它放在普通动词前面、be 动词后面：I also bought a jacket. I was also hungry. too 放在句末：I bought a jacket, too."
+  ],
+  "table": {
+    "head": ["连接词", "意思", "例子"],
+    "rows": [
+      ["and", "而且；然后", "I got up late, and I had a big breakfast."],
+      ["but", "但是", "I wanted to go out, but it was late."],
+      ["because", "因为（后面是原因）", "I stayed home because I was tired."],
+      ["so", "所以（后面是结果）", "I was tired, so I stayed home."],
+      ["also", "也；还", "I also read a book."]
+    ]
+  },
+  "examples": [
+    { "en": "I fell asleep early because I was tired.", "zh": "我很早就睡着了，因为太累了。" },
+    { "en": "The traffic was terrible, so we got back at midnight.", "zh": "路上堵得厉害，所以我们半夜才回来。" },
+    { "en": "Why did you stay up late? — Because I watched a movie.", "zh": "你为什么熬夜？——因为我看了部电影。" },
+    { "en": "I was hungry, so I ordered some dumplings.", "zh": "我饿了，所以点了些饺子。" },
+    { "en": "I didn't understand the movie, but I enjoyed it.", "zh": "那部电影我没看懂，不过我挺喜欢的。" }
+  ],
+  "pitfallZh": "中文习惯「因为……所以……」成对出现，直接翻译就成了 Because I was tired, so I stayed home. 英语里 because 和 so 只用一个。还有一个书面上的错误：把 because 那半句单独写成一句：I stayed home. Because I was tired. 口语回答 Why…? 时可以这样说，写作时要连成一句：I stayed home because I was tired.",
+  "quick": [
+    { "type": "choice", "prompt": "I was hungry, ___ I ordered some dumplings.", "options": ["so", "because", "but"], "answer": 0, "explainZh": "「饿」是原因，「点饺子」是结果。结果前面用 so。" },
+    { "type": "choice", "prompt": "We got back late ___ the traffic was terrible.", "options": ["because", "so", "and"], "answer": 0, "explainZh": "「堵车」是原因，原因前面用 because。" },
+    { "type": "choice", "prompt": "哪一句是对的？", "options": ["Because I was tired, I stayed home.", "Because I was tired, so I stayed home.", "I was tired, because I stayed home."], "answer": 0, "explainZh": "because 和 so 只用一个；第三句把原因和结果放反了。" }
+  ]
+}

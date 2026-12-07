@@ -1,0 +1,115 @@
+{
+  "id": "s2-u7-l4",
+  "stage": 2,
+  "unit": 7,
+  "order": 28,
+  "titleZh": "讲讲上周末",
+  "titleEn": "Last weekend",
+  "canDo": [
+    "我能用 First、Then、After that、Later、Finally 按先后顺序讲 6–8 句上周末做的事。",
+    "听别人讲故事时，我能用 Guess what? 开头、用 And then what? 追问，还能说 It was a lot of fun."
+  ],
+  "dialogue": {
+    "titleZh": "星期一中午，Anna 和 Ben 一起吃午饭",
+    "lines": [
+      { "speaker": "A", "name": "Anna", "en": "Hi, Ben. How was your weekend?", "zh": "嗨，Ben。周末过得怎么样？", "say": null },
+      { "speaker": "B", "name": "Ben", "en": "Guess what? I played mahjong on Saturday. It was my first time!", "zh": "你猜怎么着？我星期六打麻将了。第一次打！", "say": null },
+      { "speaker": "A", "name": "Anna", "en": "Really? Where did you play?", "zh": "真的吗？在哪儿打的？", "say": null },
+      { "speaker": "B", "name": "Ben", "en": "First, Lee and I went for a drive in the mountains. Then we stopped at an old teahouse.", "zh": "先是我和 Lee 开车去山里兜风，然后在一家老茶馆停了下来。", "say": null },
+      { "speaker": "A", "name": "Anna", "en": "And then what?", "zh": "然后呢？", "say": null },
+      { "speaker": "B", "name": "Ben", "en": "Some people at the teahouse taught us. We played mahjong for three hours, and I lost every time!", "zh": "茶馆里有几个人教我们。我们打了三个小时麻将，我每一把都输了！", "say": null },
+      { "speaker": "A", "name": "Anna", "en": "Oh no! Did you have fun?", "zh": "哎呀！那你玩得开心吗？", "say": null },
+      { "speaker": "B", "name": "Ben", "en": "Yes, it was a lot of fun. After that, we sang karaoke, and finally we got home at midnight.", "zh": "开心，特别好玩。之后我们又去唱了 K，最后半夜才到家。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_guess_what", "ch_and_then_what", "ch_it_was_a_lot_of_fun", "lx_finally", "lx_play_mahjong", "lx_teahouse", "lx_karaoke", "lx_go_for_a_drive"],
+    "B": ["ch_the_next_day", "lx_later", "lx_barbecue", "lx_concert", "lx_clean_up", "lx_diary", "lx_post"]
+  },
+  "grammarCardId": "g_sequencers",
+  "pron": {
+    "titleZh": "讲故事：按意群停顿，句末降调",
+    "pointsZh": [
+      "讲一件事时按意群停顿：First, | Lee and I went for a drive. 连接词 First、After that、Finally 后面稍停一下，写的时候就是逗号。",
+      "一句话讲完时句末降调 ↘，表示这件事说完了；一句话中间的意群末尾保持平调 →，表示「还没完」：After that, → we sang karaoke, → and finally we got home at midnight. ↘",
+      "Guess what? 和 And then what? 虽然是问句，但用降调 ↘。重音分别在 GUESS 和 THEN 上，what 读得轻。",
+      "finally /ˈfaɪnəli/ 重音在第一个音节，中间的 na 很轻，听起来像 FINE-lee。"
+    ],
+    "examples": [
+      { "en": "Guess what?", "ipa": "/ˈɡes wʌt/" },
+      { "en": "First, we went for a drive.", "ipa": "/ˈfɝːst | wi ˈwent fər ə ˈdraɪv/" },
+      { "en": "After that, we sang karaoke.", "ipa": "/ˈæftər ˈðæt | wi ˈsæŋ ˌkeriˈoʊki/" },
+      { "en": "Finally, we got home at midnight.", "ipa": "/ˈfaɪnəli | wi ˈɡɑːt ˈhoʊm ət ˈmɪdnaɪt/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s2-u7-l4-e1", "day": "A", "type": "listenPick", "itemId": "ch_guess_what", "optionIds": ["ch_guess_what", "ch_and_then_what", "ch_what_happened", "ch_whats_up"], "explainZh": "Guess what? 是讲一件新鲜事之前说的「你猜怎么着」；And then what? 是听的人追问「然后呢」。", "tag": "listening" },
+    { "id": "s2-u7-l4-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "play mahjong", "right": "打麻将" },
+      { "left": "teahouse", "right": "茶馆" },
+      { "left": "karaoke", "right": "卡拉 OK" },
+      { "left": "go for a drive", "right": "开车兜风" },
+      { "left": "finally", "right": "最后；终于" }
+    ], "tag": "vocab" },
+    { "id": "s2-u7-l4-e3", "day": "A", "type": "choice", "prompt": "朋友在讲周末的事，讲到一半停下了。你想让他接着讲，你说：", "options": ["And then what?", "Guess what?", "What's up?"], "answer": 0, "explainZh": "And then what? 是「然后呢」，请对方接着讲。Guess what? 是自己要讲新鲜事时说的。", "tag": "chunk" },
+    { "id": "s2-u7-l4-e4", "day": "A", "type": "choice", "prompt": "Last Saturday we ___ karaoke for two hours.", "options": ["sang", "singed", "sing"], "answer": 0, "explainZh": "Last Saturday 说的是过去。sing 是不规则动词：sing → sang，i 变成 a，和 swim → swam 一样。", "tag": "past" },
+    { "id": "s2-u7-l4-e5", "day": "A", "type": "builder", "zh": "最后，我们半夜才到家。", "words": ["Finally,", "we", "got", "home", "at", "midnight."], "extra": ["to", "get"], "alternatives": ["We finally got home at midnight."], "explainZh": "Finally 放在句首，后面加逗号，表示一连串事情的最后一步。got home 的 home 前面不加 to。", "tag": "connector" },
+    { "id": "s2-u7-l4-e6", "day": "A", "type": "choice", "prompt": "朋友问你上周六打麻将好不好玩。你觉得特别好玩，你说：", "options": ["It was a lot of fun.", "It was fun a lot.", "It is a lot of fun yesterday."], "answer": 0, "explainZh": "fun 是名词，「很好玩」说 a lot of fun；讲已经过去的事用 was。yesterday 不能和 is 放在一起。", "tag": "chunk" },
+
+    { "id": "s2-u7-l4-e7", "day": "B", "type": "choice", "prompt": "First, we had lunch. ___ we went to a teahouse. Finally, we went home.", "options": ["Then", "Finally", "First"], "answer": 0, "explainZh": "三件事按顺序：First（先）→ Then（然后）→ Finally（最后）。中间这一步用 Then。", "tag": "connector" },
+    { "id": "s2-u7-l4-e8", "day": "B", "type": "choice", "prompt": "We got to Xi'an on Friday. ___, we visited a famous temple.", "options": ["The next day", "Tomorrow", "Next week"], "answer": 0, "explainZh": "讲过去的事，「第二天」说 the next day，不说 tomorrow（tomorrow 是从今天算起的明天）；next week 是从现在算起的下周，也不能和 visited 放在一起。", "tag": "connector" },
+    { "id": "s2-u7-l4-e9", "day": "B", "type": "cloze", "sentence": "After the barbecue yesterday, we ___ up the park.", "answers": ["cleaned"], "options": ["cleaned", "clean", "cleaning"], "explainZh": "yesterday 说明是已经发生的事，用过去时。clean up 只变前面的动词：cleaned up。", "tag": "past" },
+    { "id": "s2-u7-l4-e10", "day": "B", "type": "transform", "from": "We had a barbecue. We went to a concert.", "instructionZh": "在第二句开头加上 After that：我们吃了烧烤，之后去听了音乐会。", "answers": ["We had a barbecue. After that, we went to a concert.", "We had a barbecue. After that we went to a concert.", "We had a barbecue, and after that, we went to a concert.", "We had a barbecue, and after that we went to a concert."], "hintZh": "After that 后面一般加逗号。", "explainZh": "After that 放在第二件事前面，后面一般加逗号。两句都是过去的事，动词保持过去时。", "tag": "connector" },
+    { "id": "s2-u7-l4-e11", "day": "B", "type": "transform", "from": "Every Sunday I clean up my room.", "instructionZh": "改成过去时，把 Every Sunday 换成 Last Sunday：上周日我把房间打扫干净了。", "answers": ["Last Sunday I cleaned up my room.", "Last Sunday, I cleaned up my room.", "Last Sunday I cleaned my room up.", "Last Sunday, I cleaned my room up.", "I cleaned up my room last Sunday.", "I cleaned my room up last Sunday."], "hintZh": "动词短语只变前面的动词。", "explainZh": "Every Sunday 是习惯，Last Sunday 是已经过去的那一天。clean up 变过去时，只把 clean 变成 cleaned，up 不动：cleaned up。my room 也可以放在 clean 和 up 中间；Last Sunday 放句首或句末都可以。", "tag": "past" },
+    { "id": "s2-u7-l4-e12", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "barbecue", "right": "烧烤" },
+      { "left": "concert", "right": "音乐会；演唱会" },
+      { "left": "diary", "right": "日记" },
+      { "left": "post", "right": "在网上发（照片）" },
+      { "left": "later", "right": "后来；过一会儿" }
+    ], "explainZh": "post 在这里是动词：post photos online 把照片发到网上。diary 的重音在第一个音节：DI-a-ry。", "tag": "vocab" },
+    { "id": "s2-u7-l4-e13", "day": "B", "type": "choice", "prompt": "We had lunch at twelve. Two hours ___, we went to a concert.", "options": ["later", "ago", "tomorrow"], "answer": 0, "explainZh": "接着讲过去的事，「两个小时以后」用 later。ago 是从现在往回算（两个小时以前）；tomorrow 是从今天算起的明天，不能用来讲过去。", "tag": "connector" },
+    { "id": "s2-u7-l4-e14", "day": "B", "type": "choice", "prompt": "Last Sunday I got up late. Then I ___ my apartment.", "options": ["cleaned up", "clean up", "am cleaning up"], "answer": 0, "explainZh": "前面已经用 Last Sunday 说了时间，后面每一句都接着用过去时，Then 后面也不例外。", "tag": "tense" },
+    { "id": "s2-u7-l4-e15", "day": "B", "type": "listenPick", "itemId": "lx_barbecue", "optionIds": ["lx_barbecue", "lx_karaoke", "lx_concert", "lx_diary"], "explainZh": "barbecue /ˈbɑːrbɪkjuː/ 重音在第一个音节，结尾的 cue 读 /kjuː/，和字母 Q 的读音一样。", "tag": "listening" },
+
+    { "id": "s2-u7-l4-e16", "day": "C", "type": "dictation", "text": "After that, we went for a drive.", "hintZh": "七个词，讲接下来做了什么。", "explainZh": "After that 后面有逗号；went for a drive 里 for a 读得很轻 /fər ə/，两个词都不能漏。", "tag": "dictation" },
+    { "id": "s2-u7-l4-e17", "day": "C", "type": "dictation", "text": "Finally, we got home at midnight.", "hintZh": "六个词，讲最后一件事。", "explainZh": "got home 中间没有 to；midnight 的 gh 不发音，读 /ˈmɪdnaɪt/。", "tag": "dictation" },
+    { "id": "s2-u7-l4-e18", "day": "C", "type": "transform", "from": "I go home. I write in my diary.", "instructionZh": "改成过去时，在第二句开头加上 Then：我回了家，然后写了日记。", "answers": ["I went home. Then I wrote in my diary.", "I went home. Then, I wrote in my diary.", "I went home, and then I wrote in my diary."], "hintZh": "go 和 write 都是不规则动词。", "explainZh": "go → went，write → wrote。Then 后面的动词也要用过去时；Then 后面一般不加逗号，加了也可以。", "tag": "past" },
+    { "id": "s2-u7-l4-e19", "day": "C", "type": "choice", "prompt": "读物里，Anna 星期天做了什么？", "options": ["睡懒觉、在网上发照片、给妈妈打电话", "打扫公寓、买菜、在公园吃烧烤", "开车兜风、打麻将、唱卡拉 OK"], "answer": 0, "explainZh": "The next day（星期天），她睡到十一点，后来发了演唱会的照片，最后给妈妈打了电话。打扫和烧烤是星期六的事，打麻将的是 Ben 和 Lee。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Anna's diary",
+    "titleZh": "Anna 的日记",
+    "sentences": [
+      { "en": "Anna writes in her diary in English every Sunday night.", "zh": "Anna 每个星期天晚上都用英语写日记。" },
+      { "en": "This is her diary from last weekend.", "zh": "这是她上周末的日记。" },
+      { "en": "On Saturday morning, I cleaned up my apartment.", "zh": "星期六上午，我把公寓打扫干净了。" },
+      { "en": "Then I went to the supermarket and bought some meat and vegetables.", "zh": "然后我去超市买了些肉和蔬菜。" },
+      { "en": "In the afternoon, my friends came to my place, and we had a barbecue in the park.", "zh": "下午朋友们来我家，我们在公园里吃了烧烤。" },
+      { "en": "After that, we took the subway downtown and went to a concert.", "zh": "之后，我们坐地铁去市中心听了一场演唱会。" },
+      { "en": "It was a lot of fun, and we sang and danced.", "zh": "特别好玩，我们又唱又跳。" },
+      { "en": "We got home very late.", "zh": "我们很晚才到家。" },
+      { "en": "The next day, I slept in until eleven.", "zh": "第二天，我睡懒觉睡到十一点。" },
+      { "en": "Later, I posted some photos from the concert online.", "zh": "后来，我把演唱会的照片发到了网上。" },
+      { "en": "Lee saw my photos and wrote, \"Guess what? I played mahjong this weekend!\"", "zh": "Lee 看到照片，留言说：「你猜怎么着？我这周末打麻将了！」" },
+      { "en": "Finally, I called my mom and told her about my weekend.", "zh": "最后，我给妈妈打了电话，跟她讲了讲我的周末。" },
+      { "en": "It was a busy weekend, but I was very happy.", "zh": "这个周末很忙，但我很开心。" }
+    ]
+  },
+  "output": {
+    "promptZh": "讲讲你的上周末：写 6–8 句话，按先后顺序用上 First、Then、After that、Later 或 The next day、Finally，最后说说感受。可以先大声说一遍，再写下来，这也是 S2 关卡口语和写作题的练习。",
+    "templates": ["Last weekend was ___.", "On Saturday morning, I ___.", "First, ___.", "Then I ___.", "After that, ___.", "The next day, ___.", "Finally, ___.", "It was ___."],
+    "checklistZh": [
+      "每个动作都用过去式：was / were、-ed、不规则过去式",
+      "用 First、Then、After that、Finally 排出先后顺序，不要每句都用 and then",
+      "First、After that、Finally 后面加逗号",
+      "讲过去的「第二天」用 the next day，不用 tomorrow",
+      "时间放在句首或句末，不放在主语和动词中间"
+    ],
+    "anchors": {
+      "fail": { "en": "Last weekend I very busy. First I go to the supermarket. And then I clean up my room. And then I watch a movie. Tomorrow I sleep in.", "noteZh": "I very busy 少了 was；go、clean up、watch 要改成过去式 went、cleaned up、watched；不要每句都用 And then，换成 After that、Later；讲过去的第二天用 The next day，不用 tomorrow，sleep in 也要改成 slept in。" },
+      "pass": { "en": "Last weekend was busy. On Saturday, I got up at eight. First, I went to the supermarket. Then I cleaned up my room. After that, I watched a movie. The next day, I slept in. Finally, I called my mom. It was a nice weekend.", "noteZh": "达标：每个动作都用了过去式；First、Then、After that、The next day、Finally 让顺序很清楚，逗号也用对了。" },
+      "good": { "en": "Guess what? Last weekend I went to my first concert! On Saturday morning, I cleaned up my apartment. Then my friend Ben picked me up, and we went for a drive. We had lunch at a teahouse in the mountains. After that, we went to the concert downtown. It was a lot of fun, but we got home at midnight, so I was tired. The next day, I slept in and posted my photos online. Finally, I wrote about it in my diary.", "noteZh": "优秀：用 Guess what? 开头，一下子吸引了读者；连接词丰富、不重复；过去式全部正确，还用 but、so 说明转折和结果，picked me up 的代词位置也对。" }
+    }
+  }
+}

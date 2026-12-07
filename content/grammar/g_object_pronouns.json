@@ -1,0 +1,38 @@
+{
+  "id": "g_object_pronouns",
+  "stage": 2,
+  "titleZh": "宾格代词：me / him / her / us / them",
+  "titleEn": "Object pronouns",
+  "explainZh": [
+    "S1 学过 I / you / he / she / we / they 放在动词前面做主语，也学过 his / her 表示「他的、她的」。代词放在动词或介词后面时，要换成宾格：I → me，he → him，she → her，we → us，they → them。you 和 it 不变。",
+    "动词后面用宾格：Anna likes me. I called him. She invited us. 中文「我叫他」「他叫我」里的「我、他」不变，英语要变：I called him. He called me.",
+    "介词（for、with、to、about、of）后面也用宾格：It's for her. I work with him. Tell me about them. 不说 It's for she.",
+    "give、send、bring、buy 可以先说人、再说东西：I gave her a bag. 也可以把人放到后面，这时要加介词：I gave a bag to her. I bought a bag for her. 人在东西前面，中间什么都不加。",
+    "her 有两个用法，写法和读音一样：her bag（她的包，后面跟名词）和 I called her.（给她打电话，放在动词后面）。看后面有没有名词就能分清。"
+  ],
+  "table": {
+    "head": ["主语（动词前面）", "宾格（动词、介词后面）", "例子"],
+    "rows": [
+      ["I", "me", "Can you help me?"],
+      ["you", "you", "I can call you."],
+      ["he", "him", "I work with him."],
+      ["she", "her", "I gave her a bag."],
+      ["it", "it", "I like it."],
+      ["we", "us", "Ben invited us."],
+      ["they", "them", "I sent them a photo."]
+    ]
+  },
+  "examples": [
+    { "en": "It's my mom's birthday. I sent her some tea.", "zh": "我妈妈过生日，我给她寄了些茶。" },
+    { "en": "Lee's brother lives in Beijing. Lee calls him every week.", "zh": "Lee 的哥哥住在北京。Lee 每周给他打电话。" },
+    { "en": "Anna invited us to her party.", "zh": "Anna 邀请我们去她的聚会。" },
+    { "en": "Mia and Ben are my friends. I often have lunch with them.", "zh": "Mia 和 Ben 是我的朋友，我常和他们一起吃午饭。" },
+    { "en": "I bought a camera for her. = I bought her a camera.", "zh": "我给她买了一个相机。" }
+  ],
+  "pitfallZh": "中文的「他、她、我们」放在句子哪里都一样，所以常说成 I gave she a bag. 或 Can you help I? 英语里代词放在动词或介词后面，就要换成 me / him / her / us / them。另一个常见错误是顺序：「送她一个包」不说 I gave a bag her.，人在东西前面不加 to（gave her a bag），人在东西后面要加 to（gave a bag to her）。还要注意 him 和 her 别混：中文口语里「他」「她」读音一样，说英语时先想一想这个人是男是女。",
+  "quick": [
+    { "type": "choice", "prompt": "Anna is my coworker. I have lunch with ___ every day.", "options": ["her", "she", "him"], "answer": 0, "explainZh": "with 后面用宾格；Anna 是女性，用 her。" },
+    { "type": "choice", "prompt": "Where are Lee and Ben? Can you call ___?", "options": ["them", "they", "us"], "answer": 0, "explainZh": "Lee and Ben 是「他们」，放在 call 后面用 them。" },
+    { "type": "choice", "prompt": "哪一句是对的？", "options": ["I gave him a book.", "I gave he a book.", "I gave a book him."], "answer": 0, "explainZh": "gave 后面用宾格 him，人在东西前面不加 to。第三句人放在后面，要说 gave a book to him。" }
+  ]
+}

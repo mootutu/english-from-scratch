@@ -1,0 +1,111 @@
+{
+  "id": "s2-u4-l2",
+  "stage": 2,
+  "unit": 4,
+  "order": 14,
+  "titleZh": "昨天我做了这些",
+  "titleEn": "I worked late",
+  "canDo": [
+    "我能用规则动词的过去式讲已经做完的事：I worked late. We watched a movie. She moved to Xi'an.",
+    "我能分辨 -ed 的三种读音：worked /t/、stayed /d/、visited /ɪd/。"
+  ],
+  "dialogue": {
+    "titleZh": "在地铁上碰到 Nina",
+    "lines": [
+      { "speaker": "A", "name": "Lee", "en": "Nina! Long time no see.", "zh": "Nina！好久不见。", "say": null },
+      { "speaker": "B", "name": "Nina", "en": "Hi, Lee. I was in Xi'an for two weeks. I visited my sister. She moved there in May.", "zh": "嗨，Lee。我去西安待了两个星期，去看我姐姐。她五月搬到那边了。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Welcome back. How was Xi'an?", "zh": "欢迎回来。西安怎么样？", "say": null },
+      { "speaker": "B", "name": "Nina", "en": "It was great. I stayed at her apartment, and we visited a lot of famous places. I really enjoyed the food.", "zh": "特别好。我住在她的公寓里，我们去了很多有名的地方。那边的吃的我特别喜欢。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Lucky you. I worked late every day. Yesterday I arrived home at eleven.", "zh": "真羡慕你。我天天加班，昨天十一点才到家。", "say": null },
+      { "speaker": "B", "name": "Nina", "en": "Eleven? That's late.", "zh": "十一点？太晚了。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "But on Saturday I watched a movie with Ben. He invited me, and it was really interesting.", "zh": "不过星期六我和 Ben 看了一场电影。是他请我去的，电影很有意思。", "say": null },
+      { "speaker": "B", "name": "Nina", "en": "Sounds fun. Oh, this is my stop. It was nice to see you, Lee.", "zh": "听起来不错。哦，我到站了。见到你真高兴，Lee。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_long_time_no_see", "ch_welcome_back", "ch_i_worked_late", "ch_it_was_nice_to_see_you", "lx_visit", "lx_stay", "lx_move", "lx_enjoy"],
+    "B": ["lx_watch_v", "lx_movie", "lx_arrive", "lx_invite", "lx_travel", "lx_decide", "lx_use", "lx_open_v"]
+  },
+  "grammarCardId": "g_past_regular",
+  "pron": {
+    "titleZh": "-ed 的三种读音：/t/、/d/、/ɪd/",
+    "pointsZh": [
+      "-ed 写法都一样，读音看前面的音。前面是 /p/ /k/ /s/ /ʃ/ /tʃ/ 这些声带不振动的音，-ed 读 /t/：worked /wɝːkt/、watched /wɑːtʃt/、stopped /stɑːpt/。",
+      "前面是元音，或者 /v/ /z/ /l/ /n/ /m/ 这些声带振动的音，-ed 读 /d/：played /pleɪd/、stayed /steɪd/、moved /muːvd/、traveled /ˈtrævəld/。",
+      "前面是 /t/ 或 /d/，-ed 读 /ɪd/，多出一个音节：wanted /ˈwɑːntɪd/、visited /ˈvɪzɪtɪd/、decided /dɪˈsaɪdɪd/、invited。只有这一种多一个音节。",
+      "/t/ 和 /d/ 只是轻轻一碰，不要在后面加元音：worked 只有一个音节，不读成「沃克特」。"
+    ],
+    "examples": [
+      { "en": "worked", "ipa": "/wɝːkt/" },
+      { "en": "stayed", "ipa": "/steɪd/" },
+      { "en": "visited", "ipa": "/ˈvɪzɪtɪd/" },
+      { "en": "I watched a movie.", "ipa": "/aɪ ˈwɑːtʃt ə ˈmuːvi/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s2-u4-l2-e1", "day": "A", "type": "listenPick", "itemId": "ch_long_time_no_see", "optionIds": ["ch_long_time_no_see", "ch_welcome_back", "ch_see_you_soon", "ch_nice_to_meet_you"], "tag": "listening" },
+    { "id": "s2-u4-l2-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "visit", "right": "看望；参观" },
+      { "left": "stay", "right": "待；暂住" },
+      { "left": "move", "right": "搬家" },
+      { "left": "enjoy", "right": "喜欢；享受" }
+    ], "tag": "vocab" },
+    { "id": "s2-u4-l2-e3", "day": "A", "type": "choice", "prompt": "同事出差两个星期，今天回来上班了。你对他说：", "options": ["Welcome back.", "Welcome.", "Nice to meet you."], "answer": 0, "explainZh": "Welcome back. 是对出差、旅行回来的人说的「欢迎回来」。Welcome. 是欢迎第一次来的人，Nice to meet you. 是第一次见面时说的。", "tag": "chunk" },
+    { "id": "s2-u4-l2-e4", "day": "A", "type": "choice", "prompt": "「我昨天加班到很晚。」英语怎么说？", "options": ["I worked late yesterday.", "I was worked late yesterday.", "I work late yesterday."], "answer": 0, "explainZh": "过去的事，动词加 -ed：worked。中文有「了」「过」时容易想加 was，但 was 和 -ed 动词不放在一起。", "tag": "past" },
+    { "id": "s2-u4-l2-e5", "day": "A", "type": "builder", "zh": "我们参观了很多有名的地方。", "words": ["We", "visited", "a", "lot", "of", "famous", "places."], "extra": ["visit", "were"], "explainZh": "参观已经结束，用过去式 visited。a lot of 后面接复数 places。", "tag": "past" },
+
+    { "id": "s2-u4-l2-e6", "day": "B", "type": "choice", "prompt": "Yesterday Ben ___ me to his house.", "options": ["invited", "invites", "is inviting"], "answer": 0, "explainZh": "yesterday 是过去，用 invited。invite 以不发音的 e 结尾，只加 -d。过去式不加三单 -s。", "tag": "past" },
+    { "id": "s2-u4-l2-e7", "day": "B", "type": "cloze", "sentence": "We ___ (watch) a movie at Ben's apartment yesterday.", "answers": ["watched"], "hintZh": "看句末的时间词。", "explainZh": "yesterday 说的是过去，watch 直接加 -ed：watched，读 /wɑːtʃt/，-ed 读 /t/。", "tag": "past" },
+    { "id": "s2-u4-l2-e8", "day": "B", "type": "transform", "from": "I work late every day.", "instructionZh": "改成昨天的事，把 every day 换成 yesterday：我昨天加班到很晚。", "answers": ["I worked late yesterday.", "Yesterday I worked late.", "Yesterday, I worked late."], "hintZh": "动词变成过去式", "explainZh": "work 直接加 -ed：worked。late 放在动词后面，yesterday 放句末或句首。", "tag": "past" },
+    { "id": "s2-u4-l2-e9", "day": "B", "type": "transform", "from": "Ben stays at home on Sundays.", "instructionZh": "改成昨天的事，把 on Sundays 换成 yesterday：Ben 昨天待在家里。", "answers": ["Ben stayed at home yesterday.", "Yesterday Ben stayed at home.", "Yesterday, Ben stayed at home.", "Ben stayed home yesterday.", "Yesterday Ben stayed home.", "Yesterday, Ben stayed home."], "hintZh": "过去式不分人称", "explainZh": "过去式不加三单 -s：Ben stayed。stay 是元音 + y 结尾，直接加 -ed，y 不变 i。", "tag": "past" },
+    { "id": "s2-u4-l2-e10", "day": "B", "type": "choice", "prompt": "哪个词的 -ed 读 /ɪd/，多出一个音节？", "options": ["visited", "watched", "stayed"], "answer": 0, "explainZh": "visit 以 /t/ 结尾，-ed 读 /ɪd/：VIS-i-ted。watched 的 -ed 读 /t/，stayed 的 -ed 读 /d/，都不多出音节。", "tag": "pron" },
+    { "id": "s2-u4-l2-e11", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "watch", "right": "看（电影、比赛）" },
+      { "left": "movie", "right": "电影" },
+      { "left": "arrive", "right": "到达" },
+      { "left": "invite", "right": "邀请" },
+      { "left": "decide", "right": "决定" }
+    ], "explainZh": "到家说 arrive home（不加 at），到车站说 arrive at the station。decide 后面常接 to + 动词：We decided to watch a movie.", "tag": "vocab" },
+    { "id": "s2-u4-l2-e12", "day": "B", "type": "choice", "prompt": "The new restaurant ___ yesterday. There were a lot of people.", "options": ["opened", "open", "is open"], "answer": 0, "explainZh": "「开张」是一个动作，昨天发生的，用 opened。is open 是「现在开着门」，说的是状态。", "tag": "past" },
+    { "id": "s2-u4-l2-e13", "day": "B", "type": "listenPick", "itemId": "lx_travel", "optionIds": ["lx_travel", "lx_arrive", "lx_move", "lx_visit"], "explainZh": "travel /ˈtrævəl/ 重音在前面，a 读 /æ/，后面的 el 很轻。", "tag": "listening" },
+    { "id": "s2-u4-l2-e14", "day": "B", "type": "cloze", "sentence": "Yesterday I ___ my phone for the subway ticket.", "answers": ["used"], "options": ["used", "use", "was use"], "explainZh": "use 以不发音的 e 结尾，过去式只加 -d：used /juːzd/。was use 把 be 和动词放在一起了，不对。", "tag": "past" },
+
+    { "id": "s2-u4-l2-e15", "day": "C", "type": "dictation", "text": "I worked late yesterday.", "hintZh": "四个词，说你昨天加班到很晚。", "explainZh": "worked 的 -ed 读 /t/，又轻又短，听着像 work，写的时候不能漏。", "tag": "dictation" },
+    { "id": "s2-u4-l2-e16", "day": "C", "type": "dictation", "text": "We watched a movie on Saturday.", "hintZh": "六个词，说星期六做了什么。", "explainZh": "watched a 连起来读，像 watch-ta。Saturday 首字母大写。", "tag": "dictation" },
+    { "id": "s2-u4-l2-e17", "day": "C", "type": "transform", "from": "They travel to Xi'an by train.", "instructionZh": "改成过去的事，句末加上 in May：他们五月坐火车去了西安。", "answers": ["They traveled to Xi'an by train in May.", "They travelled to Xi'an by train in May.", "In May they traveled to Xi'an by train.", "In May, they traveled to Xi'an by train.", "In May they travelled to Xi'an by train.", "In May, they travelled to Xi'an by train."], "hintZh": "travel 的过去式，美式和英式拼法不一样，两种都算对", "explainZh": "美式写 traveled（一个 l），英式写 travelled。by train 和 in May 都放在动词后面，先说方式，再说时间。", "tag": "past" },
+    { "id": "s2-u4-l2-e18", "day": "C", "type": "choice", "prompt": "读物里，大家看电影的时候 Mia 怎么了？", "options": ["她睡着了", "她先回家了", "她在做饭"], "answer": 0, "explainZh": "读物里说：The movie was very long, and Mia was asleep in ten minutes. 电影太长，她十分钟就睡着了。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "A quiet Saturday",
+    "titleZh": "安静的星期六",
+    "sentences": [
+      { "en": "On Saturday, Anna invited her friends to her apartment.", "zh": "星期六，Anna 请朋友们到她的公寓来。" },
+      { "en": "In the morning, she cleaned the kitchen and cooked some dumplings.", "zh": "上午，她打扫了厨房，煮了一些饺子。" },
+      { "en": "Mia arrived at twelve, and Ben arrived at one.", "zh": "Mia 十二点到，Ben 一点到。" },
+      { "en": "They talked and laughed for a long time.", "zh": "他们聊了很久，笑个不停。" },
+      { "en": "Ben traveled to Xi'an in April, and he showed them his photos.", "zh": "Ben 四月去了西安，他给大家看了他拍的照片。" },
+      { "en": "Then they decided to watch a movie.", "zh": "然后他们决定看一场电影。" },
+      { "en": "Anna used her laptop, and they watched the movie on the sofa.", "zh": "Anna 用她的笔记本电脑放电影，他们坐在沙发上看。" },
+      { "en": "The movie was very long, and Mia was asleep in ten minutes.", "zh": "电影很长，Mia 十分钟就睡着了。" },
+      { "en": "In the evening, they played cards and listened to music.", "zh": "晚上，他们打牌、听音乐。" },
+      { "en": "At ten, Ben and Mia walked to the subway station.", "zh": "十点，Ben 和 Mia 走去地铁站。" },
+      { "en": "It was a quiet day, but Anna really enjoyed it.", "zh": "这是安静的一天，不过 Anna 过得很开心。" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 4–5 句话：说说你昨天或者星期六做了什么。至少用四个不同的 -ed 动词（可以用 cleaned, cooked, watched, visited, stayed, played），再用 was 说一句那天怎么样。",
+    "templates": ["Yesterday I ___.", "In the morning, I ___.", "In the evening, I ___ with ___.", "Then we decided to ___.", "It was ___."],
+    "checklistZh": [
+      "过去的事，动词都用过去式：worked, watched",
+      "不发音的 e 结尾只加 -d：arrived, moved, invited",
+      "过去式不分人称，she 后面也不加 -s",
+      "was 和 -ed 动词不放在一起：不写 I was worked",
+      "decided to 后面用动词原形：decided to watch"
+    ],
+    "anchors": {
+      "fail": { "en": "Yesterday I was clean my room. Then I watch a movie. My sister arriveed at six. We decided to cooked dinner.", "noteZh": "I was clean 要改成 I cleaned；watch 要用过去式 watched；arrive 已经有 e，只加 -d：arrived；decided to 后面用原形 cook。" },
+      "pass": { "en": "Yesterday I cleaned my room. In the evening, I watched a movie with my sister. She arrived at six. It was interesting.", "noteZh": "达标：三个 -ed 动词都写对了，arrived 只加了 -d，最后用 was 说电影怎么样。" },
+      "good": { "en": "Yesterday I stayed home all day. In the morning, I cleaned the kitchen and cooked some noodles. My friend Ben arrived at two, and we played video games. In the evening, we decided to watch a movie. It was terrible, but we really enjoyed it.", "noteZh": "优秀：七个不同的 -ed 动词，三种读音都有（stayed /d/、cooked /t/、decided /ɪd/）；decided to watch 用了原形；最后一句用 but 写出好玩的反差。" }
+    }
+  }
+}

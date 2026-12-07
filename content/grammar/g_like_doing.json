@@ -1,0 +1,37 @@
+{
+  "id": "g_like_doing",
+  "stage": 2,
+  "titleZh": "like / love / hate / enjoy + 动词-ing：说爱好",
+  "titleEn": "like, love, hate, enjoy + -ing",
+  "explainZh": [
+    "S1 学过 like 后面接东西：I like coffee. 说「喜欢做某事」时，like 后面接动词的 -ing 形式：I like swimming. -ing 的拼写和现在进行时一样：swim → swimming，dance → dancing，play → playing。",
+    "喜欢的程度从高到低：love（非常喜欢）> like（喜欢）> don't like（不喜欢）> hate（讨厌）。后面都可以接 -ing：I love cooking. I hate running. enjoy（喜欢；享受）后面也接 -ing：I enjoy reading.",
+    "like、love、hate 后面也可以接 to + 动词原形，意思差不多：I like to swim. 但 enjoy 只能接 -ing，不说 I enjoy to swim。U3 学过的 want 正好相反，只能接 to + 原形：I want to swim.，不说 I want swimming。",
+    "爱好是平时的习惯，用一般现在时。问：What do you like doing? Do you like swimming? 回答：Yes, I do. / No, I don't. 主语是 he / she 时，加 -s 的是前面的 like：She loves dancing.，dancing 不变。",
+    "很多活动用 go + -ing 表示「去做」：go swimming, go fishing, go hiking, go shopping。球类用 play：play tennis, play basketball。瑜伽用 do：do yoga。"
+  ],
+  "table": {
+    "head": ["说法", "意思", "例子"],
+    "rows": [
+      ["love + -ing", "非常喜欢", "I love swimming."],
+      ["like + -ing", "喜欢", "She likes dancing."],
+      ["enjoy + -ing", "喜欢；享受（不接 to）", "We enjoy climbing."],
+      ["don't like + -ing", "不喜欢", "I don't like running."],
+      ["hate + -ing", "讨厌", "He hates getting up early."],
+      ["want to + 原形", "想（做）", "I want to try yoga."]
+    ]
+  },
+  "examples": [
+    { "en": "I love swimming, but I hate running.", "zh": "我特别喜欢游泳，但讨厌跑步。" },
+    { "en": "Ben enjoys climbing mountains.", "zh": "Ben 喜欢爬山。" },
+    { "en": "What do you like doing on the weekend? — I like going fishing with my father.", "zh": "你周末喜欢做什么？——我喜欢和爸爸去钓鱼。" },
+    { "en": "Does Mia like yoga? — Yes, she does. She does yoga every morning.", "zh": "Mia 喜欢瑜伽吗？——喜欢，她每天早上都做。" },
+    { "en": "I don't like singing. — Me neither.", "zh": "我不喜欢唱歌。——我也不喜欢。" }
+  ],
+  "pitfallZh": "中文「我喜欢游泳」里的「游泳」不变形，所以常写成 I like swim. 或 I like to swimming.。like / love / hate / enjoy 后面用 -ing，或者（enjoy 除外）用 to + 原形，不能直接接原形。还有，中文「很喜欢」不能直接翻成 I very like swimming.，要说 I really like swimming. 或 I like swimming very much.，更喜欢就用 love。另外别把爱好说成进行时：I'm swimming. 是「我正在游泳」，说爱好用 I like swimming.",
+  "quick": [
+    { "type": "choice", "prompt": "I love ___ in the lake.", "options": ["swimming", "swim", "swims"], "answer": 0, "explainZh": "love 后面接 -ing：love swimming，swim 双写 m。" },
+    { "type": "choice", "prompt": "Ben enjoys ___.", "options": ["running", "to run", "run"], "answer": 0, "explainZh": "enjoy 后面只能接 -ing，不能接 to。" },
+    { "type": "choice", "prompt": "哪一句是对的？", "options": ["I really like dancing.", "I very like dancing.", "I like dance very much."], "answer": 0, "explainZh": "「很喜欢」说 really like，不说 very like；like 后面用 dancing。" }
+  ]
+}

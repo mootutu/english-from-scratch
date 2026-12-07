@@ -1,0 +1,21 @@
+[
+  { "id": "ch_are_you_ready_to_order", "en": "Are you ready to order?", "zh": "可以点菜了吗？", "say": null, "noteZh": "服务员常这样问。还没想好，可以说 Not yet. 或 Just a minute, please.", "audio": "chunks/are_you_ready_to_order.mp3", "lessonId": "s2-u2-l1" },
+  { "id": "ch_id_like_this_one", "en": "I'd like this one, please.", "zh": "我要这个，谢谢。", "say": null, "noteZh": "看不懂菜名时，指着菜单说这句就行。I'd like 是 I would like，比 I want 和 Give me 客气，点餐时最常用。", "audio": "chunks/id_like_this_one.mp3", "lessonId": "s2-u2-l1" },
+  { "id": "ch_would_you_like_a_drink", "en": "Would you like a drink?", "zh": "您想喝点什么吗？", "say": null, "noteZh": "Would you like …? 客气地问对方要不要某样东西。回答 Yes, please. 或 No, thanks.", "audio": "chunks/would_you_like_a_drink.mp3", "lessonId": "s2-u2-l1" },
+  { "id": "ch_can_i_have_the_check", "en": "Can I have the check, please?", "zh": "请帮我结账。", "say": null, "noteZh": "中文说「买单」的时候，英语说这句。美式说 check，英式说 bill。", "audio": "chunks/can_i_have_the_check.mp3", "lessonId": "s2-u2-l1" },
+
+  { "id": "ch_whats_in_the_fridge", "en": "What's in the fridge?", "zh": "冰箱里有什么？", "say": null, "noteZh": "What's in …? 问里面有什么，回答用 There is … 或 There are …", "audio": "chunks/whats_in_the_fridge.mp3", "lessonId": "s2-u2-l2" },
+  { "id": "ch_a_cup_of_tea", "en": "a cup of tea", "zh": "一杯茶", "say": null, "noteZh": "a … of 就像中文的量词：a cup of tea、a glass of water、a bowl of rice。a 和 of 都读得很轻：/ə ˈkʌp əv/。", "audio": "chunks/a_cup_of_tea.mp3", "lessonId": "s2-u2-l2" },
+  { "id": "ch_were_out_of_milk", "en": "We're out of milk.", "zh": "我们的牛奶没了。", "say": null, "noteZh": "be out of + 东西：某样东西用完了。也可以说 We have no milk.", "audio": "chunks/were_out_of_milk.mp3", "lessonId": "s2-u2-l2" },
+  { "id": "ch_how_many_do_we_need", "en": "How many do we need?", "zh": "我们要几个？", "say": null, "noteZh": "问能数的东西用 How many，不能数的用 How much：How much rice do we need?", "audio": "chunks/how_many_do_we_need.mp3", "lessonId": "s2-u2-l2" },
+
+  { "id": "ch_lets_make_a_list", "en": "Let's make a list.", "zh": "我们列个清单吧。", "say": null, "noteZh": "买菜、买东西前常说。list 是清单，购物清单是 shopping list。", "audio": "chunks/lets_make_a_list.mp3", "lessonId": "s2-u2-l3" },
+  { "id": "ch_how_much_is_a_kilo", "en": "How much is a kilo?", "zh": "一公斤多少钱？", "say": null, "noteZh": "在国外按公斤（kilo）或磅（pound）卖菜。中国的一斤是半公斤，英语说 half a kilo。", "audio": "chunks/how_much_is_a_kilo.mp3", "lessonId": "s2-u2-l3" },
+  { "id": "ch_thats_enough", "en": "That's enough.", "zh": "够了。", "say": null, "noteZh": "别人给你盛饭、倒水，想说「够了，谢谢」，就说 That's enough, thanks.", "audio": "chunks/thats_enough.mp3", "lessonId": "s2-u2-l3" },
+  { "id": "ch_we_need_some_more", "en": "We need some more.", "zh": "我们还要再买一些。", "say": null, "noteZh": "some more 是「再多一些」，能数和不能数的东西都能用：some more eggs、some more rice。", "audio": "chunks/we_need_some_more.mp3", "lessonId": "s2-u2-l3" },
+
+  { "id": "ch_how_do_you_make_it", "en": "How do you make it?", "zh": "这个怎么做？", "say": null, "noteZh": "吃到好吃的菜时问做法。回答常用一句一句的祈使句：Fry the eggs. Add some salt.", "audio": "chunks/how_do_you_make_it.mp3", "lessonId": "s2-u2-l4" },
+  { "id": "ch_it_smells_good", "en": "It smells good.", "zh": "闻起来真香。", "say": null, "noteZh": "smell 是「闻起来」，taste 是「尝起来」，后面直接接形容词：It tastes great. 不说 It smells well.", "audio": "chunks/it_smells_good.mp3", "lessonId": "s2-u2-l4" },
+  { "id": "ch_can_i_try_some", "en": "Can I try some?", "zh": "我能尝一点吗？", "say": null, "noteZh": "try 在这里是「尝尝」。别人请你吃的时候说 Help yourself.（S1 学过），意思是「随便吃」。", "audio": "chunks/can_i_try_some.mp3", "lessonId": "s2-u2-l4" },
+  { "id": "ch_enjoy_your_meal", "en": "Enjoy your meal.", "zh": "请慢用。", "say": null, "noteZh": "服务员上菜或主人请客时常说。回答 Thank you. 或 Thanks, you too.（对方也在吃的时候）", "audio": "chunks/enjoy_your_meal.mp3", "lessonId": "s2-u2-l4" }
+]

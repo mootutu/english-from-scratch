@@ -1,0 +1,67 @@
+{
+  "id": "s2-st17",
+  "stage": 2,
+  "unit": 7,
+  "order": 17,
+  "afterLessonId": "s2-u7-l1",
+  "titleEn": "The rainy season",
+  "titleZh": "雨季",
+  "episode": 17,
+  "sentences": [
+    { "en": "It's July in Chengdu, and it's the rainy season.", "zh": "成都的七月，正是雨季。", "say": null },
+    { "en": "It rained all day yesterday, and it's raining again today.", "zh": "昨天下了一整天雨，今天又在下。", "say": null },
+    { "en": "Tofu hates the rain, so this week he is hiding under the bed.", "zh": "Tofu 讨厌下雨，所以这个星期它一直躲在床底下。", "say": null },
+    { "en": "On Monday, Mei forgot her umbrella, and she got very wet.", "zh": "星期一，陈美忘了带伞，淋得浑身湿透。", "say": null },
+    { "en": "\"It hardly ever rains in my hometown in summer,\" Sam said, and he made her some hot tea.", "zh": "「我老家夏天几乎不下雨。」Sam 说着，给她泡了一杯热茶。", "say": null },
+    { "en": "That night, Tao sent her a message.", "zh": "那天夜里，Tao 给她发来一条消息。", "say": null },
+    { "en": "\"It often rains in Seattle, too, but summer here is usually sunny. Lily asks about you every day.\"", "zh": "「西雅图也常常下雨，不过这里的夏天一般都是晴天。Lily 每天都问起你。」", "say": null },
+    { "en": "On Tuesday, Mei asked her boss for ten days off in August.", "zh": "星期二，陈美向老板请了八月的十天假。", "say": null },
+    { "en": "Her boss smiled. \"Sure. The clients loved your presentation.\"", "zh": "老板笑了：「没问题。上次那几位客户很喜欢你的汇报。」", "say": null },
+    { "en": "That evening, Mei bought a ticket to Seattle online.", "zh": "当天晚上，陈美在网上买了一张去西雅图的票。", "say": null },
+    { "en": "It wasn't cheap, but she felt very excited.", "zh": "票不便宜，可她心里特别激动。", "say": null },
+    { "en": "She sent Tao a message: \"See you in August! And I can swim now!\"", "zh": "她给 Tao 发消息：「八月见！还有，我现在会游泳了！」", "say": null },
+    { "en": "It rained all night, and Tofu stayed under the bed.", "zh": "雨下了一整夜，Tofu 一直躲在床底下没出来。", "say": null }
+  ],
+  "glossary": [
+    { "en": "rainy season", "zh": "雨季", "ipa": "/ˈreɪni ˌsiːzən/", "noteZh": "rain（雨）加 -y 变成形容词 rainy（下雨的；多雨的）。season 是「季节」。" },
+    { "en": "hide", "zh": "躲；藏", "ipa": "/haɪd/", "noteZh": "文中是 hiding（正在躲着）：去掉 e 再加 -ing。" },
+    { "en": "days off", "zh": "休假的日子；不上班的日子", "ipa": "/ˌdeɪz ˈɑːf/", "noteZh": "a day off 是「休息一天」。ask for ten days off 就是「请十天假」。" }
+  ],
+  "questions": [
+    {
+      "id": "s2-st17-q1",
+      "prompt": "What's the weather like in Chengdu this week?",
+      "options": ["It's sunny and hot.", "It's raining a lot.", "It's snowing."],
+      "answer": 1,
+      "explainZh": "看这一句：\"It rained all day yesterday, and it's raining again today.\"。现在是成都的雨季，一直在下雨。"
+    },
+    {
+      "id": "s2-st17-q2",
+      "prompt": "Why did Mei get wet on Monday?",
+      "options": ["She forgot her umbrella.", "She walked Tofu in the rain.", "She lost her umbrella at work."],
+      "answer": 0,
+      "explainZh": "看这一句：\"On Monday, Mei forgot her umbrella, and she got very wet.\"。forgot 是 forget 的过去式，她忘了带伞。"
+    },
+    {
+      "id": "s2-st17-q3",
+      "prompt": "What did Tao say about summer in Seattle?",
+      "options": ["It hardly ever rains.", "It's usually sunny.", "It's always cold."],
+      "answer": 1,
+      "explainZh": "看这一句：\"It often rains in Seattle, too, but summer here is usually sunny.\"。西雅图常下雨，但夏天一般是晴天。「几乎不下雨」是 Sam 说他老家的话。"
+    },
+    {
+      "id": "s2-st17-q4",
+      "prompt": "Why did Mei's boss say yes?",
+      "options": ["Mei worked late every day.", "Tao called him.", "The clients loved Mei's presentation."],
+      "answer": 2,
+      "explainZh": "看这一句：\"Sure. The clients loved your presentation.\"。老板记得上次那几位美国客户很喜欢她用英语做的汇报，所以同意了。"
+    },
+    {
+      "id": "s2-st17-q5",
+      "prompt": "What did Mei buy online?",
+      "options": ["a new umbrella", "a ticket to Seattle", "a swimsuit"],
+      "answer": 1,
+      "explainZh": "看这一句：\"That evening, Mei bought a ticket to Seattle online.\"。她订好了八月去西雅图的票。"
+    }
+  ]
+}

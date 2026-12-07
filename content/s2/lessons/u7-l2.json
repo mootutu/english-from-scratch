@@ -1,0 +1,115 @@
+{
+  "id": "s2-u7-l2",
+  "stage": 2,
+  "unit": 7,
+  "order": 26,
+  "titleZh": "假期去了哪儿",
+  "titleEn": "Where did you go on vacation?",
+  "canDo": [
+    "我能把三种时态放在一起说：I usually stay home on vacation, but this year I went to Sanya. I'm booking a flight now.",
+    "我能问别人的旅行（How was your trip? Where did you stay?），也能讲自己的一次出行：怎么去的、住在哪儿、是不是第一次。"
+  ],
+  "dialogue": {
+    "titleZh": "在咖啡店碰到刚度假回来的 Mia",
+    "lines": [
+      { "speaker": "A", "name": "Lee", "en": "Hi, Mia. Long time no see! How was your trip?", "zh": "嗨，Mia。好久不见！这次出去玩得怎么样？", "say": null },
+      { "speaker": "B", "name": "Mia", "en": "It was great, thanks. I usually stay home on vacation, but this year I went to Sanya.", "zh": "挺好的，谢谢。我放假一般都待在家里，不过今年去了三亚。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Sanya! Did you take the train?", "zh": "三亚！你是坐火车去的吗？", "say": null },
+      { "speaker": "B", "name": "Mia", "en": "No, I flew. It was my first time on a plane, so I was nervous at the airport.", "zh": "不是，我坐飞机去的。那是我第一次坐飞机，所以在机场有点紧张。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Where did you stay?", "zh": "你住在哪儿？", "say": null },
+      { "speaker": "B", "name": "Mia", "en": "At a hotel near the beach. The beach was beautiful, but there were a lot of tourists.", "zh": "住在海边的一家酒店。海滩很美，就是游客太多了。", "say": null },
+      { "speaker": "A", "name": "Lee", "en": "Sounds great. Look, I'm booking a flight at the moment. I want to visit my relatives in Xi'an next month.", "zh": "听起来真不错。你看，我正在订机票呢。下个月我想去西安看亲戚。", "say": null },
+      { "speaker": "B", "name": "Mia", "en": "Lucky you! Book a hotel early, and have a good trip!", "zh": "真好！酒店早点订，祝你旅途愉快！", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_how_was_your_trip", "ch_it_was_my_first_time", "ch_where_did_you_stay", "lx_vacation", "lx_hotel", "lx_beautiful", "lx_tourist", "iv_fly"],
+    "B": ["ch_have_a_good_trip", "lx_book_v", "lx_airport", "lx_plane", "lx_flight", "lx_beach", "lx_relative", "iv_write"]
+  },
+  "grammarCardId": "g_three_tenses",
+  "pron": {
+    "titleZh": "句子节奏：实词重读、虚词弱读",
+    "pointsZh": [
+      "英语句子里，名词、动词、形容词和疑问词这些实词要重读；a、the、to、at、and、was、your 这些虚词读得又轻又快，元音常常变成 /ə/。",
+      "中文每个字都差不多一样重，所以很多人把 to、at、was 也读得很重，听起来一个词一个词地往外蹦。试着只把重读的词读响，其他的词「挤」在它们中间。",
+      "例：I WENT to the BEACH. 里 to the 读成 /tə ðə/；We STAYED at a hoTEL. 里 at a 连起来读 /ət ə/，几乎听不见。",
+      "问句 HOW was your TRIP? 里 was your 也是弱读 /wəz jər/。听不清的时候，先抓住重读的 how 和 trip，意思就有了。"
+    ],
+    "examples": [
+      { "en": "I went to the beach.", "ipa": "/aɪ ˈwent tə ðə ˈbiːtʃ/" },
+      { "en": "We stayed at a hotel near the beach.", "ipa": "/wi ˈsteɪd ət ə hoʊˈtel nɪr ðə ˈbiːtʃ/" },
+      { "en": "How was your trip?", "ipa": "/ˈhaʊ wəz jər ˈtrɪp/" },
+      { "en": "It was my first time on a plane.", "ipa": "/ɪt wəz maɪ ˈfɝːst ˈtaɪm ɑːn ə ˈpleɪn/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s2-u7-l2-e1", "day": "A", "type": "listenPick", "itemId": "ch_how_was_your_trip", "optionIds": ["ch_how_was_your_trip", "ch_how_was_your_weekend", "ch_where_did_you_go", "ch_it_was_a_long_day"], "explainZh": "How was your trip? 问别人旅行回来玩得怎么样。和 How was your weekend? 只差最后一个词：trip /trɪp/ 是「旅行」。", "tag": "listening" },
+    { "id": "s2-u7-l2-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "vacation", "right": "假期；度假" },
+      { "left": "hotel", "right": "酒店" },
+      { "left": "beautiful", "right": "美丽的" },
+      { "left": "tourist", "right": "游客" }
+    ], "tag": "vocab" },
+    { "id": "s2-u7-l2-e3", "day": "A", "type": "choice", "prompt": "Mia 刚从三亚度假回来。你想问她玩得怎么样，你说：", "options": ["How was your trip?", "How is your trip?", "Where do you stay?"], "answer": 0, "explainZh": "旅行已经结束了，用 was：How was your trip? Where do you stay? 是一般现在时，问的不是那次旅行。", "tag": "chunk" },
+    { "id": "s2-u7-l2-e4", "day": "A", "type": "choice", "prompt": "Last month Mia ___ to Sanya.", "options": ["flew", "flied", "flies"], "answer": 0, "explainZh": "last month 说的是过去。fly 的过去式不规则：flew，和 grow → grew、know → knew 一样变成 -ew，读 /fluː/。", "tag": "past" },
+    { "id": "s2-u7-l2-e5", "day": "A", "type": "builder", "zh": "那是我第一次来三亚。", "words": ["It", "was", "my", "first", "time", "in", "Sanya."], "extra": ["is", "to"], "explainZh": "「第一次来某地」说 my first time in + 地方，用 in，不用 to；那次已经过去了，用 was。", "tag": "chunk" },
+    { "id": "s2-u7-l2-e6", "day": "A", "type": "choice", "prompt": "Where did you stay? — ___", "options": ["At a small hotel.", "I usually stay home.", "Yes, I did."], "answer": 0, "explainZh": "Where did you stay? 问那次旅行住在哪儿，用地点回答。Yes, I did. 回答的是 Did you …? 开头的问句。", "tag": "chunk" },
+
+    { "id": "s2-u7-l2-e7", "day": "B", "type": "choice", "prompt": "I usually ___ home on vacation.", "options": ["stay", "am staying", "stayed"], "answer": 0, "explainZh": "usually 说的是平时的习惯，用一般现在时：I usually stay home.", "tag": "tense" },
+    { "id": "s2-u7-l2-e8", "day": "B", "type": "choice", "prompt": "Last year we ___ at a hotel near the beach.", "options": ["stayed", "stay", "are staying"], "answer": 0, "explainZh": "last year 说的是已经结束的事，用过去时：stay 加 -ed，stayed。", "tag": "tense" },
+    { "id": "s2-u7-l2-e9", "day": "B", "type": "cloze", "sentence": "Lee ___ (write) an email to his relatives last night.", "answers": ["wrote"], "hintZh": "last night 是过去的时间；write 是不规则动词。", "explainZh": "write 的过去式是 wrote：i 变成 o，和 drive → drove 一样。开头的 w 不发音，读 /roʊt/。", "tag": "past" },
+    { "id": "s2-u7-l2-e10", "day": "B", "type": "transform", "from": "We stay at a hotel.", "instructionZh": "改成过去时，加上 last year：我们去年住在一家酒店。", "answers": ["We stayed at a hotel last year.", "Last year we stayed at a hotel.", "Last year, we stayed at a hotel."], "hintZh": "stay 是规则动词；last year 前面不加介词。", "explainZh": "last year 是过去的时间，stay 加 -ed：stayed。last year 放句末或句首都可以，前面不加 in。", "tag": "tense" },
+    { "id": "s2-u7-l2-e11", "day": "B", "type": "transform", "from": "Mia flew to Sanya.", "instructionZh": "改成一般疑问句：Mia 是坐飞机去三亚的吗？", "answers": ["Did Mia fly to Sanya?"], "hintZh": "过去时的问句，助动词放句首，后面的动词用原形。", "explainZh": "过去时的问句用 Did 开头，flew 变回原形 fly。不说 Did Mia flew to Sanya?", "tag": "did" },
+    { "id": "s2-u7-l2-e12", "day": "B", "type": "matching", "promptZh": "出门旅行，把英文和中文配成对。", "pairs": [
+      { "left": "airport", "right": "机场" },
+      { "left": "plane", "right": "飞机" },
+      { "left": "flight", "right": "航班" },
+      { "left": "beach", "right": "海滩" },
+      { "left": "relative", "right": "亲戚" }
+    ], "explainZh": "flight 是「航班」（一趟飞行），plane 是「飞机」本身：book a flight 订机票，on a plane 在飞机上。", "tag": "vocab" },
+    { "id": "s2-u7-l2-e13", "day": "B", "type": "choice", "prompt": "朋友明天坐飞机出去旅行，今天来和你道别。你说：", "options": ["Have a good trip.", "How was your trip?", "It was my first time."], "answer": 0, "explainZh": "Have a good trip. 是出发前说的「旅途愉快」。How was your trip? 要等对方回来以后再问。", "tag": "chunk" },
+    { "id": "s2-u7-l2-e14", "day": "B", "type": "choice", "prompt": "「我上周订了酒店。」哪一句是对的？", "options": ["I booked a hotel last week.", "I book a hotel last week.", "I was book a hotel last week."], "answer": 0, "explainZh": "last week 是过去，book（预订）是规则动词，加 -ed：booked，结尾读 /t/。过去式前面不加 was。", "tag": "past" },
+    { "id": "s2-u7-l2-e15", "day": "B", "type": "listenPick", "itemId": "lx_flight", "optionIds": ["lx_flight", "lx_plane", "lx_airport", "lx_hotel"], "explainZh": "flight /flaɪt/ 的 gh 不发音，igh 读 /aɪ/，和 S1 学过的 night、right 一样。", "tag": "listening" },
+
+    { "id": "s2-u7-l2-e16", "day": "C", "type": "dictation", "text": "We stayed at a hotel near the beach.", "hintZh": "八个词，说住在哪儿。", "explainZh": "stayed 结尾的 -ed 读 /d/，很轻，但要写出来；at a 连读，很快，两个词都别漏。", "tag": "dictation" },
+    { "id": "s2-u7-l2-e17", "day": "C", "type": "dictation", "text": "It was my first time on a plane.", "hintZh": "八个词，说那是第一次。", "explainZh": "坐飞机说 on a plane，用 on。first 的 ir 读 /ɝː/，结尾的 st 要读清楚。", "tag": "dictation" },
+    { "id": "s2-u7-l2-e18", "day": "C", "type": "transform", "from": "Anna books a hotel every year.", "instructionZh": "改成现在进行时，把 every year 换成 at the moment：Anna 这会儿正在订酒店。", "answers": ["Anna is booking a hotel at the moment.", "Anna's booking a hotel at the moment.", "At the moment, Anna is booking a hotel.", "At the moment Anna is booking a hotel.", "At the moment, Anna's booking a hotel.", "At the moment Anna's booking a hotel."], "hintZh": "is + 动词-ing", "explainZh": "every year 是习惯，用一般现在时；at the moment 是此刻，用 is booking。books 去掉 -s，换成 is + booking。", "tag": "tense" },
+    { "id": "s2-u7-l2-e19", "day": "C", "type": "choice", "prompt": "读物里，Mia 平时放假为什么待在家里？", "options": ["因为她上班很累", "因为她不喜欢旅行", "因为酒店太贵"], "answer": 0, "explainZh": "读物开头说：She usually stays home on vacation, because she is tired. 她是护士，常上夜班。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Mia's first flight",
+    "titleZh": "Mia 的第一次飞行",
+    "sentences": [
+      { "en": "Mia is a nurse, and she often works at night.", "zh": "Mia 是护士，经常上夜班。" },
+      { "en": "She usually stays home on vacation, because she is tired.", "zh": "她放假一般待在家里，因为太累了。" },
+      { "en": "But this year was different.", "zh": "可是今年不一样。" },
+      { "en": "Last month, she booked a flight to Sanya and a hotel near the beach.", "zh": "上个月，她订了去三亚的机票和海边的一家酒店。" },
+      { "en": "It was her first time on a plane.", "zh": "那是她第一次坐飞机。" },
+      { "en": "At the airport, she was nervous, but the flight was only three hours.", "zh": "在机场她很紧张，不过航班只飞了三个小时。" },
+      { "en": "Every morning, she went for a walk on the beach.", "zh": "每天早上，她都去海滩上散步。" },
+      { "en": "The beach was beautiful, and the weather was warm and sunny.", "zh": "海滩很美，天气又暖和又晴朗。" },
+      { "en": "There were a lot of tourists, but Mia had a great time.", "zh": "游客很多，不过 Mia 玩得很开心。" },
+      { "en": "She ate a lot of fish and slept a lot.", "zh": "她吃了很多鱼，也睡了很多觉。" },
+      { "en": "Now Mia is back at work.", "zh": "现在 Mia 回来上班了。" },
+      { "en": "This week it's raining in Chengdu, and she is working at night.", "zh": "这周成都在下雨，她又在上夜班。" },
+      { "en": "But she has a photo of the beach on her phone.", "zh": "不过她手机里有一张海滩的照片。" },
+      { "en": "This morning, she wrote to her sister: \"Next year, let's go together!\"", "zh": "今天早上，她给妹妹发了一条消息：「明年我们一起去吧！」" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 5–6 句话，说说一次难忘的出行：你平时放假一般做什么；这次去了哪里、怎么去的、住在哪儿、是不是第一次；最后说说你现在或这周在做什么。三种时态都要用到。",
+    "templates": ["I usually ___ on vacation.", "But last ___, I went to ___.", "We ___ there.", "We stayed at ___.", "It was my first time ___.", "Now I'm ___."],
+    "checklistZh": [
+      "平时的习惯用一般现在时：I usually stay home.",
+      "已经结束的旅行用过去时：went, flew, stayed, ate",
+      "此刻或这周的事用 am / is / are + -ing",
+      "不规则过去式写对：fly → flew, take → took, eat → ate",
+      "last year、last month 前面不加 in"
+    ],
+    "anchors": {
+      "fail": { "en": "I usually stayed home on vacation. But in last year I go to Sanya. I flied there. Now I write this at home.", "noteZh": "平时的习惯用 stay，不用 stayed；in last year 去掉 in；去年的事用 went；fly 的过去式是 flew；「现在正在写」用 I'm writing。" },
+      "pass": { "en": "I usually stay home on vacation. But last year I went to Sanya. I flew there with my sister. We stayed at a hotel near the beach. Now I'm writing about the trip.", "noteZh": "达标：习惯、旅行、现在分别用了 stay、went / flew / stayed、I'm writing，三种时态清楚。" },
+      "good": { "en": "I usually stay home on vacation, because I'm tired after work. But last fall, I booked a flight to Xi'an. It was my first time on a plane, so I was nervous. We stayed with my relatives, and they showed us a lot of famous places. Now I'm looking at my photos, and I want to go back next year.", "noteZh": "优秀：三种时态自然地放在一起；because、so 说清了原因和结果；stayed with my relatives、showed us 这些细节让故事更具体。" }
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "id": "s2-u6-l2",
+  "stage": 2,
+  "unit": 6,
+  "order": 22,
+  "titleZh": "这是谁的",
+  "titleEn": "Whose coat is this?",
+  "canDo": [
+    "我能问东西是谁的，并用 's 回答：Whose bag is this? — It's Mia's.",
+    "我能说衣服和价格：This sweater cost forty dollars. It was on sale."
+  ],
+  "dialogue": {
+    "titleZh": "星期一早上，会议室里落下的东西",
+    "lines": [
+      { "speaker": "A", "name": "Anna", "en": "Lee, look. Everyone left things in the meeting room after Friday's party.", "zh": "Lee，你看。星期五聚会以后，大家把东西都落在会议室了。", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Whose coat is this? Is it Ben's?", "zh": "这是谁的外套？是 Ben 的吗？", "say": null },
+      { "speaker": "A", "name": "Anna", "en": "No, Ben's coat is black. This is Mia's coat, and that's her scarf.", "zh": "不是，Ben 的外套是黑色的。这是 Mia 的外套，那是她的围巾。", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "And whose sweater is this? It's very big.", "zh": "那这件毛衣是谁的？好大啊。", "say": null },
+      { "speaker": "A", "name": "Anna", "en": "I think it's the boss's. He always wears it on Fridays.", "zh": "我觉得是老板的。他每个星期五都穿。", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "OK. And this bag? Is this yours?", "zh": "好。那这个包呢？是你的吗？", "say": null },
+      { "speaker": "A", "name": "Anna", "en": "Yes, it is. Thanks! I bought it last week. It was on sale, so it only cost twenty dollars.", "zh": "是我的，谢谢！我上周买的。当时在打折，所以只花了二十美元。", "say": null },
+      { "speaker": "B", "name": "Lee", "en": "Twenty dollars? That's a good price. I need a new bag, too.", "zh": "二十美元？价格真不错。我也需要一个新包。", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_whose_bag_is_this", "ch_is_this_yours", "lx_whose", "lx_coat", "lx_sweater", "lx_scarf", "lx_pants", "lx_jeans"],
+    "B": ["ch_how_much_does_it_cost", "ch_its_on_sale", "lx_skirt", "lx_price", "lx_pair", "iv_cost", "iv_cut", "iv_draw"]
+  },
+  "grammarCardId": "g_possessive_s",
+  "pron": {
+    "titleZh": "'s 的三种读音：/s/、/z/、/ɪz/",
+    "pointsZh": [
+      "'s 的读音规则和复数 -s、三单 -s 一样（S1 学过），看前面那个词的最后一个音。",
+      "前面是清辅音 /p/ /t/ /k/ /f/ 时读 /s/：Kate's /keɪts/、the cat's /ðə ˈkæts/。",
+      "前面是元音或浊辅音时读 /z/：Lee's /liːz/、Mia's /ˈmiːəz/、Ben's /benz/。注意别读成 /s/，声带要振动。",
+      "前面是 /s/ /z/ /ʃ/ /tʃ/ /dʒ/ 时，多出一个音节 /ɪz/：the boss's /ˈbɑːsɪz/、the nurse's /ˈnɝːsɪz/。写的时候还是只加 's。"
+    ],
+    "examples": [
+      { "en": "Kate's bag", "ipa": "/ˈkeɪts ˈbæɡ/" },
+      { "en": "Ben's coat", "ipa": "/ˈbenz ˈkoʊt/" },
+      { "en": "Mia's scarf", "ipa": "/ˈmiːəz ˈskɑːrf/" },
+      { "en": "the boss's sweater", "ipa": "/ðə ˈbɑːsɪz ˈswetər/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s2-u6-l2-e1", "day": "A", "type": "listenPick", "itemId": "ch_whose_bag_is_this", "optionIds": ["ch_whose_bag_is_this", "ch_whos_this", "ch_whats_this", "ch_is_that_your_phone"], "explainZh": "whose /huːz/ 是「谁的」，后面紧跟东西：Whose bag…? Who's this? 问的是「这是谁」，问人。两个词读音一样，要靠后面有没有名词来分。", "tag": "listening" },
+    { "id": "s2-u6-l2-e2", "day": "A", "type": "matching", "promptZh": "把衣服的英文和中文配成对。", "pairs": [
+      { "left": "coat", "right": "外套；大衣" },
+      { "left": "sweater", "right": "毛衣" },
+      { "left": "scarf", "right": "围巾" },
+      { "left": "jeans", "right": "牛仔裤" },
+      { "left": "pants", "right": "裤子" }
+    ], "tag": "vocab" },
+    { "id": "s2-u6-l2-e3", "day": "A", "type": "choice", "prompt": "你在会议室捡到一部手机，想问 Anna 是不是她的。你说：", "options": ["Is this yours?", "Is this you?", "Are you this?"], "answer": 0, "explainZh": "yours 是「你的（东西）」，后面不用再加名词。Is this you? 是指着照片问「这是你吗」。", "tag": "chunk" },
+    { "id": "s2-u6-l2-e4", "day": "A", "type": "choice", "prompt": "Whose coat is this? — ___", "options": ["It's Mia's.", "It's Mia.", "It's Mia coat."], "answer": 0, "explainZh": "回答「谁的」用 's：It's Mia's.（是 Mia 的）。It's Mia. 的意思是「这是 Mia 本人」。", "tag": "possessive" },
+    { "id": "s2-u6-l2-e5", "day": "A", "type": "builder", "zh": "这是 Ben 的毛衣。", "words": ["This", "is", "Ben's", "sweater."], "extra": ["Ben", "of"], "alternatives": ["This sweater is Ben's."], "explainZh": "「Ben 的」用 Ben's，后面直接放东西：Ben's sweater。不说 the sweater of Ben。", "tag": "possessive" },
+    { "id": "s2-u6-l2-e6", "day": "A", "type": "choice", "prompt": "店员指着一件毛衣说：It's on sale. 意思是：", "options": ["这件在打折。", "这件卖完了。", "这件是新到的。"], "answer": 0, "explainZh": "on sale 是「打折；减价」：东西照样在卖，只是比平时便宜。", "tag": "chunk" },
+
+    { "id": "s2-u6-l2-e7", "day": "B", "type": "choice", "prompt": "___ jeans are these? — They're my brother's.", "options": ["Whose", "Who's", "Who"], "answer": 0, "explainZh": "问「谁的牛仔裤」用 Whose + 东西。Who's 是 Who is 的缩写，读音一样，写法不同。", "tag": "possessive" },
+    { "id": "s2-u6-l2-e8", "day": "B", "type": "cloze", "sentence": "That's ___ coat. It's black. (Anna 的)", "answers": ["Anna's"], "hintZh": "说「Anna 的」。", "explainZh": "人名后面加 's 表示「某人的」：Anna's coat。别忘了那一撇。", "tag": "possessive" },
+    { "id": "s2-u6-l2-e9", "day": "B", "type": "choice", "prompt": "This is my ___ house. They live in Chengdu.", "options": ["parents'", "parent's", "parents"], "answer": 0, "explainZh": "父母是两个人，parents 已经以 s 结尾，只加一撇：my parents' house。parent's 是「父亲或母亲一个人的」。", "tag": "possessive" },
+    { "id": "s2-u6-l2-e10", "day": "B", "type": "transform", "from": "This is the coat of Ben.", "instructionZh": "用 's 改成自然的说法：这是 Ben 的外套。", "answers": ["This is Ben's coat."], "hintZh": "人名 + 's + 东西", "explainZh": "说「某人的东西」，英语用 Ben's coat，不说 the coat of Ben。", "tag": "possessive" },
+    { "id": "s2-u6-l2-e11", "day": "B", "type": "transform", "from": "This bag is Mia's.", "instructionZh": "改成问句，问这个包是谁的。", "answers": ["Whose bag is this?"], "hintZh": "用「谁的」开头，后面紧跟东西。", "explainZh": "Whose + bag + is this? whose 后面紧跟要问的东西，然后才是 is this。", "tag": "possessive" },
+    { "id": "s2-u6-l2-e12", "day": "B", "type": "transform", "from": "She cuts her old jeans and makes a bag.", "instructionZh": "改成过去时，句末加 yesterday：她昨天把旧牛仔裤剪了，做成一个包。", "answers": ["She cut her old jeans and made a bag yesterday.", "Yesterday she cut her old jeans and made a bag.", "Yesterday, she cut her old jeans and made a bag."], "hintZh": "cut 的过去式很特别；make 的过去式 U4 学过。", "explainZh": "cut 的过去式和原形一样。she 后面现在时是 cuts，过去时去掉 -s：cut。make → made。", "tag": "past" },
+    { "id": "s2-u6-l2-e13", "day": "B", "type": "transform", "from": "The scarf costs twenty dollars.", "instructionZh": "改成问句，问这条围巾多少钱，用 does 和 cost。", "answers": ["How much does the scarf cost?", "How much does this scarf cost?", "How much does it cost?"], "hintZh": "How much 开头，后面用 does。", "explainZh": "How much does … cost? 有了 does，cost 就用原形，不加 s。", "tag": "do-does" },
+    { "id": "s2-u6-l2-e14", "day": "B", "type": "matching", "promptZh": "把动词原形和过去式配成对。", "pairs": [
+      { "left": "cost", "right": "cost" },
+      { "left": "cut", "right": "cut" },
+      { "left": "draw", "right": "drew" },
+      { "left": "give", "right": "gave" }
+    ], "explainZh": "cost 和 cut 的过去式和原形一模一样，要靠 yesterday、last week 这类时间词判断；draw → drew，ew 读 /uː/。", "tag": "past" },
+    { "id": "s2-u6-l2-e15", "day": "B", "type": "choice", "prompt": "Look! These jeans ___ on sale.", "options": ["are", "is", "am"], "answer": 0, "explainZh": "jeans、pants 总是复数，用 are。说「一条」要用 a pair of：a pair of jeans。", "tag": "plural" },
+    { "id": "s2-u6-l2-e16", "day": "B", "type": "cloze", "sentence": "I bought a ___ of jeans and two T-shirts.", "answers": ["pair"], "options": ["pair", "piece", "bottle"], "explainZh": "裤子、鞋子这类成双的东西用 a pair of：a pair of jeans、a pair of shoes。", "tag": "vocab" },
+    { "id": "s2-u6-l2-e17", "day": "B", "type": "choice", "prompt": "你在店里看中一条裙子，想问价格。哪一句是对的？", "options": ["How much does it cost?", "How much is it cost?", "How many does it cost?"], "answer": 0, "explainZh": "How much does it cost? 和 How much is it? 意思一样。cost 是动词，前面用 does，不用 is；问钱用 How much，不用 How many。", "tag": "chunk" },
+
+    { "id": "s2-u6-l2-e18", "day": "C", "type": "dictation", "text": "Whose scarf is this? Is it Nina's?", "hintZh": "两个问句，问东西是谁的。", "explainZh": "Whose 不是 Who's；Nina's 的 's 读 /z/，写的时候别漏那一撇。", "tag": "dictation" },
+    { "id": "s2-u6-l2-e19", "day": "C", "type": "dictation", "text": "My sister's skirt was on sale.", "hintZh": "六个词，说姐姐的裙子。", "explainZh": "sister's 的 's 读 /z/；skirt 的 ir 读 /ɝː/，和 shirt 一样。", "tag": "dictation" },
+    { "id": "s2-u6-l2-e20", "day": "C", "type": "choice", "prompt": "读物里，Nina 用旧牛仔裤做了什么？", "options": ["一个包", "一条裙子", "一条围巾"], "answer": 0, "explainZh": "读物里说：So she cut them and made a small bag. 她弟弟还在包上画了一只猫。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Old jeans, new bag",
+    "titleZh": "旧牛仔裤，新包",
+    "sentences": [
+      { "en": "Last Saturday, Nina went shopping with her sister.", "zh": "上周六，Nina 和妹妹去逛街。" },
+      { "en": "Her sister's favorite shop had a lot of things on sale.", "zh": "妹妹最喜欢的那家店有很多东西在打折。" },
+      { "en": "Her sister bought a skirt and a sweater.", "zh": "妹妹买了一条裙子和一件毛衣。" },
+      { "en": "The skirt cost only ten dollars.", "zh": "那条裙子才十美元。" },
+      { "en": "Nina wanted a new pair of jeans, but the price was sixty dollars.", "zh": "Nina 想买一条新牛仔裤，可是要六十美元。" },
+      { "en": "That was too expensive for her.", "zh": "这对她来说太贵了。" },
+      { "en": "At home, she looked at her old jeans.", "zh": "回到家，她看着自己的旧牛仔裤。" },
+      { "en": "They were old, but she still liked them.", "zh": "裤子旧了，可她还是很喜欢。" },
+      { "en": "So she cut them and made a small bag.", "zh": "于是她把裤子剪开，做了一个小包。" },
+      { "en": "Her brother drew a black cat on it.", "zh": "她弟弟在包上画了一只黑猫。" },
+      { "en": "Now it's Nina's favorite bag.", "zh": "现在这是 Nina 最喜欢的包。" },
+      { "en": "On Monday, Lee saw it. \"Whose bag is this? It's great!\" he said.", "zh": "星期一，Lee 看到了这个包。「这是谁的包？真不错！」他说。" },
+      { "en": "\"It's my bag,\" Nina said. \"And it didn't cost anything!\"", "zh": "「是我的。」Nina 说，「而且一分钱都没花！」" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 4–5 句话，说说你或家人的一件衣服：是谁的，什么颜色，多少钱买的。至少用两次 's，用一次 cost。",
+    "templates": ["This is my ___'s ___.", "It's ___, and it's very ___.", "It cost ___.", "It was on sale, so ___.", "My ___ is ___, but my ___ is ___."],
+    "checklistZh": [
+      "「某人的」用 's：my sister's coat, Ben's jeans",
+      "以 s 结尾的复数只加一撇：my parents' house",
+      "jeans、pants 是复数：My jeans are blue. 一条说 a pair of jeans",
+      "cost 的过去式还是 cost：It cost forty dollars.",
+      "句首大写，句末用英文句号"
+    ],
+    "anchors": {
+      "fail": { "en": "This is my sister coat. It is cost fifty dollars. My father jeans is black.", "noteZh": "sister coat 少了 's：my sister's coat；It is cost 多了 is，过去的价格写 It cost fifty dollars.；my father's jeans 也要 's，jeans 是复数，用 are。" },
+      "pass": { "en": "This is my sister's coat. It cost fifty dollars. My father's jeans are black.", "noteZh": "达标：两次 's 都用对了；cost 用了过去式；jeans 后面用 are。" },
+      "good": { "en": "This is my mom's favorite sweater. It's red, and she wears it every weekend. My father bought it for her last year. It was on sale, so it only cost thirty dollars. My parents' clothes are cheap, but they're really nice.", "noteZh": "优秀：mom's 和 parents' 两种 's 都写对了；cost 和 bought 用了过去式；还用到了上一课的宾格 her。" }
+    }
+  }
+}

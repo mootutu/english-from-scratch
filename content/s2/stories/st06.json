@@ -1,0 +1,179 @@
+{
+  "id": "s2-st06",
+  "stage": 2,
+  "unit": 3,
+  "order": 6,
+  "afterLessonId": "s2-u3-l2",
+  "titleEn": "Sam is lost",
+  "titleZh": "Sam 迷路了",
+  "episode": 6,
+  "sentences": [
+    {
+      "en": "It's Wednesday evening, and Mei and Jun are still at the office.",
+      "zh": "星期三晚上，陈美和 Jun 还在办公室加班。",
+      "say": null
+    },
+    {
+      "en": "Then Mei's phone rings. It's Sam.",
+      "zh": "这时陈美的手机响了，是 Sam 打来的。",
+      "say": null
+    },
+    {
+      "en": "\"Mei, could you help me? I'm lost!\"",
+      "zh": "「陈美，你能帮帮我吗？我迷路了！」",
+      "say": null
+    },
+    {
+      "en": "Sam is at a mall in the neighborhood.",
+      "zh": "Sam 在附近的一个商场。",
+      "say": null
+    },
+    {
+      "en": "He has a lot of heavy cups for his shop.",
+      "zh": "他给店里买了好多杯子，沉甸甸的。",
+      "say": null
+    },
+    {
+      "en": "But he doesn't know the way home.",
+      "zh": "可是他不知道回家的路怎么走。",
+      "say": null
+    },
+    {
+      "en": "\"What can you see?\" Mei asks.",
+      "zh": "「你能看到什么？」陈美问。",
+      "say": null
+    },
+    {
+      "en": "\"I'm in front of a big building. There's a post office across from me.\"",
+      "zh": "「我在一栋大楼前面。我对面有一个邮局。」",
+      "say": null
+    },
+    {
+      "en": "\"Is there a police station next to it?\" \"Yes!\"",
+      "zh": "「邮局旁边是不是有个派出所？」「对！」",
+      "say": null
+    },
+    {
+      "en": "\"I know that place. Go along that street and turn left at the first traffic light.\"",
+      "zh": "「我知道那儿。沿着那条街走，到第一个红绿灯左转。」",
+      "say": null
+    },
+    {
+      "en": "\"Could you say that again?\"",
+      "zh": "「你能再说一遍吗？」",
+      "say": null
+    },
+    {
+      "en": "Mei says it again, slowly.",
+      "zh": "陈美又说了一遍，说得很慢。",
+      "say": null
+    },
+    {
+      "en": "\"Then cross the street. It's just around the corner.\"",
+      "zh": "「然后过马路，拐个弯就到了。」",
+      "say": null
+    },
+    {
+      "en": "Jun laughs. \"Sam needs a map!\"",
+      "zh": "Jun 笑了：「Sam 得带张地图！」",
+      "say": null
+    },
+    {
+      "en": "Ten minutes later, Sam calls again.",
+      "zh": "十分钟以后，Sam 又打来了电话。",
+      "say": null
+    },
+    {
+      "en": "\"Thanks! I can see the sign: Sam's Kitchen.\"",
+      "zh": "「谢谢！我看到招牌了：Sam's Kitchen。」",
+      "say": null
+    },
+    {
+      "en": "\"Great! Go in and relax.\"",
+      "zh": "「太好了！进去歇一歇吧。」",
+      "say": null
+    },
+    {
+      "en": "\"I can't. I'm looking for my keys!\"",
+      "zh": "「进不去。我在找钥匙呢！」",
+      "say": null
+    }
+  ],
+  "glossary": [
+    {
+      "en": "ring",
+      "zh": "（电话、铃）响",
+      "ipa": "/rɪŋ/",
+      "noteZh": "My phone rings. 是「我的手机响了」。主语是 he / she / it 时加 -s：rings。"
+    },
+    {
+      "en": "heavy",
+      "zh": "重的；沉的",
+      "ipa": "/ˈhevi/",
+      "noteZh": "ea 在这里读短音 /e/，和 head 一样。反义词「轻的」是 light。"
+    },
+    {
+      "en": "sign",
+      "zh": "招牌；牌子",
+      "ipa": "/saɪn/",
+      "noteZh": "g 不发音，读起来和 sine 一样。店门口写着店名的牌子就是 sign。"
+    }
+  ],
+  "questions": [
+    {
+      "id": "s2-st06-q1",
+      "prompt": "Where is Mei when Sam calls?",
+      "options": [
+        "at home",
+        "at the office",
+        "at Sam's Kitchen"
+      ],
+      "answer": 1,
+      "explainZh": "看这一句：\"It's Wednesday evening, and Mei and Jun are still at the office.\"。still 是「还」，他们俩都在加班。"
+    },
+    {
+      "id": "s2-st06-q2",
+      "prompt": "What does Sam have with him?",
+      "options": [
+        "a map",
+        "a big box",
+        "a lot of cups"
+      ],
+      "answer": 2,
+      "explainZh": "看这一句：\"He has a lot of heavy cups for his shop.\"。他买了好多杯子。Sam needs a map! 是 Jun 开的玩笑，意思是 Sam 需要一张地图。"
+    },
+    {
+      "id": "s2-st06-q3",
+      "prompt": "What is across from Sam?",
+      "options": [
+        "a post office",
+        "a police station",
+        "a convenience store"
+      ],
+      "answer": 0,
+      "explainZh": "看这一句：\"There's a post office across from me.\"。across from 是「在……对面」。派出所在邮局旁边，不在他对面。"
+    },
+    {
+      "id": "s2-st06-q4",
+      "prompt": "Where does Sam turn left?",
+      "options": [
+        "at the post office",
+        "at the first traffic light",
+        "at the second traffic light"
+      ],
+      "answer": 1,
+      "explainZh": "看这一句：\"Go along that street and turn left at the first traffic light.\"。first 是「第一个」，到第一个红绿灯就左转。"
+    },
+    {
+      "id": "s2-st06-q5",
+      "prompt": "Why can't Sam go in?",
+      "options": [
+        "The cups are very heavy.",
+        "He is looking for his keys.",
+        "He doesn't know the way."
+      ],
+      "answer": 1,
+      "explainZh": "看这一句：\"I can't. I'm looking for my keys!\"。Sam 已经找到路、到了店门口，可是钥匙又找不到了。杯子重是真的，但不是他进不去的原因。"
+    }
+  ]
+}

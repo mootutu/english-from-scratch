@@ -1,5 +1,5 @@
 // Shared learning actions so pages stay consistent.
-import { FACES, lessons, s1Lessons, s2Lessons, wordsById } from '../content'
+import { FACES, lessons, s1Lessons, s2Lessons, s2LessonsById, testsById, wordsById } from '../content'
 import { enroll } from './srs'
 import { getState, logActivity, update } from './storage'
 
@@ -114,6 +114,46 @@ export function isS2LessonUnlocked(lessonId, progress = getState().progress) {
 /** First S2 lesson not done yet. */
 export function nextS2Lesson(progress = getState().progress) {
   return s2Lessons.find((l) => progress.lessons[l.id]?.status !== 'done') || null
+}
+
+/** Planned S2 lessons (content/s2/SYLLABUS.md: 7 units × 4 lessons) and the last one of them. */
+export const S2_PLANNED_LESSONS = 28
+export const S2_LAST_LESSON_ID = 's2-u7-l4'
+export const S2_GATE_ID = 'test_s2'
+
+/**
+ * Is the S2 course content complete? All 28 planned lessons exist, or the last planned one
+ * (s2-u7-l4) does. Only when this is false are S2 lessons "still being made".
+ */
+export function s2CourseComplete() {
+  return s2Lessons.length >= S2_PLANNED_LESSONS || Boolean(s2LessonsById[S2_LAST_LESSON_ID])
+}
+
+/** How many S2 lessons are done. */
+export function s2LessonsDone(progress = getState().progress) {
+  return s2Lessons.filter((l) => progress.lessons[l.id]?.status === 'done').length
+}
+
+/** Every S2 lesson is done and the course is complete (see s2CourseComplete). */
+export function s2AllLessonsDone(progress = getState().progress) {
+  return s2Lessons.length > 0 && s2CourseComplete() && s2Lessons.every((l) => progress.lessons[l.id]?.status === 'done')
+}
+
+/**
+ * Is the S2 gate the learner's next step? S2 is open, every S2 lesson is done and test_s2 exists.
+ * (Like the S1 gate, #/test/test_s2 can still be opened earlier from the map.)
+ */
+export function s2GateOpen(progress = getState().progress) {
+  return s2Unlocked(progress) && s2AllLessonsDone(progress) && Boolean(testsById[S2_GATE_ID])
+}
+
+/**
+ * Can S3 be entered? Passed the S2 gate, or soft-unlocked after repeated attempts (the same rule as
+ * s1Unlocked / s2Unlocked). S3 has no content yet: Today and the map then say it is being made.
+ */
+export function s3Unlocked(progress = getState().progress) {
+  const t = progress.tests?.[S2_GATE_ID]
+  return Boolean(t?.passedAt || t?.softUnlocked)
 }
 
 /** Any standard lesson (S1 or S2): is it open? */

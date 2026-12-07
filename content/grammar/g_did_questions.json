@@ -1,0 +1,43 @@
+{
+  "id": "g_did_questions",
+  "stage": 2,
+  "titleZh": "过去时的问句：Did you…? Yes, I did. / No, I didn't.",
+  "titleEn": "Past simple questions with did",
+  "explainZh": [
+    "S1 学过一般现在时的问句：Do you go hiking?（你平时去爬山吗？）问过去的事，把 do / does 换成 did：Did you go hiking last weekend?（你上周末去爬山了吗？）",
+    "did 对所有人都一样：I、you、he、she、we、they 和一个人（Anna、your boss）都用 Did，不用分 do 和 does：Did Anna buy anything? Did they meet Ben?",
+    "did 已经表示「过去」，后面的动词要变回原形：Did you buy…?（不说 Did you bought…?）Did she sleep in?（不说 Did she slept in?）一句话里的过去只说一次，放在 did 身上。",
+    "简短回答也用 did：Yes, I did. / No, I didn't.（didn't = did not）。不说 Yes, I do.（那是现在），也不说 Yes, I bought.（bought 后面要接东西）。这一课的 did 是帮忙提问的词；下一课学「没做」的 didn't 和「做」的过去式 did（I did the dishes.）。",
+    "be 动词的问句不用 did，直接把 was / were 放到句首：Were you at home? Was it fun? 句子里有 go、buy、meet 这样的普通动词，才用 Did：Did you go home?"
+  ],
+  "table": {
+    "head": ["时间", "问句", "肯定回答", "否定回答"],
+    "rows": [
+      ["平时", "Do you go hiking?", "Yes, I do.", "No, I don't."],
+      ["平时", "Does Ben go hiking?", "Yes, he does.", "No, he doesn't."],
+      ["过去", "Did you go hiking?", "Yes, I did.", "No, I didn't."],
+      ["过去", "Did Ben go hiking?", "Yes, he did.", "No, he didn't."],
+      ["过去（be）", "Were you at home?", "Yes, I was.", "No, I wasn't."]
+    ]
+  },
+  "timeline": {
+    "now": "现在",
+    "marks": [
+      { "label": "Do you go hiking?", "kind": "habit", "zh": "平时：问习惯，用 Do / Does" },
+      { "label": "Did you go hiking last weekend?", "kind": "past", "zh": "过去：问已经结束的事，用 Did" }
+    ]
+  },
+  "examples": [
+    { "en": "Did you do anything fun? — Yes, I did. I went shopping.", "zh": "你做了什么好玩的事吗？——做了，我去逛街了。" },
+    { "en": "Did Ben read a book last night? — No, he didn't. He watched a movie.", "zh": "Ben 昨晚看书了吗？——没有，他看了部电影。" },
+    { "en": "Did they meet at the coffee shop? — Yes, they did.", "zh": "他们是在咖啡店见的面吗？——是的。" },
+    { "en": "Did you have a good time? — Yes, I had a great time.", "zh": "你玩得开心吗？——很开心。" },
+    { "en": "Were you at home on Sunday? — Yes, I was. I slept in.", "zh": "你星期天在家吗？——在，我睡了个懒觉。" }
+  ],
+  "pitfallZh": "中文的「了」让人想在问句里也用过去式：Did you bought…? Did you went…? 英语里过去只说一次：did 已经是过去，后面的动词用原形：Did you buy…? Did you go…? 另一个常见错误是把 be 和 did 混在一起：Were you go out? 或 Did you at home? 有普通动词用 Did（Did you go out?），没有普通动词用 Was / Were（Were you at home?）。",
+  "quick": [
+    { "type": "choice", "prompt": "___ you sleep in on Sunday?", "options": ["Did", "Do", "Were"], "answer": 0, "explainZh": "on Sunday 说的是刚过去的星期天，句子里有动词 sleep，用 Did。" },
+    { "type": "choice", "prompt": "Did Mia ___ a new jacket?", "options": ["buy", "bought", "buys"], "answer": 0, "explainZh": "Did 后面用原形 buy，过去已经放在 did 身上了。" },
+    { "type": "choice", "prompt": "Did you meet Ben? — Yes, ___", "options": ["I did.", "I met.", "I do."], "answer": 0, "explainZh": "Did you…? 用 Yes, I did. 回答。" }
+  ]
+}

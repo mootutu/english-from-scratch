@@ -1,0 +1,114 @@
+{
+  "id": "s2-u2-l2",
+  "stage": 2,
+  "unit": 2,
+  "order": 6,
+  "titleZh": "冰箱里有什么",
+  "titleEn": "What's in the fridge?",
+  "canDo": [
+    "我能说出冰箱里有什么、没有什么：There are two tomatoes. There's some cheese. We're out of milk.",
+    "我能分清能数和不能数的东西，用 a bottle of、a piece of 这样的量词，并用 How many …? / How much …? 问数量。"
+  ],
+  "dialogue": {
+    "titleZh": "星期六中午在 Ben 家",
+    "lines": [
+      { "speaker": "A", "name": "Mia", "en": "I'm hungry, Ben. What's in the fridge?", "zh": "我饿了，Ben。冰箱里有什么？", "say": null },
+      { "speaker": "B", "name": "Ben", "en": "Let me see. There are some tomatoes and two bananas.", "zh": "我看看。有几个西红柿，还有两根香蕉。", "say": null },
+      { "speaker": "A", "name": "Mia", "en": "Is there any cheese?", "zh": "有奶酪吗？", "say": null },
+      { "speaker": "B", "name": "Ben", "en": "Yes, there's a big piece of cheese and some butter. But we're out of milk.", "zh": "有，有一大块奶酪，还有黄油。不过牛奶没了。", "say": null },
+      { "speaker": "A", "name": "Mia", "en": "That's OK. Let's make tomato and cheese sandwiches.", "zh": "没关系。我们做西红柿奶酪三明治吧。", "say": null },
+      { "speaker": "B", "name": "Ben", "en": "Sounds good. How many do we need?", "zh": "好啊。我们要几个？", "say": null },
+      { "speaker": "A", "name": "Mia", "en": "Two tomatoes and four pieces of bread. And I'd like a cup of tea, please.", "zh": "两个西红柿、四片面包。我还想喝一杯茶。", "say": null },
+      { "speaker": "B", "name": "Ben", "en": "OK. Tea with no milk today!", "zh": "好。今天的茶可没有牛奶！", "say": null }
+    ]
+  },
+  "newItems": {
+    "A": ["ch_whats_in_the_fridge", "ch_were_out_of_milk", "ch_how_many_do_we_need", "lx_fridge", "lx_tomato", "lx_banana", "lx_cheese", "lx_butter"],
+    "B": ["ch_a_cup_of_tea", "lx_meat", "lx_vegetable", "lx_oil", "lx_salt", "lx_piece", "lx_glass", "lx_bowl"]
+  },
+  "grammarCardId": "g_countable_uncountable",
+  "pron": {
+    "titleZh": "a 和 of 的弱读：a cup of tea",
+    "pointsZh": [
+      "a cup of tea 这样的量词短语，重音落在 cup 和 tea 上，a 和 of 都读得又轻又短：a 读 /ə/，of 读 /əv/，不读字母名 /eɪ/，也不读成「哦夫」。",
+      "of 后面是辅音开头的词时，v 常常轻得几乎听不见，只剩一个 /ə/：a cup of tea 听起来像 /ə ˈkʌpə ˈtiː/，a glass of water 像 /ə ˈɡlæsə ˈwɑːt̬ər/。",
+      "前一个词的辅音和 of 连在一起读：piece of → /piːsəv/，bottle of → /bɑːt̬əl əv/。听的时候抓住重读的两个词，就知道说的是什么。"
+    ],
+    "examples": [
+      { "en": "a cup of tea", "ipa": "/ə ˈkʌp əv ˈtiː/" },
+      { "en": "a glass of water", "ipa": "/ə ˈɡlæs əv ˈwɑːt̬ər/" },
+      { "en": "a piece of cheese", "ipa": "/ə ˈpiːs əv ˈtʃiːz/" },
+      { "en": "two bottles of milk", "ipa": "/ˈtuː ˈbɑːt̬əlz əv ˈmɪlk/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s2-u2-l2-e1", "day": "A", "type": "listenPick", "itemId": "ch_whats_in_the_fridge", "optionIds": ["ch_whats_in_the_fridge", "ch_is_there_any_milk", "ch_whats_this", "ch_how_many_do_we_need"], "tag": "listening" },
+    { "id": "s2-u2-l2-e2", "day": "A", "type": "matching", "promptZh": "冰箱里的东西，把英文和中文配成对。", "pairs": [
+      { "left": "fridge", "right": "冰箱" },
+      { "left": "tomato", "right": "西红柿" },
+      { "left": "banana", "right": "香蕉" },
+      { "left": "cheese", "right": "奶酪" },
+      { "left": "butter", "right": "黄油" }
+    ], "tag": "vocab" },
+    { "id": "s2-u2-l2-e3", "day": "A", "type": "choice", "prompt": "你打开冰箱，发现牛奶喝完了。你对家人说：", "options": ["We're out of milk.", "What's in the fridge?", "Is there any milk?"], "answer": 0, "explainZh": "be out of + 东西：某样东西用完了，没有了。What's in the fridge? 是问冰箱里有什么；Is there any milk? 是问有没有牛奶。", "tag": "chunk" },
+    { "id": "s2-u2-l2-e4", "day": "A", "type": "choice", "prompt": "There are two ___ in the fridge.", "options": ["bananas", "banana", "cheese"], "answer": 0, "explainZh": "two 后面要用复数：two bananas。cheese 不能数，不能说 two cheese。", "tag": "countable" },
+    { "id": "s2-u2-l2-e5", "day": "A", "type": "builder", "zh": "冰箱里有一些奶酪。", "words": ["There's", "some", "cheese", "in", "the", "fridge."], "extra": ["cheeses", "are"], "explainZh": "cheese 不能数，不加 -s，前面用 There's（There is）。", "tag": "countable" },
+
+    { "id": "s2-u2-l2-e6", "day": "B", "type": "choice", "prompt": "There ___ some butter on the table.", "options": ["is", "are"], "answer": 0, "explainZh": "butter（黄油）不能数，不管有多少都用 is：There is some butter.", "tag": "countable" },
+    { "id": "s2-u2-l2-e7", "day": "B", "type": "cloze", "sentence": "How ___ tomatoes do we need?", "answers": ["many"], "options": ["many", "much"], "explainZh": "tomatoes 能数，是复数，用 How many。", "tag": "countable" },
+    { "id": "s2-u2-l2-e8", "day": "B", "type": "cloze", "sentence": "How ___ milk is there?", "answers": ["much"], "options": ["much", "many"], "explainZh": "milk 不能数，问「有多少」用 How much。S1 学过 How much is it? 问价钱，这里问的是数量。", "tag": "countable" },
+    { "id": "s2-u2-l2-e9", "day": "B", "type": "choice", "prompt": "「一杯茶」英语怎么说？", "options": ["a cup of tea", "a cup tea", "one tea cup"], "answer": 0, "explainZh": "量词短语是 a + 容器 + of + 东西：a cup of tea。of 不能少。one tea cup 是「一个茶杯」，说的是杯子。", "tag": "countable" },
+    { "id": "s2-u2-l2-e10", "day": "B", "type": "transform", "from": "There is a tomato in the fridge.", "instructionZh": "改成三个：冰箱里有三个西红柿。", "answers": ["There are three tomatoes in the fridge.", "In the fridge there are three tomatoes.", "In the fridge, there are three tomatoes."], "hintZh": "tomato 的复数要加两个字母", "explainZh": "三个是复数：There are three tomatoes。tomato 以 o 结尾，复数加 -es。", "tag": "countable" },
+    { "id": "s2-u2-l2-e11", "day": "B", "type": "transform", "from": "There is some milk.", "instructionZh": "说清楚有多少：有两瓶牛奶。用 bottle。", "answers": ["There are two bottles of milk."], "hintZh": "要数的是瓶子，不是牛奶", "explainZh": "milk 不能数，不加 -s；要数的是 bottle：two bottles of milk。主语变成复数的 bottles，所以 is 也要换成 are。", "tag": "countable" },
+    { "id": "s2-u2-l2-e12", "day": "B", "type": "matching", "promptZh": "厨房里的词，把英文和中文配成对。", "pairs": [
+      { "left": "meat", "right": "肉" },
+      { "left": "vegetable", "right": "蔬菜" },
+      { "left": "oil", "right": "油" },
+      { "left": "salt", "right": "盐" },
+      { "left": "bowl", "right": "碗" }
+    ], "explainZh": "meat、oil、salt 不能数；vegetable 能数，复数是 vegetables；bowl 是容器，a bowl of rice 是一碗米饭。", "tag": "vocab" },
+    { "id": "s2-u2-l2-e13", "day": "B", "type": "cloze", "sentence": "Can I have a ___ of water, please?", "answers": ["glass"], "options": ["glass", "piece", "bowl"], "explainZh": "喝的水装在玻璃杯里：a glass of water。a piece of 用在奶酪、面包这类东西上；a bowl of 用在米饭、汤上。", "tag": "countable" },
+    { "id": "s2-u2-l2-e14", "day": "B", "type": "choice", "prompt": "哪一句是对的？", "options": ["There's some salt.", "There's a salt.", "There are some salts."], "answer": 0, "explainZh": "salt（盐）不能数：前面不用 a，后面不加 -s，动词用 is。", "tag": "countable" },
+    { "id": "s2-u2-l2-e15", "day": "B", "type": "listenPick", "itemId": "lx_vegetable", "optionIds": ["lx_vegetable", "lx_fruit", "lx_meat", "lx_food"], "explainZh": "vegetable 美式常读成三个音节 /ˈvedʒtəbəl/：VEJ-tuh-bul，第二个 e 不读，重音在最前面。", "tag": "listening" },
+
+    { "id": "s2-u2-l2-e16", "day": "C", "type": "dictation", "text": "There's a piece of cheese in the fridge.", "hintZh": "八个词，There's 算一个词。", "explainZh": "a 和 of 读得很轻，但写的时候都不能漏。piece 的 ie 读长音 /iː/。", "tag": "dictation" },
+    { "id": "s2-u2-l2-e17", "day": "C", "type": "dictation", "text": "We're out of milk.", "hintZh": "四个词，We're 算一个词，说牛奶没了。", "explainZh": "out of 连读成 /aʊt̬ əv/，t 夹在两个元音中间，听起来像很轻的 d。We're 的撇号不能漏。", "tag": "dictation" },
+    { "id": "s2-u2-l2-e18", "day": "C", "type": "transform", "from": "We need some rice.", "instructionZh": "改成问句，问需要多少米饭：我们需要多少米饭？", "answers": ["How much rice do we need?"], "hintZh": "rice 能不能数？", "explainZh": "rice 不能数，问数量用 How much rice，后面接 do we need，句末用问号。不说 How many rice。", "tag": "countable" },
+    { "id": "s2-u2-l2-e19", "day": "C", "type": "choice", "prompt": "读物里，Lee 今天早上喝什么？", "options": ["一杯茶", "一杯牛奶", "一瓶果汁"], "answer": 0, "explainZh": "读物里说：Lee is out of milk … Today he's having a cup of tea. 他平时早上喝一杯牛奶，今天牛奶没了。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Lee's fridge",
+    "titleZh": "Lee 的冰箱",
+    "sentences": [
+      { "en": "It's Sunday morning, and Lee is hungry.", "zh": "星期天早上，Lee 饿了。" },
+      { "en": "He looks in the fridge.", "zh": "他往冰箱里看了看。" },
+      { "en": "There are three eggs and two tomatoes.", "zh": "有三个鸡蛋和两个西红柿。" },
+      { "en": "There's a piece of cheese, but there isn't any butter.", "zh": "有一块奶酪，但是没有黄油。" },
+      { "en": "There are two bottles of water and a bottle of juice.", "zh": "有两瓶水和一瓶果汁。" },
+      { "en": "There isn't any meat, and there aren't any vegetables.", "zh": "没有肉，也没有蔬菜。" },
+      { "en": "Lee is out of milk, too.", "zh": "Lee 的牛奶也没了。" },
+      { "en": "He usually has a glass of milk in the morning.", "zh": "他平时早上喝一杯牛奶。" },
+      { "en": "Today he's having a cup of tea.", "zh": "今天他喝的是一杯茶。" },
+      { "en": "There's a bowl of rice in the fridge, too.", "zh": "冰箱里还有一碗米饭。" },
+      { "en": "Lee cooks the eggs and the tomatoes with a little oil and some salt.", "zh": "Lee 放一点油和盐，把鸡蛋和西红柿做成一道菜。" },
+      { "en": "He eats them with the rice.", "zh": "他就着那碗米饭吃。" },
+      { "en": "After that, he makes a list: milk, butter, meat and vegetables.", "zh": "吃完后，他列了一张清单：牛奶、黄油、肉和蔬菜。" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 4–5 句话：你家冰箱里现在有什么、没有什么。用 There is / There are，至少用一个 a piece of、a bottle of、a glass of 这样的量词。",
+    "templates": ["There are some ___ in my fridge.", "There's a ___ of ___.", "There isn't any ___.", "There aren't any ___.", "We're out of ___."],
+    "checklistZh": [
+      "能数的东西：a / 数字 + 复数（two tomatoes），用 There are",
+      "不能数的东西：不加 a，不加 -s，用 There is：There's some cheese.",
+      "要数不能数的东西，用 a bottle of / a piece of / a glass of，多个时容器加 -s",
+      "否定句用 any：There isn't any milk.",
+      "句首大写，句末用英文句号"
+    ],
+    "anchors": {
+      "fail": { "en": "There is two tomato in my fridge. There are a cheese. There isn't some milks.", "noteZh": "two tomato 要用复数 tomatoes，前面用 There are；cheese 不能数，说 There's some cheese 或 a piece of cheese；否定句用 any，milk 不加 -s：There isn't any milk." },
+      "pass": { "en": "There are two tomatoes in my fridge. There's a piece of cheese. There isn't any milk.", "noteZh": "达标：能数的用复数和 There are，不能数的用 There is，量词 a piece of 用对了，否定句用 any。" },
+      "good": { "en": "There are three eggs and some bananas in my fridge. There's a big piece of cheese and two bottles of water, but there isn't any meat. We're out of milk, too, so I need a bottle of milk and some vegetables.", "noteZh": "优秀：能数和不能数的东西分得很清楚；two bottles of water 的复数加在容器上；用 but、so 把句子连起来，还用了 We're out of …。" }
+    }
+  }
+}
