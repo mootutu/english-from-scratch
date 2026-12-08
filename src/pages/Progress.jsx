@@ -206,9 +206,11 @@ function WeeksSection({ weeks }) {
         </ul>
         <WeeklyBars weeks={weeks} reference={STANDARD_WEEK_MINUTES} />
         <p className="progress-card__text">
-          {total >= 1
+          {total >= 0.5
             ? `最近 12 周共 ${formatMinutes(total)}，其中站外 ${formatMinutes(external)}。`
-            : '最近 12 周还没有学习记录。'}
+            : total > 0
+              ? '最近 12 周的学习时间还不到 1 分钟。'
+              : '最近 12 周还没有学习记录。'}
         </p>
       </div>
       <p className="progress-note">
