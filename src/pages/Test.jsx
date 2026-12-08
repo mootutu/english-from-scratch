@@ -1,10 +1,11 @@
-// #/test/:id — stage gate (content/tests/*.json, lib/gates.js).
+// #/test/:id — stage gate or S3 unit quiz (content/tests/*.json, lib/gates.js).
 // Intro → one question at a time (no right/wrong shown, only 已作答) → result.
-// test_s0, test_s1 and test_s2 share the flow; texts that differ per stage come from gateCopy().
-// S1 / S2 question bodies and result pieces live in components/test/.
+// test_s0, test_s1, test_s2 and the unit quizzes (quiz_s3_uN, `kind: "quiz"`) share the flow; texts
+// that differ per stage come from gateCopy() (quizzes: quizCopy()). A quiz blocks nothing, has no soft
+// unlock and its own result page (components/test/QuizResult).
+// S1 / S2 / S3 question bodies and result pieces live in components/test/.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import AudioButton from '../components/AudioButton'
 import SpellTiles from '../components/exercises/SpellTiles'
 import { IconArrow, IconBack, IconSnail, IconSpeaker } from '../components/Icons'
 import PageHero from '../components/PageHero'
@@ -22,13 +23,18 @@ import { DialogueQuestion, IrregularQuestion } from '../components/test/S2Questi
 import { MAX_PLAYS } from '../components/test/s2Shared'
 import { EssaySummary, IrregularLink, SpeakingSummary } from '../components/test/S2Result'
 import SpeakingQuestion from '../components/test/SpeakingQuestion'
-import { itemById, lessons, s1Lessons, s2Lessons, s2TestBank, testsById } from '../content'
+import QuizResult from '../components/test/QuizResult'
+import { quizUnitZh } from '../components/test/quizShared'
+import { AppropriateQuestion, ChoosePhraseQuestion } from '../components/test/S3Questions'
+import WeakItem from '../components/test/WeakItem'
+import { lessons, s1Lessons, s2Lessons, s2TestBank, testsById } from '../content'
 import { isSilent, playAudio, stopAll } from '../lib/audio'
 import { useCanSpeak } from '../lib/capability'
 import {
   buildTest,
   formatGateDate,
   gateOpen,
+  quizStatus,
   recordAttempt,
   scoreTest,
   scoreWriting,
@@ -49,6 +55,8 @@ function passRuleText(test) {
 }
 
 function typeLabel(q) {
+  if (q.type === 'appropriate') return '怎么说更得体'
+  if (q.type === 'choose-phrase') return '看中文选短语'
   if (q.type === 'irregular') return '不规则动词'
   if (q.type === 'dialogue-choice' || q.type === 'dialogue-cloze') return '听力对话'
   if (q.type === 'speaking') return '口语'
@@ -88,6 +96,7 @@ function questionCount(test) {
 
 /** Texts that differ between the stage gates. S0 keeps its original wording. */
 function gateCopy(test) {
+  if (test.kind === 'quiz') return quizCopy(test)
   if (test.stage === 0) {
     const totalQ = questionCount(test).total
     return {
@@ -184,6 +193,40 @@ function s2Copy(test) {
   }
 }
 
+/**
+ * Unit-quiz texts (README "M4a additions > Unit quizzes"): about 10 minutes, blocks nothing, a pass
+ * lights the unit up on the map, a fail can be retaken after retestDays. No soft unlock.
+ */
+function quizCopy(test) {
+  const unitZh = quizUnitZh(test)
+  const has = (skill) => test.sections.some((s) => s.skill === skill)
+  const names = test.sections.map((s) => s.titleZh).join('、')
+  return {
+    lead: `约 ${test.minutes} 分钟，${test.sections.length} 个部分：${names}。看看${unitZh}学过的内容是不是已经稳了。小测不挡任何东西：不考、没通过，课程都照常往下学。`,
+    nextLesson: null,
+    nextLessonShort: '',
+    statusSoft: '',
+    softButton: '',
+    softNoteIntro: '',
+    softNoteResult: '',
+    softRule: '',
+    noVoice:
+      '这台设备没有英语发音。有录音的词照常做；听力对话和没有录音的词需要语音合成，做不了的会跳过，不计分。换到 iPhone 的 Safari 或电脑上的 Edge 可以做全部题目。',
+    remedyRule: `没通过也没关系，课程照常往下学：没答对的词和短语会马上加入复习，错得多的语法点会列出对应的语法卡和课，${test.retestDays ?? 1} 天后可以重测。`,
+    passedNote: '',
+    alreadyPassed: '',
+    weakReviewed: () => null,
+    passMeaning: `通过后，学习地图上${unitZh}会亮起来，记下你的最好成绩。答错的词和短语，过没过都会加入复习。`,
+    extraRules: [
+      has('vocab') && '词汇和短语：听音选意思、看中文写单词、看中文选短语，都是这个单元的词。',
+      has('dialogue') &&
+        `听一段对话：最多播 ${MAX_PLAYS} 次，设备有两个英语声音时，两个人用不同的声音。先看题再播放。答完这段的题可以看原文，看了以后答案就不能再改。`,
+      has('appropriate') &&
+        '怎么说更得体：看情景，从三种说法里选最得体的一句。交卷后能看到三种说法各自为什么得体、生硬或不合适。',
+    ].filter(Boolean),
+  }
+}
+
 /* ------------------------------------------------------------------ page */
 
 export default function Test() {
@@ -209,6 +252,25 @@ export default function Test() {
 /** S1 and later: open once the stage itself is open (S0 / S1 passed or soft-unlocked). */
 function GateOrLock({ test }) {
   const [progress] = useStore((s) => s.progress)
+  if (test.stage === 3 && !gateOpen(test.id, progress)) {
+    return (
+      <PageHero
+        eyebrow={test.kind === 'quiz' ? `QUIZ · STAGE 3` : `GATE · STAGE 3`}
+        title={test.titleZh}
+        lead={`这个${test.kind === 'quiz' ? '小测' : '关卡'}在 S3 打开以后才能参加。先通过 S2 关卡，再学 S3 的课。`}
+      >
+        <div className="btn-row test-hero__actions">
+          <Link to="/test/test_s2" className="btn btn--primary">
+            去 S2 关卡
+            <IconArrow width={18} height={18} />
+          </Link>
+          <Link to="/" className="btn">
+            回到今日任务
+          </Link>
+        </div>
+      </PageHero>
+    )
+  }
   if (test.stage === 2 && !gateOpen(test.id, progress)) {
     return (
       <PageHero
@@ -356,7 +418,7 @@ function Gate({ test }) {
   }
 
   function quit() {
-    if (!window.confirm('退出后，这次的作答不会保存。确定退出吗？')) return
+    if (!window.confirm(`退出后，这次${test.kind === 'quiz' ? '小测' : ''}的作答不会保存。确定退出吗？`)) return
     stopAll()
     saveRun(test.id, null)
     setBuilt(null)
@@ -367,7 +429,9 @@ function Gate({ test }) {
     saveRun(test.id, null)
     const r = scoreTest(test.id, built, finalAnswers)
     recordAttempt(test.id, r)
-    const minutes = Math.min(Math.max(40, (test.minutes || 0) * 1.5), (Date.now() - startedRef.current) / 60000)
+    // Time on the test counts as study time, capped (a tab left open overnight is not study).
+    const cap = test.kind === 'quiz' ? Math.max(20, (test.minutes || 0) * 2) : Math.max(40, (test.minutes || 0) * 1.5)
+    const minutes = Math.min(cap, (Date.now() - startedRef.current) / 60000)
     logActivity({ minutes: Math.round(minutes * 10) / 10 })
     setResult(r)
     setPhase('result')
@@ -423,6 +487,7 @@ function Gate({ test }) {
           }
           onSkipSection={skipSection}
           testId={test.id}
+          quiz={test.kind === 'quiz'}
           onNext={next}
           onQuit={quit}
         />
@@ -437,7 +502,10 @@ function Gate({ test }) {
           </div>
         </div>
       )}
-      {phase === 'result' && result && (
+      {phase === 'result' && result && test.kind === 'quiz' && (
+        <QuizResult test={test} result={result} status={status} onAgain={start} built={built} answers={answers} />
+      )}
+      {phase === 'result' && result && test.kind !== 'quiz' && (
         <Result test={test} result={result} status={status} onAgain={start} built={built} answers={answers} />
       )}
     </div>
@@ -457,7 +525,7 @@ function GateActions({ test, status, onStart, savedRun, onResume }) {
       <div className="btn-row test-actions" ref={rowRef}>
         {savedRun && (
           <button type="button" className="btn btn--primary" onClick={onResume}>
-            继续上次的测试（第 {savedRun.idx + 1} / {savedRun.total} 题）
+            继续上次的{test.kind === 'quiz' ? '小测' : '测试'}（第 {savedRun.idx + 1} / {savedRun.total} 题）
             <IconArrow width={18} height={18} />
           </button>
         )}
@@ -479,7 +547,7 @@ function GateActions({ test, status, onStart, savedRun, onResume }) {
           </button>
         ) : (
           <button type="button" className="btn btn--primary" onClick={onStart}>
-            {status.passed ? '再测一次（练习）' : status.attempts ? '重测' : '开始测试'}
+            {status.passed ? '再测一次（练习）' : status.attempts ? '重测' : test.kind === 'quiz' ? '开始小测' : '开始测试'}
             <IconArrow width={18} height={18} />
           </button>
         )}
@@ -545,6 +613,8 @@ function StatusLine({ status, copy }) {
 function Intro({ test, status, progress, onStart, savedRun, onResume }) {
   const canSpeak = useCanSpeak()
   const copy = gateCopy(test)
+  const quiz = test.kind === 'quiz'
+  const unitLeft = quiz ? (quizStatus(test.id, progress)?.unitLessonsLeft ?? 0) : 0
   const phonicsDone = lessons.every((l) => progress.lessons[l.id]?.status === 'done')
   const s1Left = s1Lessons.filter((l) => progress.lessons[l.id]?.status !== 'done').length
   const s2Left = s2Lessons.filter((l) => progress.lessons[l.id]?.status !== 'done').length
@@ -553,7 +623,7 @@ function Intro({ test, status, progress, onStart, savedRun, onResume }) {
   return (
     <>
       <PageHero
-        eyebrow={`GATE · STAGE ${test.stage}`}
+        eyebrow={quiz ? `QUIZ · STAGE ${test.stage} · UNIT ${test.unit}` : `GATE · STAGE ${test.stage}`}
         title={test.titleZh}
         lead={copy.lead}
       >
@@ -584,6 +654,13 @@ function Intro({ test, status, progress, onStart, savedRun, onResume }) {
               </p>
             </div>
           )}
+          {quiz && unitLeft > 0 && !status.passed && (
+            <div className="notice test-block">
+              <p>
+                {quizUnitZh(test)}还有 {unitLeft} 节课没学完。建议学完再来。你也可以现在就试一试，看看哪里还要加强。
+              </p>
+            </div>
+          )}
           {canSpeak === false && (
             <div className="notice notice--warn test-block">
               <p>{copy.noVoice}</p>
@@ -592,7 +669,7 @@ function Intro({ test, status, progress, onStart, savedRun, onResume }) {
 
           <section className="section test-intro">
             <div className="section__head">
-              <h2 className="section__title">测试内容</h2>
+              <h2 className="section__title">{quiz ? '小测内容' : '测试内容'}</h2>
               <span className="mono muted">{test.sections.length} 部分</span>
             </div>
             <ol className="test-intro__sections">
@@ -618,6 +695,7 @@ function Intro({ test, status, progress, onStart, savedRun, onResume }) {
               <li>
                 通过标准：{passRuleText(test)}。
                 {test.sections.some((s) => s.skill === 'speaking') ? '口语部分不计分。' : ''}
+                {copy.passMeaning ? ` ${copy.passMeaning}` : ''}
               </li>
               <li>一题一题做。做题时不显示对错，只显示「已作答」。声音可以重听。</li>
               {copy.extraRules.map((r) => (
@@ -653,7 +731,13 @@ function Intro({ test, status, progress, onStart, savedRun, onResume }) {
 
 /* ------------------------------------------------------------------ run */
 
-function Run({ built, flat, idx, answers, onAnswer, onSkip, onDraft, onMeta, onSkipSection, testId, onNext, onQuit }) {
+/** The name of the part after section `si` that has questions (「怎么说更得体」), else 下一部分. */
+function nextPartZh(sections, si) {
+  const next = sections.slice(si + 1).find((s) => s.questions.length)
+  return next ? `「${next.titleZh}」` : '下一部分'
+}
+
+function Run({ built, flat, idx, answers, onAnswer, onSkip, onDraft, onMeta, onSkipSection, testId, quiz, onNext, onQuit }) {
   const { q, si, qi, section } = flat[idx]
   const answer = answers[q.id]
   // A draft (writing not finished yet) is not an answer.
@@ -669,7 +753,7 @@ function Run({ built, flat, idx, answers, onAnswer, onSkip, onDraft, onMeta, onS
         <div className="test-run__top">
           <button type="button" className="btn btn--ghost btn--sm test-run__quit" onClick={onQuit}>
             <IconBack width={16} height={16} />
-            退出测试
+            {quiz ? '退出小测' : '退出测试'}
           </button>
           <span className="mono muted">
             {idx + 1} / {flat.length}
@@ -681,14 +765,14 @@ function Run({ built, flat, idx, answers, onAnswer, onSkip, onDraft, onMeta, onS
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={Math.round(fraction * 100)}
-          aria-label="测试进度"
+          aria-label={quiz ? '小测进度' : '测试进度'}
         >
           <div className="progress__bar" style={{ width: `${Math.max(3, fraction * 100)}%` }} />
         </div>
 
         <ol
           className={built.sections.length > 4 ? 'test-run__sections test-run__sections--many' : 'test-run__sections'}
-          aria-label="测试部分"
+          aria-label={quiz ? '小测部分' : '测试部分'}
         >
           {built.sections.map((s, i) => (
             <li
@@ -729,6 +813,8 @@ function Run({ built, flat, idx, answers, onAnswer, onSkip, onDraft, onMeta, onS
           testId={testId}
           onMeta={onMeta}
           onSkipSection={() => onSkipSection(si)}
+          // The S2 gate's listening is followed by reading (its text says so); a quiz names its next part.
+          nextSectionZh={quiz ? nextPartZh(built.sections, si) : null}
           answer={answer}
           onDraft={(draft) => onDraft(q.id, draft)}
           onAnswer={(value, moveFocus) => {
@@ -765,7 +851,7 @@ function Run({ built, flat, idx, answers, onAnswer, onSkip, onDraft, onMeta, onS
   )
 }
 
-function QuestionCard({ q, section, answers, testId, onMeta, onSkipSection, answer, onAnswer, onSkip, onDraft }) {
+function QuestionCard({ q, section, answers, testId, onMeta, onSkipSection, nextSectionZh, answer, onAnswer, onSkip, onDraft }) {
   const canSpeak = useCanSpeak()
   const silent = q.sounds.some((s) => isSilent(s, canSpeak))
   const [playing, setPlaying] = useState(null)
@@ -828,6 +914,7 @@ function QuestionCard({ q, section, answers, testId, onMeta, onSkipSection, answ
           onAnswer={onAnswer}
           onMeta={onMeta}
           onSkipSection={onSkipSection}
+          nextZh={nextSectionZh || '阅读'}
         />
       </div>
     )
@@ -945,6 +1032,8 @@ function QuestionCard({ q, section, answers, testId, onMeta, onSkipSection, answ
       )}
 
       {q.type === 'type-word' && <TypeWordQuestion q={q} answer={answer} onAnswer={onAnswer} />}
+      {q.type === 'choose-phrase' && <ChoosePhraseQuestion q={q} answer={answer} onAnswer={onAnswer} />}
+      {q.type === 'appropriate' && <AppropriateQuestion q={q} answer={answer} onAnswer={onAnswer} />}
       {q.type === 'choice' && <ChoiceQuestion q={q} answer={answer} onAnswer={onAnswer} />}
       {q.type === 'cloze' && <ClozeQuestion q={q} answer={answer} onAnswer={onAnswer} />}
       {q.type === 'reading' && <ReadingQuestion q={q} answer={answer} onAnswer={onAnswer} />}
@@ -967,42 +1056,6 @@ function QuestionCard({ q, section, answers, testId, onMeta, onSkipSection, answ
 }
 
 /* ------------------------------------------------------------------ result */
-
-function itemLabel(itemId) {
-  const { kind, item } = itemById(itemId)
-  if (!item) return itemId
-  if (kind === 'letter') return `${item.upper} ${item.lower}`
-  if (kind === 'pair') return `${item.a.en} / ${item.b.en}`
-  return item.en
-}
-
-function WeakItem({ itemId }) {
-  const { kind, item } = itemById(itemId)
-  if (!item) return null
-  return (
-    <li className="test-weak__item">
-      {kind === 'letter' && (
-        <AudioButton audio={item.audioSound} text={item.example?.en} ariaLabel={`播放字母 ${item.lower} 的音`} />
-      )}
-      {kind === 'word' && <AudioButton audio={item.audio} text={item.say || item.en} ariaLabel={`播放 ${item.en}`} />}
-      {(kind === 'chunk' || kind === 'lex') && (
-        <AudioButton audio={item.audio} text={item.say || item.en} ariaLabel={`播放 ${item.en}`} />
-      )}
-      {kind === 'pair' && (
-        <span className="test-weak__pair">
-          <AudioButton audio={item.a.audio} text={item.a.en} ariaLabel={`播放 ${item.a.en}`} />
-          <AudioButton audio={item.b.audio} text={item.b.en} ariaLabel={`播放 ${item.b.en}`} />
-        </span>
-      )}
-      <span className="test-weak__label" lang="en">
-        {itemLabel(itemId)}
-      </span>
-      <span className="muted test-weak__zh">
-        {kind === 'pair' ? item.focusZh : kind === 'letter' ? item.sound : item.zh}
-      </span>
-    </li>
-  )
-}
 
 function Result({ test, result, status, onAgain, built, answers = {} }) {
   const copy = gateCopy(test)

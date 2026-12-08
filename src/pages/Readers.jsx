@@ -1,17 +1,27 @@
-// #/reader (S1 graded readers and S2 series stories, by stage and unit) and #/reader/:id (read one,
-// then the comprehension questions). Content: content/s1/readers/rNN.json, content/s2/stories/stNN.json
-// (content/README.md, M2b and M3a additions). Progress and exposure: lib/readers.js.
+// #/reader (S1 graded readers, S2 series stories and S3 readers, by stage and unit) and #/reader/:id
+// (read one, then the comprehension questions). Content: content/s1/readers/rNN.json,
+// content/s2/stories/stNN.json, content/s3/readers/rNN.json (content/README.md, M2b, M3a and M4a
+// additions; S3 emails and notices show their header above the text). Progress and exposure: lib/readers.js.
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { IconBack } from '../components/Icons'
 import PageHero from '../components/PageHero'
 import NextButton from '../components/lesson/NextButton'
+import ReaderHeader from '../components/reader/ReaderHeader'
 import ReaderQuiz from '../components/reader/ReaderQuiz'
 import ReaderText from '../components/reader/ReaderText'
-import { allLessonsById, allReadersById, s2Stories } from '../content'
+import { allLessonsById, allReadersById, s2Stories, s3Readers } from '../content'
 import { stopAll } from '../lib/audio'
 import { focusQuietly, scrollBehavior } from '../lib/motion'
-import { completeReader, readerStage, readerStageOpen, readersForStage, readerStatus } from '../lib/readers'
+import {
+  completeReader,
+  READER_KIND_ZH,
+  readerStage,
+  readerStageOpen,
+  readersForStage,
+  readerStatus,
+} from '../lib/readers'
+import { useScaffoldMode } from '../lib/scaffold'
 import { useStore } from '../lib/storage'
 import './Readers.css'
 
@@ -21,8 +31,12 @@ function readerNo(r) {
   return m ? m[1] : String(r.order).padStart(2, '0')
 }
 
-/** 读物 for S1 readers, 故事 for S2 stories. */
-const noun = (r) => (readerStage(r) === 2 ? '故事' : '读物')
+/** 读物 for S1 readers, 故事 for S2 stories, the kind for S3 readers (邮件, 通知, 人物, 故事, 短文). */
+const noun = (r) => {
+  const stage = readerStage(r)
+  if (stage === 3) return READER_KIND_ZH[r.kind] || '读物'
+  return stage === 2 ? '故事' : '读物'
+}
 
 function lessonTitle(r) {
   return allLessonsById[r.afterLessonId]?.titleZh || null
@@ -68,21 +82,30 @@ const STAGES = [
     en: 'Stories',
     gate: '通过 S1 关卡后，故事会跟着 S2 的课一集集打开。下面可以先看看有哪些。',
   },
+  {
+    stage: 3,
+    title: 'S3 读物',
+    en: 'Emails, notices & stories',
+    gate: '通过 S2 关卡后，读物会跟着 S3 的课一篇篇打开。下面可以先看看有哪些。',
+  },
 ]
 
 function ReaderList() {
   const [progress] = useStore((s) => s.progress)
   const hasS2 = s2Stories.length > 0
+  const hasS3 = s3Readers.length > 0
   const stages = STAGES.filter((st) => readersForStage(st.stage).length > 0)
 
   return (
     <>
       <PageHero
-        eyebrow={hasS2 ? 'S1 – S2 · READERS' : 'S1 · READERS'}
+        eyebrow={hasS3 ? 'S1 – S3 · READERS' : hasS2 ? 'S1 – S2 · READERS' : 'S1 · READERS'}
         title="Readers"
         titleZh="读物"
         lead={
-          hasS2
+          hasS3
+            ? '用你学过的词写成的短文，只有几个新词。S1 每个单元两篇小短文，S2 是一个连续的故事，S3 有邮件、通知、人物小传、短文和故事的续篇。学完对应的课就会打开，读完做几道小题。'
+            : hasS2
             ? '用你学过的词写成的短文，只有几个新词。S1 每个单元两篇小短文，S2 是一个连续的故事。学完对应的课就会打开，读完做几道小题。'
             : '每个单元两篇小短文，用你学过的词写成，只有几个新词。学完对应的课就会打开，读完做 3 道小题。'
         }
@@ -164,7 +187,7 @@ function ReaderRow({ reader: r, status, rec, progress }) {
             {r.titleEn}
           </span>
           <span className="entry__meta">
-            {r.episode ? `第 ${r.episode} 集 · ` : ''}
+            {r.episode ? `第 ${r.episode} 集 · ` : readerStage(r) === 3 && READER_KIND_ZH[r.kind] ? `${READER_KIND_ZH[r.kind]} · ` : ''}
             {r.titleZh}
           </span>
           {status === 'locked' && <span className="readers-row__lock">{lockedText(r, progress)}</span>}
@@ -271,6 +294,8 @@ function ReaderPage({ reader }) {
 function ReaderRun({ reader, rec, progress }) {
   const questions = reader.questions || []
   const stage = readerStage(reader)
+  // 中文支架 (settings.scaffold): whether the Chinese starts shown decides the lead text below.
+  const zhShown = useScaffoldMode(stage) === 'zh'
   const [phase, setPhase] = useState('read') // 'read' | 'quiz' | 'done'
   const [run, setRun] = useState(0) // bump to answer the questions again
   const [result, setResult] = useState(null) // { correct, total, prevBest, exposed }
@@ -354,11 +379,12 @@ function ReaderRun({ reader, rec, progress }) {
             读一读
           </h2>
           <p className="muted reader-section__lead">
-            {stage === 2
+            {!zhShown
               ? '先听一遍或自己读一遍。中文默认藏起来，先试着只看英文，实在卡住再打开。不认识的词点一下。'
               : '先听一遍或自己读一遍，不懂的词点一下。中文可以先藏起来，读完再对。'}
           </p>
-          <ReaderText reader={reader} defaultZh={stage !== 2} stopRef={textStopRef} />
+          <ReaderHeader reader={reader} />
+          <ReaderText reader={reader} stage={stage} stopRef={textStopRef} />
         </section>
 
         {phase === 'read' && (

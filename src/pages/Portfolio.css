@@ -148,6 +148,31 @@
   white-space: pre-wrap;
 }
 
+/* An email: To / Subject above the preview; opened, it reads as an email (components/write/EmailView). */
+.portfolio-entry__email {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.portfolio-entry__email [lang='en'] {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  color: var(--text-soft);
+  overflow-wrap: anywhere;
+}
+
+.portfolio-entry__mail {
+  margin-top: 4px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
 .portfolio-entry__actions {
   align-items: center;
   margin-top: 6px;

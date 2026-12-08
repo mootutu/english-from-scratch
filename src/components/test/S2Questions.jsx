@@ -2,8 +2,9 @@
 // Like the rest of the gate they show no right/wrong while answering. onAnswer(value, moveFocus).
 //
 // Dialogues: each one may be played up to MAX_PLAYS times (the count is shared by its questions and
-// kept in the run's answers as "plays:<dialogueId>" = { plays, revealed }), at 0.85, one TTS voice per
-// speaker when the device has two (components/lesson/dialogueSpeech). On the dialogue's last question,
+// kept in the run's answers as "plays:<dialogueId>" = { plays, revealed }), at 0.85 (S3 quizzes: the
+// dialogue's `rate`, 0.9), one TTS voice per speaker when the device has two
+// (components/lesson/dialogueSpeech). On the dialogue's last question,
 // once all of its questions are answered, the learner may read the transcript; that locks the answers.
 // A device that can play nothing gets a way out of the whole listening section (skipped, not scored).
 import { useEffect, useRef, useState } from 'react'
@@ -68,6 +69,8 @@ function DialoguePlayer({ dialogue, plays, onPlayDelta, onFailed, locked, stopRe
   const speakers = speakerIndexMap(dialogue.lines)
   const names = Object.keys(speakers).filter(Boolean)
   const left = Math.max(0, MAX_PLAYS - plays)
+  // S3 unit quizzes set the dialogue's own rate (0.9); the S2 gate plays at DIALOGUE_RATE.
+  const rate = dialogue.rate || DIALOGUE_RATE
 
   useEffect(() => {
     let alive = true
@@ -95,7 +98,7 @@ function DialoguePlayer({ dialogue, plays, onPlayDelta, onFailed, locked, stopRe
       const l = dialogue.lines[i]
       let used = 'none'
       try {
-        used = await playLine(l, v, speakers[l.speaker] || 0, DIALOGUE_RATE)
+        used = await playLine(l, v, speakers[l.speaker] || 0, rate)
       } catch {
         used = 'none'
       }
@@ -161,7 +164,7 @@ function DialoguePlayer({ dialogue, plays, onPlayDelta, onFailed, locked, stopRe
           </p>
           <p className="muted test-dlg__who">
             {names.length >= 2 ? `${names.join(' 和 ')} 在对话` : '两个人在对话'}
-            {voices?.length >= 2 ? '，两个人的声音不一样' : ''}。语速稍慢。
+            {voices?.length >= 2 ? '，两个人的声音不一样' : ''}。{rate < 0.9 ? '语速稍慢。' : '语速接近正常。'}
           </p>
         </div>
       </div>
@@ -205,8 +208,9 @@ export function DialogueTranscript({ dialogue }) {
 /**
  * 听力对话: the dialogue's player, its questions (the current one to answer), and, once they are all
  * answered, the transcript. `section` has `dialogues` and `questions`; `answers` is the whole run.
+ * `nextZh`: what comes after the listening section (said when a silent device skips it).
  */
-export function DialogueQuestion({ q, section, answer, answers, onAnswer, onMeta, onSkipSection }) {
+export function DialogueQuestion({ q, section, answer, answers, onAnswer, onMeta, onSkipSection, nextZh = '阅读' }) {
   const canSpeak = useCanSpeak()
   const dialogues = section.dialogues || []
   const di = dialogues.findIndex((d) => d.id === q.dialogueId)
@@ -243,8 +247,8 @@ export function DialogueQuestion({ q, section, answer, answers, onAnswer, onMeta
         </p>
         <div className="notice notice--warn">
           <p>
-            这台设备没有英语发音，放不出对话，听力题只能靠猜。可以跳过整个听力部分，这部分不计分，接着做阅读。换到 iPhone 的
-            Safari 或电脑上的 Edge 可以做全部题目。
+            这台设备没有英语发音，放不出对话，听力题只能靠猜。可以跳过整个听力部分，这部分不计分，接着做{nextZh}。换到 iPhone
+            的 Safari 或电脑上的 Edge 可以做全部题目。
           </p>
         </div>
         <div className="btn-row">{skipSection}</div>

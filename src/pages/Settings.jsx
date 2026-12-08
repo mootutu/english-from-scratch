@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import AudioButton from '../components/AudioButton'
 import IpaText from '../components/IpaText'
@@ -6,6 +6,7 @@ import PageHero from '../components/PageHero'
 import { hasPregeneratedSpeech, hasRecordedWords } from '../lib/audio'
 import { downloadBackup, downloadUnreadable, importData, parseBackup } from '../lib/backup'
 import { clear as clearRecordings } from '../lib/recordings'
+import { SCAFFOLD_OPTIONS, scaffoldSetting } from '../lib/scaffold'
 import { englishVoices, hasSpeech, loadVoices, subscribeVoices } from '../lib/speech'
 import { requestPersistence, resetAll, unreadableKeys, update, useStore } from '../lib/storage'
 import './Settings.css'
@@ -142,6 +143,62 @@ function VoiceSection({ settings }) {
             <AudioButton text={SAMPLE} rate={settings.rate} label="试听" />
           </div>
         </Row>
+      </div>
+    </section>
+  )
+}
+
+/** 中文支架 (lib/scaffold.js): how much Chinese dialogues and readers show at first. */
+function ScaffoldSection({ settings }) {
+  const name = useId()
+  const value = scaffoldSetting(settings)
+  const choose = (v) =>
+    update((s) => {
+      s.settings.scaffold = v
+    })
+
+  return (
+    <section className="section" aria-labelledby="settings-scaffold">
+      <div className="section__head">
+        <h2 className="section__title" id="settings-scaffold">
+          中文支架
+        </h2>
+      </div>
+      <div className="card settings-card">
+        <fieldset className="settings-scaffold" aria-describedby={`${name}-lead`}>
+          <legend className="settings-row__title settings-scaffold__legend">对话和读物里的中文</legend>
+          <p className="settings-row__hint settings-scaffold__lead" id={`${name}-lead`}>
+            决定每次打开时中文是直接显示还是先收起。不管选哪个，都可以随时点按钮展开或收起；题目要求、语法讲解和反馈一直用中文。
+          </p>
+          <div className="settings-scaffold__options">
+            {SCAFFOLD_OPTIONS.map((o) => {
+              const id = `${name}-${o.value}`
+              return (
+                <label
+                  key={o.value}
+                  className={`settings-scaffold__option ${value === o.value ? 'is-on' : ''}`}
+                  htmlFor={id}
+                >
+                  <input
+                    type="radio"
+                    id={id}
+                    name={`${name}-scaffold`}
+                    value={o.value}
+                    checked={value === o.value}
+                    onChange={() => choose(o.value)}
+                    aria-describedby={`${id}-hint`}
+                  />
+                  <span className="settings-scaffold__text">
+                    <span className="settings-scaffold__label">{o.label}</span>
+                    <span className="settings-scaffold__hint" id={`${id}-hint`}>
+                      {o.hint}
+                    </span>
+                  </span>
+                </label>
+              )
+            })}
+          </div>
+        </fieldset>
       </div>
     </section>
   )
@@ -317,10 +374,12 @@ export default function Settings() {
 
   return (
     <>
-      <PageHero eyebrow="Settings" title="设置" lead="声音、语速、每日目标，以及学习记录的备份。" />
+      <PageHero eyebrow="Settings" title="设置" lead="声音、语速、中文支架、每日目标，以及学习记录的备份。" />
       <div className="container">
         <div className="reading">
           <VoiceSection settings={settings} />
+
+          <ScaffoldSection settings={settings} />
 
           <section className="section" aria-labelledby="settings-goal">
             <div className="section__head">

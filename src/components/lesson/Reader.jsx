@@ -1,18 +1,22 @@
 import { useState } from 'react'
 import { hasRecording, playAudio } from '../../lib/audio'
 import { useCanSpeak } from '../../lib/capability'
+import { lessonReaderScaffoldMode } from '../../lib/scaffold'
 import { IconSpeaker } from '../Icons'
 import SilentNote from './SilentNote'
 import usePlaySequence from './usePlaySequence'
 
 /**
  * Short lesson reader (C 日): tap a sentence to hear it, play the whole text, show / hide Chinese.
- * Chinese starts hidden (S2 scaffolding: 中文提示默认收起，可以点开); the toggle shows it under each sentence.
- * Props: reader {titleEn, titleZh, sentences:[{en, zh, say?, audio?}]}, stage? (1 or 2, changes the tip)
+ * Whether the Chinese starts shown follows the 中文支架 setting (lib/scaffold.js lessonReaderScaffoldMode): under
+ * 'auto' it starts hidden in every stage (a read-first exercise: 先不看中文读一遍); 一直显示中文 shows it, 中文默认收起
+ * hides it. The toggle shows / hides it under each sentence either way.
+ * Props: reader {titleEn, titleZh, sentences:[{en, zh, say?, audio?}]}, stage? (1, 2 or 3; changes the tip)
  */
 export default function Reader({ reader, stage = 1 }) {
   const sentences = reader?.sentences || []
-  const [showZh, setShowZh] = useState(false)
+  const [zhFirst] = useState(() => lessonReaderScaffoldMode(stage) === 'zh')
+  const [showZh, setShowZh] = useState(zhFirst)
   const canSpeak = useCanSpeak()
   const seq = usePlaySequence()
   const silent = canSpeak === false && !sentences.some((s) => hasRecording(s.audio))
@@ -66,9 +70,11 @@ export default function Reader({ reader, stage = 1 }) {
         ))}
       </ol>
       <p className="muted lesson-reader__tip">
-        {stage >= 2
-          ? '点任意一句单独听。先只看英文读一遍，猜一猜意思；实在读不懂的地方，再打开中文看一眼。'
-          : '点任意一句单独听。先不看中文读一遍，再打开中文核对。'}
+        {zhFirst
+          ? '点任意一句单独听。想多练读懂英文，可以先点「隐藏中文」，只看英文读一遍。'
+          : stage >= 2
+            ? '点任意一句单独听。先只看英文读一遍，猜一猜意思；实在读不懂的地方，再打开中文看一眼。'
+            : '点任意一句单独听。先不看中文读一遍，再打开中文核对。'}
       </p>
     </div>
   )

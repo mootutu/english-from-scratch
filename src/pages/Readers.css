@@ -677,3 +677,77 @@
     padding: 10px 12px 12px;
   }
 }
+
+/* S3 readers: the email / notice header above the text (components/reader/ReaderHeader.jsx) */
+
+.reader-mail,
+.reader-notice {
+  margin: 0 0 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.reader-mail {
+  padding: 12px 16px 14px;
+}
+
+.reader-mail__label,
+.reader-notice__label {
+  margin: 0 0 8px;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.reader-mail__head {
+  margin: 0;
+}
+
+.reader-mail__row {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+}
+
+.reader-mail__row dt {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.reader-mail__zh {
+  font-size: 0.72rem;
+}
+
+.reader-mail__row dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--text);
+}
+
+.reader-mail__row--subject dd {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 600;
+}
+
+.reader-notice {
+  padding: 14px 16px 16px;
+  border-width: 2px;
+  text-align: center;
+}
+
+.reader-notice__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 4.5vw, 1.5rem);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  color: var(--text);
+}

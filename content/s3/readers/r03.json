@@ -1,0 +1,97 @@
+{
+  "id": "s3-r03",
+  "stage": 3,
+  "unit": 1,
+  "order": 3,
+  "afterLessonId": "s3-u1-l3",
+  "kind": "email",
+  "header": { "from": "Anna", "to": "Lee, Ben, Nina", "subject": "Mia's surprise party on Saturday" },
+  "titleEn": "Mia's surprise party",
+  "titleZh": "Mia 的惊喜派对",
+  "sentences": [
+    { "en": "Hi everyone,", "zh": "大家好：", "say": null },
+    { "en": "Mia's birthday is on Sunday, so we're having a surprise party for her on Saturday evening.", "zh": "Mia 的生日是星期天，所以我们星期六晚上给她办一个惊喜派对。", "say": null },
+    { "en": "The party is at my home. Mia is working until six that day.", "zh": "派对在我家。那天 Mia 要上班到六点。", "say": null },
+    { "en": "I invited her for a quiet dinner at 7:30, and she thinks it's just the two of us!", "zh": "我约她七点半来我家安安静静吃顿晚饭，她以为只有我们两个人！", "say": "I invited her for a quiet dinner at seven thirty, and she thinks it's just the two of us!" },
+    { "en": "So please come early, at 7:00. Don't be late.", "zh": "所以请大家早点来，七点到。别迟到。", "say": "So please come early, at seven. Don't be late." },
+    { "en": "Here's the plan for the food.", "zh": "吃的东西是这样安排的。", "say": null },
+    { "en": "Nina is bringing a big salad, and I'm going to make some noodles and chicken.", "zh": "Nina 带一大份沙拉，我打算做些面条和鸡肉。", "say": null },
+    { "en": "Ben wrote to me last night, \"I'll bring drinks.\" Thanks, Ben!", "zh": "Ben 昨晚给我写信说：「饮料我来带。」谢谢你，Ben！", "say": null },
+    { "en": "Lee, can you come at five and help me?", "zh": "Lee，你能五点来帮帮我吗？", "say": null },
+    { "en": "The plates and forks are in a big box in my kitchen, and it's very heavy.", "zh": "盘子和叉子都在我厨房的一个大箱子里，很重。", "say": null },
+    { "en": "We can carry it together and set the table for eight people.", "zh": "我们可以一起把它搬出来，摆好八个人的餐具。", "say": null },
+    { "en": "I'm going to buy some balloons tomorrow.", "zh": "气球我明天去买。", "say": null },
+    { "en": "Now the big question: we need a cake, and Mia loves chocolate cake.", "zh": "现在有个大问题：我们需要一个蛋糕，Mia 最喜欢巧克力蛋糕。", "say": null },
+    { "en": "Who can get it?", "zh": "谁能去买？", "say": null },
+    { "en": "Please write back and tell me.", "zh": "请回信告诉我。", "say": null },
+    { "en": "And remember, it's a secret! Don't tell Mia, and don't post anything online before the party.", "zh": "还有，记住这是个秘密！别告诉 Mia，派对之前也别在网上发任何东西。", "say": null },
+    { "en": "At 7:30, we're going to turn off the lights and wait.", "zh": "七点半，我们把灯关掉，等着她。", "say": "At seven thirty, we're going to turn off the lights and wait." },
+    { "en": "Then Mia is going to come in, and we're all going to shout, \"Surprise!\"", "zh": "然后 Mia 一进门，我们就一起大喊：「惊喜！」", "say": null },
+    { "en": "It's going to be a great night!", "zh": "这一定会是个很棒的晚上！", "say": null },
+    { "en": "See you on Saturday,", "zh": "星期六见，", "say": null },
+    { "en": "Anna", "zh": "Anna", "say": null }
+  ],
+  "glossary": [
+    { "en": "secret", "zh": "秘密", "ipa": "/ˈsiːkrət/", "noteZh": "It's a secret.：这是个秘密（别说出去）。" },
+    { "en": "balloon", "zh": "气球", "ipa": "/bəˈluːn/", "noteZh": null },
+    { "en": "shout", "zh": "喊；大声叫", "ipa": "/ʃaʊt/", "noteZh": null },
+    { "en": "chocolate", "zh": "巧克力", "ipa": "/ˈtʃɑːklət/", "noteZh": "chocolate cake：巧克力蛋糕。" }
+  ],
+  "questions": [
+    {
+      "id": "s3-r03-q1",
+      "prompt": "Mia is coming at 7:30. What does she think?",
+      "options": [
+        "It's a quiet dinner with Anna.",
+        "It's a surprise party.",
+        "She is going to help Anna."
+      ],
+      "answer": 0,
+      "explainZh": "看这一句：\"I invited her for a quiet dinner at 7:30, and she thinks it's just the two of us!\"。Mia 不知道有派对，以为只是和 Anna 吃饭。"
+    },
+    {
+      "id": "s3-r03-q2",
+      "prompt": "What is Ben going to bring?",
+      "options": [
+        "a salad",
+        "drinks",
+        "balloons"
+      ],
+      "answer": 1,
+      "explainZh": "看 Ben 写的这句：\"I'll bring drinks.\"。I'll bring… 是答应要带的东西；沙拉是 Nina 带。"
+    },
+    {
+      "id": "s3-r03-q3",
+      "prompt": "What does Anna want Lee to do?",
+      "options": [
+        "get a cake",
+        "come at five and help her",
+        "make some noodles"
+      ],
+      "answer": 1,
+      "explainZh": "看这一句：\"Lee, can you come at five and help me?\"。后面说箱子很重，还要摆餐具，所以她请 Lee 早点来。"
+    },
+    {
+      "id": "s3-r03-q4",
+      "prompt": "What is the big question in Anna's email?",
+      "options": [
+        "Who can get a cake?",
+        "Who can bring drinks?",
+        "Who can make a salad?"
+      ],
+      "answer": 0,
+      "explainZh": "看这两句：\"Now the big question: we need a cake, and Mia loves chocolate cake. Who can get it?\"。饮料 Ben 已经答应带，沙拉是 Nina 带，只有蛋糕还没人负责。"
+    },
+    {
+      "id": "s3-r03-q5",
+      "prompt": "What are they going to do at 7:30?",
+      "options": [
+        "turn off the lights and wait",
+        "eat the cake",
+        "post photos online"
+      ],
+      "answer": 0,
+      "explainZh": "看这一句：\"At 7:30, we're going to turn off the lights and wait.\"。等 Mia 进门，大家再一起喊 Surprise!。"
+    }
+  ]
+}

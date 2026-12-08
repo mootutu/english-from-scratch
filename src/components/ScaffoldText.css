@@ -1,0 +1,48 @@
+/* ScaffoldText: a Chinese hint shown or collapsed by the 中文支架 setting (lib/scaffold.js) */
+
+.scaffold-text {
+  display: block;
+  min-width: 0;
+}
+
+span.scaffold-text {
+  display: inline;
+}
+
+.scaffold-text__toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.scaffold-text__toggle:hover {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.scaffold-text.is-open .scaffold-text__toggle {
+  border-style: solid;
+}
+
+.scaffold-text__body {
+  margin: 6px 0 0;
+  overflow-wrap: anywhere;
+}
+
+span.scaffold-text .scaffold-text__body {
+  margin: 0 0 0 6px;
+}
+
+.scaffold-text__body[hidden] {
+  display: none;
+}

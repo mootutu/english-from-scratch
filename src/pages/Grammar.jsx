@@ -3,19 +3,22 @@ import { Link, useParams } from 'react-router-dom'
 import GrammarCard from '../components/GrammarCard'
 import { IconArrow, IconBack } from '../components/Icons'
 import PageHero from '../components/PageHero'
-import { grammarById, grammarCards, s1Lessons } from '../content'
-import { isS1LessonUnlocked } from '../lib/learning'
+import { grammarById, grammarCards, s1Lessons, s2Lessons, s3Lessons } from '../content'
+import { isStageLessonUnlocked } from '../lib/learning'
 import { useStore } from '../lib/storage'
 import './Grammar.css'
 
-const STAGE_ZH = { 1: 'S1 · 我和我的身边' }
+const STAGE_ZH = { 1: 'S1 · 我和我的身边', 2: 'S2 · 日常生活与讲过去', 3: 'S3 · 计划、比较与办事' }
 
-/** The S1 lesson that introduces a grammar card, with its number inside the unit. */
+/** The S1 / S2 / S3 lesson that introduces a grammar card, with its number inside the unit. */
 function introducedBy(cardId) {
-  const lesson = s1Lessons.find((l) => l.grammarCardId === cardId)
-  if (!lesson) return null
-  const n = s1Lessons.filter((l) => l.unit === lesson.unit).findIndex((l) => l.id === lesson.id) + 1
-  return { lesson, label: `第 ${lesson.unit} 单元 · 第 ${n} 课` }
+  for (const list of [s1Lessons, s2Lessons, s3Lessons]) {
+    const lesson = list.find((l) => l.grammarCardId === cardId)
+    if (!lesson) continue
+    const n = list.filter((l) => l.unit === lesson.unit).findIndex((l) => l.id === lesson.id) + 1
+    return { lesson, label: `第 ${lesson.unit} 单元 · 第 ${n} 课` }
+  }
+  return null
 }
 
 /** 'learned' (B day done), 'open' (lesson reachable), 'later' (not reached yet) or 'ref' (no lesson). */
@@ -23,7 +26,7 @@ function cardStatus(intro, progress) {
   if (!intro) return 'ref'
   const rec = progress.lessons[intro.lesson.id]
   if (rec?.status === 'done' || rec?.daysDone?.includes('B')) return 'learned'
-  if (isS1LessonUnlocked(intro.lesson.id, progress)) return 'open'
+  if (isStageLessonUnlocked(intro.lesson.id, progress)) return 'open'
   return 'later'
 }
 

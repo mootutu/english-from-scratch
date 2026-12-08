@@ -5,6 +5,7 @@ import { useCanSpeak } from '../../lib/capability'
 import { scrollBehavior } from '../../lib/motion'
 import { IconSpeaker } from '../Icons'
 import '../exercises/exercises.css'
+import { scaffoldMode } from '../../lib/scaffold'
 import { getState } from '../../lib/storage'
 import {
   dialogueRates,
@@ -40,19 +41,22 @@ const rateLabel = (r) => `${r === 1 ? '1.0' : r}×`
  * Scene dialogue in three passes (docs/ROADMAP.md: 先只听，再看中文提示，最后看原文) plus an optional
  * fourth pass, shadowing (影子跟读): each line plays, then a pause of its duration × 1.5 for the learner
  * to repeat it; with role-play one speaker's lines are not played and the learner says them in the pause.
- * Speed 0.7 / 0.85 / 1.0 applies to every pass. In S2 lessons the Chinese is collapsed by default
- * (ROADMAP: S2–S3 中文提示默认收起，可以点开).
+ * Speed 0.7 / 0.85 / 1.0 applies to every pass. Whether the Chinese starts collapsed follows the 中文支架 setting
+ * (lib/scaffold.js scaffoldMode(stage)): under 'auto' S1 shows it and S2–S3 collapse it (ROADMAP: S2–S3 中文提示默认收起，
+ * 可以点开); when collapsed, passes 2–4 have a 展开中文 / 收起中文 button and each line can be opened on its own.
  * Props:
  *  - dialogue {titleZh, lines:[{speaker, name?, en, zh, say?, audio?}]}
  *  - onDone()
- *  - lessonId?: lesson id (default: the :id route param); ids starting with s2- are stage 2
+ *  - lessonId?: lesson id (default: the :id route param); ids starting with s1- / s2- / s3- give the stage
  *  - stage?: lesson stage (default: from the lesson id)
  */
 export default function DialoguePlayer({ dialogue, onDone, lessonId, stage }) {
   const params = useParams()
   const id = String(lessonId ?? params.id ?? '')
-  const lessonStage = stage ?? (id.startsWith('s2-') ? 2 : id.startsWith('s1-') ? 1 : null)
-  const zhCollapsed = lessonStage === 2
+  const idStage = /^s([1-9])-/.exec(id)
+  const lessonStage = stage ?? (idStage ? Number(idStage[1]) : null)
+  // Read once per visit: the per-view toggle below takes over from here.
+  const [zhCollapsed] = useState(() => scaffoldMode(lessonStage) === 'zh-hidden')
 
   const lines = useMemo(() => dialogue?.lines || [], [dialogue])
   const [pass, setPass] = useState(1)
@@ -177,8 +181,8 @@ export default function DialoguePlayer({ dialogue, onDone, lessonId, stage }) {
   const next =
     pass === 1
       ? {
-          // Silent device: nothing to listen to, so this opens the Chinese (expanded even in S2,
-          // where it is collapsed by default) instead of promising a hint that stays hidden.
+          // Silent device: nothing to listen to, so this opens the Chinese (expanded even where the
+          // 中文支架 setting collapses it) instead of promising a hint that stays hidden.
           label: silent ? '显示中文提示' : '第二遍：看中文提示再听',
           run: () => {
             if (silent) setShowZh(true)

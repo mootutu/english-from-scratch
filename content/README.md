@@ -510,6 +510,8 @@ collocations taught as one item (`find out`, `make a decision`, `take a photo`, 
 - Budget per lesson: about 13 entries (words + phrases) + 3 chunks, ≤16 new items (≤8 per day). Stage: about 390 lesson
   entries + 90 chunks (ROADMAP: 30 × 13, 25 readers × ~6.5 glossary words).
 - Themes add: `travel booking health work study personality appearance nature technology collocation discourse`.
+- Function words a grammar card teaches without a lexicon item: bare `be` (g_going_to, s3-u1-l1) and `will` / `'ll`
+  (g_will_offers, s3-u1-l3). They get no SRS card; check-content (`S3_GRAMMAR_WORDS`) counts them as known from that lesson on.
 
 ## s3/chunks/uN.json — same as S2 chunks.
 
@@ -577,15 +579,19 @@ line: partner lines are spoken (TTS, the partner's voice) and shown; at a learne
 task prompt) and answers:
 - **Speech** when speech recognition is available and its probe passed (lib/capability `probeRecognition` /
   `lastRecognitionProbe`): the transcript is compared with `en` and every `alts` entry, word by word (lib/compare.js);
-  ≥ 80% of the expected words in order → accepted. Otherwise the learner sees what was heard against the closest line and
-  can try again, or show the line and say it.
+  ≥ 80% of the expected words in order → accepted (lib/roleplay.js `matchSpoken(transcript, expected, { avoid })`), unless
+  the meaning changed: a `not` / `never` missing or added (`reason: 'negation'`), a person word swapped such as you → me
+  (`'person'`), or the transcript is at least as close to one of the line's non-good `choices` (`avoid`) as to the line
+  (`'avoid'`). Otherwise the learner sees what was heard against the closest line (and, for a rejection, why in Chinese)
+  and can try again, or show the line and say it.
 - **Choose** otherwise: the learner picks the line from 3 sentences (the right one plus two other plausible lines),
   can record themself (RecordCompare / MediaRecorder; skipped without a microphone) and continue.
 - At a line with `choices`, the appropriateness choice comes first (3 options, notes shown after choosing), then the
   learner says (or chooses) the good line.
 - End: a summary (lines done, appropriateness choices right, what to practise) and
   `progress.roleplay[lessonId] = { doneAt, best, last, mode: 'speech' | 'choose' }` (best/last = share of learner lines
-  accepted on the first try, 0..1). The learner may run it again and may swap roles (no alts/choices for the other side).
+  accepted on the first try, 0..1). The learner may run it again and may swap roles (no alts/choices for the other side);
+  a swapped-role run only logs its minutes and leaves `progress.roleplay` unchanged.
 S3 lessons show a 角色扮演 step on day C (after the dialogue review) that opens or embeds the role-play.
 
 ## 中文支架 (scaffold) — `settings.scaffold`
@@ -602,17 +608,17 @@ with a short explanation. Task prompts, grammar-card explanations and feedback s
 ```json
 { "id": "wt_s3_invite_reply", "stage": 3, "afterLessonId": "s3-u1-l5", "kind": "email", "level": 1,
   "titleZh": "回复一封邀请", "titleEn": "Reply to an invitation",
-  "promptZh": "Anna 请你周六去她家吃晚饭。写 60–80 词回复她：接受邀请，问时间和要带什么。",
+  "promptZh": "Anna 请你周六去她家吃晚饭。写 40–70 词回复她：接受邀请，问时间和要带什么。",
   "email": { "to": "Anna", "subject": "Re: Dinner on Saturday", "requireSubject": true },
   "frame": "Hi Anna,\n\nThanks for your email. I'd love to ___ on Saturday. What time ___?\n…\n\nBest,\n___",
   "blanksZh": ["写你想做的事：come / join you", "…"],
   "parts": [ { "labelZh": "开头", "hintZh": "感谢对方来信", "bank": ["Thanks for your email.", "It was great to hear from you."] } ],
-  "minWords": 60, "maxWords": 80,
+  "minWords": 50, "maxWords": 70,
   "checklistZh": ["有称呼：Hi Anna,", "…（最多 8 条）"],
   "anchors": { "fail": { "en": "…", "noteZh": "…" }, "pass": { "en": "…", "noteZh": "…" }, "good": { "en": "…", "noteZh": "…" } },
   "feedbackFocusZh": ["邮件格式：称呼、正文、结尾", "be going to / will 有没有用对"] }
 ```
-Three levels (ROADMAP 从填空到半开放再到自由写):
+Three levels (ROADMAP 从填空到半开放再到自由写; 60–80 words; level 1 is fill-in and may use 40–70):
 - **level 1 (fill in)**: `frame` with `___` blanks; the learner fills each blank (inline inputs, `blanksZh[i]` as the hint);
   the filled frame is the email. `parts` optional.
 - **level 2 (semi-open)**: `parts` (greeting, purpose, details, closing…), each with `labelZh`, `hintZh` and a phrase

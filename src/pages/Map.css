@@ -335,3 +335,68 @@
   font-size: 0.85rem;
   color: var(--text-soft);
 }
+
+/* ---------- S3: role-play links, units being made, unit quizzes ---------- */
+
+.map-roleplay {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  margin: -6px 0 0;
+  padding: 6px 4px 10px 68px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.88rem;
+  color: var(--text-soft);
+  transition: background-color 0.3s var(--ease);
+}
+
+.map-roleplay:hover {
+  background: var(--surface);
+}
+
+.map-roleplay__label {
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+}
+
+.map-roleplay .chip {
+  white-space: nowrap;
+}
+
+/* The lesson row above the role-play link: no line between them, so they read as one item. */
+li:has(> .map-roleplay) > .map-lesson {
+  border-bottom-color: transparent;
+}
+
+.map-unit__making {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 10px;
+  margin: 0;
+  padding: 14px 4px;
+  border-top: 1px dashed var(--line-strong);
+  border-bottom: 1px dashed var(--line-strong);
+  font-size: 0.88rem;
+}
+
+.map-unit--making .map-unit__title {
+  color: var(--muted);
+}
+
+.map-quiz.is-lit {
+  box-shadow: inset 3px 0 0 var(--ok);
+}
+
+.map-quiz.is-lit .entry__index {
+  color: var(--ok-ink);
+}
+
+@media (max-width: 420px) {
+  .map-roleplay {
+    padding-left: 16px;
+  }
+}

@@ -133,3 +133,82 @@
   align-items: center;
   min-height: 40px;
 }
+
+/* 中文支架: a radio group, one option per row with its explanation */
+
+.settings-scaffold {
+  margin: 0;
+  padding: 18px 0;
+  border: 0;
+  min-width: 0;
+}
+
+.settings-scaffold__legend {
+  padding: 0;
+}
+
+.settings-scaffold__lead {
+  margin: 4px 0 14px;
+}
+
+.settings-scaffold__options {
+  display: grid;
+  gap: 8px;
+}
+
+.settings-scaffold__option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 44px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.settings-scaffold__option:hover {
+  border-color: var(--text);
+}
+
+.settings-scaffold__option.is-on {
+  border-color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--text);
+}
+
+.settings-scaffold__option input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--text);
+}
+
+.settings-scaffold__option:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.settings-scaffold__option input:focus-visible {
+  outline: none;
+}
+
+.settings-scaffold__text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.settings-scaffold__label {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.settings-scaffold__hint {
+  font-size: 0.85rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}

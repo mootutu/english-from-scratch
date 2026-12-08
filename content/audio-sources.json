@@ -1,5 +1,5 @@
 {
-  "_note": "Wikimedia Commons sources for recordings. Run `npm run fetch:audio` to download MP3 transcodes into public/audio and regenerate audio-manifest.json, audio-credits.json and docs/audio-credits.md. Words (phonics words, pairs, sight words, single-word S1/S2 lexicon entries, and both forms of the S2 irregular verbs) default to File:En-us-<word>.ogg; \"wordOverrides\" picks another US recording when there is no En-us file or it is faulty. \"ttsOnly\" lists words with no trustworthy US recording (they stay on TTS, with the reason shown in docs/audio-credits.md). \"pathOverrides\" maps one audio path to a recording when the word's default would be wrong (a past form spelt like its base form: words/read_past.mp3 would be File:En-us-read-past.ogg, used once a verb's audioPast points there). \"speakers\" notes the accent of Lingua Libre speakers. Use \"authors\" to override an author when Commons metadata lacks one.",
+  "_note": "Wikimedia Commons sources for recordings. Run `npm run fetch:audio` to download MP3 transcodes into public/audio and regenerate audio-manifest.json, audio-credits.json and docs/audio-credits.md. Words (phonics words, pairs, sight words, single-word S1/S2/S3 lexicon entries (S3 phrases, type \"phrase\", stay on TTS), and both forms of the S2 irregular verbs) default to File:En-us-<word>.ogg; \"wordOverrides\" picks another US recording when there is no En-us file or it is faulty. \"ttsOnly\" lists words with no trustworthy US recording (they stay on TTS, with the reason shown in docs/audio-credits.md). \"pathOverrides\" maps one audio path to a recording when the word's default would be wrong (a past form spelt like its base form: words/read_past.mp3 would be File:En-us-read-past.ogg, used once a verb's audioPast points there). \"speakers\" notes the accent of Lingua Libre speakers. Use \"authors\" to override an author when Commons metadata lacks one.",
   "wordOverrides": {
     "fan": "File:LL-Q1860 (eng)-Grendelkhan-fan.wav",
     "black": "File:LL-Q1860 (eng)-Grendelkhan-black.wav",
@@ -41,7 +41,8 @@
     "boil": "File:LL-Q1860 (eng)-Simplificationalizer-boil.wav",
     "charger": "File:LL-Q1860 (eng)-Simplificationalizer-charger.wav",
     "karaoke": "File:LL-Q1860 (eng)-Simplificationalizer-karaoke.wav",
-    "tofu": "File:LL-Q1860 (eng)-Simplificationalizer-tofu.wav"
+    "tofu": "File:LL-Q1860 (eng)-Simplificationalizer-tofu.wav",
+    "neighbor": "File:LL-Q1860 (eng)-Grendelkhan-neighbor.wav"
   },
   "pathOverrides": {
     "words/read_past.mp3": "File:En-us-read-past.ogg"
@@ -60,7 +61,8 @@
     "address": "En-us-address.ogg is /əˈdɹɛs/ (Wiktionary lists it under that IPA); S2 teaches /ˈædres/. Grendelkhan's recording stresses the first syllable (louder, longer first vowel; checked against his concert and insist/instead).",
     "invite": "En-us-invite.ogg is the noun /ˈɪnvaɪt/ (Wiktionary, Etymology 2); S2 teaches the verb /ɪnˈvaɪt/. Grendelkhan's recording stresses the second syllable (same pitch and loudness pattern as his insist/instead, unlike his address/concert).",
     "house, entrance": "En-us-house.ogg and En-us-entrance.ogg do not exist; En-us-house-noun.ogg (/haʊs/) and En-us-entrance-noun.ogg (/ˈentrəns/, not the verb /ɪnˈtræns/) are the nouns S2 teaches.",
-    "beef, bored, concert, downtown, restaurant, boil, charger, karaoke, tofu": "No En-us file on Commons; a Lingua Libre recording by a US speaker (see \"speakers\"). concert is the noun (first-syllable stress)."
+    "beef, bored, concert, downtown, restaurant, boil, charger, karaoke, tofu": "No En-us file on Commons; a Lingua Libre recording by a US speaker (see \"speakers\"). concert is the noun (first-syllable stress).",
+    "neighbor": "En-us-neighbor.ogg does not exist (En-us-neighbour.ogg is the British spelling); a Lingua Libre recording of exactly \"neighbor\" by a US speaker (see \"speakers\")."
   },
   "ttsOnly": {
     "Canadian": "Commons 只有加拿大口音的录音（En-ca-Canadian.oga，En-us-Canadian.ogg 只是跳转到它），没有美式录音。",
@@ -80,7 +82,12 @@
     "spicy": "Commons 上只有英格兰南部口音的 Lingua Libre 录音（Vealhurl）和口音未核实的录音，没有可确认的美式录音。",
     "tennis": "Commons 上只有英格兰南部口音的 Lingua Libre 录音（Vealhurl）和口音未核实的录音，没有可确认的美式录音。",
     "tourist": "Commons 上只有英格兰南部口音的 Lingua Libre 录音（Vealhurl）和口音未核实的录音，没有可确认的美式录音。",
-    "windy": "Commons 上只有澳大利亚口音的录音（En-au-windy.ogg）和口音未核实的 Lingua Libre 录音，没有可确认的美式录音。"
+    "windy": "Commons 上只有澳大利亚口音的录音（En-au-windy.ogg）和口音未核实的 Lingua Libre 录音，没有可确认的美式录音。",
+    "countryside": "Commons 上只有英式录音（En-uk-countryside.ogg），没有美式录音。",
+    "grandparents": "Commons 上没有这个词的录音（En-us-grandparents.ogg 不存在，Lingua Libre 的美国发音人也没有录）。",
+    "snack": "Commons 上只有英格兰南部口音的 Lingua Libre 录音（Vealhurl）和口音未核实的录音（Wodencafe），没有可确认的美式录音。",
+    "outdoors": "Commons 上只有英格兰南部口音的 Lingua Libre 录音（Vealhurl）和口音未核实的录音（Wodencafe），没有可确认的美式录音。",
+    "bowling": "Commons 上只有澳大利亚口音（En-au-bowling.ogg）和加拿大口音（En-ca-bowling.ogg）的录音，没有美式录音。"
   },
   "speakers": {
     "Grendelkhan": "美国 Connecticut 口音（据 Wiktionary 对其录音的口音标注）",
@@ -111,7 +118,8 @@
     "File:En-us-eye.ogg": "Muke Tever (User:Muke)",
     "File:En-us-evening (noun).ogg": "Muke Tever (User:Muke)",
     "File:En-us-give.ogg": "Muke Tever (User:Muke)",
-    "File:En-us-took.ogg": "Dvortygirl"
+    "File:En-us-took.ogg": "Dvortygirl",
+    "File:En-us-surprise.ogg": "Muke Tever (User:Muke)"
   },
   "isolatedSounds": {
     "_note": "Isolated phonics sounds (one sound per file) used for phonemes and letter sounds. Files are copied unmodified.",

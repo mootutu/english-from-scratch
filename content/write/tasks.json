@@ -456,5 +456,61 @@
       "First … Then … 的用法和逗号",
       "am / is / are 有没有漏掉或多加"
     ]
+  },
+  {
+    "id": "wt_s3_invite_reply",
+    "stage": 3,
+    "afterLessonId": "s3-u1-l5",
+    "kind": "email",
+    "level": 1,
+    "titleZh": "回复一封邀请",
+    "titleEn": "Reply to an invitation",
+    "promptZh": "Anna 来信：Would you like to come to dinner at my place on Saturday? 写 40–70 词回复她：先道谢、接受邀请，说说你星期六的安排，问几点吃饭、要不要带点什么，最后说你很期待。每个空填一个词组或一句话，填完就是一封完整的邮件。",
+    "email": { "to": "Anna", "subject": "Re: Dinner on Saturday", "requireSubject": true },
+    "frame": "Hi Anna,\n\nThanks for ___. I'd love to ___ on Saturday. ___\n\nWhat time ___? Can I bring ___? ___\n\nI'm really ___ it. See you on Saturday!\n\nBest,\n___",
+    "blanksZh": [
+      "谢谢她的什么：她的邮件，或者她的邀请（前面加 your 或 the）",
+      "接受邀请：to 后面接动词原形，说你要来（吃晚饭）",
+      "一两句话说你星期六的安排，让她知道你什么时候有空：早就打算好的事用 going to，约好的事用 I'm + -ing",
+      "问几点：问晚饭几点开始，或者问你几点可以到（注意疑问句的语序）",
+      "问要不要带东西，或者说出一样你想带的吃的、喝的",
+      "再加一两句：主动说你能帮什么忙（I'll + 动词原形），或者说说你想带的东西",
+      "说你很期待：用本单元第 5 课学的那个短语，I'm 后面用 -ing 形式",
+      "你的名字（英文名或拼音，首字母大写）"
+    ],
+    "minWords": 40,
+    "maxWords": 70,
+    "checklistZh": [
+      "称呼单独一行，名字后面用逗号：Hi Anna,",
+      "先道谢，再接受：I'd love to + 动词原形（不写 I want to come，也不写 I'd love.）",
+      "说安排用 going to 或 I'm + -ing，主动帮忙用 I'll + 动词原形",
+      "问题的语序对，句末用英文问号：What time is dinner? Can I bring something?",
+      "用 I'm looking forward to it. 说你很期待",
+      "结束语 Best, 单独一行，下一行写你的名字",
+      "句首和 I 大写，全部用英文标点（, . ?）",
+      "40–70 词（称呼、结尾和名字也算）"
+    ],
+    "anchors": {
+      "fail": {
+        "en": "Anna，I get your email. I want to come to your dinner on Saturday. I am go to visit my grandparents in the morning, I am free in the afternoon. Tell me the time. What I bring？ I will bring a cake from the store near my home. I want to eat your dumplings, too. I am really look forward to it.\nLee",
+        "noteZh": "意思大概清楚，可是还不像一封得体的邮件。① 没有称呼和结尾：第一行单独写 Hi Anna,（英文逗号），最后写 Best, 再换一行写名字。② I want to come 只是在说自己想要，接受邀请要先道谢，再说 I'd love to come to dinner.；I want to eat your dumplings 也太直接了。③ Tell me the time. 像命令，礼貌地问 What time is dinner?；What I bring 的语序不对，写成 Can I bring something?（can 放到 I 前面）。④ 开头不说 I get your email，英文邮件常用 Thanks for your email.；I am go to visit 少了 going：I'm going to visit…；期待要说 I'm really looking forward to it.（用 -ing）。⑤ ， 和 ？ 是中文标点，换成英文的 , 和 ?；两句话不能只用逗号连起来，中间加 but。"
+      },
+      "pass": {
+        "en": "Hi Anna,\n\nThanks for your email and the invitation. I'd love to come to dinner at your place on Saturday. I'm working on Saturday morning, but I'm free in the afternoon.\n\nWhat time is dinner? Can I bring something? I can make a salad, or I can buy some fruit.\n\nI'm really looking forward to it. See you on Saturday!\n\nBest,\nLee",
+        "noteZh": "达标：称呼、正文、结束语和名字都在；先道谢再用 I'd love to 接受；用 I'm working 说约好的安排；两个问题语序正确、礼貌；标点全是英文的。可以再主动说一件你能帮的忙（I'll …），邮件会更热情。"
+      },
+      "good": {
+        "en": "Hi Anna,\n\nThanks for the kind invitation. I'd love to join you for dinner on Saturday. I'm going to visit my grandparents in the morning, but I'm coming back after lunch.\n\nWhat time is dinner? Can I bring something, maybe a salad or some fruit? I'll come a little early and help you set the table.\n\nI'm really looking forward to it. See you on Saturday!\n\nBest,\nLee",
+        "noteZh": "优秀：三种将来说法各用在合适的地方：going to 说早就打算好的事，I'm coming back 说定好的安排，I'll come… and help you 当场主动帮忙；问带什么时顺便给出两个选择，对方好回答；join you for dinner、set the table 用上了本单元的说法；语气热情又礼貌。"
+      }
+    },
+    "feedbackFocusZh": [
+      "邮件格式：称呼（Hi Anna,）、正文、结束语（Best,）和署名各占一行",
+      "接受邀请的说法：先道谢，再用 I'd love to + 动词原形，最后 I'm looking forward to it.",
+      "be going to、I'm + -ing（说安排）和 will（主动帮忙）有没有用对",
+      "疑问句的语序：What time is dinner? Can I bring something?",
+      "语气是否礼貌、友好，有没有像命令的句子（Tell me…）",
+      "大小写和英文标点"
+    ]
   }
 ]

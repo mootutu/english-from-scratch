@@ -1,0 +1,610 @@
+/* Role-play (components/roleplay). Prefix: rp- */
+
+.rp {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  scroll-margin-top: 80px;
+}
+
+.rp-phase-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+.rp-phase-title:focus {
+  outline: none;
+}
+
+.rp-phase-title:focus-visible {
+  outline: 2px solid var(--info);
+  outline-offset: 4px;
+}
+
+.rp-missing {
+  margin: 0;
+}
+
+.rp-next {
+  margin-top: 24px;
+}
+
+.rp-link-btn {
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  color: var(--text-soft);
+}
+
+/* ---------- Intro ---------- */
+
+.rp-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.rp-option {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.rp-option__label {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.rp-segmented {
+  flex-wrap: wrap;
+}
+
+.rp-segmented button {
+  min-height: 40px;
+  height: auto;
+  padding: 0 14px;
+  font-size: 0.88rem;
+}
+
+.rp-segmented .mono {
+  font-size: 0.78rem;
+}
+
+.rp-scene {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.rp-scene p {
+  margin: 0;
+}
+
+.rp-scene__text {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.rp-scene__orig {
+  margin-top: 6px !important;
+  font-size: 0.88rem;
+}
+
+.rp-scene__goals-title {
+  margin-top: 14px !important;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.rp-scene__goals {
+  margin: 6px 0 0;
+  padding-left: 1.3em;
+  line-height: 1.7;
+}
+
+.rp-scene__how {
+  margin-top: 12px !important;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.rp-mode {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.rp-mode__title {
+  margin: 0;
+  font-weight: 500;
+}
+
+.rp-mode__text {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.rp-mode__status {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
+.rp-mode__status:empty {
+  display: none;
+}
+
+.rp-intro__record {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+/* ---------- Run ---------- */
+
+.rp-running {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.rp-running__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rp-running__silent {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.rp-run {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rp-run__meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.8rem;
+}
+
+.rp-run__meta .mono {
+  flex: none;
+}
+
+.rp-run__progress {
+  flex: 1;
+}
+
+.rp-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rp-line {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  max-width: 88%;
+  min-width: 0;
+  scroll-margin: 80px 0 24px;
+}
+
+.rp-line.is-mine {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.rp-line__who {
+  padding: 0 6px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.rp-line__bubble {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px 16px 16px 4px;
+  background: var(--surface);
+  color: var(--text);
+  overflow-wrap: anywhere;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.rp-line.is-mine .rp-line__bubble {
+  border-radius: 16px 16px 4px 16px;
+  background: var(--surface-strong);
+}
+
+.rp-line.is-playing .rp-line__bubble,
+.rp-line.is-current .rp-line__bubble--turn {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+}
+
+.rp-line__bubble--turn {
+  min-width: 96px;
+  min-height: 42px;
+  justify-content: center;
+}
+
+.rp-line__dots {
+  color: var(--accent-ink);
+  font-size: 0.85rem;
+}
+
+.rp-line__play {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 32px;
+  margin: 0;
+  padding: 0 26px 0 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rp-line__play:disabled {
+  padding-right: 0;
+  cursor: default;
+}
+
+.rp-line__icon {
+  position: absolute;
+  top: 4px;
+  right: 0;
+  color: var(--muted);
+}
+
+.rp-line__en {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  line-height: 1.45;
+}
+
+.rp-line__zh {
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.rp-line.is-mine .rp-line__zh {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.rp-line__zh-btn {
+  align-self: flex-start;
+  min-height: 32px;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.82rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.rp-line__mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  color: var(--accent-ink);
+}
+
+.rp-line__mark.is-ok {
+  color: var(--ok-ink);
+}
+
+/* ---------- Learner turn ---------- */
+
+.rp-turn {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  scroll-margin: 80px 0 24px;
+}
+
+.rp-turn__title {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--accent-ink);
+}
+
+.rp-turn__title:focus {
+  outline: none;
+}
+
+.rp-turn__title:focus-visible {
+  outline: 2px solid var(--info);
+  outline-offset: 4px;
+}
+
+.rp-turn__body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.rp-turn__task {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.rp-turn__task-label {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.rp-turn__how {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-soft);
+}
+
+.rp-turn__replay {
+  margin-top: -6px;
+}
+
+.rp-turn__switch {
+  margin-top: -4px;
+}
+
+.rp-turn__next {
+  margin-top: 4px;
+}
+
+.rp-appr,
+.rp-choose,
+.rp-speak,
+.rp-say {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.rp-appr__title {
+  margin: 0;
+  font-weight: 500;
+}
+
+.rp-appr__option {
+  align-items: flex-start;
+}
+
+.rp-appr__option .ex-choice__letter {
+  margin-top: 2px;
+}
+
+.rp-appr__body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.rp-appr__note {
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
+.rp-appr__note .chip {
+  margin-right: 6px;
+  padding: 1px 8px;
+}
+
+/* The notes are part of the answer: keep the dimmed options readable. */
+.rp-appr__option.is-dim {
+  opacity: 0.8;
+}
+
+.rp-feedback p {
+  overflow-wrap: anywhere;
+}
+
+.rp-model {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.rp-model__en {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.rp-speak__controls {
+  align-items: center;
+}
+
+.rp-speak__btn--live {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.rp-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.rp-dot.is-live {
+  animation: rp-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes rp-pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rp-dot.is-live {
+    animation: none;
+  }
+}
+
+.rp-speak__live {
+  margin: 0;
+  min-height: 1.5em;
+  font-size: 0.92rem;
+  color: var(--text-soft);
+  overflow-wrap: anywhere;
+}
+
+.rp-speak__error {
+  margin: 0;
+}
+
+.rp-record {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.rp-record > .record-compare {
+  align-self: stretch;
+}
+
+.rp-record__none {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+/* ---------- Summary ---------- */
+
+.rp-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rp-summary__lead {
+  margin: 0 0 12px;
+}
+
+.rp-summary__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.rp-summary__stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rp-summary__stats dt {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.rp-summary__stats dd {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.rp-practise__title {
+  margin: 0 0 8px;
+  font-weight: 500;
+}
+
+.rp-practise__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rp-practise__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.rp-practise__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.rp-practise__en {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+
+.rp-practise__zh,
+.rp-practise__alts {
+  font-size: 0.88rem;
+  color: var(--text-soft);
+  overflow-wrap: anywhere;
+}
+
+.rp-practise__none {
+  margin: 0;
+}
+
+.rp-summary__actions {
+  margin-top: 4px;
+}

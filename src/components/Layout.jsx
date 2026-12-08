@@ -41,15 +41,15 @@ const IconBook = (p) => (
   </svg>
 )
 
-/** Paths that belong to the "课程" tab (its link target changes with progress): S0 phonics, S1 and S2
- * lessons (/lesson/s1-… and /lesson/s2-…), gates, readers and S2 stories. */
-const COURSE_PREFIXES = ['/phonics', '/lesson/', '/test/', '/reader']
+/** Paths that belong to the "课程" tab (its link target changes with progress): S0 phonics, S1–S3
+ * lessons (/lesson/s1-… …), gates and unit quizzes, readers and S2 stories, S3 role-plays. */
+const COURSE_PREFIXES = ['/phonics', '/lesson/', '/test/', '/reader', '/dialogue/']
 const isCoursePath = (pathname) => COURSE_PREFIXES.some((p) => pathname === p || pathname.startsWith(p.endsWith('/') ? p : `${p}/`))
 
 /**
  * Navigation. `tab`: shown in the mobile tab bar (keep ≤ 6). `wide`: header nav only from 1024px
  * (760–1023px shows the core set). `course`: link target and active state computed from progress.
- * stage: 0 (phonics), 1 (S1 open) or 2 (S2 open), see lib/today.currentStage.
+ * stage: 0 (phonics), 1 (S1 open), 2 (S2 open) or 3 (S3 open), see lib/today.currentStage.
  */
 function navItems(stage, coursePath) {
   const inS1 = stage >= 1
@@ -89,15 +89,19 @@ const TITLES = {
   '/portfolio': '我的作品集',
   '/links': '站外资源',
   '/irregular': '不规则动词',
+  '/progress': '我的进度',
 }
 
 const PREFIX_TITLES = [
   ['/phonics/', '拼读课'],
   ['/lesson/', '课程'],
   ['/grammar/', '语法卡'],
+  // Unit quizzes share the test route: quiz_… ids are 单元小测, not a stage gate.
+  ['/test/quiz_', '单元小测'],
   ['/test/', '关卡'],
   ['/reader/', '读物'],
   ['/write/', '写作'],
+  ['/dialogue/', '角色扮演'],
 ]
 
 function pageZh(pathname) {
@@ -237,6 +241,8 @@ export default function Layout() {
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, justifyContent: 'space-between' }}>
           <span>English from Scratch · 从零开始学英语</span>
           <span>
+            <Link to="/progress" className="text-link">我的进度</Link>
+            {' · '}
             <Link to="/settings" className="text-link">设置与备份</Link>
             {' · '}
             <a className="text-link" href="https://github.com/mootutu/english-from-scratch">GitHub</a>

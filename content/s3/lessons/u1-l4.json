@@ -1,0 +1,154 @@
+{
+  "id": "s3-u1-l4",
+  "stage": 3,
+  "unit": 1,
+  "order": 4,
+  "titleZh": "明天去哪儿玩",
+  "titleEn": "Why don't we go bowling?",
+  "canDo": [
+    "我能用 Let's…、Why don't we…?、How about…ing?、We could… 提建议，知道每种说法后面接什么形式。",
+    "我能接受建议（Good idea!），也能委婉地不同意（I'm not sure about that.），再提一个别的主意。",
+    "我能把决定权交给对方：It's up to you."
+  ],
+  "dialogue": {
+    "titleZh": "星期六上午，Mia 下了夜班，在咖啡店",
+    "lines": [
+      { "speaker": "A", "name": "Mia", "en": "I'm free tomorrow. Let's do something fun!", "zh": "我明天有空。我们去玩点什么吧！", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Why don't we go to the art exhibition downtown?", "zh": "我们去看市中心的那个美术展怎么样？", "say": null,
+        "alts": ["Why don't we go to the art exhibition?", "How about going to the art exhibition downtown?", "We could go to the art exhibition downtown."],
+        "choices": [
+          { "en": "Why don't we go to the art exhibition downtown?", "level": "good", "noteZh": "Why don't we…? 是友好的建议，把决定留给 Mia，语气很自然。" },
+          { "en": "Go to the art exhibition.", "level": "blunt", "noteZh": "意思是去看展，可是祈使句像在下命令，没给 Mia 留商量的余地。" },
+          { "en": "Do you go to art exhibitions?", "level": "wrong", "noteZh": "这句问的是 Mia 平时有没有看展的习惯，她听不出你在提议明天去。" }
+        ]
+      },
+      { "speaker": "A", "name": "Mia", "en": "I'm not sure about that. Exhibitions are a little boring for me.", "zh": "这个我不太想去。展览对我来说有点无聊。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "OK. How about going bowling? Or we could see a show at the theater.", "zh": "好吧。那去打保龄球怎么样？或者我们可以去剧院看场演出。", "say": null,
+        "alts": ["OK. How about going bowling? Or we could go to the theater.", "OK. Why don't we go bowling? Or we could see a show at the theater."]
+      },
+      { "speaker": "A", "name": "Mia", "en": "Bowling! Good idea! And we could eat out after that. There's a night market nearby. I love eating outdoors.", "zh": "保龄球！好主意！打完我们还可以去外面吃饭。附近有个夜市，我喜欢在露天吃东西。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Great. The street food there is delicious, but we usually wait in line for a long time.", "zh": "好啊。那儿的小吃很好吃，不过一般要排很久的队。", "say": null,
+        "alts": ["Great. The street food there is really good, but we usually wait in line for a long time."]
+      },
+      { "speaker": "A", "name": "Mia", "en": "Then let's go early. How about four o'clock? Or five?", "zh": "那我们早点去吧。四点怎么样？还是五点？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "It's up to you. Four works for me.", "zh": "你定吧。四点我可以。", "say": null,
+        "alts": ["It's up to you. Four o'clock works for me.", "It's up to you. Four is OK."],
+        "choices": [
+          { "en": "It's up to you. Four works for me.", "level": "good", "noteZh": "把决定权交给 Mia，再说一句四点也可以，又随和又清楚。" },
+          { "en": "You decide.", "level": "blunt", "noteZh": "意思也是让 Mia 来定，可是只有两个词，像在下命令，听起来有点冷淡。先说 It's up to you.，再说自己哪个时间可以，就友好多了。" },
+          { "en": "It's up to me.", "level": "wrong", "noteZh": "up to me 是「由我决定」，意思反了，Mia 会以为你要自己定时间。" }
+        ]
+      },
+      { "speaker": "A", "name": "Mia", "en": "OK, four o'clock. I'll send you the address.", "zh": "好，就四点。我把地址发给你。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Sounds good. I won't be late!", "zh": "好啊。我不会迟到的！", "say": null,
+        "alts": ["Sounds good. See you tomorrow!", "Great. I won't be late!", "Sounds good. See you then!"]
+      }
+    ]
+  },
+  "roleplay": {
+    "learner": "B",
+    "sceneZh": "你是 Lee。星期六上午，护士 Mia 刚下夜班，你们在咖啡店商量明天去哪儿玩。",
+    "goalsZh": ["用 Why don't we…? / How about…ing? / We could… 提建议", "Mia 不想去时，换一个建议", "她问时间时，把决定交给她"]
+  },
+  "newItems": {
+    "A": ["ch_good_idea", "ch_im_not_sure_about_that", "ch_its_up_to_you", "lx_idea", "lx_art", "lx_exhibition", "lx_boring", "lx_bowling"],
+    "B": ["lx_show_n", "lx_theater", "lx_eat_out", "lx_night_market", "lx_nearby", "lx_street_food", "lx_wait_in_line", "lx_outdoors"]
+  },
+  "grammarCardId": "g_suggestions",
+  "pron": {
+    "titleZh": "提建议的语调：友好、不命令",
+    "pointsZh": [
+      "Why don't we…? 虽然是问句，但不是在问原因，句末一般用降调，don't 读得很轻：why don't we → /waɪ doʊn(t) wi/，重音落在后面的动词和名词上：Why don't we GO to the EXhiBItion?",
+      "How about…? 和 Let's… 的重音也在后面的动词上：How about GOing BOWLing? Let's GO EARly.",
+      "同一句话，语调平平、没有起伏，听起来像在下命令或不耐烦；声音稍微高一点、句中有起伏，听起来就友好。跟读时试着用两种语调各读一遍，比较一下。",
+      "It's UP to YOU. 重读 up 和 you，句末下降，语气轻松。"
+    ],
+    "examples": [
+      { "en": "Why don't we go to the art exhibition downtown?", "ipa": "/waɪ doʊnt wi ˈɡoʊ tə ði ˈɑːrt ˌeksɪˈbɪʃən ˌdaʊnˈtaʊn/" },
+      { "en": "How about going bowling?", "ipa": "/haʊ əˈbaʊt ˈɡoʊɪŋ ˈboʊlɪŋ/" },
+      { "en": "Let's go early.", "ipa": "/lets ˈɡoʊ ˈɝːli/" },
+      { "en": "It's up to you.", "ipa": "/ɪts ˈʌp tə ˈjuː/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s3-u1-l4-e1", "day": "A", "type": "listenPick", "itemId": "ch_its_up_to_you", "optionIds": ["ch_its_up_to_you", "ch_it_depends", "ch_its_not_far", "ch_its_really_nice"], "explainZh": "It's up to you. 是「你决定吧」。It depends. 是「看情况」，It's not far. 是「不远」。", "tag": "listening" },
+    { "id": "s3-u1-l4-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "idea", "right": "主意；想法" },
+      { "left": "art", "right": "艺术；美术" },
+      { "left": "exhibition", "right": "展览" },
+      { "left": "boring", "right": "无聊的" },
+      { "left": "bowling", "right": "保龄球" }
+    ], "tag": "vocab" },
+    { "id": "s3-u1-l4-e3", "day": "A", "type": "choice", "prompt": "朋友说 Let's go bowling!，你觉得这个主意不错。你说：", "options": ["Good idea!", "I'm not sure about that.", "It's up to me."], "answer": 0, "explainZh": "同意别人的建议说 Good idea!。I'm not sure about that. 是委婉地不同意；It's up to me. 是「我来决定」。", "tag": "chunk" },
+    { "id": "s3-u1-l4-e4", "day": "A", "type": "choice", "prompt": "朋友想去看展览，你不太想去。比较礼貌的说法是：", "options": ["I'm not sure about that.", "Good idea!", "It's up to you."], "answer": 0, "explainZh": "不太同意时说 I'm not sure about that.，比直接说 No. 柔和。Good idea! 是同意，It's up to you. 是让对方决定。", "tag": "chunk" },
+    { "id": "s3-u1-l4-e5", "day": "A", "type": "builder", "zh": "我们去看展览吧，怎么样？（用 Why don't we 提建议）", "words": ["Why", "don't", "we", "go", "to", "the", "exhibition?"], "extra": ["going", "doesn't"], "explainZh": "Why don't we + 动词原形…? 是提建议：Why don't we go…? we 后面用 don't，动词用原形 go，不用 going。", "tag": "verb-pattern" },
+
+    { "id": "s3-u1-l4-e6", "day": "B", "type": "choice", "prompt": "How about ___ bowling?", "options": ["going", "go", "to go"], "answer": 0, "explainZh": "How about 后面接名词或动词 -ing：How about going bowling? 不说 How about go…。", "tag": "verb-pattern" },
+    { "id": "s3-u1-l4-e7", "day": "B", "type": "choice", "prompt": "Why don't we ___ out tonight?", "options": ["eat", "eating", "to eat"], "answer": 0, "explainZh": "Why don't we 后面用动词原形：Why don't we eat out? 和 Let's eat out. 一样，都接原形。", "tag": "verb-pattern" },
+    { "id": "s3-u1-l4-e8", "day": "B", "type": "cloze", "sentence": "We ___ see a show at the theater.", "answers": ["could"], "options": ["could", "are", "going"], "explainZh": "We could + 动词原形 是很软的建议：「我们可以……」。We are see 和 We going see 都缺了别的部分。", "tag": "verb-pattern" },
+    { "id": "s3-u1-l4-e9", "day": "B", "type": "transform", "from": "Let's go bowling.", "instructionZh": "用 How about 改写这个建议。", "answers": ["How about going bowling?", "How about going bowling tomorrow?", "What about going bowling?"], "hintZh": "How about 后面的动词要变成什么形式？", "explainZh": "How about 后面接动词 -ing：go → going。句子变成了问句，句末用问号。", "tag": "verb-pattern" },
+    { "id": "s3-u1-l4-e10", "day": "B", "type": "transform", "from": "Let's eat out.", "instructionZh": "用 Why don't we 改写这个建议。", "answers": ["Why don't we eat out?", "Why don't we eat out tonight?"], "hintZh": "Why don't we 后面接动词原形。", "explainZh": "Why don't we + 动词原形…?：Why don't we eat out? 这不是在问原因，是在提建议。", "tag": "verb-pattern" },
+    { "id": "s3-u1-l4-e11", "day": "B", "type": "transform", "from": "We go to the night market every Friday.", "instructionZh": "把这个习惯改成一个温和的建议：用 We could…，去掉 every Friday。", "answers": ["We could go to the night market.", "We could go to the night market tonight.", "We could go to the night market this Friday.", "We could go to the night market on Friday."], "hintZh": "could 后面接动词原形。", "explainZh": "We could + 动词原形 是「我们可以……」，比 Let's 更软，像是提一个选项。every Friday 是习惯，建议里不用。", "tag": "verb-pattern" },
+    { "id": "s3-u1-l4-e12", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "show", "right": "演出" },
+      { "left": "theater", "right": "剧院" },
+      { "left": "night market", "right": "夜市" },
+      { "left": "street food", "right": "街头小吃" },
+      { "left": "wait in line", "right": "排队" }
+    ], "explainZh": "show 在这里是名词「演出」：see a show。S2 学过的 show 是动词「给……看」：Let me show you. 排队美式说 wait in line。", "tag": "vocab" },
+    { "id": "s3-u1-l4-e13", "day": "B", "type": "choice", "prompt": "There's a night market ___. We can walk there.", "options": ["nearby", "outdoors", "instead"], "answer": 0, "explainZh": "nearby 是「在附近」，常放在句末：There's a night market nearby. outdoors 是「在户外」，instead 是「改为」。", "tag": "vocab" },
+    { "id": "s3-u1-l4-e14", "day": "B", "type": "choice", "prompt": "Why don't we go to the exhibition? 这句话的意思是：", "options": ["我们去看展览吧，怎么样？", "我们为什么没去看展览？", "我们平时去不去看展览？"], "answer": 0, "explainZh": "Why don't we…? 看着像问原因，其实是提建议，意思是「我们……吧」。问原因要说 Why didn't we go…?", "tag": "verb-pattern" },
+    { "id": "s3-u1-l4-e15", "day": "B", "type": "appropriate", "situationZh": "朋友提议今晚去夜市，可是你不想去：那里人太多了。", "prompt": "Let's go to the night market tonight!", "options": [
+      { "en": "I'm not sure about that. It's always so crowded. How about a movie instead?", "level": "good", "noteZh": "先委婉地说不太想去，给出原因，再提一个别的主意，朋友不会觉得被拒绝。" },
+      { "en": "No. I don't want to go.", "level": "blunt", "noteZh": "意思清楚，可是一口回绝、不给理由，也不提别的主意，听起来很冷。" },
+      { "en": "OK, let's go!", "level": "wrong", "noteZh": "你其实不想去，这样回答朋友会以为你很想去。" }
+    ], "tag": "register" },
+
+    { "id": "s3-u1-l4-e16", "day": "C", "type": "dictation", "text": "How about going bowling tomorrow?", "hintZh": "五个词，提一个建议。", "explainZh": "How about 后面是 going，-ing 别漏；这是建议，也是问句，句末用问号。", "tag": "dictation" },
+    { "id": "s3-u1-l4-e17", "day": "C", "type": "dictation", "text": "We usually wait in line for a long time.", "hintZh": "九个词，说在夜市排队。", "explainZh": "wait in line 是「排队」，介词用 in；for a long time 连读很快，a 别漏。", "tag": "dictation" },
+    { "id": "s3-u1-l4-e18", "day": "C", "type": "transform", "from": "Go to the art exhibition.", "instructionZh": "这句祈使句像在命令朋友。改成「我们一起去」的建议：用 Let's 开头。", "answers": ["Let's go to the art exhibition.", "Let's go to the art exhibition together."], "hintZh": "Let's 后面接动词原形。", "explainZh": "祈使句 Go… 是让对方去做；Let's go… 是「我们一起去吧」。Let's = Let us，后面直接接动词原形，不加 to。", "tag": "imperative" },
+    { "id": "s3-u1-l4-e19", "day": "C", "type": "choice", "prompt": "读物里，Lee 和 Mia 打算什么时候去看演出？", "options": ["下个星期天下午", "下个星期六晚上", "今天晚上"], "answer": 0, "explainZh": "Mia 星期六晚上要上班，Lee 说 We could go on Sunday afternoon instead.，最后他们定在下个星期天。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "A fun Sunday",
+    "titleZh": "开心的星期天",
+    "sentences": [
+      { "en": "On Sunday, Lee and Mia went bowling at four o'clock.", "zh": "星期天四点，Lee 和 Mia 去打保龄球了。" },
+      { "en": "Mia was very good at it, but Lee wasn't.", "zh": "Mia 打得很好，Lee 却不太行。" },
+      { "en": "\"Why don't we play again next week?\" Mia said.", "zh": "「我们下周再来打吧？」Mia 说。" },
+      { "en": "After bowling, they walked to the night market nearby.", "zh": "打完保龄球，他们走到附近的夜市。" },
+      { "en": "There were a lot of people, and they waited in line for twenty minutes.", "zh": "人很多，他们排了二十分钟的队。" },
+      { "en": "But the street food was delicious.", "zh": "不过小吃很好吃。" },
+      { "en": "Lee carried two big plates of food to a table outdoors.", "zh": "Lee 端着两大盘吃的，走到露天的一张桌子旁。" },
+      { "en": "They ate noodles, dumplings and some spicy chicken.", "zh": "他们吃了面条、饺子和一些辣子鸡。" },
+      { "en": "\"How about a show next weekend?\" Lee asked.", "zh": "「下周末去看场演出怎么样？」Lee 问。" },
+      { "en": "\"There's a new show at the theater near my office.\"", "zh": "「我办公室附近的剧院有一场新演出。」" },
+      { "en": "Mia checked her calendar.", "zh": "Mia 看了看她的日程。" },
+      { "en": "\"Good idea,\" she said. \"But I can't make it on Saturday. I'm working that night.\"", "zh": "「好主意，」她说，「不过星期六我去不了，那天晚上我要上班。」" },
+      { "en": "\"OK. We could go on Sunday afternoon instead.\"", "zh": "「那好，我们可以改成星期天下午去。」" },
+      { "en": "\"Sunday works for me,\" Mia said.", "zh": "「星期天我可以，」Mia 说。" },
+      { "en": "So next Sunday, they're going to the theater.", "zh": "所以下个星期天，他们要去剧院。" },
+      { "en": "But Mia still thinks art exhibitions are boring!", "zh": "不过 Mia 还是觉得美术展很无聊！" }
+    ]
+  },
+  "output": {
+    "promptZh": "说或写 2 个周末活动的建议（Why don't we…? / How about…ing? / We could…），再礼貌地回应朋友的一个建议：同意，或者不太同意并说一句理由。",
+    "templates": ["Why don't we ___ on Saturday?", "How about ___ing after that?", "We could ___.", "Good idea! / I'm not sure about that. ___"],
+    "checklistZh": [
+      "Let's / Why don't we / We could 后面接动词原形",
+      "How about 后面接名词或动词 -ing",
+      "Why don't we…? 和 How about…? 句末用问号",
+      "不同意时先说 I'm not sure about that.，再给理由或提别的主意"
+    ],
+    "anchors": {
+      "fail": { "en": "How about go to the night market? Why don't we going bowling? No, boring.", "noteZh": "How about 后面要用 going；Why don't we 后面用原形 go；直接说 No, boring. 太冲，换成 I'm not sure about that. 再说原因。" },
+      "pass": { "en": "Why don't we go bowling on Saturday? How about eating out after that? — I'm not sure about the theater. It's a little expensive.", "noteZh": "达标：两个建议的形式都对，不同意时用了 I'm not sure about…，还给了理由。" },
+      "good": { "en": "Why don't we go to the art exhibition downtown on Saturday morning? After that, we could eat out at the night market nearby. How about going early? Then we won't wait in line for a long time. — Good idea! I love street food.", "noteZh": "优秀：三种建议说法都用上了，后面的形式全对；还用 Then we won't… 说出早去的好处，用上了本课的 exhibition、nearby、wait in line、street food。" }
+    }
+  }
+}

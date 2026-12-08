@@ -23,6 +23,7 @@ import {
   duePushPreview,
   pushDueMistakes,
   pushToReview,
+  sourceZh,
   whenZh,
 } from '../lib/mistakes'
 import { useStore } from '../lib/storage'
@@ -105,7 +106,7 @@ function RedoPanel({ entry, id, onCleared, onClose }) {
 }
 
 function EntryMeta({ entry, now }) {
-  // Where it was missed: a lesson, or a stage gate's grammar question (「S2 关卡」).
+  // Where it was missed: a lesson, a stage gate's grammar question (「S2 关卡」) or a unit quiz's (「S3 第 1 单元小测」).
   const lesson = lessonLabel(entry.lessonId) || gateLabel(entry.exercise)
   return (
     <p className="mistake__meta">
@@ -169,7 +170,7 @@ function MistakeEntry({ entry, srs, now, open, onToggle, onCleared, onPushed, cl
     <article className={`card mistake ${done ? 'is-cleared' : ''}`}>
       <div className="mistake__top">
         <span className="chip">
-          {ex.gateId ? '关卡题' : '题目'} · {EXERCISE_TYPE_ZH[ex.type] || '练习'}
+          {sourceZh(ex)} · {EXERCISE_TYPE_ZH[ex.type] || '练习'}
         </span>
         {done && (
           <span className="chip chip--ok">
@@ -351,7 +352,7 @@ export default function Mistakes() {
           <div className="card mistakes-empty">
             <p className="mistakes-empty__lead">还没有错题。</p>
             <p className="muted">
-              做课程练习、每日复习和阶段测试时，答错的题会自动记在这里，按三单、时态、冠词、语序、介词、发音等分类。
+              做课程练习、每日复习、单元小测和阶段测试时，答错的题会自动记在这里，按三单、时态、冠词、语序、介词、发音等分类。
               你可以随时回来重练。
             </p>
             <div className="btn-row">

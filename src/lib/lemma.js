@@ -361,10 +361,28 @@ function lemmaKeys(w, index) {
   return keys
 }
 
+// Phrase matching (S3 lexicon `type: "phrase"` entries: find out, take a photo, do your best).
+const POSSESSIVES = new Set(['my', 'your', 'his', 'her', 'its', 'our', 'their'])
+const OBJECT_PRONOUNS = new Set(['it', 'them', 'him', 'her', 'me', 'us', 'you', 'this', 'that'])
+const PARTICLES = new Set(['up', 'down', 'out', 'off', 'on', 'in', 'back', 'away', 'over', 'around'])
+// After "verb + pronoun + particle" the particle ends the verb phrase only before punctuation, the
+// end, or one of these: a preposition or conjunction that starts something new (pick me up at the
+// station, turn it off and …) or a time / manner adverb (back them up today). Before anything else
+// the particle is a preposition: got it on Monday, put it on the table, get them in time.
+const AFTER_PARTICLE = new Set([
+  'at', 'from', 'to', 'for', 'with', 'after', 'before', 'by', 'and', 'but', 'or', 'so', 'because', 'when', 'if',
+  'again', 'now', 'please', 'later', 'too', 'first', 'today', 'tomorrow', 'tonight', 'soon', 'then', 'right',
+  'early', 'quickly', 'slowly', 'carefully', 'yet', 'already',
+])
+
 /**
  * Tokens of a sentence with their matches: word tokens get `analysis` (analyzeWord) and, when they
- * belong to a multi-word item (get up, next to, the US, look after), `phrase`
- * ({ id, text, words, candidates }) shared by every word of that phrase.
+ * belong to a multi-word item (get up, next to, the US, look after, found out, took a photo, by the
+ * way), `phrase` ({ id, text, words, candidates }) shared by every word of that phrase. A phrase
+ * matches with its verb inflected (gets up, took a photo: the verb's forms, `forms` of the entry or
+ * an irregular verb's past), any possessive for a possessive (do your best → did my best) and, for a
+ * two-word phrasal verb, an object pronoun between its words (turn it off, turn it back on; the
+ * pronoun keeps its own reading and is not part of the phrase, but `text` spans it).
  */
 export function annotate(sentence, index = getLemmaIndex()) {
   const toks = tokenize(sentence).map((t) => ({ ...t }))
@@ -382,6 +400,33 @@ export function annotate(sentence, index = getLemmaIndex()) {
     if (!keyCache.has(i)) keyCache.set(i, lemmaKeys(toks[i].norm, index))
     return keyCache.get(i)
   }
+  // A phrase word matches a text word by form (makes → make); a possessive in a phrase stands for
+  // any possessive (do your best → did my best).
+  const wordMatches = (ti, w) =>
+    toks[ti].norm === w || keysOf(ti).has(w) || (POSSESSIVES.has(w) && POSSESSIVES.has(toks[ti].norm))
+  /** Token indexes of the phrase's words when phrase `p` starts at word k, else null. */
+  const matchAt = (p, k) => {
+    const span = wordIdx.slice(k, k + p.words.length)
+    if (span.length === p.words.length && p.words.slice(1).every((w, r) => adjacent(span[r], span[r + 1]) && wordMatches(span[r + 1], w))) {
+      return span
+    }
+    // A two-word phrasal verb with an object pronoun between its words: turn it off, pick her up,
+    // turn it back on. Only when the particle ends the verb phrase (AFTER_PARTICLE): in "put it on the
+    // table" or "got it on Monday", on is a preposition.
+    if (p.words.length !== 2 || !PARTICLES.has(p.words[1]) || p.cand.pos !== 'v') return null
+    const [pron, next, after] = wordIdx.slice(k + 1, k + 4)
+    if (pron === undefined || !OBJECT_PRONOUNS.has(toks[pron].norm) || !adjacent(wordIdx[k], pron)) return null
+    let prev = pron
+    let part = next
+    if (part !== undefined && toks[part].norm === 'back' && p.words[1] !== 'back' && adjacent(pron, part)) {
+      prev = part
+      part = after
+    }
+    if (part === undefined || !adjacent(prev, part) || toks[part].norm !== p.words[1]) return null
+    const follow = wordIdx[wordIdx.indexOf(part) + 1]
+    if (follow !== undefined && adjacent(part, follow) && !AFTER_PARTICLE.has(toks[follow].norm)) return null
+    return [wordIdx[k], part]
+  }
   let nPhrase = 0
   for (let k = 0; k < wordIdx.length; k += 1) {
     const i = wordIdx[k]
@@ -390,13 +435,8 @@ export function annotate(sentence, index = getLemmaIndex()) {
     for (const key of keysOf(i)) {
       for (const p of index.phrases.get(key) || []) {
         if (best && p.words.length <= best.p.words.length) continue
-        const span = wordIdx.slice(k, k + p.words.length)
-        if (span.length < p.words.length) continue
-        const ok = p.words.slice(1).every((w, r) => {
-          const ti = span[r + 1]
-          return adjacent(span[r], ti) && (toks[ti].norm === w || keysOf(ti).has(w))
-        })
-        if (ok) best = { p, span }
+        const span = matchAt(p, k)
+        if (span && !span.some((ti) => toks[ti].phrase)) best = { p, span }
       }
     }
     if (!best) continue

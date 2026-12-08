@@ -25,9 +25,9 @@ const wordTitle = (en) => sources.wordOverrides[en] || `File:En-us-${en}.ogg`
 for (const lesson of lessons) for (const w of lesson.words) if (w.audio) targets.set(w.audio, { title: wordTitle(w.en), kind: 'word' })
 for (const p of pairs) for (const side of [p.a, p.b]) if (side.audio) targets.set(side.audio, { title: wordTitle(side.en), kind: 'word' })
 
-// S0 sight words, S1/S2 lexicon and S2 irregular verbs: single words only. Multi-word entries (audio
-// null, or a space in the spoken form) stay on TTS, and so do the words listed in "ttsOnly" (no
-// trustworthy US recording).
+// S0 sight words, S1/S2/S3 lexicon and S2 irregular verbs: single words only. Multi-word entries (audio
+// null, or a space in the spoken form), S3 phrases (type "phrase": phrasal verbs, collocations) and
+// the words listed in "ttsOnly" (no trustworthy US recording) stay on TTS.
 const sightWords = existsSync(join(C, 'sight-words.json')) ? json('sight-words.json') : []
 const lexiconOf = (stage) => {
   const dir = join(C, stage, 'lexicon')
@@ -51,9 +51,9 @@ function addWord(word, path, kind) {
   }
   if (!targets.has(path)) targets.set(path, { title: pathOverrides[path] || wordTitle(word), kind })
 }
-for (const e of [...sightWords, ...lexiconOf('s1'), ...lexiconOf('s2')]) {
+for (const e of [...sightWords, ...lexiconOf('s1'), ...lexiconOf('s2'), ...lexiconOf('s3')]) {
   const word = e.say || e.en
-  if (!e.audio || !SINGLE_WORD.test(word)) {
+  if (!e.audio || e.type === 'phrase' || !SINGLE_WORD.test(word)) {
     multiWord.add(e.en) // multi-word, digits, punctuation → TTS
     continue
   }
@@ -330,7 +330,7 @@ const llNote = Object.entries(llBySpeaker)
   .join('')
 const ttsList = [
   ...[...ttsWords].map(([w, why]) => `- **${w}**：${why}`),
-  ...(multiWord.size ? [`- 多词词条（${[...multiWord].join('、')}）：只有单词有录音，多词词条一律用 TTS。`] : []),
+  ...(multiWord.size ? [`- 多词词条和短语（${[...multiWord].join('、')}）：只有单词有录音，多词词条和短语一律用 TTS。`] : []),
 ].join('\n') || '无'
 const md = `# 音频来源
 
@@ -339,11 +339,11 @@ const md = `# 音频来源
 本文件由 \`npm run fetch:audio\`（scripts/fetch-commons-audio.mjs）根据 \`content/audio-sources.json\` 自动生成，请不要手工修改。
 
 - 共 ${credits.length} 个文件：${Object.entries(byLicense).map(([k, v]) => `${k} ${v} 个`).join('，')}
-- **单词**（S0 拼读词、对立词、高频词、S1/S2 词汇和不规则动词的原形与过去式）：美式英语真人录音，默认用 Commons 上的 \`En-us-<单词>\` 系列。没有 En-us 录音或录音有问题的词，改用其他美式录音（见 \`content/audio-sources.json\` 的 \`wordOverrides\`）${llNote}。
+- **单词**（S0 拼读词、对立词、高频词、S1/S2/S3 词汇和 S2 不规则动词的原形与过去式）：美式英语真人录音，默认用 Commons 上的 \`En-us-<单词>\` 系列。没有 En-us 录音或录音有问题的词，改用其他美式录音（见 \`content/audio-sources.json\` 的 \`wordOverrides\`）${llNote}。
 - **the、a**：用弱读录音（En-us-the-unstressed /ðə/、En-us-a-unstressed /ə/），和高频词页面上的音标一致。
 - **音素和字母音**：美式英语的单音录音（每个文件只有一个音，来自 Feed the Monster，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，许可声明见其 [LICENSE](https://github.com/${iso.repo}/blob/${iso.ref}/LICENSE)），用于字母音、拼读和拼写题。
 - **/θ/、/ð/、/ŋ/、/ə/**：Feed the Monster 没有这几个音，暂用语音学的 IPA 标准音样本（不是美式英语录音；辅音样本约 2 秒，把这个辅音放在几个音节里示范，所以拼读时这三个辅音只高亮、不发声）。双元音还没有样本，继续用例词代读。
-- **字母名、语块、慢速拼读、多词词条**：还没有录音，使用设备的语音合成（TTS）。
+- **字母名、语块、慢速拼读、多词词条和 S3 短语**（如 find out、make plans）：还没有录音，使用设备的语音合成（TTS）。
 
 ## 还缺的录音
 
@@ -359,7 +359,7 @@ ${ttsList}
 |---|---|---|---|
 ${credits.filter((c) => c.kind === 'word').map(row).join('\n')}
 
-## 高频词与 S1/S2 词汇
+## 高频词与 S1/S2/S3 词汇
 
 | 文件 | 来源 | 作者 | 许可证 |
 |---|---|---|---|

@@ -1,0 +1,43 @@
+{
+  "id": "g_going_to",
+  "stage": 3,
+  "titleZh": "be going to：说早就打算好的事",
+  "titleEn": "be going to for plans",
+  "explainZh": [
+    "说话以前就已经决定、打算好的事，用 am / is / are going to + 动词原形：I'm going to visit my parents this weekend. Anna is going to buy some plants. be 要跟着主语变，和「be 动词：am / is / are」一样。",
+    "否定在 be 后面加 not：I'm not going to drive. He isn't going to cook. 问句把 be 放到主语前面：Are you going to cook? — Yes, I am. / No, I'm not. 问打算做什么：What are you going to do tonight?",
+    "S2 学过 want to（见「want to / would like to + 动词原形」）。I want to visit my parents. 只是「想」，还没说定；I'm going to visit my parents. 是已经决定了，一般都会去。",
+    "常和表示将来的时间词一起用：tonight、tomorrow、this weekend、on Saturday、next month、soon。时间词放句末或句首都可以：This weekend I'm going to stay home. be 本身作动词时，going to 后面用原形 be：My grandparents are going to be there, too.",
+    "快速口语里 going to 常常连读成 gonna /ˈɡʌnə/。听到要能听懂；自己说和写都用 going to。"
+  ],
+  "table": {
+    "head": ["主语", "be", "going to + 动词原形", "例句"],
+    "rows": [
+      ["I", "am ('m)", "going to visit", "I'm going to visit my parents."],
+      ["he / she / it", "is ('s)", "going to buy", "Anna's going to buy some plants."],
+      ["you / we / they", "are ('re)", "going to drive", "We're going to drive."],
+      ["否定", "be + not", "going to …", "He isn't going to drive."],
+      ["问句", "be 放句首", "going to …?", "Are you going to cook?"]
+    ]
+  },
+  "timeline": {
+    "now": "现在",
+    "marks": [
+      { "label": "I visited my parents last weekend.", "kind": "past", "zh": "上个周末：已经去过了" },
+      { "label": "I'm going to visit my parents this weekend.", "kind": "future", "zh": "这个周末：早就打算好了" }
+    ]
+  },
+  "examples": [
+    { "en": "I'm going to visit my parents this weekend.", "zh": "这个周末我要去看我爸妈。" },
+    { "en": "Anna is going to buy some plants for her garden.", "zh": "Anna 打算给她的花园买些植物。" },
+    { "en": "Are you going to cook? — Maybe. I'm not sure yet.", "zh": "你打算下厨吗？——也许吧，我还没定。" },
+    { "en": "We aren't going to take the train. We're going to drive.", "zh": "我们不打算坐火车，打算开车去。" },
+    { "en": "What are you going to do tonight? — I'm going to stay home.", "zh": "你今晚打算做什么？——我打算待在家里。" }
+  ],
+  "pitfallZh": "中文说「我打算去看爸妈」「我周末要去看爸妈」，没有和 be 对应的词，所以很多人说成 I going to visit…，漏掉了 am。另一个常见的问题是 going to 后面的动词变了形：I'm going to visited / visiting。记住三个部分一个都不能少、也不能变：am / is / are + going to + 动词原形。",
+  "quick": [
+    { "type": "choice", "prompt": "This weekend I ___ visit my grandparents.", "options": ["am going to", "going to", "am going"], "answer": 0, "explainZh": "be going to 三个部分都要有：am + going to + visit。" },
+    { "type": "choice", "prompt": "Is Anna going to ___ the train?", "options": ["take", "took", "taking"], "answer": 0, "explainZh": "going to 后面用动词原形 take。" },
+    { "type": "choice", "prompt": "Are you going to drive? — No, ___", "options": ["I'm not.", "I don't.", "I didn't."], "answer": 0, "explainZh": "用 Are you…? 问，就用 be 回答：Yes, I am. / No, I'm not." }
+  ]
+}

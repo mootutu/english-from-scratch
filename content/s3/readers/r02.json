@@ -1,0 +1,98 @@
+{
+  "id": "s3-r02",
+  "stage": 3,
+  "unit": 1,
+  "order": 2,
+  "afterLessonId": "s3-u1-l2",
+  "kind": "notice",
+  "header": { "titleEn": "This Week at Green Street Center" },
+  "titleEn": "This Week at Green Street Center",
+  "titleZh": "绿街社区中心本周活动",
+  "sentences": [
+    { "en": "Welcome to Green Street Center! Here is the schedule for this week.", "zh": "欢迎来到绿街社区中心！下面是我们本周的活动安排。", "say": null },
+    { "en": "Everyone is welcome, and you can bring a friend.", "zh": "欢迎所有人参加，也可以带朋友来。", "say": null },
+    { "en": "Monday: Yoga for Beginners, 7:00 to 8:00 in the evening, Room 2.", "zh": "周一：瑜伽入门，晚上七点到八点，二号房间。", "say": "Monday: Yoga for Beginners, seven to eight in the evening, Room two." },
+    { "en": "Please bring a yoga mat and sign up at the front desk.", "zh": "请自带瑜伽垫，并在前台报名。", "say": null },
+    { "en": "Tuesday: Let's Make Dumplings, 6:30 to 8:00 in the evening, in the kitchen.", "zh": "周二：一起包饺子，晚上六点半到八点，在厨房。", "say": "Tuesday: Let's Make Dumplings, six thirty to eight in the evening, in the kitchen." },
+    { "en": "This week we're making pork and cabbage dumplings, and you can take them home.", "zh": "这周我们包猪肉白菜馅的饺子，包好的可以带回家。", "say": null },
+    { "en": "It costs 20 yuan. The class is for 12 people only, so please sign up early.", "zh": "费用二十元。这节课只收十二个人，请早点报名。", "say": "It costs twenty yuan. The class is for twelve people only, so please sign up early." },
+    { "en": "Wednesday: English Corner, 7:00 to 9:00 in the evening, Room 1.", "zh": "周三：英语角，晚上七点到九点，一号房间。", "say": "Wednesday: English Corner, seven to nine in the evening, Room one." },
+    { "en": "This week, Sam Miller from Sam's Kitchen is hosting it.", "zh": "这周由 Sam's Kitchen 的 Sam Miller 主持。", "say": null },
+    { "en": "Have some tea and practice your English with him. You don't need to sign up. Just come!", "zh": "喝杯茶，和他练练英语吧。不用报名，直接来就行！", "say": null },
+    { "en": "Thursday: Movie Night, 7:30 in the evening, Room 1.", "zh": "周四：电影之夜，晚上七点半，一号房间。", "say": "Thursday: Movie Night, seven thirty in the evening, Room one." },
+    { "en": "We're watching an old American movie about a family and a big dog.", "zh": "我们要看一部美国老电影，讲一家人和一只大狗。", "say": null },
+    { "en": "Friday: Morning Walk. Meet at the front door at 6:30 in the morning.", "zh": "周五：晨走。早上六点半在大门口集合。", "say": "Friday: Morning Walk. Meet at the front door at six thirty in the morning." },
+    { "en": "We're walking to the park and back, then having breakfast together.", "zh": "我们走到公园再走回来，然后一起吃早饭。", "say": null },
+    { "en": "Saturday: Painting for Kids, 10:00 to 11:30 in the morning, Room 3.", "zh": "周六：儿童画画课，上午十点到十一点半，三号房间。", "say": "Saturday: Painting for Kids, ten to eleven thirty in the morning, Room three." },
+    { "en": "For children from 5 to 10 years old. Please bring an old T-shirt.", "zh": "适合五到十岁的孩子。请带一件旧 T 恤。", "say": "For children from five to ten years old. Please bring an old T-shirt." },
+    { "en": "Parents, please sign up at the front desk.", "zh": "请家长到前台报名。", "say": null },
+    { "en": "Sunday: Garden Day, 9:00 to 11:00 in the morning.", "zh": "周日：花园日，上午九点到十一点。", "say": "Sunday: Garden Day, nine to eleven in the morning." },
+    { "en": "Help us with the garden plants. Then we're having tea and fruit.", "zh": "来帮我们照料花园里的植物。之后我们一起喝茶、吃水果。", "say": null },
+    { "en": "The center is open every day from 8:00 in the morning to 9:30 in the evening.", "zh": "中心每天早上八点到晚上九点半开放。", "say": "The center is open every day from eight in the morning to nine thirty in the evening." },
+    { "en": "Questions? Call the front desk at 8765 4321.", "zh": "有问题吗？请打前台电话：8765 4321。", "say": "Questions? Call the front desk at eight seven six five, four three two one." }
+  ],
+  "glossary": [
+    { "en": "center", "zh": "中心（活动的地方）", "ipa": "/ˈsentər/", "noteZh": "Green Street Center 是社区中心的名字，在文中也简称 the center。" },
+    { "en": "beginner", "zh": "初学者；新手", "ipa": "/bɪˈɡɪnər/", "noteZh": "for beginners：适合刚开始学的人。" },
+    { "en": "sign up", "zh": "报名；注册", "ipa": "/saɪn ʌp/", "noteZh": "sign up for…：报名参加……。" },
+    { "en": "host", "zh": "主持（活动）", "ipa": "/hoʊst/", "noteZh": "Sam is hosting it.：这次由 Sam 主持。" },
+    { "en": "cabbage", "zh": "白菜；卷心菜", "ipa": "/ˈkæbɪdʒ/", "noteZh": null }
+  ],
+  "questions": [
+    {
+      "id": "s3-r02-q1",
+      "prompt": "What do you need for the yoga class?",
+      "options": [
+        "a yoga mat",
+        "an old T-shirt",
+        "20 yuan"
+      ],
+      "answer": 0,
+      "explainZh": "看这一句：\"Please bring a yoga mat and sign up at the front desk.\"。旧 T 恤是周六画画课要带的，二十元是周二包饺子的费用。"
+    },
+    {
+      "id": "s3-r02-q2",
+      "prompt": "Who is hosting the English Corner this week?",
+      "options": [
+        "a yoga teacher",
+        "Sam Miller",
+        "the parents"
+      ],
+      "answer": 1,
+      "explainZh": "看这一句：\"This week, Sam Miller from Sam's Kitchen is hosting it.\"。is hosting 是用现在进行时说已经定好的安排。"
+    },
+    {
+      "id": "s3-r02-q3",
+      "prompt": "What is only for 12 people?",
+      "options": [
+        "Movie Night",
+        "Morning Walk",
+        "Let's Make Dumplings"
+      ],
+      "answer": 2,
+      "explainZh": "看这一句：\"The class is for 12 people only, so please sign up early.\"。这句写在周二包饺子那一项下面。"
+    },
+    {
+      "id": "s3-r02-q4",
+      "prompt": "What time does the Morning Walk start?",
+      "options": [
+        "at 6:30 in the morning",
+        "at 7:30 in the evening",
+        "at 8:00 in the morning"
+      ],
+      "answer": 0,
+      "explainZh": "看这一句：\"Meet at the front door at 6:30 in the morning.\"。早上六点半在大门口集合，走完一起吃早饭。"
+    },
+    {
+      "id": "s3-r02-q5",
+      "prompt": "What can children do on Saturday?",
+      "options": [
+        "make dumplings",
+        "paint",
+        "watch a movie"
+      ],
+      "answer": 1,
+      "explainZh": "看这一句：\"Saturday: Painting for Kids, 10:00 to 11:30 in the morning, Room 3.\"。kids 就是孩子，周六上午有儿童画画课；包饺子在周二，看电影在周四。"
+    }
+  ]
+}

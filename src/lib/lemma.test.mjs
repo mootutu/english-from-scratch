@@ -228,6 +228,80 @@ try {
     assert.deepEqual(phraseOf('Take the bus home.', 'bus'), ['lx_take_the_bus'])
   })
 
+  /* ---------------- S3 phrase entries (type: "phrase", README "M4a additions") */
+  const s3Idx = L.createLemmaIndex({
+    sightWords: [{ id: 'sw_it', en: 'it' }],
+    lexicon: [
+      { id: 'lx_find_out', en: 'find out', pos: 'v', type: 'phrase', forms: ['found out'] },
+      { id: 'lx_take_a_photo', en: 'take a photo', pos: 'v', type: 'phrase', forms: ['took a photo', 'taken a photo'] },
+      { id: 'lx_take_a_day_off', en: 'take a day off', pos: 'v', type: 'phrase', forms: ['took a day off', 'taken a day off'] },
+      { id: 'lx_by_the_way', en: 'by the way', pos: 'phrase', type: 'phrase', forms: [] },
+      { id: 'lx_look_forward_to', en: 'look forward to', pos: 'v', type: 'phrase', forms: [] },
+      { id: 'lx_do_your_best', en: 'do your best', pos: 'v', type: 'phrase', forms: ['did your best', 'done your best'] },
+      { id: 'lx_turn_on', en: 'turn on', pos: 'v', type: 'phrase', forms: [] },
+      { id: 'lx_put_on', en: 'put on', pos: 'v', type: 'phrase', forms: [] },
+      { id: 'lx_back_up', en: 'back up', pos: 'v', type: 'phrase', forms: [] },
+      { id: 'lx_get_on', en: 'get on', pos: 'v', type: 'phrase', forms: ['got on'] },
+      { id: 'lx_pick_up', en: 'pick up', pos: 'v', type: 'phrase', forms: ['picked up'] },
+      { id: 'lx_table', en: 'table', pos: 'n', type: 'word', forms: [] },
+    ],
+  })
+  const s3Phrase = (s, word) => L.annotate(s, s3Idx).find((t) => t.norm === word)?.phrase?.candidates.map((c) => c.itemId) || []
+  test('S3 phrases and their forms map in running text', () => {
+    assert.deepEqual(s3Phrase('She found out the truth.', 'found'), ['lx_find_out'])
+    assert.deepEqual(s3Phrase('She found out the truth.', 'out'), ['lx_find_out'])
+    assert.deepEqual(s3Phrase('He finds out later.', 'finds'), ['lx_find_out'])
+    assert.deepEqual(s3Phrase('I took a photo of Tofu.', 'photo'), ['lx_take_a_photo'])
+    assert.deepEqual(s3Phrase('She takes a photo.', 'a'), ['lx_take_a_photo'])
+    assert.deepEqual(s3Phrase('They have taken a photo.', 'taken'), ['lx_take_a_photo'])
+    assert.deepEqual(s3Phrase('By the way, are you free?', 'way'), ['lx_by_the_way'])
+    assert.deepEqual(s3Phrase('I took a day off.', 'off'), ['lx_take_a_day_off'])
+    assert.deepEqual(s3Phrase("I'm looking forward to it.", 'forward'), ['lx_look_forward_to'])
+    assert.deepEqual(s3Phrase('By the, way.', 'by'), [], 'punctuation breaks a phrase')
+    assert.deepEqual(s3Phrase('We are taking photos.', 'taking'), [], 'take photos is another phrase')
+  })
+  test('S3 phrases: any possessive for "your", object pronouns inside phrasal verbs', () => {
+    assert.deepEqual(s3Phrase('I did my best.', 'my'), ['lx_do_your_best'])
+    assert.deepEqual(s3Phrase('She always does her best.', 'does'), ['lx_do_your_best'])
+    assert.deepEqual(s3Phrase('Turn it on.', 'turn'), ['lx_turn_on'])
+    assert.deepEqual(s3Phrase('Turn it back on, please.', 'on'), ['lx_turn_on'])
+    assert.deepEqual(s3Phrase('Back them up today.', 'up'), ['lx_back_up'])
+    const toks = L.annotate('Turn it off and turn it back on.', s3Idx)
+    assert.equal(toks.find((t) => t.norm === 'it').phrase, undefined, 'the pronoun is not part of the phrase')
+    assert.equal(toks.find((t) => t.norm === 'turn').phrase, undefined, 'turn off is not in this index')
+    assert.equal(toks.filter((t) => t.norm === 'turn')[1].phrase.text, 'turn it back on', 'text spans the pronoun')
+    assert.deepEqual(s3Phrase('Put it on the table.', 'put'), [], 'on + the table is a preposition')
+    assert.deepEqual(s3Phrase('Put it on, please.', 'put'), ['lx_put_on'])
+    // The particle must end the verb phrase: before a day, a time or a noun it is a preposition.
+    assert.deepEqual(s3Phrase('I got it on Monday.', 'got'), [], 'on Monday is a time, not get on')
+    assert.deepEqual(s3Phrase('We got them on time.', 'got'), [])
+    assert.deepEqual(s3Phrase('Did you get it on sale?', 'get'), [])
+    assert.deepEqual(s3Phrase('Put it on there.', 'put'), [])
+    assert.deepEqual(s3Phrase("I'll pick you up at the station.", 'pick'), ['lx_pick_up'], 'at starts something new')
+    assert.deepEqual(s3Phrase('Pick me up after work.', 'pick'), ['lx_pick_up'])
+    assert.ok(!L.itemIdsInText(['I got it on Monday.'], s3Idx).has('lx_get_on'))
+    assert.deepEqual(s3Phrase('Turn the light on.', 'turn'), [], 'only a pronoun may stand between')
+  })
+  test('S3 phrase words in a text are not new words', () => {
+    const unknown = (s) =>
+      L.annotate(s, s3Idx)
+        .filter((t) => t.type === 'word' && !L.tokenCandidates(t).length)
+        .map((t) => t.norm)
+    assert.deepEqual(unknown('By the way, I found out. I took a day off.'), ['i', 'i'])
+    assert.equal(L.countWordsForItems(['I took a photo. She takes a photo.'], new Set(['lx_take_a_photo']), s3Idx), 2)
+    assert.ok(L.itemIdsInText(['Turn it on.'], s3Idx).has('sw_it'), 'the pronoun keeps its own item')
+  })
+
+  test('every S3 phrase entry and each of its forms is found as that phrase (site index)', () => {
+    for (const w of C.s3Lexicon.filter((x) => x.type === 'phrase' && /\s/.test(String(x.en).trim()))) {
+      for (const text of [w.en, ...(w.forms || [])]) {
+        const words = L.annotate(`${text}.`).filter((t) => t.type === 'word')
+        const ok = words.every((t) => (t.phrase?.candidates || []).some((c) => c.itemId === w.id))
+        assert.ok(ok, `"${text}" (${w.id}) → ${words.map((t) => `${t.norm}:${(t.phrase?.candidates || []).map((c) => c.itemId)}`).join(' ')}`)
+      }
+    }
+  })
+
   test('inside a phrase, a word keeps only its exact readings', () => {
     const living = L.itemIdsInText(['We sit in the living room.'])
     assert.ok(living.has('lx_living_room'))

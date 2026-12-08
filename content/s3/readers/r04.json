@@ -1,0 +1,100 @@
+{
+  "id": "s3-r04",
+  "stage": 3,
+  "unit": 1,
+  "order": 4,
+  "afterLessonId": "s3-u1-l5",
+  "kind": "email",
+  "header": { "from": "Lee", "to": "Ben", "subject": "Re: Lunch at My New Place on Sunday" },
+  "titleEn": "Re: Lunch at my new place",
+  "titleZh": "回复：周日来我新家吃午饭",
+  "sentences": [
+    { "en": "Hi Ben,", "zh": "Ben 你好：", "say": null },
+    { "en": "Thanks for the invitation, and congratulations on your new apartment!", "zh": "谢谢你的邀请，也恭喜你搬了新家！", "say": null },
+    { "en": "Unfortunately, I can't come on Saturday evening.", "zh": "很遗憾，星期六晚上我去不了。", "say": null },
+    { "en": "I'm going to visit my parents in the countryside this weekend, and Saturday is my dad's birthday.", "zh": "这个周末我要去乡下看我爸妈，星期六是我爸爸的生日。", "say": null },
+    { "en": "But I'm coming back on Sunday morning, so I'd love to come to lunch.", "zh": "不过我星期天上午就回来，所以很乐意去吃午饭。", "say": null },
+    { "en": "You said some fruit is fine, so I'm going to bring some oranges.", "zh": "你说带点水果就行，所以我打算带些橙子去。", "say": null },
+    { "en": "My mom has a big orange tree in her garden.", "zh": "我妈妈的院子里有一棵大橙子树。", "say": null },
+    { "en": "I'm really looking forward to it. See you on Sunday at twelve!", "zh": "我真的很期待。星期天十二点见！", "say": null },
+    { "en": "Best,", "zh": "祝好，", "say": null },
+    { "en": "Lee", "zh": "Lee", "say": null },
+    { "en": "On Thursday night, Ben wrote to all his friends:", "zh": "星期四晚上，Ben 给朋友们发了这封邮件：", "say": null },
+    { "en": "Hi everyone,", "zh": "大家好：", "say": null },
+    { "en": "I have some news. I moved last week! My new apartment is near a big park, and it has a small garden.", "zh": "告诉你一个消息：我上周搬家了！新公寓在一个大公园附近，还有一个小花园。", "say": null },
+    { "en": "I'm having two small parties to celebrate.", "zh": "我要办两个小聚会庆祝一下。", "say": null },
+    { "en": "On Saturday evening, some coworkers from the hospital are coming over.", "zh": "星期六晚上，医院的几个同事要来家里坐坐。", "say": null },
+    { "en": "On Sunday, I'm making lunch for some friends and my new neighbors.", "zh": "星期天，我给几个朋友和新邻居做午饭。", "say": null },
+    { "en": "Would you like to come on Saturday, on Sunday, or both?", "zh": "你们想星期六来、星期天来，还是两天都来？", "say": null },
+    { "en": "Lunch is at 12:00. My address is 26 Bamboo Street, Building 3, Apartment 502.", "zh": "午饭十二点开始。我的地址是竹子街 26 号 3 栋 502 室。", "say": "Lunch is at twelve. My address is twenty-six Bamboo Street, Building three, Apartment five oh two." },
+    { "en": "Take Subway Line 2 and get off at Park Station.", "zh": "坐地铁 2 号线，在公园站下车。", "say": "Take Subway Line two and get off at Park Station." },
+    { "en": "My building is next to the supermarket. Take the elevator to the fifth floor.", "zh": "我那栋楼就在超市旁边。坐电梯到五楼。", "say": null },
+    { "en": "Please don't bring anything expensive. Some fruit is fine.", "zh": "请别带贵的东西。带点水果就行。", "say": null },
+    { "en": "I hope you can come!", "zh": "希望你们能来！", "say": null },
+    { "en": "See you soon,", "zh": "回头见，", "say": null },
+    { "en": "Ben", "zh": "Ben", "say": null }
+  ],
+  "glossary": [
+    { "en": "congratulations", "zh": "祝贺；恭喜", "ipa": "/kənˌɡrætʃəˈleɪʃənz/", "noteZh": "congratulations on…：恭喜你……（总是用复数形式）。" },
+    { "en": "both", "zh": "两个都；两者", "ipa": "/boʊθ/", "noteZh": "or both?：还是两个都要？" },
+    { "en": "elevator", "zh": "电梯", "ipa": "/ˈeləveɪtər/", "noteZh": "美式说 elevator，英式说 lift。" },
+    { "en": "hope", "zh": "希望", "ipa": "/hoʊp/", "noteZh": "I hope you can come!：希望你能来！是邀请信常用的结尾。" }
+  ],
+  "questions": [
+    {
+      "id": "s3-r04-q1",
+      "prompt": "Why can't Lee come on Saturday?",
+      "options": [
+        "He is working.",
+        "He is going to visit his parents.",
+        "He is going to a wedding."
+      ],
+      "answer": 1,
+      "explainZh": "看这一句：\"I'm going to visit my parents in the countryside this weekend, and Saturday is my dad's birthday.\"。拒绝邀请时，先说遗憾（Unfortunately, I can't…），再说理由。"
+    },
+    {
+      "id": "s3-r04-q2",
+      "prompt": "What is Lee going to bring?",
+      "options": [
+        "some oranges",
+        "a cake",
+        "some drinks"
+      ],
+      "answer": 0,
+      "explainZh": "看这一句：\"You said some fruit is fine, so I'm going to bring some oranges.\"。Ben 说带点水果就行，Lee 妈妈的院子里有橙子树，所以 Lee 带橙子。"
+    },
+    {
+      "id": "s3-r04-q3",
+      "prompt": "Who is coming to Ben's home on Saturday evening?",
+      "options": [
+        "his new neighbors",
+        "Lee's parents",
+        "some coworkers from the hospital"
+      ],
+      "answer": 2,
+      "explainZh": "看这一句：\"On Saturday evening, some coworkers from the hospital are coming over.\"。新邻居是星期天来吃午饭。"
+    },
+    {
+      "id": "s3-r04-q4",
+      "prompt": "How can Lee get to Ben's new place?",
+      "options": [
+        "by bus",
+        "by subway",
+        "by taxi"
+      ],
+      "answer": 1,
+      "explainZh": "看这一句：\"Take Subway Line 2 and get off at Park Station.\"。subway 是地铁，Line 2 是 2 号线。"
+    },
+    {
+      "id": "s3-r04-q5",
+      "prompt": "Where is Ben's building?",
+      "options": [
+        "next to the hospital",
+        "next to the supermarket",
+        "in the countryside"
+      ],
+      "answer": 1,
+      "explainZh": "看这一句：\"My building is next to the supermarket.\"。乡下是 Lee 父母住的地方；医院是 Ben 上班的地方。"
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "id": "s3-u1-l1",
+  "stage": 3,
+  "unit": 1,
+  "order": 1,
+  "titleZh": "这个周末你打算做什么",
+  "titleEn": "Any plans for the weekend?",
+  "canDo": [
+    "我能用 be going to 说早就打算好的事：I'm going to visit my parents this weekend.",
+    "同事问 Any plans for the weekend? 时，我能回答、补充一两句细节，再用 What about you? 反问对方。",
+    "我能用 Are you going to…? 问别人的打算，用 I'm not going to… 说不打算做的事。"
+  ],
+  "dialogue": {
+    "titleZh": "星期四下午，在办公室",
+    "lines": [
+      { "speaker": "A", "name": "Anna", "en": "Hi, Lee. Any plans for the weekend?", "zh": "嗨，Lee。周末有什么安排吗？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Yes. I'm going to visit my parents.", "zh": "有。我打算去看我爸妈。", "say": null,
+        "alts": ["Yes, I'm going to visit my parents.", "I'm going to visit my parents."],
+        "choices": [
+          { "en": "Yes. I'm going to visit my parents.", "level": "good", "noteZh": "先用 Yes 回答，再用 I'm going to 说出早就打算好的事，清楚又自然。" },
+          { "en": "Visit parents.", "level": "blunt", "noteZh": "意思对，可只有两个词，像在填表，听起来不想多聊。" },
+          { "en": "I visited my parents last weekend.", "level": "wrong", "noteZh": "visited 和 last weekend 说的是上个周末已经做过的事，Anna 问的是这个周末的打算。" }
+        ]
+      },
+      { "speaker": "A", "name": "Anna", "en": "That's nice. Do they live in Chengdu?", "zh": "真好。他们住在成都吗？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "No, they live in the countryside. My dad's birthday is on Saturday, so I'm going to take a day off tomorrow.", "zh": "不，他们住在乡下。星期六是我爸的生日，所以我明天打算请一天假。", "say": null,
+        "alts": ["No, they live in the countryside. It's my dad's birthday on Saturday, so I'm going to take a day off tomorrow."]
+      },
+      { "speaker": "A", "name": "Anna", "en": "A family party! Are you going to cook?", "zh": "家庭聚会呀！你打算下厨吗？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Maybe. I'm not sure yet. We're going to get together with my grandparents and cousins.", "zh": "也许吧，我还没定。我们要和我爷爷奶奶、还有表兄弟姐妹们聚一聚。", "say": null,
+        "alts": ["Maybe. I'm not sure yet. We're going to get together with my cousins and grandparents."]
+      },
+      { "speaker": "A", "name": "Anna", "en": "Lucky you. It's nice to spend time with family.", "zh": "真好。能陪陪家人挺好的。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "What about you? Are you going to do anything fun?", "zh": "你呢？你打算做点什么好玩的吗？", "say": null,
+        "alts": ["How about you? Are you going to do anything fun?", "What about you? Any plans for the weekend?"],
+        "choices": [
+          { "en": "What about you? Are you going to do anything fun?", "level": "good", "noteZh": "说完自己的计划，再用 What about you? 反问对方，对话就能接着聊下去。" },
+          { "en": "OK.", "level": "blunt", "noteZh": "只说 OK. 不接话，Anna 会觉得你不想再聊了。" },
+          { "en": "What did you do last weekend?", "level": "wrong", "noteZh": "这句问的是上个周末做了什么，可你们正在聊这个周末的计划。" }
+        ]
+      },
+      { "speaker": "A", "name": "Anna", "en": "Nothing special. I'm going to stay home tonight. On Saturday I'm going to buy some plants for my garden.", "zh": "没什么特别的。今晚我打算待在家里。星期六我要给我的花园买些植物。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Sounds nice. Have a good weekend!", "zh": "听起来不错。周末愉快！", "say": null,
+        "alts": ["That sounds nice. Have a good weekend!", "Sounds nice. Have a nice weekend!"]
+      }
+    ]
+  },
+  "roleplay": {
+    "learner": "B",
+    "sceneZh": "你是 Lee。星期四下午在办公室，同事 Anna 问你周末的计划。你要回乡下看爸妈，星期六是爸爸的生日。",
+    "goalsZh": ["用 I'm going to… 说出你的周末计划", "说清楚为什么：爸爸过生日，全家要聚一聚", "说完自己的，再反问 Anna 的计划"]
+  },
+  "newItems": {
+    "A": ["ch_any_plans_for_the_weekend", "ch_nothing_special", "ch_im_not_sure_yet", "lx_countryside", "lx_dad", "lx_grandparents", "lx_cousin", "lx_maybe"],
+    "B": ["lx_tonight", "lx_soon", "lx_plant", "lx_garden", "lx_spend_time_with", "lx_take_a_day_off", "lx_make_plans", "lx_get_together"]
+  },
+  "grammarCardId": "g_going_to",
+  "pron": {
+    "titleZh": "going to 读得轻，重音落在计划上",
+    "pointsZh": [
+      "going to 在句子里读得又轻又快：/ˈɡoʊɪŋ tə/，to 弱读成 /tə/。重音落在计划里的动词和名词上：I'm going to VISit my PARents.",
+      "be 很轻，但不能丢：I'm 里的 'm、We're 里的 're 都要说出来。听起来像 /aɪm ˈɡoʊɪŋ tə/，不是 /aɪ ˈɡoʊɪŋ tə/。",
+      "母语者说得快时，going to 常常连成 gonna /ˈɡʌnə/：I'm gonna stay home. 听到 gonna 要知道它就是 going to；自己说和写都用 going to。",
+      "问句 Are you going to COOK? 里 are you 也弱读 /ər jə/，重音在 cook 上，句末用升调。"
+    ],
+    "examples": [
+      { "en": "I'm going to visit my parents.", "ipa": "/aɪm ˈɡoʊɪŋ tə ˈvɪzɪt maɪ ˈperənts/" },
+      { "en": "Are you going to cook?", "ipa": "/ər jə ˈɡoʊɪŋ tə ˈkʊk/" },
+      { "en": "I'm going to stay home tonight.", "ipa": "/aɪm ˈɡoʊɪŋ tə ˌsteɪ ˈhoʊm təˈnaɪt/" },
+      { "en": "We're going to get together.", "ipa": "/wɪr ˈɡoʊɪŋ tə ˌɡet təˈɡeðər/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s3-u1-l1-e1", "day": "A", "type": "listenPick", "itemId": "ch_any_plans_for_the_weekend", "optionIds": ["ch_any_plans_for_the_weekend", "ch_what_do_you_do_on_the_weekend", "ch_how_was_your_weekend", "ch_have_a_good_weekend"], "explainZh": "Any plans for the weekend? 问的是这个周末的打算。What do you do on the weekend? 问平时周末一般做什么，How was your weekend? 问已经过去的周末。", "tag": "listening" },
+    { "id": "s3-u1-l1-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "countryside", "right": "乡下；农村" },
+      { "left": "dad", "right": "爸爸" },
+      { "left": "grandparents", "right": "祖父母；外祖父母" },
+      { "left": "cousin", "right": "堂兄弟姐妹；表兄弟姐妹" },
+      { "left": "maybe", "right": "也许；可能" }
+    ], "tag": "vocab" },
+    { "id": "s3-u1-l1-e3", "day": "A", "type": "choice", "prompt": "同事问你 Any plans for the weekend?，你这个周末没什么安排。你说：", "options": ["Nothing special. What about you?", "Not bad. What about you?", "Yes, I did."], "answer": 0, "explainZh": "Nothing special. 是「没什么特别的安排」。Not bad. 回答的是「怎么样」（How was your weekend?）；Yes, I did. 回答的是 Did you…? 开头的问句。", "tag": "chunk" },
+    { "id": "s3-u1-l1-e4", "day": "A", "type": "builder", "zh": "我打算去看我爸妈。", "words": ["I'm", "going", "to", "visit", "my", "parents."], "extra": ["visited", "visiting"], "explainZh": "已经打算好的事：I'm going to + 动词原形。to 后面用原形 visit，不用 visited 或 visiting。", "tag": "future" },
+    { "id": "s3-u1-l1-e5", "day": "A", "type": "choice", "prompt": "My mom's sister has two children. They are my ___.", "options": ["cousins", "grandparents", "parents"], "answer": 0, "explainZh": "妈妈的姐妹的孩子是 cousin。英语不分堂、表，也不分男女，都叫 cousin。grandparents 是爷爷奶奶或外公外婆。", "tag": "vocab" },
+    { "id": "s3-u1-l1-e6", "day": "A", "type": "choice", "prompt": "Are you going to cook? —（你还没决定）___", "options": ["Maybe. I'm not sure yet.", "Yes, I do.", "No, I didn't."], "answer": 0, "explainZh": "还没决定就说 Maybe. I'm not sure yet. Yes, I do. 回答 Do you…?，No, I didn't. 回答 Did you…?，都和 Are you going to…? 对不上。", "tag": "chunk" },
+
+    { "id": "s3-u1-l1-e7", "day": "B", "type": "cloze", "sentence": "What are you going to ___ tonight?", "answers": ["do"], "hintZh": "问「打算做什么」，缺的是一个表示「做」的动词。", "explainZh": "What are you going to do? 问对方的打算。going to 后面用动词原形 do。", "tag": "future" },
+    { "id": "s3-u1-l1-e8", "day": "B", "type": "choice", "prompt": "你已经决定这个周末去看爸妈了。哪一句最合适？", "options": ["I'm going to visit my parents this weekend.", "I want to visit my parents this weekend.", "I visited my parents this weekend."], "answer": 0, "explainZh": "已经决定的事用 be going to。I want to… 只是「想」，还没说定；visited 是过去时，说的是已经去过了。", "tag": "future" },
+    { "id": "s3-u1-l1-e9", "day": "B", "type": "choice", "promptAudio": { "text": "I'm gonna stay home tonight.", "say": null }, "prompt": "听一听。这句话里的 gonna 是哪两个词连起来读的？", "options": ["going to", "want to", "go to"], "answer": 0, "explainZh": "快速口语里 going to 常连成 gonna /ˈɡʌnə/：I'm gonna stay home. = I'm going to stay home. 听懂就行，自己说和写都用 going to。", "tag": "listening" },
+    { "id": "s3-u1-l1-e10", "day": "B", "type": "transform", "from": "I visit my parents every weekend.", "instructionZh": "改成这个周末的打算：把 every weekend 换成 this weekend。", "answers": ["I'm going to visit my parents this weekend.", "I am going to visit my parents this weekend.", "This weekend I'm going to visit my parents.", "This weekend, I'm going to visit my parents.", "This weekend I am going to visit my parents.", "This weekend, I am going to visit my parents."], "hintZh": "be + going to + 动词原形", "explainZh": "every weekend 是习惯，用一般现在时；this weekend 的打算用 am going to + visit。visit 不变形。", "tag": "future" },
+    { "id": "s3-u1-l1-e11", "day": "B", "type": "transform", "from": "She's going to cook.", "instructionZh": "改成一般疑问句：她打算下厨吗？", "answers": ["Is she going to cook?"], "hintZh": "把 be 放到句首。", "explainZh": "be going to 的问句和 be 动词的问句一样，把 is 移到主语前面：Is she going to cook? 不加 do / does。", "tag": "future" },
+    { "id": "s3-u1-l1-e12", "day": "B", "type": "transform", "from": "He's going to drive.", "instructionZh": "改成否定句：他不打算开车。", "answers": ["He isn't going to drive.", "He's not going to drive.", "He is not going to drive."], "hintZh": "not 放在哪个词后面？", "explainZh": "否定在 be 后面加 not：He isn't going to drive. 或 He's not going to drive. 不说 He doesn't going to drive.", "tag": "future" },
+    { "id": "s3-u1-l1-e13", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "tonight", "right": "今晚" },
+      { "left": "soon", "right": "很快；不久" },
+      { "left": "plant", "right": "植物" },
+      { "left": "garden", "right": "花园" },
+      { "left": "make plans", "right": "做计划" }
+    ], "explainZh": "「做计划」是固定搭配 make plans，用 make，不用 do。tonight 本身就是「今晚」，前面不加 in 或 at。", "tag": "vocab" },
+    { "id": "s3-u1-l1-e14", "day": "B", "type": "listenPick", "itemId": "lx_get_together", "optionIds": ["lx_get_together", "lx_take_a_day_off", "lx_spend_time_with", "lx_make_plans"], "explainZh": "get together 是「聚一聚」，together 重读 /təˈɡeðər/。take a day off 是请一天假，spend time with 是陪某人，make plans 是做计划。", "tag": "listening" },
+    { "id": "s3-u1-l1-e15", "day": "B", "type": "appropriate", "situationZh": "星期五下午，同事问你周末的计划。你打算和表弟去爬山。", "prompt": "Any plans for the weekend?", "options": [
+      { "en": "Yes. I'm going to go hiking with my cousin. What about you?", "level": "good", "noteZh": "用 I'm going to 说清楚计划和跟谁去，再反问对方，有来有往。" },
+      { "en": "Hiking. With my cousin.", "level": "blunt", "noteZh": "意思对，可只有几个词，听起来像不想聊。" },
+      { "en": "I went hiking with my cousin.", "level": "wrong", "noteZh": "went 是过去时，同事会以为你已经去过了，不知道你这个周末要去。" }
+    ], "tag": "register" },
+
+    { "id": "s3-u1-l1-e16", "day": "C", "type": "dictation", "text": "I'm going to take a day off tomorrow.", "hintZh": "八个词，说明天请假。", "explainZh": "going to 里的 to 读得很轻，但要写出来；take a day off 的 a 也很轻，别漏。", "tag": "dictation" },
+    { "id": "s3-u1-l1-e17", "day": "C", "type": "dictation", "text": "We're going to get together on Saturday.", "hintZh": "七个词，说星期六的安排。", "explainZh": "We're 是 We are 的缩写，读 /wɪr/。get together 两个词分开写；星期几前面用 on，开头字母大写。", "tag": "dictation" },
+    { "id": "s3-u1-l1-e18", "day": "C", "type": "transform", "from": "I spend time with my grandparents on Sundays.", "instructionZh": "改成这个星期天的打算：把 on Sundays 换成 this Sunday。", "answers": ["I'm going to spend time with my grandparents this Sunday.", "I am going to spend time with my grandparents this Sunday.", "This Sunday I'm going to spend time with my grandparents.", "This Sunday, I'm going to spend time with my grandparents.", "This Sunday I am going to spend time with my grandparents.", "This Sunday, I am going to spend time with my grandparents."], "hintZh": "be + going to + 动词原形；this Sunday 前面不加 on。", "explainZh": "on Sundays 是每个星期天（习惯）；this Sunday 是这个星期天的打算，用 I'm going to spend。this 前面不用 on。", "tag": "future" },
+    { "id": "s3-u1-l1-e19", "day": "C", "type": "cloze", "sentence": "My cousins and I are going to make ___ soon.", "answers": ["plans"], "hintZh": "「做计划」是 make 加上一个名词，这里用复数。", "explainZh": "「做计划」说 make plans，plan 用复数。soon 是「很快」，放在句末。", "tag": "collocation" },
+    { "id": "s3-u1-l1-e20", "day": "C", "type": "choice", "prompt": "读物里，Lee 明天下午打算做什么？", "options": ["和爸爸在花园里干活", "在办公室上班", "去给爸爸买手机"], "answer": 0, "explainZh": "读物里说：Tomorrow afternoon, Lee and his dad are going to work in the garden. 他明天请假，不上班；礼物是今晚去买。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "A big weekend",
+    "titleZh": "一个热闹的周末",
+    "sentences": [
+      { "en": "It's Thursday afternoon, and Lee is at the office.", "zh": "现在是星期四下午，Lee 在办公室。" },
+      { "en": "Tomorrow he is going to take a day off.", "zh": "明天他打算请一天假。" },
+      { "en": "His parents live in the countryside, about two hours from Chengdu.", "zh": "他爸妈住在乡下，离成都大约两个小时。" },
+      { "en": "On Saturday, it's his dad's birthday.", "zh": "星期六是他爸爸的生日。" },
+      { "en": "His grandparents and his three cousins are going to be there, too.", "zh": "他的爷爷奶奶和三个表兄弟姐妹也会去。" },
+      { "en": "The family doesn't get together very often, so it's a big day.", "zh": "一家人不常聚在一起，所以这是个大日子。" },
+      { "en": "Lee's mom is going to cook a big dinner, and Lee is going to help her.", "zh": "Lee 的妈妈打算做一顿丰盛的晚饭，Lee 要给她帮忙。" },
+      { "en": "His dad has a big garden with a lot of vegetables and plants.", "zh": "他爸爸有一个大园子，种了很多蔬菜和花草。" },
+      { "en": "Tomorrow afternoon, Lee and his dad are going to work in the garden.", "zh": "明天下午，Lee 和爸爸要在园子里干活。" },
+      { "en": "Tonight, Lee is going to buy a gift for his dad.", "zh": "今晚 Lee 要去给爸爸买礼物。" },
+      { "en": "Maybe a new phone? He isn't sure yet.", "zh": "也许买部新手机？他还没定。" },
+      { "en": "This year, Lee wants to spend more time with his family.", "zh": "今年 Lee 想多陪陪家人。" },
+      { "en": "So he is going to make plans with his cousins soon.", "zh": "所以他打算很快和表兄弟姐妹们商量个计划。" },
+      { "en": "They want to take a day trip together in the summer.", "zh": "他们想夏天一起出去玩一天。" }
+    ]
+  },
+  "output": {
+    "promptZh": "说或写 3–4 句话，讲讲你这个周末真实的计划：做什么、和谁一起。至少写 1 句否定句（不打算做的事）。",
+    "templates": ["This weekend I'm going to ___.", "On Saturday I'm going to ___ with ___.", "I'm not going to ___.", "Maybe ___. I'm not sure yet."],
+    "checklistZh": [
+      "打算好的事用 am / is / are going to + 动词原形",
+      "be 没有漏：写 I'm going to，不写 I going to",
+      "going to 后面用原形，不加 -ed 或 -ing",
+      "否定句把 not 放在 be 后面：I'm not going to…",
+      "时间词用 this weekend、on Saturday、tonight，不用 last weekend"
+    ],
+    "anchors": {
+      "fail": { "en": "This weekend I going to visited my parents. On Saturday I go to the countryside. I not going to work.", "noteZh": "漏了 am（应为 I'm going to）；going to 后面用原形 visit；星期六的计划也要用 going to；否定要写 I'm not going to。" },
+      "pass": { "en": "This weekend I'm going to visit my parents. On Saturday I'm going to cook dinner with my mom. I'm not going to work.", "noteZh": "达标：三句都用了 be going to + 动词原形，有一句否定，时间词清楚。" },
+      "good": { "en": "This weekend I'm going to visit my grandparents in the countryside. On Saturday my cousins and I are going to work in the garden, and my grandparents are going to cook a big dinner. I'm not going to look at my phone all weekend. On Sunday we're going to go fishing. I'm not sure about the time yet.", "noteZh": "优秀：主语有变化（I、my cousins and I、my grandparents、we），be 跟着变；有否定句，细节具体，用上了本课的 countryside、garden、I'm not sure yet。" }
+    }
+  }
+}

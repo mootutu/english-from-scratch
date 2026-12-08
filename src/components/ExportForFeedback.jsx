@@ -1,5 +1,5 @@
 import { useId, useRef, useState } from 'react'
-import { buildFeedbackPrompt } from '../lib/portfolio'
+import { buildFeedbackPrompt, isEmailTask } from '../lib/portfolio'
 import { focusQuietly } from '../lib/motion'
 import './ExportForFeedback.css'
 
@@ -38,17 +38,21 @@ const canShare = () => typeof navigator !== 'undefined' && typeof navigator.shar
  * 导出求反馈 (docs/ROADMAP.md, 组件): a ready-made Chinese + English prompt (learner level, task,
  * focus points, how to correct) followed by the learner's text, to copy or share with a teacher,
  * a language partner or any AI chat tool. The site itself sends nothing anywhere.
+ * An email task (kind "email") gets an email prompt (format, tone, the email with To / Subject).
  * Props: task (a write task, or any object with titleZh/titleEn/promptZh/feedbackFocusZh/stage),
- *  text, stage (defaults to task.stage), compact (smaller heading, for lists)
+ *  text, stage (defaults to task.stage), subject (an email's subject line; defaults to the task's),
+ *  compact (smaller heading, for lists)
  */
-export default function ExportForFeedback({ task, text, stage, compact = false }) {
+export default function ExportForFeedback({ task, text, stage, subject, compact = false }) {
   const ids = useId()
   // { msg, prompt }: a message is shown only while it still describes the current prompt.
   const [result, setResult] = useState(null)
   const [previewOpen, setPreviewOpen] = useState(false)
   const previewRef = useRef(null)
   const hasText = Boolean(String(text || '').trim())
-  const prompt = hasText ? buildFeedbackPrompt({ task, text, stage }) : ''
+  const email = isEmailTask(task)
+  const what = email ? '邮件' : '作文'
+  const prompt = hasText ? buildFeedbackPrompt({ task, text, stage, subject }) : ''
   const shareable = canShare()
   const status = result && result.prompt === prompt ? result.msg : ''
   const setStatus = (msg) => setResult({ msg, prompt })
@@ -98,10 +102,12 @@ export default function ExportForFeedback({ task, text, stage, compact = false }
         导出求反馈
       </Heading>
       <p className="feedback-export__lead">
-        复制一段现成的中英文提示词，连同你的作文一起，粘贴到任意 AI 聊天工具，或者发给老师、语伴。提示词里写了你的水平和这次要重点看的地方，请对方温和地改，并用简单的中文解释。
+        {`复制一段现成的中英文提示词，连同你的${what}一起，粘贴到任意 AI 聊天工具，或者发给老师、语伴。提示词里写了你的水平和这次要重点看的地方${
+          email ? '（还有邮件的格式和语气）' : ''
+        }，请对方温和地改，并用简单的中文解释。`}
       </p>
       <p className="feedback-export__privacy">
-        网站不会上传你的作文。复制和分享都在你的设备上完成，发给谁由你决定。
+        网站不会上传你的{what}。复制和分享都在你的设备上完成，发给谁由你决定。
       </p>
 
       <div className="btn-row feedback-export__actions">
@@ -133,7 +139,7 @@ export default function ExportForFeedback({ task, text, stage, compact = false }
       {previewOpen && hasText && (
         <div className="feedback-export__preview">
           <label className="sr-only" htmlFor={`${ids}-preview`}>
-            提示词和作文
+            提示词和{what}
           </label>
           <textarea
             id={`${ids}-preview`}

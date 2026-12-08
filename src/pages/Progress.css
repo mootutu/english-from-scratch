@@ -1,0 +1,135 @@
+/* #/progress — 我的进度 (pages/Progress.jsx; charts in components/charts). */
+
+.progress-hero__actions {
+  margin-top: 20px;
+}
+
+/* Left-aligned with the hero, one reading-width column. */
+.progress-page > * {
+  max-width: var(--reading);
+}
+
+.progress-title {
+  margin-bottom: 16px;
+}
+
+.progress-card {
+  padding: 18px 16px;
+  min-width: 0;
+}
+
+@media (min-width: 520px) {
+  .progress-card {
+    padding: 22px 22px;
+  }
+}
+
+.progress-card__text {
+  margin: 14px 0 0;
+  color: var(--text-soft);
+}
+
+.progress-note {
+  margin: 12px 0 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.progress-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 4px;
+}
+
+.progress-stat {
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.progress-stat dt {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.progress-stat dd {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.progress-stat__num {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 6vw, 2rem);
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.progress-stats + .progress-note {
+  margin: 8px 0 16px;
+}
+
+/* Skill radar: chart above, values with their source below (also the readable text version). */
+.progress-skill-list {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 14px 0 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.progress-skill {
+  display: grid;
+  grid-template-columns: 3.2em auto 1fr;
+  align-items: baseline;
+  gap: 2px 12px;
+  font-size: 0.9rem;
+}
+
+.progress-skill__name {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.progress-skill__value {
+  font-family: var(--font-mono);
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+
+.progress-skill__src {
+  grid-column: 2 / -1;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.progress-skill__src:empty {
+  display: none;
+}
+
+@media (min-width: 520px) {
+  .progress-skill__src {
+    grid-column: auto;
+  }
+}
+
+.progress-finish__big {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 6vw, 2.2rem);
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.progress-finish__big + .progress-card__text {
+  margin-top: 10px;
+}
+
+.progress-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}

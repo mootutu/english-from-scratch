@@ -1,5 +1,5 @@
 // Shared learning actions so pages stay consistent.
-import { FACES, lessons, s1Lessons, s2Lessons, s2LessonsById, testsById, wordsById } from '../content'
+import { FACES, lessons, s1Lessons, s2Lessons, s2LessonsById, s3Lessons, s3LessonsById, testsById, wordsById } from '../content'
 import { enroll } from './srs'
 import { getState, logActivity, update } from './storage'
 
@@ -149,16 +149,90 @@ export function s2GateOpen(progress = getState().progress) {
 
 /**
  * Can S3 be entered? Passed the S2 gate, or soft-unlocked after repeated attempts (the same rule as
- * s1Unlocked / s2Unlocked). S3 has no content yet: Today and the map then say it is being made.
+ * s1Unlocked / s2Unlocked). Without S3 lessons (s3HasLessons) Today and the map say it is being made.
  */
 export function s3Unlocked(progress = getState().progress) {
   const t = progress.tests?.[S2_GATE_ID]
   return Boolean(t?.passedAt || t?.softUnlocked)
 }
 
-/** Any standard lesson (S1 or S2): is it open? */
+/* ---------------------------------------------------------------- S3 (M4) */
+
+/**
+ * Planned S3 lessons (content/s3/SYLLABUS.md: 6 units × 5 lessons), the last one, and the S3 gate
+ * (after U6, M4b). M4a ships Unit 1 only: the rest of S3 is "being made" until its lessons exist.
+ */
+export const S3_PLANNED_LESSONS = 30
+export const S3_LESSONS_PER_UNIT = 5
+export const S3_UNITS = 6
+export const S3_LAST_LESSON_ID = 's3-u6-l5'
+export const S3_GATE_ID = 'test_s3'
+
+/** S3 lessons open in order once S3 is unlocked (test_s2 passed or soft-unlocked). */
+export function isS3LessonUnlocked(lessonId, progress = getState().progress) {
+  if (!s3Unlocked(progress)) return false
+  const idx = s3Lessons.findIndex((l) => l.id === lessonId)
+  if (idx < 0) return false
+  if (idx === 0) return true
+  return progress.lessons[s3Lessons[idx - 1].id]?.status === 'done'
+}
+
+/** First S3 lesson not done yet. */
+export function nextS3Lesson(progress = getState().progress) {
+  return s3Lessons.find((l) => progress.lessons[l.id]?.status !== 'done') || null
+}
+
+/** Is any S3 content online? (Without it an open S3 is "being made", as before M4a.) */
+export function s3HasLessons() {
+  return s3Lessons.length > 0
+}
+
+/** All 30 planned S3 lessons exist, or the last planned one (s3-u6-l5) does. */
+export function s3CourseComplete() {
+  return s3Lessons.length >= S3_PLANNED_LESSONS || Boolean(s3LessonsById[S3_LAST_LESSON_ID])
+}
+
+/** How many S3 lessons are done. */
+export function s3LessonsDone(progress = getState().progress) {
+  return s3Lessons.filter((l) => progress.lessons[l.id]?.status === 'done').length
+}
+
+/** Every S3 lesson is done and the course is complete (see s3CourseComplete). */
+export function s3AllLessonsDone(progress = getState().progress) {
+  return s3Lessons.length > 0 && s3CourseComplete() && s3Lessons.every((l) => progress.lessons[l.id]?.status === 'done')
+}
+
+/** Every S3 lesson that exists is done, but later units are still being made. */
+export function s3WaitingForUnits(progress = getState().progress) {
+  return (
+    s3Lessons.length > 0 && !s3CourseComplete() && s3Lessons.every((l) => progress.lessons[l.id]?.status === 'done')
+  )
+}
+
+/** Unit numbers that have at least one S3 lesson, in order. */
+export function s3UnitsOnline() {
+  return [...new Set(s3Lessons.map((l) => l.unit))].filter((u) => Number.isInteger(u)).sort((a, b) => a - b)
+}
+
+/** Is the S3 gate the learner's next step? S3 is open, every S3 lesson is done and test_s3 exists (M4b). */
+export function s3GateOpen(progress = getState().progress) {
+  return s3Unlocked(progress) && s3AllLessonsDone(progress) && Boolean(testsById[S3_GATE_ID])
+}
+
+/* ---------------------------------------------------------------- any stage */
+
+/** 1, 2 or 3 from a lesson id (s1-… / s2-… / s3-…), else 0 (S0 phonics and unknown ids). */
+export function stageOfLessonId(lessonId) {
+  const m = /^s(\d)-/.exec(String(lessonId || ''))
+  return m ? Number(m[1]) : 0
+}
+
+/** Any standard lesson (S1, S2 or S3): is it open? */
 export function isStageLessonUnlocked(lessonId, progress = getState().progress) {
-  return lessonId.startsWith('s2-') ? isS2LessonUnlocked(lessonId, progress) : isS1LessonUnlocked(lessonId, progress)
+  const stage = stageOfLessonId(lessonId)
+  if (stage === 3) return isS3LessonUnlocked(lessonId, progress)
+  if (stage === 2) return isS2LessonUnlocked(lessonId, progress)
+  return isS1LessonUnlocked(lessonId, progress)
 }
 
 /** First S1 lesson not done yet. */
@@ -178,14 +252,14 @@ const KIND_BY_PREFIX = { ch_: 'chunk', lx_: 'lex', sw_: 'sight', iv_: 'irr', rw_
 const kindFor = (itemId) => KIND_BY_PREFIX[itemId.slice(0, 3)] || null
 
 /**
- * Finish one day of an S1 lesson: enroll that day's new items (A/B) into SRS, record the day,
+ * Finish one day of an S1 / S2 / S3 lesson: enroll that day's new items (A/B) into SRS, record the day,
  * and on day C mark the lesson done with stars from the score (0..1).
  * Day C also enrolls the A and B items and records those days, so a lesson can never end up
  * done with new items that never reached SRS (enroll() skips cards that already exist).
  * score null (nothing answered on this visit) keeps the earlier stars, or 1 star on a first finish.
  */
 export function completeS1Day(lessonId, day, { score = 1, minutes = 0 } = {}) {
-  const lesson = [...s1Lessons, ...s2Lessons].find((l) => l.id === lessonId)
+  const lesson = [...s1Lessons, ...s2Lessons, ...s3Lessons].find((l) => l.id === lessonId)
   if (!lesson) return
   const enrollDays = day === 'C' ? ['A', 'B', 'C'] : [day]
   let added = 0

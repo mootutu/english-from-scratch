@@ -1,22 +1,25 @@
 // #/write (writing tasks by stage) and #/write/:taskId (write one: step hints → text with live word
 // count and autosaved draft → mechanical check → self-check list → three anchor texts + self level →
 // 保存到作品集 → 导出求反馈). Content: content/write/tasks.json. Logic: lib/portfolio.js.
+// Email tasks (kind "email", levels 1–3) have their own editor: components/write/EmailEditor.jsx.
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import ExportForFeedback from '../components/ExportForFeedback'
 import { IconBack, IconCheck } from '../components/Icons'
 import PageHero from '../components/PageHero'
+import EmailEditor from '../components/write/EmailEditor'
 import { writeTasks, writeTasksById } from '../content'
 import { isStageLessonUnlocked } from '../lib/learning'
 import { focusQuietly } from '../lib/motion'
 import {
-  KIND_ZH,
   SELF_LEVELS,
   STAGE_INFO,
   countWords,
   dateZh,
   discardDraft,
   entriesForTask,
+  isEmailTask,
+  kindZh,
   lockedReasonZh,
   saveDraft,
   saveEntry,
@@ -91,11 +94,7 @@ function WriteList() {
                     progress={progress}
                     draft={drafts[t.id]}
                     count={entriesForTask(t.id, portfolio).length}
-                    unsavedEdit={(() => {
-                      const d = drafts[t.id]
-                      const e = d?.entryId ? portfolio.find((x) => x.id === d.entryId) : null
-                      return Boolean(e && String(d.text || '').trim() && d.text.replace(/\s+$/, '') !== e.text)
-                    })()}
+                    unsavedEdit={hasUnsavedEdit(drafts[t.id], portfolio)}
                   />
                 ))}
               </ul>
@@ -108,6 +107,14 @@ function WriteList() {
   )
 }
 
+/** A draft that edits a portfolio entry and differs from it (text, or an email's subject). */
+function hasUnsavedEdit(d, portfolio) {
+  const e = d?.entryId ? portfolio.find((x) => x.id === d.entryId) : null
+  if (!e || !String(d.text || '').trim()) return false
+  if (d.text.replace(/\s+$/, '') !== e.text) return true
+  return typeof d.subject === 'string' && d.subject !== (e.subject || '')
+}
+
 function TaskRow({ task, index, progress, draft, count, unsavedEdit }) {
   const open = taskUnlocked(task, progress)
   const draftWords = draft && !draft.entryId ? countWords(draft.text) : 0
@@ -118,7 +125,7 @@ function TaskRow({ task, index, progress, draft, count, unsavedEdit }) {
         <span className="write-row__text">
           <span className="entry__title">{task.titleZh}</span>
           <span className="entry__meta">
-            <span lang="en">{task.titleEn}</span> · {KIND_ZH[task.kind] || '写作'} · {wordRangeZh(task)}
+            <span lang="en">{task.titleEn}</span> · {kindZh(task)} · {wordRangeZh(task)}
           </span>
           {!open && <span className="write-row__lock">{lockedReasonZh(task, progress)}</span>}
           {open && (draftWords > 0 || count > 0 || unsavedEdit) && (
@@ -169,7 +176,7 @@ function TaskHead({ task }) {
       </div>
       <header className="write-page__head">
         <div className="eyebrow">
-          S{task.stage} · {KIND_ZH[task.kind] || '写作'} · {wordRangeZh(task)}
+          S{task.stage} · {kindZh(task)} · {wordRangeZh(task)}
         </div>
         <h1 className="write-page__title">
           {task.titleZh}
@@ -206,6 +213,7 @@ function WriteTask({ task }) {
       </div>
     )
   }
+  if (isEmailTask(task)) return <EmailEditor task={task} head={<TaskHead task={task} />} />
   return <TaskEditor task={task} />
 }
 

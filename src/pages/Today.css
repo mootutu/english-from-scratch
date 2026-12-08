@@ -294,3 +294,27 @@
   width: 22px;
   height: 22px;
 }
+
+/* 我的进度 (#/progress): one link under the map card and calendar */
+
+.today-progress__more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+  color: var(--text);
+  transition: border-color 0.3s var(--ease), box-shadow 0.45s var(--ease);
+}
+
+.today-progress__more:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow);
+}
+
+.today-progress__more-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
