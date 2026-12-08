@@ -1,0 +1,22 @@
+[
+  { "id": "ch_any_plans_for_the_weekend", "en": "Any plans for the weekend?", "zh": "周末有什么安排吗？", "say": null, "noteZh": "Do you have any plans for the weekend? 的口语说法，同事、朋友之间星期四、星期五常这样问。回答 Yes, I'm going to … 或 Nothing special.，说完再问一句 What about you?", "audio": "chunks/any_plans_for_the_weekend.mp3", "lessonId": "s3-u1-l1" },
+  { "id": "ch_nothing_special", "en": "Nothing special.", "zh": "没什么特别的。", "say": null, "noteZh": "被问到计划或近况时的回答。只说这一句有点冷，后面最好再补一句：Nothing special. I'm going to stay home.", "audio": "chunks/nothing_special.mp3", "lessonId": "s3-u1-l1" },
+  { "id": "ch_im_not_sure_yet", "en": "I'm not sure yet.", "zh": "我还没定。", "say": null, "noteZh": "事情还没决定时说，yet 是「还」。前面常加 Maybe.：Are you going to cook? — Maybe. I'm not sure yet.", "audio": "chunks/im_not_sure_yet.mp3", "lessonId": "s3-u1-l1" },
+
+  { "id": "ch_let_me_check_my_calendar", "en": "Let me check my calendar.", "zh": "我看一下我的日程。", "say": null, "noteZh": "别人约你时间，你要先看看安排，就这样说。比直接说 Yes 或 No 更周到。", "audio": "chunks/let_me_check_my_calendar.mp3", "lessonId": "s3-u1-l2" },
+  { "id": "ch_i_cant_make_it", "en": "I can't make it.", "zh": "我去不了。", "say": null, "noteZh": "约好的时间或活动去不了时的说法，make it 是「赶得上；能到场」。前面加 Sorry，后面说原因：Sorry, I can't make it on Tuesday. I'm meeting a client.", "audio": "chunks/i_cant_make_it.mp3", "lessonId": "s3-u1-l2" },
+  { "id": "ch_that_works_for_me", "en": "That works for me.", "zh": "这个时间我可以。", "say": null, "noteZh": "对方提的时间、地点或办法你觉得行，就说这句。这里的 work 不是「工作」，是「行得通」。", "audio": "chunks/that_works_for_me.mp3", "lessonId": "s3-u1-l2" },
+  { "id": "ch_whats_the_date_today", "en": "What's the date today?", "zh": "今天几号？", "say": null, "noteZh": "问日期用 date；问星期几是 What day is it today?（S1 学过）。回答用序数词：It's April twenty-third.", "audio": "chunks/whats_the_date_today.mp3", "lessonId": "s3-u1-l2" },
+
+  { "id": "ch_leave_it_to_me", "en": "Leave it to me.", "zh": "交给我吧。", "say": null, "noteZh": "主动把一件事揽下来时说，和 I'll do it. 意思差不多，语气很有把握。", "audio": "chunks/leave_it_to_me.mp3", "lessonId": "s3-u1-l3" },
+  { "id": "ch_thats_very_kind_of_you", "en": "That's very kind of you.", "zh": "你真好。／太感谢了。", "say": null, "noteZh": "别人主动帮忙或请你做客时，用这句表示感谢，比 Thanks. 更郑重。kind of you 里的 of 读得很轻。", "audio": "chunks/thats_very_kind_of_you.mp3", "lessonId": "s3-u1-l3" },
+  { "id": "ch_i_wont_be_late", "en": "I won't be late.", "zh": "我不会迟到的。", "say": null, "noteZh": "答应别人准时到。won't 是 will not 的缩写，读 /woʊnt/，别读成 want。", "audio": "chunks/i_wont_be_late.mp3", "lessonId": "s3-u1-l3" },
+
+  { "id": "ch_good_idea", "en": "Good idea.", "zh": "好主意。", "say": null, "noteZh": "同意别人的建议时最简单的回答。也可以说 That's a good idea. 或 Sounds good.", "audio": "chunks/good_idea.mp3", "lessonId": "s3-u1-l4" },
+  { "id": "ch_im_not_sure_about_that", "en": "I'm not sure about that.", "zh": "这个我不太确定。／我不太想。", "say": null, "noteZh": "不太同意别人的建议时，用这句代替直接的 No.，听起来柔和。后面最好说说原因，再提一个别的主意。", "audio": "chunks/im_not_sure_about_that.mp3", "lessonId": "s3-u1-l4" },
+  { "id": "ch_its_up_to_you", "en": "It's up to you.", "zh": "你决定吧。", "say": null, "noteZh": "把决定权交给对方，意思是「听你的」。注意是 up to you（由你），说成 up to me 意思就反了：变成「我来决定」。", "audio": "chunks/its_up_to_you.mp3", "lessonId": "s3-u1-l4" },
+
+  { "id": "ch_id_love_to", "en": "I'd love to.", "zh": "我很乐意（去）。", "say": null, "noteZh": "接受邀请最热情的说法。I'd = I would；句末的 to 不能省，读强一点 /tuː/。不说 I'd love.", "audio": "chunks/id_love_to.mp3", "lessonId": "s3-u1-l5" },
+  { "id": "ch_im_afraid_i_cant", "en": "I'm afraid I can't.", "zh": "恐怕我去不了。", "say": null, "noteZh": "礼貌地拒绝。这里的 I'm afraid 不是「害怕」，是「恐怕；不好意思」，让拒绝听起来柔和。前面先说 Thanks，后面说原因。", "audio": "chunks/im_afraid_i_cant.mp3", "lessonId": "s3-u1-l5" },
+  { "id": "ch_maybe_next_time", "en": "Maybe next time.", "zh": "下次吧。", "say": null, "noteZh": "邀请被拒绝或自己拒绝别人时，用这句把话说圆，意思是「这次不行，下次再约」。", "audio": "chunks/maybe_next_time.mp3", "lessonId": "s3-u1-l5" }
+]

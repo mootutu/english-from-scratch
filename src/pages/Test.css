@@ -1297,6 +1297,149 @@
   overflow-wrap: anywhere;
 }
 
+/* ------------------------------------------------------------------ S3 unit quiz: 怎么说更得体 */
+
+.test-fit {
+  display: grid;
+  gap: 12px;
+}
+
+.test-fit__situation {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.test-fit__label {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--surface-strong);
+  color: var(--text-soft);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  vertical-align: 0.1em;
+}
+
+.test-fit__line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface-strong);
+}
+
+.test-fit__line-text {
+  margin: 0;
+  min-width: 0;
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.test-fit .test-q__prompt {
+  margin: 0;
+}
+
+/* Whole sentences / phrases: one per row, read left to right. */
+.test-fit .test-q__options,
+.test-phrase .test-q__options {
+  grid-template-columns: 1fr;
+}
+
+.test-fit .test-q__option,
+.test-phrase .test-q__option {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.test-phrase {
+  display: grid;
+  gap: 12px;
+}
+
+.test-phrase > p {
+  margin: 0;
+}
+
+.test-fit__list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.test-fit-review {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+}
+
+.test-fit-review .test-weak__head {
+  align-items: flex-start;
+}
+
+.test-fit-review .chip {
+  flex: none;
+}
+
+.test-fit__options {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.test-fit__option {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.test-fit__option.is-good {
+  border-color: var(--ok);
+  background: var(--ok-wash);
+}
+
+.test-fit__option.is-picked:not(.is-good) {
+  border-color: var(--accent);
+}
+
+.test-fit__option-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.test-fit__mine {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+.test-fit__en {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.test-fit__note {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
 @media (max-width: 380px) {
   .test-run__section {
     padding: 6px;

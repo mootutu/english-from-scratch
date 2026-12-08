@@ -4,16 +4,22 @@
 // vocab (S1 lexicon + chunks) and grammar / listening / reading / writing (tests/s1-bank.json);
 // S2 (README "M3b additions") uses vocab with `draw` (S1 + S2 items), grammar / reading / writing
 // with `bank: "s2"` (tests/s2-*-bank.json), irregular (s2/irregular-verbs.json), dialogue and
-// speaking. Items seen in the last attempt are avoided where the pool allows.
+// speaking. S3 unit quizzes (README "M4a additions > Unit quizzes", `kind: "quiz"`) use vocab with
+// `draw: { s3Unit }`, grammar / dialogue with `bank: "quiz-s3"` filtered by the section's `unit`, and
+// appropriate (which reply fits). Items seen in the last attempt are avoided where the pool allows.
 //
 //   buildTest(testId, state)            → { test, sections: [{ id, titleZh, skill, passSub, questions, passage?, passages?, dialogues? }] } | null
 //   scoreTest(testId, built, answers)   → { total, subs, passed, weakItemIds, weakTags, writing, speaking?, ... }
-//   recordAttempt(testId, result)       — writes progress.tests[testId]; on a fail also puts the weak
-//                                         lex / chunk / letter / word / pair / irregular items into SRS, due now
+//   recordAttempt(testId, result)       — writes progress.tests[testId]; on a fail (a quiz: always) also puts
+//                                         the weak lex / chunk / letter / word / pair / irregular items into SRS, due now
 //   testStatus(testId, progress)        → { attempts, best, passed, passedAt, canRetestAt, canSoftUnlock, softUnlocked, ... }
+//                                         (works for unit quizzes too: they have no softUnlock rule, so canSoftUnlock is false)
 //   softUnlock(testId)                  — continue to the next stage without passing (when allowed)
-//   gateOpen(testId, progress)          → whether the learner may take this gate (its stage is open)
-//   weakTagLinks(testId, tags)          → [{ tag, labelZh, cards: [grammar card], lessons: [S1/S2 lesson] }]
+//   gateOpen(testId, progress)          → whether the learner may take this gate / quiz (its stage is open)
+//   weakTagLinks(testId, tags)          → [{ tag, labelZh, cards: [grammar card], lessons: [S1/S2/S3 lesson] }]
+//   isQuiz(testId) / quizForUnit(stage, unit) / quizzesForStage(stage)   unit-quiz lookups
+//   quizStatus(quizId, progress, now)   → testStatus + { quiz, ready, offer, lit, unitLessonsLeft } (Today / Map)
+//   offeredQuizzes(progress, now)       → the quizzes Today should offer now (ready, not passed, not waiting)
 //   writingSentences(text) / scoreWriting(text, max)   the S1 writing section's per-sentence check
 //   scoreEssay(text, q)                 the S2 writing section's word-based checks (0–5 points)
 //
@@ -46,6 +52,11 @@
 //                value = { self, checks: [index ticked], recorded, seconds, mode: 'record' | 'aloud' | 'none' }
 //   essay        (S2 writing) promptZh, titleEn, checklistZh, anchors, minWords, targetWords, maxWords,
 //                maxPoints (5); value = { text, self }; points = scoreEssay(text, q).points
+//   choose-phrase (S3 quiz vocab) zh, pos, options: [{ id, label }] (3 English phrases of the unit,
+//                shuffled), answer = option id (the phrase's lx_ id)
+//   appropriate  (S3 quiz) situationZh, line (the other person's English line, or null), prompt,
+//                options: [{ id, label, level: 'good' | 'blunt' | 'wrong', noteZh }] (shuffled),
+//                answer = the good option's id; itemId = the bank item (q3a-…), tag (default register)
 // Answers: { [questionId]: { value } | { skipped: true } | { draft } }. Skipped questions (nothing
 // could be heard on this device) are left out of every score; a draft (unfinished writing) is not
 // an answer. Other keys (the dialogue play counts, "plays:<dialogueId>") are ignored here.
@@ -61,6 +72,8 @@ import {
   lessons,
   letters,
   pairs,
+  quizBank,
+  quizzes,
   s1Chunks,
   s1Lessons,
   s1Lexicon,
@@ -70,18 +83,24 @@ import {
   s2LessonsById,
   s2Lexicon,
   s2TestBank,
+  s3Chunks,
+  s3Lessons,
+  s3LessonsById,
+  s3Lexicon,
   testsById,
   wordsById,
 } from '../content'
 import { hasRecording } from './audio'
 import { meaningZh } from './compare'
-import { enrollItem, recordPairAnswer, s1Unlocked, s2Unlocked } from './learning'
+import { enrollItem, recordPairAnswer, s1Unlocked, s2Unlocked, s3Unlocked } from './learning'
 import { letterOptions, letterSoundPrompt, shuffle } from './letterQuiz'
 import { answersMatch } from './normalize'
 import { getState, update } from './storage'
 import { checkEssay, checkWriting } from './writingCheck'
 
 const DAY_MS = 24 * 60 * 60 * 1000
+/** Dialogue speed in the S3 unit quizzes (README "M4a additions": S3 dialogues play at 0.9–1.0). */
+const S3_DIALOGUE_RATE = 0.9
 /** Below this share of scored questions the result can't count as a pass (too much was skipped). */
 const MIN_SCORED_SHARE = 0.6
 /** S0 chunk scenes the gate asks about. */
@@ -434,6 +453,7 @@ function acceptedSpellings(target, lex = s1Lexicon) {
 }
 
 function vocabQuestions(section, seen) {
+  if (section.draw?.s3Unit != null) return vocabUnitQuestions(section, seen)
   if (section.draw) return vocabDrawQuestions(section, seen)
   const spellCount = Math.round(section.count / 3)
   const listenCount = section.count - spellCount
@@ -578,8 +598,14 @@ function pickBalanced(pool, count, seen, label) {
   return spreadOut(shuffle(out), (x) => x.tag)
 }
 
-/** The question bank a section draws from: tests/s1-bank.json, or the merged S2 bank (`bank: "s2"`). */
-const bank = (section) => (section?.bank === 's2' ? s2TestBank : s1TestBank) || {}
+/**
+ * The question bank a section draws from: tests/s1-bank.json, the merged S2 bank (`bank: "s2"`), or the
+ * unit-quiz bank (`bank: "quiz-s3"`, tests/quiz-s3-bank.json).
+ */
+const bank = (section) =>
+  (section?.bank === 'quiz-s3' ? quizBank : section?.bank === 's2' ? s2TestBank : s1TestBank) || {}
+/** A section with `unit` (unit quizzes) only draws bank items of that unit; others draw everything. */
+const inUnit = (section) => (x) => section?.unit == null || Number(x?.unit) === Number(section.unit)
 const validOptions = (x) =>
   Array.isArray(x.options) && x.options.length >= 2 && Number.isInteger(x.answer) && x.options[x.answer] != null
 
@@ -592,7 +618,8 @@ function validGrammar(x) {
 
 function grammarQuestions(section, seen) {
   const tags = new Set(section.tags || [])
-  const pool = (bank(section).grammar || []).filter((x) => validGrammar(x) && (!tags.size || tags.has(x.tag)))
+  const unitOk = inUnit(section)
+  const pool = (bank(section).grammar || []).filter((x) => validGrammar(x) && unitOk(x) && (!tags.size || tags.has(x.tag)))
   return pickBalanced(pool, section.count, seen, `${section.id} (grammar)`).map((x, i) => {
     const base = {
       id: `${section.id}-${i + 1}`,
@@ -825,8 +852,11 @@ const validDialogue = (d) =>
  * The section gets `dialogues: [{ id, titleZh, lines }]`; each question its `dialogueId`.
  */
 function dialogueQuestions(section, seen) {
-  // Dialogues and speaking only exist in the S2 bank: that is the default.
-  const pool = (bank({ bank: section.bank || 's2' }).listening || []).filter(validDialogue)
+  // Dialogues and speaking only exist in the S2 bank: that is the default. Unit quizzes: their unit only.
+  const unitOk = inUnit(section)
+  const pool = (bank({ bank: section.bank || 's2' }).listening || []).filter((d) => validDialogue(d) && unitOk(d))
+  // S3 quizzes play at the S3 rate (README: S3 0.9–1.0); the S2 gate keeps its player default (0.85).
+  const rate = section.bank === 'quiz-s3' ? S3_DIALOGUE_RATE : null
   const picked = [...new Map(pickBalanced(pool, section.count, seen, `${section.id} (dialogues)`).map((d) => [d.id, d])).values()]
   const dialogues = []
   const questions = []
@@ -834,7 +864,13 @@ function dialogueQuestions(section, seen) {
     const lines = d.lines.map((l) => ({ speaker: l.speaker || '', en: l.en, say: l.say || null, audio: l.audio || null }))
     const sounds = lines.map((l) => ({ audio: l.audio, fallbackText: l.say || l.en }))
     const own = d.questions.filter(validDialogueQuestion)
-    dialogues.push({ id: d.id, titleZh: d.titleZh || '', lines, questionIds: own.map((_, k) => `${section.id}-${questions.length + k + 1}`) })
+    dialogues.push({
+      id: d.id,
+      titleZh: d.titleZh || '',
+      lines,
+      questionIds: own.map((_, k) => `${section.id}-${questions.length + k + 1}`),
+      ...(rate ? { rate } : {}),
+    })
     own.forEach((q, k) => {
       const base = {
         id: `${section.id}-${questions.length + 1}`,
@@ -931,6 +967,195 @@ export function scoreEssay(text, q = {}) {
     pastForms: PAST_FORMS,
     sameAsBase: PAST_SAME_AS_BASE,
     title: q.titleEn || '',
+  })
+}
+
+/* ------------------------------------------------------------------ S3 unit-quiz generators */
+
+/** The S3 unit of a lesson id (s3-u2-l4 → 2), or null. */
+const s3UnitOfLesson = (lessonId) => {
+  const m = /^s3-u(\d+)-l\d+$/.exec(String(lessonId || ''))
+  return m ? Number(m[1]) : null
+}
+/** S3 words / phrases / chunks whose lesson exists, of units 1..`upTo` (computed at call time). */
+const taughtS3 = (list, upTo = Infinity) =>
+  list.filter((x) => x?.id && x.en && s3LessonsById[x.lessonId] && (s3UnitOfLesson(x.lessonId) ?? Infinity) <= upTo)
+const isPhrase = (x) => x?.type === 'phrase' || (x?.type == null && /\s/.test(String(x?.en || '').trim()))
+
+/**
+ * Two English phrases to choose from next to `target` (shown its Chinese): phrases of the same unit
+ * first, then other taught S3 phrases, then S2 multi-word entries. Never one that sounds the same or
+ * means the same.
+ */
+function phraseDistractors(target, unitPhrases, otherPhrases) {
+  const ok = (x) =>
+    x.id !== target.id && x.en && soundKey(x.en) !== soundKey(target.en) && !zhClash(shownZh(x), shownZh(target))
+  const out = []
+  for (const x of [...shuffle(unitPhrases.filter(ok)), ...shuffle(otherPhrases.filter(ok))]) {
+    if (out.length >= 2) break
+    if (out.some((o) => o.id === x.id || soundKey(o.en) === soundKey(x.en))) continue
+    out.push(x)
+  }
+  return out
+}
+
+/**
+ * Vocab with `draw: { s3Unit: N }` (unit quizzes): items of unit N's lexicon and chunks. About a
+ * quarter typed spelling (single words), a quarter "see the Chinese, choose the phrase" (type
+ * "phrase" entries, 3 phrases of the unit), the rest listen-pick the meaning (words, phrases and
+ * chunks). Meaning distractors come from S3 units 1..N and S2. An English item is asked at most once.
+ */
+function vocabUnitQuestions(section, seen) {
+  const unit = Number(section.draw.s3Unit)
+  const n = section.count || 0
+  const inThisUnit = (x) => s3UnitOfLesson(x.lessonId) === unit
+  const s3Lex = taughtS3(s3Lexicon, unit)
+  const s3Ch = taughtS3(s3Chunks, unit)
+  const unitLex = s3Lex.filter(inThisUnit)
+  const unitCh = s3Ch.filter(inThisUnit)
+  const s2Lex = taughtS2(s2Lexicon)
+  const allLex = [...s3Lex, ...s2Lex]
+  const allItems = [...allLex, ...s3Ch, ...taughtS2(s2Chunks)]
+  const key = (x) => x.id
+  const usedEn = new Set()
+  const fresh = (x) => !usedEn.has(soundKey(x.en))
+  const markUsed = (list) => list.forEach((x) => usedEn.add(soundKey(x.en)))
+
+  const unitPhrases = unitLex.filter(isPhrase)
+  const otherPhrases = [...s3Lex.filter((x) => isPhrase(x) && !inThisUnit(x)), ...s2Lex.filter((x) => /\s/.test(x.en.trim()))]
+  const want = Math.round(n / 4)
+
+  const spellPool = unitLex.filter((x) => x.zh && !isPhrase(x) && isSingleWord(x))
+  const spellItems = pickFresh(spellPool, Math.min(want, spellPool.length), seen, key, `${section.id} (s3 unit ${unit}, type the word)`)
+  markUsed(spellItems)
+
+  const phrasePool = unitPhrases.filter((x) => x.zh && fresh(x) && phraseDistractors(x, unitPhrases, otherPhrases).length === 2)
+  const phraseItems = pickFresh(phrasePool, Math.min(want, phrasePool.length), seen, key, `${section.id} (s3 unit ${unit}, choose the phrase)`)
+  markUsed(phraseItems)
+
+  const taken = new Set([...spellItems, ...phraseItems].map(key))
+  const listenPool = [...unitLex, ...unitCh].filter(
+    (x) => x.zh && !taken.has(x.id) && fresh(x) && meaningDistractors(x, allLex, allItems).length === 3,
+  )
+  const listenCount = n - spellItems.length - phraseItems.length
+  // Never more than the pool: a small unit gets fewer listening questions, topped up below.
+  // Two pool items can sound the same (a lexicon entry and a chunk differing only in case or
+  // punctuation): keep the first, the top-up below fills the gap.
+  const listenItems = pickFresh(
+    listenPool,
+    Math.min(listenCount, listenPool.length),
+    seen,
+    key,
+    `${section.id} (s3 unit ${unit}, listen, pick the meaning)`,
+  ).filter((x) => {
+    if (!fresh(x)) return false
+    markUsed([x])
+    taken.add(x.id)
+    return true
+  })
+  // Too few items to listen to: more listening, then spelling and phrase questions, still each
+  // English item once.
+  for (const [pool, out] of [
+    [listenPool, listenItems],
+    [spellPool, spellItems],
+    [phrasePool, phraseItems],
+  ]) {
+    const extra = shuffle(pool.filter((x) => !taken.has(x.id) && fresh(x)))
+    while (spellItems.length + phraseItems.length + listenItems.length < n && extra.length) {
+      const x = extra.shift()
+      if (!fresh(x)) continue
+      out.push(x)
+      taken.add(x.id)
+      markUsed([x])
+    }
+  }
+
+  const base = (x) => ({ sectionId: section.id, skill: section.skill, itemId: x.id })
+  const listen = listenItems.map((x) => {
+    const sound = { audio: x.audio || null, fallbackText: x.say || x.en }
+    return {
+      ...base(x),
+      type: 'listen-pick',
+      prompt: kindOf(x.id) === 'chunk' ? '听这句英语，选出它的意思。' : isPhrase(x) ? '听这个短语，选出它的意思。' : '听这个词，选出它的意思。',
+      listen: sound,
+      sounds: [sound],
+      optionsZh: true,
+      options: shuffle([x, ...meaningDistractors(x, allLex, allItems)]).map((o) => ({ id: o.id, label: shownZh(o) })),
+      answer: x.id,
+    }
+  })
+  const spell = spellItems.map((w) => ({
+    ...base(w),
+    type: 'type-word',
+    prompt: '看中文意思，写出这个英语单词。',
+    zh: shownZh(w),
+    pos: w.pos || null,
+    hint: { first: w.en[0], length: w.en.length },
+    sounds: [],
+    answers: acceptedSpellings(w, allLex),
+    answer: w.en,
+  }))
+  const phrase = phraseItems.map((x) => ({
+    ...base(x),
+    type: 'choose-phrase',
+    prompt: '看中文意思，选出对应的英语短语。',
+    zh: shownZh(x),
+    pos: x.pos || null,
+    sounds: [],
+    options: shuffle([x, ...phraseDistractors(x, unitPhrases, otherPhrases)]).map((o) => ({ id: o.id, label: o.en })),
+    answer: x.id,
+  }))
+  // Listening and the other two kinds take turns.
+  const l = shuffle(listen)
+  const r = shuffle([...spell, ...phrase])
+  const mixed = []
+  while (l.length || r.length) {
+    if (l.length && l.length >= r.length) mixed.push(l.shift())
+    if (r.length) mixed.push(r.shift())
+  }
+  return mixed.map((q, i) => ({ id: `${section.id}-${i + 1}`, ...q }))
+}
+
+const APPROPRIATE_LEVELS = new Set(['good', 'blunt', 'wrong'])
+const validAppropriate = (x) =>
+  Boolean(x?.id && x.situationZh) &&
+  Array.isArray(x.options) &&
+  x.options.length === 3 &&
+  x.options.every((o) => o?.en && APPROPRIATE_LEVELS.has(o.level)) &&
+  x.options.filter((o) => o.level === 'good').length === 1
+
+/**
+ * 怎么说更得体 (S3 quizzes): `count` items of the bank's `appropriate` list for the section's unit.
+ * The situation, the other person's line (or none) and the 3 replies, shuffled; 1 point for the good one.
+ * Each option keeps its level and note for the result page.
+ */
+function appropriateQuestions(section, seen) {
+  const unitOk = inUnit(section)
+  const pool = (bank(section).appropriate || []).filter((x) => validAppropriate(x) && unitOk(x))
+  // Each situation at most once per attempt (a short pool gives fewer questions, not repeats).
+  const count = Math.min(section.count || 0, pool.length)
+  return pickFresh(pool, count, seen, (x) => x.id, `${section.id} (appropriate)`).map((x, i) => {
+    const line = typeof x.prompt === 'string' && x.prompt.trim() ? x.prompt.trim() : null
+    const options = shuffle(
+      x.options.map((o, k) => ({ id: String(k), label: o.en, level: o.level, noteZh: o.noteZh || '' })),
+    )
+    return {
+      id: `${section.id}-${i + 1}`,
+      sectionId: section.id,
+      skill: section.skill,
+      type: 'appropriate',
+      itemId: x.id,
+      tag: x.tag || 'register',
+      situationZh: x.situationZh,
+      line,
+      lineAudio: x.promptAudio || null,
+      prompt: line ? '你怎么回答最得体？' : '你怎么说最得体？',
+      // The line is shown as text too, so a device without sound can still answer.
+      sounds: [],
+      options,
+      answer: options.find((o) => o.level === 'good').id,
+      explainZh: x.explainZh || null,
+    }
   })
 }
 
@@ -1036,22 +1261,41 @@ export const GRAMMAR_TAG_ZH = {
   'word-order': '语序：频率副词和时间状语的位置',
   'phrasal-verb': '短语动词 get up、turn on …',
   polite: '礼貌说法：I\'d like、Could you …',
+  // S3 (README "M4a additions", tests/quiz-s3-bank.json)
+  future: '将来：be going to、will、现在进行时表示安排',
+  comparison: '比较级、最高级、as … as',
+  modal: '情态动词 should / must / have to / could',
+  'past-continuous': '过去进行时、when / while',
+  adverb: '副词 -ly、good / well',
+  question: '疑问句语序、主语疑问句',
+  conditional: '条件句 if …',
+  relative: '定语从句 who / which / that',
+  register: '说话得体：邀请、建议、请求',
+  collocation: '固定搭配 make / do / take / have',
+  'negative-question': '否定疑问句和回答',
+}
+
+/** S3 wording for S2 tags whose S3 items test other patterns (suggestions and invitations in U1, verb + to do / doing in U3 and U5). */
+const GRAMMAR_TAG_ZH_S3 = {
+  'verb-pattern': '动词搭配：Let\'s / Why don\'t we + 原形、How about + -ing、动词 + to do / doing',
+  polite: '礼貌说法：Would you like to …、I\'d love to、I\'m afraid …',
 }
 
 /**
  * Where to review weak grammar tags: grammar cards from the test's `tagCards`, and the lessons that
  * teach one of those cards (their `grammarCardId`): S1 lessons for the S1 gate; S2 lessons, then S1
- * ones, for the S2 gate.
+ * ones, for the S2 gate; S3, S2, then S1 lessons for S3 quizzes and later.
  */
 export function weakTagLinks(testId, tags = []) {
   const test = testsById[testId]
   const map = test?.tagCards || {}
-  const pool = (test?.stage ?? 1) >= 2 ? [...s2Lessons, ...s1Lessons] : s1Lessons
+  const stage = test?.stage ?? 1
+  const pool = stage >= 3 ? [...s3Lessons, ...s2Lessons, ...s1Lessons] : stage >= 2 ? [...s2Lessons, ...s1Lessons] : s1Lessons
   return tags.map((tag) => {
     const cardIds = (map[tag] || []).filter((id) => grammarById[id])
     return {
       tag,
-      labelZh: GRAMMAR_TAG_ZH[tag] || tag,
+      labelZh: (stage >= 3 && GRAMMAR_TAG_ZH_S3[tag]) || GRAMMAR_TAG_ZH[tag] || tag,
       cards: cardIds.map((id) => grammarById[id]),
       lessons: pool.filter((l) => cardIds.includes(l.grammarCardId)),
     }
@@ -1060,17 +1304,74 @@ export function weakTagLinks(testId, tags = []) {
 
 /**
  * May the learner take this gate now? S0 always; S1 once S1 is open (S0 passed or soft-unlocked);
- * S2 once S2 is open (S1 passed or soft-unlocked). Unknown tests: false.
+ * S2 once S2 is open (S1 passed or soft-unlocked); S3 quizzes (and the S3 gate) once S3 is open.
+ * Unknown tests: false.
  */
 export function gateOpen(testId, progress = getState().progress) {
   const test = testsById[testId]
   if (!test) return false
   if (test.stage === 1) return s1Unlocked(progress)
   if (test.stage === 2) return s2Unlocked(progress)
+  if (test.stage === 3) return s3Unlocked(progress)
   return true
 }
 
+/* ------------------------------------------------------------------ unit quizzes */
+
+/** Is this a unit quiz (`kind: "quiz"`) rather than a stage gate? */
+export const isQuiz = (testId) => testsById[testId]?.kind === 'quiz'
+
+/** The unit quiz of a stage's unit (quizForUnit(3, 1) → quiz_s3_u1 config), or null. */
+export function quizForUnit(stage, unit) {
+  return quizzes.find((q) => q.kind === 'quiz' && Number(q.stage) === Number(stage) && Number(q.unit) === Number(unit)) || null
+}
+
+/** Every unit quiz of a stage, in unit order. */
+export function quizzesForStage(stage) {
+  return quizzes.filter((q) => q.kind === 'quiz' && Number(q.stage) === Number(stage))
+}
+
+/** The lessons of a quiz's unit (s3-u1-l1 … for quiz_s3_u1) that exist. */
+function quizUnitLessons(quiz) {
+  const prefix = `s${quiz.stage}-u${quiz.unit}-`
+  const list = quiz.stage === 3 ? s3Lessons : quiz.stage === 2 ? s2Lessons : quiz.stage === 1 ? s1Lessons : []
+  return list.filter((l) => l.id.startsWith(prefix))
+}
+
+/**
+ * Where the learner stands with a unit quiz: everything testStatus gives (attempts, best, passed,
+ * passedAt, canRetestAt, …; canSoftUnlock is always false) plus
+ *   quiz             the config
+ *   ready            its `afterLessonId` is done (Today may offer it from then on)
+ *   offer            Today should show the quiz step now: ready, the stage is open, not passed, and
+ *                    not waiting for a retest (retestDays after a fail)
+ *   lit              passed: the Map lights the unit (show `best` as the score)
+ *   unitLessonsLeft  lessons of the unit not done yet (the quiz page suggests finishing them first)
+ * Unknown ids: null. Quizzes block nothing; nothing else depends on this.
+ */
+export function quizStatus(quizId, progress = getState().progress, now = new Date()) {
+  const quiz = testsById[quizId]
+  if (!quiz || quiz.kind !== 'quiz') return null
+  const st = testStatus(quizId, progress, now)
+  const ready = Boolean(quiz.afterLessonId && progress?.lessons?.[quiz.afterLessonId]?.status === 'done')
+  const unitLessonsLeft = quizUnitLessons(quiz).filter((l) => progress?.lessons?.[l.id]?.status !== 'done').length
+  return {
+    ...st,
+    quiz,
+    ready,
+    offer: ready && gateOpen(quizId, progress) && !st.passed && !st.canRetestAt,
+    lit: st.passed,
+    unitLessonsLeft,
+  }
+}
+
+/** The unit quizzes Today should offer now (quizStatus(…).offer), in stage and unit order. */
+export function offeredQuizzes(progress = getState().progress, now = new Date()) {
+  return quizzes.filter((q) => quizStatus(q.id, progress, now)?.offer)
+}
+
 const GENERATORS = {
+  appropriate: appropriateQuestions,
   irregular: irregularQuestions,
   dialogue: dialogueQuestions,
   speaking: speakingQuestions,
@@ -1119,6 +1420,8 @@ export function buildTest(testId, state = getState()) {
 const maxPointsOf = (q) => q.maxPoints ?? 1
 
 const TYPED = new Set(['type-word', 'cloze', 'irregular', 'dialogue-cloze'])
+/** Skills whose wrong answers count toward weakTags (grammar cards to review). */
+const TAGGED_SKILLS = new Set(['grammar', 'irregular', 'appropriate'])
 
 function isCorrect(q, given) {
   if (given == null) return false
@@ -1263,10 +1566,10 @@ export function scoreTest(testId, built, answers = {}) {
   ]
 
   // Grammar tags with mistakes, most mistakes (then lowest share right) first. S2 irregular-verb
-  // questions count under their tag (past).
+  // questions count under their tag (past); S3 appropriateness questions under theirs (register).
   const byTag = {}
   for (const d of details) {
-    if ((d.skill !== 'grammar' && d.skill !== 'irregular') || !d.tag || d.status === 'skipped' || d.status === 'unscored') continue
+    if (!TAGGED_SKILLS.has(d.skill) || !d.tag || d.status === 'skipped' || d.status === 'unscored') continue
     const t = (byTag[d.tag] = byTag[d.tag] || { tag: d.tag, wrong: 0, total: 0 })
     t.total += 1
     if (d.status !== 'ok') t.wrong += 1
@@ -1326,7 +1629,8 @@ export function reviewWeakItems(itemIds, now = new Date()) {
  * Save an attempt: best / last scores, pass date, retest date after a fail, the items seen
  * (next attempt avoids them), the weak grammar tags (weakTags: [tag]), the writing and its
  * self-assessment (lastWriting: { text, self, points, max, at }), mistakes and pair stats.
- * On a fail the weak items go into SRS.
+ * On a fail the weak items go into SRS; after a unit quiz they always do (passed or not, the
+ * missed words and phrases are worth a review).
  */
 export function recordAttempt(testId, result, now = new Date()) {
   const test = testsById[testId]
@@ -1378,7 +1682,7 @@ export function recordAttempt(testId, result, now = new Date()) {
   for (const d of result.details || []) {
     if (d.status !== 'skipped' && d.itemId?.startsWith('pair_')) recordPairAnswer(d.itemId, d.status === 'ok')
   }
-  if (!result.passed) reviewWeakItems(result.weakItemIds || [], now)
+  if (!result.passed || test.kind === 'quiz') reviewWeakItems(result.weakItemIds || [], now)
 }
 
 /** Where the learner stands with a test. `best` is null before the first attempt. */

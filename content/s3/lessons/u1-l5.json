@@ -1,0 +1,140 @@
+{
+  "id": "s3-u1-l5",
+  "stage": 3,
+  "unit": 1,
+  "order": 5,
+  "titleZh": "谢谢你的邀请",
+  "titleEn": "Thanks for the invitation",
+  "canDo": [
+    "我能用 Would you like to…? 邀请别人，用 I'd love to. 热情地接受。",
+    "我能礼貌地拒绝邀请：先道谢，再说 I'm afraid I can't，然后给出理由，最后说 Maybe next time.",
+    "我能接受邀请后问时间、问要不要带东西，说 I'm looking forward to it."
+  ],
+  "dialogue": {
+    "titleZh": "星期四傍晚，在 Ben 的新家楼下",
+    "lines": [
+      { "speaker": "A", "name": "Ben", "en": "I'm having a housewarming party on Saturday. Would you like to come?", "zh": "我星期六办一个暖房聚会。你想来吗？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Thanks for the invitation, but I'm afraid I can't. I'm going to visit my parents this weekend.", "zh": "谢谢你邀请我，不过恐怕我去不了。这个周末我要去看我爸妈。", "say": null,
+        "alts": ["Thanks, but I'm afraid I can't. I'm going to visit my parents this weekend.", "Thank you for the invitation, but I'm afraid I can't. I'm going to visit my parents this weekend.", "Thanks for the invitation, but I'm afraid I can't. I'm visiting my parents this weekend."],
+        "choices": [
+          { "en": "Thanks for the invitation, but I'm afraid I can't. I'm going to visit my parents this weekend.", "level": "good", "noteZh": "先谢谢邀请，再用 I'm afraid I can't 柔和地拒绝，最后说清楚原因，Ben 不会觉得被冷落。" },
+          { "en": "No, I can't.", "level": "blunt", "noteZh": "意思对，可是只说不行、不谢也不说原因，听起来很冷。" },
+          { "en": "Yes, I'd love to. I'm going to visit my parents.", "level": "wrong", "noteZh": "先答应了，又说要去看爸妈，Ben 不知道你到底来不来。" }
+        ]
+      },
+      { "speaker": "A", "name": "Ben", "en": "That's OK. Maybe next time. Oh, wait! Some friends are coming over for lunch on Sunday. Would you like to join us?", "zh": "没关系，下次吧。哦，等等！星期天有几个朋友来我家吃午饭。你想一起来吗？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "I'd love to. I'm coming back on Sunday morning. What time?", "zh": "我很乐意。我星期天上午回来。几点？", "say": null,
+        "alts": ["I'd love to. I'm coming back on Sunday morning. What time is lunch?", "Sure, I'd love to. I'm coming back on Sunday morning. What time?"],
+        "choices": [
+          { "en": "I'd love to. I'm coming back on Sunday morning. What time?", "level": "good", "noteZh": "I'd love to 热情地接受，再说明你什么时候有空、问几点，Ben 就知道你一定来。" },
+          { "en": "OK.", "level": "blunt", "noteZh": "算是答应了，可是只有一个词，听不出你高兴，也没问几点。" },
+          { "en": "Yes, I do. I like lunch parties.", "level": "wrong", "noteZh": "这是在回答「你喜不喜欢午饭聚会」，不是接受邀请。Would you like to…? 要用 I'd love to. 回答。" }
+        ]
+      },
+      { "speaker": "A", "name": "Ben", "en": "At twelve. We're going to celebrate my new place. My new neighbors are coming, too.", "zh": "十二点。我们要庆祝我搬新家。我的新邻居也会来。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Great. Can I bring something? Maybe a salad?", "zh": "太好了。我要带点什么吗？带个沙拉？", "say": null,
+        "alts": ["Great. Can I bring something?", "Great. Can I bring anything?", "Great. What can I bring?"]
+      },
+      { "speaker": "A", "name": "Ben", "en": "Just some fruit. Mia is bringing a cake.", "zh": "带点水果就行。Mia 会带蛋糕来。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Of course. I'm looking forward to it.", "zh": "没问题。我很期待。", "say": null,
+        "alts": ["Sure. I'm looking forward to it.", "Of course. I'm really looking forward to it."]
+      },
+      { "speaker": "A", "name": "Ben", "en": "Me, too. See you on Sunday!", "zh": "我也是。星期天见！", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "See you then. And thanks again for the invitation.", "zh": "到时候见。再次谢谢你的邀请。", "say": null,
+        "alts": ["See you then. Thanks again for the invitation.", "See you on Sunday. And thanks again."]
+      }
+    ]
+  },
+  "roleplay": {
+    "learner": "B",
+    "sceneZh": "你是 Lee。星期四傍晚，你在朋友 Ben 的新家楼下碰到他。这个周末你要回乡下给爸爸过生日，星期天上午回来。",
+    "goalsZh": ["婉拒星期六的暖房聚会：先道谢，再说 I'm afraid I can't 和原因", "接受星期天的午饭邀请，问几点", "问要不要带东西，说你很期待"]
+  },
+  "newItems": {
+    "A": ["ch_id_love_to", "ch_im_afraid_i_cant", "ch_maybe_next_time", "lx_housewarming_party", "lx_invitation", "lx_join", "lx_come_over", "lx_celebrate"],
+    "B": ["lx_neighbor", "lx_of_course", "lx_look_forward_to", "lx_accept", "lx_unfortunately", "lx_wedding", "lx_another", "lx_reply"]
+  },
+  "grammarCardId": "g_invitations",
+  "pron": {
+    "titleZh": "接受和婉拒的语调；can 和 can't",
+    "pointsZh": [
+      "I'd LOVE to. 重读 love，声音热情一点；句末的 to 后面没有动词，要读完整的 /tuː/，不能弱读成 /tə/。",
+      "婉拒时 I'm aFRAID I CAN'T. 先降后微微上扬，听起来柔和、有点抱歉，不像一口回绝。",
+      "S1 学过 can 和 can't：肯定句里 can 弱读 /kən/，can't 读完整的 /kænt/。婉拒时 can't 要重读，别人才听得清你是去不了；语气仍然要柔和。",
+      "I'm LOOKing FORward to it. 重音在 look 和 for 上，to 在元音前读 /tu/，和 it 连读时中间带出一个轻轻的 /w/：to it → /tu wɪt/。"
+    ],
+    "examples": [
+      { "en": "I'd love to.", "ipa": "/aɪd ˈlʌv tuː/" },
+      { "en": "I'm afraid I can't.", "ipa": "/aɪm əˈfreɪd aɪ ˈkænt/" },
+      { "en": "Would you like to come?", "ipa": "/wʊd jə laɪk tə ˈkʌm/" },
+      { "en": "I'm looking forward to it.", "ipa": "/aɪm ˈlʊkɪŋ ˈfɔːrwərd tu wɪt/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s3-u1-l5-e1", "day": "A", "type": "listenPick", "itemId": "ch_im_afraid_i_cant", "optionIds": ["ch_im_afraid_i_cant", "ch_i_cant_wait", "ch_i_cant_believe_it", "ch_i_dont_understand"], "explainZh": "I'm afraid I can't. 是「恐怕我去不了」，用来礼貌地拒绝。这里的 afraid 不是「害怕」。", "tag": "listening" },
+    { "id": "s3-u1-l5-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "housewarming party", "right": "暖房聚会" },
+      { "left": "invitation", "right": "邀请" },
+      { "left": "join", "right": "加入；和……一起" },
+      { "left": "come over", "right": "（到家里）来玩" },
+      { "left": "celebrate", "right": "庆祝" }
+    ], "tag": "vocab" },
+    { "id": "s3-u1-l5-e3", "day": "A", "type": "choice", "prompt": "Would you like to come to my party? —（你很想去）___", "options": ["I'd love to.", "Yes, I do.", "I'd love."], "answer": 0, "explainZh": "Would you like to…? 是邀请，接受时说 I'd love to.，句末的 to 不能省。Yes, I do. 回答的是 Do you like…?（喜不喜欢）。", "tag": "chunk" },
+    { "id": "s3-u1-l5-e4", "day": "A", "type": "choice", "prompt": "Ben 请你星期六去他家，可你那天要加班。你说：", "options": ["Thanks, but I'm afraid I can't. I'm working on Saturday.", "Thanks, but I'm afraid I can't. I worked on Saturday.", "Thanks. I'd love to. I'm working on Saturday."], "answer": 0, "explainZh": "拒绝的三步：Thanks → I'm afraid I can't → 理由。约好的安排用进行时 I'm working；worked 是过去时。先说 I'd love to 又说要加班，Ben 会弄不清你来不来。", "tag": "chunk" },
+    { "id": "s3-u1-l5-e5", "day": "A", "type": "builder", "zh": "你想过来吃午饭吗？", "words": ["Would", "you", "like", "to", "come", "over", "for", "lunch?"], "extra": ["coming", "do"], "explainZh": "邀请别人：Would you like to + 动词原形…? come over 是「到家里来」，to 后面用原形 come。", "tag": "polite" },
+
+    { "id": "s3-u1-l5-e6", "day": "B", "type": "choice", "prompt": "Would you like ___ to my party?", "options": ["to come", "come", "coming"], "answer": 0, "explainZh": "would like 后面接 to + 动词原形：Would you like to come? 和 want to 一样，to 不能省。", "tag": "polite" },
+    { "id": "s3-u1-l5-e7", "day": "B", "type": "choice", "prompt": "哪一句是在邀请别人？", "options": ["Would you like to come?", "Do you like coming here?", "Did you like the party?"], "answer": 0, "explainZh": "Would you like to come? 是「你想来吗？」，是邀请。Do you like coming here? 问对方平时喜不喜欢来这儿；Did you like the party? 问对方觉得派对怎么样。", "tag": "polite" },
+    { "id": "s3-u1-l5-e8", "day": "B", "type": "transform", "from": "Do you want to come?", "instructionZh": "改成更客气的邀请：用 would like。", "answers": ["Would you like to come?"], "hintZh": "用 would like 代替 want，开头的 Do 也要换掉。", "explainZh": "Would you like to + 动词原形? 比 Do you want to…? 客气，邀请不太熟的人或正式场合更合适。", "tag": "polite" },
+    { "id": "s3-u1-l5-e9", "day": "B", "type": "transform", "from": "No. I'm busy.", "instructionZh": "把这句直接的拒绝改得礼貌一些：先道谢，再用 but I'm afraid I can't，最后保留原因 I'm busy。", "answers": ["Thanks, but I'm afraid I can't. I'm busy.", "Thanks, but I'm afraid I can't. I'm busy. Maybe next time.", "Thank you, but I'm afraid I can't. I'm busy.", "Thank you, but I'm afraid I can't. I'm busy. Maybe next time.", "Thanks for the invitation, but I'm afraid I can't. I'm busy.", "Thanks for the invitation, but I'm afraid I can't. I'm busy. Maybe next time.", "Thank you for the invitation, but I'm afraid I can't. I'm busy.", "Thank you for the invitation, but I'm afraid I can't. I'm busy. Maybe next time.", "Thanks for inviting me, but I'm afraid I can't. I'm busy.", "Thanks for inviting me, but I'm afraid I can't. I'm busy. Maybe next time.", "Thank you for inviting me, but I'm afraid I can't. I'm busy.", "Thank you for inviting me, but I'm afraid I can't. I'm busy. Maybe next time."], "hintZh": "三步：道谢，but I'm afraid I can't，原因。", "explainZh": "礼貌地拒绝要先道谢（Thanks / Thank you），再用 I'm afraid I can't 代替 No，最后说原因。Thanks 后面加逗号，再接 but。", "tag": "polite" },
+    { "id": "s3-u1-l5-e10", "day": "B", "type": "cloze", "sentence": "Unfortunately, I can't come to your ___ on Saturday. I'm visiting my grandparents.", "answers": ["wedding"], "options": ["wedding", "invitation", "neighbor"], "explainZh": "wedding 是「婚礼」：come to your wedding。你不能「去」一个邀请（invitation），也不能「去」一个邻居。", "tag": "vocab" },
+    { "id": "s3-u1-l5-e11", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "neighbor", "right": "邻居" },
+      { "left": "of course", "right": "当然" },
+      { "left": "look forward to", "right": "盼望；期待" },
+      { "left": "accept", "right": "接受" },
+      { "left": "reply", "right": "回复" }
+    ], "explainZh": "look forward to 后面接名词或 it：I'm looking forward to it. 这里的 to 是介词，后面不接动词原形。accept an invitation 是接受邀请，reply to an email 是回复邮件。", "tag": "vocab" },
+    { "id": "s3-u1-l5-e12", "day": "B", "type": "choice", "prompt": "The street food here is really good. Can I have ___ plate?", "options": ["another", "other", "more"], "answer": 0, "explainZh": "another 是「再一个；另一个」，后面接单数名词：another plate。other 一般不单独放在单数名词前；more 后面接复数或不可数名词：more food。", "tag": "vocab" },
+    { "id": "s3-u1-l5-e13", "day": "B", "type": "cloze", "sentence": "Thanks for the invitation. I'm looking forward ___ it.", "answers": ["to"], "hintZh": "look forward 后面少了一个小词。", "explainZh": "「期待某事」是固定说法 look forward to + 名词 / it：I'm looking forward to it. 这个 to 不能省。", "tag": "phrasal-verb" },
+    { "id": "s3-u1-l5-e14", "day": "B", "type": "appropriate", "situationZh": "同事请你星期天去她家吃晚饭，可你那天已经约了表哥。", "prompt": "Would you like to have dinner with us on Sunday?", "options": [
+      { "en": "Thanks so much, but I'm afraid I can't. I'm meeting my cousin on Sunday. Maybe next time?", "level": "good", "noteZh": "先道谢，再柔和地拒绝、说出已经约好的安排，最后用 Maybe next time 把话说圆。" },
+      { "en": "No, I'm busy.", "level": "blunt", "noteZh": "意思清楚，可是不道谢、直接说 No，同事会觉得你不领情。" },
+      { "en": "Yes, I would. I'm meeting my cousin on Sunday.", "level": "wrong", "noteZh": "先说 Yes，又说那天要见表哥，同事不知道你到底来不来。" }
+    ], "tag": "register" },
+
+    { "id": "s3-u1-l5-e15", "day": "C", "type": "dictation", "text": "I'd love to. What time?", "hintZh": "五个词，接受邀请，再问时间。", "explainZh": "I'd 是 I would 的缩写，带撇号；句末的 to 读得完整，别漏写。", "tag": "dictation" },
+    { "id": "s3-u1-l5-e16", "day": "C", "type": "dictation", "text": "Thanks for the invitation, but I'm afraid I can't.", "hintZh": "九个词，礼貌地拒绝。", "explainZh": "invitation 是 invite 的名词，-tion 读 /ʃən/；but 前面有逗号；can't 别写成 can。", "tag": "dictation" },
+    { "id": "s3-u1-l5-e17", "day": "C", "type": "transform", "from": "I'm sorry. I can't come to the wedding.", "instructionZh": "用 Unfortunately 开头，把两句合成一句，意思不变：很遗憾，我去不了婚礼。", "answers": ["Unfortunately, I can't come to the wedding.", "Unfortunately I can't come to the wedding."], "hintZh": "Unfortunately 放在句首，后面一般加逗号。", "explainZh": "unfortunately 是「遗憾的是；不巧」，放在句首，后面加逗号，再接要说的坏消息。它已经表达了「抱歉」，所以 I'm sorry 可以去掉。", "tag": "connector" },
+    { "id": "s3-u1-l5-e18", "day": "C", "type": "choice", "prompt": "Ben sent me an email about his party, and I ___ to it last night.", "options": ["replied", "accepted", "joined"], "answer": 0, "explainZh": "回复邮件说 reply to an email，to 不能少；过去式 y 变 i 加 -ed：replied。accept 后面直接接名词，不加 to（accept the invitation）；join 是「加入」（join us）。", "tag": "vocab" },
+    { "id": "s3-u1-l5-e19", "day": "C", "type": "choice", "prompt": "读物里，Lee 为什么去不了邻居的婚礼？", "options": ["那时他在旧金山出差", "他要回乡下看爸妈", "他那天要加班"], "answer": 0, "explainZh": "婚礼是 5 月 20 日。Lee 看了日程，读物里说：Unfortunately, he is going to be on a business trip in San Francisco then. 他 5 月 15 日飞旧金山。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Lunch at Ben's new place",
+    "titleZh": "在 Ben 新家吃午饭",
+    "sentences": [
+      { "en": "On Sunday morning, Lee came back from his dad's birthday party in the countryside.", "zh": "星期天上午，Lee 给爸爸过完生日，从乡下回来了。" },
+      { "en": "He brought some oranges from his mom's garden and went to Ben's new apartment.", "zh": "他带上妈妈院子里摘的橙子，去了 Ben 的新公寓。" },
+      { "en": "Ben's new place is near a park, and it has a big kitchen.", "zh": "Ben 的新家在一个公园旁边，厨房很大。" },
+      { "en": "There were eight guests at the lunch.", "zh": "午饭一共来了八位客人。" },
+      { "en": "Some were Ben's old friends, and two were his new neighbors.", "zh": "有几个是 Ben 的老朋友，还有两个是他的新邻居。" },
+      { "en": "Ben cooked a lot of food, Mia brought a cake, and Lee set the table with plates, forks and knives.", "zh": "Ben 做了很多菜，Mia 带来了一个蛋糕，Lee 摆好了盘子和刀叉。" },
+      { "en": "They celebrated Ben's new home with cake and coffee.", "zh": "大家吃蛋糕、喝咖啡，庆祝 Ben 搬新家。" },
+      { "en": "One of the neighbors is a music teacher.", "zh": "其中一个邻居是音乐老师。" },
+      { "en": "She invited everyone to a show at the theater next month, and Lee accepted the invitation.", "zh": "她请大家下个月去剧院看一场演出，Lee 接受了邀请。" },
+      { "en": "The other neighbor is having her wedding on May 20th.", "zh": "另一个邻居 5 月 20 日办婚礼。", "say": "The other neighbor is having her wedding on May twentieth." },
+      { "en": "She invited Ben and Lee, too.", "zh": "她也邀请了 Ben 和 Lee。" },
+      { "en": "Lee checked his calendar.", "zh": "Lee 看了看他的日程。" },
+      { "en": "Unfortunately, he is going to be on a business trip in San Francisco then.", "zh": "不巧的是，那时他正在旧金山出差。" },
+      { "en": "\"I'm afraid I can't make it,\" he said. \"But thank you for the invitation.\"", "zh": "「恐怕我去不了，」他说，「不过谢谢你的邀请。」" },
+      { "en": "\"That's OK. Maybe next time!\" she said, and everyone laughed.", "zh": "「没关系，下次吧！」她说完，大家都笑了。" },
+      { "en": "At four o'clock, Lee went home, tired but happy.", "zh": "四点钟，Lee 回家了，有点累，但很开心。" }
+    ]
+  },
+  "output": { "writeTaskId": "wt_s3_invite_reply" }
+}

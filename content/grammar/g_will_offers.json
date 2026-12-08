@@ -1,0 +1,43 @@
+{
+  "id": "g_will_offers",
+  "stage": 3,
+  "titleZh": "will：当场决定、主动帮忙、答应别人",
+  "titleEn": "will for decisions, offers and promises",
+  "explainZh": [
+    "will + 动词原形，说以后会做的事。缩写 I'll、you'll、she'll、we'll、they'll；否定 will not，缩写 won't。will 后面永远是原形，主语是 he / she 也不加 -s：She'll help. 不说 She'll helps.",
+    "这一课学 will 最常用的三种情况。① 说话这一刻才做的决定：No candles? I'll go and get some. S1 学过的 I'll take it.（买东西时「就要这个了」）就是这种。② 主动帮忙：That box is heavy. I'll carry it. ③ 答应别人：I won't tell Mia. I promise.",
+    "和 be going to 对比（见「be going to：说早就打算好的事」）：早就决定好的事用 going to：I'm going to visit my parents this weekend.；刚刚才决定的用 will：Oh, you're busy? I'll call you later.",
+    "中文的「我来」「那我去……」「我保证不……」常常对应 I'll / I won't：我来搬 → I'll carry it.；那我去买 → I'll go and buy some.；我保证不说 → I won't tell her. I promise. 想先问对方要不要帮忙，可以说 Can I help?（S1 学过店员说的 Can I help you?）",
+    "问句把 will 放到主语前面：Will you be there? — Yes, I will. / No, I won't. 简短回答里 will 不缩写，不说 Yes, I'll."
+  ],
+  "table": {
+    "head": ["用法", "什么时候说", "例句"],
+    "rows": [
+      ["当场决定", "说话这一刻才决定", "No candles? I'll get some."],
+      ["主动帮忙", "看到别人需要帮忙", "That box is heavy. I'll carry it."],
+      ["答应别人", "保证会做 / 不会做", "I won't tell Mia. I promise."],
+      ["否定", "will not = won't", "I won't be late."],
+      ["对比：going to", "早就打算好的事", "I'm going to visit my parents."]
+    ]
+  },
+  "timeline": {
+    "now": "现在",
+    "marks": [
+      { "label": "No candles? I'll go and get some.", "kind": "now", "zh": "说话这一刻才决定：will" },
+      { "label": "I'm going to visit my parents this weekend.", "kind": "future", "zh": "上周就决定了：going to" }
+    ]
+  },
+  "examples": [
+    { "en": "Don't worry. I'll help you.", "zh": "别担心，我来帮你。" },
+    { "en": "We don't have any candles? I'll go to the store and get some.", "zh": "我们没有蜡烛了？那我去商店买一些。" },
+    { "en": "That box is heavy. I'll carry it.", "zh": "那个箱子很重，我来搬。" },
+    { "en": "Someone is at the door. — I'll get it.", "zh": "有人敲门。——我去开。" },
+    { "en": "Don't tell Mia! — I won't. I promise.", "zh": "别告诉 Mia！——我不会说的，我保证。" }
+  ],
+  "pitfallZh": "最常见的是在 will 后面加 to，或者把 will 和 be 放在一起：I will to help you.、I'm will help you.。will 后面直接跟动词原形：I'll help you.。另外，中文说「我保证不告诉别人」，很多人用一般现在时说成 I don't tell.——那是在说平时的习惯；答应以后的事要用 won't：I won't tell her.",
+  "quick": [
+    { "type": "choice", "prompt": "That bag looks heavy. ___ carry it for you.", "options": ["I'll", "I'm", "I"], "answer": 0, "explainZh": "看到别人需要帮忙，当场主动说 I'll + 动词原形。" },
+    { "type": "choice", "prompt": "I promise. I ___ be late.", "options": ["won't", "don't", "am not"], "answer": 0, "explainZh": "答应别人以后不会怎样，用 won't + 动词原形：I won't be late." },
+    { "type": "choice", "prompt": "Don't worry. Nina will ___ the salad.", "options": ["bring", "brings", "to bring"], "answer": 0, "explainZh": "will 后面用动词原形，主语是 Nina 也不加 -s，也不加 to。" }
+  ]
+}

@@ -1,12 +1,15 @@
 // Mistakes book (#/mistakes, docs/ROADMAP.md: 错题本). Mistakes are stored by storage.recordMistake as
 // [{ itemId, tag, lessonId, ts, clearedAt? }] (newest last). This module groups them by category
-// (content/README.md, "M3a additions > Mistake tags" and "M3b additions > Mistake / grammar tags"),
-// resolves each to something showable and pushes SRS items back into review.
-// Stage gates (lib/gates.recordAttempt) record every wrong question as { itemId, tag: 'gate' }: SRS items
-// (words, chunks, irregular verbs) show as items; grammar-bank questions (s1g-…, s2g-…) show as
-// exercises the learner can redo here, filed under their own bank tag. Other gate questions
-// (listening dialogues, reading passages) need their audio / passage and are skipped.
-import { allLessonsById, exercisesById, FACES, itemById, s1TestBank, s2TestBank, testsById } from '../content'
+// (content/README.md, "M3a additions > Mistake tags", "M3b additions > Mistake / grammar tags" and
+// "M4a additions > Mistake / grammar tags added for S3"), resolves each to something showable and
+// pushes SRS items back into review.
+// Stage gates and S3 unit quizzes (lib/gates.recordAttempt) record every wrong question as
+// { itemId, tag: 'gate' }: SRS items (words, phrases, chunks, irregular verbs) show as items; grammar-bank
+// questions (s1g-…, s2g-…, q3g-…) and quiz appropriateness questions (q3a-…) show as exercises the
+// learner can redo here, filed under their own tag. Other gate questions (listening dialogues,
+// reading passages) need their audio / passage and are skipped.
+import { isValidAppropriate } from './appropriate'
+import { allLessonsById, exercisesById, FACES, itemById, quizBank, quizzes, s1TestBank, s2TestBank, testsById } from '../content'
 import { enrollItem } from './learning'
 import { irrPastSound, State } from './srs'
 import { getState, update } from './storage'
@@ -20,16 +23,34 @@ export const PUSH_WINDOW_MS = 30 * DAY_MS
 /** Categories in display order. */
 export const CATEGORIES = [
   { id: 'third', zh: '三单', descZh: '第三人称单数：he / she / it 后面的动词加 -s，does / has。' },
-  { id: 'tense', zh: '时态与过去式', descZh: '现在、正在、过去，用哪个时态，动词怎么变；did 问句和 didn\'t 否定句。' },
+  {
+    id: 'tense',
+    zh: '时态与过去式',
+    descZh: '现在、正在、过去，用哪个时态，动词怎么变；did 问句和 didn\'t 否定句；过去进行时 was / were doing 和 when / while。',
+  },
+  { id: 'future', zh: '将来时', descZh: 'be going to、will，用现在进行时说已经定好的安排；后面的动词用原形。' },
   { id: 'article', zh: '冠词', descZh: 'a / an / the 用不用、用哪个。' },
   { id: 'order', zh: '语序', descZh: '词放在句子里的位置，比如频率副词、时间和地点、问句的顺序。' },
+  { id: 'question', zh: '问句', descZh: '完整的问句怎么问：助动词放在前面，Who called you? 这种问主语的问句，Don\'t you…? 怎么回答。' },
   { id: 'prep', zh: '介词', descZh: 'in / on / at / to 这类小词。' },
   { id: 'count', zh: '可数与数量', descZh: '可数和不可数、复数，some / any / a lot of，How much / How many，a bottle of。' },
+  { id: 'compare', zh: '比较', descZh: '比较级、最高级、as … as，one / ones。' },
   { id: 'pronoun', zh: '代词与所有格', descZh: 'he / she，me / him / her / us / them，Ben\'s、whose。' },
-  { id: 'pattern', zh: '动词搭配', descZh: 'like doing、want to do、feel + 形容词，put on / take off 这类动词短语。' },
-  { id: 'connector', zh: '连接词', descZh: 'and / but / because / so，first / then / after that / finally。' },
+  {
+    id: 'pattern',
+    zh: '动词搭配',
+    descZh: 'like doing、want to do、feel + 形容词，put on / take off 这类动词短语，make a decision、take a photo 这类固定搭配。',
+  },
+  { id: 'modal', zh: '情态动词', descZh: 'should、must、have to、don\'t have to、could：意思有什么不同，后面跟动词原形。' },
+  {
+    id: 'connector',
+    zh: '连词和从句',
+    descZh:
+      'and / but / because / so，first / then / after that / finally；把两句合成一句：if 条件句（If it rains, we\'ll stay home.），who / which / that 引导的从句。',
+  },
   { id: 'polite', zh: '礼貌表达', descZh: 'I\'d like…、Would you like…?、Could you…?、Could I…?' },
-  { id: 'grammar', zh: '其他语法', descZh: 'be 动词、there be、can、this / that、特殊疑问句、祈使句等。' },
+  { id: 'register', zh: '得体表达', descZh: '同一个意思，哪种说法得体，哪种生硬或不合适：打电话、邀请、请求、拒绝。' },
+  { id: 'grammar', zh: '其他语法', descZh: 'be 动词、there be、can、this / that、特殊疑问句、祈使句、形容词和 -ly 副词等。' },
   { id: 'pron', zh: '发音', descZh: '字母音、拼读、容易混的音。' },
   { id: 'vocab', zh: '词汇与语块', descZh: '单词和整句语块的意思、拼写。' },
   { id: 'listen', zh: '听写与听力', descZh: '听音选意、听写句子。' },
@@ -64,6 +85,20 @@ const TAG_CATEGORY = {
   connector: 'connector',
   'and-but': 'connector',
   polite: 'polite',
+  // S3 (README "M4a additions > Mistake / grammar tags added for S3"). The syllabus files
+  // when / while with past-continuous and one / ones with comparison. if / who / which / that clauses
+  // join the S2 connectors (连词和从句): both are what sentence combining practises.
+  future: 'future',
+  comparison: 'compare',
+  modal: 'modal',
+  'past-continuous': 'tense',
+  adverb: 'grammar',
+  question: 'question',
+  'negative-question': 'question',
+  conditional: 'connector',
+  relative: 'connector',
+  register: 'register',
+  collocation: 'pattern',
   be: 'grammar',
   'there-be': 'grammar',
   can: 'grammar',
@@ -90,6 +125,8 @@ const TAG_CATEGORY = {
   builder: 'order',
   matching: 'vocab',
   transform: 'grammar',
+  combine: 'connector',
+  appropriate: 'register',
 }
 
 /** When the tag says nothing about the skill (review, gate, choice, cloze, …): go by the SRS item kind. */
@@ -119,24 +156,35 @@ export function categoryOf(tag, kind = null, ownTag = null) {
 const validChoice = (x) =>
   Array.isArray(x.options) && x.options.length >= 2 && Number.isInteger(x.answer) && x.options[x.answer] != null
 
+/** The unit quiz that draws from a quiz-bank item (`unit`), e.g. quiz_s3_u1. */
+function quizIdOf(x, stage = 3) {
+  return quizzes.find((q) => q.stage === stage && q.unit === x?.unit)?.id || `quiz_s${stage}_u${x?.unit}`
+}
+
 /**
- * Gate grammar-bank questions by id (content/tests/s1-bank.json, s2-grammar-bank.json), as
- * exercises ExerciseRenderer can show: choice { prompt, options, answer } or cloze { sentence,
- * answers, options? }, plus gateId. Only well-formed ones (a broken item is skipped, not shown).
+ * Gate and unit-quiz bank questions by id, as exercises ExerciseRenderer can show: grammar
+ * (content/tests/s1-bank.json, s2-grammar-bank.json, quiz-s3-bank.json) as choice { prompt, options,
+ * answer } or cloze { sentence, answers, options? }, and quiz appropriateness questions (quiz-s3-bank.json
+ * `appropriate`, type appropriate), plus gateId (the gate or quiz id). Only well-formed ones (a broken
+ * item is skipped, not shown).
  */
 const gateExercises = (() => {
   const out = {}
-  const add = (list, gateId) => {
+  const add = (list, gateIdOf, type = null) => {
     for (const x of Array.isArray(list) ? list : []) {
       if (!x?.id || out[x.id]) continue
+      const ex = type && !x.type ? { ...x, type } : x
       const ok =
-        (x.type === 'choice' && x.prompt && validChoice(x)) ||
-        (x.type === 'cloze' && /_{2,}/.test(x.sentence || '') && Array.isArray(x.answers) && x.answers.length > 0)
-      if (ok) out[x.id] = { ...x, gateId }
+        (ex.type === 'choice' && ex.prompt && validChoice(ex)) ||
+        (ex.type === 'cloze' && /_{2,}/.test(ex.sentence || '') && Array.isArray(ex.answers) && ex.answers.length > 0) ||
+        (ex.type === 'appropriate' && isValidAppropriate(ex.options))
+      if (ok) out[x.id] = { ...ex, gateId: gateIdOf(x) }
     }
   }
-  add(s1TestBank?.grammar, 'test_s1')
-  add(s2TestBank?.grammar, 'test_s2')
+  add(s1TestBank?.grammar, () => 'test_s1')
+  add(s2TestBank?.grammar, () => 'test_s2')
+  add(quizBank?.grammar, (x) => quizIdOf(x))
+  add(quizBank?.appropriate, (x) => quizIdOf(x), 'appropriate')
   return out
 })()
 
@@ -154,12 +202,27 @@ export function resolveMistake(itemId) {
   return null
 }
 
-/** 「S2 关卡」 for a gate question's exercise, or null. */
+/** Is this gate-bank exercise from a unit quiz (not a stage gate)? */
+export function isQuizExercise(exercise) {
+  const id = exercise?.gateId
+  if (!id) return false
+  const test = testsById[id]
+  return test ? test.kind === 'quiz' : id.startsWith('quiz_')
+}
+
+/** 「S2 关卡」 / 「S3 第 1 单元小测」 for a gate or quiz question's exercise, or null. */
 export function gateLabel(exercise) {
   const id = exercise?.gateId
   if (!id) return null
-  const stage = testsById[id]?.stage
-  return stage != null ? `S${stage} 关卡` : '关卡'
+  const test = testsById[id]
+  if (isQuizExercise(exercise)) return test?.titleZh || '单元小测'
+  return test?.stage != null ? `S${test.stage} 关卡` : '关卡'
+}
+
+/** Where an exercise in the book comes from: 关卡题 / 小测题 / 题目 (a lesson exercise). */
+export function sourceZh(exercise) {
+  if (!exercise?.gateId) return '题目'
+  return isQuizExercise(exercise) ? '小测题' : '关卡题'
 }
 
 /**
@@ -239,7 +302,8 @@ export function groupMistakes(mistakes = getState().mistakes, srs = getState().s
     }
     if (!e.lessonId && m.lessonId) e.lessonId = m.lessonId
     if (m.tag && !e.tags.includes(m.tag)) e.tags.push(m.tag)
-    const cat = categoryOf(m.tag, e.kind, e.exercise?.tag)
+    // An untagged quiz appropriateness question still files under 得体表达 (its type; choice / cloze map to nothing).
+    const cat = categoryOf(m.tag, e.kind, e.exercise?.tag || e.exercise?.type)
     const vote = (e.catVotes[cat] = e.catVotes[cat] || { n: 0, ts: 0 })
     vote.n += 1
     vote.ts = Math.max(vote.ts, ts)
@@ -378,7 +442,7 @@ export function pushDueMistakes(now = new Date()) {
 
 /* ------------------------------------------------------------------ display helpers */
 
-const STAGE_LABEL = { 1: 'S1', 2: 'S2' }
+const STAGE_LABEL = { 1: 'S1', 2: 'S2', 3: 'S3' }
 
 /** 「S1 · 认识新朋友」 / 「拼读 · 短元音 a …」 for a lesson id, or null. */
 export function lessonLabel(lessonId) {
@@ -403,6 +467,12 @@ export function exercisePrompt(ex) {
       return ex.hintZh ? `听写：${ex.hintZh}` : '听写：听一句话，把它写下来'
     case 'transform':
       return [ex.from, ex.instructionZh].filter(Boolean).join(' → ') || '句子变形'
+    case 'combine': {
+      const parts = (ex.parts || []).filter(Boolean).join(' ')
+      return [parts, ex.instructionZh].filter(Boolean).join(' → ') || '句子合并'
+    }
+    case 'appropriate':
+      return ex.situationZh || ex.prompt || '怎么说更得体'
     case 'listenPick':
       return '听音选意'
     default:
@@ -418,6 +488,8 @@ export const EXERCISE_TYPE_ZH = {
   dictation: '听写',
   listenPick: '听音选意',
   transform: '句子变形',
+  combine: '句子合并',
+  appropriate: '得体表达',
 }
 
 export const KIND_ZH = {

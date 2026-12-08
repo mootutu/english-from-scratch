@@ -960,3 +960,61 @@
 .lesson-output__blocked {
   margin-top: 20px;
 }
+
+/* ---------- S3 day C: 角色扮演 and the email output ---------- */
+
+.lesson-roleplay__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+  margin: 0 0 16px;
+  font-size: 0.92rem;
+}
+
+.lesson-roleplay__embed {
+  min-width: 0;
+}
+
+.lesson-roleplay__links {
+  margin: 16px 0 0;
+  font-size: 0.92rem;
+}
+
+.lesson-email__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.lesson-email__kind {
+  margin: 0;
+}
+
+.lesson-email__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.lesson-email__en {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+}
+
+.lesson-email__card .lesson-output__prompt {
+  margin: 0;
+}
+
+.lesson-email__state {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.lesson-email__go {
+  margin-top: 4px;
+}

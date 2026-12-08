@@ -489,3 +489,200 @@ new words ≤3% (none in the questions), mixed tenses with the past dominant, no
     "sample": { "en": ["Last Saturday I got up at nine.", "…"], "zh": ["…"], "noteZh": "…" } } }
 ```
 Anchors: fail / pass / good samples of about 50 words with notes in Chinese; the pass anchor meets every mechanical check.
+
+---
+
+# M4a additions (Stage S3 framework + Unit 1 pilot)
+
+Syllabus, unit vocabulary split, reader slots, email tasks, unit quizzes and story continuation: **content/s3/SYLLABUS.md**.
+S3 = 30 lessons = 6 units × 5 lessons (`order` 1..30), 25 readers, about 5 email tasks, a 10-minute unit quiz after each of
+U1–U5, and the S3 gate after U6 (M4b). S3 opens when `progress.tests.test_s2` has `passedAt` or `softUnlocked`
+(`learning.s3Unlocked`). M4a ships the S3 features plus Unit 1 (lessons s3-u1-l1..l5, their readers, email task(s) and quiz).
+
+## s3/lexicon/uN.json — S3 words and phrases (`lx_` ids)
+
+Same shape as the S2 lexicon (`forms` included) plus **`type`: `"word"` | `"phrase"`**. Phrases are phrasal verbs and
+collocations taught as one item (`find out`, `make a decision`, `take a photo`, `by the way`):
+- id: `lx_` + the words joined by `_` (`lx_find_out`, `lx_make_a_decision`); `audio: null` (TTS); `pos` of the whole phrase
+  (`v` for verb phrases, `phrase` for discourse markers and other fixed phrases).
+- `forms`: inflected forms of the whole phrase that are not regular (`"forms": ["found out"]`, `["took a photo", "taken a photo"]`);
+  regular -s/-ed/-ing forms of the phrase's verb are derived automatically.
+- Budget per lesson: about 13 entries (words + phrases) + 3 chunks, ≤16 new items (≤8 per day). Stage: about 390 lesson
+  entries + 90 chunks (ROADMAP: 30 × 13, 25 readers × ~6.5 glossary words).
+- Themes add: `travel booking health work study personality appearance nature technology collocation discourse`.
+- Function words a grammar card teaches without a lexicon item: bare `be` (g_going_to, s3-u1-l1) and `will` / `'ll`
+  (g_will_offers, s3-u1-l3). They get no SRS card; check-content (`S3_GRAMMAR_WORDS`) counts them as known from that lesson on.
+
+## s3/chunks/uN.json — same as S2 chunks.
+
+## s3/lessons/uU-lL.json — S3 lessons (id `s3-uU-lL`, `stage: 3`)
+
+Same schema and A/B/C flow as S2 lessons, with these additions:
+- Dialogue: **exactly two named speakers** (`speaker` "A"/"B"), 8–10 lines, played at the stage rate (S3 0.9–1.0) with a
+  different voice per speaker when the device has two English voices.
+- **`roleplay`** (required): `{ "learner": "A", "sceneZh": "你是 Lee，打电话到酒店订房间。", "goalsZh": ["说清楚哪天住、住几晚", "问价格"] }`.
+  The learner plays every line of speaker `learner`; TTS plays the other speaker. Learner lines may carry:
+  - `alts`: other natural sentences that do the same job, accepted as answers (`["I'd like to book a room, please."]`).
+  - `choices`: an **appropriateness choice** at a key point: exactly 3 options
+    `{ "en": "…", "level": "good" | "blunt" | "wrong", "noteZh": "为什么这样说得体 / 生硬 / 不合适" }`, exactly one `good`,
+    and the good option's `en` equals the line's `en`. At least 2 learner lines per S3 dialogue have `choices`.
+- Exercises: at least 2 `transform` or `combine` exercises on day B or C, and at least 1 `appropriate` exercise.
+- `output` may name an email task instead of templates: `"output": { "writeTaskId": "wt_s3_…" }` (day C links to it).
+
+### Exercise type `combine` (sentence combining)
+
+```json
+{ "id": "s3-u3-l2-e10", "day": "B", "type": "combine",
+  "parts": ["I have a friend.", "She lives in Paris."], "instructionZh": "用 who 把两句合成一句。",
+  "answers": ["I have a friend who lives in Paris.", "I have a friend that lives in Paris."],
+  "hintZh": "who 代替第二句的 She", "explainZh": "who 引导的从句放在它修饰的名词后面：a friend who lives in Paris。", "tag": "relative" }
+```
+Compared exactly like `transform` (lib/compare.js `transformMatch`); a wrong answer shows the word diff against the
+closest accepted answer and `explainZh`. Used for relative clauses (who/which/that) and connectors (because, so, when,
+while, but, if).
+
+### Exercise type `appropriate` (which reply is appropriate)
+
+```json
+{ "id": "s3-u1-l3-e7", "day": "B", "type": "appropriate",
+  "situationZh": "你在餐厅，想让服务员再拿一点水。", "prompt": null,
+  "options": [
+    { "en": "Could I have some more water, please?", "level": "good", "noteZh": "Could I … please? 是礼貌请求。" },
+    { "en": "Give me water.", "level": "blunt", "noteZh": "意思对，但像命令，听起来不客气。" },
+    { "en": "I want to drink water now.", "level": "wrong", "noteZh": "只是在说自己的愿望，对方不知道你在请他做事。" } ],
+  "tag": "register" }
+```
+`prompt`: the other person's line, shown and spoken first (or null). Exactly 3 options, exactly one `good`, shown in a
+shuffled order; after the choice all three notes are shown. Correct = the good option.
+
+### Mistake / grammar tags added for S3
+
+`future` (be going to, will, present continuous for plans), `comparison` (comparatives, superlatives, as…as),
+`modal` (should, must, have to, don't have to, could), `past-continuous` (was/were -ing, when/while), `adverb` (-ly),
+`question` (full question rules, subject questions: Who called you?), `conditional` (first conditional), `relative`
+(who/which/that), `register` (appropriate vs blunt), `collocation` (make/do/take/have …), `negative-question`
+(Don't you…? — No, I don't.). The S2 and earlier tags stay valid (`article`, `phrasal-verb`, `verb-pattern`, `connector`, …).
+
+## s3/readers/rNN.json — S3 readers (id `s3-rNN`)
+
+Same shape as S2 stories (`stage: 3`, `unit`, `order`, `afterLessonId`, `titleEn`, `titleZh`, `sentences`, `glossary`,
+`questions`) plus:
+- `kind`: `"email"` | `"notice"` | `"profile"` | `"story"` | `"article"`. `story` readers continue the S2 series (Mei, Sam).
+- `header` (email): `{ "from": "Anna Li", "to": "Lee", "subject": "Dinner on Friday?" }`; (notice): `{ "titleEn": "Pool closed" }`; else null.
+  The reader page shows the header above the text (an email looks like an email).
+- 200–250 words, new words ≤5% (same counting as S2 stories), glossary 4–8 words, exactly 5 choice questions with explainZh.
+
+## Role-play page `#/dialogue/:id`
+
+`id` is a lesson id whose lesson has `roleplay`. The learner reads the scene and goals, then the dialogue runs line by
+line: partner lines are spoken (TTS, the partner's voice) and shown; at a learner line the learner sees its Chinese (the
+task prompt) and answers:
+- **Speech** when speech recognition is available and its probe passed (lib/capability `probeRecognition` /
+  `lastRecognitionProbe`): the transcript is compared with `en` and every `alts` entry, word by word (lib/compare.js);
+  ≥ 80% of the expected words in order → accepted (lib/roleplay.js `matchSpoken(transcript, expected, { avoid })`), unless
+  the meaning changed: a `not` / `never` missing or added (`reason: 'negation'`), a person word swapped such as you → me
+  (`'person'`), or the transcript is at least as close to one of the line's non-good `choices` (`avoid`) as to the line
+  (`'avoid'`). Otherwise the learner sees what was heard against the closest line (and, for a rejection, why in Chinese)
+  and can try again, or show the line and say it.
+- **Choose** otherwise: the learner picks the line from 3 sentences (the right one plus two other plausible lines),
+  can record themself (RecordCompare / MediaRecorder; skipped without a microphone) and continue.
+- At a line with `choices`, the appropriateness choice comes first (3 options, notes shown after choosing), then the
+  learner says (or chooses) the good line.
+- End: a summary (lines done, appropriateness choices right, what to practise) and
+  `progress.roleplay[lessonId] = { doneAt, best, last, mode: 'speech' | 'choose' }` (best/last = share of learner lines
+  accepted on the first try, 0..1). The learner may run it again and may swap roles (no alts/choices for the other side);
+  a swapped-role run only logs its minutes and leaves `progress.roleplay` unchanged.
+S3 lessons show a 角色扮演 step on day C (after the dialogue review) that opens or embeds the role-play.
+
+## 中文支架 (scaffold) — `settings.scaffold`
+
+`'auto'` (default) | `'zh'` (Chinese always shown) | `'zh-hidden'` (Chinese collapsed, one tap shows it).
+`auto` = S0–S1 `zh`; S2–S3 `zh-hidden`; S4+ (later: simple English) `zh-hidden` for now.
+`lib/scaffold.js` `scaffoldMode(stage, settings = getState().settings)` → `'zh' | 'zh-hidden'`, and
+`components/ScaffoldText.jsx` renders a Chinese text shown or behind a toggle. It decides the default Chinese visibility of
+lesson dialogues, lesson readers and the reader pages (S1 readers, S2 stories, S3 readers). Settings has the three options
+with a short explanation. Task prompts, grammar-card explanations and feedback stay in Chinese in every mode.
+
+## Email writing tasks (`write/tasks.json`, `kind: "email"`)
+
+```json
+{ "id": "wt_s3_invite_reply", "stage": 3, "afterLessonId": "s3-u1-l5", "kind": "email", "level": 1,
+  "titleZh": "回复一封邀请", "titleEn": "Reply to an invitation",
+  "promptZh": "Anna 请你周六去她家吃晚饭。写 40–70 词回复她：接受邀请，问时间和要带什么。",
+  "email": { "to": "Anna", "subject": "Re: Dinner on Saturday", "requireSubject": true },
+  "frame": "Hi Anna,\n\nThanks for your email. I'd love to ___ on Saturday. What time ___?\n…\n\nBest,\n___",
+  "blanksZh": ["写你想做的事：come / join you", "…"],
+  "parts": [ { "labelZh": "开头", "hintZh": "感谢对方来信", "bank": ["Thanks for your email.", "It was great to hear from you."] } ],
+  "minWords": 50, "maxWords": 70,
+  "checklistZh": ["有称呼：Hi Anna,", "…（最多 8 条）"],
+  "anchors": { "fail": { "en": "…", "noteZh": "…" }, "pass": { "en": "…", "noteZh": "…" }, "good": { "en": "…", "noteZh": "…" } },
+  "feedbackFocusZh": ["邮件格式：称呼、正文、结尾", "be going to / will 有没有用对"] }
+```
+Three levels (ROADMAP 从填空到半开放再到自由写; 60–80 words; level 1 is fill-in and may use 40–70):
+- **level 1 (fill in)**: `frame` with `___` blanks; the learner fills each blank (inline inputs, `blanksZh[i]` as the hint);
+  the filled frame is the email. `parts` optional.
+- **level 2 (semi-open)**: `parts` (greeting, purpose, details, closing…), each with `labelZh`, `hintZh` and a phrase
+  `bank`; the learner writes each part in its own box (bank phrases tap-to-insert); the parts are joined into the email.
+- **level 3 (free)**: one box; `parts` shown as a reminder list with their banks collapsed.
+Mechanical checks for emails (`lib/writingCheck.js` `checkEmail(text, task)`): the diary checks (word range, capitals,
+`I`, half-width punctuation, final marks) plus a greeting line (`Hi/Hello/Dear <name>,`), a closing line (`Best,` /
+`Thanks,` / `Best wishes,` / `See you,` / `Love,` …) followed by a name, and a subject when `email.requireSubject` (a
+separate subject field, prefilled with `email.subject` at level 1). Emails go to the portfolio like diaries, and
+导出求反馈 builds an email-specific prompt (`feedbackFocusZh`). Diary tasks (`kind: "diary"`) are unchanged.
+
+## Unit quizzes — `tests/quiz-s3-uN.json` (id `quiz_s3_uN`)
+
+```json
+{ "id": "quiz_s3_u1", "kind": "quiz", "stage": 3, "unit": 1, "afterLessonId": "s3-u1-l5",
+  "titleZh": "S3 第 1 单元小测", "minutes": 10, "passTotal": 0.7, "retestDays": 1,
+  "sections": [
+    { "id": "vocab", "titleZh": "词汇和短语", "skill": "vocab", "count": 8, "draw": { "s3Unit": 1 } },
+    { "id": "grammar", "titleZh": "语法", "skill": "grammar", "bank": "quiz-s3", "unit": 1, "count": 8 },
+    { "id": "listening", "titleZh": "听一段对话", "skill": "dialogue", "bank": "quiz-s3", "unit": 1, "count": 1 },
+    { "id": "appropriate", "titleZh": "怎么说更得体", "skill": "appropriate", "bank": "quiz-s3", "unit": 1, "count": 3 } ],
+  "tagCards": { "future": ["g_…"] } }
+```
+- Bank: `tests/quiz-s3-bank.json` `{ "grammar": [...], "listening": [...], "appropriate": [...] }`; every item has `unit`.
+  Grammar items = S2 bank shapes (`choice`/`cloze`, ids `q3g-uN-NN`); listening = S2 dialogue shape (ids `q3l-uN-NN`,
+  2–3 questions, at least one cloze); appropriate = the `appropriate` exercise shape without `day` (ids `q3a-uN-NN`).
+  Pool per unit ≥ 3× the draw: grammar ≥ 24, listening ≥ 3 dialogues, appropriate ≥ 9. Only what the unit and earlier
+  lessons teach.
+- `draw: { s3Unit: N }`: vocab questions from the unit's lexicon and chunks (listen-pick meaning, typed spelling for
+  single words, and choose-the-phrase for `type: "phrase"` entries).
+- Quizzes **block nothing**. Today offers the quiz (optional, ~10 min) after `afterLessonId` is done until it is passed;
+  a failed quiz can be retaken after `retestDays`. Results use `progress.tests[quizId]` like gates (no soft unlock). The Map
+  lights the unit (best score) when passed. Missed vocab goes to review and missed items go to the mistakes book, as in gates.
+
+## Progress page `#/progress`
+
+Everything is computed from local state (no network):
+1. **Words learnt**: distinct items with at least one SRS card (retired included), words (`w_ sw_ lx_ iv_ rw_`) and chunks
+   (`ch_`) shown separately, against the stage reference line (ROADMAP cumulative targets: S0 ≈ 120, S1 ≈ 450,
+   S2 ≈ 900 = A1, S3 ≈ 1450 = A2.1, S4 ≈ 2150 = A2, S5 ≈ 3000 = B1). Honest copy: this counts words practised here, not a
+   CEFR certificate.
+2. **Skill radar** (static SVG): 词汇 语法 听力 阅读 写作 口语, each 0..1 from the latest gate/quiz section scores of that
+   skill (and, for 词汇, recent review accuracy); an axis without data is drawn empty and labelled 还没有数据.
+3. **Weekly minutes** for the last 12 weeks: on-site minutes and external minutes (`log[day].external`) as stacked bars.
+4. **Estimated finish date**: remaining planned study time (ROADMAP stage lengths at 45 min × 6 days a week, the current
+   stage prorated by lessons done) divided by the learner's average minutes per day over the last 28 days (needs ≥ 7
+   study days, otherwise say so), shown as a month with a short explanation. No promise, no guilt.
+Linked from Today (我的进度) and the Map.
+
+## Storage additions
+
+- `settings.scaffold`: `'auto'`.
+- `progress.roleplay[lessonId]`: see the role-play page.
+- `settings.writingDays`: `[3, 6]` (weekday numbers, 0 = Sunday): the two weekly writing-block days from S3 on.
+
+## Today and Map in S3
+
+- S3 lessons run like S2 (A/B/C), with the role-play step on day C. One S3 reader a day when one is open, otherwise the
+  external-reading suggestion.
+- **Writing block** (ROADMAP): on `settings.writingDays`, when an email task is open, Today shows it as a main step
+  (写作块，约 20 分钟) in place of the listening/reading steps; on other days it stays optional.
+- **Unit quiz** step after the unit's last lesson until passed (optional; once retestDays have passed after a fail).
+- **真人口语** (ROADMAP: S3 起每周 1 次): once a week an optional step reminding the learner to talk with a person or a voice
+  tool for 15 minutes and log it with ExternalLog (kind `speak`).
+- When the learner finishes the last existing S3 lesson while later ones are missing, Today and the Map say the next units
+  are being made (as M3a did for S2).
+- Map: an S3 section with units, lessons (a role-play link per lesson), readers, email tasks and quiz nodes (lit when passed).

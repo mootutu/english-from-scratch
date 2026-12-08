@@ -1,0 +1,230 @@
+/* Small static SVG charts (components/charts): theme-aware through the design tokens, sized by
+   their container (viewBox scaling), so they fit 375px screens without horizontal scroll. */
+
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--font-sans);
+}
+
+.chart--words {
+  max-width: 560px;
+}
+
+.chart--radar {
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.chart--weeks {
+  max-width: 560px;
+}
+
+.chart-figure {
+  margin: 0;
+}
+
+.chart__label {
+  font-size: 11px;
+  fill: var(--muted);
+}
+
+.chart__label--strong {
+  font-size: 13px;
+  font-weight: 500;
+  fill: var(--text);
+}
+
+.chart__label--empty {
+  font-size: 11px;
+  fill: var(--muted);
+}
+
+.chart__num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--text-soft);
+}
+
+.chart__tick {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  fill: var(--muted);
+}
+
+.chart__tick--strong {
+  font-family: var(--font-sans);
+  fill: var(--text);
+}
+
+/* Readable where the label crosses a bar. */
+.chart__tick--halo {
+  font-family: var(--font-sans);
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+/* Words bar */
+.chart__track {
+  fill: var(--surface-strong);
+}
+
+.chart__fill {
+  fill: var(--accent);
+}
+
+.chart__ref line {
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+}
+
+.chart__ref--current line {
+  stroke: var(--text);
+  stroke-width: 2;
+}
+
+.chart__ref--current .chart__label {
+  fill: var(--text);
+  font-weight: 600;
+}
+
+/* Radar */
+.chart__ring {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.chart__ring--outer {
+  stroke: var(--line-strong);
+}
+
+.chart__spoke {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+.chart__spoke--empty {
+  stroke-dasharray: 3 4;
+}
+
+.chart__area {
+  fill: var(--accent-wash);
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.chart__edge {
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.chart__value-spoke {
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+
+.chart__dot {
+  fill: var(--accent);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+/* Weekly bars */
+.chart__grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.chart__axis {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+.chart__refline {
+  stroke: var(--muted);
+  stroke-width: 1.25;
+  stroke-dasharray: 4 4;
+}
+
+.chart__bar--onsite {
+  fill: var(--accent);
+}
+
+.chart__bar--external {
+  fill: var(--info);
+}
+
+/* Legend (HTML, above a chart) */
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+  color: var(--text-soft);
+}
+
+.chart-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chart-legend__swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--accent);
+}
+
+.chart-legend__swatch--external {
+  background: var(--info);
+}
+
+.chart-legend__swatch--ref {
+  height: 0;
+  border-radius: 0;
+  border-top: 1.5px dashed var(--muted);
+  background: none;
+  width: 16px;
+}
+
+/* Windows high contrast: keep marks visible without the theme colours. */
+@media (forced-colors: active) {
+  .chart__fill,
+  .chart__bar--onsite,
+  .chart__dot {
+    fill: CanvasText;
+  }
+
+  .chart__bar--external {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+
+  .chart__area {
+    fill: none;
+    stroke: CanvasText;
+  }
+
+  .chart-legend__swatch {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+
+  .chart-legend__swatch--external {
+    background: Canvas;
+    border: 1px solid CanvasText;
+  }
+}

@@ -1,8 +1,11 @@
 import { useMemo, useState } from 'react'
 import { itemById } from '../../content'
 import { meaningZh, seededShuffle } from '../../lib/compare'
+import Appropriate from './Appropriate'
+import { isValidAppropriate } from '../../lib/appropriate'
 import Choice from './Choice'
 import Cloze from './Cloze'
+import Combine from './Combine'
 import Dictation from './Dictation'
 import ListenPick from './ListenPick'
 import Matching from './Matching'
@@ -150,6 +153,32 @@ export default function ExerciseRenderer({ exercise, onResult, onSkip }) {
           answers={ex.answers}
           hintZh={ex.hintZh}
           explainZh={ex.explainZh}
+          onResult={report}
+        />
+      )
+    case 'combine': {
+      const parts = (ex.parts || []).filter((p) => typeof p === 'string' && p.trim())
+      if (parts.length < 2 || !(ex.answers || []).length) return <Unsupported onSkip={onSkip} />
+      return (
+        <Combine
+          parts={parts}
+          instructionZh={ex.instructionZh}
+          answers={ex.answers}
+          hintZh={ex.hintZh}
+          explainZh={ex.explainZh}
+          onResult={report}
+        />
+      )
+    }
+    case 'appropriate':
+      if (!isValidAppropriate(ex.options)) return <Unsupported onSkip={onSkip} />
+      return (
+        <Appropriate
+          situationZh={ex.situationZh}
+          prompt={ex.prompt}
+          promptAudio={ex.promptAudio}
+          options={ex.options}
+          seed={ex.id}
           onResult={report}
         />
       )

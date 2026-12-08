@@ -1,10 +1,12 @@
 // #/portfolio — 我的作品集: everything saved from #/write, newest first, grouped by month.
 // Each entry: open the full text, ask for feedback, edit (opens the task with that text), delete.
+// An email (from an email task) shows its To and Subject and opens as an email.
 // All of it can be exported as one .txt file. Logic: lib/portfolio.js.
 import { useId, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import ExportForFeedback from '../components/ExportForFeedback'
 import PageHero from '../components/PageHero'
+import EmailView from '../components/write/EmailView'
 import { writeTasksById } from '../content'
 import { focusQuietly } from '../lib/motion'
 import {
@@ -13,7 +15,10 @@ import {
   dateZh,
   deleteEntry,
   editWouldReplaceDraft,
+  emailHeader,
   groupByMonth,
+  isEmailEntry,
+  kindZh,
   portfolioFileName,
   portfolioToText,
   saveTextFile,
@@ -131,6 +136,10 @@ function PortfolioEntry({ entry, onDeleted }) {
   const task = writeTasksById[entry.taskId] || null
   const level = entry.selfLevel ? SELF_LEVEL_ZH[entry.selfLevel] : null
   const edited = entry.updatedAt && entry.createdAt && entry.updatedAt.slice(0, 10) !== entry.createdAt.slice(0, 10)
+  const isEmail = isEmailEntry(entry, task)
+  const head = isEmail ? emailHeader(entry, task) : null
+  // 导出求反馈 for an email whose task is gone still builds an email prompt.
+  const feedbackTask = task || (isEmail ? { kind: 'email', stage: 3, titleZh: entry.title || '邮件', titleEn: 'Email', email: { to: head.to } } : null)
 
   function edit() {
     if (!task) return
@@ -171,12 +180,32 @@ function PortfolioEntry({ entry, onDeleted }) {
       </div>
       <p className="portfolio-entry__meta">
         <span>{dateZh(entry.createdAt)}</span>
-        {task && <span>{KIND_ZH[task.kind] || '写作'}</span>}
+        {task ? <span>{kindZh(task)}</span> : isEmail && <span>{KIND_ZH.email}</span>}
         <span>{entry.words ?? 0} 词</span>
         {edited && <span>{dateZh(entry.updatedAt)} 改过</span>}
       </p>
 
-      {open ? (
+      {isEmail && !open && (
+        <p className="portfolio-entry__email">
+          {head.to && (
+            <span>
+              收件人 <span lang="en">{head.to}</span>
+            </span>
+          )}
+          <span>
+            主题 {head.subject ? <span lang="en">{head.subject}</span> : '（没有主题）'}
+          </span>
+        </p>
+      )}
+      {open && isEmail ? (
+        <EmailView
+          id={`${ids}-text`}
+          to={head.to}
+          subject={head.subject}
+          body={entry.text}
+          className="portfolio-entry__mail"
+        />
+      ) : open ? (
         <p className="portfolio-entry__text" lang="en" id={`${ids}-text`}>
           {entry.text}
         </p>
@@ -226,7 +255,15 @@ function PortfolioEntry({ entry, onDeleted }) {
         </div>
       )}
 
-      {open && <ExportForFeedback task={task} text={entry.text} stage={task?.stage} compact />}
+      {open && (
+        <ExportForFeedback
+          task={feedbackTask}
+          text={entry.text}
+          stage={feedbackTask?.stage}
+          subject={isEmail ? head.subject : undefined}
+          compact
+        />
+      )}
     </article>
   )
 }

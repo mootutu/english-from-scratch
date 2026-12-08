@@ -1,0 +1,36 @@
+{
+  "id": "g_invitations",
+  "stage": 3,
+  "titleZh": "邀请、接受和婉拒：Would you like to…? / I'd love to. / I'm afraid I can't.",
+  "titleEn": "Invitations: inviting, accepting and saying no",
+  "explainZh": [
+    "邀请别人用 Would you like to + 动词原形…?：Would you like to come? Would you like to join us for lunch? S2 学过 would like to（见「want to / would like to + 动词原形」和「I'd like 和 Would you like：客气地点餐、请客」）。朋友之间也可以说得随便一点：Do you want to come? / Are you free on Saturday?",
+    "接受邀请：I'd love to.（最热情，to 不能省）/ Sure, sounds great. / Thanks, I'd like that. 接受以后常常接着问细节：What time? Can I bring something? 最后说 I'm looking forward to it.",
+    "拒绝邀请分三步：先道谢（Thanks for the invitation, but…），再用 I'm afraid I can't. 代替 No，然后说原因——用 going to 或进行时说你已有的安排（I'm going to visit my parents. / I'm working on Saturday.）。最后可以加 Maybe next time. 把话说圆。",
+    "分清邀请和问喜好：Would you like to come?（你想来吗？是邀请）和 Do you like coming here?（你平时喜欢来这儿吗？）不一样。回答 Would you like to…? 说 I'd love to. 或 I'm afraid I can't.，不说 Yes, I do.",
+    "中文说「不了」「去不了」很自然，直接翻成 No. 或 No, I can't. 在英语里会显得冷淡。拒绝时一定先谢、再说 I'm afraid、再给理由。"
+  ],
+  "table": {
+    "head": ["要做什么", "说法", "例句"],
+    "rows": [
+      ["邀请", "Would you like to + 动词原形…?", "Would you like to come?"],
+      ["邀请（随便一点）", "Do you want to + 动词原形…?", "Do you want to join us?"],
+      ["接受", "I'd love to. / Sure, sounds great.", "I'd love to. What time?"],
+      ["拒绝", "Thanks, but I'm afraid I can't. + 原因", "I'm afraid I can't. I'm working on Saturday."],
+      ["把话说圆", "Maybe next time.", "That's OK. Maybe next time."]
+    ]
+  },
+  "examples": [
+    { "en": "I'm having a housewarming party on Saturday. Would you like to come?", "zh": "我星期六办暖房聚会。你想来吗？" },
+    { "en": "Thanks for the invitation, but I'm afraid I can't. I'm going to visit my parents.", "zh": "谢谢你的邀请，不过恐怕我去不了。我要去看我爸妈。" },
+    { "en": "That's OK. Maybe next time.", "zh": "没关系，下次吧。" },
+    { "en": "Would you like to join us for lunch? — I'd love to. Can I bring something?", "zh": "你想和我们一起吃午饭吗？——很乐意。我要带点什么吗？" },
+    { "en": "Thanks. I'm looking forward to it.", "zh": "谢谢。我很期待。" }
+  ],
+  "pitfallZh": "常见的说法问题有三个：接受时漏掉 to，说成 I'd love. 或 Yes, I would like.（要说 I'd love to. / I'd like that.）；把 Would you like to come? 当成「你喜欢……吗」，回答 Yes, I do.；拒绝时只说 No. 或 No, I can't.——意思对，但听起来很冷。记住拒绝的顺序：Thanks → I'm afraid I can't → 理由 → Maybe next time.",
+  "quick": [
+    { "type": "choice", "prompt": "Would you like to come to my party? — ___", "options": ["I'd love to.", "I'd love.", "Yes, I do."], "answer": 0, "explainZh": "接受邀请说 I'd love to.，句末的 to 不能省。Yes, I do. 回答的是 Do you like…?" },
+    { "type": "choice", "prompt": "Would you like ___ us for dinner?", "options": ["to join", "join", "joining"], "answer": 0, "explainZh": "Would you like 后面接 to + 动词原形：to join。" },
+    { "type": "choice", "prompt": "朋友请你去吃饭，你那天要加班。最得体的回答是：", "options": ["Thanks, but I'm afraid I can't. I'm working that day.", "No, I can't.", "Yes, I'd love to. I'm working that day."], "answer": 0, "explainZh": "先道谢，再用 I'm afraid I can't 柔和地拒绝，最后说原因。只说 No, I can't. 太冷；先答应又说加班，会让对方糊涂。" }
+  ]
+}

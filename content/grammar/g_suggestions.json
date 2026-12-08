@@ -1,0 +1,36 @@
+{
+  "id": "g_suggestions",
+  "stage": 3,
+  "titleZh": "提建议：Let's / Why don't we…? / How about…? / We could…",
+  "titleEn": "Making suggestions",
+  "explainZh": [
+    "提建议有四种常用说法，关键是记住后面接什么。Let's + 动词原形：Let's go early.（S1 学过 Let's go.）Why don't we + 动词原形…?：Why don't we eat out? 它看着像问原因，其实是「我们……吧，怎么样？」。",
+    "How about + 名词 或 动词 -ing…?：How about Sunday?（S2 学过的语块）How about going bowling? How about 后面不能直接跟动词原形，不说 How about go…。What about…? 用法一样。",
+    "We could + 动词原形：We could see a show. 这里的 could 不是「过去能」，是「我们可以……」，像是提一个选项，比 Let's 更软。（S2 学过 Could you…? 请人帮忙，见「Could you …? 礼貌地请别人帮忙」。）",
+    "回应建议：同意说 Good idea! / Sounds good. / Sure.；不太同意先说 I'm not sure about that.，再给理由，最好再提一个别的主意：How about…instead?；把决定交给对方说 It's up to you.",
+    "和祈使句对比（见「祈使句：Go home. / Don't work late.」）：Go to the night market. 是让对方去，像在下命令；Let's go to the night market. 是「我们一起去吧」。朋友之间提议，用 Let's 或 Why don't we 更友好。"
+  ],
+  "table": {
+    "head": ["说法", "后面接", "例句"],
+    "rows": [
+      ["Let's", "动词原形", "Let's go early."],
+      ["Why don't we", "动词原形 …?", "Why don't we eat out?"],
+      ["How about / What about", "名词 或 动词 -ing …?", "How about going bowling?"],
+      ["We could", "动词原形", "We could see a show."],
+      ["回应", "同意 / 不太同意 / 让对方定", "Good idea! / I'm not sure about that. / It's up to you."]
+    ]
+  },
+  "examples": [
+    { "en": "Why don't we go to the art exhibition downtown?", "zh": "我们去看市中心的美术展吧，怎么样？" },
+    { "en": "How about going bowling? — Good idea!", "zh": "去打保龄球怎么样？——好主意！" },
+    { "en": "We could eat out after that.", "zh": "完了我们还可以去外面吃饭。" },
+    { "en": "Let's go early. How about four o'clock?", "zh": "我们早点去吧。四点怎么样？" },
+    { "en": "I'm not sure about that. How about a movie instead?", "zh": "这个我不太想去。看电影怎么样？" }
+  ],
+  "pitfallZh": "中文「我们去……吧」「……怎么样？」后面的动词不变形，所以常见 How about go bowling?、Why don't we going…?、Let's to go. 这几种说法。记住：How about 后面用 -ing，其余三种（Let's、Why don't we、We could）都直接接动词原形。另外，中文常用「你去……吧」给建议，直接翻成祈使句 Go to… 听起来像命令；想一起做就用 Let's / Why don't we。",
+  "quick": [
+    { "type": "choice", "prompt": "How about ___ to the night market?", "options": ["going", "go", "to go"], "answer": 0, "explainZh": "How about 后面接动词 -ing：How about going…?" },
+    { "type": "choice", "prompt": "Why don't we ___ a show?", "options": ["see", "seeing", "to see"], "answer": 0, "explainZh": "Why don't we 后面接动词原形：Why don't we see a show?" },
+    { "type": "choice", "prompt": "朋友想去爬山，你不太想去。你先说：", "options": ["I'm not sure about that.", "Go hiking.", "It's up to me."], "answer": 0, "explainZh": "不太同意时先说 I'm not sure about that.，再给理由。Go hiking. 像命令；It's up to me. 是「我来决定」。" }
+  ]
+}

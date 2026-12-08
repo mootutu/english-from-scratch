@@ -1,0 +1,56 @@
+/* Role-play page (#/dialogue/:id). Prefix: rpp- (the role-play itself: components/roleplay, rp-) */
+
+.rpp {
+  padding-top: 20px;
+  padding-bottom: 32px;
+}
+
+.rpp .btn--sm {
+  min-height: 40px;
+}
+
+.rpp-hero__actions {
+  margin-top: 24px;
+}
+
+.rpp__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  min-height: 44px;
+}
+
+.rpp__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding-right: 8px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.rpp__back:hover {
+  color: var(--text);
+}
+
+.rpp__head {
+  margin: 20px 0 24px;
+}
+
+.rpp__head .eyebrow {
+  margin-bottom: 10px;
+}
+
+.rpp__title {
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.rpp__sub {
+  margin: 6px 0 0;
+  font-size: 0.92rem;
+}

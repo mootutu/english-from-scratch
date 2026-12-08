@@ -75,10 +75,13 @@ export function lastRecognitionProbe() {
  * Only a result, or no-speech / a normal end after the microphone started, counts as 'ok'.
  * The listening timer starts when audio capture starts (not while the permission prompt is open):
  * no answer by then means the service hangs ('network'). Never getting that far is 'unknown'.
- * @param {{timeoutMs?: number, startTimeoutMs?: number, lang?: string}} opts
+ * `signal` (an AbortSignal) cancels the test: the microphone is released at once and the promise
+ * resolves 'unknown' without replacing the last verdict (lastRecognitionProbe).
+ * @param {{timeoutMs?: number, startTimeoutMs?: number, lang?: string, signal?: AbortSignal}} opts
  * @returns {Promise<'ok'|'network'|'unsupported'|'denied'|'unknown'>}
  */
-export function probeRecognition({ timeoutMs = 8000, startTimeoutMs = 20000, lang = 'en-US' } = {}) {
+export function probeRecognition({ timeoutMs = 8000, startTimeoutMs = 20000, lang = 'en-US', signal } = {}) {
+  if (signal?.aborted) return Promise.resolve('unknown')
   const SR = recognitionClass()
   if (!SR) {
     lastProbe = 'unsupported'
@@ -88,11 +91,13 @@ export function probeRecognition({ timeoutMs = 8000, startTimeoutMs = 20000, lan
     let rec
     let done = false
     let timer = null
-    const finish = (result) => {
+    const onAbort = () => finish('unknown', { cancelled: true })
+    const finish = (result, { cancelled = false } = {}) => {
       if (done) return
       done = true
       clearTimeout(timer)
-      lastProbe = result
+      signal?.removeEventListener?.('abort', onAbort)
+      if (!cancelled) lastProbe = result
       try {
         rec.onresult = rec.onerror = rec.onend = rec.onaudiostart = null
         rec.abort()
@@ -112,6 +117,7 @@ export function probeRecognition({ timeoutMs = 8000, startTimeoutMs = 20000, lan
       resolve(lastProbe)
       return
     }
+    signal?.addEventListener?.('abort', onAbort)
     let listening = false
     rec.onaudiostart = () => {
       listening = true

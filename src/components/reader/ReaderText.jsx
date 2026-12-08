@@ -3,7 +3,8 @@ import { hasRecording, playAudio } from '../../lib/audio'
 import { useCanSpeak } from '../../lib/capability'
 import { annotate, tokenCandidates } from '../../lib/lemma'
 import { focusQuietly, scrollBehavior } from '../../lib/motion'
-import { enrolledItemIds, readerWordId } from '../../lib/readers'
+import { enrolledItemIds, readerStage, readerWordId } from '../../lib/readers'
+import { scaffoldMode } from '../../lib/scaffold'
 import { getState, useStore } from '../../lib/storage'
 import { IconSpeaker } from '../Icons'
 import SilentNote from '../lesson/SilentNote'
@@ -94,15 +95,18 @@ const wordKey = (sent, tokIdx) => `${sent}-${tokIdx}`
  * highlighted (rate 0.7 / 0.85 / 1.0), tap a sentence's speaker to hear it, show / hide Chinese, and
  * every word tappable: its senses, IPA, sound and status, with 加入复习 for glossary words.
  * Then the glossary list (it shares the play-all sequence, so a word never talks over a sentence).
- * Props: reader { sentences: [{ en, zh, say?, audio? }], glossary: [{ en, zh, ipa, noteZh? }] }
- *        defaultZh: Chinese shown at first (S1 yes, S2 no)
+ * Props: reader { stage?, sentences: [{ en, zh, say?, audio? }], glossary: [{ en, zh, ipa, noteZh? }] }
+ *        stage?: the reader's stage (default: lib/readers readerStage(reader)). Whether the Chinese is shown at
+ *        first follows the 中文支架 setting, scaffoldMode(stage) in lib/scaffold.js: under 'auto' S1 readers show it,
+ *        S2 stories and S3 readers collapse it. The 显示中文 / 隐藏中文 button changes it for this view.
+ *        (A `defaultZh` prop from older callers is ignored: the setting decides.)
  *        stopRef?: a ref this sets to a function that stops the play-all sequence. The global
  *        stopAll() can't: between two sentences nothing is playing, and the loop would go on.
  */
-export default function ReaderText({ reader, defaultZh = true, stopRef }) {
+export default function ReaderText({ reader, stage, stopRef }) {
   const sentences = useMemo(() => reader.sentences || [], [reader])
   const glossary = useMemo(() => reader.glossary || [], [reader])
-  const [showZh, setShowZh] = useState(defaultZh)
+  const [showZh, setShowZh] = useState(() => scaffoldMode(stage ?? readerStage(reader)) === 'zh')
   const [rate, setRate] = useState(() => nearestRate(getState().settings.rate))
   const rateRef = useRef(rate)
   const [open, setOpen] = useState(null) // word key "sent-tok" of the open word

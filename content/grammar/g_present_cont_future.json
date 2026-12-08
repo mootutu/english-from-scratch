@@ -1,0 +1,45 @@
+{
+  "id": "g_present_cont_future",
+  "stage": 3,
+  "titleZh": "现在进行时说约好的安排；序数词和日期",
+  "titleEn": "Present continuous for arrangements; ordinal numbers and dates",
+  "explainZh": [
+    "现在进行时的形式 S2 学过（见「现在进行时：am / is / are + 动词-ing」）。它还有一个用法：说已经约好、定了时间的安排，常常有别人参与、写在日历上：I'm meeting a client on Tuesday. I'm seeing the dentist on Thursday. Ben is getting a haircut on Saturday.",
+    "这种句子要有将来的时间词（on Tuesday、tomorrow、tonight、next week），或者上下文已经说清楚是哪天：Are you free on Tuesday? — Sorry, I'm meeting a client. 一句话单独说、又没有时间词，I'm meeting a client. 听起来就是「我此刻正在见客户」。问别人有没有安排：Are you doing anything on Saturday? What are you doing tonight?",
+    "和 be going to 对比（见「be going to：说早就打算好的事」）：going to 多说自己的打算（I'm going to clean my room.），进行时多说跟别人约好的安排（I'm having dinner with Nina tonight.）。很多时候两种都对；约好了时间、地点的事，用进行时最自然。",
+    "序数词：S2 学过 first、second。第三起 third、fifth、eighth、ninth、twelfth 拼写有变化，其他直接加 -th：fourth、sixth、fifteenth。twenty 变成 twentieth；21 是 twenty-first，23 是 twenty-third，31 是 thirty-first。缩写在数字后面加 st / nd / rd / th：1st、2nd、3rd、15th。",
+    "日期美式写成 May 15 或 May 15th（月份在前），都读 May fifteenth；前面用 on：on May 15。上下文清楚时也可以只说 the 15th。问日期：What's the date today? — It's April twenty-third. 美式数字写法 5/15 也是月份在前，就是 May 15。"
+  ],
+  "table": {
+    "head": ["数字", "序数词", "日期怎么读"],
+    "rows": [
+      ["1 / 2", "first (1st), second (2nd)", "May first, May second"],
+      ["3", "third (3rd)", "May third"],
+      ["5 / 8 / 9 / 12", "fifth, eighth, ninth, twelfth", "June fifth, June twelfth"],
+      ["4 / 6 / 15", "fourth, sixth, fifteenth（加 -th）", "May fifteenth"],
+      ["20", "twentieth (20th)", "May twentieth"],
+      ["21 / 23 / 31", "twenty-first, twenty-third, thirty-first", "April twenty-third"]
+    ]
+  },
+  "timeline": {
+    "now": "现在",
+    "marks": [
+      { "label": "I'm playing badminton now.", "kind": "now", "zh": "单独说、没有将来的时间词：此刻正在做" },
+      { "label": "I'm meeting a client on Tuesday.", "kind": "future", "zh": "星期二：已经和别人约好了" },
+      { "label": "I'm going to clean my room on Sunday.", "kind": "future", "zh": "星期天：自己的打算" }
+    ]
+  },
+  "examples": [
+    { "en": "I'm meeting a client on Tuesday.", "zh": "我星期二要见一个客户。" },
+    { "en": "Are you doing anything on Saturday morning?", "zh": "你星期六上午有安排吗？" },
+    { "en": "Ben is getting a haircut in the afternoon.", "zh": "Ben 下午要去理发。" },
+    { "en": "I'm flying to San Francisco on May 15th.", "zh": "我 5 月 15 日要飞旧金山。", "say": "I'm flying to San Francisco on May fifteenth." },
+    { "en": "What's the date today? — It's April 23rd.", "zh": "今天几号？——4 月 23 日。", "say": "What's the date today? It's April twenty-third." }
+  ],
+  "pitfallZh": "中文说「我明天见客户」「我星期二看牙医」，动词不变，所以很多人说成 I meet a client tomorrow.。英语里已经约好的事要用 I'm meeting a client tomorrow.。日期也容易读成基数词：May 15 不读 May fifteen，要读 May fifteenth；也不说 fifteen May，美式英语月份在前。",
+  "quick": [
+    { "type": "choice", "prompt": "I can't play on Tuesday. I ___ a client then.", "options": ["am meeting", "meet", "met"], "answer": 0, "explainZh": "已经约好的安排用现在进行时：am meeting。met 是过去时。" },
+    { "type": "choice", "prompt": "What ___ you doing on Saturday?", "options": ["are", "do", "did"], "answer": 0, "explainZh": "问约好的安排用进行时：What are you doing…? doing 前面要用 be。" },
+    { "type": "choice", "prompt": "May 23 怎么读？", "options": ["May twenty-third", "May twenty-three", "May the twenty-three"], "answer": 0, "explainZh": "日期用序数词：twenty-third。3 的序数词是 third，不是 threeth。" }
+  ]
+}

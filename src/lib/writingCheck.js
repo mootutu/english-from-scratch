@@ -83,17 +83,20 @@ const SPACE_BEFORE_PUNCT = /(?<=[\p{L}\p{N}]) +(?=[,.?!;:])/gu
 // (so "a.m." and "e.g." are not flagged).
 const MISSING_SPACE_AFTER = /[,;:?!](?=[A-Za-z])|\.(?=I\b|[A-Z][a-z])/g
 
-/** Lines (or the whole text) that end without . ? or ! */
-function missingFinal(text) {
+/**
+ * Lines (or the whole text) that end without . ? or ! — except the line numbers in `skipLines`
+ * (an email's greeting, closing and name lines end without one).
+ */
+function missingFinal(text, { skipLines } = {}) {
   const hits = []
   let offset = 0
-  for (const line of text.split('\n')) {
+  text.split('\n').forEach((line, i) => {
     const trimmed = line.replace(/[\s　]+$/, '')
-    if (/[\p{L}\p{N}]/u.test(trimmed) && !/[.?!。？！]["'”’)]?$/.test(trimmed)) {
+    if (!skipLines?.has(i) && /[\p{L}\p{N}]/u.test(trimmed) && !/[.?!。？！]["'”’)]?$/.test(trimmed)) {
       hits.push({ index: offset + trimmed.length, length: 0, match: '', line: trimmed })
     }
     offset += line.length + 1
-  }
+  })
   return hits
 }
 
@@ -115,15 +118,17 @@ function fixFullwidth(text) {
     })
 }
 
-function addFinalPunct(text) {
+function addFinalPunct(text, { skipLines } = {}) {
   return text
     .split('\n')
-    .map((line) => {
+    .map((line, i) => {
       const trimmed = line.replace(/[\s　]+$/, '')
-      if (!/[\p{L}\p{N}]/u.test(trimmed) || /[.?!。？！]["'”’)]?$/.test(trimmed)) return line
+      if (skipLines?.has(i) || !/[\p{L}\p{N}]/u.test(trimmed) || /[.?!。？！]["'”’)]?$/.test(trimmed)) return line
+      // A line ending in , ; or : gets the mark in its place ("Bye," never becomes "Bye,.").
+      const head = trimmed.replace(/[ \t　]*[,;:，；：]+$/, '')
       // Last sentence on the line decides: a question word in front → "?".
-      const last = trimmed.split(/(?<=[.?!])\s+/).pop() || trimmed
-      return `${trimmed}${QUESTION_START.test(last.trim()) ? '?' : '.'}${line.slice(trimmed.length)}`
+      const last = head.split(/(?<=[.?!])\s+/).pop() || head
+      return `${head}${QUESTION_START.test(last.trim()) ? '?' : '.'}${line.slice(trimmed.length)}`
     })
     .join('\n')
 }
@@ -199,14 +204,15 @@ export function countSentences(text) {
 /**
  * Check a short English text for mechanical problems.
  * @param {string} text
+ * @param {{ skipLines?: Set<number> }} [opts] line numbers the end-of-line punctuation rule leaves out
  */
-export function checkWriting(text) {
+export function checkWriting(text, opts = {}) {
   const t = String(text ?? '')
   const empty = !/[\p{L}]/u.test(t)
   const issues = []
   if (!empty) {
     for (const rule of RULES) {
-      const hits = rule.find(t)
+      const hits = rule.find(t, opts)
       if (!hits.length) continue
       issues.push({
         type: rule.type,
@@ -222,17 +228,17 @@ export function checkWriting(text) {
 }
 
 /** Fix every problem of one type. Unknown types return the text unchanged. */
-export function fixIssue(text, type) {
+export function fixIssue(text, type, opts = {}) {
   const rule = RULES.find((r) => r.type === type)
-  return rule?.fix ? rule.fix(String(text ?? '')) : String(text ?? '')
+  return rule?.fix ? rule.fix(String(text ?? ''), opts) : String(text ?? '')
 }
 
 /** Fix everything fixable, in an order where earlier fixes don't create later problems. */
-export function fixAll(text) {
+const FIX_ORDER = ['fullwidth', 'spaceBefore', 'spaceAfter', 'doubleSpace', 'lowerI', 'final', 'capital']
+
+export function fixAll(text, opts = {}) {
   let t = String(text ?? '')
-  for (const type of ['fullwidth', 'spaceBefore', 'spaceAfter', 'doubleSpace', 'lowerI', 'final', 'capital']) {
-    t = fixIssue(t, type)
-  }
+  for (const type of FIX_ORDER) t = fixIssue(t, type, opts)
   return t
 }
 
@@ -384,4 +390,581 @@ export function checkEssay(text, { minWords = 40, minPast = 4, pastForms = [], s
     },
   ]
   return { words, past, title: titled?.title || null, formatCounts, points: checks.filter((c) => c.ok).length, max: checks.length, checks }
+}
+
+/* ---------------------------------------------------------------- emails (M4a) */
+
+// "Hi Anna," / "Dear Sir or Madam," / "Hello, Anna" — the greeting word, then whatever follows.
+const GREETING_RE = /^[ \t　]*(hi|hello|dear|hey)(?![\p{L}\p{N}])[ \t　,，]*(.*)$/iu
+// A closing line on its own ("Best," "Thanks!" "See you on Saturday,"), checked after the final
+// , ! or . is taken off.
+const CLOSING_CORE =
+  '(?:(?:best|kind|warm|warmest)\\s+(?:wishes|regards)|best|regards|all\\s+the\\s+best|' +
+  'thanks(?:\\s+(?:again|so\\s+much|a\\s+lot))?|thank\\s+you(?:\\s+(?:so\\s+much|again))?|many\\s+thanks|with\\s+thanks|' +
+  'see\\s+you(?:\\s+(?:soon|then|later|tomorrow|there|on\\s+\\p{L}+|next\\s+\\p{L}+))?|talk\\s+soon|take\\s+care|' +
+  'love|cheers|sincerely|yours(?:\\s+(?:sincerely|faithfully|truly))?)'
+const CLOSING_RE = new RegExp(`^[ \\t　]*(${CLOSING_CORE})[ \\t　]*([,，!！.。:：]?)[ \\t　]*$`, 'iu')
+// "Best, Lee" on one line.
+const CLOSING_NAME_RE = new RegExp(`^[ \\t　]*(${CLOSING_CORE})[ \\t　]*[,，][ \\t　]*(\\p{L}[\\p{L}'’.-]*(?:[ \\t]+\\p{L}[\\p{L}'’.-]*){0,2})[ \\t　]*$`, 'iu')
+// A name: one to four words of letters (Anna, Park Hotel, Sir or Madam, Mr. Brown).
+const NAME_RE = /^\p{L}[\p{L}'’.-]*(?:[ \t]+\p{L}[\p{L}'’.-]*){0,3}$/u
+const NAME_SMALL_WORDS = /^(?:or|and|of|the|de|van|von)$/
+// "Hi everyone," / "Hi all," — no name, and no capital either.
+const GROUP_GREETING = /^(?:all|everyone|everybody|there|team|guys|both|folks)$/i
+
+// A short first line ending in a comma ("Anna," / "Hiya Anna,"), and a last line that is just a
+// capitalised name ("Lee" / "Lee Wang").
+const LOOSE_GREETING = /^[ \t　]*\p{L}[\p{L}'’. -]{0,40}[,，][ \t　]*$/u
+const SIGNATURE_ONLY = /^[ \t　]*\p{Lu}[\p{L}'’-]*(?:[ \t]+\p{Lu}[\p{L}'’-]*){0,2}[ \t　]*$/u
+
+const isBlankLine = (line) => !/[\p{L}\p{N}_]/u.test(line)
+// "P.S. See you." / "PS: …" / "P.P.S." after the name: not part of the closing.
+const PS_RE = /^[ \t　]*p\.?[ \t]?(?:p\.?[ \t]?)?s(?:[.:：]|[ \t　]|$)/i
+// A closing the list above doesn't know, on its own line before the name: "Bye," / "Your friend,".
+const LOOSE_CLOSING = /^[ \t　]*(\p{L}[\p{L}'’]*(?:[ \t]+\p{L}[\p{L}'’]*){0,2})[ \t　]*[,，][ \t　]*$/u
+// ". . ?" twice at a sentence end: "invitation..", "dinner??", "Great!!", "dinner.?" ("..." and
+// "a.m.?" are fine).
+const DOUBLE_PUNCT = /(?<!\.)\.\.(?!\.)|\?{2,}|!{2,}|[?!]\.|(?<!\b[ap]\.m)\.[?!]/giu
+const singlePunct = (m) => (m.includes('?') ? '?' : m.includes('!') ? '!' : '.')
+
+/** A greeting ("Dear Sir or Madam,") or a closing ("Best,"): written on a line of its own. */
+export function isOwnLinePhrase(phrase) {
+  const p = String(phrase ?? '').trim()
+  return /[,，:：]$/.test(p) && (CLOSING_RE.test(p) || /^(?:hi|hello|dear|hey)(?![\p{L}\p{N}])/iu.test(p))
+}
+
+/**
+ * Where an email's greeting, closing and signature are (line numbers in text.split('\n')).
+ *  greeting:  { line, word, name, comma, rest } — the first line with words, when it starts with
+ *             Hi / Hello / Dear / Hey; rest = text after the greeting on the same line
+ *  closing:   { line, word, mark, nameOnSameLine, loose? } — Best, / Thanks, / See you, … near the
+ *             end (loose: another short line ending in a comma right before the name, "Bye,")
+ *  signature: { line, name } — the line with words after the closing
+ * A P.S. after the name is not part of the closing.
+ * Any of them can be null.
+ */
+export function parseEmail(text) {
+  const lines = String(text ?? '').split('\n')
+  const filled = lines.map((l, i) => (isBlankLine(l) ? -1 : i)).filter((i) => i >= 0)
+  let greeting = null
+  if (filled.length) {
+    const i = filled[0]
+    const m = GREETING_RE.exec(lines[i])
+    if (m) {
+      const after = m[2].replace(/[\s　]+$/, '')
+      // "Anna," / "Anna" / "Anna, thanks for …" / "Anna:"
+      const c = /^([^,，:：\n]*?)[ \t　]*([,，:：])[ \t　]*(.*)$/.exec(after)
+      let name = c ? c[1] : after
+      let rest = c ? c[3] : ''
+      const comma = c ? c[2] : ''
+      let unclear = false
+      // "Hi Anna!" / "Hi Anna." — a name with a full stop or ! where the comma goes.
+      let mark = ''
+      const ended = c ? null : /^(.*?)[ \t　]*([.!。！])$/u.exec(name)
+      if (ended && ended[1] && NAME_RE.test(ended[1]) && !/[.!。！]/u.test(ended[1].slice(-1))) {
+        name = ended[1]
+        mark = ended[2]
+      }
+      // Without a comma, only "Anna" or "Mr Brown" / "Park Hotel" (capitals) count as a name:
+      // in "Hi Anna thanks for your email." the name can't be told from the text.
+      if (!c && name && !(NAME_RE.test(name) && (!/\s/.test(name) || /^\p{Lu}\S*(?:\s+(?:\p{Lu}\S*|or|and|of))*$/u.test(name)))) {
+        rest = name
+        name = ''
+        unclear = true
+      }
+      greeting = { line: i, word: m[1], name, comma, mark, rest, unclear }
+    }
+  }
+  let closing = null
+  let signature = null
+  // A P.S. after the name is left out when looking for the closing.
+  let end = filled.length
+  for (let k = Math.max(1, filled.length - 4); k < filled.length; k += 1) {
+    if (PS_RE.test(lines[filled[k]])) {
+      end = k
+      break
+    }
+  }
+  const last = filled[end - 1]
+  const prev = filled[end - 2]
+  if (last !== undefined && last !== greeting?.line) {
+    const own = CLOSING_RE.exec(lines[last])
+    const same = own ? null : CLOSING_NAME_RE.exec(lines[last])
+    if (own) closing = { line: last, word: own[1], mark: own[2], nameOnSameLine: null }
+    else if (same) {
+      closing = { line: last, word: same[1], mark: ',', nameOnSameLine: same[2] }
+      signature = { line: last, name: same[2] }
+    } else if (prev !== undefined && prev !== greeting?.line) {
+      const p = CLOSING_RE.exec(lines[prev])
+      const nameLine = lines[last].trim().replace(/[.!]$/, '')
+      const loose = p ? null : LOOSE_CLOSING.exec(lines[prev])
+      if (p && NAME_RE.test(nameLine)) {
+        closing = { line: prev, word: p[1], mark: p[2], nameOnSameLine: null }
+        signature = { line: last, name: nameLine }
+      } else if (loose && NAME_RE.test(nameLine)) {
+        // "Bye," / "Your friend," / "Hugs," — a closing too, just not one of the usual ones.
+        closing = { line: prev, word: loose[1], mark: ',', nameOnSameLine: null, loose: true }
+        signature = { line: last, name: nameLine }
+      }
+    }
+  }
+  return { lines, greeting, closing, signature }
+}
+
+/**
+ * Lines an email leaves without . ? or ! : the greeting, the closing and the name; a line that ends
+ * in an unfilled ___ (the blank is reported instead); `extra` (a level-1 frame's closing and name lines).
+ */
+function emailSkipLines(parsed, extra = []) {
+  const skip = new Set(extra)
+  parsed.lines.forEach((l, i) => {
+    if (/_{2,}[ \t　]*$/.test(l)) skip.add(i)
+  })
+  const g = parsed.greeting
+  if (g && (!g.rest || g.unclear)) skip.add(g.line)
+  if (parsed.closing) skip.add(parsed.closing.line)
+  if (parsed.signature) skip.add(parsed.signature.line)
+  const filled = parsed.lines.map((l, i) => (isBlankLine(l) ? -1 : i)).filter((i) => i >= 0)
+  // No greeting found, but the first line is one anyway ("Anna," / "Hiya Anna,"): the greeting
+  // problem is reported; a full stop is not what it needs.
+  if (!g && filled.length > 1 && LOOSE_GREETING.test(parsed.lines[filled[0]])) skip.add(filled[0])
+  // No closing found, but the last line is a name ("Lee", "Lee Wang"): the closing problem is
+  // reported; a name takes no full stop.
+  const last = filled[filled.length - 1]
+  if (!parsed.signature && filled.length > 1 && last !== g?.line && SIGNATURE_ONLY.test(parsed.lines[last])) skip.add(last)
+  return skip
+}
+
+/**
+ * A level-1 frame's own closing and name lines ("Best," and the name blank): parseEmail of the frame
+ * with every blank filled with a name. → { closing: line|null, signature: line|null }
+ */
+function frameEnding(frame) {
+  const p = parseEmail(fillFrame(frame, Array.from({ length: countBlanks(frame) }, () => 'Lee')))
+  return { closing: p.closing?.line ?? null, signature: p.signature && p.signature.line !== p.closing?.line ? p.signature.line : null }
+}
+const frameEndingLines = (fe) => [fe.closing, fe.signature].filter((x) => x != null)
+
+/** The frame of a level-1 task when `text` follows it (an anchor text does not), else null. */
+const frameOf = (task, text) => (task?.level === 1 && task?.frame && blanksFromText(task.frame, text) ? task.frame : null)
+
+const greetingExample = (task) => `Hi ${task?.email?.to || 'Anna'},`
+
+function emailIssue(type, titleZh, detailZh, sample, fixable, extra = {}) {
+  return { type, titleZh, detailZh, count: 1, fixable, samples: sample ? [sample] : [], ...extra }
+}
+
+/** The mark after the greeting's name is right: a comma, or a colon after Dear (formal). */
+const greetingMarkOk = (g) => /^[,，]$/.test(g.comma) || (/^[:：]$/.test(g.comma) && /^dear$/i.test(g.word))
+
+const capitalWord = (w) => (NAME_SMALL_WORDS.test(w) ? w : w.charAt(0).toUpperCase() + w.slice(1))
+
+/** The email-only problems (greeting, closing + name, subject), in reading order. */
+function emailStructureIssues(parsed, task, subject) {
+  const out = []
+  const { lines, greeting: g, closing: c, signature: sig } = parsed
+  const example = greetingExample(task)
+  if (!g) {
+    out.push(
+      emailIssue(
+        'greeting',
+        '开头少了称呼',
+        `邮件第一行写称呼，比如 ${example}（名字后面是逗号），然后换行写正文。`,
+        lines.find((l) => !isBlankLine(l))?.trim(),
+        false,
+      ),
+    )
+  } else if (g.unclear) {
+    out.push(
+      emailIssue(
+        'greetingLine',
+        '称呼要单独占一行',
+        `第一行只写称呼和名字，后面加逗号：${example} 正文换一行再写。`,
+        lines[g.line].trim(),
+        false,
+      ),
+    )
+  } else if (!g.name.trim()) {
+    out.push(
+      emailIssue(
+        'greetingName',
+        '称呼里少了名字',
+        `${g.word} 后面写上对方的名字，再加逗号：${example}`,
+        lines[g.line].trim(),
+        false,
+      ),
+    )
+  } else {
+    if (g.comma && !greetingMarkOk(g)) {
+      // "Hi Anna:" — the Chinese letter habit (称呼后面写冒号); only "Dear …:" takes one, in formal mail.
+      out.push(
+        emailIssue(
+          'greetingComma',
+          '称呼后面用逗号',
+          `英文邮件的称呼后面用逗号，不用冒号（中文书信习惯写冒号）：${example}`,
+          lines[g.line].trim(),
+          true,
+        ),
+      )
+    }
+    if (!g.comma) {
+      out.push(
+        g.mark
+          ? emailIssue('greetingComma', '称呼后面用逗号', `称呼后面用逗号，不用句号或感叹号：${example}`, lines[g.line].trim(), true)
+          : emailIssue('greetingComma', '称呼后面少了逗号', `英文邮件的称呼后面加逗号：${example}`, lines[g.line].trim(), true),
+      )
+    }
+    if (/^\p{Ll}/u.test(g.name) && !GROUP_GREETING.test(g.name)) {
+      out.push(emailIssue('greetingCase', '名字的首字母要大写', `人名、店名的第一个字母大写：${example}`, lines[g.line].trim(), true))
+    }
+    if (g.rest) {
+      out.push(
+        emailIssue(
+          'greetingLine',
+          '称呼要单独占一行',
+          `${example} 写在第一行，正文换一行再开始。`,
+          lines[g.line].trim(),
+          true,
+        ),
+      )
+    }
+  }
+  if (!c) {
+    out.push(
+      emailIssue(
+        'closing',
+        '结尾少了结束语和名字',
+        '正文写完后另起一行写结束语，比如 Best, 或 Thanks,（后面是逗号），再换一行写你的名字。',
+        null,
+        false,
+      ),
+    )
+  } else {
+    if (!sig) {
+      out.push(
+        emailIssue('signature', '结束语后面少了名字', `${c.word}, 下面再换一行，写上你的名字。`, lines[c.line].trim(), false),
+      )
+    }
+    if (c.nameOnSameLine) {
+      out.push(
+        emailIssue(
+          'closingLine',
+          '名字要换一行写',
+          `结束语和名字各占一行：${c.word},（换行）${c.nameOnSameLine}`,
+          lines[c.line].trim(),
+          true,
+        ),
+      )
+    } else if (c.mark !== ',' && c.mark !== '，') {
+      out.push(
+        emailIssue('closingComma', '结束语后面用逗号', `结束语后面加逗号，不用句号或感叹号：${capitalWord(c.word)},`, lines[c.line].trim(), true),
+      )
+    }
+  }
+  if (task?.email?.requireSubject && subject !== undefined) {
+    const s = String(subject ?? '')
+    if (!/[\p{L}\p{N}]/u.test(s)) {
+      out.push(
+        emailIssue('subject', '主题还空着', '在「主题」里写几个词，让对方一看就知道邮件说什么。回复别人时可以用 Re: 加原来的主题。', null, false, {
+          target: 'subject',
+        }),
+      )
+    } else if (fixSubject(s) !== s) {
+      out.push(
+        emailIssue('subjectFormat', '主题的格式', '主题的第一个字母大写，用半角标点，不要多余的空格。', s.trim(), true, { target: 'subject' }),
+      )
+    }
+  }
+  return out
+}
+
+/** A subject line tidied: half-width punctuation, single spaces, first letter capital. */
+export function fixSubject(subject) {
+  const s = fixFullwidth(String(subject ?? ''))
+    .replace(/[ \t　]+/g, ' ')
+    .trim()
+  return s.charAt(0).toUpperCase() + s.slice(1)
+}
+
+/**
+ * Mechanical checks for an email (content/README.md, M4a "Email writing tasks"): the diary checks
+ * (checkWriting: capitals, I, half-width punctuation, final marks, spaces, unfilled ___; the greeting,
+ * closing and name lines need no final mark) plus a greeting line (Hi / Hello / Dear <name>,), a
+ * closing line (Best, / Thanks, / See you, …) followed by a name line, a subject when the task has
+ * email.requireSubject and `opts.subject` is given (leave it undefined to skip that check, e.g. for
+ * anchor texts), and the word range (minWords..maxWords; greeting, closing and name count).
+ * Same shape as checkWriting, plus `words`; an issue with `target: 'subject'` is about the subject.
+ * @param {string} text the email body (greeting … name)
+ * @param {object} task a write task with kind "email"
+ * @param {{ subject?: string, countWords?: (text: string) => number }} [opts] countWords: the page's
+ *   word count, so the word-range message matches the count shown (default: countWords above)
+ * @returns {{ ok: boolean, empty: boolean, sentences: number, words: number, issues: object[] }}
+ */
+export function checkEmail(text, task, { subject, countWords: count = countWords } = {}) {
+  const t = String(text ?? '')
+  const parsed = parseEmail(t)
+  // Level 1: the frame already has the closing ("Best,") and a blank for the name, which the
+  // learner can't change; the name blank gets its own message.
+  const frame = frameOf(task, t)
+  const fe = frame ? frameEnding(frame) : null
+  const base = checkWriting(t, { skipLines: emailSkipLines(parsed, fe ? frameEndingLines(fe) : []) })
+  const words = count(t)
+  if (base.empty) return { ...base, words }
+  const blank = base.issues.filter((i) => i.type === 'blank')
+  if (blank.length && task?.level === 1 && task?.frame) {
+    blank[0] = { ...blank[0], titleZh: '还有空没填', detailZh: '上面的填空还有没写的。每个空都要填上，邮件才完整。' }
+  }
+  let structure = emailStructureIssues(parsed, task, subject)
+  if (fe && fe.closing != null) {
+    structure = structure.filter((i) => !['closing', 'signature', 'closingComma', 'closingLine'].includes(i.type))
+    const nameLine = fe.signature != null ? String(parsed.lines[fe.signature] ?? '').trim() : ''
+    if (nameLine && !/_{2,}/.test(nameLine) && !NAME_RE.test(nameLine.replace(/[.!]$/, ''))) {
+      structure.push(
+        emailIssue('signatureName', '最后一个空只写名字', '最后一个空写你的英文名或拼音，首字母大写，后面不加标点和别的符号，比如 Lee。', nameLine, false),
+      )
+    }
+  }
+  const double = collect(t, DOUBLE_PUNCT)
+  const doubleIssue = double.length
+    ? [
+        emailIssue(
+          'doublePunct',
+          '标点重复了',
+          frame
+            ? '有的空后面已经带着标点了，空里不用再打 . 或 ?。'
+            : '句子结尾只用一个标点：. ? ! 选一个，不要连着打两个。',
+          null,
+          true,
+          { count: double.length, samples: [...new Set(double.slice(0, 3).map((h) => excerpt(t, h.index, h.length)))] },
+        ),
+      ]
+    : []
+  const issues = [...blank, ...structure, ...doubleIssue, ...base.issues.filter((i) => i.type !== 'blank')]
+  const { minWords: min, maxWords: max } = task || {}
+  if ((min && words < min) || (max && words > max)) {
+    const short = min && words < min
+    const addMore = frame
+      ? '在空里多写一点，比如把你的安排说得更具体，或者多说一句你能帮什么忙。'
+      : '可以再加一两句，比如多问一个问题，或者说说你的安排。'
+    issues.push(
+      emailIssue(
+        'words',
+        short ? '字数还不够' : '字数超过了要求',
+        `现在 ${words} 词，目标 ${min && max ? `${min}–${max}` : short ? `至少 ${min}` : `不超过 ${max}`} 词（称呼、结尾和名字也算）。${
+          short ? addMore : frame ? '可以把空里意思重复的话删掉一些。' : '可以删掉一句意思重复的话。'
+        }`,
+        null,
+        false,
+      ),
+    )
+  }
+  return { ok: issues.length === 0, empty: false, sentences: base.sentences, words, issues }
+}
+
+const EMAIL_FIXES = {
+  greetingComma(lines, p) {
+    const i = p.greeting.line
+    if (/[:：]/.test(p.greeting.comma)) lines[i] = lines[i].replace(/[ \t　]*[:：]/, ',')
+    else lines[i] = `${lines[i].replace(/[\s　]+$/, '').replace(/[.!。！]$/u, '')},`
+  },
+  greetingCase(lines, p) {
+    const g = p.greeting
+    const i = g.line
+    const at = lines[i].indexOf(g.name)
+    if (at >= 0) lines[i] = lines[i].slice(0, at) + g.name.split(/([ \t]+)/).map(capitalWord).join('') + lines[i].slice(at + g.name.length)
+  },
+  greetingLine(lines, p, { paragraphBreak }) {
+    const g = p.greeting
+    const i = g.line
+    const at = lines[i].lastIndexOf(g.rest)
+    if (at < 0) return
+    const head = lines[i].slice(0, at).replace(/[\s　]+$/, '')
+    const rest = g.rest.charAt(0).toUpperCase() + g.rest.slice(1)
+    lines[i] = `${head}${paragraphBreak}${rest}`
+  },
+  closingComma(lines, p) {
+    const i = p.closing.line
+    lines[i] = `${lines[i].replace(/[\s　]+$/, '').replace(/[,，!！.。:：]$/, '')},`
+  },
+  closingLine(lines, p) {
+    const c = p.closing
+    lines[c.line] = `${lines[c.line].trimEnd().slice(0, -c.nameOnSameLine.length).replace(/[\s　,，]+$/, '')},\n${c.nameOnSameLine}`
+  },
+}
+
+const EMAIL_FIX_ORDER = ['greetingLine', 'greetingComma', 'greetingCase', 'closingLine', 'closingComma', 'doublePunct', ...FIX_ORDER]
+
+/**
+ * Fix every problem of one type in an email body (also the email-only fixable ones), or 'all'.
+ * Subject problems are fixed with fixSubject.
+ * @param {{ paragraphBreak?: string }} [opts] what goes between the greeting and the text moved off
+ *   its line ('\n\n' by default; '\n' when the body is split back into parts at blank lines)
+ */
+export function fixEmailIssue(text, type, { paragraphBreak = '\n\n' } = {}) {
+  let t = String(text ?? '')
+  if (type === 'all') {
+    for (const ty of EMAIL_FIX_ORDER) t = fixEmailIssue(t, ty, { paragraphBreak })
+    return t
+  }
+  if (type === 'doublePunct') return t.replace(DOUBLE_PUNCT, singlePunct)
+  const parsed = parseEmail(t)
+  const fixer = EMAIL_FIXES[type]
+  if (fixer) {
+    const needs = { greetingComma: 'greeting', greetingCase: 'greeting', greetingLine: 'greeting', closingComma: 'closing', closingLine: 'closing' }[type]
+    if (!parsed[needs]) return t
+    if (type === 'greetingLine' && (!parsed.greeting.rest || !parsed.greeting.name)) return t
+    if (type === 'closingLine' && !parsed.closing.nameOnSameLine) return t
+    if (type === 'greetingComma' && (greetingMarkOk(parsed.greeting) || !parsed.greeting.name)) return t
+    if (type === 'greetingCase' && (!/^\p{Ll}/u.test(parsed.greeting.name) || GROUP_GREETING.test(parsed.greeting.name))) return t
+    if (type === 'closingComma' && (parsed.closing.nameOnSameLine || parsed.closing.mark === ',')) return t
+    const lines = [...parsed.lines]
+    fixer(lines, parsed, { paragraphBreak })
+    return lines.join('\n')
+  }
+  return fixIssue(t, type, { skipLines: emailSkipLines(parsed) })
+}
+
+/* ---- level 1 (frame with ___ blanks) and level 2 (parts) ---- */
+
+const FRAME_BLANK = /_{2,}/g
+
+/** The frame cut at its blanks: [{ text }, { blank: 0 }, { text }, …]. */
+export function frameSegments(frame) {
+  const out = []
+  const f = String(frame ?? '')
+  let at = 0
+  let n = 0
+  for (const m of f.matchAll(FRAME_BLANK)) {
+    out.push({ text: f.slice(at, m.index) })
+    out.push({ blank: n })
+    n += 1
+    at = m.index + m[0].length
+  }
+  out.push({ text: f.slice(at) })
+  return out
+}
+
+export function countBlanks(frame) {
+  return (String(frame ?? '').match(FRAME_BLANK) || []).length
+}
+
+const tidyBlank = (v) => String(v ?? '').replace(/[\s　]+/g, ' ').trim()
+
+/** The frame with each blank filled in (an empty blank stays ___, which the check reports). */
+export function fillFrame(frame, values = []) {
+  return frameSegments(frame)
+    .map((s) => (s.text !== undefined ? s.text : tidyBlank(values[s.blank]) || '___'))
+    .join('')
+}
+
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+/**
+ * Read the blank values back out of a filled frame (a portfolio entry saved without them).
+ * @returns {string[]|null} null when the text doesn't follow the frame
+ */
+export function blanksFromText(frame, text) {
+  const segs = frameSegments(frame)
+  const src = segs
+    .map((s) => (s.text !== undefined ? escapeRe(s.text).replace(/\s+/g, '\\s+') : '([\\s\\S]*?)'))
+    .join('')
+  const m = new RegExp(`^\\s*${src}\\s*$`).exec(String(text ?? ''))
+  if (!m) return null
+  return m.slice(1).map((v) => (/^_{2,}$/.test(v.trim()) ? '' : v.trim()))
+}
+
+/** A part's text as it goes into the email: no trailing spaces, no blank lines inside. */
+const tidyPart = (p) =>
+  String(p ?? '')
+    .replace(/[ \t　]+$/gm, '')
+    .replace(/\n(?:[ \t　]*\n)+/g, '\n')
+    .trim()
+
+/** The parts joined into one email, a blank line between parts; empty parts are left out. */
+export function joinParts(parts = []) {
+  return parts.map(tidyPart).filter(Boolean).join('\n\n')
+}
+
+/** Split an email body into `n` parts at blank lines (a saved entry without its parts). */
+export function partsFromText(text, n) {
+  const paras = String(text ?? '')
+    .split(/\n[ \t　]*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean)
+  const out = Array.from({ length: n }, () => '')
+  if (paras.length === n) return paras
+  if (n > 0) out[0] = paras.join('\n\n')
+  return out
+}
+
+/**
+ * Fix one type of problem (or 'all') in a level-2 email written as parts: the fix runs on the joined
+ * email and the result is cut back into the parts. → the new parts (empty parts stay empty).
+ */
+export function fixParts(parts, type) {
+  const idx = parts.map((p, i) => (tidyPart(p) ? i : -1)).filter((i) => i >= 0)
+  const fixed = fixEmailIssue(joinParts(parts), type, { paragraphBreak: '\n' }).split('\n\n')
+  const next = [...parts]
+  if (fixed.length === idx.length) {
+    idx.forEach((i, k) => {
+      next[i] = fixed[k]
+    })
+    return next
+  }
+  // Should not happen (no fix adds or removes a blank line); fix each part on its own then.
+  return parts.map((p) => (tidyPart(p) ? fixEmailIssue(tidyPart(p), type, { paragraphBreak: '\n' }) : p))
+}
+
+const SENTENCE_END_BEFORE = /(?:^|[.?!]["'”’)]?[ \t　]+|\n[ \t　]*)$/
+
+/**
+ * Fix one type of problem (or 'all') in a level-1 email: each blank is fixed in its place in the
+ * frame (a blank that starts a sentence gets a capital, one at the end of a line gets its final
+ * mark …). The frame itself is never changed. → the new blank values.
+ */
+export function fixFrameBlanks(frame, values, type) {
+  if (type === 'all') {
+    let v = values
+    for (const ty of ['doublePunct', ...FIX_ORDER]) v = fixFrameBlanks(frame, v, ty)
+    return v
+  }
+  const segs = frameSegments(frame)
+  const filled = fillFrame(frame, values)
+  const skip = emailSkipLines(parseEmail(filled), frameEndingLines(frameEnding(frame)))
+  const out = [...values]
+  let prefix = ''
+  segs.forEach((s, k) => {
+    if (s.text !== undefined) {
+      prefix += s.text
+      return
+    }
+    const raw = tidyBlank(values[s.blank])
+    let v = raw
+    if (v) {
+      const after = segs[k + 1]?.text ?? ''
+      if (type === 'doublePunct') {
+        v = v.replace(DOUBLE_PUNCT, singlePunct)
+        // The frame already has the mark right after this blank: "your email___." / "is dinner___?"
+        if (/^[.?!]/.test(after)) v = v.replace(/[ \t　]*[.?!。？！]+$/u, '')
+      } else if (type === 'capital') {
+        const starts = SENTENCE_END_BEFORE.test(prefix) && isRealStart(prefix + v, prefix.length)
+        v = starts ? capitalizeStarts(v) : capitalizeStarts(`x ${v}`).slice(2)
+      } else if (type === 'final') {
+        const line = prefix.split('\n').length - 1
+        if (/^[ \t　]*(?:\n|$)/.test(after) && !skip.has(line)) {
+          const lineText = `${prefix.slice(prefix.lastIndexOf('\n') + 1)}${v}`
+          if (/[\p{L}\p{N}]/u.test(v) && !/[.?!。？！]["'”’)]?$/.test(v)) {
+            const lastSentence = lineText.split(/(?<=[.?!])\s+/).pop() || lineText
+            // A trailing , ; : gives way to the mark ("Thanks," → "Thanks.", never "Thanks,.").
+            v = `${v.replace(/[ \t　]*[,;:，；：]+$/, '')}${QUESTION_START.test(lastSentence.trim()) ? '?' : '.'}`
+          }
+        }
+      } else {
+        v = tidyBlank(fixIssue(v, type))
+      }
+      if (v !== raw) out[s.blank] = v
+    }
+    prefix += raw || '___'
+  })
+  return out
 }

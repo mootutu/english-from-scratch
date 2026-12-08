@@ -1,29 +1,33 @@
-// Graded readers: S1 readers (content/s1/readers/*.json) and S2 series stories (content/s2/stories/*.json);
-// schemas in content/README.md (M2b additions, M3a additions). A reader opens when its stage is open and
+// Graded readers: S1 readers (content/s1/readers/*.json), S2 series stories (content/s2/stories/*.json) and
+// S3 readers (content/s3/readers/*.json: emails, notices, profiles, stories, articles); schemas in
+// content/README.md (M2b, M3a and M4a additions). A reader opens when its stage is open and
 // its afterLessonId lesson is done. Progress: progress.readers[id] = { doneAt, score }.
 // Finishing a reader also counts exposure: exposure[itemId] += 1 for every enrolled item met in the text.
-import { allReadersById, s1Readers, s2Stories } from '../content'
-import { s1Unlocked, s2Unlocked } from './learning'
+import { allReadersById, s1Readers, s2Stories, s3Readers } from '../content'
+import { s1Unlocked, s2Unlocked, s3Unlocked } from './learning'
 import { countWordsForItems, itemIdsInText } from './lemma'
 import { getState, logActivity, update } from './storage'
 
 /** Every reader of every stage, in stage order then reading order. */
-export const allReaders = [...s1Readers, ...s2Stories]
+export const allReaders = [...s1Readers, ...s2Stories, ...s3Readers]
 
-/** 1 for S1 readers, 2 for S2 stories. */
+/** 1 for S1 readers, 2 for S2 stories, 3 for S3 readers. */
 export function readerStage(reader) {
   if (!reader) return null
-  return reader.stage || (String(reader.id).startsWith('s2-') ? 2 : 1)
+  if (reader.stage) return reader.stage
+  const m = /^s(\d)-/.exec(String(reader.id))
+  return m ? Number(m[1]) : 1
 }
 
 /** Readers of one stage, in order. */
 export function readersForStage(stage) {
-  return stage === 2 ? s2Stories : stage === 1 ? s1Readers : []
+  return stage === 3 ? s3Readers : stage === 2 ? s2Stories : stage === 1 ? s1Readers : []
 }
 
-/** Is this reader's stage open? (S1: passed the S0 gate; S2: passed the S1 gate.) */
+/** Is this reader's stage open? (S1: passed the S0 gate; S2: the S1 gate; S3: the S2 gate.) */
 export function readerStageOpen(reader, progress = getState().progress) {
   const stage = readerStage(reader)
+  if (stage === 3) return s3Unlocked(progress)
   if (stage === 2) return s2Unlocked(progress)
   if (stage === 1) return s1Unlocked(progress)
   return false
@@ -43,15 +47,15 @@ export function readerStatus(readerId, progress = getState().progress) {
 }
 
 /**
- * First reader that is open and not read yet, in order (S1 readers, then S2 stories); null when none.
- * Pass stage (1 or 2) to look in one stage only.
+ * First reader that is open and not read yet, in order (S1 readers, S2 stories, then S3 readers); null
+ * when none. Pass stage (1, 2 or 3) to look in one stage only.
  */
 export function nextReader(progress = getState().progress, stage = null) {
   const list = stage ? readersForStage(stage) : allReaders
   return list.find((r) => readerStatus(r.id, progress) === 'open') || null
 }
 
-/** The reader or story placed after this lesson, if any. */
+/** The reader or story placed after this lesson, if any (the first one when a lesson has two). */
 export function readerAfterLesson(lessonId) {
   return allReaders.find((r) => r.afterLessonId === lessonId) || null
 }
@@ -59,6 +63,30 @@ export function readerAfterLesson(lessonId) {
 /** Readers of one unit of a stage (S1 by default), in order. */
 export function readersForUnit(unit, stage = 1) {
   return readersForStage(stage).filter((r) => r.unit === unit)
+}
+
+/** Chinese name of an S3 reader's kind (README "M4a additions": email / notice / profile / story / article). */
+export const READER_KIND_ZH = { email: '邮件', notice: '通知', profile: '人物', story: '故事', article: '短文' }
+
+/**
+ * The header shown above an S3 reader's text: { kind: 'email', from, to, subject } for an email,
+ * { kind: 'notice', titleEn } for a notice, null otherwise (or when the header is missing / empty).
+ */
+export function readerHeader(reader) {
+  const h = reader?.header
+  if (!h || typeof h !== 'object') return null
+  const str = (v) => (typeof v === 'string' ? v.trim() : '')
+  if (reader.kind === 'email') {
+    const from = str(h.from)
+    const to = str(h.to)
+    const subject = str(h.subject)
+    return from || to || subject ? { kind: 'email', from, to, subject } : null
+  }
+  if (reader.kind === 'notice') {
+    const titleEn = str(h.titleEn)
+    return titleEn ? { kind: 'notice', titleEn } : null
+  }
+  return null
 }
 
 /** rw_ id of a glossary word (same rule as content/index.js readerWordsById). */

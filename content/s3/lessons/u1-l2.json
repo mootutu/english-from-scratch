@@ -1,0 +1,153 @@
+{
+  "id": "s3-u1-l2",
+  "stage": 3,
+  "unit": 1,
+  "order": 2,
+  "titleZh": "你哪天有空",
+  "titleEn": "Are you free on Tuesday?",
+  "canDo": [
+    "我能用现在进行时说已经约好的安排：I'm meeting a client on Tuesday. I'm seeing the dentist on Thursday.",
+    "朋友约我时，我能先看日程，礼貌地说哪天不行、为什么，再提另一个时间：Sorry, I can't make it on Tuesday. What are you doing on Saturday morning?",
+    "我能用序数词说日期、问日期：May fifteenth, on May 15. What's the date today? — It's April twenty-third."
+  ],
+  "dialogue": {
+    "titleZh": "星期三晚上，打完羽毛球",
+    "lines": [
+      { "speaker": "A", "name": "Ben", "en": "That was fun. Let's play again next week. Are you free on Tuesday?", "zh": "打得真痛快。我们下周再打吧。你星期二有空吗？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Sorry, I can't make it on Tuesday. I'm meeting a client.", "zh": "不好意思，星期二我去不了。我约了一个客户。", "say": null,
+        "alts": ["Sorry, I can't make it on Tuesday. I'm meeting a client then.", "Sorry, I can't make it. I'm meeting a client on Tuesday."],
+        "choices": [
+          { "en": "Sorry, I can't make it on Tuesday. I'm meeting a client.", "level": "good", "noteZh": "先说 Sorry，用 I can't make it 婉拒，再用进行时说出已经约好的安排，Ben 一听就明白。" },
+          { "en": "No. Not Tuesday.", "level": "blunt", "noteZh": "意思没错，可是开头一个 No.，只有几个词，听起来很冲，也没说为什么。" },
+          { "en": "I met a client on Tuesday.", "level": "wrong", "noteZh": "met 是过去时，Ben 会以为你说的是上个星期二，反而觉得你这个星期二有空。" }
+        ]
+      },
+      { "speaker": "A", "name": "Ben", "en": "What about Thursday?", "zh": "那星期四呢？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Let me check my calendar. My schedule is really busy next week. I'm seeing the dentist on Thursday.", "zh": "我看一下日程。我下周的安排很满。星期四我要去看牙医。", "say": null,
+        "alts": ["Let me check my calendar. I'm seeing the dentist on Thursday. My schedule is really busy next week."]
+      },
+      { "speaker": "A", "name": "Ben", "en": "Then let's meet up on the weekend instead.", "zh": "那我们改到周末见吧。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "What are you doing on Saturday morning?", "zh": "你星期六上午有什么安排？", "say": null,
+        "alts": ["Are you doing anything on Saturday morning?", "How about Saturday morning?", "What about Saturday morning?", "What about Saturday morning? Are you doing anything?", "What are you doing on Saturday morning? Are you free?"],
+        "choices": [
+          { "en": "What are you doing on Saturday morning?", "level": "good", "noteZh": "用进行时问 Ben 那天有没有安排，是礼貌地提出一个新时间，让他自己决定。" },
+          { "en": "Saturday morning. Be there.", "level": "blunt", "noteZh": "意思是约星期六上午，可是用祈使句，像在下命令，没有问 Ben 方不方便。" },
+          { "en": "What did you do on Saturday morning?", "level": "wrong", "noteZh": "did 问的是过去那个星期六做了什么，Ben 听不出你在约下一次的时间。" }
+        ]
+      },
+      { "speaker": "A", "name": "Ben", "en": "Nothing special. I'm getting a haircut in the afternoon, but the morning is free.", "zh": "没什么特别的。我下午要去理发，不过上午有空。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "That works for me. Oh, and I'm flying to San Francisco on May 15th. It's a business trip.", "zh": "这个时间我可以。哦，对了，5 月 15 日我要飞旧金山，是去出差。", "say": "That works for me. Oh, and I'm flying to San Francisco on May fifteenth. It's a business trip.",
+        "alts": ["That works for me. And I'm flying to San Francisco on May 15th. It's a business trip."]
+      },
+      { "speaker": "A", "name": "Ben", "en": "Lucky you! What's the date today?", "zh": "真好！今天几号？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "It's April 23rd. So, three more weeks.", "zh": "今天 4 月 23 日。所以还有三个星期。", "say": "It's April twenty-third. So, three more weeks.",
+        "alts": ["It's April 23rd. So, three weeks from now."]
+      }
+    ]
+  },
+  "roleplay": {
+    "learner": "B",
+    "sceneZh": "你是 Lee。星期三晚上，你和朋友 Ben 刚打完羽毛球，他想约你下周再打。你下周的日程很满。",
+    "goalsZh": ["婉拒 Ben 提的时间，说出你已经约好的安排", "提出另一个时间，问 Ben 那天有没有安排", "告诉 Ben 你下个月出差的日期，回答今天几号"]
+  },
+  "newItems": {
+    "A": ["ch_let_me_check_my_calendar", "ch_i_cant_make_it", "ch_that_works_for_me", "ch_whats_the_date_today", "lx_free", "lx_client", "lx_calendar", "lx_schedule"],
+    "B": ["lx_dentist", "lx_business_trip", "lx_get_a_haircut", "lx_meet_up", "lx_instead", "lx_date", "lx_third", "lx_fifteenth"]
+  },
+  "grammarCardId": "g_present_cont_future",
+  "pron": {
+    "titleZh": "时间短语的意群；序数词结尾的 -th",
+    "pointsZh": [
+      "时间短语放在句首时自成一个意群，后面稍停一下：On THURSday, | I'm SEEing the DENtist. 放在句末时不停，重音落在时间词上：I'm MEETing a CLIENT on TUESday.",
+      "这种句子里 I'm、the、a、on 都读得轻，只有动词、名词和时间词响亮。",
+      "序数词结尾的 -th 读 /θ/：舌尖轻轻放在上下齿之间送气，不读成 /s/ 或 /f/。fifteenth /ˌfɪfˈtiːnθ/，third /θɝːd/，twenty-third /ˌtwenti ˈθɝːd/。",
+      "读日期时月份和日子都要重读：MAY fifTEENTH，APril twenty-THIRD。不说 May fifteen。"
+    ],
+    "examples": [
+      { "en": "On Thursday, I'm seeing the dentist.", "ipa": "/ɑːn ˈθɝːzdeɪ | aɪm ˈsiːɪŋ ðə ˈdentɪst/" },
+      { "en": "I'm meeting a client on Tuesday.", "ipa": "/aɪm ˈmiːtɪŋ ə ˈklaɪənt ɑːn ˈtuːzdeɪ/" },
+      { "en": "May fifteenth", "ipa": "/ˈmeɪ ˌfɪfˈtiːnθ/" },
+      { "en": "It's April twenty-third.", "ipa": "/ɪts ˈeɪprəl ˌtwenti ˈθɝːd/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s3-u1-l2-e1", "day": "A", "type": "listenPick", "itemId": "ch_i_cant_make_it", "optionIds": ["ch_i_cant_make_it", "ch_i_cant_wait", "ch_i_cant_find_it", "ch_i_cant_believe_it"], "explainZh": "四句都以 I can't 开头，听最后的词：make it 是「能到场」，I can't make it. 就是「我去不了」。", "tag": "listening" },
+    { "id": "s3-u1-l2-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "free", "right": "有空的" },
+      { "left": "client", "right": "客户" },
+      { "left": "calendar", "right": "日历" },
+      { "left": "schedule", "right": "时间安排" },
+      { "left": "That works for me.", "right": "这个时间我可以。" }
+    ], "tag": "vocab" },
+    { "id": "s3-u1-l2-e3", "day": "A", "type": "choice", "prompt": "Ben 约你星期二打球，可你那天要见客户。你说：", "options": ["Sorry, I can't make it on Tuesday.", "Sorry, I can't wait on Tuesday.", "Sorry, I'm not good at it."], "answer": 0, "explainZh": "I can't make it. 是「那个时间我去不了」。I can't wait. 是「我等不及了」，意思完全不同。", "tag": "chunk" },
+    { "id": "s3-u1-l2-e4", "day": "A", "type": "choice", "prompt": "What's the date today? — ___", "options": ["It's April twenty-third.", "It's Wednesday.", "It's seven thirty."], "answer": 0, "explainZh": "date 是「日期」，回答几月几号。It's Wednesday. 回答星期几（What day is it today?），It's seven thirty. 回答几点。", "tag": "chunk" },
+    { "id": "s3-u1-l2-e5", "day": "A", "type": "builder", "zh": "我看一下我的日程。", "words": ["Let", "me", "check", "my", "calendar."], "extra": ["I", "to"], "explainZh": "Let me + 动词原形：让我来……。Let me check my calendar. 中间不加 to。", "tag": "chunk" },
+
+    { "id": "s3-u1-l2-e6", "day": "B", "type": "choice", "prompt": "你已经和客户约好了下周二见面。哪一句最好？", "options": ["I'm meeting a client on Tuesday.", "I meet a client on Tuesday.", "I'm meeting a client."], "answer": 0, "explainZh": "已经约好的安排用现在进行时，还要带上将来的时间词：I'm meeting a client on Tuesday. 单独说、前面又没人提到星期二，没有 on Tuesday 就听起来像「我此刻正在见客户」；I meet… 像是每个星期二都见。", "tag": "future" },
+    { "id": "s3-u1-l2-e7", "day": "B", "type": "cloze", "sentence": "Ben ___ a haircut on Saturday afternoon.", "answers": ["is getting"], "hintZh": "约好的安排，用 get 的现在进行时；注意 get 加 -ing 的拼写。", "explainZh": "已经约好的事用 be + -ing：is getting。get 是「一个元音 + 一个辅音」结尾的短词，双写 t：getting。", "tag": "future" },
+    { "id": "s3-u1-l2-e8", "day": "B", "type": "transform", "from": "Tuesday: meet a client", "instructionZh": "这是你日历上的一条安排。写成一句完整的话：我星期二要见一个客户。", "answers": ["I'm meeting a client on Tuesday.", "I am meeting a client on Tuesday.", "On Tuesday I'm meeting a client.", "On Tuesday, I'm meeting a client.", "On Tuesday I am meeting a client.", "On Tuesday, I am meeting a client."], "hintZh": "已经约好的事：am + 动词-ing，再加上星期几。", "explainZh": "日历上约好的事用现在进行时：I'm meeting… 星期几前面用 on：on Tuesday。", "tag": "future" },
+    { "id": "s3-u1-l2-e9", "day": "B", "type": "transform", "from": "Ben is getting a haircut on Saturday.", "instructionZh": "改成一般疑问句：Ben 星期六要去理发吗？", "answers": ["Is Ben getting a haircut on Saturday?"], "hintZh": "把 be 放到句首。", "explainZh": "进行时的问句把 is 移到主语前面：Is Ben getting…? 不加 does。", "tag": "future" },
+    { "id": "s3-u1-l2-e10", "day": "B", "type": "choice", "prompt": "美国人的日历上写着 5/15。这是哪一天？", "options": ["May 15", "January 5", "May 5"], "answer": 0, "explainZh": "美式数字日期月份在前、日子在后：5/15 就是 May 15（5 月 15 日）。", "tag": "vocab" },
+    { "id": "s3-u1-l2-e11", "day": "B", "type": "choice", "prompt": "May 15 怎么读？", "options": ["May fifteenth", "May fifteen", "Fifteen May"], "answer": 0, "explainZh": "说日期用序数词：May fifteenth。fifteen 加 -th，结尾读 /θ/。美式英语月份放在前面。", "tag": "vocab" },
+    { "id": "s3-u1-l2-e12", "day": "B", "type": "cloze", "sentence": "I'm flying to San Francisco ___ May 15.", "answers": ["on"], "options": ["on", "in", "at"], "explainZh": "具体某一天用 on：on May 15，on Tuesday。只说月份才用 in：in May。", "tag": "prep" },
+    { "id": "s3-u1-l2-e13", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "dentist", "right": "牙医" },
+      { "left": "business trip", "right": "出差" },
+      { "left": "get a haircut", "right": "理发" },
+      { "left": "meet up", "right": "（约好）见面" },
+      { "left": "instead", "right": "改为；代替" }
+    ], "explainZh": "instead 常放在句末：Let's meet up on the weekend instead.（那我们改成周末见吧。）get a haircut 说的是去理发店剪头发，不是自己剪。", "tag": "vocab" },
+    { "id": "s3-u1-l2-e14", "day": "B", "type": "appropriate", "situationZh": "朋友约你星期天去看电影，可你那天已经约了爸妈吃午饭。", "prompt": "Do you want to see a movie on Sunday?", "options": [
+      { "en": "Sorry, I can't make it on Sunday. I'm having lunch with my parents. How about Saturday?", "level": "good", "noteZh": "先道歉、说已经约好的安排，再提另一个时间，朋友不会失望。" },
+      { "en": "No. Sunday is no good.", "level": "blunt", "noteZh": "意思是那天不行，可是没说原因，也没提别的时间，听起来很冷。" },
+      { "en": "I had lunch with my parents on Sunday.", "level": "wrong", "noteZh": "had 是过去时，朋友会以为你在说上个星期天的事，不知道你这个星期天没空。" }
+    ], "tag": "register" },
+
+    { "id": "s3-u1-l2-e15", "day": "C", "type": "dictation", "text": "I'm seeing the dentist on Thursday.", "hintZh": "六个词，说星期四的安排。", "explainZh": "seeing 是 see 加 -ing，两个 e 都要写；星期几开头字母大写，前面用 on。", "tag": "dictation" },
+    { "id": "s3-u1-l2-e16", "day": "C", "type": "dictation", "text": "Let's meet up on the weekend instead.", "hintZh": "七个词，提议改成周末见。", "explainZh": "Let's 带撇号；meet up 两个词连读，听起来像 /miːˈdʌp/；instead 放在句末。", "tag": "dictation" },
+    { "id": "s3-u1-l2-e17", "day": "C", "type": "transform", "from": "What do you do on Saturday mornings?", "instructionZh": "这句问的是平时的习惯。改成问这个星期六上午的安排。", "answers": ["What are you doing on Saturday morning?", "What are you doing this Saturday morning?"], "hintZh": "问约好的安排：What + are you + 动词-ing …?", "explainZh": "问平时的习惯用 What do you do…?；问这一次的安排用进行时 What are you doing…? 这里说的是一个星期六，morning 用单数。", "tag": "future" },
+    { "id": "s3-u1-l2-e18", "day": "C", "type": "choice", "prompt": "读物里，星期六 Lee 为什么不和 Ben 一起吃午饭？", "options": ["Ben 要去理发", "Lee 要去看牙医", "Lee 要见客户"], "answer": 0, "explainZh": "读物里说：Ben is getting a haircut in the afternoon, so they aren't having lunch together. 看牙医是星期四，见客户是星期二。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "A busy week",
+    "titleZh": "忙碌的一周",
+    "sentences": [
+      { "en": "It's Sunday evening, and Lee is looking at his calendar.", "zh": "星期天晚上，Lee 在看他的日程。" },
+      { "en": "His schedule is very busy next week.", "zh": "他下周的安排很满。" },
+      { "en": "On Monday, he's having a meeting with his boss.", "zh": "星期一，他要和老板开会。" },
+      { "en": "On Tuesday, he's meeting a new client at a restaurant downtown.", "zh": "星期二，他要在市中心的一家饭馆见一位新客户。" },
+      { "en": "On Thursday afternoon, he's seeing the dentist.", "zh": "星期四下午，他要去看牙医。" },
+      { "en": "He doesn't like the dentist, but his teeth hurt.", "zh": "他不喜欢看牙医，可是他牙疼。" },
+      { "en": "On Friday, Anna is helping him with his business trip.", "zh": "星期五，Anna 要帮他准备出差的事。" },
+      { "en": "He's flying to San Francisco on May 15th, and there is a lot to do.", "zh": "他 5 月 15 日要飞旧金山，要做的事很多。", "say": "He's flying to San Francisco on May fifteenth, and there is a lot to do." },
+      { "en": "On Saturday morning, he's meeting up with Ben in the park.", "zh": "星期六上午，他要和 Ben 在公园碰头。" },
+      { "en": "They're playing badminton again.", "zh": "他们要再打一次羽毛球。" },
+      { "en": "Ben is getting a haircut in the afternoon, so they aren't having lunch together.", "zh": "Ben 下午要去理发，所以他们不一起吃午饭。" },
+      { "en": "On Sunday, Lee isn't doing anything.", "zh": "星期天，Lee 什么安排也没有。" },
+      { "en": "It's the only free day on his calendar.", "zh": "那是他日程上唯一空着的一天。" },
+      { "en": "Maybe he's going to sleep in, or maybe he's going to make plans with his cousins.", "zh": "也许他会睡个懒觉，也许会和表兄弟姐妹商量个计划。" },
+      { "en": "He isn't sure yet.", "zh": "他还没定。" }
+    ]
+  },
+  "output": {
+    "promptZh": "用 3 句话写你下周日历上已经约好的安排：星期几、做什么、和谁。其中至少 1 句带日期（On May 3, I'm…）。",
+    "templates": ["On Monday I'm ___ with ___.", "On ___ afternoon, I'm ___.", "On May ___, I'm ___.", "I'm not ___ on ___."],
+    "checklistZh": [
+      "约好的安排用 am / is / are + 动词-ing",
+      "每句都有将来的时间：on Monday、on Thursday afternoon、on May 3",
+      "星期几和日期前面用 on",
+      "日期写成月份在前：May 3，读 May third",
+      "-ing 的拼写：get → getting，have → having"
+    ],
+    "anchors": {
+      "fail": { "en": "On Monday I meet my boss. On May 3 I'm visit my cousin. I going to the dentist in Friday.", "noteZh": "约好的安排用进行时 I'm meeting；I'm visit 少了 -ing；I going 少了 am；星期几前面用 on，不用 in。" },
+      "pass": { "en": "On Monday I'm meeting my boss. On Thursday I'm seeing the dentist. On May 3, I'm having dinner with my cousin.", "noteZh": "达标：三句都用了 am + 动词-ing，每句都有时间，日期前用了 on。" },
+      "good": { "en": "My schedule is really busy next week. On Monday morning I'm meeting a new client, so I can't make it to yoga. On Thursday afternoon I'm seeing the dentist. On May 3, my cousin is coming to Chengdu, so I'm taking a day off.", "noteZh": "优秀：安排具体，用 so 说出结果；主语有 I 也有 my cousin，be 跟着变；用上了 schedule、client、I can't make it、take a day off。" }
+    }
+  }
+}

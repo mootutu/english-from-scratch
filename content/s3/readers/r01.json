@@ -1,0 +1,98 @@
+{
+  "id": "s3-r01",
+  "stage": 3,
+  "unit": 1,
+  "order": 1,
+  "afterLessonId": "s3-u1-l1",
+  "kind": "story",
+  "header": null,
+  "titleEn": "Big news",
+  "titleZh": "大消息",
+  "episode": 21,
+  "sentences": [
+    { "en": "One evening in September, Mei was at home with Tofu.", "zh": "九月的一个晚上，陈美和 Tofu 在家。", "say": null },
+    { "en": "Then she got a video call from Tao's family.", "zh": "这时她接到 Tao 一家打来的视频电话。", "say": null },
+    { "en": "\"Auntie Mei! Guess what? We're going to visit you in October!\"", "zh": "「姑姑！你猜怎么着？我们十月要去看你！」", "say": null },
+    { "en": "Tao laughed. \"It's true. We're going to come for National Day.\"", "zh": "Tao 笑了。「是真的。我们国庆节过来。」", "say": null },
+    { "en": "\"We're going to stay for ten days, and Jenny is going to take a week off.\"", "zh": "「我们要住十天，Jenny 打算请一周假。」", "say": null },
+    { "en": "\"And Lily is going to miss a week of school,\" Jenny said.", "zh": "「Lily 也要少上一周学。」Jenny 说。", "say": null },
+    { "en": "Mei couldn't believe it. \"This is so exciting! It's your first trip to China, Jenny.\"", "zh": "陈美简直不敢相信。「太让人激动了！Jenny，这是你第一次来中国。」", "say": null },
+    { "en": "\"And Mom is going to meet Lily for the first time!\"", "zh": "「而且妈妈要第一次见到 Lily 了！」", "say": null },
+    { "en": "Lily is Mom's only grandchild, but Mom only sees her on video calls.", "zh": "Lily 是妈妈唯一的孙辈，可妈妈只在视频里见过她。", "say": null },
+    { "en": "After the call, Mei sat down and made a list.", "zh": "挂了电话，陈美坐下来列了一张清单。", "say": null },
+    { "en": "First, she's going to take them to see the pandas, because Lily loves pandas.", "zh": "第一，她要带他们去看熊猫，因为 Lily 最喜欢熊猫。", "say": null },
+    { "en": "Then they're going to eat hot pot, but not too spicy for Lily.", "zh": "然后去吃火锅，不过给 Lily 的不能太辣。", "say": null },
+    { "en": "\"And you're going to meet Lily, too,\" she told Tofu. Tofu closed his eyes.", "zh": "「你也要见到 Lily 了。」她对 Tofu 说。Tofu 只是闭上了眼睛。", "say": null },
+    { "en": "The next day, Mei told Sam and Jun at Sam's Kitchen.", "zh": "第二天，陈美在 Sam's Kitchen 把消息告诉了 Sam 和 Jun。", "say": null },
+    { "en": "\"Where are they going to stay?\" Jun asked.", "zh": "「他们打算住哪儿？」Jun 问。", "say": null },
+    { "en": "\"My apartment is too small. Maybe a hotel near my home. I'm not sure yet.\"", "zh": "「我的公寓太小了。也许住我家附近的酒店吧。我还没定。」", "say": null },
+    { "en": "\"Are you going to bring them here?\" Sam asked.", "zh": "「你会带他们来我这儿吗？」Sam 问。", "say": null },
+    { "en": "\"Yes! Lily is going to love your pancakes.\"", "zh": "「会的！Lily 一定会爱上你做的松饼。」", "say": null },
+    { "en": "That night, Mei called Mom. Mom was happy, but a little worried.", "zh": "那天晚上，陈美给妈妈打了电话。妈妈很高兴，可也有点担心。", "say": null },
+    { "en": "\"Lily doesn't speak much Chinese. How am I going to talk to her?\"", "zh": "「Lily 不太会说中文。我怎么跟她说话呢？」", "say": null },
+    { "en": "Then she smiled. \"I'm going to learn some English. You can teach me!\"", "zh": "接着她笑了。「我要学几句英语。你来教我！」", "say": null }
+  ],
+  "glossary": [
+    { "en": "exciting", "zh": "令人激动的；让人兴奋的", "ipa": "/ɪkˈsaɪtɪŋ/", "noteZh": "说事情「让人兴奋」用 exciting；说人「感到兴奋」用 excited。" },
+    { "en": "National Day", "zh": "国庆节", "ipa": "/ˈnæʃənəl deɪ/", "noteZh": "中国的国庆节在十月一日，前后放一周假。" },
+    { "en": "grandchild", "zh": "孙子；孙女；外孙；外孙女（孙辈）", "ipa": "/ˈɡræntʃaɪld/", "noteZh": "复数是 grandchildren。" },
+    { "en": "true", "zh": "真的；真实的", "ipa": "/truː/", "noteZh": "It's true. 是真的。" }
+  ],
+  "questions": [
+    {
+      "id": "s3-r01-q1",
+      "prompt": "How long is Tao's family going to stay?",
+      "options": [
+        "five days",
+        "a week",
+        "ten days"
+      ],
+      "answer": 2,
+      "explainZh": "看这一句：\"We're going to stay for ten days, and Jenny is going to take a week off.\"。请一周假的是 Jenny，他们一家要住十天。"
+    },
+    {
+      "id": "s3-r01-q2",
+      "prompt": "Who is going to meet Lily for the first time?",
+      "options": [
+        "Mei's mom",
+        "Tao",
+        "Jenny"
+      ],
+      "answer": 0,
+      "explainZh": "看这一句：\"And Mom is going to meet Lily for the first time!\"。妈妈以前只在视频里见过 Lily；Tao 和 Jenny 是 Lily 的爸爸妈妈。"
+    },
+    {
+      "id": "s3-r01-q3",
+      "prompt": "What did Mei do right after the call?",
+      "options": [
+        "She went to Sam's Kitchen.",
+        "She made a list.",
+        "She called a hotel."
+      ],
+      "answer": 1,
+      "explainZh": "看这一句：\"After the call, Mei sat down and made a list.\"。挂了电话马上做的是列清单；她第二天才去 Sam's Kitchen。"
+    },
+    {
+      "id": "s3-r01-q4",
+      "prompt": "Why is Mei going to take them to see the pandas?",
+      "options": [
+        "Jenny wants to see them.",
+        "Lily loves pandas.",
+        "Tao wants to see them."
+      ],
+      "answer": 1,
+      "explainZh": "看这一句：\"First, she's going to take them to see the pandas, because Lily loves pandas.\"。because 后面说的就是原因。"
+    },
+    {
+      "id": "s3-r01-q5",
+      "prompt": "What is Mom going to do?",
+      "options": [
+        "learn some English",
+        "make pancakes",
+        "visit Seattle"
+      ],
+      "answer": 0,
+      "explainZh": "看这一句：\"I'm going to learn some English. You can teach me!\"。妈妈担心没法和 Lily 说话，所以打算学几句英语。"
+    }
+  ]
+}

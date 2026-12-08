@@ -4,31 +4,38 @@ import GrammarCard from '../components/GrammarCard'
 import { IconBack, IconCheck } from '../components/Icons'
 import PageHero from '../components/PageHero'
 import DialoguePlayer from '../components/lesson/DialoguePlayer'
+import EmailOutput from '../components/lesson/EmailOutput'
 import ExerciseRun from '../components/lesson/ExerciseRun'
 import ItemCards from '../components/lesson/ItemCards'
 import NextButton from '../components/lesson/NextButton'
 import OutputTask from '../components/lesson/OutputTask'
 import PronPoint from '../components/lesson/PronPoint'
 import Reader from '../components/lesson/Reader'
-import { grammarById, s1LessonsById, s2LessonsById, stageLessons, testsById, writeTasks } from '../content'
+import RoleplayStep from '../components/lesson/RoleplayStep'
+import { grammarById, s1LessonsById, s2LessonsById, s3LessonsById, stageLessons, testsById, writeTasks, writeTasksById } from '../content'
 import { stopAll } from '../lib/audio'
-import { testStatus } from '../lib/gates'
+import { quizStatus, quizzesForStage, testStatus } from '../lib/gates'
 import {
   completeS1Day,
   isStageLessonUnlocked,
   nextS1Day,
   nextS1Lesson,
   nextS2Lesson,
+  nextS3Lesson,
   s1Unlocked,
   s2CourseComplete,
   s2Unlocked,
+  s3CourseComplete,
+  s3Unlocked,
+  stageOfLessonId,
   startLesson,
 } from '../lib/learning'
 import { focusQuietly, scrollBehavior } from '../lib/motion'
 import { KIND_ZH } from '../lib/portfolio'
-import { readerAfterLesson } from '../lib/readers'
+import { READER_KIND_ZH, readerAfterLesson } from '../lib/readers'
+import { hasRoleplay } from '../lib/roleplay'
 import { recordMistake, useStore } from '../lib/storage'
-import { formatShortDate, S1_GATE_ID, s1AllDone, S2_GATE_ID, s2AllDone } from '../lib/today'
+import { formatShortDate, S1_GATE_ID, s1AllDone, S2_GATE_ID, s2AllDone, S3_GATE_ID, s3AllDone } from '../lib/today'
 import './Lesson.css'
 
 const DAYS = ['A', 'B', 'C']
@@ -62,7 +69,22 @@ const DAY_INFO = {
     ],
   },
 }
+/** S3 day C (README "M4a additions"): a 角色扮演 step after the practice, before the output. */
+const C_STEPS_ROLEPLAY = [
+  { id: 'reader', zh: '读物' },
+  { id: 'practice', zh: '练习' },
+  { id: 'roleplay', zh: '角色扮演' },
+  { id: 'output', zh: '输出' },
+  { id: 'summary', zh: '小结' },
+]
+
+/** The steps of one day of this lesson: day C of a lesson with a role-play has the extra step. */
+function daySteps(lesson, day) {
+  return day === 'C' && hasRoleplay(lesson) ? C_STEPS_ROLEPLAY : DAY_INFO[day].steps
+}
+
 const STEP_TITLE = {
+  roleplay: '角色扮演',
   dialogue: '场景对话',
   items: '新词和语块',
   grammar: '语法卡',
@@ -73,16 +95,19 @@ const STEP_TITLE = {
   summary: '小结',
 }
 
-const stepIndex = (day, id) => DAY_INFO[day].steps.findIndex((s) => s.id === id)
+const stepIndex = (lesson, day, id) => daySteps(lesson, day).findIndex((s) => s.id === id)
 const starsFor = (score) => (score >= 0.9 ? 3 : score >= 0.7 ? 2 : 1)
 const starText = (n = 0) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 3 - n))
 
-/** Planned lessons per stage (docs/ROADMAP.md, content/s2/SYLLABUS.md). */
-const PLANNED = { 1: 24, 2: 28 }
+/** Planned lessons per stage (docs/ROADMAP.md, content/s2/SYLLABUS.md, content/s3/SYLLABUS.md). */
+const PLANNED = { 1: 24, 2: 28, 3: 30 }
 
-/** 1 or 2: from the lesson's stage field, else its id (s1-… / s2-…). */
+/** Is a stage's course content complete? (S2 / S3: all lessons, or the last planned one, exist.) */
+const COURSE_COMPLETE = { 2: s2CourseComplete, 3: s3CourseComplete }
+
+/** 1, 2 or 3: from the lesson's stage field, else its id (s1-… / s2-… / s3-…). */
 function stageOf(lesson) {
-  return lesson.stage || (String(lesson.id).startsWith('s2-') ? 2 : 1)
+  return lesson.stage || stageOfLessonId(lesson.id) || 1
 }
 
 /** The lessons of this lesson's stage, in order. */
@@ -103,6 +128,32 @@ function eyebrowFor(lesson) {
 /** The lesson-locked page: the stage itself is closed (gate not passed) or an earlier lesson isn't done. */
 function LockedLesson({ lesson, progress }) {
   const stage = stageOf(lesson)
+  if (stage === 3 && !s3Unlocked(progress)) {
+    const inS2 = s2Unlocked(progress)
+    return (
+      <PageHero
+        eyebrow={eyebrowFor(lesson)}
+        title="S2 关卡还没通过"
+        titleZh={lesson.titleZh}
+        lead={
+          inS2
+            ? 'S3 的课会用到 S2 学过的时态和句子。学完 S2 的课，再做一次 S2 关卡，大约 30 分钟。通过后，S3 的课会按顺序打开。'
+            : 'S3 的课在 S2 之后。先一段一段往下学，通过 S2 关卡后，S3 就会打开。'
+        }
+      >
+        <div className="btn-row lesson-hero__actions">
+          {inS2 && (
+            <Link to="/test/test_s2" className="btn btn--primary">
+              去看 S2 关卡
+            </Link>
+          )}
+          <Link to="/map" className={`btn ${inS2 ? '' : 'btn--primary'}`}>
+            看学习地图
+          </Link>
+        </div>
+      </PageHero>
+    )
+  }
   if (stage === 2 && !s2Unlocked(progress)) {
     const inS1 = s1Unlocked(progress)
     return (
@@ -148,7 +199,7 @@ function LockedLesson({ lesson, progress }) {
       </PageHero>
     )
   }
-  const open = stage === 2 ? nextS2Lesson(progress) : nextS1Lesson(progress)
+  const open = stage === 3 ? nextS3Lesson(progress) : stage === 2 ? nextS2Lesson(progress) : nextS1Lesson(progress)
   return (
     <PageHero
       eyebrow={eyebrowFor(lesson)}
@@ -174,7 +225,7 @@ function LockedLesson({ lesson, progress }) {
 
 export default function Lesson() {
   const { id } = useParams()
-  const lesson = s1LessonsById[id] || s2LessonsById[id]
+  const lesson = s1LessonsById[id] || s2LessonsById[id] || s3LessonsById[id]
   const [progress] = useStore((s) => s.progress)
 
   if (!lesson) {
@@ -244,8 +295,8 @@ function LessonPlayer({ lesson, progress }) {
   const mountedRef = useRef(false)
 
   const ds = days[day]
-  const steps = DAY_INFO[day].steps
-  const stepId = steps[ds.step].id
+  const steps = daySteps(lesson, day)
+  const stepId = steps[Math.min(ds.step, steps.length - 1)].id
   const dayExercises = useMemo(() => (lesson.exercises || []).filter((e) => e.day === day), [lesson, day])
 
   useEffect(() => {
@@ -329,7 +380,7 @@ function LessonPlayer({ lesson, progress }) {
   /** Finish the current day: score (C), record progress once per run, show the summary. */
   function finishDay() {
     const d = day
-    const summaryIdx = stepIndex(d, 'summary')
+    const summaryIdx = stepIndex(lesson, d, 'summary')
     if (days[d].finished) {
       goStep(summaryIdx)
       return
@@ -369,7 +420,7 @@ function LessonPlayer({ lesson, progress }) {
       for (const e of dayExercises) delete next[e.id]
       return next
     })
-    const p = stepIndex(day, 'practice')
+    const p = stepIndex(lesson, day, 'practice')
     patchDay(day, (cur) => ({ exIdx: 0, run: cur.run + 1, finished: false, final: null, step: p }))
     stopAll()
   }
@@ -385,6 +436,10 @@ function LessonPlayer({ lesson, progress }) {
       dayNote = `你今天已经学完 ${prevDay} 日。建议明天再学 ${day} 日，中间睡一觉，记得更牢；想现在继续也可以。`
     }
   }
+
+  // S3: the output may be an email task (written on #/write/:taskId) instead of templates.
+  const emailOutput = Boolean(lesson.output?.writeTaskId)
+  const outputLabel = emailOutput ? '写邮件' : '写一写'
 
   const fraction =
     stepId === 'practice' && dayExercises.length
@@ -494,7 +549,7 @@ function LessonPlayer({ lesson, progress }) {
         <section className="lesson-step" aria-labelledby="lesson-step-title">
           <div className="lesson-step__row">
             <h2 className="lesson-step__title" id="lesson-step-title" tabIndex={-1}>
-              {STEP_TITLE[stepId]}
+              {stepId === 'output' && emailOutput ? '写一封邮件' : STEP_TITLE[stepId]}
             </h2>
             <span className="mono muted lesson-step__count">
               {day} 日 · {ds.step + 1} / {steps.length}
@@ -509,7 +564,7 @@ function LessonPlayer({ lesson, progress }) {
             <>
               <p className="muted lesson-step__lead">每个词先听一遍，再慢速听一遍，跟着读出来。学完这一天，它们会加入每天的复习。</p>
               <ItemCards ids={lesson.newItems?.[day] || []} />
-              <NextButton label={`下一步：${DAY_INFO[day].steps[ds.step + 1]?.zh}`} onClick={goNext} />
+              <NextButton label={`下一步：${steps[ds.step + 1]?.zh}`} onClick={goNext} />
             </>
           )}
 
@@ -552,11 +607,19 @@ function LessonPlayer({ lesson, progress }) {
               onResult={handleResult}
               onIndex={(i) => patchDay(day, () => ({ exIdx: i }))}
               onDone={day === 'C' ? goNext : finishDay}
-              doneLabel={day === 'C' ? '下一步：写一写' : `看 ${day} 日小结`}
+              doneLabel={day === 'C' ? `下一步：${steps[ds.step + 1]?.id === 'roleplay' ? '角色扮演' : outputLabel}` : `看 ${day} 日小结`}
             />
           )}
 
-          {stepId === 'output' && (
+          {stepId === 'roleplay' && (
+            <RoleplayStep lesson={lesson} onNext={goNext} nextLabel={`下一步：${outputLabel}`} />
+          )}
+
+          {stepId === 'output' && emailOutput && (
+            <EmailOutput lesson={lesson} onDone={finishDay} blockedNote={finishBlockedNote} />
+          )}
+
+          {stepId === 'output' && !emailOutput && (
             <OutputTask
               lesson={lesson}
               text={outputText}
@@ -648,6 +711,7 @@ function DaySummary({ lesson, day, final, onNextDay, onRestart }) {
 const STAGE_GATE = {
   1: { id: S1_GATE_ID, allDone: s1AllDone, minutes: 25 },
   2: { id: S2_GATE_ID, allDone: s2AllDone, minutes: 30 },
+  3: { id: S3_GATE_ID, allDone: s3AllDone, minutes: 35 },
 }
 
 function LessonSummary({ lesson, final, stars, progress, onRestart }) {
@@ -656,8 +720,8 @@ function LessonSummary({ lesson, final, stars, progress, onRestart }) {
   const idx = list.findIndex((l) => l.id === lesson.id)
   const after = list[idx + 1]
   // Last lesson online while the stage is still being made: say so instead of a bare map link.
-  // S2 counts as complete once its last planned lesson exists (learning.s2CourseComplete).
-  const moreComing = !after && (stage === 2 ? !s2CourseComplete() : list.length < (PLANNED[stage] || 0))
+  // S2 / S3 count as complete once their last planned lesson exists (learning.s2CourseComplete …).
+  const moreComing = !after && (COURSE_COMPLETE[stage] ? !COURSE_COMPLETE[stage]() : list.length < (PLANNED[stage] || 0))
   // Every lesson of the stage is done now: the stage gate is next (tomorrow, like Today says).
   const gate = STAGE_GATE[stage]
   const test = gate && testsById[gate.id]
@@ -670,7 +734,12 @@ function LessonSummary({ lesson, final, stars, progress, onRestart }) {
   const retestAt = gateNext && !gateCleared ? testStatus(gate.id, progress).canRetestAt : null
   const onlyC = final.days?.length === 1 && final.days[0] === 'C'
   const reader = readerAfterLesson(lesson.id)
-  const task = writeTasks.find((t) => t.afterLessonId === lesson.id)
+  // The lesson's email task (output.writeTaskId) or the writing task that opens after this lesson.
+  const task = writeTasksById[lesson.output?.writeTaskId] || writeTasks.find((t) => t.afterLessonId === lesson.id)
+  // A unit quiz that opens after this lesson (S3: the unit's last lesson), while it isn't passed.
+  const quiz = quizzesForStage(stage).find((q) => q.afterLessonId === lesson.id)
+  const quizSt = quiz ? quizStatus(quiz.id, progress) : null
+  const quizNext = Boolean(quizSt && !quizSt.passed)
   return (
     <div className="lesson-summary">
       <div className="card lesson-summary__card">
@@ -686,7 +755,9 @@ function LessonSummary({ lesson, final, stars, progress, onRestart }) {
         )}
         {moreComing && (
           <p className="muted">
-            这是 S{stage} 目前上线的最后一课，后面的课正在制作。这段时间每天做复习{stage === 2 ? '，读一读故事' : ''}。
+            {stage === 3
+              ? '这是 S3 目前上线的最后一课，后面的单元正在制作。这段时间每天做复习，读一读读物。'
+              : `这是 S${stage} 目前上线的最后一课，后面的课正在制作。这段时间每天做复习${stage === 2 ? '，读一读故事' : ''}。`}
           </p>
         )}
         {gateNext && !gateCleared && (
@@ -698,6 +769,12 @@ function LessonSummary({ lesson, final, stars, progress, onRestart }) {
           </p>
         )}
         {gatePassed && <p className="muted">S{stage} 的课都学完了，S{stage} 关卡你也已经通过。</p>}
+        {quizNext && (
+          <p className="muted">
+            第 {quiz.unit} 单元学完了。有一个约 {quiz.minutes || 10} 分钟的单元小测，选做，不影响往下学
+            {quizSt.canRetestAt ? `，${formatShortDate(quizSt.canRetestAt)} 起可以重测。` : '，建议明天先复习再做。'}
+          </p>
+        )}
         {(lesson.canDo || []).length > 0 && (
           <div className="lesson-summary__cando">
             <p className="lesson__cando-title">现在你能：</p>
@@ -715,12 +792,17 @@ function LessonSummary({ lesson, final, stars, progress, onRestart }) {
         </Link>
         {reader && (
           <Link to={`/reader/${reader.id}`} className="btn btn--block">
-            {stage === 2 ? '读故事' : '读一篇读物'}：{reader.titleEn}
+            {stage === 2 ? '读故事' : stage === 3 ? `读${READER_KIND_ZH[reader.kind] || '读物'}` : '读一篇读物'}：{reader.titleEn}
           </Link>
         )}
         {task && (
           <Link to={`/write/${task.id}`} className="btn btn--block">
-            写一篇{KIND_ZH[task.kind] || '短文'}：{task.titleZh}
+            {task.kind === 'email' ? '写一封邮件' : `写一篇${KIND_ZH[task.kind] || '短文'}`}：{task.titleZh}
+          </Link>
+        )}
+        {quizNext && !quizSt.canRetestAt && (
+          <Link to={`/test/${quiz.id}`} className="btn btn--block">
+            看第 {quiz.unit} 单元小测
           </Link>
         )}
         {after ? (

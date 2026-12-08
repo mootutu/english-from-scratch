@@ -1,0 +1,256 @@
+{
+  "grammar": [
+    {"id":"q3g-u1-01","unit":1,"tag":"future","type":"choice","prompt":"We ___ get together with my cousins this weekend.","options":["are going to","going to","are going"],"answer":0,"explainZh":"已经打算好的事用 be going to + 动词原形，三个部分一个都不能少：are + going to + get together。只写 going to 漏了 are；are going 后面又少了 to。"},
+    {"id":"q3g-u1-02","unit":1,"tag":"future","type":"cloze","sentence":"Anna is going to ___ (buy) some plants for her garden on Saturday.","answers":["buy"],"explainZh":"going to 后面永远用动词原形：going to buy。不说 going to bought，也不说 going to buying。"},
+    {"id":"q3g-u1-03","unit":1,"tag":"future","type":"choice","prompt":"Are you going to take the train? — ___ I'm going to drive.","options":["No, I'm not.","No, I don't.","No, I didn't."],"answer":0,"explainZh":"问句是 Are you going to…?，简短回答也用 be：Yes, I am. / No, I'm not.。No, I don't. 回答的是 Do you…?，No, I didn't. 回答的是 Did you…?。"},
+    {"id":"q3g-u1-04","unit":1,"tag":"future","type":"cloze","sentence":"What ___ your parents going to do this weekend? — They're going to stay home.","answers":["are"],"explainZh":"问打算做什么：What + am / is / are + 主语 + going to + 动词原形?。主语 your parents 是复数，用 are。"},
+    {"id":"q3g-u1-05","unit":1,"tag":"future","type":"cloze","sentence":"My dad ___ (not / cook) on Saturday. We're going to eat out.","answers":["isn't going to cook","is not going to cook"],"hintZh":"用 be going to 的否定形式。","explainZh":"be going to 的否定在 be 后面加 not：isn't going to + 动词原形。不说 doesn't going to cook，也不说 isn't going to cooking。"},
+    {"id":"q3g-u1-06","unit":1,"tag":"future","type":"choice","prompt":"Lee 说：I'm going to take a day off on Monday. 这句话说明：","options":["他已经决定星期一休息一天","他只是想休息，还没有决定","他上个星期一休息了一天"],"answer":0,"explainZh":"be going to 说的是已经决定、打算好的事，一般都会去做。只是「想」要说 I want to take a day off.；说过去的事要用过去式 took。"},
+    {"id":"q3g-u1-07","unit":1,"tag":"future","type":"choice","prompt":"你昨天就决定好了：今天下班后去理发。同事问 What are you doing after work?，你说：","options":["I'm going to get a haircut.","I'll get a haircut.","I got a haircut."],"answer":0,"explainZh":"早就决定好的事用 be going to：I'm going to get a haircut.。I'll… 听起来像是这一刻才决定的；I got… 是过去式，说的是已经理过了。"},
+    {"id":"q3g-u1-08","unit":1,"tag":"future","type":"choice","prompt":"同事忙得没时间吃午饭，说 I'm so hungry!。你当场决定去给她买个三明治。你说：","options":["I'll get you a sandwich.","I'm going to get you a sandwich.","I get you a sandwich."],"answer":0,"explainZh":"说话这一刻才做的决定、主动帮忙，用 will：I'll get you a sandwich.。going to 说早就打算好的事；I get… 是一般现在时，说的是习惯。"},
+    {"id":"q3g-u1-09","unit":1,"tag":"future","type":"choice","prompt":"Nina and Ben made plans last week. Nina ___ dinner with Ben tonight.","options":["is having","has","had"],"answer":0,"explainZh":"跟别人约好、定了时间的安排，用现在进行时加将来的时间词：is having dinner … tonight。has 是一般现在时，说的是习惯；had 是过去式，说的是已经吃过了，可这里说的是今晚还没发生、已经约好的事。"},
+    {"id":"q3g-u1-10","unit":1,"tag":"future","type":"cloze","sentence":"What ___ you doing tomorrow night? — Nothing special. Why?","answers":["are"],"explainZh":"问别人有什么安排：What are you doing + 将来的时间?。这是现在进行时，主语 you 用 are，后面是 doing。"},
+    {"id":"q3g-u1-11","unit":1,"tag":"future","type":"choice","prompt":"Are you doing anything on Saturday? — ___","options":["Yes, I'm meeting Ben for lunch.","Yes, I meet Ben for lunch.","Yes, I met Ben for lunch."],"answer":0,"explainZh":"说已经约好的事用现在进行时：I'm meeting Ben for lunch.。照中文「我见 Ben」说成 I meet… 是一般现在时，说的是习惯；I met… 是过去式，说的是已经见过了。"},
+    {"id":"q3g-u1-12","unit":1,"tag":"future","type":"choice","prompt":"单独听到一句 I'm meeting a client.，句子里没有时间词，前后也没人提到时间。意思是：","options":["我现在正在见客户。","我明天要见客户。","我每天都见客户。"],"answer":0,"explainZh":"现在进行时说将来的安排，要有将来的时间词（tomorrow、on Tuesday），或者前后文已经说了是哪一天，比如 Sorry, I can't make it on Tuesday. I'm meeting a client.。句子里没有时间词、上下文也没说时间，I'm meeting a client. 一般理解为「此刻正在见客户」。"},
+    {"id":"q3g-u1-13","unit":1,"tag":"future","type":"cloze","sentence":"Mia ___ (see) the dentist on Thursday. It's on her calendar.","answers":["is seeing"],"hintZh":"用现在进行时说约好的安排，填两个词。","explainZh":"写在日历上、约好了时间的事，用现在进行时：is seeing the dentist on Thursday。不说 Mia sees the dentist on Thursday.（那像是每个星期四都去）。"},
+    {"id":"q3g-u1-14","unit":1,"tag":"future","type":"choice","prompt":"Can you come to my party on Friday? — Sorry, I can't. ___ to my cousin's wedding on Friday.","options":["I'm going","I go","I went"],"answer":0,"explainZh":"已经定好的安排用现在进行时：I'm going to my cousin's wedding on Friday.。I go… 是一般现在时，说的是习惯；I went… 是过去式，和这个星期五对不上。"},
+    {"id":"q3g-u1-15","unit":1,"tag":"future","type":"choice","prompt":"It's really hot in here. — ___","options":["I'll open the window.","I open the window.","I'll to open the window."],"answer":0,"explainZh":"对方说热，你当场决定去开窗，用 will：I'll open the window.（我去开窗）。I open… 是一般现在时，说的是习惯；will 后面直接跟动词原形，不加 to。"},
+    {"id":"q3g-u1-16","unit":1,"tag":"future","type":"cloze","sentence":"Don't tell Ben about the party! — I ___. I promise.","answers":["won't","will not"],"explainZh":"答应别人以后不做某事，用 won't（will not）：I won't. I promise.。照中文「我不说」说成 I don't. 是一般现在时，说的是习惯，不是答应。"},
+    {"id":"q3g-u1-17","unit":1,"tag":"future","type":"choice","prompt":"Your bags look heavy. ___","options":["I'll carry them for you.","I carry them for you.","I'm will carry them for you."],"answer":0,"explainZh":"主动帮忙用 I'll + 动词原形：I'll carry them for you.。I carry… 是一般现在时，听起来像在说习惯；will 前面不能再加 am。"},
+    {"id":"q3g-u1-18","unit":1,"tag":"future","type":"choice","prompt":"Don't worry. She'll ___ you with the cake.","options":["help","helps","to help"],"answer":0,"explainZh":"will 后面永远是动词原形，主语是 she 也不加 -s，也不加 to：She'll help you.。"},
+    {"id":"q3g-u1-19","unit":1,"tag":"future","type":"choice","prompt":"Will you be at the party tonight? — Yes, ___","options":["I will.","I'll.","I am will."],"answer":0,"explainZh":"Will you…? 的简短回答是 Yes, I will. / No, I won't.。句子最后的 will 不能缩写，不说 Yes, I'll.；也不能把 am 和 will 放在一起。"},
+    {"id":"q3g-u1-20","unit":1,"tag":"future","type":"cloze","sentence":"There aren't any chairs for the guests. — Don't worry. I ___ (bring) some from my apartment.","answers":["'ll bring","will bring"],"hintZh":"用 will 主动帮忙。","explainZh":"当场决定帮忙用 will + 动词原形：I'll bring some.（也可以写 I will bring）。不说 I'll brought，也不说 I'll to bring。"},
+    {"id":"q3g-u1-21","unit":1,"tag":"future","type":"choice","prompt":"「我保证不会迟到。」哪一句是对的？","options":["I won't be late. I promise.","I don't late. I promise.","I'm not late. I promise."],"answer":0,"explainZh":"答应以后的事用 won't：I won't be late.。late 是形容词，前面要有 be，不说 I don't late.；I'm not late. 说的是「我现在没迟到」，不是答应以后。"},
+    {"id":"q3g-u1-22","unit":1,"tag":"verb-pattern","type":"cloze","sentence":"How about ___ (eat) out tonight? There's a night market nearby.","answers":["eating"],"explainZh":"How about 后面接名词或动词 -ing：How about eating out?。不说 How about eat out?，这是最常见的问题。"},
+    {"id":"q3g-u1-23","unit":1,"tag":"verb-pattern","type":"choice","prompt":"Why don't we ___ a show at the theater on Friday?","options":["see","seeing","to see"],"answer":0,"explainZh":"Why don't we 后面直接接动词原形：Why don't we see a show?。不加 -ing，也不加 to。"},
+    {"id":"q3g-u1-24","unit":1,"tag":"verb-pattern","type":"choice","prompt":"「我们星期六去爬山吧。」哪一句是对的？","options":["Let's go hiking on Saturday.","Let's to go hiking on Saturday.","Let's going hiking on Saturday."],"answer":0,"explainZh":"Let's 后面直接接动词原形：Let's go…。不说 Let's to go，也不说 Let's going。"},
+    {"id":"q3g-u1-25","unit":1,"tag":"verb-pattern","type":"choice","prompt":"We could ___ the night market after work.","options":["visit","visiting","to visit"],"answer":0,"explainZh":"提建议的 We could 后面接动词原形：We could visit…（我们可以去……）。could 后面不加 -ing，也不加 to。"},
+    {"id":"q3g-u1-26","unit":1,"tag":"verb-pattern","type":"choice","prompt":"Why don't we eat out tonight? — ___","options":["Good idea! Where?","Because we're busy.","Yes, we don't."],"answer":0,"explainZh":"Why don't we…? 是在提建议（我们……吧，怎么样？），不是问原因。回答说同意还是不同意：Good idea! / I'm not sure about that.，不用 Because… 解释原因。"},
+    {"id":"q3g-u1-27","unit":1,"tag":"verb-pattern","type":"cloze","sentence":"What about ___ (go) bowling on Sunday?","answers":["going"],"explainZh":"What about 和 How about 一样，后面接名词或动词 -ing：What about going bowling?。不说 What about go bowling?。"},
+    {"id":"q3g-u1-28","unit":1,"tag":"verb-pattern","type":"choice","prompt":"你想约朋友和你一起去夜市。哪一句的意思是「我们一起去夜市吧」？","options":["Let's go to the night market.","Go to the night market.","You go to the night market."],"answer":0,"explainZh":"Let's + 动词原形 是「我们一起……吧」。Go to the night market. 是祈使句，让对方自己去，像在下命令；You go… 也只是在说对方。"},
+    {"id":"q3g-u1-29","unit":1,"tag":"polite","type":"choice","prompt":"Would you like to join us for dinner on Friday? —（你很想去）___","options":["I'd love to. What time?","I'd love. What time?","Yes, I do. What time?"],"answer":0,"explainZh":"接受邀请说 I'd love to.，句末的 to 不能省。Yes, I do. 回答的是 Do you like…?（你喜不喜欢），不是接受邀请。"},
+    {"id":"q3g-u1-30","unit":1,"tag":"polite","type":"cloze","sentence":"Would you like ___ (come) over for lunch on Sunday?","answers":["to come"],"hintZh":"填两个词。","explainZh":"邀请别人：Would you like to + 动词原形…?。to 不能少：Would you like to come over…?。"},
+    {"id":"q3g-u1-31","unit":1,"tag":"polite","type":"choice","prompt":"Do you like eating out? 这句话是在：","options":["问对方平时喜不喜欢下馆子","邀请对方今天一起下馆子","问对方昨天有没有下馆子"],"answer":0,"explainZh":"Do you like + -ing? 问的是平时的喜好。要邀请别人，说 Would you like to eat out with me tonight?；问过去说 Did you eat out yesterday?。"},
+    {"id":"q3g-u1-32","unit":1,"tag":"polite","type":"choice","prompt":"你想请新邻居星期六来家里吃晚饭。哪一句最合适？","options":["Would you like to come over for dinner on Saturday?","Do you like coming over for dinner on Saturday?","You come over for dinner on Saturday."],"answer":0,"explainZh":"邀请用 Would you like to + 动词原形?。Do you like coming…? 问的是喜好，不是邀请；You come over… 听起来像在下命令。"},
+    {"id":"q3g-u1-33","unit":1,"tag":"polite","type":"cloze","sentence":"Thanks for the invitation, but I'm ___ I can't. I'm visiting my grandparents that day.","answers":["afraid"],"hintZh":"「恐怕」，填一个词。","explainZh":"婉拒邀请用 I'm afraid I can't.（恐怕我去不了），比直接说 No. 柔和得多。顺序是：先道谢，再说 I'm afraid I can't，最后说理由。"},
+    {"id":"q3g-u1-34","unit":1,"tag":"polite","type":"choice","prompt":"Would you like to come to the exhibition with us? — ___","options":["Thanks, I'd like that.","Thanks, I like it.","Thanks, I'd like."],"answer":0,"explainZh":"Thanks, I'd like that. 是接受邀请（我很乐意）。I like it. 说的是平时喜欢某个东西；I'd like 后面不能空着，要说 I'd like that. 或 I'd like to.。"}
+  ],
+  "listening": [
+    {
+      "id": "q3l-u1-01", "unit": 1, "titleZh": "约周六下午", "tag": "future",
+      "lines": [
+        { "speaker": "Nina", "en": "Hi, Lee. Are you free on Saturday?", "say": null },
+        { "speaker": "Lee", "en": "Let me check my calendar. I'm getting a haircut in the morning, but I'm free in the afternoon.", "say": null },
+        { "speaker": "Nina", "en": "Great. Why don't we go to the art exhibition downtown?", "say": null },
+        { "speaker": "Lee", "en": "Good idea. How about meeting at two?", "say": null },
+        { "speaker": "Nina", "en": "I'm afraid I can't make it at two. I'm having lunch with my cousin. What about four?", "say": null },
+        { "speaker": "Lee", "en": "That works for me. And we could eat out after that.", "say": null },
+        { "speaker": "Nina", "en": "OK. I'll find a good place nearby.", "say": null },
+        { "speaker": "Lee", "en": "Sounds good. See you on Saturday!", "say": null }
+      ],
+      "questions": [
+        { "id": "q3l-u1-01-q1", "type": "choice", "promptZh": "Lee 星期六上午要做什么？", "options": ["去理发", "吃午饭", "去看展览"], "answer": 0, "explainZh": "Lee 说：I'm getting a haircut in the morning. 现在进行时加 in the morning，说的是星期六上午约好的事。" },
+        { "id": "q3l-u1-01-q2", "type": "cloze", "sentence": "Nina and Lee are going to meet at ___ o'clock.", "answers": ["four", "4"], "explainZh": "Lee 先提两点，Nina 说两点要和表亲吃午饭（I'm afraid I can't make it at two），改成四点：What about four? Lee 说 That works for me." },
+        { "id": "q3l-u1-01-q3", "type": "choice", "promptZh": "看完展览以后他们要去吃饭。谁答应去找吃饭的地方？", "options": ["Nina", "Lee", "Nina 的表亲"], "answer": 0, "explainZh": "Nina 说：I'll find a good place nearby. 这是她当场答应下来的事，所以用 I'll。" }
+      ]
+    },
+    {
+      "id": "q3l-u1-02", "unit": 1, "titleZh": "派对前的电话", "tag": "future",
+      "lines": [
+        { "speaker": "Ben", "en": "Hi, Anna. It's Ben. Are you ready for the party tonight?", "say": null },
+        { "speaker": "Anna", "en": "Not yet! The guests are coming at seven, and we don't have any drinks.", "say": null },
+        { "speaker": "Ben", "en": "Don't worry. I'll bring some. I'm going to the store now.", "say": null },
+        { "speaker": "Anna", "en": "Thanks! Oh, and can you come early? The table is really heavy, and I can't move it.", "say": null },
+        { "speaker": "Ben", "en": "Sure. I'll come at six and help you with it.", "say": null },
+        { "speaker": "Anna", "en": "That's very kind of you.", "say": null },
+        { "speaker": "Ben", "en": "No problem. See you at six!", "say": null }
+      ],
+      "questions": [
+        { "id": "q3l-u1-02-q1", "type": "cloze", "sentence": "The guests are coming at ___.", "answers": ["seven", "7", "7:00", "seven o'clock", "7 o'clock", "7 pm", "7pm", "7 p.m", "7:00 pm", "7:00pm", "7:00 p.m", "seven pm", "seven p.m"], "explainZh": "Anna 说：The guests are coming at seven. 客人七点到。Ben 六点到，是为了提前帮忙。" },
+        { "id": "q3l-u1-02-q2", "type": "choice", "promptZh": "Ben 要带什么？", "options": ["饮料", "蛋糕", "椅子"], "answer": 0, "explainZh": "Anna 说家里没有饮料（we don't have any drinks），Ben 说：Don't worry. I'll bring some. some 指的就是 drinks。" },
+        { "id": "q3l-u1-02-q3", "type": "choice", "promptZh": "Anna 为什么请 Ben 早点来？", "options": ["桌子太重，她一个人搬不动", "她还没买蛋糕", "她不知道客人几点到"], "answer": 0, "explainZh": "Anna 说：The table is really heavy, and I can't move it. Ben 答应六点来帮她：I'll come at six and help you with it." }
+      ]
+    },
+    {
+      "id": "q3l-u1-03", "unit": 1, "titleZh": "邀请和改期", "tag": "polite",
+      "lines": [
+        { "speaker": "Mia", "en": "Lee, we're having a picnic in the park on Sunday. Would you like to come?", "say": null },
+        { "speaker": "Lee", "en": "Thanks for asking, but I'm afraid I can't. My cousin's wedding is on Sunday.", "say": null },
+        { "speaker": "Mia", "en": "Oh, that's nice! Maybe next time, then.", "say": null },
+        { "speaker": "Lee", "en": "Are you doing anything next Saturday? We could go bowling.", "say": null },
+        { "speaker": "Mia", "en": "Sorry, I'm working on Saturday. How about Friday evening?", "say": null },
+        { "speaker": "Lee", "en": "Friday works for me. Let's go after work.", "say": null },
+        { "speaker": "Mia", "en": "Great. I'm looking forward to it.", "say": null }
+      ],
+      "questions": [
+        { "id": "q3l-u1-03-q1", "type": "choice", "promptZh": "Lee 为什么星期天去不了野餐？", "options": ["他要参加表亲的婚礼", "他星期天要上班", "他要去打保龄球"], "answer": 0, "explainZh": "Lee 说：I'm afraid I can't. My cousin's wedding is on Sunday. 他先道谢，再用 I'm afraid I can't 婉拒，然后说理由。" },
+        { "id": "q3l-u1-03-q2", "type": "cloze", "sentence": "Mia and Lee are going bowling on ___ evening.", "answers": ["Friday"], "explainZh": "Lee 提议星期六，Mia 星期六要上班（I'm working on Saturday），改成 Friday evening，Lee 说 Friday works for me." },
+        { "id": "q3l-u1-03-q3", "type": "choice", "promptZh": "Mia 星期六为什么不行？", "options": ["她那天要上班", "她要去野餐", "她要去参加婚礼"], "answer": 0, "explainZh": "Mia 说：Sorry, I'm working on Saturday. 现在进行时加 on Saturday，说的是已经定好的安排。" }
+      ]
+    },
+    {
+      "id": "q3l-u1-04", "unit": 1, "titleZh": "Anna 的爸妈要来成都", "tag": "future",
+      "lines": [
+        { "speaker": "Anna", "en": "Lee, my parents are coming to Chengdu next month!", "say": null },
+        { "speaker": "Lee", "en": "That's great! When are they arriving?", "say": null },
+        { "speaker": "Anna", "en": "On May 1st. They're staying for two weeks.", "say": "On May first. They're staying for two weeks." },
+        { "speaker": "Lee", "en": "What are you going to do with them?", "say": null },
+        { "speaker": "Anna", "en": "We're going to see the pandas, and on May 3rd we're having a family dinner. Would you like to come?", "say": "We're going to see the pandas, and on May third we're having a family dinner. Would you like to come?" },
+        { "speaker": "Lee", "en": "Let me check my calendar. Yes, I'm free that evening. I'd love to.", "say": null },
+        { "speaker": "Anna", "en": "Great. It's at my place at six thirty.", "say": null },
+        { "speaker": "Lee", "en": "That works for me. Can I bring something?", "say": null },
+        { "speaker": "Anna", "en": "Maybe some fruit. My mom loves fruit.", "say": null }
+      ],
+      "questions": [
+        { "id": "q3l-u1-04-q1", "type": "cloze", "sentence": "Anna's parents are arriving on May ___.", "answers": ["1st", "1", "first"], "explainZh": "Anna 说：On May 1st.（读作 May first）。日期里的数字读序数词：first、second、third…" },
+        { "id": "q3l-u1-04-q2", "type": "choice", "promptZh": "家庭晚饭是哪一天？", "options": ["5 月 3 日", "5 月 1 日", "5 月 15 日"], "answer": 0, "explainZh": "Anna 说：on May 3rd we're having a family dinner.（读作 May third）。5 月 1 日是她爸妈到成都的日子。" },
+        { "id": "q3l-u1-04-q3", "type": "choice", "promptZh": "Lee 要带什么去？", "options": ["水果", "蛋糕", "沙拉"], "answer": 0, "explainZh": "Lee 问 Can I bring something?，Anna 说：Maybe some fruit. My mom loves fruit." }
+      ]
+    }
+  ],
+  "appropriate": [
+    {
+      "id": "q3a-u1-01", "unit": 1,
+      "situationZh": "同事 Nina 有两张星期六晚上的演出票，请你一起去。可你那天晚上已经约了客户吃饭。",
+      "prompt": "I have two tickets for a show on Saturday night. Would you like to come?",
+      "options": [
+        { "en": "Thanks for asking, but I'm afraid I can't. I'm having dinner with a client on Saturday.", "level": "good", "noteZh": "先谢谢对方，用 I'm afraid I can't 代替 No，再用现在进行时说已经约好的安排，Nina 听了不会不舒服。" },
+        { "en": "No. I'm busy on Saturday.", "level": "blunt", "noteZh": "意思没错，可是开头一个 No.，也没有谢谢对方，听起来很冷。" },
+        { "en": "Thanks! What time does the show start?", "level": "wrong", "noteZh": "问演出几点开始，Nina 会以为你要去，可你那天晚上其实来不了。" }
+      ],
+      "tag": "register"
+    },
+    {
+      "id": "q3a-u1-02", "unit": 1,
+      "situationZh": "朋友 Ben 说他星期六要搬家。你那天有空，想去帮忙。",
+      "prompt": "I'm moving to my new apartment on Saturday.",
+      "options": [
+        { "en": "I'm free on Saturday. I'll come over and help you.", "level": "good", "noteZh": "先说自己那天有空，再用 I'll 主动答应帮忙，又自然又热心。" },
+        { "en": "Saturday. I help you.", "level": "blunt", "noteZh": "意思是要去帮忙，可是只有几个词，I help 也不是答应别人的说法，听起来生硬。" },
+        { "en": "I moved to a new apartment last year.", "level": "wrong", "noteZh": "你说的是自己去年搬家的事，Ben 听不出你想去帮他。" }
+      ],
+      "tag": "register"
+    },
+    {
+      "id": "q3a-u1-03", "unit": 1,
+      "situationZh": "星期五下午，同事说下班后想一起做点什么。你想建议去夜市吃街头小吃。",
+      "prompt": "It's Friday! Let's do something fun after work.",
+      "options": [
+        { "en": "Why don't we go to the night market? The street food there is really good.", "level": "good", "noteZh": "Why don't we…? 是「我们……吧，怎么样？」，提了建议又给了理由，对方很容易接受。" },
+        { "en": "Go to the night market.", "level": "blunt", "noteZh": "祈使句像在给对方下命令，也听不出是「我们一起去」。" },
+        { "en": "We went to the night market last Friday.", "level": "wrong", "noteZh": "went 是过去式，说的是上个星期五的事，同事会以为你在聊以前，不知道你在提建议。" }
+      ],
+      "tag": "register"
+    },
+    {
+      "id": "q3a-u1-04", "unit": 1,
+      "situationZh": "朋友约你明天下午见面，问你两点还是三点。你整个下午都有空，哪个时间都行。",
+      "prompt": "What time is good for you tomorrow? Two or three?",
+      "options": [
+        { "en": "I'm free all afternoon, so it's up to you.", "level": "good", "noteZh": "先说明自己整个下午都有空，再用 It's up to you. 把决定交给对方，很客气。" },
+        { "en": "Don't know. You decide.", "level": "blunt", "noteZh": "意思也是让对方定，可是 Don't know 听起来像不在乎，You decide 又像在下命令。" },
+        { "en": "I'm meeting a client at two.", "level": "wrong", "noteZh": "你说两点要见客户，朋友会以为两点不行，可其实你整个下午都有空。" }
+      ],
+      "tag": "register"
+    },
+    {
+      "id": "q3a-u1-05", "unit": 1,
+      "situationZh": "邻居请你星期天去她家吃午饭。你很想去。",
+      "prompt": "We're having a little lunch party on Sunday. Would you like to come over?",
+      "options": [
+        { "en": "That sounds great! I'd love to come. What time?", "level": "good", "noteZh": "先说听起来很好，再用 I'd love to 接受，接着问时间，邻居知道你很高兴来。" },
+        { "en": "OK. What time?", "level": "blunt", "noteZh": "只说 OK，听不出你高兴，像是不得不去。" },
+        { "en": "Yes, I do. I love your cooking.", "level": "wrong", "noteZh": "Would you like to…? 是邀请，不是问「你喜不喜欢」。Yes, I do. 回答的是 Do you like…?，邻居听不出你到底来不来。" }
+      ],
+      "tag": "register"
+    },
+    {
+      "id": "q3a-u1-06", "unit": 1,
+      "situationZh": "朋友提议明天早上六点去爬山。你觉得太早了，想晚一点出发。",
+      "prompt": "Let's go hiking tomorrow. How about six in the morning?",
+      "options": [
+        { "en": "I'm not sure about six. It's really early. How about eight instead?", "level": "good", "noteZh": "先用 I'm not sure about… 委婉地说不太行，给出理由，再用 How about … instead? 提另一个时间。" },
+        { "en": "No. Six is too early.", "level": "blunt", "noteZh": "意思对，可是开头一个 No.，也没提别的时间，对方只能再来问你。" },
+        { "en": "Good idea! See you at six.", "level": "wrong", "noteZh": "你嘴上答应了六点，朋友会以为没问题；可你其实不想这么早出发。" }
+      ],
+      "tag": "register"
+    },
+    {
+      "id": "q3a-u1-07", "unit": 1,
+      "situationZh": "朋友说她的车坏了，可她明天早上要坐飞机去 Chicago。你有车，想送她去机场。",
+      "prompt": "My car isn't working, and I'm flying to Chicago tomorrow morning.",
+      "options": [
+        { "en": "Don't worry. I'll drive you to the airport.", "level": "good", "noteZh": "先说 Don't worry 安慰对方，再用 I'll 当场主动帮忙，很暖心。" },
+        { "en": "OK. I drive you.", "level": "blunt", "noteZh": "意思是要送她，可是太短，I drive 也不是答应别人的说法，听起来生硬。" },
+        { "en": "Are you going to drive to the airport?", "level": "wrong", "noteZh": "她刚说车坏了，你还问她是不是自己开车去，听起来你没在听，也没说要帮她。" }
+      ],
+      "tag": "register"
+    },
+    {
+      "id": "q3a-u1-08", "unit": 1,
+      "situationZh": "朋友约你星期五晚上一起吃饭。你那天要加班，星期六有空。",
+      "prompt": "Are you free on Friday evening? Let's have dinner.",
+      "options": [
+        { "en": "I'm afraid I can't make it on Friday. I'm working late. Are you free on Saturday?", "level": "good", "noteZh": "说清楚星期五不行和原因，再问对方星期六有没有空，饭还能吃成。" },
+        { "en": "Not Friday. Saturday.", "level": "blunt", "noteZh": "意思到了，可是只有几个词，像在下通知，也没说原因。" },
+        { "en": "I worked late on Friday.", "level": "wrong", "noteZh": "worked 是过去式，朋友会以为你在说上个星期五，还是不知道这个星期五你能不能来。" }
+      ],
+      "tag": "register"
+    },
+    {
+      "id": "q3a-u1-09", "unit": 1,
+      "situationZh": "同事告诉你，她这个周末要去海边。你想表示感兴趣，接着聊下去。",
+      "prompt": "I'm going to the beach this weekend.",
+      "options": [
+        { "en": "That sounds fun! Who are you going with?", "level": "good", "noteZh": "先说 That sounds fun!，再问一个跟她的计划有关的问题，她会愿意多说几句。" },
+        { "en": "Oh. Nice.", "level": "blunt", "noteZh": "只说两个词，听起来没什么兴趣，像是不想聊，对方很难接下去。" },
+        { "en": "Did you have a good time?", "level": "wrong", "noteZh": "Did you…? 问的是已经发生的事，好像她已经去过了，可她说的是这个周末的计划。" }
+      ],
+      "tag": "register"
+    },
+    {
+      "id": "q3a-u1-10", "unit": 1,
+      "situationZh": "朋友提醒你：电影七点开始，别迟到。你想让他放心。",
+      "prompt": "The movie starts at seven. Please don't be late!",
+      "options": [
+        { "en": "Don't worry, I won't. I'll be there at six thirty.", "level": "good", "noteZh": "I won't 是答应对方不会迟到，再说一个具体的时间，朋友就放心了。" },
+        { "en": "I know, I know.", "level": "blunt", "noteZh": "同一句话说两遍，听起来不耐烦，像嫌对方啰嗦。" },
+        { "en": "I'm not late.", "level": "wrong", "noteZh": "I'm not late. 说的是「我现在没迟到」，不是答应以后不迟到。答应别人要用 won't。" }
+      ],
+      "tag": "register"
+    },
+    {
+      "id": "q3a-u1-11", "unit": 1,
+      "situationZh": "同事请你下班后和大家一起去打保龄球。可你今晚要和爸妈吃饭。",
+      "prompt": "We're going bowling after work. Do you want to join us?",
+      "options": [
+        { "en": "Thanks! That sounds fun, but I can't tonight. I'm having dinner with my parents. Maybe next time!", "level": "good", "noteZh": "先道谢，说听起来不错，再说今晚不行和原因，最后一句 Maybe next time! 让同事知道你下次愿意去。" },
+        { "en": "No. Not tonight.", "level": "blunt", "noteZh": "意思是今晚不行，可是开头一个 No.，不说原因，也没有谢谢对方，听起来很冷。" },
+        { "en": "Sure! I'm having dinner with my parents tonight.", "level": "wrong", "noteZh": "先说 Sure! 像是答应了，接着又说有安排，同事不知道你到底来不来。" }
+      ],
+      "tag": "register"
+    },
+    {
+      "id": "q3a-u1-12", "unit": 1,
+      "situationZh": "朋友说她这个周末没事做，很无聊。你想约她一起出去吃饭。",
+      "prompt": "I have nothing to do this weekend. It's so boring.",
+      "options": [
+        { "en": "How about eating out on Saturday? There's a good place nearby.", "level": "good", "noteZh": "How about + -ing? 是提一个建议，再加一句理由，听起来很友好。" },
+        { "en": "Eat out with me on Saturday.", "level": "blunt", "noteZh": "意思是约她，可是祈使句像在命令，不像在邀请。" },
+        { "en": "Me, too. I'm boring.", "level": "wrong", "noteZh": "I'm boring. 是「我这个人很没意思」；想说「我也觉得无聊」要说 I'm bored.。而且你也没提出一起出去。" }
+      ],
+      "tag": "register"
+    },
+    {
+      "id": "q3a-u1-13", "unit": 1,
+      "situationZh": "朋友星期六办派对，请你去。你想答应，并主动带点吃的。",
+      "prompt": "I'm having a party on Saturday. Can you come?",
+      "options": [
+        { "en": "Sure, I'd love to! I'll bring some snacks.", "level": "good", "noteZh": "先用 I'd love to 高兴地答应，再用 I'll 主动说要带零食，朋友会很开心。" },
+        { "en": "Yes. Snacks. I bring.", "level": "blunt", "noteZh": "意思到了，可是一个词一个词地蹦出来，I bring 也不是答应别人的说法（要说 I'll bring），听起来很生硬。" },
+        { "en": "Sure! I brought some snacks.", "level": "wrong", "noteZh": "brought 是过去式，好像你已经把零食带来了，朋友会听糊涂。要说以后会带，用 I'll bring。" }
+      ],
+      "tag": "register"
+    }
+  ]
+}

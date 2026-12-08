@@ -14,6 +14,8 @@ const TYPE_ZH = {
   dictation: '听写',
   listenPick: '听音选意',
   transform: '句子变形',
+  combine: '句子合并',
+  appropriate: '怎么说更得体',
 }
 
 /** What the learner has to hear to answer, or null when the exercise doesn't depend on sound. */

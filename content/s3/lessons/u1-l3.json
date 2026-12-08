@@ -1,0 +1,153 @@
+{
+  "id": "s3-u1-l3",
+  "stage": 3,
+  "unit": 1,
+  "order": 3,
+  "titleZh": "交给我吧",
+  "titleEn": "Leave it to me",
+  "canDo": [
+    "我能用 I'll 当场决定、主动帮忙：Don't worry. I'll help you. No candles? I'll go and get some.",
+    "我能用 I won't… I promise. 答应别人，用 That's very kind of you. 感谢别人的帮忙。",
+    "我能分清 will（说话时才决定）和 be going to（早就打算好的事）。"
+  ],
+  "dialogue": {
+    "titleZh": "星期六下午，在 Anna 家准备 Mia 的惊喜生日派对",
+    "lines": [
+      { "speaker": "A", "name": "Anna", "en": "The guests are coming at seven, and I'm not ready!", "zh": "客人七点就到了，我还没准备好！", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Don't worry. I'll help you.", "zh": "别担心，我来帮你。", "say": null,
+        "alts": ["Don't worry. I'll help.", "Don't worry, I'll help you."],
+        "choices": [
+          { "en": "Don't worry. I'll help you.", "level": "good", "noteZh": "先安慰对方，再用 I'll 当场主动帮忙，Anna 一下子就放心了。" },
+          { "en": "OK. I help.", "level": "blunt", "noteZh": "想帮忙的意思对，可是太短，还少了 'll，听起来生硬。" },
+          { "en": "I'm going to help you next week.", "level": "wrong", "noteZh": "Anna 现在就需要帮忙；going to 和 next week 说的是早就安排好的、以后的事。" }
+        ]
+      },
+      { "speaker": "A", "name": "Anna", "en": "Thanks. I made a cake this morning, but we don't have any candles!", "zh": "谢谢。我今天早上做了蛋糕，可是我们没有蜡烛！", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "I'll go to the store and get some.", "zh": "我去商店买一些。", "say": null,
+        "alts": ["I'll go and get some.", "I'll go to the store and buy some."]
+      },
+      { "speaker": "A", "name": "Anna", "en": "Great. The plates, forks and knives are in that box, but it's really heavy.", "zh": "太好了。盘子、叉子和刀都在那个箱子里，可是箱子很重。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Leave it to me. I'll carry it. And I'll set the table, too.", "zh": "交给我吧。我来搬。桌子我也来摆。", "say": null,
+        "alts": ["Leave it to me. I'll carry it, and I'll set the table, too."]
+      },
+      { "speaker": "A", "name": "Anna", "en": "That's very kind of you. Who's bringing the salad?", "zh": "你真好。谁带沙拉来？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Nina is. I'll call her now. Maybe she can bring some snacks, too.", "zh": "Nina 带。我现在就给她打电话。也许她还能带点零食来。", "say": null,
+        "alts": ["Nina is. I'll call her now."]
+      },
+      { "speaker": "A", "name": "Anna", "en": "Remember, it's a surprise. Don't tell Mia!", "zh": "记住，这是个惊喜。别告诉 Mia！", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "I won't. I promise.", "zh": "我不会说的，我保证。", "say": null,
+        "alts": ["I won't tell her. I promise.", "I won't tell Mia. I promise."],
+        "choices": [
+          { "en": "I won't. I promise.", "level": "good", "noteZh": "用 I won't 答应以后不做这件事，再加 I promise，听起来很可靠。" },
+          { "en": "OK, OK.", "level": "blunt", "noteZh": "意思是答应了，可是连说两个 OK 听起来不耐烦，好像嫌 Anna 啰嗦。" },
+          { "en": "I don't tell.", "level": "wrong", "noteZh": "一般现在时说的是平时的习惯，不是答应这一次；答应别人以后不做某事要说 I won't。" }
+        ]
+      }
+    ]
+  },
+  "roleplay": {
+    "learner": "B",
+    "sceneZh": "你是 Lee。星期六下午，你在 Anna 家帮她给 Mia 准备惊喜生日派对，客人七点就要到了，还有很多事没做。",
+    "goalsZh": ["用 I'll… 主动帮忙", "听到问题当场决定怎么办：没有蜡烛、箱子太重", "答应 Anna 不告诉 Mia"]
+  },
+  "newItems": {
+    "A": ["ch_leave_it_to_me", "ch_thats_very_kind_of_you", "ch_i_wont_be_late", "lx_guest", "lx_surprise", "lx_candle", "lx_heavy", "lx_promise"],
+    "B": ["lx_cake", "lx_carry", "lx_plate", "lx_fork", "lx_knife", "lx_salad", "lx_snack", "lx_set_the_table"]
+  },
+  "grammarCardId": "g_will_offers",
+  "pron": {
+    "titleZh": "I'll 的缩读和「暗 L」；won't 和 want",
+    "pointsZh": [
+      "I'll 读成一个音节 /aɪl/，不读 I will 两个词。结尾的 l 是「暗 L」：舌尖轻轻抵住上齿龈，舌根往上抬，听起来有点像「欧」。you'll /juːl/、she'll /ʃiːl/、we'll /wiːl/ 也是这样。",
+      "I'll 读得轻，重音落在后面的动词上：I'll HELP you. I'll CARry it. I'll SET the TAble.",
+      "won't /woʊnt/ 的元音是 /oʊ/，嘴唇收圆；want /wɑːnt/ 的元音是张大嘴的 /ɑː/。I won't go.（我不会去）和 I want to go.（我想去）意思正好相反，一定要读清楚。",
+      "答应别人时 won't 要重读：I WON'T. I PROMise."
+    ],
+    "examples": [
+      { "en": "Don't worry. I'll help you.", "ipa": "/ˈdoʊnt ˈwɝːi | aɪl ˈhelp ju/" },
+      { "en": "I'll carry it.", "ipa": "/aɪl ˈkæri ɪt/" },
+      { "en": "I won't. I promise.", "ipa": "/aɪ ˈwoʊnt | aɪ ˈprɑːmɪs/" },
+      { "en": "I want to go.", "ipa": "/aɪ ˈwɑːnt tə ˈɡoʊ/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s3-u1-l3-e1", "day": "A", "type": "listenPick", "itemId": "ch_leave_it_to_me", "optionIds": ["ch_leave_it_to_me", "ch_let_me_see", "ch_let_me_show_you", "ch_help_yourself"], "explainZh": "Leave it to me. 是「交给我吧」，主动揽下一件事。Let me see. 是「我看看」，Let me show you. 是「我带你看看」。", "tag": "listening" },
+    { "id": "s3-u1-l3-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "guest", "right": "客人" },
+      { "left": "surprise", "right": "惊喜" },
+      { "left": "candle", "right": "蜡烛" },
+      { "left": "heavy", "right": "重的" },
+      { "left": "promise", "right": "答应；保证" }
+    ], "tag": "vocab" },
+    { "id": "s3-u1-l3-e3", "day": "A", "type": "choice", "prompt": "朋友说：This box is really heavy. 你想帮她搬，你说：", "options": ["Leave it to me.", "Help yourself.", "Let me see."], "answer": 0, "explainZh": "Leave it to me. 是「交给我吧」。Help yourself. 是请客人随便吃，Let me see. 是「我想想 / 我看看」。", "tag": "chunk" },
+    { "id": "s3-u1-l3-e4", "day": "A", "type": "choice", "prompt": "Anna 说：I'll drive you home. 你很感激。你说：", "options": ["That's very kind of you.", "You're welcome.", "No problem."], "answer": 0, "explainZh": "别人主动帮你，用 That's very kind of you. 道谢。You're welcome. 和 No problem. 是别人谢你时的回答。", "tag": "chunk" },
+    { "id": "s3-u1-l3-e5", "day": "A", "type": "builder", "zh": "我不会告诉 Mia 的。", "words": ["I", "won't", "tell", "Mia."], "extra": ["don't", "to"], "explainZh": "答应别人以后不做某事，用 won't + 动词原形：I won't tell Mia. I don't tell Mia. 说的是平时的习惯。", "tag": "future" },
+
+    { "id": "s3-u1-l3-e6", "day": "B", "type": "choice", "prompt": "There's no milk for the coffee. — Don't worry. ___", "options": ["I'll get some.", "I get some.", "I got some."], "answer": 0, "explainZh": "听到没有牛奶，你当场决定去买，用 I'll + 动词原形：I'll get some. I get some. 是平时的习惯，I got some. 是已经买了。", "tag": "future" },
+    { "id": "s3-u1-l3-e7", "day": "B", "type": "choice", "prompt": "「我来帮你。」哪一句是对的？", "options": ["I'll help you.", "I'll to help you.", "I'm will help you."], "answer": 0, "explainZh": "will 后面直接跟动词原形，不加 to；will 前面也不加 am：I'll help you.", "tag": "future" },
+    { "id": "s3-u1-l3-e8", "day": "B", "type": "cloze", "sentence": "I promise. I ___ tell Mia.", "answers": ["won't", "will not"], "hintZh": "答应别人以后不做某事，用 will 的哪种形式？", "explainZh": "答应「不会」用 won't（= will not）+ 动词原形：I won't tell Mia.", "tag": "future" },
+    { "id": "s3-u1-l3-e9", "day": "B", "type": "transform", "from": "I'm going to carry the box.", "instructionZh": "Anna 刚说箱子很重，你是当场才决定帮她搬的。用 I'll 改写这句。", "answers": ["I'll carry the box.", "I will carry the box."], "hintZh": "说话这一刻才做的决定：I'll + 动词原形", "explainZh": "早就打算好的事用 going to；听到 Anna 说箱子重，当场决定帮忙，用 I'll carry the box.", "tag": "future" },
+    { "id": "s3-u1-l3-e10", "day": "B", "type": "transform", "from": "I'll tell Mia.", "instructionZh": "改成否定句：我不会告诉 Mia。", "answers": ["I won't tell Mia.", "I will not tell Mia."], "hintZh": "will 的否定有一个缩写形式。", "explainZh": "will 的否定是 will not，缩写 won't，后面的动词不变：I won't tell Mia.", "tag": "future" },
+    { "id": "s3-u1-l3-e11", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "cake", "right": "蛋糕" },
+      { "left": "carry", "right": "搬；拿着走" },
+      { "left": "plate", "right": "盘子" },
+      { "left": "fork", "right": "叉子" },
+      { "left": "knife", "right": "刀；餐刀" }
+    ], "explainZh": "knife 的 k 不发音，读 /naɪf/；复数是 knives。carry 是拿着东西走、搬东西：I'll carry it.（我来搬。）", "tag": "vocab" },
+    { "id": "s3-u1-l3-e12", "day": "B", "type": "choice", "prompt": "Lee is putting plates, forks and knives on the table. He is ___.", "options": ["setting the table", "making a cake", "waiting for a table"], "answer": 0, "explainZh": "开饭前把盘子、刀叉摆上桌叫 set the table。set 加 -ing 要双写 t：setting。", "tag": "collocation" },
+    { "id": "s3-u1-l3-e13", "day": "B", "type": "choice", "prompt": "Someone is at the door. — ___", "options": ["I'll get it.", "I'm going to get it next week.", "I got it."], "answer": 0, "explainZh": "有人敲门或电话响了，说 I'll get it.（我去开 / 我去接），这是当场决定。next week 说的是以后的打算，I got it. 是过去时。", "tag": "future" },
+    { "id": "s3-u1-l3-e14", "day": "B", "type": "listenPick", "itemId": "lx_set_the_table", "optionIds": ["lx_set_the_table", "lx_take_a_day_off", "lx_get_a_haircut", "lx_make_plans"], "explainZh": "set the table 是摆餐具准备开饭，table 重读。take a day off 是请一天假，get a haircut 是理发，make plans 是做计划。", "tag": "listening" },
+    { "id": "s3-u1-l3-e15", "day": "B", "type": "appropriate", "situationZh": "同事抱着好几个箱子往会议室走，看起来很吃力。你想帮她。", "prompt": null, "options": [
+      { "en": "Those look heavy. I'll carry some for you.", "level": "good", "noteZh": "先说箱子看着很重，再用 I'll 主动帮忙，自然又友好。" },
+      { "en": "Give them to me.", "level": "blunt", "noteZh": "想帮忙的意思对，可是祈使句听起来像在下命令，有点冲。" },
+      { "en": "Are those heavy?", "level": "wrong", "noteZh": "只是在问重不重，没说要帮忙，同事还得自己搬。" }
+    ], "tag": "register" },
+
+    { "id": "s3-u1-l3-e16", "day": "C", "type": "dictation", "text": "Don't worry. I'll help you.", "hintZh": "五个词，主动帮忙。", "explainZh": "Don't 和 I'll 都有撇号。I'll 读 /aɪl/，很轻，但要写出来。", "tag": "dictation" },
+    { "id": "s3-u1-l3-e17", "day": "C", "type": "dictation", "text": "I won't be late. I promise.", "hintZh": "六个词，答应别人准时到。", "explainZh": "won't 读 /woʊnt/，别写成 want；be 不能漏：won't be late。", "tag": "dictation" },
+    { "id": "s3-u1-l3-e18", "day": "C", "type": "transform", "from": "We don't have any snacks.", "instructionZh": "朋友说「我们没有零食了」。你当场答应去买：用 I'll go to the store and… 回答他：我去商店买一些。", "answers": ["I'll go to the store and buy some.", "I'll go to the store and get some.", "I will go to the store and buy some.", "I will go to the store and get some.", "I'll go to the store and buy some snacks.", "I'll go to the store and get some snacks.", "I will go to the store and buy some snacks.", "I will go to the store and get some snacks."], "hintZh": "I'll 后面接动词原形，and 后面再接一个动词原形；「一些」用 some。", "explainZh": "当场决定去做的事用 I'll + 动词原形：I'll go to the store and get some. and 后面的 get / buy 也用原形；这里是肯定句，用 some，不用 any。", "tag": "future" },
+    { "id": "s3-u1-l3-e19", "day": "C", "type": "choice", "prompt": "读物里，Mia 以为今晚是什么安排？", "options": ["只和 Anna 一起吃晚饭", "去 Anna 家开派对", "和 Ben 坐出租车去看电影"], "answer": 0, "explainZh": "读物里说：She thinks it's a quiet dinner with Anna, and she doesn't know about the party. 派对是给她的惊喜，她自己不知道；七点一刻她一个人坐出租车来。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Surprise!",
+    "titleZh": "惊喜！",
+    "sentences": [
+      { "en": "It's six thirty on Saturday evening.", "zh": "星期六晚上六点半。" },
+      { "en": "Tonight, some friends are getting together at Anna's apartment for Mia's birthday.", "zh": "今晚，几个朋友要在 Anna 的公寓聚一聚，给 Mia 过生日。" },
+      { "en": "Lee is setting the table with plates, forks, knives and a lot of candles.", "zh": "Lee 在摆桌子：盘子、叉子、刀，还有很多蜡烛。" },
+      { "en": "Nina is here with a big salad and some snacks.", "zh": "Nina 带着一大盆沙拉和一些零食来了。" },
+      { "en": "Anna made a big cake this morning.", "zh": "Anna 今天早上做了一个大蛋糕。" },
+      { "en": "The guests are coming at seven, and Mia is coming at seven thirty.", "zh": "客人七点到，Mia 七点半到。" },
+      { "en": "She thinks it's a quiet dinner with Anna, and she doesn't know about the party.", "zh": "她以为只是和 Anna 安安静静吃顿晚饭，不知道有派对。" },
+      { "en": "At seven fifteen, Mia calls Anna.", "zh": "七点一刻，Mia 给 Anna 打电话。" },
+      { "en": "\"I'm in a taxi. I'll be there in ten minutes!\"", "zh": "「我在出租车上，十分钟后到！」" },
+      { "en": "\"OK, everyone,\" Anna says. \"Turn off the lights. I'll open the door.\"", "zh": "「好了，大家，」Anna 说，「把灯关上。我去开门。」" },
+      { "en": "\"And I'll bring the cake,\" Lee says.", "zh": "「蛋糕我来端，」Lee 说。" },
+      { "en": "The door opens, and Mia walks in.", "zh": "门开了，Mia 走了进来。" },
+      { "en": "\"Surprise!\" everyone says.", "zh": "「惊喜！」大家一起喊。" },
+      { "en": "Mia can't believe it.", "zh": "Mia 简直不敢相信。" },
+      { "en": "\"Thank you so much, everyone! I won't forget this night!\"", "zh": "「太谢谢大家了！今晚我永远不会忘记！」" }
+    ]
+  },
+  "output": {
+    "promptZh": "朋友下周搬家。说或写 3 句你能帮的忙（I'll…），再加 1 句你答应的事（I won't…）。",
+    "templates": ["Don't worry. I'll ___.", "I'll bring ___.", "I'll ___ for you.", "I won't ___. I promise."],
+    "checklistZh": [
+      "主动帮忙用 I'll + 动词原形",
+      "will 后面不加 to，前面不加 am：不写 I will to help、I'm will help",
+      "答应「不会」用 won't + 动词原形",
+      "每句说一件具体的事：搬什么、带什么"
+    ],
+    "anchors": {
+      "fail": { "en": "I will to carry the boxes. I'm will bring some snacks. I don't late.", "noteZh": "will 后面直接跟动词：I'll carry；I'm will 多了 am；答应不迟到要说 I won't be late。" },
+      "pass": { "en": "Don't worry. I'll carry the boxes. I'll bring some snacks and drinks. I won't be late. I promise.", "noteZh": "达标：三句 I'll + 动词原形，一句 I won't 答应对方，意思清楚。" },
+      "good": { "en": "Don't worry, leave it to me. I'll carry the heavy boxes, and I'll clean the kitchen for you. I'll bring some plates and snacks for lunch. I won't be late. I promise.", "noteZh": "优秀：用 leave it to me 开头，每句都是具体的帮忙；用上了本课的 heavy、plate、snack、promise。" }
+    }
+  }
+}

@@ -6,10 +6,11 @@ import { fillGap, langOf } from '../../lib/compare'
 import { WRITING_LEVELS, weakTagLinks } from '../../lib/gates'
 import AudioButton from '../AudioButton'
 
-/** "第 1 单元第 3 课：你做什么工作" from the lesson id s1-u1-l3 (S2 lessons: "S2 第 1 单元…"). */
+/** "第 1 单元第 3 课：你做什么工作" from the lesson id s1-u1-l3 (S2 / S3 lessons: "S2 第 1 单元…"). */
 function lessonName(lesson) {
   const m = /-u(\d+)-l(\d+)$/.exec(lesson.id)
-  const stage = lesson.id.startsWith('s2-') ? 'S2 ' : ''
+  const sm = /^s(\d+)-/.exec(lesson.id)
+  const stage = sm && sm[1] !== '1' ? `S${sm[1]} ` : ''
   return m ? `${stage}第 ${m[1]} 单元第 ${m[2]} 课：${lesson.titleZh}` : lesson.titleZh
 }
 
@@ -112,7 +113,7 @@ export function MissedQuestions({ questions, answers, limit = 4, dialogues = nul
   )
 }
 
-/** Grammar to review: each weak tag with its grammar cards and the S1 lessons that teach them. */
+/** Grammar to review: each weak tag with its grammar cards and the lessons that teach them. */
 export function GrammarReview({ testId, weakTags }) {
   const links = weakTagLinks(
     testId,

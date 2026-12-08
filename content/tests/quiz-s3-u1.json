@@ -1,0 +1,23 @@
+{
+  "id": "quiz_s3_u1",
+  "kind": "quiz",
+  "stage": 3,
+  "unit": 1,
+  "afterLessonId": "s3-u1-l5",
+  "titleZh": "S3 第 1 单元小测",
+  "minutes": 10,
+  "passTotal": 0.7,
+  "retestDays": 1,
+  "sections": [
+    { "id": "vocab", "titleZh": "词汇和短语", "skill": "vocab", "count": 8, "draw": { "s3Unit": 1 } },
+    { "id": "grammar", "titleZh": "语法", "skill": "grammar", "bank": "quiz-s3", "unit": 1, "count": 8 },
+    { "id": "listening", "titleZh": "听一段对话", "skill": "dialogue", "bank": "quiz-s3", "unit": 1, "count": 1 },
+    { "id": "appropriate", "titleZh": "怎么说更得体", "skill": "appropriate", "bank": "quiz-s3", "unit": 1, "count": 3 }
+  ],
+  "tagCards": {
+    "future": ["g_going_to", "g_present_cont_future", "g_will_offers"],
+    "verb-pattern": ["g_suggestions", "g_invitations"],
+    "polite": ["g_invitations"],
+    "register": ["g_suggestions", "g_invitations"]
+  }
+}

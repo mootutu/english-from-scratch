@@ -22,6 +22,10 @@ export function defaultState() {
       mistakesPushedAt: null,
       // 我的名片 (#/me): { name, from, city, job, family, like } — all optional strings
       profile: {},
+      // 中文支架 (README "M4a additions"): 'auto' (by stage) | 'zh' (always shown) | 'zh-hidden' (collapsed); lib/scaffold.js
+      scaffold: 'auto',
+      // S3 writing-block days (0 = Sunday): Today shows an open email task as a main step on these days
+      writingDays: [3, 6],
     },
     // srs['itemId:face'] = { kind, card: <ts-fsrs Card with ISO dates>, retired? }
     srs: {},
@@ -34,6 +38,8 @@ export function defaultState() {
       tests: {},
       // readers[readerId] = { doneAt, score }   S1 graded readers (see lib/readers.js)
       readers: {},
+      // roleplay[lessonId] = { doneAt, best, last, mode: 'speech' | 'choose' }   S3 role-play (#/dialogue/:id)
+      roleplay: {},
     },
     // exposure[itemId] = number of times the learner met a learnt word in a finished reader/story
     exposure: {},
@@ -137,7 +143,14 @@ function normalize(parsed) {
     version: 1,
     settings: { ...base.settings, ...obj(parsed.settings, {}) },
     srs: obj(parsed.srs, base.srs),
-    progress: { ...base.progress, ...progress, lessons: obj(progress.lessons, {}), tests: obj(progress.tests, {}), readers: obj(progress.readers, {}) },
+    progress: {
+      ...base.progress,
+      ...progress,
+      lessons: obj(progress.lessons, {}),
+      tests: obj(progress.tests, {}),
+      readers: obj(progress.readers, {}),
+      roleplay: obj(progress.roleplay, {}),
+    },
     pairs: obj(parsed.pairs, base.pairs),
     exposure: obj(parsed.exposure, base.exposure),
     portfolio: Array.isArray(parsed.portfolio) ? parsed.portfolio : [],
