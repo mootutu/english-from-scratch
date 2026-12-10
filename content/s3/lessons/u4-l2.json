@@ -1,0 +1,139 @@
+{
+  "id": "s3-u4-l2",
+  "stage": 3,
+  "unit": 4,
+  "order": 17,
+  "titleZh": "今天我去不了",
+  "titleEn": "I can't come in today",
+  "canDo": [
+    "打电话请病假时，我能礼貌地开头：I'm afraid I can't come in today.，再说明原因。",
+    "我能用 have to / has to 说必须做的事和医生的要求：The doctor says I have to stay home for two days.",
+    "我能看懂药品说明里的 must：You must take these pills after meals."
+  ],
+  "dialogue": {
+    "titleZh": "星期二早上八点，Lee 在家给 Anna 打电话",
+    "lines": [
+      {
+        "speaker": "A", "name": "Lee", "en": "Hi Anna, it's Lee. I'm afraid I can't come in today.", "zh": "嗨，Anna，我是 Lee。不好意思，我今天来不了了。", "say": null,
+        "alts": ["Hi Anna, this is Lee. I'm afraid I can't come in today.", "Hi Anna, it's Lee. Sorry, I can't come in today.", "Hi, Anna. It's Lee. I'm afraid I can't come in today."],
+        "choices": [
+          { "en": "Hi Anna, it's Lee. I'm afraid I can't come in today.", "level": "good", "noteZh": "先打招呼、说你是谁，再用 I'm afraid… 说坏消息，听起来柔和、有礼貌。" },
+          { "en": "I'm sick. No work today.", "level": "blunt", "noteZh": "意思对，可是像在发通知，没打招呼，也没有 I'm afraid 这样的缓和，Anna 会觉得你很冲。" },
+          { "en": "Hi Anna, it's Lee. I was sick yesterday.", "level": "wrong", "noteZh": "was 和 yesterday 说的是昨天的事，Anna 会以为你已经好了，今天照常来上班。" }
+        ]
+      },
+      { "speaker": "B", "name": "Anna", "en": "Oh no. What's wrong?", "zh": "哎呀。怎么了？", "say": null },
+      {
+        "speaker": "A", "name": "Lee", "en": "I have a fever and a bad cough. I saw the doctor last night, and he says I have to stay home for two days.", "zh": "我发烧，咳得很厉害。昨晚我去看了医生，他说我得在家待两天。", "say": null,
+        "alts": ["I have a fever and a bad cough. I saw the doctor last night. He says I have to stay home for two days.", "I have a fever and a bad cough. I saw a doctor last night, and he says I have to stay home for two days.", "I have a bad cold and a fever. I saw the doctor last night, and he says I have to stay home for two days."]
+      },
+      { "speaker": "B", "name": "Anna", "en": "I'm sorry to hear that. Do you have to take any medicine?", "zh": "那可真糟糕。你得吃药吗？", "say": null },
+      {
+        "speaker": "A", "name": "Lee", "en": "Yes. He gave me a prescription, so I got some pills at the pharmacy. I have to take them three times a day.", "zh": "要吃。他给我开了处方，我在药店拿了药。一天得吃三次。", "say": null,
+        "alts": ["Yes. The doctor gave me a prescription, so I got some pills at the pharmacy. I have to take them three times a day.", "Yes. He gave me a prescription, and I got some pills at the pharmacy. I have to take them three times a day."]
+      },
+      { "speaker": "B", "name": "Anna", "en": "OK. You must get some rest. Don't worry about work.", "zh": "好。你一定要好好休息，工作的事别担心。", "say": null },
+      {
+        "speaker": "A", "name": "Lee", "en": "Thanks. Could you tell the boss, please?", "zh": "谢谢。你能帮我跟老板说一声吗？", "say": null,
+        "alts": ["Thanks. Could you tell the boss for me, please?", "Thanks. Could you please tell the boss?", "Thank you. Could you tell the boss, please?", "Thanks. Can you tell the boss, please?"],
+        "choices": [
+          { "en": "Thanks. Could you tell the boss, please?", "level": "good", "noteZh": "先道谢，再用 Could you…, please? 请同事帮忙，礼貌又清楚。" },
+          { "en": "Tell the boss.", "level": "blunt", "noteZh": "意思对，可是祈使句像在给同事派任务，Anna 帮你是情分，要用请求的语气。" },
+          { "en": "Thanks. Did you tell the boss?", "level": "wrong", "noteZh": "Did you…? 问的是她已经说了没有，Anna 会奇怪：你刚打电话来，我怎么会已经说了？她也听不出你在请她帮忙。" }
+        ]
+      },
+      { "speaker": "B", "name": "Anna", "en": "Sure, I'll tell him. Do you have to see the doctor again?", "zh": "当然，我会告诉他。你还得再去看医生吗？", "say": null },
+      {
+        "speaker": "A", "name": "Lee", "en": "Yes, I made an appointment for a checkup on Thursday. I'll send you a doctor's note, too.", "zh": "要去，我约了星期四复查。我也会把病假条发给你。", "say": null,
+        "alts": ["Yes. I made an appointment for a checkup on Thursday. I'll send you a doctor's note, too.", "Yes, I have an appointment for a checkup on Thursday. I'll send you a doctor's note, too.", "Yes, I made an appointment for a checkup on Thursday. I'll email you a doctor's note, too."]
+      },
+      { "speaker": "B", "name": "Anna", "en": "Great. Take care, and get well soon!", "zh": "好的。保重，祝你早日康复！", "say": null }
+    ]
+  },
+  "roleplay": {
+    "learner": "A",
+    "sceneZh": "你是 Lee。星期二早上你发烧、咳嗽，医生说你得在家待两天。你给同事 Anna 打电话请病假。",
+    "goalsZh": ["用 I'm afraid I can't come in today. 礼貌地开头", "说你哪里不舒服，用 have to 说医生的要求", "说你得怎么吃药", "请 Anna 帮你告诉老板，说你哪天复查"]
+  },
+  "newItems": {
+    "A": ["ch_i_cant_come_in_today", "ch_get_well_soon", "ch_take_care", "lx_pharmacy", "lx_prescription", "lx_pill", "lx_make_an_appointment", "lx_checkup"],
+    "B": ["lx_take_medicine", "lx_doctors_note", "lx_call_in_sick", "lx_lie_down", "lx_dizzy", "lx_throw_up", "lx_instructions", "lx_insurance"]
+  },
+  "grammarCardId": "g_have_to_must",
+  "pron": {
+    "titleZh": "have to 读 /ˈhæf tə/，must 读得轻",
+    "pointsZh": [
+      "have to 里的 v 碰到后面的 t，读成 f：/ˈhæf tə/；has to 读 /ˈhæs tə/，had to 读 /ˈhæt tə/。to 很轻，弱读成 /tə/。",
+      "比较两个 have：I have a fever. 里的 have 读 /hæv/（「有」）；I have to stay home. 里读 /hæf/（「必须」）。",
+      "must 在句子中间弱读 /məs/，t 常常听不出来，重音在后面的动词上：You must get some REST.",
+      "问句 Do I HAVE to…? 里 have 要重读，do 和 I 很轻：/də aɪ ˈhæf tə/。"
+    ],
+    "examples": [
+      { "en": "I have to stay home for two days.", "ipa": "/aɪ ˈhæf tə ˌsteɪ ˈhoʊm fər ˈtuː ˈdeɪz/" },
+      { "en": "He has to take these pills.", "ipa": "/hi ˈhæs tə ˌteɪk ðiːz ˈpɪlz/" },
+      { "en": "You must get some rest.", "ipa": "/jə məs ˌɡet səm ˈrest/" },
+      { "en": "Do you have to take any medicine?", "ipa": "/də jə ˈhæf tə ˌteɪk ˌeni ˈmedəsən/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s3-u4-l2-e1", "day": "A", "type": "listenPick", "itemId": "ch_get_well_soon", "optionIds": ["ch_get_well_soon", "ch_have_a_good_trip", "ch_good_luck", "ch_see_you_soon"], "explainZh": "Get well soon. 是对生病的人说的「祝你早日康复」，well 在这里是「身体好」。Have a good trip. 是旅途愉快，Good luck! 是祝你好运，See you soon. 是一会儿见。", "tag": "listening" },
+    { "id": "s3-u4-l2-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "pharmacy", "right": "药店" },
+      { "left": "prescription", "right": "处方" },
+      { "left": "pill", "right": "药片" },
+      { "left": "checkup", "right": "（身体）检查；复查" },
+      { "left": "make an appointment", "right": "预约（看病）" }
+    ], "tag": "vocab" },
+    { "id": "s3-u4-l2-e3", "day": "A", "type": "choice", "prompt": "你病了，早上给同事打电话。哪一句最合适？", "options": ["I'm afraid I can't come in today.", "I'm afraid I can't come over today.", "Come in, please."], "answer": 0, "explainZh": "come in 在这里是「来上班」，请假说 I can't come in today.。come over 是「到别人家来」；Come in, please. 是请别人进门。", "tag": "chunk" },
+    { "id": "s3-u4-l2-e4", "day": "A", "type": "choice", "prompt": "电话快挂的时候，同事说：Take care. 你回答：", "options": ["Thanks, I will.", "You're welcome.", "Me, too."], "answer": 0, "explainZh": "Take care. 是「保重」，回答 Thanks, I will. 或 You too.。You're welcome. 是回答别人的道谢。", "tag": "chunk" },
+    { "id": "s3-u4-l2-e5", "day": "A", "type": "builder", "zh": "我得在家待两天。", "words": ["I", "have", "to", "stay", "home", "for", "two", "days."], "extra": ["has", "staying"], "explainZh": "必须做的事：have to + 动词原形。主语是 I，用 have to，不用 has to；to 后面是原形 stay。", "tag": "modal" },
+    { "id": "s3-u4-l2-e6", "day": "A", "type": "choice", "prompt": "The doctor gave me a ___, so I took it to the pharmacy.", "options": ["prescription", "pill", "checkup"], "answer": 0, "explainZh": "医生开的、拿去药店取药的是 prescription（处方）。pill 是药片，checkup 是检查。", "tag": "vocab" },
+
+    { "id": "s3-u4-l2-e7", "day": "B", "type": "choice", "prompt": "She ___ take these pills three times a day.", "options": ["has to", "have to", "must to"], "answer": 0, "explainZh": "主语是 she，用 has to + 动词原形。must 后面不加 to。", "tag": "modal" },
+    { "id": "s3-u4-l2-e8", "day": "B", "type": "cloze", "sentence": "Do you ___ to see the doctor again?", "answers": ["have"], "hintZh": "句子里已经有 do，后面用原形。", "explainZh": "have to 的问句像普通动词一样用 do / does：Do you have to…? 不说 Have you to…?", "tag": "modal" },
+    { "id": "s3-u4-l2-e9", "day": "B", "type": "transform", "from": "You should stay home today.", "instructionZh": "这只是建议。改成「必须」：医生说了，你今天必须在家。用 have to。", "answers": ["You have to stay home today."], "hintZh": "把 should 换成 have to。", "explainZh": "should 是建议，听不听由你；have to 是必须，没有选择。have to 后面也用原形：You have to stay home.", "tag": "modal" },
+    { "id": "s3-u4-l2-e10", "day": "B", "type": "transform", "from": "He has to work on Saturday.", "instructionZh": "改成一般疑问句：他星期六得上班吗？", "answers": ["Does he have to work on Saturday?"], "hintZh": "问句用 does 开头，has 变回原形。", "explainZh": "has to 的问句：Does he have to…? does 已经表示了三单，后面用 have，不用 has。", "tag": "modal" },
+    { "id": "s3-u4-l2-e11", "day": "B", "type": "transform", "from": "I have to take medicine.", "instructionZh": "改成过去时：昨天我不得不吃药。用 yesterday 结尾。", "answers": ["I had to take medicine yesterday."], "hintZh": "have to 的过去式是哪个词？", "explainZh": "have to 的过去是 had to，所有人称都一样：I had to…, She had to…。must 没有过去式，说过去的「必须」只能用 had to。", "tag": "modal" },
+    { "id": "s3-u4-l2-e12", "day": "B", "type": "choice", "prompt": "药盒上的说明写着：You must take this medicine after meals. 意思是：", "options": ["这个药必须饭后吃。", "这个药饭后不能吃。", "这个药最好饭前吃。"], "answer": 0, "explainZh": "must + 动词原形是「必须」，常见于说明和规定。after meals 是饭后。", "tag": "modal" },
+    { "id": "s3-u4-l2-e13", "day": "B", "type": "choice", "prompt": "医生说：You have to stay in bed for two days. 和 You should stay in bed. 比，have to 表示：", "options": ["必须这样做，没有选择", "只是一个建议，可以不听", "过去已经做过的事"], "answer": 0, "explainZh": "should 是建议；have to 是必须，常常是医生、公司或规定的要求。", "tag": "modal" },
+    { "id": "s3-u4-l2-e14", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "lie down", "right": "躺下" },
+      { "left": "dizzy", "right": "头晕的" },
+      { "left": "throw up", "right": "呕吐" },
+      { "left": "instructions", "right": "（使用）说明" },
+      { "left": "insurance", "right": "保险" }
+    ], "explainZh": "lie down 的过去式是 lay down，-ing 形式是 lying down。throw up 的过去式是 threw up。", "tag": "vocab" },
+    { "id": "s3-u4-l2-e15", "day": "B", "type": "choice", "prompt": "I feel sick. I think I'm going to ___. Where's the restroom?", "options": ["throw up", "lie down", "call in sick"], "answer": 0, "explainZh": "觉得恶心、想吐，赶紧找洗手间：throw up（呕吐）。lie down 是躺下，call in sick 是打电话请病假。", "tag": "phrasal-verb" },
+    { "id": "s3-u4-l2-e16", "day": "B", "type": "cloze", "sentence": "I have a fever, so I'm going to ___ in sick today.", "answers": ["call"], "options": ["call", "take", "make"], "explainZh": "打电话请病假是固定说法 call in sick：I'm going to call in sick. 不用 take 或 make。", "tag": "collocation" },
+    { "id": "s3-u4-l2-e17", "day": "B", "type": "appropriate", "situationZh": "你发烧了，今晚的英语课去不了。你给老师打电话。", "prompt": "Hello?", "options": [
+      { "en": "Hi, it's Lee. I'm afraid I can't come to class tonight. I have a fever.", "level": "good", "noteZh": "说你是谁，用 I'm afraid… 说去不了，再说原因，老师一听就明白。" },
+      { "en": "I'm sick. No class for me tonight.", "level": "blunt", "noteZh": "意思对，可是没打招呼，也没有缓和的话，像在通知老师。" },
+      { "en": "Hi, it's Lee. I have to come to class tonight. I have a fever.", "level": "wrong", "noteZh": "have to 是「必须」，这句变成「我今晚必须来上课」，老师会以为你病了还要来。" }
+    ], "tag": "register" },
+
+    { "id": "s3-u4-l2-e18", "day": "C", "type": "dictation", "text": "I have to take these pills three times a day.", "hintZh": "十个词，说怎么吃药。", "explainZh": "have to 读 /ˈhæf tə/，听起来像 haf ta，写的时候是 have to。three times a day 是一天三次。", "tag": "dictation" },
+    { "id": "s3-u4-l2-e19", "day": "C", "type": "dictation", "text": "I'm afraid I can't come in today.", "hintZh": "七个词，打电话请假时的开头。", "explainZh": "I'm 和 can't 都有撇号；can't 读 /kænt/，比 can 长、重。", "tag": "dictation" },
+    { "id": "s3-u4-l2-e20", "day": "C", "type": "choice", "prompt": "读物里，Lee 什么时候吃药？", "options": ["一天三次，饭后", "一天两次，饭前", "只在晚上睡觉前"], "answer": 0, "explainZh": "读物里药盒上写着：You must take two pills three times a day, after meals.", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "A day at home",
+    "titleZh": "在家的一天",
+    "sentences": [
+      { "en": "It's Tuesday, and Lee is at home today.", "zh": "今天是星期二，Lee 在家。" },
+      { "en": "At eight, he called Anna and told her about his cold.", "zh": "八点，他给 Anna 打电话，说了感冒的事。" },
+      { "en": "Now he has to stay home for two days.", "zh": "现在他得在家待两天。" },
+      { "en": "Last night, Ben gave him a prescription, and Lee got his pills at a pharmacy near his home.", "zh": "昨晚 Ben 给他开了处方，Lee 在家附近的药店拿了药。" },
+      { "en": "The instructions on the box are in English and Chinese.", "zh": "药盒上的说明有英文，也有中文。" },
+      { "en": "\"You must take two pills three times a day, after meals.\"", "zh": "「每天三次，每次两片，饭后服用。」" },
+      { "en": "So Lee has to eat breakfast first.", "zh": "所以 Lee 得先吃早饭。" },
+      { "en": "He isn't hungry, but he has some porridge and drinks a lot of hot water.", "zh": "他不饿，不过还是喝了点粥，喝了很多热水。" },
+      { "en": "In the afternoon, he feels dizzy, so he lies down on the sofa.", "zh": "下午他觉得头晕，就在沙发上躺下了。" },
+      { "en": "His mom calls him. \"You have to eat more fruit!\" she says.", "zh": "妈妈给他打电话。「你得多吃水果！」她说。" },
+      { "en": "Anna sends him a message: \"Don't worry about work. Get well soon!\"", "zh": "Anna 给他发了条消息：「工作的事别担心。早日康复！」" },
+      { "en": "On Thursday, Lee has to go back to the clinic for a checkup.", "zh": "星期四，Lee 得回诊所复查。" },
+      { "en": "He made an appointment for nine o'clock, and he has to bring his insurance card.", "zh": "他约的是九点，还得带上保险卡。" },
+      { "en": "After that, he has to send a doctor's note to Anna.", "zh": "复查以后，他还得把病假条发给 Anna。" }
+    ]
+  },
+  "output": { "writeTaskId": "wt_s3_sick_day" }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "g_question_forms",
+  "stage": 3,
+  "titleZh": "疑问句的完整规则：助动词、语序、介词放句末",
+  "titleEn": "Making questions",
+  "explainZh": [
+    "中文问句的语序和陈述句一样，句末加个「吗」就行；英语问句要把一个「助动词」放到主语前面。助动词就是 be（am / is / are / was / were）、do / does / did、can / could、will 这些词。S1–S2 分别学过它们的问句（见「be 动词：否定、疑问和简短回答」「Do / Does 问句和简短回答」「过去时的问句：Did you…? Yes, I did. / No, I didn't.」），这张卡把规则放在一起。",
+    "句子里有 be、can、could、will，直接把它移到主语前面：It is near the airport. → Is it near the airport? / You can pick me up. → Can you pick me up? 进行时和 going to 也一样：Are you staying for four nights? Is Tom going to meet you?",
+    "句子里没有这些词，就在主语前面加 do / does / did，后面的动词变回原形：It includes breakfast. → Does it include breakfast?（不说 Does it includes…?）You booked a room. → Did you book a room?",
+    "特殊疑问句：疑问词放在最前面，后面还是「助动词 + 主语 + 动词」：What time does breakfast start? How much is a room per night? Where are you flying from? 不说 What time breakfast starts? 也不说 How much it is?",
+    "介词放句末。中文说「你从哪儿打来的」「这个房间是给谁订的」，英语把疑问词放到最前面，介词留在句末：Where are you calling from? Who is the room for? What dates are you looking for?",
+    "who / what 本身是主语（问「谁打了电话」「发生了什么」）时，不加 did，直接用过去式：Who called? What happened?（S2 学过，见「过去时的特殊疑问句：Where did you go? What happened?」）。Who did you call? 问的是「你给谁打了电话」，意思不一样。"
+  ],
+  "table": {
+    "head": ["陈述句", "问句", "规则"],
+    "rows": [
+      ["It is near the airport.", "Is it near the airport?", "be 移到主语前面"],
+      ["You can pick me up.", "Can you pick me up?", "can / will 移到主语前面"],
+      ["It includes breakfast.", "Does it include breakfast?", "加 do / does / did，动词变原形"],
+      ["Breakfast starts at seven.", "What time does breakfast start?", "疑问词 + 助动词 + 主语 + 动词"],
+      ["You are calling from Chengdu.", "Where are you calling from?", "介词留在句末"],
+      ["Someone called.", "Who called?", "who 是主语：不加 did"]
+    ]
+  },
+  "examples": [
+    { "en": "How much is a room per night?", "zh": "一晚多少钱？" },
+    { "en": "Does that include breakfast? — Yes, it does.", "zh": "这个价格包括早餐吗？——包括。" },
+    { "en": "What time is check-in?", "zh": "几点可以办入住？" },
+    { "en": "What dates are you looking for?", "zh": "您想订哪几天？" },
+    { "en": "Where are you calling from? — From Chengdu.", "zh": "您是从哪儿打来的？——成都。" },
+    { "en": "Can I cancel my reservation?", "zh": "我可以取消预订吗？" }
+  ],
+  "pitfallZh": "最常见的三个问题：① 忘了把助动词放到前面，说成 How much it is? / What time breakfast starts?；② 加了 does，后面的动词还加 -s，说成 Does it includes breakfast?（does 已经表示了「三单」，后面用原形）；③ 照中文语序把介词放在前面，说成 From where are you calling?。英语口语里介词留在句末：Where are you calling from?",
+  "quick": [
+    { "type": "choice", "prompt": "___ the room include breakfast?", "options": ["Does", "Is", "Do"], "answer": 0, "explainZh": "include 是普通动词，主语 the room 是三单，问句前面加 Does，后面用原形 include。" },
+    { "type": "choice", "prompt": "What time ___?", "options": ["does breakfast start", "breakfast starts", "does breakfast starts"], "answer": 0, "explainZh": "疑问词 + does + 主语 + 动词原形：What time does breakfast start?" },
+    { "type": "choice", "prompt": "Who is the room ___? — It's for my boss.", "options": ["for", "from", "at"], "answer": 0, "explainZh": "「房间是给谁的」：Who is the room for? 介词 for 留在句末。" }
+  ]
+}

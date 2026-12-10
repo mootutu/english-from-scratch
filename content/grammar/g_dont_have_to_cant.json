@@ -1,0 +1,37 @@
+{
+  "id": "g_dont_have_to_cant",
+  "stage": 3,
+  "titleZh": "don't have to（不必）和 can't（不许）",
+  "titleEn": "don't have to vs can't (and must not)",
+  "explainZh": [
+    "上一课学了 have to「必须」（见「have to / must：必须做的事」）。它的否定 don't have to / doesn't have to 意思是「不必、不用」：做也行，不做也行。You don't have to pay today.（今天不用付钱。）",
+    "「不许、不可以」美式口语用 can't：You can't use your phone in the locker room. S1 学过 can 表示「会、能」和请求（见「can：我会……，我能……」和「Can I have …? 礼貌地要东西」）；这里的 can't 说的是规定不允许。问可不可以：Can I take photos here? — No, you can't.",
+    "must not 也是「不许」，语气很重，多出现在书面规定、标牌和说明里：Members must not use phones in the locker room. 看到要懂；自己说话的时候用 can't。口语里很少说 mustn't。",
+    "最容易错的是把 don't have to 当成「不许」。中文「不用带毛巾」和「不许带吃的」只差一个字，英语差得很远：You don't have to bring a towel.（不用带）/ You can't bring food in here.（不许带）",
+    "问规定有两种问法：Do I have to…?（必须吗？）回答 Yes, you do. / No, you don't.；Can I…?（可以吗？）回答 Yes, you can. / No, you can't.",
+    "主语是 he / she 时用 doesn't have to，have 不变：She doesn't have to work on Sunday. 过去说 didn't have to：I didn't have to pay."
+  ],
+  "table": {
+    "head": ["说法", "意思", "例句"],
+    "rows": [
+      ["have to", "必须", "You have to wear sneakers."],
+      ["don't have to", "不必；不用", "You don't have to pay today."],
+      ["can't", "不许（口语）", "You can't use your phone here."],
+      ["must not", "不许（书面、标牌，只认读）", "Members must not eat in the gym."],
+      ["can", "可以", "You can use the pool."]
+    ]
+  },
+  "examples": [
+    { "en": "I'm a member, so you don't have to pay today.", "zh": "我是会员，所以你今天不用付钱。" },
+    { "en": "You can't use your phone in the locker room.", "zh": "更衣室里不许用手机。" },
+    { "en": "Do I have to bring my own towel? — No, you don't.", "zh": "我得自己带毛巾吗？——不用。" },
+    { "en": "She doesn't have to work on Sunday.", "zh": "她星期天不用上班。" },
+    { "en": "Members must not use phones in the locker room.", "zh": "（标牌）会员不得在更衣室使用手机。" }
+  ],
+  "pitfallZh": "中文「不用」和「不许」只差一个字，很容易把 don't have to 当成「不许」：You don't have to take photos here. 意思是「你不必在这里拍照」，别人听不出这里禁止拍照。说「不许」用 can't：You can't take photos here. 另外 doesn't have to 后面的 have 不变：说 She doesn't have to pay.，不说 She doesn't has to pay.",
+  "quick": [
+    { "type": "choice", "prompt": "I'm a member, so you ___ pay.", "options": ["don't have to", "can't", "doesn't have to"], "answer": 0, "explainZh": "「不用付钱」是不必：don't have to。主语是 you，用 don't。" },
+    { "type": "choice", "prompt": "Look at the sign. You ___ eat in the locker room.", "options": ["can't", "don't have to", "have to"], "answer": 0, "explainZh": "牌子上的规定不允许：口语用 can't。don't have to 是「不必」。" },
+    { "type": "choice", "prompt": "Tom ___ work on Saturdays. He's free.", "options": ["doesn't have to", "don't have to", "can't"], "answer": 0, "explainZh": "Tom 星期六不用上班：主语是他，用 doesn't have to。" }
+  ]
+}

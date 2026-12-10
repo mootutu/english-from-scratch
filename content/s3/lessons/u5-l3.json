@@ -1,0 +1,156 @@
+{
+  "id": "s3-u5-l3",
+  "stage": 3,
+  "unit": 5,
+  "order": 23,
+  "titleZh": "怎么上班",
+  "titleEn": "By subway",
+  "canDo": [
+    "我能说自己怎么上班、在哪儿吃饭、什么时候上课：I go to work by subway. I have lunch at work.",
+    "我知道 go to work、go to class、have lunch、by subway 为什么不加冠词，也会说 take the subway。",
+    "我能回答完问题再反问对方：By subway. How about you?"
+  ],
+  "dialogue": {
+    "titleZh": "星期五上午，Tom 和 Lee 在办公室的厨房喝咖啡聊天",
+    "lines": [
+      { "speaker": "A", "name": "Tom", "en": "How do you get to work, Lee?", "zh": "Lee，你怎么来上班？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "By subway. It takes about forty minutes. How about you?", "zh": "坐地铁，大概要四十分钟。你呢？", "say": null,
+        "alts": ["By subway. It takes about forty minutes. What about you?", "I go to work by subway. It takes about forty minutes. How about you?", "I take the subway. It takes about forty minutes. How about you?"],
+        "choices": [
+          { "en": "By subway. It takes about forty minutes. How about you?", "level": "good", "noteZh": "回答了怎么来、要多久，再反问一句，Tom 就知道你愿意接着聊。" },
+          { "en": "Subway.", "level": "blunt", "noteZh": "意思对，可是只有一个词，听起来像不想聊天。" },
+          { "en": "By subway. It takes about forty minutes. Where do you work?", "level": "wrong", "noteZh": "Tom 就在你们公司上班，这样反问很奇怪；你想问的是他怎么来上班。" }
+        ]
+      },
+      { "speaker": "A", "name": "Tom", "en": "I walk. I live near the office. Do you have breakfast at home?", "zh": "我走路。我住在办公室附近。你在家吃早饭吗？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "No. I'm not a morning person, so I have breakfast at work.", "zh": "不在家吃。我早上起不来，所以在单位吃早饭。", "say": null,
+        "alts": ["No, I don't. I'm not a morning person, so I have breakfast at work.", "No. I'm not a morning person, so I eat breakfast at work."]
+      },
+      { "speaker": "A", "name": "Tom", "en": "Me too! What do you do after work?", "zh": "我也是！你下班以后做什么？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "On Tuesday evenings, I go to class. I'm taking an English class at a college near my home.", "zh": "每星期二晚上我去上课。我在家附近的一所大学上英语课。", "say": null,
+        "alts": ["I go to class on Tuesday evenings. I'm taking an English class at a college near my home.", "On Tuesday evenings, I go to class. I'm taking an English class at a college near my apartment."]
+      },
+      { "speaker": "A", "name": "Tom", "en": "That's great. Is it a lot of work?", "zh": "真不错。功课多吗？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Yes. I have to hand in homework every week. But it's worth it.", "zh": "多。每个星期都要交作业。不过很值得。", "say": null,
+        "alts": ["Yes, it is. I have to hand in homework every week. But it's worth it.", "Yes. I have to hand in my homework every week, but it's worth it."]
+      },
+      { "speaker": "A", "name": "Tom", "en": "Practice makes perfect. Your English is really good!", "zh": "熟能生巧嘛。你的英语真好！", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Thanks. Would you like to come to my English class? My teacher loves meeting new people.", "zh": "谢谢。你想来我的英语课看看吗？我的老师很喜欢认识新朋友。", "say": null,
+        "alts": ["Thanks. Do you want to come to my English class? My teacher loves meeting new people.", "Thank you. Would you like to come to my English class? My teacher loves meeting new people."],
+        "choices": [
+          { "en": "Thanks. Would you like to come to my English class? My teacher loves meeting new people.", "level": "good", "noteZh": "先道谢，再用 Would you like to…? 发出邀请，还说了理由，Tom 很容易答应。" },
+          { "en": "You come to my class.", "level": "blunt", "noteZh": "想邀请的意思对，可是像在安排他，没有给 Tom 说「不」的余地。" },
+          { "en": "Thanks. Do you like coming to my English class?", "level": "wrong", "noteZh": "Do you like + -ing 问的是「你喜不喜欢来」，好像他常来似的；Tom 听不出你在邀请他。" }
+        ]
+      }
+    ]
+  },
+  "roleplay": {
+    "learner": "B",
+    "sceneZh": "你是 Lee。星期五上午，新同事 Tom 在办公室的厨房和你喝咖啡，问你平时的生活：怎么上班、在哪儿吃饭、下班后做什么。",
+    "goalsZh": ["说你怎么上班、要多久，再反问 Tom", "说你在哪儿吃早饭", "说你什么时候去上课、在哪儿上课", "邀请 Tom 来你的英语课"]
+  },
+  "newItems": {
+    "A": ["ch_practice_makes_perfect", "ch_im_not_a_morning_person", "ch_its_worth_it", "lx_course", "lx_class", "lx_subject", "lx_classmate", "lx_go_to_class"],
+    "B": ["lx_exam", "lx_grade", "lx_semester", "lx_college", "lx_take_a_class", "lx_make_progress", "lx_hand_in", "lx_commute"]
+  },
+  "grammarCardId": "g_articles_fixed",
+  "pron": {
+    "titleZh": "固定说法：介词轻、名词重",
+    "pointsZh": [
+      "S2 学过 to 的弱读。go to work、go to class 里的 to 读得很轻，弱读成 /tə/；重音落在后面的名词上：go to WORK, go to CLASS。",
+      "by 也读得轻，重音在交通工具上：by BUS, by SUBway。at 弱读成 /ət/：at WORK, at HOME。",
+      "have lunch 的 have 轻、lunch 重：have LUNCH, have BREAKfast。",
+      "整句按意群读，固定说法中间不停：I go to WORK ｜ by SUBway ｜ EVery DAY."
+    ],
+    "examples": [
+      { "en": "I go to work by subway.", "ipa": "/aɪ ˈɡoʊ tə ˈwɝːk baɪ ˈsʌbweɪ/" },
+      { "en": "I have breakfast at work.", "ipa": "/aɪ hæv ˈbrekfəst ət ˈwɝːk/" },
+      { "en": "On Tuesday evenings, I go to class.", "ipa": "/ɑːn ˈtuːzdeɪ ˈiːvnɪŋz | aɪ ˈɡoʊ tə ˈklæs/" },
+      { "en": "I take the subway to work.", "ipa": "/aɪ ˈteɪk ðə ˈsʌbweɪ tə ˈwɝːk/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s3-u5-l3-e1", "day": "A", "type": "listenPick", "itemId": "ch_practice_makes_perfect", "optionIds": ["ch_practice_makes_perfect", "ch_im_still_learning", "ch_good_luck", "ch_its_a_lot_of_work"], "explainZh": "Practice makes perfect. 是「熟能生巧」，鼓励人多练。I'm still learning. 是「我还在学」，It's a lot of work. 是「要做的事很多」。", "tag": "listening" },
+    { "id": "s3-u5-l3-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "course", "right": "课程" },
+      { "left": "class", "right": "课；班" },
+      { "left": "subject", "right": "科目" },
+      { "left": "classmate", "right": "同学" },
+      { "left": "go to class", "right": "去上课" }
+    ], "explainZh": "course 是一整门课程（比如一学期的英语课程），class 是一节课或一个班。go to class 是「去上课」，class 前面不加 the。", "tag": "vocab" },
+    { "id": "s3-u5-l3-e3", "day": "A", "type": "choice", "prompt": "同事约你早上六点半一起去跑步，可是你早上起不来。你说：", "options": ["Sorry, I'm not a morning person.", "Sorry, I'm not sure yet.", "Sorry, I'm still learning."], "answer": 0, "explainZh": "I'm not a morning person. 是「我早上起不来、早上没精神」。I'm not sure yet. 是「我还没定」。", "tag": "chunk" },
+    { "id": "s3-u5-l3-e4", "day": "A", "type": "choice", "prompt": "朋友说：Your English class is a lot of work! 你觉得虽然累，但是很有收获。你说：", "options": ["But it's worth it.", "But it's up to you.", "But it's nothing serious."], "answer": 0, "explainZh": "It's worth it. 是「值得」。It's up to you. 是「你来决定」，It's nothing serious. 是「不严重」。", "tag": "chunk" },
+    { "id": "s3-u5-l3-e5", "day": "A", "type": "builder", "zh": "我每天坐地铁上班。", "words": ["I", "go", "to", "work", "by", "subway", "every", "day."], "extra": ["the", "a"], "explainZh": "go to work 和 by subway 都是固定说法，中间不加 the 或 a。", "tag": "article" },
+
+    { "id": "s3-u5-l3-e6", "day": "B", "type": "choice", "prompt": "I go to ___ at eight every morning.", "options": ["work", "the work", "a work"], "answer": 0, "explainZh": "go to work 是「去上班」，说的是去做这件事，不加冠词。", "tag": "article" },
+    { "id": "s3-u5-l3-e7", "day": "B", "type": "choice", "prompt": "Do you have ___ at work?", "options": ["lunch", "the lunch", "a lunch"], "answer": 0, "explainZh": "三餐前面不加冠词：have lunch, have breakfast, have dinner。", "tag": "article" },
+    { "id": "s3-u5-l3-e8", "day": "B", "type": "choice", "prompt": "How do you get to the office? — ___", "options": ["By subway.", "By the subway.", "By a subway."], "answer": 0, "explainZh": "by + 交通工具说的是交通方式，中间不加冠词：by subway, by bus, by taxi。", "tag": "article" },
+    { "id": "s3-u5-l3-e9", "day": "B", "type": "cloze", "sentence": "I usually ___ the subway to work.", "answers": ["take", "ride"], "hintZh": "「坐（地铁、出租车）」用哪个动词？", "explainZh": "坐交通工具可以用 take，这时要加冠词：take the subway, take a taxi。美式口语也常说 ride the subway。", "tag": "article" },
+    { "id": "s3-u5-l3-e10", "day": "B", "type": "choice", "prompt": "Lee isn't at home now. He's ___.", "options": ["at work", "at the work", "in a work"], "answer": 0, "explainZh": "at work 是「在上班」，at home 是「在家」，都不加冠词。", "tag": "article" },
+    { "id": "s3-u5-l3-e11", "day": "B", "type": "transform", "from": "I take the bus to work.", "instructionZh": "用 by 改写，意思不变：我坐公交车上班。", "answers": ["I go to work by bus.", "I get to work by bus.", "I come to work by bus."], "hintZh": "go to work + by + 交通工具", "explainZh": "take the bus 换成 by bus 时，the 要去掉：I go to work by bus. work 前面也不加冠词。", "tag": "article" },
+    { "id": "s3-u5-l3-e12", "day": "B", "type": "transform", "from": "I go to work by subway.", "instructionZh": "用 take 改写，意思不变：我坐地铁上班。", "answers": ["I take the subway to work."], "hintZh": "take 后面的交通工具要加冠词。", "explainZh": "by subway 不加冠词；换成 take 时要加 the：I take the subway to work.", "tag": "article" },
+    { "id": "s3-u5-l3-e13", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "exam", "right": "考试" },
+      { "left": "grade", "right": "成绩" },
+      { "left": "semester", "right": "学期" },
+      { "left": "college", "right": "大学" },
+      { "left": "commute", "right": "上下班的路程" }
+    ], "explainZh": "美国的学年一般分两个 semester（学期）。commute 是每天上下班要走的路：My commute is forty minutes.（我上班路上要四十分钟。）", "tag": "vocab" },
+    { "id": "s3-u5-l3-e14", "day": "B", "type": "choice", "prompt": "I want to learn to cook, so I'm going to ___ on the weekend.", "options": ["take a class", "take a nap", "take a day off"], "answer": 0, "explainZh": "想学做饭，就去上一门课：take a class。take a nap 是打个盹，take a day off 是请一天假。", "tag": "collocation" },
+    { "id": "s3-u5-l3-e15", "day": "B", "type": "choice", "prompt": "Please ___ your homework on Friday.", "options": ["hand in", "hang out", "eat out"], "answer": 0, "explainZh": "交作业、交报告用 hand in。hang out 是一起玩，eat out 是出去吃饭。", "tag": "phrasal-verb" },
+    { "id": "s3-u5-l3-e16", "day": "B", "type": "choice", "prompt": "I practice speaking English every day, and I'm ___.", "options": ["making progress", "making plans", "making copies"], "answer": 0, "explainZh": "每天练习、越来越好，是 make progress（进步）。progress 不能数，前面不加 a。", "tag": "collocation" },
+    { "id": "s3-u5-l3-e17", "day": "B", "type": "appropriate", "situationZh": "同事请你星期六一起去上烹饪课，可是你每星期六上午都去上英语课。", "prompt": "Would you like to take a cooking class with me on Saturdays?", "options": [
+      { "en": "Thanks, but I'm afraid I can't. I go to class on Saturday mornings.", "level": "good", "noteZh": "先道谢，再用 I'm afraid I can't 婉拒，最后说清楚原因，对方不会觉得被拒绝得很冷。" },
+      { "en": "No. I have class.", "level": "blunt", "noteZh": "意思对，可是一个 No 开头、话又很短，听起来很冷淡。" },
+      { "en": "Thanks, I'd love to. I go to class on Saturday mornings.", "level": "wrong", "noteZh": "先说「很想去」又说有课，同事不知道你到底去不去。" }
+    ], "tag": "register" },
+
+    { "id": "s3-u5-l3-e18", "day": "C", "type": "dictation", "text": "I go to work by subway every day.", "hintZh": "八个词，说你每天怎么上班。", "explainZh": "go to work 和 by subway 都不加冠词。", "tag": "dictation" },
+    { "id": "s3-u5-l3-e19", "day": "C", "type": "dictation", "text": "I have to hand in homework every week.", "hintZh": "八个词，说你每周都要交作业。", "explainZh": "have to + 动词原形；hand in 是「交」。homework 不能数，不加 s。", "tag": "dictation" },
+    { "id": "s3-u5-l3-e20", "day": "C", "type": "transform", "from": "I have the lunch at the work.", "instructionZh": "这句话多了两个 the。改成正确的说法：我在单位吃午饭。", "answers": ["I have lunch at work."], "hintZh": "三餐和 at work 都是固定说法。", "explainZh": "have lunch（吃午饭）和 at work（在单位、在上班）都不加冠词：I have lunch at work.", "tag": "article" },
+    { "id": "s3-u5-l3-e21", "day": "C", "type": "choice", "prompt": "读物里，Lee 什么时候去上英语课？", "options": ["星期二和星期四晚上，下班以后", "每天早上上班以前", "星期六和星期天上午"], "answer": 0, "explainZh": "读物里说：On Tuesday and Thursday evenings, he goes to class after work.", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Lee's Busy Week",
+    "titleZh": "Lee 忙碌的一周",
+    "sentences": [
+      { "en": "Lee's commute is about forty minutes.", "zh": "Lee 上班路上大约要四十分钟。" },
+      { "en": "He goes to work by subway, and he usually reads on the train.", "zh": "他坐地铁上班，在车上一般会看看书。" },
+      { "en": "He's not a morning person, so he has breakfast at work.", "zh": "他早上起不来，所以在单位吃早饭。" },
+      { "en": "On Tuesday and Thursday evenings, he goes to class after work.", "zh": "每星期二和星期四晚上，他下班后去上课。" },
+      { "en": "He's taking an English course at a college near his home.", "zh": "他在家附近的一所大学上英语课程。" },
+      { "en": "The course is important for his job, because he often works with clients in San Francisco.", "zh": "这门课对他的工作很重要，因为他常常和旧金山的客户打交道。" },
+      { "en": "There are twelve students in his class.", "zh": "他们班有十二个学生。" },
+      { "en": "His classmates are friendly and easygoing, and they often have dinner together after class.", "zh": "他的同学都很友好、随和，下课后常常一起吃晚饭。" },
+      { "en": "The teacher is from Canada, and she gives a lot of homework.", "zh": "老师是加拿大人，作业留得很多。" },
+      { "en": "Every week, the students have to hand in two pieces of writing.", "zh": "学生们每周要交两篇作文。" },
+      { "en": "In college, Lee's favorite subject was math. Now it's English!", "zh": "上大学时，Lee 最喜欢的科目是数学。现在是英语！" },
+      { "en": "At the end of the semester, there's a big exam.", "zh": "学期末有一场大考。" },
+      { "en": "Last semester, Lee got a good grade.", "zh": "上学期，Lee 考了个好成绩。" },
+      { "en": "He's making progress, but it's a lot of work.", "zh": "他在进步，可是要做的事真不少。" },
+      { "en": "He doesn't have much free time, so he studies on the subway.", "zh": "他没有多少空闲时间，所以就在地铁上学。" },
+      { "en": "Is it hard? Yes. Is it worth it? Of course!", "zh": "辛苦吗？辛苦。值得吗？当然值得！" }
+    ]
+  },
+  "output": {
+    "promptZh": "Tom 问你平时的生活。说或写 4–5 句：你怎么上班或上学、要多久、在哪儿吃午饭、什么时候去上课或做别的事，最后反问对方。注意这些固定说法不加冠词。",
+    "templates": ["I go to work by ___. It takes about ___ minutes.", "I have lunch ___.", "On ___, I go to class.", "After work, I ___.", "How about you?"],
+    "checklistZh": [
+      "go to work / go to class / go to bed 不加 the",
+      "by + 交通工具，中间不加冠词；用 take 时要加 the：take the subway",
+      "三餐前面不加冠词：have lunch",
+      "最后反问对方：How about you?"
+    ],
+    "anchors": {
+      "fail": { "en": "I go to the work by the subway. I have a lunch at the work. I go to the class on Monday.", "noteZh": "go to work、by subway、have lunch、at work、go to class 都是固定说法，不加 the 或 a。" },
+      "pass": { "en": "I go to work by subway. It takes about thirty minutes. I have lunch at work. I go to class on Monday evenings. How about you?", "noteZh": "达标：固定说法都没有加冠词，最后反问了对方。" },
+      "good": { "en": "I usually go to work by bus, and it takes about twenty minutes. I have breakfast at home and lunch at work. On Wednesday evenings, I go to class at a college near my home. I'm taking a cooking class, and I'm making progress! How about you?", "noteZh": "优秀：固定说法都用对了，还说了 a college（那个地方要加冠词）和 take a class、make progress，最后反问对方。" }
+    }
+  }
+}

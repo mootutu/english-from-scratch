@@ -5,9 +5,10 @@
 //   → the S1 gate (test_s1) once all 24 lessons are done → S2 lessons (same A/B/C days)
 //   → the S2 gate (test_s2) once every S2 lesson is done ("the rest of S2 is being made" only while
 //   S2 lessons are genuinely missing, see learning.s2CourseComplete) → S3 lessons once the S2 gate
-//   is passed or soft-unlocked (A/B/C days, a role-play on day C) → the S3 gate (M4b) once every S3
-//   lesson is done. While S3 has no lessons at all, "S3 is being made" (review + reading every day);
-//   while later S3 units are missing, "the next units are being made".
+//   is passed or soft-unlocked (A/B/C days, a role-play on day C) → the S3 gate (test_s3) once every
+//   S3 lesson is done → "S4 is being made" once the S3 gate is passed or soft-unlocked (review, reading
+//   or outside input every day, the weekly 真人口语). While S3 has no lessons at all, "S3 is being made"
+//   (review + reading every day); while later S3 lessons are missing, "the next units are being made".
 // In S1 an optional 读物 step follows when a graded reader is open and not read yet. S2 and S3 read
 // every day (docs/ROADMAP.md ④ 阅读): one story / reader a day while one is open, otherwise an
 // optional outside reading / listening step (#/links + 记录站外分钟); plus an optional 写作 step when
@@ -48,7 +49,10 @@ import {
   s2Unlocked,
   s3AllLessonsDone,
   s3CourseComplete,
+  s3Finished as s3FinishedLearning,
   s3HasLessons,
+  s3UnitComplete,
+  s3UnitLessons,
   s3Unlocked,
   s3UnitsOnline,
 } from './learning'
@@ -168,6 +172,14 @@ export function s3GateCleared(progress, now = new Date()) {
 }
 
 /**
+ * S3 is finished: every planned S3 lesson exists and is done, and the S3 gate is passed or
+ * soft-unlocked (learning.s3Finished). S4 is being made after that.
+ */
+export function s3Finished(progress) {
+  return s3FinishedLearning(progress)
+}
+
+/**
  * The learner is in S3 with S3 lessons to take: the S2 gate is passed or soft-unlocked (like S1 → S2,
  * passing the gate early also moves the learner on) and S3 content exists. While S3 has no lessons,
  * an open S3 shows "S3 is being made" in the S2 part of the plan instead.
@@ -215,7 +227,10 @@ export function courseTarget(progress) {
   if (inS3Course(progress)) {
     const next3 = nextS3Lesson(progress)
     if (next3) return `/lesson/${next3.id}`
-    if (s3AllDone(progress) && testsById[S3_GATE_ID] && !s3GateCleared(progress)) return `/test/${S3_GATE_ID}`
+    if (s3AllDone(progress) && testsById[S3_GATE_ID]) {
+      // S3 finished: S4 is being made (the map's "later stages" part says so).
+      return s3GateCleared(progress) ? '/map#later' : `/test/${S3_GATE_ID}`
+    }
     return '/map#s3'
   }
   if (s2Unlocked(progress)) {
@@ -301,6 +316,8 @@ export function learningStats(state, now = new Date()) {
     s3Open: inS3Course(state.progress),
     // S3 lessons still being made (fewer than planned and the last one missing)
     s3Coming: !s3CourseComplete(),
+    // Every S3 lesson done and the S3 gate passed or soft-unlocked: S4 is next (being made)
+    s3Finished: s3Finished(state.progress),
     letters: items.letter.size,
     // 已学单词: S0 phonics words + S1–S3 lexicon words + reader words the learner chose to learn
     words: items.word.size + items.lex.size + items.rw.size,
@@ -519,7 +536,8 @@ const GATE_TEXT = {
     title: 'S3 关卡',
     minutes: 35,
     first: (m) => `S3 的课都学完了。测词汇、将来时和比较、听力、阅读、口语和写一封邮件，约 ${m} 分钟`,
-    soft: '也可以选择先往下走，同时继续复习薄弱的语法',
+    // Nothing comes after S3 yet: the gate page's button is 先不考了（以后再来重测）.
+    soft: '也可以选择先不考，以后再来重测，同时继续复习薄弱的语法',
     takenToday: '错的词和短语已经放进复习',
     waiting: '这几天先做复习，清一清错题本，把关卡结果里提到的语法卡再看一遍',
   },
@@ -564,8 +582,19 @@ function gateStep(testId, progress, now) {
 
 /** The next stage after each gate, while it is not made yet. */
 const LATER_TEXT = {
-  [S2_GATE_ID]: { stage: 'S2', next: 'S3', name: '计划、比较与办事', read: '故事' },
-  [S3_GATE_ID]: { stage: 'S3', next: 'S4', name: '经历与连贯表达', read: '读物' },
+  [S2_GATE_ID]: {
+    stage: 'S2',
+    next: 'S3',
+    name: '计划、比较与办事',
+    routine: '这段时间每天做复习，再读一读故事或站外的慢速英语，保持手感',
+  },
+  [S3_GATE_ID]: {
+    stage: 'S3',
+    next: 'S4',
+    name: '经历与连贯表达',
+    softHead: '你选择了以后再考，S3 关卡随时可以再测。',
+    routine: '这段时间每天做复习，读一篇读物或站外的英语，每周找人用英语聊一次，保持手感',
+  },
 }
 
 /** The stage after `testId` is not made yet: the gate is passed (or soft-unlocked), keep reviewing. */
@@ -577,11 +606,11 @@ function laterStep(testId, progress, now) {
     ? isToday(st.passedAt, now)
       ? `今天通过了 ${stage} 关卡。`
       : `${stage} 关卡已通过。`
-    : `你选择了先往下走，${stage} 关卡随时可以再测。`
+    : text.softHead || `你选择了先往下走，${stage} 关卡随时可以再测。`
   return {
     id: 'lesson',
     title: `${text.next} 正在制作`,
-    detail: `${head}${text.next}「${text.name}」正在制作。这段时间每天做复习，再读一读${text.read}或站外的慢速英语，保持手感`,
+    detail: `${head}${text.next}「${text.name}」正在制作。${text.routine}`,
     to: '/map#later',
     done: true,
     minutes: 0,
@@ -960,10 +989,21 @@ function quizWaiting(progress, now) {
   return quizzesForStage(3).some((q) => Boolean(quizStatus(q.id, progress, now)?.offer))
 }
 
-/** "第 1 单元" / "第 1、2 单元": the S3 units online, for "the next units are being made". */
+/**
+ * What of S3 is online, for "the next units are being made": "第 1 单元" / "第 1、2 单元", and a unit
+ * whose later lessons are still missing as "第 2 单元的前 2 课" ("第 1 单元和第 2 单元的前 2 课").
+ */
 function unitsOnlineText() {
   const units = s3UnitsOnline()
-  return units.length ? `第 ${units.join('、')} 单元` : ''
+  const full = units.filter((u) => s3UnitComplete(u))
+  const parts = full.length ? [`第 ${full.join('、')} 单元`] : []
+  for (const u of units.filter((x) => !s3UnitComplete(x))) parts.push(`第 ${u} 单元的前 ${s3UnitLessons(u).length} 课`)
+  return parts.join('和')
+}
+
+/** "后面的单元" or, while an online unit still misses lessons, "后面的课". */
+function s3ComingWhat() {
+  return s3UnitsOnline().every((u) => s3UnitComplete(u)) ? '后面的单元' : '后面的课'
 }
 
 /** S1 / S2 / S3: the next day (A/B/C) of the stage's next lesson, or "done for today". */
@@ -1001,14 +1041,14 @@ function stageLessonStep(stage, state, now, throttled) {
     } else if (stage === 2 && !next && coming) {
       step.detail = `今天学完了${what}。S2 后面的课正在制作，这段时间每天做复习、读故事`
     } else if (stage === 3 && !next && coming) {
-      step.detail = `今天学完了${what}。S3 后面的单元正在制作，这段时间每天做复习、读一篇读物`
+      step.detail = `今天学完了${what}。S3 ${s3ComingWhat()}正在制作，这段时间每天做复习、读一篇读物`
     } else step.detail = `今天学完了${what}`
   } else if (!next || !day) {
     step.done = true
     if (coming) {
       step.detail =
         stage === 3
-          ? `S3 已上线的${unitsOnlineText()}都学完了，后面的单元正在制作。这段时间每天做复习，读一篇读物${
+          ? `S3 已上线的${unitsOnlineText()}都学完了，${s3ComingWhat()}正在制作。这段时间每天做复习，读一篇读物${
               quizWaiting(progress, now) ? '，也可以做单元小测' : ''
             }`
           : stage === 2

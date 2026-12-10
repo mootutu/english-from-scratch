@@ -1,0 +1,78 @@
+{
+  "id": "s3-r14",
+  "stage": 3,
+  "unit": 4,
+  "order": 14,
+  "afterLessonId": "s3-u4-l2",
+  "kind": "notice",
+  "header": { "titleEn": "City Clinic: Before Your Visit" },
+  "titleEn": "City Clinic: Before Your Visit",
+  "titleZh": "城市诊所：就诊须知",
+  "sentences": [
+    { "en": "Welcome to City Clinic. Please read this before your visit.", "zh": "欢迎来到城市诊所。来看病之前，请先读一读这份须知。", "say": null },
+    { "en": "Clinic hours: Monday to Friday, 8:00 in the morning to 6:00 in the evening.", "zh": "门诊时间：周一到周五，早上八点到晚上六点。", "say": "Clinic hours: Monday to Friday, eight in the morning to six in the evening." },
+    { "en": "Saturday, 9:00 in the morning to 12:00. We are closed on Sundays.", "zh": "周六，上午九点到中午十二点。周日不开门。", "say": "Saturday, nine in the morning to twelve. We are closed on Sundays." },
+    { "en": "Appointments: Call 8800 2468 or ask at the front desk.", "zh": "预约：请打 8800 2468，或者到前台问。", "say": "Appointments: Call eight eight zero zero, two four six eight, or ask at the front desk." },
+    { "en": "Need to cancel? Please call us one day before your appointment.", "zh": "需要取消吗？请在预约时间的前一天给我们打电话。", "say": null },
+    { "en": "What do I have to bring? You must bring your ID card and your insurance card to every visit.", "zh": "要带什么？每次来看病，都必须带上身份证和保险卡。", "say": null },
+    { "en": "Taking any medicine now? Please bring the boxes.", "zh": "现在在吃什么药吗？请把药盒带来。", "say": null },
+    { "en": "Children must come with their mom or dad.", "zh": "儿童必须由爸爸或妈妈陪同前来。", "say": null },
+    { "en": "On the day of your visit, you have to arrive fifteen minutes early.", "zh": "看病那天，你要提前十五分钟到。", "say": null },
+    { "en": "First, show your cards at the front desk. Then a nurse will take your temperature.", "zh": "先在前台出示你的证件，然后护士会给你量体温。", "say": null },
+    { "en": "Have a fever or a bad cough? Please wear a mask and tell the nurse.", "zh": "发烧或者咳得厉害？请戴上口罩，并告诉护士。", "say": null },
+    { "en": "In the waiting room, please turn off the sound on your phone.", "zh": "在候诊室里，请把手机调成静音。", "say": null },
+    { "en": "Are you allergic to any medicine? You must tell the doctor.", "zh": "你对什么药过敏吗？必须告诉医生。", "say": null },
+    { "en": "The doctor will give you a prescription.", "zh": "医生会给你开处方。", "say": null },
+    { "en": "You can get your medicine at our pharmacy on the first floor.", "zh": "你可以在一楼我们的药房取药。", "say": null },
+    { "en": "Please read the instructions on the box. Most pills are for after meals.", "zh": "请读一读药盒上的说明。大多数药片是饭后吃的。", "say": null },
+    { "en": "But you have to take some pills before meals, on an empty stomach.", "zh": "不过有些药片要在饭前空腹吃。", "say": null },
+    { "en": "Always take your pills with a glass of water.", "zh": "吃药片时一定要用一杯水送服。", "say": null },
+    { "en": "Feel better after two days? Good, but you must finish all your medicine.", "zh": "两天后觉得好些了？很好，但你必须把药吃完。", "say": null },
+    { "en": "Feel sleepy or dizzy after your medicine? Please don't drive.", "zh": "吃药以后觉得困或者头晕？请不要开车。", "say": null },
+    { "en": "Questions about your medicine? Call the pharmacy at 8800 2470.", "zh": "对用药有疑问？请打药房电话：8800 2470。", "say": "Questions about your medicine? Call the pharmacy at eight eight zero zero, two four seven zero." },
+    { "en": "Get well soon!", "zh": "祝你早日康复！", "say": null }
+  ],
+  "glossary": [
+    { "en": "ID card", "zh": "身份证", "ipa": "/ˌaɪ ˈdiː kɑːrd/", "noteZh": "ID 按字母读：I-D。" },
+    { "en": "mask", "zh": "口罩；面具", "ipa": "/mæsk/", "noteZh": "wear a mask：戴口罩。" },
+    { "en": "sound", "zh": "声音", "ipa": "/saʊnd/", "noteZh": "turn off the sound on your phone：把手机调成静音。" },
+    { "en": "empty", "zh": "空的", "ipa": "/ˈempti/", "noteZh": "on an empty stomach：空腹（胃里没有东西的时候）。" }
+  ],
+  "questions": [
+    {
+      "id": "s3-r14-q1",
+      "prompt": "What do you have to bring to every visit?",
+      "options": ["your ID card and your insurance card", "a glass of water", "a doctor's note"],
+      "answer": 0,
+      "explainZh": "看这一句：\"You must bring your ID card and your insurance card to every visit.\"。须知里说「必须」带的是这两张卡。"
+    },
+    {
+      "id": "s3-r14-q2",
+      "prompt": "When do you have to arrive?",
+      "options": ["one day before your appointment", "fifteen minutes early", "at 6:00 in the evening"],
+      "answer": 1,
+      "explainZh": "看这一句：\"On the day of your visit, you have to arrive fifteen minutes early.\"。提前一天是取消预约要打电话的时间；晚上六点诊所关门。"
+    },
+    {
+      "id": "s3-r14-q3",
+      "prompt": "Who will take your temperature?",
+      "options": ["the doctor", "a nurse", "your mom or dad"],
+      "answer": 1,
+      "explainZh": "看这一句：\"First, show your cards at the front desk. Then a nurse will take your temperature.\"。量体温的是护士。"
+    },
+    {
+      "id": "s3-r14-q4",
+      "prompt": "Where can you get your medicine?",
+      "options": ["at the front desk", "at a pharmacy near your home", "at the clinic's pharmacy on the first floor"],
+      "answer": 2,
+      "explainZh": "看这一句：\"You can get your medicine at our pharmacy on the first floor.\"。our pharmacy 就是诊所自己的药房，在一楼。"
+    },
+    {
+      "id": "s3-r14-q5",
+      "prompt": "You feel better after two days. What do you have to do?",
+      "options": ["stop your medicine", "finish all your medicine", "call the pharmacy"],
+      "answer": 1,
+      "explainZh": "看这一句：\"Feel better after two days? Good, but you must finish all your medicine.\"。好些了也不能停药，必须把药吃完。"
+    }
+  ]
+}

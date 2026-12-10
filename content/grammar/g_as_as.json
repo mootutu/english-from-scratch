@@ -1,0 +1,35 @@
+{
+  "id": "g_as_as",
+  "stage": 3,
+  "titleZh": "as…as：一样……；not as…as：没有……那么……",
+  "titleEn": "as … as / not as … as",
+  "explainZh": [
+    "说两样东西「一样……」，用 as + 形容词原级 + as：Chicago food is as good as Chengdu food. 中间的形容词不变形，不用比较级：不说 as better as。",
+    "否定 not as…as 是「没有……那么……」：Chicago isn't as big as Chengdu.（芝加哥没有成都大）它和比较级说的是同一件事，只是换了个角度：Chengdu is bigger than Chicago. 说别人的城市或东西不如自己的时，用 not as…as 比用比较级听起来客气一些。",
+    "第二个 as 后面可以接名词、代词或表示地方的词：as hot as Chengdu，as good as yours，as humid as here。be 动词不能省：It isn't as humid as here.，不说 It not as humid as here.",
+    "和比较级分清楚（见「比较级：cheaper / more modern / better than」）：比较级后面用 than（hotter than），as…as 两头都用 as（as hot as），不能混用：不说 as hot than，也不说 hotter as。",
+    "the same 也表示「一样」，后面接名词或单独用：We have the same phone. The two phones are the same. the 不能少，不说 They're same."
+  ],
+  "table": {
+    "head": ["意思", "句型", "例句"],
+    "rows": [
+      ["一样……", "A is as + 原级 + as B", "Chicago food is as good as Chengdu food."],
+      ["没有……那么……", "A isn't as + 原级 + as B", "Chicago isn't as big as Chengdu."],
+      ["同一件事换个说法", "B is + 比较级 + than A", "Chengdu is bigger than Chicago."],
+      ["一样的", "the same (+ 名词)", "We have the same phone."]
+    ]
+  },
+  "examples": [
+    { "en": "Chicago isn't as big as Chengdu.", "zh": "芝加哥没有成都大。" },
+    { "en": "Summer in Chicago isn't as humid as here.", "zh": "芝加哥的夏天没有这里闷热。" },
+    { "en": "Chicago food is as good as Chengdu food!", "zh": "芝加哥的菜和成都的菜一样好吃！" },
+    { "en": "People there are as friendly as people here.", "zh": "那里的人和这里的人一样友好。" },
+    { "en": "My phone and your phone are the same.", "zh": "我的手机和你的一样。" }
+  ],
+  "pitfallZh": "中文「芝加哥没有成都大」里有「没有」，很容易说成 Chicago doesn't have Chengdu big. 或 Chicago no as big as Chengdu.。英语要说 Chicago isn't as big as Chengdu.：be + not + as + 原级 + as。另外，中间的形容词保持原样，不说 as bigger as。",
+  "quick": [
+    { "type": "choice", "prompt": "Chicago food is as ___ as Chengdu food.", "options": ["good", "better", "best"], "answer": 0, "explainZh": "as…as 中间用形容词原级：as good as。" },
+    { "type": "choice", "prompt": "Chicago isn't as hot ___ Chengdu.", "options": ["as", "than", "like"], "answer": 0, "explainZh": "as…as 两头都用 as：isn't as hot as Chengdu。than 只跟比较级用。" },
+    { "type": "choice", "prompt": "Chicago isn't as big as Chengdu. 这句话的意思是：", "options": ["成都比芝加哥大", "芝加哥比成都大", "两个城市一样大"], "answer": 0, "explainZh": "not as big as 是「没有……大」，所以成都更大：Chengdu is bigger than Chicago." }
+  ]
+}

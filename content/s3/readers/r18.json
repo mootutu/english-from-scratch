@@ -1,0 +1,76 @@
+{
+  "id": "s3-r18",
+  "stage": 3,
+  "unit": 5,
+  "order": 18,
+  "afterLessonId": "s3-u5-l3",
+  "kind": "article",
+  "header": null,
+  "titleEn": "School days in two countries",
+  "titleZh": "两个国家孩子的一天",
+  "sentences": [
+    { "en": "What is a school day like for children in China and in the US?", "zh": "在中国和美国，孩子们上学的一天是什么样的？", "say": null },
+    { "en": "Let's compare a day at an elementary school in Chengdu and a day at one in Chicago.", "zh": "我们来比较一下成都一所小学和芝加哥一所小学的一天。", "say": null },
+    { "en": "In Chengdu, many children get up at 6:30 and have breakfast at home.", "zh": "在成都，很多孩子六点半起床，在家吃早饭。", "say": "In Chengdu, many children get up at six thirty and have breakfast at home." },
+    { "en": "They go to school at about 7:30.", "zh": "他们七点半左右去上学。", "say": "They go to school at about seven thirty." },
+    { "en": "Some walk to school with their grandparents, and some go by e-bike with their parents.", "zh": "有的跟爷爷奶奶走路去学校，有的坐爸爸妈妈的电瓶车去。", "say": null },
+    { "en": "In Chicago, school starts at about 8:00.", "zh": "在芝加哥，学校八点左右开始上课。", "say": "In Chicago, school starts at about eight." },
+    { "en": "A lot of children go to school by bus, so their parents don't have to drive them.", "zh": "很多孩子坐校车上学，所以爸爸妈妈不用开车送。", "say": null },
+    { "en": "Chinese children have lunch at school. In many schools, they eat at their desks.", "zh": "中国的孩子在学校吃午饭。很多学校的孩子就在自己的课桌上吃。", "say": null },
+    { "en": "Then they put their heads down and take a nap.", "zh": "然后他们趴在桌上午睡。", "say": null },
+    { "en": "American children have lunch at school, too, but they don't take a nap.", "zh": "美国孩子也在学校吃午饭，不过他们不午睡。", "say": null },
+    { "en": "After lunch, they have recess: they go outside and play on the playground.", "zh": "午饭后是课间休息时间：他们到外面的操场上玩。", "say": null },
+    { "en": "In Chicago, school ends at about 3:00. After school, many children play sports or go home.", "zh": "在芝加哥，学校三点左右放学。放学后，很多孩子去运动，或者回家。", "say": "In Chicago, school ends at about three. After school, many children play sports or go home." },
+    { "en": "They usually go to bed at about 8:30.", "zh": "他们一般八点半左右睡觉。", "say": "They usually go to bed at about eight thirty." },
+    { "en": "In Chengdu, school ends at about 4:30, but the day isn't over.", "zh": "在成都，学校四点半左右放学，可是一天还没结束。", "say": "In Chengdu, school ends at about four thirty, but the day isn't over." },
+    { "en": "Many children take classes after school: English, math, art or music.", "zh": "很多孩子放学后还要上课外班：英语、数学、美术或者音乐。", "say": null },
+    { "en": "Then they have dinner and do their homework, and they go to bed at about 9:30.", "zh": "然后吃晚饭、写作业，九点半左右才睡觉。", "say": "Then they have dinner and do their homework, and they go to bed at about nine thirty." },
+    { "en": "Which school day is longer? The one in Chengdu is.", "zh": "哪边上学的一天更长呢？成都的。", "say": null },
+    { "en": "Which one is better? That's a hard question.", "zh": "那哪边更好呢？这个问题很难回答。", "say": null },
+    { "en": "Children in Chengdu work hard, and children in Chicago have more time to play.", "zh": "成都的孩子学习很用功，芝加哥的孩子玩的时间更多。", "say": null },
+    { "en": "One teacher said, \"Children need time to study, but they need time to play, too.\"", "zh": "一位老师说：「孩子需要时间学习，也需要时间玩。」", "say": null }
+  ],
+  "glossary": [
+    { "en": "elementary school", "zh": "小学", "ipa": "/ˌeləˈmentri skuːl/", "noteZh": "美式英语说「小学」用 elementary school。" },
+    { "en": "e-bike", "zh": "电动自行车；电瓶车", "ipa": "/ˈiː baɪk/", "noteZh": "by e-bike：骑（坐）电动车。" },
+    { "en": "recess", "zh": "（中小学的）课间休息；课间活动时间", "ipa": "/ˈriːses/", "noteZh": "美国小学午饭后常有一段 recess，孩子们到外面玩。" },
+    { "en": "playground", "zh": "（学校的）操场；游乐场", "ipa": "/ˈpleɪɡraʊnd/", "noteZh": null }
+  ],
+  "questions": [
+    {
+      "id": "s3-r18-q1",
+      "prompt": "How do a lot of children in Chicago go to school?",
+      "options": ["by bus", "by e-bike", "on foot"],
+      "answer": 0,
+      "explainZh": "看这一句：\"A lot of children go to school by bus, so their parents don't have to drive them.\"。by bus 前面不加 the。坐电动车、跟爷爷奶奶走路去，说的都是成都的孩子。"
+    },
+    {
+      "id": "s3-r18-q2",
+      "prompt": "What do many children in Chengdu do after lunch?",
+      "options": ["They play on the playground.", "They take a nap.", "They go home."],
+      "answer": 1,
+      "explainZh": "看这两句：\"In many schools, they eat at their desks.\" 和 \"Then they put their heads down and take a nap.\"。到操场上玩的是芝加哥的孩子。"
+    },
+    {
+      "id": "s3-r18-q3",
+      "prompt": "When does school end in Chicago?",
+      "options": ["at about eight", "at about three", "at about four thirty"],
+      "answer": 1,
+      "explainZh": "看这一句：\"In Chicago, school ends at about 3:00.\"。八点左右是芝加哥上课开始的时间，四点半左右是成都放学的时间。"
+    },
+    {
+      "id": "s3-r18-q4",
+      "prompt": "What do many children in Chengdu do after school?",
+      "options": ["They play sports.", "They go to bed early.", "They take classes."],
+      "answer": 2,
+      "explainZh": "看这一句：\"Many children take classes after school: English, math, art or music.\"。放学后去运动的是芝加哥的孩子。"
+    },
+    {
+      "id": "s3-r18-q5",
+      "prompt": "Which school day is longer?",
+      "options": ["the one in Chicago", "the one in Chengdu", "They are the same."],
+      "answer": 1,
+      "explainZh": "看这一句：\"Which school day is longer? The one in Chengdu is.\"。成都的孩子七点半左右去上学，四点半放学后还要上课外班、写作业。"
+    }
+  ]
+}

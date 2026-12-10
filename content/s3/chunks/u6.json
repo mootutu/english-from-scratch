@@ -1,0 +1,17 @@
+[
+  { "id": "ch_whats_he_like", "en": "What's he like?", "zh": "他这个人怎么样？", "say": null, "noteZh": "问一个人的性格，回答 He's really outgoing. / He's kind and funny. 问长相要说 What does he look like?，回答 He's tall. He has curly hair.", "audio": "chunks/whats_he_like.mp3", "lessonId": "s3-u6-l1" },
+  { "id": "ch_he_seems_nice", "en": "He seems nice.", "zh": "他看起来人不错。", "say": null, "noteZh": "seem 是「看起来；好像」，说你对一个人的第一印象。也可以说 She seems nice. / They seem nice.", "audio": "chunks/he_seems_nice.mp3", "lessonId": "s3-u6-l1" },
+  { "id": "ch_ill_introduce_you", "en": "I'll introduce you.", "zh": "我来给你们介绍一下。", "say": null, "noteZh": "朋友想认识某个人时，主动说这一句，然后带他过去：Tom, this is my friend Mia. Mia, this is Tom.", "audio": "chunks/ill_introduce_you.mp3", "lessonId": "s3-u6-l1" },
+  { "id": "ch_what_a_view", "en": "What a view!", "zh": "风景真美！", "say": null, "noteZh": "看到很美的风景时说。What a + 名词! 表示感叹，和 What a day! 一样。", "audio": "chunks/what_a_view.mp3", "lessonId": "s3-u6-l2" },
+  { "id": "ch_watch_your_step", "en": "Watch your step.", "zh": "小心脚下。", "say": null, "noteZh": "提醒别人路滑、有台阶或者不平时说。watch 在这里是「留心」。", "audio": "chunks/watch_your_step.mp3", "lessonId": "s3-u6-l2" },
+  { "id": "ch_say_cheese", "en": "Say cheese!", "zh": "笑一个！（拍照时说）", "say": null, "noteZh": "给别人拍照时说，说 cheese 的时候嘴角会往上翘，像在笑。中文说「茄子」。", "audio": "chunks/say_cheese.mp3", "lessonId": "s3-u6-l2" },
+  { "id": "ch_its_hard_to_say", "en": "It's hard to say.", "zh": "很难说。", "say": null, "noteZh": "别人问一件还不确定的事（明天会不会下雨、谁会赢），你不知道答案时说。后面可以接 It could rain. / It'll probably be OK.", "audio": "chunks/its_hard_to_say.mp3", "lessonId": "s3-u6-l3" },
+  { "id": "ch_just_in_case", "en": "Just in case.", "zh": "以防万一。", "say": null, "noteZh": "带上一样可能用不上的东西时说：Bring a jacket, just in case. 意思是「也许用不上，但带着更保险」。", "audio": "chunks/just_in_case.mp3", "lessonId": "s3-u6-l3" },
+  { "id": "ch_fingers_crossed", "en": "Fingers crossed!", "zh": "希望一切顺利！／祝好运吧！", "say": null, "noteZh": "希望一件还不确定的事有好结果时说，美国人说的时候常把食指和中指交叉。", "audio": "chunks/fingers_crossed.mp3", "lessonId": "s3-u6-l3" },
+  { "id": "ch_let_me_have_a_look", "en": "Let me have a look.", "zh": "我来看看。", "say": null, "noteZh": "别人说东西出了问题，你想帮忙看一下时说。和 Let me take a look. 意思一样。", "audio": "chunks/let_me_have_a_look.mp3", "lessonId": "s3-u6-l4" },
+  { "id": "ch_its_not_working", "en": "It's not working.", "zh": "它不好用了。／它出问题了。", "say": null, "noteZh": "电脑、手机、机器出了问题时说。work 在这里是「（机器）正常运转」。好了就说 It's working now.", "audio": "chunks/its_not_working.mp3", "lessonId": "s3-u6-l4" },
+  { "id": "ch_i_owe_you_one", "en": "I owe you one.", "zh": "我欠你一个人情。", "say": null, "noteZh": "别人帮了你的忙，道谢时加一句，意思是下次换我帮你。比 Thank you. 更随意、更亲切。", "audio": "chunks/i_owe_you_one.mp3", "lessonId": "s3-u6-l4" },
+  { "id": "ch_time_flies", "en": "Time flies!", "zh": "时间过得真快！", "say": null, "noteZh": "回想一段时间（几个月、一年）过得很快时说。flies 是 fly（飞）加 -s。", "audio": "chunks/time_flies.mp3", "lessonId": "s3-u6-l5" },
+  { "id": "ch_so_far_so_good", "en": "So far, so good.", "zh": "到目前为止还不错。", "say": null, "noteZh": "别人问一件事进行得怎么样，你觉得目前都顺利时说：How's your new job? — So far, so good.", "audio": "chunks/so_far_so_good.mp3", "lessonId": "s3-u6-l5" },
+  { "id": "ch_lets_keep_in_touch", "en": "Let's keep in touch.", "zh": "我们保持联系吧。", "say": null, "noteZh": "分别时说，意思是以后还要常联系（发消息、打电话）。对方回答 Sure, let's keep in touch.", "audio": "chunks/lets_keep_in_touch.mp3", "lessonId": "s3-u6-l5" }
+]

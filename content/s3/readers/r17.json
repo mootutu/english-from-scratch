@@ -1,0 +1,81 @@
+{
+  "id": "s3-r17",
+  "stage": 3,
+  "unit": 5,
+  "order": 17,
+  "afterLessonId": "s3-u5-l1",
+  "kind": "email",
+  "header": { "from": "Anna", "to": "The team", "subject": "Welcome, Tom!" },
+  "titleEn": "Welcome, Tom!",
+  "titleZh": "欢迎 Tom！",
+  "sentences": [
+    { "en": "Hi everyone,", "zh": "大家好：", "say": null },
+    { "en": "I have some great news. On Monday, a new colleague is joining our team.", "zh": "告诉大家一个好消息。星期一有一位新同事加入我们团队。", "say": null },
+    { "en": "His name is Tom, and he's an engineer at our partner company in San Francisco.", "zh": "他叫 Tom，是我们在旧金山的合作公司的工程师。", "say": null },
+    { "en": "He's going to work with us here in Chengdu for three months.", "zh": "接下来三个月，他要在成都和我们一起工作。", "say": null },
+    { "en": "Lee already knows him. They met on Lee's business trip in May.", "zh": "Lee 已经认识他了。他们是 Lee 五月出差的时候认识的。", "say": null },
+    { "en": "\"Tom is really easygoing,\" Lee told me. \"We're all going to get along with him.\"", "zh": "「Tom 人特别随和，」Lee 跟我说，「我们都会和他处得很好。」", "say": null },
+    { "en": "He enjoys working with new people, and he loves trying new food.", "zh": "他喜欢和新认识的人一起工作，也很爱尝新的东西。", "say": null },
+    { "en": "He doesn't mind spicy food, so let's take him out for hot pot soon!", "zh": "他不怕辣，所以我们找时间带他去吃火锅吧！", "say": null },
+    { "en": "He's also a good photographer, and he enjoys taking photos of old streets.", "zh": "他还很会拍照，喜欢拍老街。", "say": null },
+    { "en": "He's learning Chinese, and he wants to practice speaking it with you.", "zh": "他在学中文，想跟你们练习说中文。", "say": null },
+    { "en": "So please talk to him in Chinese, but speak slowly!", "zh": "所以请大家跟他说中文，不过要说慢一点！", "say": null },
+    { "en": "He wants to learn Chinese chess and calligraphy, too.", "zh": "他还想学中国象棋和书法。", "say": null },
+    { "en": "We're also planning to have a welcome party for him soon.", "zh": "我们还打算过些天给他办一个欢迎聚会。", "say": null },
+    { "en": "Here's the plan for his first week.", "zh": "下面是他第一周的安排。", "say": null },
+    { "en": "Monday: At 9:30, Lee is showing him around the department.", "zh": "星期一：九点半，Lee 带他在部门里四处看看。", "say": "Monday: At nine thirty, Lee is showing him around the department." },
+    { "en": "His desk is by the window, next to Lee's.", "zh": "他的座位在窗边，挨着 Lee 的。", "say": null },
+    { "en": "Tuesday: We're having a team lunch at 12:00.", "zh": "星期二：十二点全组一起吃午饭。", "say": "Tuesday: We're having a team lunch at twelve." },
+    { "en": "Wednesday and Thursday: Tom is meeting our clients with me.", "zh": "星期三和星期四：Tom 和我一起去见客户。", "say": null },
+    { "en": "Friday: In the afternoon, he's telling us about his work in San Francisco.", "zh": "星期五：下午，他给我们讲讲他在旧金山的工作。", "say": null },
+    { "en": "One more thing: Tom needs a badge for the office.", "zh": "还有一件事：Tom 需要一张办公室的工牌。", "say": null },
+    { "en": "Lee, could you get one for him before Monday?", "zh": "Lee，你能在星期一之前帮他办一张吗？", "say": null },
+    { "en": "Let me know if you have any questions.", "zh": "有什么问题就告诉我。", "say": null },
+    { "en": "I'm sure you'll all say, \"Welcome to the team!\"", "zh": "我相信大家都会对他说：「欢迎加入团队！」", "say": null },
+    { "en": "See you on Monday,", "zh": "星期一见，", "say": null },
+    { "en": "Anna", "zh": "Anna", "say": null }
+  ],
+  "glossary": [
+    { "en": "photographer", "zh": "摄影师；拍照的人", "ipa": "/fəˈtɑːɡrəfər/", "noteZh": "a good photographer：很会拍照的人（不一定是职业摄影师）。重音在第二个音节 -TOG-。" },
+    { "en": "chess", "zh": "国际象棋；棋", "ipa": "/tʃes/", "noteZh": "Chinese chess：中国象棋。play chess：下棋。" },
+    { "en": "calligraphy", "zh": "书法", "ipa": "/kəˈlɪɡrəfi/", "noteZh": null },
+    { "en": "badge", "zh": "工牌；胸卡", "ipa": "/bædʒ/", "noteZh": "公司发的、进门要刷或要戴的卡。" }
+  ],
+  "questions": [
+    {
+      "id": "s3-r17-q1",
+      "prompt": "How long is Tom going to work in Chengdu?",
+      "options": ["for three months", "for a week", "for a year"],
+      "answer": 0,
+      "explainZh": "看这一句：\"He's going to work with us here in Chengdu for three months.\"。a week 是邮件里说的「第一周的安排」，不是他要待多久。"
+    },
+    {
+      "id": "s3-r17-q2",
+      "prompt": "How does Lee know Tom?",
+      "options": ["They grew up together.", "Lee met him on a business trip.", "Tom visited Chengdu last year."],
+      "answer": 1,
+      "explainZh": "看这一句：\"They met on Lee's business trip in May.\"。Lee 五月去旧金山出差时认识了 Tom。"
+    },
+    {
+      "id": "s3-r17-q3",
+      "prompt": "What does Tom want to practice?",
+      "options": ["taking photos", "cooking hot pot", "speaking Chinese"],
+      "answer": 2,
+      "explainZh": "看这一句：\"He's learning Chinese, and he wants to practice speaking it with you.\"。practice + -ing：练习做某事，这里的 it 指中文。"
+    },
+    {
+      "id": "s3-r17-q4",
+      "prompt": "What is Lee doing on Monday?",
+      "options": ["He's showing Tom around the department.", "He's meeting the clients with Tom.", "He's telling the team about San Francisco."],
+      "answer": 0,
+      "explainZh": "看这一句：\"Monday: At 9:30, Lee is showing him around the department.\"。见客户是星期三和星期四，讲旧金山的工作是星期五 Tom 自己讲。"
+    },
+    {
+      "id": "s3-r17-q5",
+      "prompt": "What does Anna ask Lee to do?",
+      "options": ["take Tom out for hot pot", "get a badge for Tom", "teach Tom Chinese chess"],
+      "answer": 1,
+      "explainZh": "看这两句：\"One more thing: Tom needs a badge for the office.\" 和 \"Lee, could you get one for him before Monday?\"。one 指的就是 a badge。"
+    }
+  ]
+}

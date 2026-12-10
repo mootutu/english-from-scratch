@@ -1,0 +1,77 @@
+{
+  "id": "s3-r07",
+  "stage": 3,
+  "unit": 2,
+  "order": 7,
+  "afterLessonId": "s3-u2-l3",
+  "kind": "profile",
+  "header": null,
+  "titleEn": "Sam Miller: a cook in two cities",
+  "titleZh": "Sam Miller：两座城市里的厨师",
+  "sentences": [
+    { "en": "Sam Miller is an American cook.", "zh": "Sam Miller 是一位美国厨师。", "say": null },
+    { "en": "For twenty years, he worked in restaurants in the US.", "zh": "他在美国的饭馆里做了二十年厨师。", "say": null },
+    { "en": "About a year ago, he moved to Chengdu and opened a small coffee shop, Sam's Kitchen.", "zh": "大约一年前，他搬到成都，开了一家小咖啡馆，叫 Sam's Kitchen。", "say": null },
+    { "en": "People often ask him, \"Is life in Chengdu very different?\"", "zh": "人们常问他：「在成都生活很不一样吗？」", "say": null },
+    { "en": "\"Some things are the same, and some things are different,\" Sam says.", "zh": "「有些地方一样，有些地方不一样。」Sam 说。", "say": null },
+    { "en": "\"My hometown is a small city. It isn't as big as Chengdu, and the streets aren't as busy.\"", "zh": "「我的家乡是个小城市。它没有成都大，街上也没有这么热闹。」", "say": null },
+    { "en": "\"At home, everyone drives a car. Here, a lot of people ride scooters.\"", "zh": "「在家乡，人人都开车。这里很多人骑电动车。」", "say": null },
+    { "en": "\"It hardly ever rains in my hometown in summer.\"", "zh": "「我家乡夏天几乎不下雨。」", "say": null },
+    { "en": "\"Chengdu is much more humid, and the winters aren't as cold.\"", "zh": "「成都潮湿得多，冬天也没有那么冷。」", "say": null },
+    { "en": "And the food? \"Sichuan food is much spicier than American food.\"", "zh": "那吃的呢？「川菜比美国菜辣得多。」", "say": null },
+    { "en": "\"At first, I couldn't eat it, and I couldn't use chopsticks. Now I love hot pot!\"", "zh": "「一开始我吃不了辣，也不会用筷子。现在我可爱吃火锅了！」", "say": null },
+    { "en": "\"Restaurants here aren't as expensive as at home, so I eat out a lot.\"", "zh": "「这里的饭馆没有家乡那么贵，所以我常常在外面吃。」", "say": null },
+    { "en": "What about the people? \"People in Chengdu are as friendly as people at home.\"", "zh": "那人呢？「成都人和我家乡的人一样友好。」", "say": null },
+    { "en": "\"My neighbors often bring me fruit.\"", "zh": "「邻居们常常给我送水果。」", "say": null },
+    { "en": "His neighbor Mei teaches him Chinese, and he helps her with her English.", "zh": "他的邻居陈美教他中文，他帮陈美练英语。", "say": null },
+    { "en": "\"My Chinese isn't as good as my cooking,\" he laughs. \"But it's better than last year.\"", "zh": "「我的中文没有我做菜那么好。」他笑着说，「不过比去年好多了。」", "say": null },
+    { "en": "Life in Chengdu is more relaxed, but Sam's days are longer.", "zh": "成都的生活更悠闲，可 Sam 的一天更长了。", "say": null },
+    { "en": "In the US, he worked in a big kitchen with ten cooks.", "zh": "在美国，他在一个有十个厨师的大厨房里工作。", "say": null },
+    { "en": "Now he is the only cook and the boss.", "zh": "现在他既是唯一的厨师，又是老板。", "say": null },
+    { "en": "Does he miss his hometown? \"Sometimes. I miss my family, burgers and pizza.\"", "zh": "他想家吗？「有时候想。我想我的家人，也想汉堡和比萨。」", "say": null },
+    { "en": "\"But Chengdu is my home now.\"", "zh": "「不过现在成都就是我的家。」", "say": null }
+  ],
+  "glossary": [
+    { "en": "scooter", "zh": "电动车；小摩托车", "ipa": "/ˈskuːtər/", "noteZh": "ride a scooter：骑电动车。" },
+    { "en": "chopsticks", "zh": "筷子", "ipa": "/ˈtʃɑːpstɪks/", "noteZh": "筷子是一双，所以常用复数 chopsticks。" },
+    { "en": "pizza", "zh": "比萨饼", "ipa": "/ˈpiːtsə/", "noteZh": "zz 读 /ts/。" },
+    { "en": "burger", "zh": "汉堡", "ipa": "/ˈbɝːɡər/", "noteZh": "hamburger 的简称，美式口语常说 burger。" }
+  ],
+  "questions": [
+    {
+      "id": "s3-r07-q1",
+      "prompt": "What did Sam do in the US?",
+      "options": ["He was a teacher.", "He was a cook.", "He had a coffee shop."],
+      "answer": 1,
+      "explainZh": "看这一句：\"For twenty years, he worked in restaurants in the US.\"。他在美国的饭馆当了二十年厨师，咖啡馆是来成都以后才开的。"
+    },
+    {
+      "id": "s3-r07-q2",
+      "prompt": "Which is true about Sam's hometown?",
+      "options": ["It's as big as Chengdu.", "It isn't as big as Chengdu.", "It's bigger than Chengdu."],
+      "answer": 1,
+      "explainZh": "看这一句：\"It isn't as big as Chengdu, and the streets aren't as busy.\"。not as big as 就是「没有……大」，他的家乡比成都小。"
+    },
+    {
+      "id": "s3-r07-q3",
+      "prompt": "What does Sam say about the weather in Chengdu?",
+      "options": ["It's more humid.", "It hardly ever rains in summer.", "The winters are colder."],
+      "answer": 0,
+      "explainZh": "看这一句：\"Chengdu is much more humid, and the winters aren't as cold.\"。夏天几乎不下雨说的是他的家乡，成都的冬天也没有家乡冷。"
+    },
+    {
+      "id": "s3-r07-q4",
+      "prompt": "What does Sam say about the people in Chengdu?",
+      "options": ["They aren't very friendly.", "They are as friendly as people in his hometown.", "They are busier than people in his hometown."],
+      "answer": 1,
+      "explainZh": "看这一句：\"People in Chengdu are as friendly as people at home.\"。as friendly as 是「和……一样友好」。"
+    },
+    {
+      "id": "s3-r07-q5",
+      "prompt": "Why are Sam's days longer now?",
+      "options": ["He is the only cook.", "He eats out a lot.", "He is learning Chinese."],
+      "answer": 0,
+      "explainZh": "看这两句：\"In the US, he worked in a big kitchen with ten cooks.\" 和 \"Now he is the only cook and the boss.\"。以前十个厨师一起干活，现在只有他一个人做菜，还要当老板。"
+    }
+  ]
+}

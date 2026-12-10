@@ -1,0 +1,38 @@
+{
+  "id": "g_subject_questions",
+  "stage": 3,
+  "titleZh": "主语疑问句：Who knows…? Which team works…? How many people…?",
+  "titleEn": "Subject questions",
+  "explainZh": [
+    "S2 学过（见「过去时的特殊疑问句：Where did you go? What happened?」）：问「谁做了……」「发生了什么」时，who / what 本身就是主语，后面直接接过去式，不加 did：Who told you? What happened? U3 的「疑问句的完整规则：助动词、语序、介词放句末」也复习过这一点。",
+    "一般现在时也一样：who 当主语时，直接接动词，不加 do / does。who 按单数算，动词加 -s：Who knows the client? Who lives here? Who wants coffee? 不说 Who does know…?，也不说 Who know…?",
+    "Which / How many / What + 名词 也可以当主语，后面同样直接接动词：Which team works with the client? Which bus goes downtown? How many people work on this project?（people 是复数，work 不加 -s）What time works for you?",
+    "简短回答用 do / does / did 代替前面的动词，不用把整句再说一遍：Who knows the client? — Tom does. Who wants coffee? — I do. Who called? — Anna did. Which team works with them? — The San Francisco team does.",
+    "问的不是做事的人，而是「做了谁、做了什么」时，照常用 do / does / did：Who does Tom work with? Who did you call? 比较：Who called you?（谁给你打了电话？答 Anna did.）和 Who did you call?（你给谁打了电话？答 I called Anna.）。拿不准时，把答案放回句子里：答案是做事的人，就不加 do / does / did。"
+  ],
+  "table": {
+    "head": ["问句", "问的是", "回答"],
+    "rows": [
+      ["Who knows the client?", "谁认识客户（做事的人）", "Tom does."],
+      ["Who does Tom know?", "Tom 认识谁", "He knows the client."],
+      ["Which team works with the client?", "哪个团队（做事的一方）", "The San Francisco team does."],
+      ["How many people work here?", "有多少人（做事的人）", "About twenty."],
+      ["Who called you?", "谁打来的", "Anna did."],
+      ["Who did you call?", "你打给了谁", "I called Anna."]
+    ]
+  },
+  "examples": [
+    { "en": "Who knows the client? — Tom does.", "zh": "谁认识这个客户？——Tom 认识。" },
+    { "en": "Which team works with the client in San Francisco?", "zh": "哪个团队和旧金山的客户合作？" },
+    { "en": "How many people work on this project? — Five.", "zh": "这个项目有几个人做？——五个。" },
+    { "en": "Who usually writes the report? — Tom does.", "zh": "报告一般是谁写？——Tom 写。" },
+    { "en": "Who wants coffee? — I do!", "zh": "谁要咖啡？——我要！" },
+    { "en": "Who called you? — Anna did. / Who did you call? — I called Tom.", "zh": "谁给你打的电话？——Anna。／你给谁打了电话？——我打给了 Tom。" }
+  ],
+  "pitfallZh": "学了 Do you know…? 以后，很多人问「谁认识客户」也加 does，说成 Who does know the client?。who 当主语时直接接动词：Who knows the client?。另一个常见问题是忘了加 -s：Who know…? 要说 Who knows…?。回答也别只说一个名字就完了，加上 does / do / did 更完整：Tom does.",
+  "quick": [
+    { "type": "choice", "prompt": "Who ___ the client?", "options": ["knows", "does know", "know"], "answer": 0, "explainZh": "who 是主语，直接接动词，按单数加 -s：Who knows…?" },
+    { "type": "choice", "prompt": "How many people ___ here?", "options": ["work", "works", "do work"], "answer": 0, "explainZh": "How many people 是主语，people 是复数，动词用原形 work，不加 do。" },
+    { "type": "choice", "prompt": "Who writes the report? — Tom ___.", "options": ["does", "is", "do"], "answer": 0, "explainZh": "简短回答用 does 代替 writes。主语 Tom 是三单，所以用 does，不用 do：Tom does." }
+  ]
+}

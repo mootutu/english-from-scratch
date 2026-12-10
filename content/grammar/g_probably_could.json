@@ -1,0 +1,46 @@
+{
+  "id": "g_probably_could",
+  "stage": 3,
+  "titleZh": "说可能性：will probably / probably won't / could",
+  "titleEn": "Possibility: will probably, probably won't, could",
+  "explainZh": [
+    "U1 学过 will 当场决定、主动帮忙（见「will：当场决定、主动帮忙、答应别人」）。will 还能说你对将来的判断：It'll be cold in the morning.（肯定会冷）。不太肯定时，加上 probably（很可能）：It'll probably rain on Saturday.",
+    "probably 的位置：肯定句放在 will 后面、动词前面：It will probably rain. / It'll probably rain. 否定句放在 won't 前面：It probably won't rain. 不说 It won't probably rain.，也不说 It will rain probably.",
+    "could + 动词原形 表示「有可能，但不一定」，比 will probably 更没把握：It could be cold at the top. There could be a storm. could 后面直接接原形，不加 to，也不加 -s。",
+    "could 有三种意思，看上下文分清：Could you help me?（请求，见「Could you …? 礼貌地请别人帮忙」）；We could take the cable car.（提建议，见「提建议：Let's / Why don't we…? / How about…? / We could…」）；It could rain.（说可能性，这一课）。主语是 we 并且在商量计划时，一般是建议；说天气、说事情会怎样时，是可能性。",
+    "按把握从大到小排：will（肯定会）→ will probably（很可能会）→ could（有可能）→ probably won't（很可能不会）→ won't（肯定不会）。U1 学的 maybe 也能用，放在句首：Maybe it'll rain.",
+    "说天气的句子用 it 作主语（见「说天气：It's sunny. It's raining.」）：It'll probably be sunny. 用天气改计划时，常和 if 一起用（见「if 条件句：If you…, you'll…」）：If it rains on Saturday, we'll go on Sunday. if 后面用一般现在时，不用 will。"
+  ],
+  "table": {
+    "head": ["说法", "有多大把握", "例句"],
+    "rows": [
+      ["will", "肯定会", "It'll be cold in the morning."],
+      ["will probably", "很可能会", "It'll probably rain on Saturday."],
+      ["could", "有可能", "There could be a storm."],
+      ["probably won't", "很可能不会", "It probably won't rain next weekend."],
+      ["won't", "肯定不会", "The cable car won't be open at five."]
+    ]
+  },
+  "timeline": {
+    "now": "现在",
+    "marks": [
+      { "label": "Lee checks the forecast.", "kind": "now", "zh": "现在：看天气预报" },
+      { "label": "It'll probably rain on Saturday.", "kind": "future", "zh": "很可能会下雨（把握比较大）" },
+      { "label": "Sunday could be cold.", "kind": "future", "zh": "有可能冷（不一定）" }
+    ]
+  },
+  "examples": [
+    { "en": "It'll probably rain in the afternoon.", "zh": "下午很可能会下雨。" },
+    { "en": "It probably won't rain next weekend.", "zh": "下个周末很可能不会下雨。" },
+    { "en": "It could be cold at the top.", "zh": "山顶上可能会冷。" },
+    { "en": "There could be a storm on Saturday.", "zh": "星期六可能会有暴风雨。" },
+    { "en": "Will it be sunny? — It's hard to say. It could rain.", "zh": "会是晴天吗？——很难说，有可能下雨。" },
+    { "en": "If it rains on Saturday, we'll go on Sunday.", "zh": "要是星期六下雨，我们就星期天去。" }
+  ],
+  "pitfallZh": "中文一个「可能」，英语要分「很可能」（will probably）和「有可能」（could）。常见的问题：① probably 放错位置：It will rain probably. / It won't probably rain. 要说 It'll probably rain. / It probably won't rain.；② could 后面加 to 或变形：It could to rain. / It could rains. 要说 It could rain.；③ 把「可能」直接说成 It's possible rain. 英语要有动词：It could rain.",
+  "quick": [
+    { "type": "choice", "prompt": "It'll probably ___ in the afternoon.", "options": ["rain", "rains", "to rain"], "answer": 0, "explainZh": "will probably 后面用动词原形：It'll probably rain." },
+    { "type": "choice", "prompt": "哪一句是对的？", "options": ["It probably won't rain.", "It won't probably rain.", "It probably not rain."], "answer": 0, "explainZh": "否定时 probably 放在 won't 前面：It probably won't rain." },
+    { "type": "choice", "prompt": "Bring a jacket. It ___ be cold at the top.", "options": ["could", "could to", "coulds"], "answer": 0, "explainZh": "could 后面直接接原形，不加 to，也不加 -s：It could be cold." }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "id": "s3-u2-l1",
+  "stage": 3,
+  "unit": 2,
+  "order": 6,
+  "titleZh": "哪个更好",
+  "titleEn": "Which one is better?",
+  "canDo": [
+    "我能用比较级比较两样东西：This one is lighter, but that one is cheaper.",
+    "我能用 more + 长形容词、better / worse 和 much 说出差别有多大：This phone is much faster than my old phone.",
+    "挑东西时，我能问朋友的意见（Which one do you like?），也能委婉地说出顾虑：It's nice, but it's a bit expensive."
+  ],
+  "dialogue": {
+    "titleZh": "星期六下午，在手机店",
+    "lines": [
+      { "speaker": "A", "name": "Nina", "en": "Your business trip is next month. What's wrong with your old phone?", "zh": "你下个月就要出差了。你的旧手机有什么问题？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "It's really slow, and the battery is terrible. I charge it three times a day.", "zh": "它特别慢，电池也很差。我一天要充三次电。", "say": null,
+        "alts": ["It's very slow, and the battery is terrible. I charge it three times a day.", "It's really slow, and the battery is bad. I charge it three times a day."]
+      },
+      { "speaker": "A", "name": "Nina", "en": "Let's take a look at these two models. This one is lighter, but that one is cheaper.", "zh": "我们看看这两款吧。这部轻一些，不过那部便宜一些。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Which one do you like?", "zh": "你喜欢哪一部？", "say": null,
+        "alts": ["Which one do you like better?", "What do you think? Which one do you like?"],
+        "choices": [
+          { "en": "Which one do you like?", "level": "good", "noteZh": "拿不定主意时先问问朋友的看法，Nina 会很乐意帮你出主意。" },
+          { "en": "Tell me which.", "level": "blunt", "noteZh": "意思是请 Nina 帮你选，可是这句祈使句太短，像在下命令。" },
+          { "en": "Which one did you buy?", "level": "wrong", "noteZh": "did you buy 问的是 Nina 以前买了哪一部，她会以为你在问她自己的手机。" }
+        ]
+      },
+      { "speaker": "A", "name": "Nina", "en": "I like this one. It's more modern, and it's much faster than your old phone.", "zh": "我喜欢这部。它更新潮，也比你的旧手机快很多。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "It's nice, but it's a bit expensive.", "zh": "挺好的，不过有点贵。", "say": null,
+        "alts": ["It's nice, but it's a little expensive.", "It's really nice, but it's a bit expensive."],
+        "choices": [
+          { "en": "It's nice, but it's a bit expensive.", "level": "good", "noteZh": "先肯定 Nina 推荐的手机，再用 but 和 a bit 委婉地说出价格的问题，她不会觉得被否定。" },
+          { "en": "No. Too expensive.", "level": "blunt", "noteZh": "意思对，可一开口就是 No，又只有几个词，听起来像在一口否定 Nina 的建议。" },
+          { "en": "It's nice. I'll take it.", "level": "wrong", "noteZh": "I'll take it. 是「我就买它了」。你其实嫌它贵，Nina 会以为你已经决定买了。" }
+        ]
+      },
+      { "speaker": "A", "name": "Nina", "en": "OK. That one is much cheaper, so you can save some money.", "zh": "好吧。那部便宜很多，你能省点钱。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Is the battery better, too?", "zh": "电池也更好吗？", "say": null,
+        "alts": ["Is its battery better, too?", "Is the battery better?"]
+      },
+      { "speaker": "A", "name": "Nina", "en": "Yes. It charges faster, too. But it's heavier, and the screen is smaller.", "zh": "是的，充电也更快。不过它重一些，屏幕也小一些。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "That's OK. I don't watch movies on my phone. A good battery is better for my trip.", "zh": "没关系。我不用手机看电影。出差的话，电池好更重要。", "say": null,
+        "alts": ["That's OK. I don't watch movies on my phone, and a good battery is better for my trip."]
+      }
+    ]
+  },
+  "roleplay": {
+    "learner": "B",
+    "sceneZh": "你是 Lee。下个月你要去旧金山出差。星期六下午，你和语伴 Nina 在手机店挑新手机。你的旧手机很慢，电池也不行。",
+    "goalsZh": ["说出旧手机的问题：慢、电池差", "问 Nina 喜欢哪一部", "用 but 和 a bit 委婉地说太贵", "问清楚便宜的那部电池好不好"]
+  },
+  "newItems": {
+    "A": ["ch_which_one_do_you_like", "ch_what_do_you_think", "ch_let_me_think_about_it", "lx_battery", "lx_screen", "lx_model", "lx_light_adj", "lx_fast"],
+    "B": ["lx_modern", "lx_slow", "lx_charge", "lx_compare", "lx_simple", "lx_a_bit", "lx_take_a_look", "lx_save_money"]
+  },
+  "grammarCardId": "g_comparatives",
+  "pron": {
+    "titleZh": "-er 和 than 读得轻，重音落在形容词上",
+    "pointsZh": [
+      "比较级的 -er 读成很轻的 /ər/：cheaper /ˈtʃiːpər/、lighter /ˈlaɪtər/。美式英语的 r 要卷一下舌头带出来。",
+      "than 在句子里几乎总是弱读成 /ðən/，和前后的词连在一起，很快带过：cheaper than that one → /ˈtʃiːpər ðən ˈðæt wʌn/。听到一个很轻的 /ðən/，就知道后面是比较的对象。",
+      "重音落在形容词和比较的对象上：It's CHEAPer than THAT one. 两样东西对比时，this 和 that 都重读：THIS one is LIGHTer, but THAT one is CHEAPer.",
+      "much 和比较级都要重读，more 稍轻：It's MUCH BIGger. It's more MODern."
+    ],
+    "examples": [
+      { "en": "This one is lighter, but that one is cheaper.", "ipa": "/ˈðɪs wʌn ɪz ˈlaɪtər bət ˈðæt wʌn ɪz ˈtʃiːpər/" },
+      { "en": "It's cheaper than that one.", "ipa": "/ɪts ˈtʃiːpər ðən ˈðæt wʌn/" },
+      { "en": "It's much faster than your old phone.", "ipa": "/ɪts ˈmʌtʃ ˈfæstər ðən jər ˈoʊld ˈfoʊn/" },
+      { "en": "It's a bit expensive.", "ipa": "/ɪts ə ˈbɪt ɪkˈspensɪv/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s3-u2-l1-e1", "day": "A", "type": "listenPick", "itemId": "ch_which_one_do_you_like", "optionIds": ["ch_which_one_do_you_like", "ch_what_do_you_think", "ch_which_city", "ch_what_do_you_want_to_do"], "explainZh": "Which one do you like? 问「你喜欢哪一个」。What do you think? 问「你怎么看」，Which city? 问哪个城市，What do you want to do? 问想做什么。", "tag": "listening" },
+    { "id": "s3-u2-l1-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "battery", "right": "电池；电量" },
+      { "left": "screen", "right": "屏幕" },
+      { "left": "model", "right": "型号；款" },
+      { "left": "light", "right": "轻的" },
+      { "left": "fast", "right": "快的；快" }
+    ], "tag": "vocab" },
+    { "id": "s3-u2-l1-e3", "day": "A", "type": "choice", "prompt": "店员问你要不要买这部手机，你还没拿定主意。你说：", "options": ["Let me think about it.", "I'll take it.", "Which one do you like?"], "answer": 0, "explainZh": "还没决定时说 Let me think about it.（让我想想）。I'll take it. 是「就买它了」；Which one do you like? 是问对方喜欢哪一个。", "tag": "chunk" },
+    { "id": "s3-u2-l1-e4", "day": "A", "type": "choice", "prompt": "This phone is very light. 这里的 light 是什么意思？", "options": ["轻的", "灯；光", "很快的"], "answer": 0, "explainZh": "S2 学过名词 light（灯）。说东西的分量时，light 是形容词「轻的」，反义词是 heavy。", "tag": "vocab" },
+    { "id": "s3-u2-l1-e5", "day": "A", "type": "builder", "zh": "这部手机比那部轻。", "words": ["This", "phone", "is", "lighter", "than", "that", "one."], "extra": ["more", "then"], "explainZh": "比较的顺序是 A + is + 比较级 + than + B。light 是短词，直接加 -er；than 和 then 拼写很像，比较要用 than。", "tag": "comparison" },
+    { "id": "s3-u2-l1-e6", "day": "A", "type": "choice", "prompt": "你说完自己的看法，想听听 Nina 怎么想。你问：", "options": ["What do you think?", "How do you think?", "What did you think?"], "answer": 0, "explainZh": "问别人的看法说 What do you think?，不说 How do you think?。What did you think? 问的是过去的看法，比如看完电影以后问。", "tag": "chunk" },
+
+    { "id": "s3-u2-l1-e7", "day": "B", "type": "choice", "prompt": "My old phone is slow. This new phone is much ___.", "options": ["faster", "more fast", "fast"], "answer": 0, "explainZh": "much 后面要用比较级。fast 是短词，加 -er：faster。-er 和 more 不能一起用，不说 more fast。", "tag": "comparison" },
+    { "id": "s3-u2-l1-e8", "day": "B", "type": "choice", "prompt": "This model is ___ than that one.", "options": ["more modern", "moderner", "modern"], "answer": 0, "explainZh": "modern 有两个音节，比较级在前面加 more：more modern。后面有 than，不能用原级 modern。", "tag": "comparison" },
+    { "id": "s3-u2-l1-e9", "day": "B", "type": "cloze", "sentence": "The camera on this phone is good, but the camera on that one is ___.", "answers": ["better"], "hintZh": "good 的比较级不是加 -er，是另一个词。", "explainZh": "good 的比较级不规则，是 better；bad 的比较级是 worse。不说 gooder 或 more good。", "tag": "comparison" },
+    { "id": "s3-u2-l1-e10", "day": "B", "type": "cloze", "sentence": "My new phone is ___ faster than my old phone.", "answers": ["much"], "options": ["much", "very", "more"], "explainZh": "「快得多」在比较级前面加 much：much faster。very 不能修饰比较级；faster 已经是比较级，前面再加 more 就重复了。", "tag": "comparison" },
+    { "id": "s3-u2-l1-e11", "day": "B", "type": "transform", "from": "My old phone is slow.", "instructionZh": "改成比较句：这部新手机比我的旧手机快。用 This new phone 开头。", "answers": ["This new phone is faster than my old phone.", "This new phone is much faster than my old phone.", "This new phone is a lot faster than my old phone.", "This new phone is faster than my old one.", "This new phone is much faster than my old one.", "This new phone is a lot faster than my old one."], "hintZh": "fast 的比较级 + than + 比较的对象", "explainZh": "比较句的顺序是 A + is + 比较级 + than + B：This new phone is faster than my old phone. fast 是短词，直接加 -er。", "tag": "comparison" },
+    { "id": "s3-u2-l1-e12", "day": "B", "type": "transform", "from": "This model is expensive.", "instructionZh": "改成比较句：这一款比那一款贵。用 than that one 结尾。", "answers": ["This model is more expensive than that one.", "This model is much more expensive than that one.", "This model is a bit more expensive than that one."], "hintZh": "expensive 是长词，比较级不加 -er。", "explainZh": "长的形容词前面加 more：more expensive than that one。不说 expensiver，也不说 more expensiver。", "tag": "comparison" },
+    { "id": "s3-u2-l1-e13", "day": "B", "type": "combine", "parts": ["This one is cheaper.", "That one is lighter."], "instructionZh": "用 but 把两句合成一句：这部便宜一些，但那部轻一些。", "answers": ["This one is cheaper, but that one is lighter.", "This one is cheaper but that one is lighter."], "hintZh": "but 放在两句中间，前面一般加逗号。", "explainZh": "两样东西各有好处时，用 but 把两句连起来：This one is cheaper, but that one is lighter. 两句的主语不一样（this one / that one），都要保留。", "tag": "connector" },
+    { "id": "s3-u2-l1-e14", "day": "B", "type": "combine", "parts": ["That phone is heavier.", "Its battery is better."], "instructionZh": "用 but 把两句合成一句：那部手机重一些，但电池更好。", "answers": ["That phone is heavier, but its battery is better.", "That phone is heavier but its battery is better.", "That phone is heavier, but it has a better battery.", "That phone is heavier but it has a better battery."], "hintZh": "先说缺点，再用 but 说好处。", "explainZh": "but 前面说一个缺点，后面说一个好处，两句都完整：That phone is heavier, but its battery is better. its 是「它的」，不要写成 it's（it is）。", "tag": "connector" },
+    { "id": "s3-u2-l1-e15", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "modern", "right": "现代的；新式的" },
+      { "left": "charge", "right": "充电" },
+      { "left": "compare", "right": "比较" },
+      { "left": "simple", "right": "简单的" },
+      { "left": "save money", "right": "省钱；存钱" }
+    ], "explainZh": "charge 作动词是「充电」：I charge my phone at night. save money 是固定搭配，「省钱」用 save，不用 keep。", "tag": "vocab" },
+    { "id": "s3-u2-l1-e16", "day": "B", "type": "appropriate", "situationZh": "朋友在店里推荐你一部手机。你觉得挺好看，可是对你来说太贵了。", "prompt": "This one is great. Why don't you get it?", "options": [
+      { "en": "It's really nice, but it's a bit expensive for me. Let me think about it.", "level": "good", "noteZh": "先肯定朋友的推荐，再用 but 和 a bit 说出顾虑，最后说想一想，朋友不会觉得被一口拒绝。" },
+      { "en": "No. Too expensive.", "level": "blunt", "noteZh": "意思对，可是一开口就说 No，又只有几个词，听起来不领朋友的好意。" },
+      { "en": "It's really nice. I'll take it.", "level": "wrong", "noteZh": "你其实嫌它贵，可 I'll take it. 是「就买它了」，朋友会以为你决定买了。" }
+    ], "tag": "register" },
+
+    { "id": "s3-u2-l1-e17", "day": "C", "type": "dictation", "text": "This one is lighter, but that one is cheaper.", "hintZh": "九个词，比较两部手机。", "explainZh": "lighter 和 cheaper 的 -er 读得很轻，但要写出来；but 前面有逗号。", "tag": "dictation" },
+    { "id": "s3-u2-l1-e18", "day": "C", "type": "dictation", "text": "This phone is much faster than my old phone.", "hintZh": "九个词，比较两部手机的速度。", "explainZh": "than 弱读成 /ðən/，很容易漏听，但要写出来；much 放在 faster 前面，表示「快得多」。", "tag": "dictation" },
+    { "id": "s3-u2-l1-e19", "day": "C", "type": "transform", "from": "My old phone is bad.", "instructionZh": "改成比较句：我的旧手机比这部差。用 than this one 结尾。", "answers": ["My old phone is worse than this one.", "My old phone is much worse than this one."], "hintZh": "bad 的比较级不规则。", "explainZh": "bad 的比较级是 worse，不说 badder 或 more bad：My old phone is worse than this one.", "tag": "comparison" },
+    { "id": "s3-u2-l1-e20", "day": "C", "type": "choice", "prompt": "读物里，Lee 最后为什么买了便宜的那部手机？", "options": ["它的电池更好，还能省钱", "它的屏幕更大", "它的相机更好"], "answer": 0, "explainZh": "读物里便宜的那部 much cheaper, and its battery was better；它的相机更差（worse），屏幕更大的是另一部。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Lee's new phone",
+    "titleZh": "Lee 的新手机",
+    "sentences": [
+      { "en": "On Saturday, Lee and Nina went to a phone store downtown.", "zh": "星期六，Lee 和 Nina 去了市中心的一家手机店。" },
+      { "en": "Lee's old phone was slow, and the battery was terrible.", "zh": "Lee 的旧手机很慢，电池也很差。" },
+      { "en": "He wanted a faster phone for his business trip.", "zh": "他想要一部快一点的手机出差用。" },
+      { "en": "They compared two models.", "zh": "他们比较了两款手机。" },
+      { "en": "The first phone was more modern, and its screen was bigger.", "zh": "第一部更新潮，屏幕也更大。" },
+      { "en": "But it was a bit expensive.", "zh": "可是它有点贵。" },
+      { "en": "The second phone was much cheaper, and its battery was better.", "zh": "第二部便宜很多，电池也更好。" },
+      { "en": "It was a little heavier, but that was OK.", "zh": "它稍微重一点，不过没关系。" },
+      { "en": "\"I don't need a lot of things on my phone,\" Lee said.", "zh": "「我的手机不需要很多功能，」Lee 说。" },
+      { "en": "\"A simple phone with a good battery is OK.\"", "zh": "「一部简单的、电池好的手机就行。」" },
+      { "en": "Nina took a look at the cameras.", "zh": "Nina 看了看两部手机的相机。" },
+      { "en": "\"The camera on the cheaper phone is worse,\" she said. \"But you can save some money.\"", "zh": "「便宜那部的相机差一些，」她说，「不过你能省点钱。」" },
+      { "en": "Lee thought about it for a minute.", "zh": "Lee 想了一会儿。" },
+      { "en": "Then he bought the cheaper phone, and he was very happy with it.", "zh": "然后他买了便宜的那部，他很满意。" },
+      { "en": "Now he only charges his phone once a day!", "zh": "现在他一天只充一次电！" }
+    ]
+  },
+  "output": {
+    "promptZh": "比较你身边的两样东西（两部手机、两台电脑、两家咖啡店……），说或写 4 句话：它们哪里不一样，最后说你更喜欢哪一个、为什么。至少用一次 but，一次 much。",
+    "templates": ["This ___ is ___er than that one.", "That ___ is more ___ than this one.", "This one is ___er, but that one is ___er.", "The ___ is much ___er than ___.", "I like ___ better because ___."],
+    "checklistZh": [
+      "短的形容词加 -er（cheaper, lighter），长的前面加 more（more modern）",
+      "good → better，bad → worse，不说 gooder、more good",
+      "比较的对象前面用 than",
+      "「……得多」用 much，不用 very",
+      "用 but 连接两部分，前面加逗号"
+    ],
+    "anchors": {
+      "fail": { "en": "This phone is more cheap than that phone. That phone very bigger. This one is gooder. I like this.", "noteZh": "cheap 是短词，用 cheaper；第二句漏了 is，very 也不能修饰比较级，要说 is much bigger；good 的比较级是 better；最后一句没说为什么。" },
+      "pass": { "en": "This phone is cheaper than that one. That one is more modern, and its screen is much bigger. This one is lighter, but that one is faster. I like this one better because it's cheaper.", "noteZh": "达标：-er 和 more 用得对，有 than、much 和 but，最后说了喜欢哪一个和原因。" },
+      "good": { "en": "Mia's laptop is a newer model, and my laptop is much older. Her battery is better, and her laptop is faster. My laptop is a bit heavier, but its screen is bigger. A new laptop is more expensive, so I'm going to keep my old laptop and save some money.", "noteZh": "优秀：比较级的三种形式（-er、more、better）都用上了，much 和 a bit 说出了差别有多大，最后用 going to 说出决定，还用上了 model、battery、save money 和 a bit。" }
+    }
+  }
+}

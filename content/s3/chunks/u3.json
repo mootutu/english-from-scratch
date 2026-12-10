@@ -1,0 +1,21 @@
+[
+  { "id": "ch_speaking", "en": "Speaking.", "zh": "我就是。（电话里）", "say": null, "noteZh": "打电话时对方说 Can I speak to Tom?，正好是你接的电话，就说 Speaking.（我就是）。不说 I am Tom. 也可以说 This is Tom.", "audio": "chunks/speaking.mp3", "lessonId": "s3-u3-l1" },
+  { "id": "ch_sorry_i_didnt_catch_that", "en": "Sorry, I didn't catch that.", "zh": "不好意思，我没听清。", "say": null, "noteZh": "这里的 catch 是「听清、听懂」。没听清时先说这句，再请对方重复：Could you say that again? 比只说 What? 礼貌得多。", "audio": "chunks/sorry_i_didnt_catch_that.mp3", "lessonId": "s3-u3-l1" },
+  { "id": "ch_got_it", "en": "Got it.", "zh": "明白了。／记下了。", "say": null, "noteZh": "对方说了一个号码、时间或安排，你听清楚、记下来了，就说 Got it.。口语里很常用，同事和朋友之间都可以说。", "audio": "chunks/got_it.mp3", "lessonId": "s3-u3-l1" },
+
+  { "id": "ch_do_you_have_a_minute", "en": "Do you have a minute?", "zh": "你现在有空吗？（能占用你一点时间吗？）", "say": null, "noteZh": "想请同事帮忙或说件事，先问这一句，对方说 Sure. 再往下说。a minute 不是真的「一分钟」，是「一会儿」。", "audio": "chunks/do_you_have_a_minute.mp3", "lessonId": "s3-u3-l2" },
+  { "id": "ch_i_forgot_to", "en": "I forgot to.", "zh": "我忘了（做）。", "say": null, "noteZh": "回答 Did you remember to…? 时，后面的动词不用再说一遍，留下 to 就行：Did you book the hotel? — Oh no, I forgot to! 句末的 to 读得完整 /tuː/。", "audio": "chunks/i_forgot_to.mp3", "lessonId": "s3-u3-l2" },
+  { "id": "ch_theres_still_time", "en": "There's still time.", "zh": "还来得及。", "say": null, "noteZh": "别人着急、怕来不及时，用这句安慰对方。前面常加 Don't worry.", "audio": "chunks/theres_still_time.mp3", "lessonId": "s3-u3-l2" },
+
+  { "id": "ch_let_me_check", "en": "Let me check.", "zh": "我查一下。", "say": null, "noteZh": "前台、店员、同事被问到不确定的事时说，意思是「稍等，我查一查」。U1 学过的 Let me check my calendar. 是它的完整版。", "audio": "chunks/let_me_check.mp3", "lessonId": "s3-u3-l3" },
+  { "id": "ch_does_that_include_breakfast", "en": "Does that include breakfast?", "zh": "这个价格包括早餐吗？", "say": null, "noteZh": "订酒店时问价格里有没有早餐。that 指刚才说的价格。回答 Yes, it does. 或 No, it doesn't.", "audio": "chunks/does_that_include_breakfast.mp3", "lessonId": "s3-u3-l3" },
+  { "id": "ch_thank_you_for_your_help", "en": "Thank you for your help.", "zh": "谢谢你的帮助。", "say": null, "noteZh": "打完电话、办完事情，挂电话或离开前说这一句，比只说 Bye. 有礼貌。Thanks for your help. 更随便一点。", "audio": "chunks/thank_you_for_your_help.mp3", "lessonId": "s3-u3-l3" },
+
+  { "id": "ch_im_sorry_to_hear_that", "en": "I'm sorry to hear that.", "zh": "听到这个我很遗憾。／真抱歉。", "say": null, "noteZh": "别人说出了麻烦或坏消息时的回应。不是在认错，是表示同情；酒店前台、朋友之间都常说。", "audio": "chunks/im_sorry_to_hear_that.mp3", "lessonId": "s3-u3-l4" },
+  { "id": "ch_i_see", "en": "I see.", "zh": "我明白了。／原来是这样。", "say": null, "noteZh": "对方解释了原因，你听懂了，就说 I see.。这里的 see 不是「看见」，是「明白」。", "audio": "chunks/i_see.mp3", "lessonId": "s3-u3-l4" },
+  { "id": "ch_enjoy_your_stay", "en": "Enjoy your stay.", "zh": "祝您住得愉快。", "say": null, "noteZh": "酒店前台常对客人说的话。回答 Thank you. 就行。stay 在这里是名词「逗留、住的这段时间」。", "audio": "chunks/enjoy_your_stay.mp3", "lessonId": "s3-u3-l4" },
+
+  { "id": "ch_its_good_to_be_back", "en": "It's good to be back.", "zh": "回来真好。", "say": null, "noteZh": "出差或旅行回来，朋友说 Welcome back! 时可以这样回答。", "audio": "chunks/its_good_to_be_back.mp3", "lessonId": "s3-u3-l5" },
+  { "id": "ch_thats_funny", "en": "That's funny!", "zh": "真好笑！／真有意思！", "say": null, "noteZh": "听别人讲了一件好玩、巧合的事时的回应。funny 是「好笑的、有意思的」，不是 fun（好玩的活动）。", "audio": "chunks/thats_funny.mp3", "lessonId": "s3-u3-l5" },
+  { "id": "ch_you_wont_believe_this", "en": "You won't believe this.", "zh": "你绝对想不到。", "say": null, "noteZh": "讲一件意外、巧合的事之前先说这一句，让对方好奇。won't 读 /woʊnt/。", "audio": "chunks/you_wont_believe_this.mp3", "lessonId": "s3-u3-l5" }
+]

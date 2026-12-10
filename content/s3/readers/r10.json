@@ -1,0 +1,77 @@
+{
+  "id": "s3-r10",
+  "stage": 3,
+  "unit": 3,
+  "order": 10,
+  "afterLessonId": "s3-u3-l3",
+  "kind": "notice",
+  "header": { "titleEn": "Park Hotel: Guest Information" },
+  "titleEn": "Park Hotel: Guest Information",
+  "titleZh": "Park Hotel 住客须知",
+  "sentences": [
+    { "en": "Welcome to the Park Hotel! Here are the answers to some questions from guests.", "zh": "欢迎入住 Park Hotel！下面是客人们常问的一些问题和回答。", "say": null },
+    { "en": "What time is check-in? Check-in is at 3:00 in the afternoon, and check-out is at 11:00 in the morning.", "zh": "几点入住？下午三点开始办理入住，上午十一点前退房。", "say": "What time is check-in? Check-in is at three in the afternoon, and check-out is at eleven in the morning." },
+    { "en": "Can I check in early? Sometimes the rooms are ready before 3:00. Please ask at the front desk.", "zh": "可以早点入住吗？有时候房间三点前就准备好了。请到前台问一问。", "say": "Can I check in early? Sometimes the rooms are ready before three. Please ask at the front desk." },
+    { "en": "Does the price include breakfast? Yes, it does.", "zh": "房价包括早餐吗？包括。", "say": null },
+    { "en": "Breakfast is from 6:30 to 10:00 in the morning in the Garden Room on the first floor.", "zh": "早餐时间是早上六点半到十点，在一楼的 Garden Room。", "say": "Breakfast is from six thirty to ten in the morning in the Garden Room on the first floor." },
+    { "en": "Is there Wi-Fi in the rooms? Yes, there is, and it doesn't cost anything.", "zh": "房间里有无线网吗？有，而且不用付钱。", "say": null },
+    { "en": "You can find the password on the card next to your bed.", "zh": "密码在你床边的卡片上。", "say": null },
+    { "en": "Where can I leave my bags after check-out? Leave them at the front desk.", "zh": "退房以后行李可以放在哪儿？放在前台就行。", "say": null },
+    { "en": "We can keep them for you until 6:00 in the evening.", "zh": "我们可以帮你保管到晚上六点。", "say": "We can keep them for you until six in the evening." },
+    { "en": "Is there a gym? Yes. It's on the 4th floor, and it's open from 6:00 in the morning to 10:00 at night.", "zh": "有健身房吗？有。在四楼，从早上六点开到晚上十点。", "say": "Is there a gym? Yes. It's on the fourth floor, and it's open from six in the morning to ten at night." },
+    { "en": "How do I get to the airport? Take the airport shuttle.", "zh": "怎么去机场？坐酒店的机场班车。", "say": null },
+    { "en": "It leaves from the front door every hour, from 5:00 in the morning to 9:00 at night.", "zh": "班车从大门口出发，每小时一班，从早上五点到晚上九点。", "say": "It leaves from the front door every hour, from five in the morning to nine at night." },
+    { "en": "The shuttle is only for hotel guests, and it doesn't cost anything.", "zh": "班车只供酒店客人乘坐，不用付钱。", "say": null },
+    { "en": "Need a taxi? Call the front desk.", "zh": "要叫出租车吗？给前台打电话。", "say": null },
+    { "en": "Can I cancel my reservation? Yes, you can. Please call us two days before your check-in date.", "zh": "可以取消预订吗？可以。请在入住日期的两天前给我们打电话。", "say": null },
+    { "en": "Need extra towels? Just ask at the front desk.", "zh": "需要多拿几条毛巾吗？到前台说一声就行。", "say": null },
+    { "en": "How do I call the front desk? From your room phone, just dial 0.", "zh": "怎么给前台打电话？用房间里的电话，直接拨 0。", "say": "How do I call the front desk? From your room phone, just dial zero." },
+    { "en": "From outside the hotel, call 555-760-2200.", "zh": "在酒店外面，请打 555-760-2200。", "say": "From outside the hotel, call five five five, seven six zero, two two zero zero." },
+    { "en": "Have a great stay in San Francisco!", "zh": "祝你在旧金山住得愉快！", "say": null }
+  ],
+  "glossary": [
+    { "en": "check-out", "zh": "退房（的时间）", "ipa": "/ˈtʃek aʊt/", "noteZh": "和 check-in（入住）相对。名词写连字符；动词「退房」写成两个词 check out。" },
+    { "en": "Wi-Fi", "zh": "无线网络；Wi-Fi", "ipa": "/ˈwaɪ faɪ/", "noteZh": null },
+    { "en": "password", "zh": "密码", "ipa": "/ˈpæswɝːd/", "noteZh": "w 不发音。" },
+    { "en": "extra", "zh": "额外的；多加的", "ipa": "/ˈekstrə/", "noteZh": "extra towels：再多要几条毛巾。" },
+    { "en": "towel", "zh": "毛巾", "ipa": "/ˈtaʊəl/", "noteZh": null },
+    { "en": "dial", "zh": "拨（电话号码）", "ipa": "/ˈdaɪəl/", "noteZh": "dial 0：拨 0。" }
+  ],
+  "questions": [
+    {
+      "id": "s3-r10-q1",
+      "prompt": "What time is check-out?",
+      "options": ["at 11:00 in the morning", "at 3:00 in the afternoon", "at 6:00 in the evening"],
+      "answer": 0,
+      "explainZh": "看这一句：\"Check-in is at 3:00 in the afternoon, and check-out is at 11:00 in the morning.\"。下午三点是入住时间，晚上六点是行李保管到几点。"
+    },
+    {
+      "id": "s3-r10-q2",
+      "prompt": "Where can you find the Wi-Fi password?",
+      "options": ["at the front desk", "on the card next to your bed", "in the Garden Room"],
+      "answer": 1,
+      "explainZh": "看这一句：\"You can find the password on the card next to your bed.\"。密码就在房间里，不用去前台问。"
+    },
+    {
+      "id": "s3-r10-q3",
+      "prompt": "How often does the airport shuttle leave?",
+      "options": ["every hour", "every two hours", "only at 5:00 in the morning"],
+      "answer": 0,
+      "explainZh": "看这一句：\"It leaves from the front door every hour, from 5:00 in the morning to 9:00 at night.\"。早上五点是第一班，之后每小时一班。"
+    },
+    {
+      "id": "s3-r10-q4",
+      "prompt": "What can the front desk do for you after check-out?",
+      "options": ["keep your bags until 6:00 in the evening", "give you breakfast", "cancel your flight"],
+      "answer": 0,
+      "explainZh": "看这两句：\"Where can I leave my bags after check-out? Leave them at the front desk.\" 和 \"We can keep them for you until 6:00 in the evening.\"。退房后行李可以放在前台。"
+    },
+    {
+      "id": "s3-r10-q5",
+      "prompt": "How do you call the front desk from your room?",
+      "options": ["Dial 0.", "Call 555-760-2200.", "Go to the 4th floor."],
+      "answer": 0,
+      "explainZh": "看这一句：\"From your room phone, just dial 0.\"。555-760-2200 是在酒店外面打的号码。"
+    }
+  ]
+}

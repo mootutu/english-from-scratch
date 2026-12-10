@@ -1,0 +1,36 @@
+{
+  "id": "g_have_to_must",
+  "stage": 3,
+  "titleZh": "have to / must：必须做的事",
+  "titleEn": "have to and must",
+  "explainZh": [
+    "have to + 动词原形 =「必须；不得不」，说没有选择、一定要做的事：The doctor says I have to stay home. 主语是 he / she / it 时用 has to：He has to take these pills. 过去用 had to，所有人称都一样：I had to go to the clinic yesterday.",
+    "have to 的问句和否定，像普通动词一样用 do / does / did：Do I have to take medicine? Does she have to work today? Did you have to wait? 不说 Have I to…?。简短回答 Yes, I do. / No, I don't.",
+    "must + 动词原形也是「必须」，后面一样用原形，主语是 he / she 也不加 -s，没有过去式。美式口语里说必须做的事，大多用 have to；must 多见于书面：药品说明、通知、规定：You must take this medicine after meals. 口语里的 must 常用来强调说话人自己很看重的事：You must get some rest!",
+    "和 should 比（见「should：给建议、问建议」）：should 是建议，听不听由你；have to / must 是必须。You should drink more water.（最好多喝水）/ You have to take these pills.（必须吃药）",
+    "S2 学过 want to + 动词原形（见「want to / would like to + 动词原形」），U3 又学了 need to、hope to（见「动词 + to do：need to / hope to / forget to……」）。have to 的 to 也一样，后面接动词原形。",
+    "中文的「得」「必须」「一定要」常常对应 have to：我得在家待两天 → I have to stay home for two days. 「不用」「不许」意思完全不同，下一课学。"
+  ],
+  "table": {
+    "head": ["主语 / 用法", "肯定", "问句"],
+    "rows": [
+      ["I / you / we / they", "I have to stay home.", "Do I have to stay home?"],
+      ["he / she / it", "He has to take pills.", "Does he have to take pills?"],
+      ["过去（所有人称）", "I had to wait.", "Did you have to wait?"],
+      ["must（书面、强调）", "You must take it after meals.", "（口语里很少用 must 提问）"]
+    ]
+  },
+  "examples": [
+    { "en": "The doctor says I have to stay home for two days.", "zh": "医生说我得在家待两天。" },
+    { "en": "She has to take these pills three times a day.", "zh": "这药她一天得吃三次。" },
+    { "en": "Do you have to see the doctor again? — Yes, I do.", "zh": "你还得再去看医生吗？——是的。" },
+    { "en": "I had to go to the pharmacy last night.", "zh": "我昨晚不得不去了一趟药店。" },
+    { "en": "You must take this medicine after meals.", "zh": "（药品说明）此药须饭后服用。" }
+  ],
+  "pitfallZh": "主语是 he / she 时很容易忘了 has：She have to work. 要说 She has to work.。问句别把 have 提到前面：Have I to go? 要说 Do I have to go?。还有，must 后面不加 to：You must to rest. 要说 You must rest.",
+  "quick": [
+    { "type": "choice", "prompt": "My mom ___ take medicine every day.", "options": ["has to", "have to", "must to"], "answer": 0, "explainZh": "主语 my mom 是她，用 has to + 动词原形；must 后面不加 to。" },
+    { "type": "choice", "prompt": "___ you have to work tomorrow?", "options": ["Do", "Are", "Have"], "answer": 0, "explainZh": "have to 的问句用 do / does 开头：Do you have to work tomorrow?" },
+    { "type": "choice", "prompt": "Yesterday I ___ go to the clinic.", "options": ["had to", "have to", "must"], "answer": 0, "explainZh": "说过去必须做的事用 had to；must 没有过去式。" }
+  ]
+}

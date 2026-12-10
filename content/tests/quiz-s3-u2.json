@@ -1,0 +1,21 @@
+{
+  "id": "quiz_s3_u2",
+  "kind": "quiz",
+  "stage": 3,
+  "unit": 2,
+  "afterLessonId": "s3-u2-l5",
+  "titleZh": "S3 第 2 单元小测",
+  "minutes": 10,
+  "passTotal": 0.7,
+  "retestDays": 1,
+  "sections": [
+    { "id": "vocab", "titleZh": "词汇和短语", "skill": "vocab", "count": 8, "draw": { "s3Unit": 2 } },
+    { "id": "grammar", "titleZh": "语法", "skill": "grammar", "bank": "quiz-s3", "unit": 2, "count": 8 },
+    { "id": "listening", "titleZh": "听一段对话", "skill": "dialogue", "bank": "quiz-s3", "unit": 2, "count": 1 },
+    { "id": "appropriate", "titleZh": "怎么说更得体", "skill": "appropriate", "bank": "quiz-s3", "unit": 2, "count": 3 }
+  ],
+  "tagCards": {
+    "comparison": ["g_comparatives", "g_superlatives", "g_as_as", "g_one_ones"],
+    "article": ["g_articles_generic"]
+  }
+}

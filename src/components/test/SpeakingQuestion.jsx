@@ -3,14 +3,15 @@
 // microphone, say it aloud → play it back → compare with the sample, tick the checklist and pick a
 // level. Saved with the attempt, never scored. While unfinished it is a draft (answers[id] = { draft });
 // it becomes an answer once a level is picked, or when the learner chooses to skip speaking.
+// The S3 gate's situations (components/test/S3Speaking) reuse Recorder.
 import { useEffect, useId, useRef, useState } from 'react'
 import { claimPlayback, playAudio, stopAll } from '../../lib/audio'
-import { canRecord, isIOS, isWeChat, useCanSpeak } from '../../lib/capability'
+import { isIOS, useCanSpeak } from '../../lib/capability'
 import { WRITING_LEVELS } from '../../lib/gates'
 import { focusQuietly } from '../../lib/motion'
 import { del, getTake, put } from '../../lib/recordings'
 import { IconSpeaker } from '../Icons'
-import { DIALOGUE_RATE, speakingTakeKey } from './s2Shared'
+import { DIALOGUE_RATE, noRecordReason, speakingTakeKey } from './s2Shared'
 
 const MAX_MS = 120000
 /** Wall-clock ms (event handlers only). */
@@ -47,19 +48,12 @@ const clock = (ms) => {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 }
 
-/** Why this device can't record, in Chinese (null when it can). */
-function noRecordReason() {
-  if (canRecord()) return null
-  if (isWeChat()) return '微信里不能录音。'
-  if (typeof window !== 'undefined' && window.isSecureContext === false) return '要用 https 地址打开网站才能录音。'
-  return '这个浏览器不能录音。'
-}
 
 /**
  * Record / stop / play back / delete one take. onTake({ seconds }) after a take, onTake(null) after
  * deleting. onBusy(true) while the microphone is opening or recording (leaving then loses the take).
  */
-function Recorder({ storageKey, text, hadTake, onTake, onBusy }) {
+export function Recorder({ storageKey, text, hadTake, onTake, onBusy }) {
   const [state, setState] = useState('idle') // idle | asking | recording
   const [url, setUrl] = useState(null)
   const [ms, setMs] = useState(null)

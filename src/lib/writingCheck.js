@@ -9,6 +9,8 @@
 //   pastTenseHits(text, opts) → the past-tense verb forms in a text (was/were, -ed, listed past forms)
 //   checkEssay(text, opts) → { words, past, points, max, formatCounts, checks: [{ id, ok, titleZh, detailZh }] }
 //                            the S2 gate's five word-based writing checks (content/README.md, M3b)
+//   emailAutoChecks(text, task, { subject }) → { words, empty, items: { greeting|closing|subject|words|mechanics: { ok, detailZh } } }
+//                            the S3 gate's automatic email checklist items, decided by checkEmail (M4b)
 
 const FULLWIDTH_MAP = {
   '，': ',',
@@ -663,11 +665,19 @@ function emailStructureIssues(parsed, task, subject) {
   }
   if (task?.email?.requireSubject && subject !== undefined) {
     const s = String(subject ?? '')
-    if (!/[\p{L}\p{N}]/u.test(s)) {
+    if (!subjectHasWords(s)) {
+      const prefix = subjectPrefix(s)
       out.push(
-        emailIssue('subject', '主题还空着', '在「主题」里写几个词，让对方一看就知道邮件说什么。回复别人时可以用 Re: 加原来的主题。', null, false, {
-          target: 'subject',
-        }),
+        emailIssue(
+          'subject',
+          prefix ? `主题只有 ${prefix}` : '主题还空着',
+          prefix
+            ? `${prefix} 后面还要写上原来的主题，比如 Re: Dinner on Friday?`
+            : '在「主题」里写几个词，让对方一看就知道邮件说什么。回复别人时可以用 Re: 加原来的主题。',
+          null,
+          false,
+          { target: 'subject' },
+        ),
       )
     } else if (fixSubject(s) !== s) {
       out.push(
@@ -676,6 +686,21 @@ function emailStructureIssues(parsed, task, subject) {
     }
   }
   return out
+}
+
+const SUBJECT_PREFIX = /^\s*(?:re|fwd?)\s*[:：]\s*/i
+
+/** The reply / forward prefix a subject starts with ("Re:"), or ''. */
+function subjectPrefix(subject) {
+  const m = String(subject ?? '').match(SUBJECT_PREFIX)
+  return m ? m[0].trim().replace('：', ':') : ''
+}
+
+/** A subject with words in it: "Re:" / "Fwd:" alone (or nothing) is still an empty subject. */
+export function subjectHasWords(subject) {
+  let s = String(subject ?? '')
+  while (SUBJECT_PREFIX.test(s)) s = s.replace(SUBJECT_PREFIX, '')
+  return /[\p{L}\p{N}]/u.test(s)
 }
 
 /** A subject line tidied: half-width punctuation, single spaces, first letter capital. */
@@ -967,4 +992,87 @@ export function fixFrameBlanks(frame, values, type) {
     prefix += raw || '___'
   })
   return out
+}
+
+/* ---------------------------------------------------------------- S3 gate email checklist (M4b) */
+
+/** Checklist `auto` kinds the S3 gate decides by checkEmail (content/README.md, M4b "tests/s3.json"). */
+export const EMAIL_AUTO_KINDS = ['greeting', 'closing', 'subject', 'words', 'mechanics']
+
+const EMAIL_AUTO_ISSUES = {
+  greeting: ['greeting', 'greetingLine', 'greetingName', 'greetingComma', 'greetingCase'],
+  closing: ['closing', 'signature', 'closingLine', 'closingComma', 'signatureName'],
+  mechanics: ['capital', 'lowerI', 'fullwidth', 'final'],
+}
+
+/**
+ * The S3 gate's automatic email checklist items, each decided by checkEmail on the body (greeting …
+ * name) and the subject:
+ *  greeting   a greeting line (Hi / Hello / Dear <Name>,) on its own line
+ *  closing    a closing line (Best, / Thanks, / See you, …) and a name line after it
+ *  subject    a subject with words in it (a bare Re: / Fwd: does not count)
+ *  words      task.minWords … task.maxWords words (greeting, closing and name count)
+ *  mechanics  sentence capitals, I, half-width punctuation and final marks; only once the email has
+ *             half of minWords (a few tidy words are not an email)
+ * Spaces and doubled marks are shown by #/write but are not part of these items.
+ * @param {string} text the email body
+ * @param {{ email?: object, minWords?: number, maxWords?: number }} task
+ * @param {{ subject?: string }} [opts]
+ * @returns {{ words: number, empty: boolean, items: Record<string, { ok: boolean, detailZh: string }>, issues: object[] }}
+ */
+export function emailAutoChecks(text, task = {}, { subject = '' } = {}) {
+  const t = String(text ?? '')
+  const subj = String(subject ?? '')
+  const res = checkEmail(t, { ...task, kind: 'email', level: 3, email: { ...(task.email || {}), requireSubject: true } }, { subject: subj })
+  const words = res.words ?? countWords(t)
+  const empty = Boolean(res.empty)
+  const issues = empty ? [] : res.issues
+  const found = (types) => issues.filter((i) => types.includes(i.type))
+  const why = (list) =>
+    list
+      .map((i) => `${i.titleZh}${i.samples?.length ? `：${i.samples.slice(0, 2).join(' / ')}` : ''}。`)
+      .join(' ')
+  const to = task.email?.to || 'Nina'
+  const { minWords: min = 0, maxWords: max = 0 } = task
+  const items = {}
+
+  const g = found(EMAIL_AUTO_ISSUES.greeting)
+  items.greeting = empty
+    ? { ok: false, detailZh: '还没有写。' }
+    : g.length
+      ? { ok: false, detailZh: `${why(g)} 第一行写 Hi ${to},` }
+      : { ok: true, detailZh: '第一行是称呼，名字后面有逗号。' }
+
+  const c = found(EMAIL_AUTO_ISSUES.closing)
+  items.closing = empty
+    ? { ok: false, detailZh: '还没有写。' }
+    : c.length
+      ? { ok: false, detailZh: `${why(c)} 最后两行写 Best,（换行）你的名字。` }
+      : { ok: true, detailZh: '有结束语，下面一行是你的名字。' }
+
+  items.subject = subjectHasWords(subj)
+    ? { ok: true, detailZh: `主题：${subj.trim()}` }
+    : subjectPrefix(subj)
+      ? { ok: false, detailZh: `主题只有 ${subjectPrefix(subj)}，后面还要写上原来的主题。` }
+      : { ok: false, detailZh: '主题还空着。写几个词，让对方一看就知道邮件说什么。' }
+
+  const inRange = !empty && (!min || words >= min) && (!max || words <= max)
+  items.words = {
+    ok: inRange,
+    detailZh: inRange
+      ? `${words} 词，在 ${min}–${max} 之间。`
+      : `现在 ${words} 词，要求 ${min}–${max} 词（称呼、结尾和名字也算）。`,
+  }
+
+  const minFormat = Math.ceil((min || 0) / 2)
+  const m = found(EMAIL_AUTO_ISSUES.mechanics)
+  items.mechanics = empty
+    ? { ok: false, detailZh: '还没有写。' }
+    : words < minFormat
+      ? { ok: false, detailZh: `先写到 ${minFormat} 个词以上，这一项才算。` }
+      : m.length
+        ? { ok: false, detailZh: why(m) }
+        : { ok: true, detailZh: '句首大写、I 大写、半角标点，句末都有标点。' }
+
+  return { words, empty, items, issues }
 }

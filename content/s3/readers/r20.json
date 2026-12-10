@@ -1,0 +1,82 @@
+{
+  "id": "s3-r20",
+  "stage": 3,
+  "unit": 5,
+  "order": 20,
+  "afterLessonId": "s3-u5-l5",
+  "kind": "email",
+  "header": { "from": "Lee", "to": "Tom", "subject": "Could you look at my slides?" },
+  "titleEn": "Could you look at my slides?",
+  "titleZh": "能帮我看看幻灯片吗？",
+  "sentences": [
+    { "en": "Hi Tom,", "zh": "Tom，你好：", "say": null },
+    { "en": "Sorry to bother you. Do you have a minute?", "zh": "不好意思打扰你。你有空吗？", "say": null },
+    { "en": "Next Wednesday, I'm doing a presentation in English at our video meeting with the client.", "zh": "下星期三，我要在我们和客户的视频会上用英语做汇报。", "say": null },
+    { "en": "It's my first presentation in English, and I'm a little nervous.", "zh": "这是我第一次用英语做汇报，有点紧张。", "say": null },
+    { "en": "I finished making the slides last night, and I did my best.", "zh": "我昨晚把幻灯片做完了，已经尽力了。", "say": null },
+    { "en": "But I'm sure I made some mistakes in my English.", "zh": "不过我的英语肯定有些地方弄错了。", "say": null },
+    { "en": "Would you mind looking at them? You can write your suggestions on the slides.", "zh": "你介意帮我看看吗？你的建议可以直接写在幻灯片上。", "say": null },
+    { "en": "I'm practicing the presentation every evening, but I keep speaking too fast.", "zh": "我每天晚上都在练这个汇报，可总是说得太快。", "say": null },
+    { "en": "Would you mind listening to me on Monday? It only takes ten minutes.", "zh": "星期一你介意听我讲一遍吗？只要十分钟。", "say": null },
+    { "en": "Lunch on Monday is my treat!", "zh": "星期一的午饭我请客！", "say": null },
+    { "en": "Thanks,", "zh": "谢谢，", "say": null },
+    { "en": "Lee", "zh": "Lee", "say": null },
+    { "en": "Two hours later, Tom wrote back:", "zh": "两个小时以后，Tom 回信了：", "say": null },
+    { "en": "Hi Lee,", "zh": "Lee，你好：", "say": null },
+    { "en": "Not at all! I'm happy to help.", "zh": "一点也不介意！很乐意帮忙。", "say": null },
+    { "en": "I looked at your slides this afternoon. You did a good job!", "zh": "今天下午我看了你的幻灯片。做得很好！", "say": null },
+    { "en": "Here's my feedback. I only found two small mistakes.", "zh": "下面是我的意见。我只发现了两个小错误。", "say": null },
+    { "en": "On slide 3, you wrote \"informations.\" Information never has an \"s.\"", "zh": "第三张幻灯片上，你写了 informations。information 后面从来不加 s。", "say": "On slide three, you wrote \"informations.\" Information never has an \"s.\"" },
+    { "en": "On slide 9, you wrote \"We have to do a decision.\" In English, we say \"make a decision.\"", "zh": "第九张上，你写了 We have to do a decision.。英语里说 make a decision。", "say": "On slide nine, you wrote \"We have to do a decision.\" In English, we say \"make a decision.\"" },
+    { "en": "I also have two suggestions.", "zh": "我还有两个建议。", "say": null },
+    { "en": "First, the font on some slides is too small, and the client can't read it easily on a screen.", "zh": "第一，有几张幻灯片的字体太小了，客户在屏幕上不容易看清。", "say": null },
+    { "en": "Second, don't read your slides. Look at the camera and speak slowly.", "zh": "第二，别照着幻灯片念。看着摄像头，慢慢说。", "say": null },
+    { "en": "Monday works for me. Let's meet in the small meeting room at 1:30.", "zh": "星期一我可以。我们一点半在小会议室见吧。", "say": "Monday works for me. Let's meet in the small meeting room at one thirty." },
+    { "en": "And don't worry. Everyone makes mistakes. You'll feel more confident after some practice.", "zh": "还有，别担心。人人都会犯错。多练几次，你就会更有信心。", "say": null },
+    { "en": "You don't have to buy me lunch, but I won't say no to a coffee!", "zh": "你不用请我吃午饭，不过一杯咖啡我是不会拒绝的！", "say": null },
+    { "en": "Tom", "zh": "Tom", "say": null }
+  ],
+  "glossary": [
+    { "en": "information", "zh": "信息；资料", "ipa": "/ˌɪnfərˈmeɪʃən/", "noteZh": "不可数名词，没有 informations 这种说法：a lot of information。" },
+    { "en": "font", "zh": "字体；字号", "ipa": "/fɑːnt/", "noteZh": "The font is too small.：字太小了。" },
+    { "en": "confident", "zh": "有信心的；自信的", "ipa": "/ˈkɑːnfɪdənt/", "noteZh": "feel confident：感到有把握。" },
+    { "en": "feedback", "zh": "反馈意见；（对做得怎么样的）意见", "ipa": "/ˈfiːdbæk/", "noteZh": "不可数名词：some feedback, my feedback。" }
+  ],
+  "questions": [
+    {
+      "id": "s3-r20-q1",
+      "prompt": "Why is Lee a little nervous?",
+      "options": ["He didn't finish his slides.", "It's his first presentation in English.", "The client didn't like his design."],
+      "answer": 1,
+      "explainZh": "看这一句：\"It's my first presentation in English, and I'm a little nervous.\"。幻灯片他昨晚已经做完了。"
+    },
+    {
+      "id": "s3-r20-q2",
+      "prompt": "What does Lee ask Tom to do?",
+      "options": ["make the slides for him", "do the presentation for him", "look at his slides and listen to him"],
+      "answer": 2,
+      "explainZh": "看这两句：\"Would you mind looking at them?\" 和 \"Would you mind listening to me on Monday?\"。Would you mind + -ing 是礼貌地请别人帮忙；汇报还是 Lee 自己做。"
+    },
+    {
+      "id": "s3-r20-q3",
+      "prompt": "What was the mistake on slide 9?",
+      "options": ["Lee wrote \"do a decision.\"", "Lee wrote \"informations.\"", "The font was too small."],
+      "answer": 0,
+      "explainZh": "看这一句：On slide 9, you wrote \"We have to do a decision.\" In English, we say \"make a decision.\"。informations 是第三张上的错，字体太小说的是好几张幻灯片。"
+    },
+    {
+      "id": "s3-r20-q4",
+      "prompt": "What is Tom's advice for the presentation?",
+      "options": ["Read every slide.", "Look at the camera and speak slowly.", "Speak fast."],
+      "answer": 1,
+      "explainZh": "看这一句：\"Second, don't read your slides. Look at the camera and speak slowly.\"。Tom 说的是别照着念，而且要说慢一点。"
+    },
+    {
+      "id": "s3-r20-q5",
+      "prompt": "When are Lee and Tom going to meet?",
+      "options": ["on Monday at lunch", "on Wednesday at one thirty", "on Monday at one thirty"],
+      "answer": 2,
+      "explainZh": "看这一句：\"Monday works for me. Let's meet in the small meeting room at 1:30.\"。星期三是 Lee 给客户做汇报的日子。"
+    }
+  ]
+}

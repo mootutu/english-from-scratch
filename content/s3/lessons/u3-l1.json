@@ -1,0 +1,154 @@
+{
+  "id": "s3-u3-l1",
+  "stage": 3,
+  "unit": 3,
+  "order": 11,
+  "titleZh": "喂，我是 Lee",
+  "titleEn": "Hello, this is Lee",
+  "canDo": [
+    "我能用电话用语开始一通电话：Hello, this is Lee from Chengdu. Can I speak to Tom, please? 别人找我时说 Speaking.",
+    "没听清或信号不好时，我能礼貌地请对方再说一遍、大声一点：Sorry, I didn't catch that. Could you speak up a little?",
+    "我能按意群读出、听懂电话号码：five five five, two one three, four eight zero six。"
+  ],
+  "dialogue": {
+    "titleZh": "成都时间星期四晚上十一点（旧金山是早上八点），Lee 在家给 Tom 的办公室打电话",
+    "lines": [
+      { "speaker": "A", "name": "Tom", "en": "Hello?", "zh": "喂？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Hello, this is Lee from Chengdu. Can I speak to Tom, please?", "zh": "你好，我是成都的 Lee。请问 Tom 在吗？", "say": null,
+        "alts": ["Hi, this is Lee from Chengdu. Can I speak to Tom, please?", "Hello, this is Lee from Chengdu. Could I speak to Tom, please?", "Hello, this is Lee from Chengdu. Is that Tom?", "Hello, this is Lee from Chengdu. Is this Tom?"],
+        "choices": [
+          { "en": "Hello, this is Lee from Chengdu. Can I speak to Tom, please?", "level": "good", "noteZh": "先用 This is… 说你是谁、从哪儿打来，再用 Can I speak to…, please? 找人，是电话里最标准、最礼貌的开头。" },
+          { "en": "I want Tom.", "level": "blunt", "noteZh": "对方听得懂你要找 Tom，可是你没说自己是谁，I want… 也太直接，像在命令接电话的人。" },
+          { "en": "Hello, I am Lee. Are you Tom?", "level": "wrong", "noteZh": "这是「我是 Lee，你是 Tom 吗」的直译。电话里说自己用 This is…，问对方用 Is this…?；Are you Tom? 像当面认人，对方会愣一下，也不知道你是哪里的 Lee。" }
+        ]
+      },
+      { "speaker": "A", "name": "Tom", "en": "Speaking. Hi, Lee! How are you?", "zh": "我就是。你好，Lee！你好吗？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Great, thanks. I'm calling about my trip next month. I'd like to confirm the dates.", "zh": "很好，谢谢。我打电话是想说说下个月的行程。我想确认一下日期。", "say": null,
+        "alts": ["Good, thanks. I'm calling about my trip next month. I'd like to confirm the dates.", "Great, thanks. I'm calling about my trip next month. I want to confirm the dates."]
+      },
+      { "speaker": "A", "name": "Tom", "en": "Sure. You're arriving on May 15th, and the conference starts the next day. My coworker is picking you up at the airport.", "zh": "好的。你 5 月 15 日到，会议第二天开始。我的同事会去机场接你。", "say": "Sure. You're arriving on May fifteenth, and the conference starts the next day. My coworker is picking you up at the airport." },
+      {
+        "speaker": "B", "name": "Lee", "en": "Sorry, I didn't catch that. Could you say that again?", "zh": "不好意思，我没听清。你能再说一遍吗？", "say": null,
+        "alts": ["Sorry, I didn't catch that. Could you say that again, please?", "Sorry, I didn't catch that. Could you repeat that, please?", "Sorry, I didn't catch that. Could you repeat that?"],
+        "choices": [
+          { "en": "Sorry, I didn't catch that. Could you say that again?", "level": "good", "noteZh": "先说 Sorry, I didn't catch that.（我没听清），再用 Could you…? 请 Tom 重复，礼貌又清楚。" },
+          { "en": "What? Again!", "level": "blunt", "noteZh": "意思是请他再说一遍，可是只有一个 What? 和一个像命令的 Again!，听起来很冲，好像在怪对方。" },
+          { "en": "OK, thanks. Got it.", "level": "wrong", "noteZh": "你其实没听清，却说「好的，记下了」。Tom 会以为你都听明白了，不会再说一遍，谁去机场接你，你就不知道了。" }
+        ]
+      },
+      { "speaker": "A", "name": "Tom", "en": "My coworker is picking you up at the airport. Can you hear me now?", "zh": "我的同事会去机场接你。现在能听清吗？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Not really. The signal is bad in my apartment. Could you speak up a little?", "zh": "不太清楚。我家里手机信号不好。你能大声一点吗？", "say": null,
+        "alts": ["Not really. The signal is bad here. Could you speak up a little?", "Not really. The signal is bad in my apartment. Could you speak up, please?", "Not really. Sorry, the signal is bad here. Could you speak up, please?"]
+      },
+      { "speaker": "A", "name": "Tom", "en": "Sure! Is this better? My number is 555-213-4806. Call me any time.", "zh": "好的！这样好点吗？我的电话号码是 555-213-4806。随时打给我。", "say": "Sure! Is this better? My number is five five five, two one three, four eight zero six. Call me any time." },
+      {
+        "speaker": "B", "name": "Lee", "en": "Yes, much better. Five five five, two one three, four eight zero six. Got it. Thanks, Tom!", "zh": "清楚多了。555-213-4806，记下了。谢谢你，Tom！", "say": null,
+        "alts": ["Yes, that's much better. Five five five, two one three, four eight zero six. Got it. Thanks, Tom!", "Yes, much better. Five five five, two one three, four eight zero six. Got it. Thank you, Tom!", "Yes, much better. 555-213-4806. Got it. Thanks, Tom!"]
+      }
+    ]
+  },
+  "roleplay": {
+    "learner": "B",
+    "sceneZh": "你是 Lee。下个月你要去旧金山出差。成都时间晚上十一点，你在家给合作公司的 Tom 打电话，确认行程。你家里的手机信号不太好。",
+    "goalsZh": ["用 This is… 说你是谁，用 Can I speak to…? 找 Tom", "说明你为什么打电话：确认日期", "没听清时，礼貌地请 Tom 再说一遍、大声一点", "听懂 Tom 的电话号码，按意群重复一遍"]
+  },
+  "newItems": {
+    "A": ["ch_speaking", "ch_sorry_i_didnt_catch_that", "ch_got_it", "lx_confirm", "lx_conference", "lx_signal", "lx_speak_up", "lx_partner"],
+    "B": ["lx_message", "lx_wrong_number", "lx_call_back", "lx_hang_up", "lx_repeat", "lx_make_a_phone_call", "lx_leave_a_message", "lx_time_difference"]
+  },
+  "grammarCardId": "g_phone_language",
+  "pron": {
+    "titleZh": "电话号码按意群读；电话开头的重音",
+    "pointsZh": [
+      "电话号码一位一位地读，按意群停顿。美国的号码分成 3 ｜ 3 ｜ 4 位：five five five ｜ two one three ｜ four eight zero six。前两组的最后一个数字稍微拉长、语调往上扬，表示「还没完」；最后一组用降调，对方就知道号码说完了。",
+      "0 读 zero，美国人也常把它读成字母 O /oʊ/：four eight oh six。两个一样的数字连在一起，就一个一个读：five five。",
+      "邮箱地址也按意群读：@ 读 at，点读 dot。比如 tom@park.com 读成 tom ｜ at ｜ park ｜ dot ｜ com。",
+      "电话开头 This is LEE from CHENGdu.，重音落在名字和地名上，this is 读得轻。Can I SPEAK to TOM, please? 里 can、to 弱读。接电话的人回答 SPEAKing. 一个词，用降调。"
+    ],
+    "examples": [
+      { "en": "Five five five, two one three, four eight zero six.", "ipa": "/ˈfaɪv faɪv ˈfaɪv ↗ | ˈtuː wʌn ˈθriː ↗ | ˈfɔːr eɪt ˈzɪroʊ ˈsɪks ↘/" },
+      { "en": "Hello, this is Lee from Chengdu.", "ipa": "/həˈloʊ | ðɪs ɪz ˈliː frəm ˌtʃʌŋˈduː/" },
+      { "en": "Can I speak to Tom, please?", "ipa": "/kən aɪ ˈspiːk tə ˈtɑːm | ˈpliːz/" },
+      { "en": "Speaking.", "ipa": "/ˈspiːkɪŋ ↘/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s3-u3-l1-e1", "day": "A", "type": "listenPick", "itemId": "ch_sorry_i_didnt_catch_that", "optionIds": ["ch_sorry_i_didnt_catch_that", "ch_i_didnt_know_that", "ch_i_cant_find_it", "ch_i_dont_understand"], "explainZh": "听 didn't 后面的词：catch that 在这里是「听清」，Sorry, I didn't catch that. 就是「不好意思，我没听清」。I didn't know that. 是「我以前不知道」。", "tag": "listening" },
+    { "id": "s3-u3-l1-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "confirm", "right": "确认" },
+      { "left": "conference", "right": "（大型）会议；大会" },
+      { "left": "signal", "right": "（手机）信号" },
+      { "left": "partner", "right": "合作伙伴" },
+      { "left": "speak up", "right": "大声点说" }
+    ], "tag": "vocab" },
+    { "id": "s3-u3-l1-e3", "day": "A", "type": "choice", "prompt": "电话响了，你接起来。对方说：Can I speak to Lee, please? 你就是 Lee。你说：", "options": ["Speaking.", "I'm speaking.", "Yes, you can."], "answer": 0, "explainZh": "对方找的就是你，电话里回答 Speaking.（我就是）。I'm speaking. 是「我正在说话」；Yes, you can. 回答的是「我可以吗」，听起来很怪。", "tag": "chunk" },
+    { "id": "s3-u3-l1-e4", "day": "A", "type": "choice", "prompt": "Tom 说了他的电话号码，你已经记下来了。你说：", "options": ["Got it.", "Get it.", "I'm getting."], "answer": 0, "explainZh": "Got it. 是「明白了、记下了」，固定说法，用过去式 got。Get it. 像是让别人去拿一样东西。", "tag": "chunk" },
+    { "id": "s3-u3-l1-e5", "day": "A", "type": "builder", "zh": "你好，我是成都的 Lee。", "words": ["Hello,", "this", "is", "Lee", "from", "Chengdu."], "extra": ["I", "am"], "explainZh": "电话里说自己是谁，用 This is…，不用 I am…：Hello, this is Lee from Chengdu.", "tag": "register" },
+
+    { "id": "s3-u3-l1-e6", "day": "B", "type": "choice", "prompt": "电话里，你想问接电话的人是不是 Anna。哪一句最自然？", "options": ["Is this Anna?", "Are you Anna?", "You are Anna?"], "answer": 0, "explainZh": "电话里问对方是谁，美式英语用 Is this…?（英式英语常说 Is that…?）。Are you Anna? 像当面认人，电话里很少这样说。", "tag": "register" },
+    { "id": "s3-u3-l1-e7", "day": "B", "type": "cloze", "sentence": "Hello, ___ is Nina. Can I speak to Lee, please?", "answers": ["this"], "options": ["this", "I", "she"], "explainZh": "电话里介绍自己用 This is + 名字：Hello, this is Nina.", "tag": "register" },
+    { "id": "s3-u3-l1-e8", "day": "B", "type": "transform", "from": "I am Lee from Chengdu. Are you Tom?", "instructionZh": "改成电话里的说法：我是成都的 Lee。请问是 Tom 吗？", "answers": ["This is Lee from Chengdu. Is this Tom?", "This is Lee from Chengdu. Is that Tom?", "Hello, this is Lee from Chengdu. Is this Tom?", "Hello, this is Lee from Chengdu. Is that Tom?", "Hi, this is Lee from Chengdu. Is this Tom?", "Hi, this is Lee from Chengdu. Is that Tom?"], "hintZh": "说自己用 This is…，问对方用 Is this…?", "explainZh": "电话里看不见对方：说「我是」用 This is…，问「你是……吗」用 Is this…?（英式英语常说 Is that…?，也算对），不用 I am… 和 Are you…?。", "tag": "register" },
+    { "id": "s3-u3-l1-e9", "day": "B", "type": "transform", "from": "I want Tom.", "instructionZh": "这句太直接。用 Can I…? 改成礼貌的说法：请问 Tom 在吗？（我能和 Tom 说话吗？）", "answers": ["Can I speak to Tom, please?", "Can I speak to Tom?", "Can I talk to Tom, please?", "Can I talk to Tom?", "Can I speak with Tom, please?", "Can I speak with Tom?"], "hintZh": "Can I + 动词原形 + to + 人, please?", "explainZh": "电话里找人：Can I speak to Tom, please? 更客气一点可以用 Could I…?。I want… 像在下命令。", "tag": "register" },
+    { "id": "s3-u3-l1-e10", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "message", "right": "留言；消息" },
+      { "left": "wrong number", "right": "打错的电话号码" },
+      { "left": "call back", "right": "回电话" },
+      { "left": "hang up", "right": "挂断（电话）" },
+      { "left": "time difference", "right": "时差" }
+    ], "explainZh": "hang up 的过去式是 hung up：She said sorry and hung up.（她说了声对不起就挂了。）call back 的宾语常放中间：I'll call you back.", "tag": "vocab" },
+    { "id": "s3-u3-l1-e11", "day": "B", "type": "choice", "prompt": "你打电话找 Anna，她不在。你想让接电话的同事转告她一件事。你说：", "options": ["Can I leave a message?", "Can I take a message?", "Can I make a message?"], "answer": 0, "explainZh": "打电话的人留言说 leave a message。Can I take a message? 是接电话的人问你「要我帮你转告吗？」。message 不和 make 连用。", "tag": "collocation" },
+    { "id": "s3-u3-l1-e12", "day": "B", "type": "cloze", "sentence": "Anna is in a meeting. She'll call you ___ after lunch.", "answers": ["back"], "options": ["back", "up", "out"], "explainZh": "「给你回电话」：call you back。人称代词放在 call 和 back 中间。", "tag": "phrasal-verb" },
+    { "id": "s3-u3-l1-e13", "day": "B", "type": "cloze", "sentence": "Sorry, the signal is bad here. Could you ___ up a little?", "answers": ["speak"], "hintZh": "「大声点说」：一个动词 + up。", "explainZh": "speak up 是「大声点说」。Could you speak up a little? 比 Louder! 礼貌得多。", "tag": "phrasal-verb" },
+    { "id": "s3-u3-l1-e14", "day": "B", "type": "choice", "prompt": "Lee 想给 Tom 打电话。成都是下午三点，旧金山却是半夜。这是因为：", "options": ["There's a time difference.", "The signal is bad.", "It's a wrong number."], "answer": 0, "explainZh": "两地时间不一样，叫 time difference（时差）。成都和旧金山差 15 个小时。", "tag": "vocab" },
+    { "id": "s3-u3-l1-e15", "day": "B", "type": "appropriate", "situationZh": "你打电话到 Anna 的办公室，接电话的是她的同事。", "prompt": "Hello?", "options": [
+      { "en": "Hi, this is Lee. Can I speak to Anna, please?", "level": "good", "noteZh": "先说你是谁，再礼貌地找人，接电话的同事马上知道要去叫谁。" },
+      { "en": "I want to speak to Anna.", "level": "blunt", "noteZh": "意思对，可是没说你是谁，I want… 也太直接，像在下命令。" },
+      { "en": "Hi, Anna! This is Lee.", "level": "wrong", "noteZh": "接电话的不是 Anna，你却把对方当成了 Anna。同事会以为你认错了人，还得再解释一遍。" }
+    ], "tag": "register" },
+
+    { "id": "s3-u3-l1-e16", "day": "C", "type": "dictation", "text": "Sorry, I didn't catch that.", "hintZh": "五个词，电话里没听清时说。", "explainZh": "didn't 带撇号；catch 结尾是 -tch；Sorry 后面有逗号。", "tag": "dictation" },
+    { "id": "s3-u3-l1-e17", "day": "C", "type": "dictation", "text": "I'd like to confirm the dates.", "hintZh": "六个词，说明打电话的目的。", "explainZh": "I'd = I would；confirm 读 /kənˈfɝːm/，重音在后面；dates 是复数，结尾有 s。", "tag": "dictation" },
+    { "id": "s3-u3-l1-e18", "day": "C", "type": "transform", "from": "I'm Tom.", "instructionZh": "电话里有人问 Can I speak to Tom?，你就是 Tom。用 This is… 回答。", "answers": ["This is Tom.", "Yes, this is Tom.", "This is Tom speaking.", "Yes, this is Tom speaking.", "Hi, this is Tom."], "hintZh": "把 I'm 换成电话里的说法。", "explainZh": "电话里说「我就是」：This is Tom. 或者只说一个词 Speaking.。I'm Tom. 是当面介绍自己时说的。", "tag": "register" },
+    { "id": "s3-u3-l1-e19", "day": "C", "type": "choice", "prompt": "读物里，Lee 第二次打对了号码，为什么还是没人接？", "options": ["旧金山那时是半夜，Tom 在睡觉", "Lee 家里的信号不好", "Tom 不想和 Lee 说话"], "answer": 0, "explainZh": "读物里说：It was three in the afternoon in Chengdu, but it was midnight in San Francisco. Lee 忘了时差。信号不好是第二天晚上那通电话的事。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Calling San Francisco",
+    "titleZh": "打给旧金山",
+    "sentences": [
+      { "en": "Lee's office is working with a partner in San Francisco.", "zh": "Lee 的办公室正在和旧金山的一家合作方合作。" },
+      { "en": "Next month, Lee is flying there for a big conference.", "zh": "下个月，Lee 要飞去那里参加一个大会。" },
+      { "en": "On Wednesday afternoon, he made a phone call to Tom, an engineer there.", "zh": "星期三下午，他给那边的工程师 Tom 打了个电话。" },
+      { "en": "First, he called the wrong number.", "zh": "一开始，他打错了号码。" },
+      { "en": "A man answered, but he didn't know Tom, so Lee said sorry and hung up.", "zh": "一个男人接了电话，可他不认识 Tom，Lee 只好说了声对不起，挂了电话。" },
+      { "en": "Then he called the right number, but no one answered.", "zh": "接着他打对了号码，可是没人接。" },
+      { "en": "He heard a message: \"Hi, this is Tom. Please leave a message.\"", "zh": "他听到一段留言：「你好，我是 Tom。请留言。」" },
+      { "en": "Lee didn't leave a message, because he looked at the clock first.", "zh": "Lee 没有留言，因为他先看了一眼钟。" },
+      { "en": "It was three in the afternoon in Chengdu, but it was midnight in San Francisco!", "zh": "成都是下午三点，可旧金山是半夜！" },
+      { "en": "He forgot about the time difference.", "zh": "他忘了时差。" },
+      { "en": "So the next day, he called again at eleven at night.", "zh": "于是第二天，他晚上十一点又打了一次。" },
+      { "en": "This time, Tom answered.", "zh": "这一次，Tom 接了电话。" },
+      { "en": "The signal in Lee's apartment was bad, so Tom spoke up.", "zh": "Lee 家里的信号不好，所以 Tom 说得很大声。" },
+      { "en": "Lee repeated Tom's phone number and confirmed the dates of his trip.", "zh": "Lee 把 Tom 的电话号码重复了一遍，也确认了行程的日期。" },
+      { "en": "Now Lee always checks the time in San Francisco first!", "zh": "现在 Lee 打电话前总是先看看旧金山几点了！" }
+    ]
+  },
+  "output": {
+    "promptZh": "写一通电话里你要说的话（4–6 句）：你给朋友的公司打电话找他，说你是谁、找谁、为什么打电话；有一句没听清，请对方重复或大声一点；最后道谢、说再见。",
+    "templates": ["Hello, this is ___ from ___.", "Can I speak to ___, please?", "I'm calling about ___.", "Sorry, I didn't catch that. Could you ___?", "Got it. Thanks, ___. Bye."],
+    "checklistZh": [
+      "用 This is… 说你是谁，不用 I am…",
+      "用 Can I / Could I speak to…, please? 找人",
+      "用 I'm calling about… 说明为什么打电话",
+      "没听清时先说 Sorry, I didn't catch that.，再用 Could you…? 请对方重复或大声一点",
+      "结尾先道谢，再说 Bye"
+    ],
+    "anchors": {
+      "fail": { "en": "Hello, I am Lee. I want Anna. What? Again! OK. Bye.", "noteZh": "电话里说自己用 This is Lee.；I want Anna. 和 What? Again! 都像命令，听起来很冲；也没说为什么打电话，挂电话前没有道谢。" },
+      "pass": { "en": "Hello, this is Lee from Chengdu. Can I speak to Anna, please? I'm calling about the meeting on Friday. Sorry, I didn't catch that. Could you say that again? Thanks, Anna. Bye.", "noteZh": "达标：开头用 This is… 和 Can I speak to…?，说明了来意，没听清时礼貌地请对方重复，最后道谢。" },
+      "good": { "en": "Hi, this is Lee from Chengdu. Could I speak to Anna, please? I'm calling about the meeting next week. I'd like to confirm the time. Sorry, the signal is bad here. Could you speak up a little? Got it, three o'clock on Friday. Thanks a lot, Anna. Talk to you later. Bye.", "noteZh": "优秀：用了更客气的 Could I…?，来意具体（确认时间），说明了没听清的原因，用 Got it 重复确认了时间，结尾自然。" }
+    }
+  }
+}

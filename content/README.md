@@ -686,3 +686,95 @@ Linked from Today (我的进度) and the Map.
 - When the learner finishes the last existing S3 lesson while later ones are missing, Today and the Map say the next units
   are being made (as M3a did for S2).
 - Map: an S3 section with units, lessons (a role-play link per lesson), readers, email tasks and quiz nodes (lit when passed).
+
+---
+
+# M4b additions (rest of Stage S3 + S3 gate)
+
+Plan: **content/s3/SYLLABUS.md** (lessons s3-u2-l1 … s3-u6-l5, readers s3-r05 … s3-r25, email tasks, quizzes quiz_s3_u2 …
+quiz_s3_u5, the S3 gate note). Schemas for lessons, lexicon, chunks, readers, email tasks and quizzes are those of "M4a
+additions"; Unit 1 (content/s3/lessons/u1-*.json, readers r01–r04, wt_s3_invite_reply, quiz_s3_u1) is the model.
+
+## Unit-quiz bank: one file per unit
+
+`tests/quiz-s3-bank-uN.json` (`{ "grammar": [], "listening": [], "appropriate": [] }`, every item with `unit: N`; ids
+`q3g-uN-NN`, `q3l-uN-NN`, `q3a-uN-NN`). src/content/index.js and check-content merge every `tests/quiz-s3-bank*.json`
+(arrays concatenate). The U1 bank moved to `quiz-s3-bank-u1.json` (ids unchanged).
+
+## tests/s3.json — S3 gate config
+
+Same mechanics as the S2 gate (README "M3b additions": one question at a time, retest after `retestDays`, new draws avoid
+`seenItemIds`, soft unlock, missed items to review and the mistakes book, weak tags → `tagCards`). Sections:
+
+| section | skill | draws from | scoring |
+|---|---|---|---|
+| `vocab` (50) | `vocab` | `draw: { s1: 5, s2: 15, s3: 30 }`: listen-pick meaning, typed spelling (single words), choose-the-phrase (`type: "phrase"` entries) | 1 per question |
+| `grammar-core` (24, passSub 0.65) | `grammar` | `bank: "s3"` → `s3-grammar-bank.json` `grammar` items tagged future / comparison / modal / past-continuous / conditional / relative | 1 per question |
+| `grammar` (16, passSub 0.65) | `grammar` | the other S3 tags (article, question, adverb, verb-pattern, collocation, negative-question, phrasal-verb, connector) | 1 per question |
+| `appropriate` (5) | `appropriate` | `s3-grammar-bank.json` `appropriate` (same shape as the quiz appropriate items) | 1 per question |
+| `listening` (6) | `dialogue` | 6 dialogues of `s3-listening-bank.json` at `rate` 0.95, a voice per speaker, up to 3 plays, text after answering | 1 per question (2–3 per dialogue) |
+| `reading` (15) | `reading` | `passages: 3` random passages of `s3-reading-bank.json`, 5 questions each | 1 per question |
+| `writing` (8, passSub 0.75) | `email` | one random prompt of `s3-production-bank.json` `writing.prompts` (an invitation to write, or an incoming email to reply to) | 0–8: the 8 checklist items met (below) |
+| `speaking` (7) | `speaking` | `s3-production-bank.json` `speaking`: read 5 sentences aloud (drawn from `readAloud`) + answer 2 situations (drawn from `situations`). Saved, **not scored** | 0 |
+
+Pass: total ≥ 0.70, both grammar sections ≥ 0.65 and writing ≥ 0.75 (6 of 8). After passing (or soft unlock) Today and
+the Map say S4 is being made, like S2 → S3 before M4a.
+
+**Email writing in the gate** (`skill: "email"`): the learner writes ~70 words in the email editor of #/write level 3
+(To, Subject, body; draft kept in the run). `checklist` has exactly 8 items; an item with `auto` is decided by
+`lib/writingCheck.js` `checkEmail` (`greeting` greeting line; `closing` closing word + name; `subject` subject present;
+`words` within minWords–maxWords; `mechanics` capitals, `I`, half-width punctuation, final marks) and cannot be ticked by
+hand; the other items are ticked by the learner after comparing with the prompt's three anchors. Points = items met,
+except that hand-ticked items count only when the email has at least `minWords` words (`lib/gates.js` `scoreEmail`
+returns `short` and marks such items `ticked` but not met; the auto items still count). Each hand-ticked item checks one
+thing (the current bank: `purpose`, `details`, `polite` = polite invite / accept / decline wording, `future` = future
+forms); asking a question back and a friendly last line stay in the prompts and anchors but are not checklist items.
+check-content reports an error when a pass or good anchor is under `minWords` and a warning when it is over `maxWords`.
+
+**Speaking in the gate**: read-aloud sentences use speech recognition when the probe passed (lib/roleplay `matchSpoken`
+score shown per sentence), otherwise record (RecordCompare / MediaRecorder; no microphone: read aloud) and self-check;
+situations show `situationZh` and the partner line (spoken), the learner records an answer, then sees the sample and ticks
+the checklist. Everything is saved with the attempt, nothing is scored.
+
+## tests/s3-*-bank.json — S3 gate bank (merged in src/content/index.js `s3TestBank`)
+
+Only S0–S3 material (all 30 S3 lessons); natural US English; explainZh on every item; exactly one defensible answer.
+
+**s3-grammar-bank.json** `{ "grammar": [...], "appropriate": [...] }` — grammar: S2 bank shapes (`choice`, `cloze`), ids
+`s3g-NNN`, S3 tags; pool: the 6 core tags ≥ 72 items (≥ 8 each), the 8 other tags ≥ 48 (≥ 4 each). appropriate: ids
+`s3a-NN`, quiz shape (`situationZh`, optional `prompt`, 3 options good/blunt/wrong with `noteZh`, `tag: "register"`), ≥ 15.
+
+**s3-listening-bank.json** `{ "listening": [...] }` — ≥ 18 dialogues (ids `s3l-NN`), S2 dialogue shape, 6–10 lines,
+70–120 words, 2 speakers (course cast or roles: receptionist, doctor, shop assistant), 2–3 questions with ≥ 1 cloze,
+`say` for digits/times/prices/dates; scenes across the S3 units (plans, shopping and comparing, phone and booking,
+health, work, people and places).
+
+**s3-reading-bank.json** `{ "reading": [...] }` — ≥ 9 passages (ids `s3rd-N`), 190–220 words, `kind` email / notice /
+article / profile (`header` like the S3 readers), new words ≤ 3%, exactly 5 choice questions with explainZh, not one of the
+s3/readers.
+
+**s3-production-bank.json**
+```json
+{ "writing": {
+    "minWords": 60, "targetWords": 70, "maxWords": 90,
+    "checklist": [ { "id": "greeting", "zh": "有称呼：Hi Nina,", "auto": "greeting" }, { "id": "purpose", "zh": "第一段说清楚写信的目的", "auto": null } ],
+    "prompts": [
+      { "id": "s3w-invite-1", "kind": "invite", "titleEn": "Invite a friend", "titleZh": "…", "promptZh": "…",
+        "email": { "to": "Nina", "subject": null, "requireSubject": true }, "incoming": null,
+        "anchors": { "fail": { "en": "…", "noteZh": "…" }, "pass": { "en": "…", "noteZh": "…" }, "good": { "en": "…", "noteZh": "…" } } },
+      { "id": "s3w-reply-1", "kind": "reply", "…": "…",
+        "incoming": { "from": "Anna", "subject": "Dinner on Friday?", "body": ["Hi Lee,", "…", "Anna"] } } ] },
+  "speaking": {
+    "readAloud": [ { "id": "s3s-r01", "en": "…", "zh": "…", "say": null, "focusZh": "重音和停顿提示" } ],
+    "situations": [ { "id": "s3s-s01", "situationZh": "…", "prompt": "…", "hintsZh": ["…"], "checklistZh": ["…"],
+                      "sample": { "en": "…", "zh": "…" } } ] } }
+```
+`checklist`: exactly 8 items, ≥ 3 with `auto`. `prompts`: ≥ 4 (≥ 2 invite, ≥ 2 reply); every pass anchor meets all `auto`
+items and every good anchor meets all 8. `readAloud` ≥ 15 sentences (S3 sentence stress, 8–14 words), `situations` ≥ 6.
+
+## Units 2–6
+
+Same rules as Unit 1 (README "M4a additions", SYLLABUS 写作者规则 and the earliest-use table). Each unit writer owns its
+own `s3/lexicon/uN.json`, `s3/chunks/uN.json`, lessons and grammar cards; readers, quiz files and email tasks follow
+the SYLLABUS tables. When the last S3 lesson exists, the "后面的单元正在制作" messages disappear and the S3 gate step
+appears after s3-u6-l5 (like the S2 gate after s2-u7-l4).

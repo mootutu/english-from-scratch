@@ -160,7 +160,7 @@ export function s3Unlocked(progress = getState().progress) {
 
 /**
  * Planned S3 lessons (content/s3/SYLLABUS.md: 6 units × 5 lessons), the last one, and the S3 gate
- * (after U6, M4b). M4a ships Unit 1 only: the rest of S3 is "being made" until its lessons exist.
+ * (after U6, M4b). While some planned lessons are missing, the rest of S3 is "being made".
  */
 export const S3_PLANNED_LESSONS = 30
 export const S3_LESSONS_PER_UNIT = 5
@@ -214,9 +214,39 @@ export function s3UnitsOnline() {
   return [...new Set(s3Lessons.map((l) => l.unit))].filter((u) => Number.isInteger(u)).sort((a, b) => a - b)
 }
 
+/** The S3 lessons of one unit that exist, in order. */
+export function s3UnitLessons(unit) {
+  return s3Lessons.filter((l) => l.unit === unit)
+}
+
+/**
+ * Does every planned lesson of an S3 unit exist (5 per unit)? Once the course is complete
+ * (s3CourseComplete) every unit counts as complete, like the stage itself.
+ */
+export function s3UnitComplete(unit) {
+  return s3CourseComplete() || s3UnitLessons(unit).length >= S3_LESSONS_PER_UNIT
+}
+
 /** Is the S3 gate the learner's next step? S3 is open, every S3 lesson is done and test_s3 exists (M4b). */
 export function s3GateOpen(progress = getState().progress) {
   return s3Unlocked(progress) && s3AllLessonsDone(progress) && Boolean(testsById[S3_GATE_ID])
+}
+
+/**
+ * Is the S3 gate behind the learner? test_s3 exists and is passed or soft-unlocked (the same rule as
+ * s3Unlocked for test_s2). Taking it early does not finish S3 by itself: see s3Finished.
+ */
+export function s3GateCleared(progress = getState().progress) {
+  const t = progress.tests?.[S3_GATE_ID]
+  return Boolean(testsById[S3_GATE_ID] && (t?.passedAt || t?.softUnlocked))
+}
+
+/**
+ * S3 is finished: S3 is open, every planned S3 lesson exists and is done, and the S3 gate is passed or
+ * soft-unlocked. Until S4 exists, Today and the Map then say S4 is being made.
+ */
+export function s3Finished(progress = getState().progress) {
+  return s3Unlocked(progress) && s3AllLessonsDone(progress) && s3GateCleared(progress)
 }
 
 /* ---------------------------------------------------------------- any stage */

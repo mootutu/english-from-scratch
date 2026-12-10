@@ -1,0 +1,45 @@
+{
+  "id": "g_when_while",
+  "stage": 3,
+  "titleZh": "when 和 while：把过去的两件事连成一句",
+  "titleEn": "when and while",
+  "explainZh": [
+    "讲过去的事时，常常有两件事：一件是正在进行的「长」事（背景，用过去进行时，见「过去进行时：was / were + 动词-ing」），一件是中间发生的「短」事（用一般过去时）。while 后面接长的那件：While I was waiting for my bag, I met Tom's boss.",
+    "when 后面常接短的那件事：I was waiting for my bag when I met Tom's boss. 两句意思一样，只是把 while / when 放在不同的那半句前面。",
+    "when 也可以连两件一先一后的事，都用一般过去时，意思是「……的时候；……以后」：When we landed, I called Tom.（先落地，再打电话）。When I got to the hotel, it was raining. 意思是「我到酒店的时候，正在下雨」：雨在我到之前就开始下了。",
+    "when / while 那半句可以放在前面，也可以放在后面，意思不变。放在前面时，后面加逗号：While I was waiting at the gate, I watched a movie. / I watched a movie while I was waiting at the gate.（放在后面不加逗号）。",
+    "中文说「我等行李的时候，……」，「的时候」在这半句的后面；英语的 when / while 放在这半句的最前面：while I was waiting for my bag。while 后面一般接进行时；when 后面一般接一般过去时。",
+    "S1 学过 when 作疑问词（When is your birthday?）。这里的 when 不是在提问，是把两句话连成一句，所以句末是句号。"
+  ],
+  "table": {
+    "head": ["句型", "例句", "说明"],
+    "rows": [
+      ["While + 过去进行时, 一般过去时", "While I was waiting at the gate, I watched a movie.", "while 接正在进行的长事"],
+      ["过去进行时 + when + 一般过去时", "I was waiting for my bag when I saw Tom's boss.", "when 接中间发生的短事"],
+      ["When + 一般过去时, 过去进行时", "When I got to the hotel, it was raining.", "我到的时候，雨正在下"],
+      ["When + 一般过去时, 一般过去时", "When we landed, I called Tom.", "先落地，再打电话"],
+      ["从句放在后面", "I met Tom's boss while I was waiting for my bag.", "放在后面不加逗号"]
+    ]
+  },
+  "timeline": {
+    "now": "现在",
+    "marks": [
+      { "label": "While I was waiting for my luggage, …", "kind": "past", "zh": "背景：那段时间正在等行李（while + 过去进行时）" },
+      { "label": "… I met Tom's boss.", "kind": "past", "zh": "在这段时间里发生的一件事（一般过去时）" },
+      { "label": "I'm telling Ben about it.", "kind": "now", "zh": "现在：回到成都讲给 Ben 听" }
+    ]
+  },
+  "examples": [
+    { "en": "While I was waiting for my luggage, I met Tom's boss.", "zh": "我在等行李的时候，遇见了 Tom 的老板。" },
+    { "en": "When I got to the hotel, it was raining.", "zh": "我到酒店的时候，外面正下着雨。" },
+    { "en": "I watched a movie while I was waiting at the gate.", "zh": "在登机口等的时候，我看了一部电影。" },
+    { "en": "I was looking around the city when I saw a great souvenir store.", "zh": "我在城里逛的时候，看到一家很棒的纪念品店。" },
+    { "en": "When we landed, I called Tom.", "zh": "飞机落地以后，我给 Tom 打了电话。" }
+  ],
+  "pitfallZh": "中文说「我等行李的时候，遇见了 Tom 的老板」，「的时候」在后面，很容易漏掉 while，说成 I was waiting for my bag, I met Tom's boss.：两句话中间只有一个逗号，没有连接词。英语要把 when / while 放在那半句的开头：While I was waiting for my bag, I met Tom's boss. 另外，when / while 那半句放在前面时，后面要加逗号；放在后面就不加。",
+  "quick": [
+    { "type": "choice", "prompt": "___ I was waiting at the gate, I watched a movie.", "options": ["While", "But", "And"], "answer": 0, "explainZh": "「在……的时候」用 while，后面接正在进行的事：While I was waiting…" },
+    { "type": "choice", "prompt": "When I ___ to the hotel, it was raining.", "options": ["got", "get", "am getting"], "answer": 0, "explainZh": "到酒店是过去发生的一件短事，用一般过去时 got。" },
+    { "type": "choice", "prompt": "I was waiting for my bag ___ I saw Tom's boss.", "options": ["when", "so", "because"], "answer": 0, "explainZh": "长的事在前（was waiting），短的事前面用 when：…when I saw Tom's boss." }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "s3-r09",
+  "stage": 3,
+  "unit": 3,
+  "order": 9,
+  "afterLessonId": "s3-u3-l1",
+  "kind": "email",
+  "header": { "from": "Tom", "to": "Lee", "subject": "Your trip next month" },
+  "titleEn": "Your trip next month",
+  "titleZh": "你下个月的行程",
+  "sentences": [
+    { "en": "Hi Lee,", "zh": "Lee，你好：", "say": null },
+    { "en": "It was great to talk to you on the phone this morning.", "zh": "今天早上和你通电话很开心。", "say": null },
+    { "en": "Here is the plan for your trip.", "zh": "下面是你这次行程的安排。", "say": null },
+    { "en": "You're arriving on Thursday, May 15th, at 10:30 in the morning.", "zh": "你五月十五日星期四上午十点半到。", "say": "You're arriving on Thursday, May fifteenth, at ten thirty in the morning." },
+    { "en": "I'm working that day, so my coworker is picking you up at the airport.", "zh": "那天我要上班，所以我的同事去机场接你。", "say": null },
+    { "en": "She's going to wait for you in the arrivals hall with a sign with your name on it.", "zh": "她会在到达大厅等你，手里举着一块写着你名字的牌子。", "say": null },
+    { "en": "Then she's taking you to your hotel, so you can rest on Thursday.", "zh": "然后她送你去酒店，星期四你可以好好休息。", "say": null },
+    { "en": "The conference starts on Friday, May 16th, at 9:00 in the morning.", "zh": "大会五月十六日星期五上午九点开始。", "say": "The conference starts on Friday, May sixteenth, at nine in the morning." },
+    { "en": "At 12:30, my coworkers are having lunch with you, and you're meeting my boss after lunch.", "zh": "十二点半，我的同事们和你一起吃午饭，午饭后你和我的老板见面。", "say": "At twelve thirty, my coworkers are having lunch with you, and you're meeting my boss after lunch." },
+    { "en": "He's traveling in Asia this month, but he's coming back before the conference.", "zh": "他这个月在亚洲出差，不过大会之前会回来。", "say": null },
+    { "en": "Do you have a hotel yet? Try the Park Hotel.", "zh": "你订好酒店了吗？可以试试 Park Hotel。", "say": null },
+    { "en": "It isn't the cheapest, but it's only five minutes from the conference on foot.", "zh": "它不是最便宜的，可是从那儿走到大会只要五分钟。", "say": null },
+    { "en": "It's a busy week in the city, so please book a room soon.", "zh": "那一周城里很忙，所以请早点订房间。", "say": null },
+    { "en": "On Sunday, the conference is over, and I'm free all day. I'll show you the city.", "zh": "星期天大会就结束了，我一整天都有空。我带你看看这座城市。", "say": null },
+    { "en": "In the evening, I'm taking you to a famous seafood restaurant near the water.", "zh": "晚上我带你去水边一家有名的海鲜餐馆。", "say": null },
+    { "en": "The weather here in May isn't as warm as in Chengdu, and it's often foggy, so bring a jacket.", "zh": "这里五月的天气没有成都那么暖和，而且常常有雾，所以带一件夹克。", "say": null },
+    { "en": "My phone number is 555-213-4806. Call me any time.", "zh": "我的电话号码是 555-213-4806。随时给我打电话。", "say": "My phone number is five five five, two one three, four eight zero six. Call me any time." },
+    { "en": "But remember the time difference: San Francisco is fifteen hours behind Chengdu.", "zh": "不过别忘了时差：旧金山比成都晚十五个小时。", "say": null },
+    { "en": "One more thing: my boss and I love Chinese tea. Could you bring some?", "zh": "还有一件事：我和老板都很喜欢中国茶。你能带一点来吗？", "say": null },
+    { "en": "I'm looking forward to your visit!", "zh": "很期待你来！", "say": null },
+    { "en": "See you soon,", "zh": "回头见，", "say": null },
+    { "en": "Tom", "zh": "Tom", "say": null }
+  ],
+  "glossary": [
+    { "en": "arrivals hall", "zh": "（机场的）到达大厅", "ipa": "/əˈraɪvəlz hɔːl/", "noteZh": "下飞机、拿完行李以后出来的地方，接机的人在这里等。" },
+    { "en": "Asia", "zh": "亚洲", "ipa": "/ˈeɪʒə/", "noteZh": null },
+    { "en": "seafood", "zh": "海鲜", "ipa": "/ˈsiːfuːd/", "noteZh": "sea（海）+ food（食物）。" },
+    { "en": "foggy", "zh": "有雾的；雾蒙蒙的", "ipa": "/ˈfɑːɡi/", "noteZh": "fog（雾）的形容词，注意写两个 g。" }
+  ],
+  "questions": [
+    {
+      "id": "s3-r09-q1",
+      "prompt": "Who is picking Lee up at the airport?",
+      "options": ["Tom", "Tom's coworker", "Tom's boss"],
+      "answer": 1,
+      "explainZh": "看这一句：\"I'm working that day, so my coworker is picking you up at the airport.\"。Tom 那天要上班，所以是他的同事去接。"
+    },
+    {
+      "id": "s3-r09-q2",
+      "prompt": "When does the conference start?",
+      "options": ["on Thursday morning", "on Friday morning", "on Sunday morning"],
+      "answer": 1,
+      "explainZh": "看这一句：\"The conference starts on Friday, May 16th, at 9:00 in the morning.\"。星期四是 Lee 到的那天，星期天大会已经结束了。"
+    },
+    {
+      "id": "s3-r09-q3",
+      "prompt": "Why does Tom like the Park Hotel for Lee?",
+      "options": ["It's the cheapest.", "It's five minutes from the conference on foot.", "It has the best breakfast."],
+      "answer": 1,
+      "explainZh": "看这一句：\"It isn't the cheapest, but it's only five minutes from the conference on foot.\"。Tom 说它不是最便宜的，好处是离大会近。"
+    },
+    {
+      "id": "s3-r09-q4",
+      "prompt": "What is Tom going to do on Sunday?",
+      "options": ["He's going to show Lee the city.", "He's going to work all day.", "He's going to travel in Asia."],
+      "answer": 0,
+      "explainZh": "看这一句：\"On Sunday, the conference is over, and I'm free all day. I'll show you the city.\"。在亚洲出差的是 Tom 的老板。"
+    },
+    {
+      "id": "s3-r09-q5",
+      "prompt": "Why does Lee need a jacket?",
+      "options": ["The weather isn't as warm as in Chengdu.", "The restaurant is cold.", "It rains every day in May."],
+      "answer": 0,
+      "explainZh": "看这一句：\"The weather here in May isn't as warm as in Chengdu, and it's often foggy, so bring a jacket.\"。so 前面说的是原因：没有成都暖和，还常常有雾。"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "g_past_continuous",
+  "stage": 3,
+  "titleZh": "过去进行时：was / were + 动词-ing",
+  "titleEn": "Past continuous",
+  "explainZh": [
+    "说过去某个时刻「正在做」的事，用 was / were + 动词-ing：At eleven last night, I was taking a shower. 主语是 I / he / she / it 用 was，you / we / they 用 were（S2 学过 was / were，见「was / were：be 动词的过去式」）。-ing 的写法和现在进行时一样（见「现在进行时：am / is / are + 动词-ing」）：take → taking，have → having，get → getting。",
+    "过去进行时说的是一段时间里一直在进行、还没做完的事；一般过去时说的是一件做完了的事。Last night I was watching TV.（那时候正在看）/ Last night I watched a movie.（看完了一部电影）。",
+    "它常常是讲事情时的「背景」：那时候正在发生什么。两件事可以用 and / but 连起来：I was taking a shower, and suddenly the water got cold. / I was trying to sleep, but the people next door were having a party. 下一课学用 when 和 while 把它们连得更紧。",
+    "否定：wasn't / weren't + -ing：The heater wasn't working. 问句把 was / were 放到主语前面：Were you sleeping? — Yes, I was. / No, I wasn't. 问在做什么：What were you doing at two in the morning?",
+    "常和过去的某个时间点一起用：at eleven last night、at two in the morning、yesterday afternoon、at that time。",
+    "表示状态的动词（like、know、want、have 表示「有」）一般不用进行时：I wanted a quiet room.，不说 I was wanting a quiet room."
+  ],
+  "table": {
+    "head": ["主语 / 句型", "形式", "例句"],
+    "rows": [
+      ["I / he / she / it", "was + 动词-ing", "I was taking a shower."],
+      ["you / we / they", "were + 动词-ing", "The people next door were having a party."],
+      ["否定", "wasn't / weren't + 动词-ing", "The heater wasn't working."],
+      ["问句", "Was / Were + 主语 + 动词-ing?", "Were you sleeping?"],
+      ["特殊疑问句", "疑问词 + was / were + 主语 + 动词-ing?", "What were you doing at eleven?"]
+    ]
+  },
+  "timeline": {
+    "now": "现在",
+    "marks": [
+      { "label": "I was taking a shower.", "kind": "past", "zh": "昨晚十一点左右：正在洗澡，是一段时间（背景）" },
+      { "label": "Suddenly the water got cold.", "kind": "past", "zh": "就在那段时间里，出了一件事" },
+      { "label": "I'm telling Kate about it.", "kind": "now", "zh": "现在：在前台和 Kate 说这件事" }
+    ]
+  },
+  "examples": [
+    { "en": "At eleven last night, I was taking a shower.", "zh": "昨晚十一点，我正在洗澡。" },
+    { "en": "I was trying to sleep, but the people next door were having a party.", "zh": "我正想睡觉，可隔壁的人在开派对。" },
+    { "en": "We were having some problems with the hot water last night.", "zh": "昨晚我们的热水出了点问题。" },
+    { "en": "Were you sleeping at two in the morning? — No, I wasn't.", "zh": "凌晨两点你在睡觉吗？——没有。" },
+    { "en": "What were you doing at eight yesterday evening?", "zh": "昨天晚上八点你在做什么？" }
+  ],
+  "pitfallZh": "中文「我昨晚十一点在洗澡」只用了一个「在」，没有表示过去的词，所以很多人说成 I taking a shower last night.（漏了 was）或 I take a shower at eleven last night.（时间是过去，动词却没变）。过去进行时要两部分都有：was / were + 动词-ing。还要注意 was 和 were 跟着主语变：they were，不说 they was。",
+  "quick": [
+    { "type": "choice", "prompt": "At eleven last night, I ___ a shower.", "options": ["was taking", "am taking", "taking"], "answer": 0, "explainZh": "过去某个时刻正在做的事：was + 动词-ing。" },
+    { "type": "choice", "prompt": "The people next door ___ a party.", "options": ["were having", "was having", "were have"], "answer": 0, "explainZh": "主语 the people 是复数，用 were；后面是动词-ing：were having。" },
+    { "type": "choice", "prompt": "Were you sleeping? — No, I ___.", "options": ["wasn't", "didn't", "weren't"], "answer": 0, "explainZh": "用 Were you…? 问，主语换成 I 后用 was 回答：No, I wasn't." }
+  ]
+}

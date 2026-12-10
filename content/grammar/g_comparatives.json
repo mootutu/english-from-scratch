@@ -1,0 +1,38 @@
+{
+  "id": "g_comparatives",
+  "stage": 3,
+  "titleZh": "比较级：cheaper / more modern / better than",
+  "titleEn": "Comparatives",
+  "explainZh": [
+    "比较两样东西，英语的顺序是：A + be + 形容词比较级 + than + B：This phone is cheaper than that one. 中文的「比」放在形容词前面（这部比那部便宜），英语的 than 放在形容词后面。对方知道在跟什么比时，than 那半句可以不说：This one is lighter, but that one is cheaper.",
+    "短的形容词（一个音节的词）加 -er：cheap → cheaper，light → lighter，fast → faster。以 e 结尾只加 -r：nice → nicer。几个常用的两个音节的词也加 -er：quiet → quieter，simple → simpler。一个元音 + 一个辅音结尾的，先双写辅音：big → bigger，hot → hotter。辅音 + y 结尾的，把 y 变成 i 再加 -er：easy → easier，heavy → heavier。",
+    "其他两个音节的词，和三个音节以上的长词，大多不变形，前面加 more：modern → more modern，humid → more humid，expensive → more expensive。-er 和 more 只能用一个，不说 more cheaper。",
+    "两个常用的不规则：good → better，bad → worse。S2 学过的语块 I feel much better. 里的 better 就是 good / well 的比较级。",
+    "说「……得多」，在比较级前面加 much 或 a lot：much bigger，a lot cheaper；说「稍微……一点」，用 a bit：a bit heavier。very 不能放在比较级前面，不说 very bigger。S3 第一课起已经可以用 this one / that one 代替前面说过的东西：It's cheaper than that one."
+  ],
+  "table": {
+    "head": ["形容词", "比较级", "规则"],
+    "rows": [
+      ["cheap, light, fast", "cheaper, lighter, faster", "短词加 -er"],
+      ["nice, simple", "nicer, simpler", "以 e 结尾只加 -r（simple 是两个音节，也加 -r）"],
+      ["big, hot", "bigger, hotter", "双写最后的辅音，再加 -er"],
+      ["easy, heavy", "easier, heavier", "y 变 i，再加 -er"],
+      ["modern, expensive", "more modern, more expensive", "多数两个音节的词和长词前面加 more"],
+      ["good, bad", "better, worse", "不规则"],
+      ["much / a lot / a bit", "much bigger, a bit heavier", "放在比较级前面：得多 / 一点"]
+    ]
+  },
+  "examples": [
+    { "en": "This one is lighter, but that one is cheaper.", "zh": "这部轻一些，但那部便宜一些。" },
+    { "en": "This phone is much faster than my old phone.", "zh": "这部手机比我的旧手机快很多。" },
+    { "en": "This model is more modern than that one.", "zh": "这一款比那一款新潮。" },
+    { "en": "My old phone is worse than this one.", "zh": "我的旧手机比这部差。" },
+    { "en": "It's a bit heavier, but the battery is better.", "zh": "它重一点，不过电池更好。" }
+  ],
+  "pitfallZh": "中文说「这部比那部便宜」，「比」在形容词前面，所以常说成 This phone than that phone cheap. 英语的顺序是 This phone is cheaper than that one.：be 不能少，than 放在比较级后面。另外三点：比较级前面不加 very（说 much cheaper，不说 very cheaper）；-er 和 more 只用一个（不说 more cheaper）；good 的比较级是 better，不说 gooder。",
+  "quick": [
+    { "type": "choice", "prompt": "This phone is ___ than my old phone.", "options": ["lighter", "more light", "light"], "answer": 0, "explainZh": "light 是短词，比较级加 -er：lighter。后面有 than，就要用比较级。" },
+    { "type": "choice", "prompt": "That model is ___ expensive.", "options": ["much more", "very more", "more much"], "answer": 0, "explainZh": "「贵得多」是 much more expensive：much 放在 more 前面。very 不能修饰比较级。" },
+    { "type": "choice", "prompt": "The camera is good, but the battery is ___.", "options": ["worse", "badder", "more bad"], "answer": 0, "explainZh": "bad 的比较级不规则，是 worse；good 的比较级是 better。" }
+  ]
+}

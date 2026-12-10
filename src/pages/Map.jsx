@@ -1,6 +1,7 @@
 // #/map 学习地图: stage → unit → lesson (and S1 readers / S2 stories and diary tasks / S3 readers, email
 // tasks, role-plays and unit quizzes), with lock / in-progress / done states, stars and the gate cards.
-// S3 units that are not written yet are shown as being made (README "M4a additions > Today and Map in S3").
+// S3 units that are not written yet are shown as being made (README "M4a additions > Today and Map in S3");
+// after the S3 gate (M4b) the later-stages part says S4 is being made.
 import { useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import PageHero from '../components/PageHero'
@@ -24,7 +25,7 @@ import {
   testsById,
   writeTasks,
 } from '../content'
-import { quizStatus, quizzesForStage, testStatus } from '../lib/gates'
+import { offeredQuizzes, quizStatus, quizzesForStage, testStatus } from '../lib/gates'
 import {
   isLessonUnlocked,
   isS1LessonUnlocked,
@@ -39,9 +40,13 @@ import {
   s2CourseComplete,
   s2Unlocked,
   s3CourseComplete,
+  s3Finished,
   s3HasLessons,
+  s3UnitComplete,
+  s3UnitsOnline,
   s3Unlocked,
   s3WaitingForUnits,
+  S3_LESSONS_PER_UNIT,
 } from '../lib/learning'
 import { focusQuietly, scrollBehavior } from '../lib/motion'
 import { READER_KIND_ZH, readerStage, readersForUnit, readerStatus } from '../lib/readers'
@@ -228,8 +233,9 @@ const GATE_INFO = {
   [S3_GATE_ID]: {
     label: 'S3 关卡',
     lessons: `${S3_PLANNED_LESSONS} 课`,
-    soft: '已选择先往下走',
-    softHint: '先往下走',
+    // Nothing comes after S3 yet: the gate page's button is 先不考了（以后再来重测）.
+    soft: '已选择以后再考',
+    softHint: '先不考，以后再来重测',
     desc: (t) => `约 ${t.minutes} 分钟：词汇、语法、听力、阅读、口语，再写一封邮件。${passRule(t)} 就算通过。`,
   },
 }
@@ -264,6 +270,10 @@ function GateCard({ testId, progress, allDone, open = true }) {
   // Passing S2 is the end of the course for now (content/README.md, M3b additions).
   if (testId === S2_GATE_ID && (st.passed || st.softUnlocked) && allDone) {
     note = `${note ? `${note} ` : ''}${s3HasLessons() ? 'S3 已经打开，就在下面。' : 'S3 正在制作，做好后会在下面打开。'}`
+  }
+  // Passing S3 is the end of the shipped course until S4 exists (content/README.md, M4b additions).
+  if (testId === S3_GATE_ID && (st.passed || st.softUnlocked) && allDone) {
+    note = `${note ? `${note} ` : ''}S4 正在制作，做好后会在下面「后面的阶段」里打开。`
   }
   const main = allDone && !st.passed && !st.softUnlocked
   return (
@@ -451,7 +461,12 @@ export default function MapPage() {
   const nextS3 = inS3 ? nextS3Lesson(progress) : null
   const s3Pilot = !s3CourseComplete()
   const s3LessonsAllDone = inS3 && s3AllDone(progress)
+  // Lessons done and the S3 gate passed or soft-unlocked: S4 is next (being made).
+  const s3Over = inS3 && s3Finished(progress)
   const s3Waiting = inS3 && s3WaitingForUnits(progress)
+  // While waiting: later lessons of an online unit are missing (后面的课) or whole units (后面的单元).
+  const s3WaitingWhat = s3UnitsOnline().every((u) => s3UnitComplete(u)) ? '后面的单元' : '后面的课'
+  const s3QuizOffered = s3Waiting && offeredQuizzes(progress).some((q) => Number(q.stage) === 3)
   const s3Tasks = stageWriteTasks(3).map((t, i) => ({ task: t, index: i + 1, unit: taskUnit(t) }))
   const s3Quizzes = quizzesForStage(3)
   const s3UnitsAll = Array.from({ length: S3_UNITS }, (_, i) => i + 1)
@@ -880,7 +895,9 @@ export default function MapPage() {
               name="计划、比较与办事"
               cefr="A2.1"
               status={
-                s3LessonsAllDone ? (
+                s3Over ? (
+                  <span className="chip chip--ok map-stage__chip">已完成</span>
+                ) : s3LessonsAllDone ? (
                   <span className="chip chip--ok map-stage__chip">课已学完</span>
                 ) : inS3 ? (
                   <span className="chip chip--accent map-stage__chip">进行中</span>
@@ -909,7 +926,9 @@ export default function MapPage() {
             {s3Waiting && (
               <div className="notice map-notice">
                 <p>
-                  已上线的课都学完了，后面的单元正在制作，做好后会出现在这里。这段时间每天做复习、读一篇读物，也可以做单元小测。
+                  {`已上线的课都学完了，${s3WaitingWhat}正在制作，做好后会出现在这里。这段时间每天做复习、读一篇读物${
+                    s3QuizOffered ? '，也可以做单元小测。' : '。'
+                  }`}
                 </p>
               </div>
             )}
@@ -921,6 +940,8 @@ export default function MapPage() {
                 const tasks = s3Tasks.filter((t) => t.unit === u)
                 const quiz = s3Quizzes.find((q) => Number(q.unit) === u)
                 const making = group.length === 0
+                // Some lessons of this unit are online, the rest are still being made.
+                const partial = !making && !s3UnitComplete(u)
                 return (
                   <div className={`map-unit ${making ? 'map-unit--making' : ''}`} key={u}>
                     <h3 className="map-unit__title">
@@ -953,6 +974,14 @@ export default function MapPage() {
                           )
                         })}
                       </ul>
+                    )}
+                    {partial && (
+                      <p className="map-unit__making">
+                        <span className="chip">正在制作</span>
+                        <span className="muted">
+                          这个单元还有 {Math.max(1, S3_LESSONS_PER_UNIT - group.length)} 课正在制作，做好后会出现在这里。
+                        </span>
+                      </p>
                     )}
                     {readers.length > 0 && (
                       <>
@@ -1049,6 +1078,16 @@ export default function MapPage() {
             </h2>
             <span className="muted map-hint">{s3Online ? 'A2.2 → B1' : 'A2.1 → B1'}</span>
           </div>
+          {s3Over && (
+            <div className="notice map-notice">
+              <p>
+                {'S3 学完了。S4「经历与连贯表达」正在制作，做好后会在这里打开。这段时间每天做复习，读一篇读物或站外的英语，每周找人用英语聊一次，别让学过的东西生疏。'}{' '}
+                <Link to="/links" className="text-link">
+                  看站外资源
+                </Link>
+              </p>
+            </div>
+          )}
           {s3Open && (
             <div className="notice map-notice">
               <p>
@@ -1072,8 +1111,8 @@ export default function MapPage() {
                   {s.noteZh && <p className="map-later__note">{s.noteZh}</p>}
                   <div className="topic-card__foot">
                     <span>{s.weeks}</span>
-                    <span className={`chip ${s.making && s3Open ? 'chip--accent' : ''}`}>
-                      {s.making ? '正在制作' : '未解锁'}
+                    <span className={`chip ${(s.making && s3Open) || (s.id === 'S4' && s3Over) ? 'chip--accent' : ''}`}>
+                      {s.making || (s.id === 'S4' && s3Over) ? '正在制作' : '未解锁'}
                     </span>
                   </div>
                 </div>

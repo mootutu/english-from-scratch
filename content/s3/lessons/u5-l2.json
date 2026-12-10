@@ -1,0 +1,156 @@
+{
+  "id": "s3-u5-l2",
+  "stage": 3,
+  "unit": 5,
+  "order": 22,
+  "titleZh": "谁负责什么",
+  "titleEn": "Who's in charge?",
+  "canDo": [
+    "我能用主语疑问句问「谁、哪个、多少人做某事」：Who knows the client? Which team works with them? How many people work on this project?",
+    "我能用 Tom does. / I do. 简短地回答，也能分清 Who called you? 和 Who did you call?",
+    "我能客气地打断正在忙的同事：Sorry to bother you."
+  ],
+  "dialogue": {
+    "titleZh": "星期三上午，Anna 开完会回到办公室，Lee 有事找她",
+    "lines": [
+      {
+        "speaker": "A", "name": "Lee", "en": "Sorry to bother you, Anna. Tom called while you were out.", "zh": "不好意思打扰一下，Anna。你不在的时候 Tom 打过电话。", "say": null,
+        "alts": ["Sorry to bother you. Tom called while you were out.", "Sorry to bother you, Anna. Tom called when you were out."],
+        "choices": [
+          { "en": "Sorry to bother you, Anna. Tom called while you were out.", "level": "good", "noteZh": "先说 Sorry to bother you 打个招呼，再说正事，Anna 刚开完会也不会觉得被打扰。" },
+          { "en": "Anna! Listen! Tom called.", "level": "blunt", "noteZh": "消息没错，可是一上来就喊名字、用祈使句，像在命令她，很突然。" },
+          { "en": "Sorry to bother you, Anna. Tom is going to call you.", "level": "wrong", "noteZh": "电话已经打过了；going to 说的是以后的事，Anna 会一直等 Tom 的电话。" }
+        ]
+      },
+      { "speaker": "B", "name": "Anna", "en": "Thanks, Lee. I was in a meeting with the boss. We're starting a new project with a client in San Francisco.", "zh": "谢谢，Lee。我刚才和老板开会。我们要和旧金山的一个客户开始一个新项目。", "say": null },
+      {
+        "speaker": "A", "name": "Lee", "en": "That's great news! Which team works with the client?", "zh": "好消息！哪个团队和这个客户合作？", "say": null,
+        "alts": ["That's great news. Which team works with the client?", "Great news! Which team works with the client?"]
+      },
+      { "speaker": "B", "name": "Anna", "en": "We do! Tom knows the client well, so he's in charge of the project.", "zh": "我们团队！Tom 很了解这个客户，所以这个项目由他负责。", "say": null },
+      {
+        "speaker": "A", "name": "Lee", "en": "OK. How many people work on this project?", "zh": "好的。这个项目有几个人做？", "say": null,
+        "alts": ["How many people work on this project?", "OK. How many people are working on this project?", "OK. How many people work on the project?"]
+      },
+      { "speaker": "B", "name": "Anna", "en": "Five. You, me, Tom and two engineers in San Francisco. It's a really important project.", "zh": "五个。你、我、Tom，还有旧金山的两个工程师。这个项目非常重要。", "say": null },
+      {
+        "speaker": "A", "name": "Lee", "en": "Who usually writes the report?", "zh": "报告一般是谁写？", "say": null,
+        "alts": ["Who writes the report?", "And who usually writes the report?"],
+        "choices": [
+          { "en": "Who usually writes the report?", "level": "good", "noteZh": "完整的主语疑问句，问得清楚：要知道的是谁来写报告。" },
+          { "en": "Report. Who?", "level": "blunt", "noteZh": "只有两个词，像在审问，Anna 能猜出意思，但听起来很生硬。" },
+          { "en": "Who usually reads the report?", "level": "wrong", "noteZh": "问成了「谁看报告」，Anna 会告诉你老板或客户，不会告诉你谁来写。" }
+        ]
+      },
+      { "speaker": "B", "name": "Anna", "en": "Tom does. But you have to finish the design by Friday. That's the deadline.", "zh": "Tom 写。不过你得在星期五之前把设计做完，那是截止日期。", "say": null },
+      {
+        "speaker": "A", "name": "Lee", "en": "No problem. I'm on it. I'll set up a meeting with Tom tomorrow.", "zh": "没问题，我这就去办。我明天跟 Tom 约个会。", "say": null,
+        "alts": ["No problem. I'll set up a meeting with Tom tomorrow.", "No problem, I'm on it. I'll set up a meeting with Tom tomorrow.", "Sure. I'm on it. I'll set up a meeting with Tom tomorrow."]
+      },
+      { "speaker": "B", "name": "Anna", "en": "Thanks, Lee. You always do a good job.", "zh": "谢谢你，Lee。你总是做得很好。", "say": null }
+    ]
+  },
+  "roleplay": {
+    "learner": "A",
+    "sceneZh": "你是 Lee。同事 Anna 开完会刚回来，你要告诉她 Tom 来过电话，再问清楚新项目谁负责、几个人做、谁写报告。",
+    "goalsZh": ["用 Sorry to bother you 客气地打断 Anna", "用主语疑问句问哪个团队、多少人做这个项目", "问清楚谁写报告", "接下任务，说你会安排一个会"]
+  },
+  "newItems": {
+    "A": ["ch_sorry_to_bother_you", "ch_im_on_it", "ch_sounds_like_a_plan", "lx_project", "lx_report", "lx_task", "lx_deadline", "lx_in_charge_of"],
+    "B": ["lx_design", "lx_important", "lx_form", "lx_fill_out", "lx_set_up", "lx_detail", "lx_do_a_good_job", "lx_work_overtime"]
+  },
+  "grammarCardId": "g_subject_questions",
+  "pron": {
+    "titleZh": "主语疑问句又短又直接；did you 连读成 /dɪdʒə/",
+    "pointsZh": [
+      "主语疑问句里没有 do / does / did，几个实词一个接一个重读：WHO KNOWS the CLIENT? HOW many PEOple WORK on this PROject?",
+      "Which team works…? 里 team 和 works 都重读，中间不停：which TEAM WORKS with the CLIENT?",
+      "宾语疑问句里的 does he、did you 读得又轻又快：did you 的 d 和 y 连成 /dʒ/，读成 /dɪdʒə/；does he 读成 /dəzi/，h 几乎听不见。",
+      "回答 Tom DOES. / I DO. 时，does / do 是要重读的，它代替了前面的动词。"
+    ],
+    "examples": [
+      { "en": "Who knows the client?", "ipa": "/ˈhuː ˈnoʊz ðə ˈklaɪənt/" },
+      { "en": "How many people work on this project?", "ipa": "/ˈhaʊ ˌmeni ˈpiːpəl ˈwɝːk ɑːn ðɪs ˈprɑːdʒekt/" },
+      { "en": "Who did you call?", "ipa": "/ˈhuː dɪdʒə ˈkɔːl/" },
+      { "en": "Who does he work with?", "ipa": "/ˈhuː dəzi ˈwɝːk wɪð/" },
+      { "en": "Tom does.", "ipa": "/ˈtɑːm ˈdʌz/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s3-u5-l2-e1", "day": "A", "type": "listenPick", "itemId": "ch_sorry_to_bother_you", "optionIds": ["ch_sorry_to_bother_you", "ch_im_sorry_to_hear_that", "ch_sorry_i_didnt_catch_that", "ch_its_nothing_serious"], "explainZh": "Sorry to bother you. 是打断别人、找正在忙的人时说的「不好意思，打扰一下」。I'm sorry to hear that. 是听到坏消息时说的。", "tag": "listening" },
+    { "id": "s3-u5-l2-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "project", "right": "项目" },
+      { "left": "report", "right": "报告" },
+      { "left": "task", "right": "任务" },
+      { "left": "deadline", "right": "截止日期" },
+      { "left": "in charge of", "right": "负责" }
+    ], "explainZh": "in charge of 后面接负责的事：Tom is in charge of the project.（Tom 负责这个项目。）", "tag": "vocab" },
+    { "id": "s3-u5-l2-e3", "day": "A", "type": "choice", "prompt": "Anna 说：Can you send the report to the client today? 你马上就去办。你说：", "options": ["I'm on it.", "I'm on my way.", "I can't make it."], "answer": 0, "explainZh": "I'm on it. 是「我这就去办」。I'm on my way. 是「我在路上了」，I can't make it. 是「我去不了」。", "tag": "chunk" },
+    { "id": "s3-u5-l2-e4", "day": "A", "type": "choice", "prompt": "Tom 说：Let's meet at ten, and then we can have lunch with the team. 你同意这样安排。你说：", "options": ["Sounds like a plan.", "I'm not sure yet.", "I'm sorry to hear that."], "answer": 0, "explainZh": "Sounds like a plan. 是「就这么办吧」，同意别人的安排。I'm not sure yet. 是「我还没定」。", "tag": "chunk" },
+    { "id": "s3-u5-l2-e5", "day": "A", "type": "builder", "zh": "谁负责这个项目？", "words": ["Who's", "in", "charge", "of", "this", "project?"], "extra": ["does", "for"], "explainZh": "Who's = Who is。in charge of 是固定说法，介词用 of：Who's in charge of this project?", "tag": "question" },
+    { "id": "s3-u5-l2-e6", "day": "A", "type": "choice", "prompt": "The ___ is Friday, so we have to finish the report this week.", "options": ["deadline", "project", "task"], "answer": 0, "explainZh": "deadline 是截止日期：最晚哪天要做完。project 是项目，task 是一项任务。", "tag": "vocab" },
+
+    { "id": "s3-u5-l2-e7", "day": "B", "type": "choice", "prompt": "Who ___ the client?", "options": ["knows", "does know", "know"], "answer": 0, "explainZh": "who 是主语，直接接动词，不加 does；who 按单数算，动词加 -s：Who knows the client?", "tag": "question" },
+    { "id": "s3-u5-l2-e8", "day": "B", "type": "choice", "prompt": "Which team ___ with the client in San Francisco?", "options": ["works", "does work", "work"], "answer": 0, "explainZh": "Which team 是主语，后面直接接动词；a team 是一个团队，按单数加 -s：Which team works…?", "tag": "question" },
+    { "id": "s3-u5-l2-e9", "day": "B", "type": "choice", "prompt": "How many people ___ on this project?", "options": ["work", "works", "do work"], "answer": 0, "explainZh": "How many people 是主语，people 是复数，动词用原形：How many people work…? 不加 do。", "tag": "question" },
+    { "id": "s3-u5-l2-e10", "day": "B", "type": "cloze", "sentence": "Who wants coffee? — I ___!", "answers": ["do"], "hintZh": "简短回答，用一个词代替 want coffee。", "explainZh": "回答主语疑问句时，用 do / does / did 代替前面的动词：Who wants coffee? — I do!", "tag": "question" },
+    { "id": "s3-u5-l2-e11", "day": "B", "type": "choice", "prompt": "Who called you this morning? — ___", "options": ["Anna did.", "I called Anna.", "Anna does."], "answer": 0, "explainZh": "Who called you? 问的是谁打来的，who 是主语，过去时用 did 回答：Anna did. I called Anna. 是回答 Who did you call?（你打给了谁）。", "tag": "question" },
+    { "id": "s3-u5-l2-e12", "day": "B", "type": "transform", "from": "Tom knows the client.", "instructionZh": "就 Tom 提问：谁认识这个客户？", "answers": ["Who knows the client?"], "hintZh": "用 who 代替 Tom，句子其他部分不变。", "explainZh": "问做事的人，who 直接代替主语，动词不变：Who knows the client? 不加 does。", "tag": "question" },
+    { "id": "s3-u5-l2-e13", "day": "B", "type": "transform", "from": "Two engineers work on the design.", "instructionZh": "就人数提问：有几个工程师做设计？", "answers": ["How many engineers work on the design?"], "hintZh": "How many + 名词 当主语，后面直接接动词。", "explainZh": "How many engineers 是主语，后面直接接 work，不加 do：How many engineers work on the design?", "tag": "question" },
+    { "id": "s3-u5-l2-e14", "day": "B", "type": "transform", "from": "Anna called Tom.", "instructionZh": "问「Anna 给谁打了电话」（答案是 Tom）。", "answers": ["Who did Anna call?"], "hintZh": "Tom 不是做事的人，问他要加 did。", "explainZh": "Tom 是被打电话的人（宾语），问他要用 did：Who did Anna call? 如果问的是打电话的人，才说 Who called Tom?", "tag": "question" },
+    { "id": "s3-u5-l2-e15", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "form", "right": "表格" },
+      { "left": "fill out", "right": "填写（表格）" },
+      { "left": "set up", "right": "安排（会议）" },
+      { "left": "detail", "right": "细节" },
+      { "left": "important", "right": "重要的" }
+    ], "explainZh": "fill out a form 是填表；set up a meeting 是安排一个会。两个都是动词短语，过去式 filled out、set up（set 的过去式不变）。", "tag": "vocab" },
+    { "id": "s3-u5-l2-e16", "day": "B", "type": "choice", "prompt": "The deadline is tomorrow morning, so I have to ___ tonight.", "options": ["work overtime", "take a day off", "eat out"], "answer": 0, "explainZh": "截止时间快到了，晚上得加班：work overtime。take a day off 是请一天假，eat out 是出去吃饭。", "tag": "collocation" },
+    { "id": "s3-u5-l2-e17", "day": "B", "type": "choice", "prompt": "Before your first day, please ___ this form.", "options": ["fill out", "find out", "work out"], "answer": 0, "explainZh": "填表格用 fill out：fill out a form。find out 是查出、发现，work out 是健身。", "tag": "phrasal-verb" },
+    { "id": "s3-u5-l2-e18", "day": "B", "type": "appropriate", "situationZh": "同事 Tom 正在忙着写报告。你有一件事要马上问他。", "prompt": null, "options": [
+      { "en": "Sorry to bother you, Tom. Do you have a minute?", "level": "good", "noteZh": "先说一句打扰了，再问他有没有空，Tom 可以自己决定现在停下来还是等一会儿。" },
+      { "en": "Tom. Question. Now.", "level": "blunt", "noteZh": "意思是有事要问，可是三个词像在下命令，打断别人时会显得很没礼貌。" },
+      { "en": "Sorry, Tom. I don't have a minute.", "level": "wrong", "noteZh": "说成了「我没空」，Tom 会以为你在忙，不会知道你有事找他。" }
+    ], "tag": "register" },
+
+    { "id": "s3-u5-l2-e19", "day": "C", "type": "dictation", "text": "Who usually writes the report?", "hintZh": "五个词，问一般是谁写报告。", "explainZh": "who 是主语，直接接 writes，没有 does。usually 放在动词前面。", "tag": "dictation" },
+    { "id": "s3-u5-l2-e20", "day": "C", "type": "dictation", "text": "You always do a good job.", "hintZh": "六个词，夸同事做得好。", "explainZh": "do a good job 是「做得好」，always 放在 do 前面。", "tag": "dictation" },
+    { "id": "s3-u5-l2-e21", "day": "C", "type": "transform", "from": "Anna fills out the forms.", "instructionZh": "就做事的人提问：谁填这些表格？", "answers": ["Who fills out the forms?", "Who fills the forms out?"], "hintZh": "who 代替 Anna，动词还是 fills。", "explainZh": "问做事的人，who 当主语，动词照样加 -s：Who fills out the forms? 不说 Who does fill out…?", "tag": "question" },
+    { "id": "s3-u5-l2-e22", "day": "C", "type": "choice", "prompt": "读物里，谁负责办公室的那些表格？", "options": ["Anna", "Lee", "Tom"], "answer": 0, "explainZh": "读物里 Tom 问：Who knows about these forms? Lee 回答：Anna does. She's in charge of them.", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "A Busy Thursday",
+    "titleZh": "忙碌的星期四",
+    "sentences": [
+      { "en": "It's Thursday morning, and Tom has a lot of tasks today.", "zh": "星期四早上，Tom 今天有很多任务要做。" },
+      { "en": "First, he has to fill out some forms for the office.", "zh": "首先，他得填几张办公室的表格。" },
+      { "en": "\"Who knows about these forms?\" he asks his colleagues.", "zh": "「谁了解这些表格？」他问同事们。" },
+      { "en": "\"Anna does,\" Lee says. \"She's in charge of them.\"", "zh": "「Anna 了解，」Lee 说，「表格由她负责。」" },
+      { "en": "Then Tom sets up a meeting with the client in San Francisco.", "zh": "然后 Tom 和旧金山的客户约了一个会。" },
+      { "en": "There's a big time difference, so the meeting is at eight in the morning.", "zh": "两地时差很大，所以会议定在早上八点。" },
+      { "en": "In the afternoon, Lee shows Tom the design for the project.", "zh": "下午，Lee 给 Tom 看这个项目的设计。" },
+      { "en": "\"Who drew this?\" Tom asks. \"I did,\" Lee says.", "zh": "「这是谁画的？」Tom 问。「我画的，」Lee 说。" },
+      { "en": "\"It's great. You did a good job.\"", "zh": "「画得很好。你做得不错。」" },
+      { "en": "The deadline for the report is next Friday, and the client is very important.", "zh": "报告的截止日期是下星期五，而且这个客户非常重要。" },
+      { "en": "\"Who wants to work overtime tonight?\" Anna asks.", "zh": "「谁愿意今晚加班？」Anna 问。" },
+      { "en": "Everyone is quiet, and then they all laugh.", "zh": "大家都不说话，然后一起笑了起来。" },
+      { "en": "\"OK,\" Anna says. \"Let's finish the details on Monday. No overtime this week!\"", "zh": "「好吧，」Anna 说，「细节星期一再做完。这周不加班！」" },
+      { "en": "\"Sounds like a plan,\" Tom says.", "zh": "「就这么办，」Tom 说。" }
+    ]
+  },
+  "output": {
+    "promptZh": "你们组接了一个新项目。写 4 个问题问清楚分工（谁负责、谁认识客户、几个人做、截止日期是哪天），每个问题后面写上回答。",
+    "templates": ["Who's in charge of ___? — ___ is.", "Who knows ___? — ___ does.", "Which team ___s ___? — ___ does.", "How many people work on ___? — ___.", "When is the deadline? — It's ___."],
+    "checklistZh": [
+      "问做事的人时，who / which + 名词 / how many + 名词 后面直接接动词，不加 do / does",
+      "who 后面的一般现在时动词加 -s：Who knows…?",
+      "回答用 does / do 代替动词：Tom does.",
+      "说出一个截止日期"
+    ],
+    "anchors": {
+      "fail": { "en": "Who does know the client? Tom. How many people works on the project? Who does write the report?", "noteZh": "who 当主语时不加 does：Who knows…? Who writes…?；people 是复数，用 work；回答可以说 Tom does.。" },
+      "pass": { "en": "Who's in charge of the project? — Tom is. Who knows the client? — Tom does. How many people work on the project? — Five. When is the deadline? — It's Friday.", "noteZh": "达标：四个问题语序都对，主语疑问句没有加 does，回答简短清楚。" },
+      "good": { "en": "Who's in charge of the new project? — Tom is. Who knows the client in San Francisco? — Tom does, and Anna does, too. Which team works on the design? — We do. How many people work on the project? — Five. When is the deadline? — It's next Friday, so I'll set up a meeting tomorrow.", "noteZh": "优秀：用了 who、which team、how many people 三种主语疑问句，回答用 is / does / do 简短又准确，最后还说了接下来怎么做。" }
+    }
+  }
+}

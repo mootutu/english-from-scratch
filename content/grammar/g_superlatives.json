@@ -1,0 +1,38 @@
+{
+  "id": "g_superlatives",
+  "stage": 3,
+  "titleZh": "最高级：the cheapest / the most popular / the best",
+  "titleEn": "Superlatives",
+  "explainZh": [
+    "在三个或更多的东西里说「最……」，用 the + 最高级：It's the cheapest. It's the most popular restaurant in Chengdu. 最高级前面几乎总有 the（也可以是 my、your 这样的词：my best friend）。",
+    "变化规则和比较级一样（见「比较级：cheaper / more modern / better than」）：短词加 -est：cheap → the cheapest，clean → the cleanest；以 e 结尾只加 -st：nice → the nicest；双写最后的辅音：big → the biggest；y 变 i：easy → the easiest。长词前面加 most：the most expensive，the most popular。",
+    "两个不规则：good → better → the best，bad → worse → the worst。",
+    "说「在哪个范围里最……」：地方用 in 或 on（the biggest restaurant in Chengdu，the cleanest restaurant on this street），一组东西用 of（the cheapest of the three）。对方知道范围时可以不说：It isn't the cheapest, but it's the best.",
+    "比较级比两个，最高级比三个或更多：This one is cheaper than that one. / This one is the cheapest of the three. 中文都可以说「更」或「最」，英语要看比的是两个还是一群。"
+  ],
+  "table": {
+    "head": ["形容词", "比较级", "最高级"],
+    "rows": [
+      ["cheap", "cheaper", "the cheapest"],
+      ["nice", "nicer", "the nicest"],
+      ["big", "bigger", "the biggest"],
+      ["easy", "easier", "the easiest"],
+      ["popular", "more popular", "the most popular"],
+      ["good", "better", "the best"],
+      ["bad", "worse", "the worst"]
+    ]
+  },
+  "examples": [
+    { "en": "It's the most popular restaurant in Chengdu.", "zh": "它是成都最火的饭馆。" },
+    { "en": "This one has the best reviews.", "zh": "这家的评价最好。" },
+    { "en": "It's the cleanest restaurant on the street.", "zh": "它是这条街上最干净的饭馆。" },
+    { "en": "This portion is the biggest of the three.", "zh": "这一份是三份里最大的。" },
+    { "en": "It isn't the cheapest, but I think it's the best.", "zh": "它不是最便宜的，但我觉得是最好的。" }
+  ],
+  "pitfallZh": "中文的「最」直接放在形容词前面，所以常说成 It's most popular restaurant.（漏了 the），或者 the most cheapest（most 和 -est 一起用了）。记住：the 不能少，-est 和 most 只用一个。还要注意范围：「成都最大的饭馆」是 the biggest restaurant in Chengdu，不说 of Chengdu；of 用在一组东西前面：the biggest of the three。",
+  "quick": [
+    { "type": "choice", "prompt": "It's the ___ restaurant in the city.", "options": ["most popular", "popularest", "more popular"], "answer": 0, "explainZh": "popular 是长词，最高级是 the most popular。前面有 the、后面说范围 in the city，要用最高级，不用比较级。" },
+    { "type": "choice", "prompt": "This hot pot is ___ in Chengdu.", "options": ["the best", "the goodest", "best"], "answer": 0, "explainZh": "good 的最高级是 best，前面的 the 不能少：the best。" },
+    { "type": "choice", "prompt": "It's the cheapest restaurant ___ the street.", "options": ["on", "of", "than"], "answer": 0, "explainZh": "「这条街上」说 on the street。of 用在一组东西前面（of the three）；than 只跟比较级一起用。" }
+  ]
+}

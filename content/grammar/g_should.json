@@ -1,0 +1,37 @@
+{
+  "id": "g_should",
+  "stage": 3,
+  "titleZh": "should：给建议、问建议",
+  "titleEn": "should for advice",
+  "explainZh": [
+    "should + 动词原形，意思是「应该；最好」，用来给别人建议：You should drink a lot of water. should 后面永远是原形，不加 to；主语是 he / she 也不加 -s：She should rest. 不说 She should to rest.、She shoulds rest.",
+    "否定是 should not，口语里缩写成 shouldn't：You shouldn't go to work tomorrow.（你明天最好别去上班。）",
+    "问别人的建议，把 should 放到主语前面：Should I stay home tomorrow? 简短回答 Yes, you should. / No, you shouldn't. 不知道该怎么办时问：What should I do?",
+    "和祈使句比（S1 学过，见「祈使句：Go home. / Don't work late.」）：Drink some water. 是直接让对方做，医生、家人这样说没问题；You should drink some water. 是建议，对朋友、同事说更客气。前面再加 Maybe 更柔和：Maybe you should go home.",
+    "should 只是建议，听不听由对方决定。一定要做的事（医生的规定、公司的规定）用 have to，下一课学。",
+    "中文的「你应该……」「你最好……」「我要不要……？」常常对应 You should… / You shouldn't… / Should I…?"
+  ],
+  "table": {
+    "head": ["用法", "例句", "说明"],
+    "rows": [
+      ["You should + 原形", "You should get some rest.", "建议做"],
+      ["You shouldn't + 原形", "You shouldn't drink cold drinks.", "建议别做"],
+      ["Should I + 原形?", "Should I stay home tomorrow?", "问建议"],
+      ["简短回答", "Yes, you should. / No, you shouldn't.", "回答 Should I…?"],
+      ["What should I do?", "I have a fever. What should I do?", "问该怎么办"]
+    ]
+  },
+  "examples": [
+    { "en": "You should drink a lot of water.", "zh": "你应该多喝水。" },
+    { "en": "You shouldn't go to work for two days.", "zh": "这两天你最好别去上班。" },
+    { "en": "Should I stay home tomorrow? — Yes, you should.", "zh": "我明天应该在家休息吗？——对，应该。" },
+    { "en": "I have a sore throat. What should I do?", "zh": "我嗓子疼，该怎么办？" },
+    { "en": "Maybe you should go home and get some rest.", "zh": "要不你回家好好休息一下吧。" }
+  ],
+  "pitfallZh": "最常见的是在 should 后面加 to，或者给 should 和后面的动词加 -s：You should to rest.、He shoulds rest.、She should rests.。should 后面直接跟原形，谁做主语都一样：He should rest.。问句也不加 do：说 Should I go?，不说 Do I should go?",
+  "quick": [
+    { "type": "choice", "prompt": "You have a fever. You ___ go to work today.", "options": ["shouldn't", "should", "don't should"], "answer": 0, "explainZh": "发烧了，建议别去上班：shouldn't + 动词原形。否定不用 don't should。" },
+    { "type": "choice", "prompt": "I have a bad cough. ___ I see a doctor?", "options": ["Should", "Do", "Am"], "answer": 0, "explainZh": "问建议把 should 放到句首：Should I see a doctor?" },
+    { "type": "choice", "prompt": "He should ___ a lot of water.", "options": ["drink", "drinks", "to drink"], "answer": 0, "explainZh": "should 后面用动词原形，主语是 he 也不加 -s，也不加 to。" }
+  ]
+}

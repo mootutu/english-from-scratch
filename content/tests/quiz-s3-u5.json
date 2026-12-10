@@ -1,0 +1,24 @@
+{
+  "id": "quiz_s3_u5",
+  "kind": "quiz",
+  "stage": 3,
+  "unit": 5,
+  "afterLessonId": "s3-u5-l5",
+  "titleZh": "S3 第 5 单元小测",
+  "minutes": 10,
+  "passTotal": 0.7,
+  "retestDays": 1,
+  "sections": [
+    { "id": "vocab", "titleZh": "词汇和短语", "skill": "vocab", "count": 8, "draw": { "s3Unit": 5 } },
+    { "id": "grammar", "titleZh": "语法", "skill": "grammar", "bank": "quiz-s3", "unit": 5, "count": 8 },
+    { "id": "listening", "titleZh": "听一段对话", "skill": "dialogue", "bank": "quiz-s3", "unit": 5, "count": 1 },
+    { "id": "appropriate", "titleZh": "怎么说更得体", "skill": "appropriate", "bank": "quiz-s3", "unit": 5, "count": 3 }
+  ],
+  "tagCards": {
+    "verb-pattern": ["g_verb_doing", "g_verb_to_do"],
+    "question": ["g_subject_questions", "g_question_forms"],
+    "article": ["g_articles_fixed"],
+    "negative-question": ["g_negative_questions"],
+    "collocation": ["g_make_do_take_have"]
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "id": "s3-r15",
+  "stage": 3,
+  "unit": 4,
+  "order": 15,
+  "afterLessonId": "s3-u4-l3",
+  "kind": "story",
+  "header": null,
+  "titleEn": "A long night",
+  "titleZh": "漫长的一夜",
+  "episode": 24,
+  "sentences": [
+    { "en": "On the third evening, the family went out for hot pot with Mom.", "zh": "到成都的第三天晚上，一家人和妈妈一起出去吃火锅。", "say": null },
+    { "en": "The pot had two soups: a red, spicy one for the adults and a white one for Lily.", "zh": "锅里有两种汤：辣的红汤给大人，白汤给 Lily。", "say": null },
+    { "en": "But Lily loved the red soup. \"More, please!\" she said again and again.", "zh": "可是 Lily 爱上了红汤。「还要！」她一遍又一遍地说。", "say": null },
+    { "en": "That night, Lily woke up and cried, \"My stomach hurts!\" She looked pale.", "zh": "那天夜里，Lily 醒过来哭着说：「我肚子疼！」她脸色发白。", "say": null },
+    { "en": "Jenny called Mei, and Mei came right away.", "zh": "Jenny 给陈美打了电话，陈美马上赶了过来。", "say": null },
+    { "en": "They took a taxi to a clinic. It was open all night.", "zh": "他们打车去了一家诊所。那家诊所整夜都开着。", "say": null },
+    { "en": "While they were waiting, Mei read the signs on the wall.", "zh": "等着的时候，陈美看了看墙上的牌子。", "say": null },
+    { "en": "One sign said, \"Patients must not eat or drink in this room.\"", "zh": "有一个牌子上写着：「病人不得在本室内饮食。」", "say": null },
+    { "en": "Lily had a bottle of juice. \"You can't drink that here,\" Mei told her.", "zh": "Lily 手里拿着一瓶果汁。「这里不能喝这个。」陈美对她说。", "say": null },
+    { "en": "The doctor was a nice woman. She asked Lily some questions, and Mei translated for Jenny.", "zh": "医生是一位很和善的女士。她问了 Lily 几个问题，陈美翻译给 Jenny 听。", "say": null },
+    { "en": "\"What did she eat tonight?\" \"A lot of spicy hot pot.\"", "zh": "「她今晚吃了什么？」「吃了很多辣火锅。」", "say": null },
+    { "en": "The doctor smiled. \"It's nothing serious. Spicy food is new for her stomach.\"", "zh": "医生笑了。「没什么大问题。她的肚子还不习惯吃辣。」", "say": null },
+    { "en": "\"She doesn't have to take any medicine. She should drink some warm water and get some rest.\"", "zh": "「她不用吃药。她应该喝点温水，好好休息。」", "say": null },
+    { "en": "\"But she can't eat spicy food for two days.\"", "zh": "「不过两天之内不能吃辣的。」", "say": null },
+    { "en": "Lily looked sad. \"No hot pot for two days?\"", "zh": "Lily 一脸难过。「两天都不能吃火锅？」", "say": null },
+    { "en": "Then a nurse gave her a panda sticker, and she smiled for the first time that night.", "zh": "这时一位护士给了她一张熊猫贴纸，她这一晚第一次笑了。", "say": null },
+    { "en": "The next morning, Mom came to the hotel with a big pot of rice porridge.", "zh": "第二天早上，妈妈带着一大锅白米粥来到酒店。", "say": null },
+    { "en": "Lily ate two bowls with a little spoon and gave Grandma a big hug.", "zh": "Lily 用小勺喝了两碗，还给了奶奶一个大大的拥抱。", "say": null },
+    { "en": "\"Grandma's porridge is the best medicine,\" Jenny said. Mei translated, and Mom laughed.", "zh": "「奶奶煮的粥是最好的药。」Jenny 说。陈美翻译过去，妈妈笑了。", "say": null }
+  ],
+  "glossary": [
+    { "en": "pale", "zh": "（脸色）苍白的", "ipa": "/peɪl/", "noteZh": "She looked pale.：她脸色发白。" },
+    { "en": "translate", "zh": "翻译", "ipa": "/trænsˈleɪt/", "noteZh": "translate for someone：给某人当翻译。" },
+    { "en": "sticker", "zh": "贴纸；贴画", "ipa": "/ˈstɪkər/", "noteZh": "a panda sticker：一张熊猫贴纸。" },
+    { "en": "spoon", "zh": "勺子；调羹", "ipa": "/spuːn/", "noteZh": null }
+  ],
+  "questions": [
+    {
+      "id": "s3-r15-q1",
+      "prompt": "Why did Lily's stomach hurt?",
+      "options": ["She ate a lot of spicy hot pot.", "She drank cold juice.", "She didn't eat dinner."],
+      "answer": 0,
+      "explainZh": "看这两句：\"But Lily loved the red soup.\" 和 \"A lot of spicy hot pot.\"。红汤是辣的，她吃了很多。"
+    },
+    {
+      "id": "s3-r15-q2",
+      "prompt": "What did the sign on the wall say?",
+      "options": ["Children can't come in.", "Patients must not eat or drink in this room.", "Please wait outside."],
+      "answer": 1,
+      "explainZh": "看这一句：\"Patients must not eat or drink in this room.\"。must not 是书面规定里的「不许」，所以陈美告诉 Lily 这里不能喝果汁。"
+    },
+    {
+      "id": "s3-r15-q3",
+      "prompt": "What did Mei do at the clinic?",
+      "options": ["She took Lily's temperature.", "She translated for Jenny.", "She called Tao."],
+      "answer": 1,
+      "explainZh": "看这一句：\"She asked Lily some questions, and Mei translated for Jenny.\"。医生说中文，Jenny 听不懂，陈美在中间翻译。"
+    },
+    {
+      "id": "s3-r15-q4",
+      "prompt": "What should Lily do?",
+      "options": ["take some medicine", "go to a big hospital", "drink some warm water and get some rest"],
+      "answer": 2,
+      "explainZh": "看这一句：\"She doesn't have to take any medicine. She should drink some warm water and get some rest.\"。doesn't have to 是「不用」：她不用吃药，只要喝温水、休息。"
+    },
+    {
+      "id": "s3-r15-q5",
+      "prompt": "What can't Lily eat for two days?",
+      "options": ["rice porridge", "spicy food", "fruit"],
+      "answer": 1,
+      "explainZh": "看这一句：\"But she can't eat spicy food for two days.\"。can't 在这里是「不许」。第二天早上她喝的是奶奶煮的白米粥。"
+    }
+  ]
+}

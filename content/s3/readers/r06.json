@@ -1,0 +1,78 @@
+{
+  "id": "s3-r06",
+  "stage": 3,
+  "unit": 2,
+  "order": 6,
+  "afterLessonId": "s3-u2-l2",
+  "kind": "story",
+  "header": null,
+  "titleEn": "The biggest pool",
+  "titleZh": "最大的泳池",
+  "episode": 22,
+  "sentences": [
+    { "en": "Mei's apartment was too small for three more people, so Tao's family needed a hotel.", "zh": "陈美的公寓住不下再多三个人，所以 Tao 一家需要住酒店。", "say": null },
+    { "en": "There were three hotels near her home, and they all had good reviews.", "zh": "她家附近有三家酒店，评价都不错。", "say": null },
+    { "en": "On Saturday, Jun came to Sam's Kitchen with his laptop. \"Let's compare them,\" he said.", "zh": "星期六，Jun 带着笔记本电脑来到 Sam's Kitchen。「我们来比一比吧。」他说。", "say": null },
+    { "en": "He read the reviews out loud.", "zh": "他把评价大声念了出来。", "say": null },
+    { "en": "\"The City Hotel is the cheapest. It's only 300 yuan a night.\"", "zh": "「City Hotel 最便宜，一晚只要三百块。」", "say": "\"The City Hotel is the cheapest. It's only three hundred yuan a night.\"" },
+    { "en": "\"But the rooms are the smallest, and it's on a busy street. There's a lot of noise.\"", "zh": "「可是房间最小，而且在一条很热闹的街上，很吵。」", "say": null },
+    { "en": "\"The Garden Hotel has the best breakfast in the neighborhood: fresh fruit, eggs and noodles.\"", "zh": "「Garden Hotel 的早餐是这一带最好的：新鲜水果、鸡蛋和面条。」", "say": null },
+    { "en": "\"But it's twenty minutes from your home by bus.\"", "zh": "「可是从你家坐公交车要二十分钟。」", "say": null },
+    { "en": "\"And the Bamboo Hotel?\" Mei asked.", "zh": "「那 Bamboo Hotel 呢？」陈美问。", "say": null },
+    { "en": "\"It's the most convenient. It's only five minutes from your apartment, and the beds are really comfortable.\"", "zh": "「它最方便。离你的公寓只有五分钟，床也特别舒服。」", "say": null },
+    { "en": "\"But it's more expensive.\"", "zh": "「不过它贵一些。」", "say": null },
+    { "en": "That evening, Mei showed Lily photos of the three hotels on a video call.", "zh": "那天晚上，陈美在视频通话里给 Lily 看了三家酒店的照片。", "say": null },
+    { "en": "Lily only had one question.", "zh": "Lily 只有一个问题。", "say": null },
+    { "en": "\"Which hotel has the biggest pool?\" she asked.", "zh": "「哪家酒店的泳池最大？」她问。", "say": null },
+    { "en": "Mei laughed. \"The City Hotel doesn't have a pool, and the Garden Hotel's pool is small.\"", "zh": "陈美笑了。「City Hotel 没有泳池，Garden Hotel 的泳池很小。」", "say": null },
+    { "en": "\"The pool at the Bamboo Hotel is the biggest.\"", "zh": "「Bamboo Hotel 的泳池最大。」", "say": null },
+    { "en": "Lily giggled. \"Then I want the Bamboo Hotel!\" she shouted.", "zh": "Lily 咯咯地笑了。「那我要住 Bamboo Hotel！」她大喊。", "say": null },
+    { "en": "Tao laughed. \"Lily isn't the boss, Mei. You choose.\"", "zh": "Tao 笑了。「Mei，Lily 可不是老板。你来选。」", "say": null },
+    { "en": "The Bamboo Hotel wasn't the cheapest, but it was the most convenient, and she could walk there every morning.", "zh": "Bamboo Hotel 不是最便宜的，可它最方便，她每天早上都可以走过去。", "say": null },
+    { "en": "The next day, she booked a big room from September 30 to October 9.", "zh": "第二天，她订了一间大房间，从九月三十日住到十月九日。", "say": "The next day, she booked a big room from September thirtieth to October ninth." },
+    { "en": "Then she sent Lily a photo of the pool. Lily's answer was short: \"YES!\"", "zh": "然后她把泳池的照片发给了 Lily。Lily 的回答很短：「太好啦！」", "say": null }
+  ],
+  "glossary": [
+    { "en": "out loud", "zh": "大声地（读出来、说出来）", "ipa": "/aʊt laʊd/", "noteZh": "read… out loud：把……念出来。" },
+    { "en": "noise", "zh": "噪音；吵闹声", "ipa": "/nɔɪz/", "noteZh": "There's a lot of noise.：很吵。" },
+    { "en": "comfortable", "zh": "舒服的；舒适的", "ipa": "/ˈkʌmftərbəl/", "noteZh": "注意读音：只有三个音节，tor 几乎不读出来。" },
+    { "en": "giggle", "zh": "咯咯地笑；忍不住笑", "ipa": "/ˈɡɪɡəl/", "noteZh": null }
+  ],
+  "questions": [
+    {
+      "id": "s3-r06-q1",
+      "prompt": "Why did Tao's family need a hotel?",
+      "options": ["Mei's apartment was too small.", "Mei's apartment was too far.", "Mei was busy."],
+      "answer": 0,
+      "explainZh": "看这一句：\"Mei's apartment was too small for three more people, so Tao's family needed a hotel.\"。so 前面说的是原因：公寓太小。"
+    },
+    {
+      "id": "s3-r06-q2",
+      "prompt": "Which hotel has the best breakfast?",
+      "options": ["the City Hotel", "the Garden Hotel", "the Bamboo Hotel"],
+      "answer": 1,
+      "explainZh": "看这一句：\"The Garden Hotel has the best breakfast in the neighborhood: fresh fruit, eggs and noodles.\"。City Hotel 最便宜，Bamboo Hotel 最方便。"
+    },
+    {
+      "id": "s3-r06-q3",
+      "prompt": "What is the problem with the City Hotel?",
+      "options": ["It's the most expensive.", "It's far from Mei's home.", "The rooms are the smallest."],
+      "answer": 2,
+      "explainZh": "看这一句：\"But the rooms are the smallest, and it's on a busy street.\"。City Hotel 是最便宜的，不是最贵的；离得远的是 Garden Hotel。"
+    },
+    {
+      "id": "s3-r06-q4",
+      "prompt": "What did Lily want to know?",
+      "options": ["Which hotel has the biggest pool?", "Which hotel is the cheapest?", "Which hotel has the best breakfast?"],
+      "answer": 0,
+      "explainZh": "看这一句：\"Which hotel has the biggest pool?\"。Lily 只有这一个问题，房间和早餐她都不关心。"
+    },
+    {
+      "id": "s3-r06-q5",
+      "prompt": "Why did Mei choose the Bamboo Hotel?",
+      "options": ["It was the cheapest.", "It was the most convenient.", "It had the best breakfast."],
+      "answer": 1,
+      "explainZh": "看这一句：\"The Bamboo Hotel wasn't the cheapest, but it was the most convenient, and she could walk there every morning.\"。它不是最便宜的，但离家最近、最方便。"
+    }
+  ]
+}

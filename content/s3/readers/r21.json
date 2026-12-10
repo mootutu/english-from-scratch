@@ -1,0 +1,75 @@
+{
+  "id": "s3-r21",
+  "stage": 3,
+  "unit": 6,
+  "order": 21,
+  "afterLessonId": "s3-u6-l1",
+  "kind": "profile",
+  "header": null,
+  "titleEn": "Meet the team",
+  "titleZh": "认识我们的团队",
+  "sentences": [
+    { "en": "Who are the people who work on the San Francisco project? Meet the team!", "zh": "做旧金山项目的都是谁？来认识一下这个团队吧！", "say": null },
+    { "en": "Anna is the team leader. She's the person who plans the work and talks to the clients.", "zh": "Anna 是组长。安排工作、和客户沟通的就是她。", "say": null },
+    { "en": "She grew up in Chicago, but now she lives in Chengdu.", "zh": "她在芝加哥长大，现在住在成都。", "say": null },
+    { "en": "She's calm and kind, and she's a great listener.", "zh": "她冷静又和善，而且很会倾听。", "say": null },
+    { "en": "\"Anna is the one who answers all my questions,\" Tom says.", "zh": "「我所有的问题都是 Anna 回答的，」Tom 说。", "say": null },
+    { "en": "At home, she has a lazy cat. It sleeps next to her laptop all day.", "zh": "她家里有一只懒猫，整天睡在她的笔记本电脑旁边。", "say": null },
+    { "en": "Tom is the tall man with curly hair who sits by the window.", "zh": "Tom 就是坐在窗边、个子高高、一头卷发的那个人。", "say": null },
+    { "en": "He's an engineer from San Francisco, and he's working here for three months.", "zh": "他是从旧金山来的工程师，要在这里工作三个月。", "say": null },
+    { "en": "He's very outgoing. He's the one who talks to everyone in the cafeteria.", "zh": "他特别外向。在食堂里跟谁都聊的就是他。", "say": null },
+    { "en": "He's also very curious. On weekends, he walks around old streets and takes photos.", "zh": "他好奇心还特别强。周末他会去老街逛逛、拍拍照。", "say": null },
+    { "en": "Tom is learning Chinese, and he isn't shy about it.", "zh": "Tom 在学中文，而且一点也不害羞。", "say": null },
+    { "en": "Lee is the engineer who sits next to Tom.", "zh": "Lee 是坐在 Tom 旁边的那位工程师。", "say": null },
+    { "en": "He's from Chengdu, so he knows all the best hot pot restaurants.", "zh": "他是成都人，所以最好的火锅店他都知道。", "say": null },
+    { "en": "He's a little quiet, but he's very honest, and he's generous with his time.", "zh": "他话不多，但为人很诚实，也很舍得花时间帮别人。", "say": null },
+    { "en": "In May, he went to San Francisco on a business trip, and he met Tom there for the first time.", "zh": "五月他去旧金山出差，在那里第一次见到了 Tom。", "say": null },
+    { "en": "Lee is learning English. Every week, he practices with Nina, a friend who speaks English very well.", "zh": "Lee 在学英语。他每周和 Nina 一起练习，她是一位英语说得很好的朋友。", "say": null },
+    { "en": "Last month, he did his first presentation in English, and he did a great job.", "zh": "上个月，他第一次用英语做了汇报，讲得非常好。", "say": null },
+    { "en": "So, who's the best cook on the team? Everyone says it's Anna.", "zh": "那么，团队里谁做饭最好吃？大家都说是 Anna。", "say": null },
+    { "en": "Come to our next party and try her chocolate cake!", "zh": "下次聚会来尝尝她做的巧克力蛋糕吧！", "say": null }
+  ],
+  "glossary": [
+    { "en": "leader", "zh": "领导者；带头的人", "ipa": "/ˈliːdər/", "noteZh": "team leader：组长；团队负责人。" },
+    { "en": "listener", "zh": "听别人说话的人", "ipa": "/ˈlɪsənər/", "noteZh": "a great listener：很会倾听的人，别人说话时认真听。" },
+    { "en": "curious", "zh": "好奇的；好奇心强的", "ipa": "/ˈkjʊriəs/", "noteZh": "a curious person：什么都想看看、问问的人。" },
+    { "en": "generous", "zh": "大方的；慷慨的", "ipa": "/ˈdʒenərəs/", "noteZh": "generous with his time：愿意花时间帮别人。" }
+  ],
+  "questions": [
+    {
+      "id": "s3-r21-q1",
+      "prompt": "Who is the team leader?",
+      "options": ["Lee", "Anna", "Tom"],
+      "answer": 1,
+      "explainZh": "看这一句：\"Anna is the team leader.\"。Tom 和 Lee 都是工程师。"
+    },
+    {
+      "id": "s3-r21-q2",
+      "prompt": "Where did Anna grow up?",
+      "options": ["in Chicago", "in San Francisco", "in Chengdu"],
+      "answer": 0,
+      "explainZh": "看这一句：\"She grew up in Chicago, but now she lives in Chengdu.\"。成都是她现在住的地方。"
+    },
+    {
+      "id": "s3-r21-q3",
+      "prompt": "What does Tom look like?",
+      "options": ["He's tall, and he has curly hair.", "He's young, and he has a beard.", "He's short, and he has long hair."],
+      "answer": 0,
+      "explainZh": "看这一句：\"Tom is the tall man with curly hair who sits by the window.\"。who sits by the window 告诉你是哪一个人，tall 和 curly hair 说的是他的样子。"
+    },
+    {
+      "id": "s3-r21-q4",
+      "prompt": "Where did Lee and Tom meet for the first time?",
+      "options": ["in Chengdu", "at a party", "in San Francisco"],
+      "answer": 2,
+      "explainZh": "看这一句：\"In May, he went to San Francisco on a business trip, and he met Tom there for the first time.\"。there 指的就是旧金山。"
+    },
+    {
+      "id": "s3-r21-q5",
+      "prompt": "Who makes the best food on the team?",
+      "options": ["Tom", "Lee", "Anna"],
+      "answer": 2,
+      "explainZh": "看这两句：\"So, who's the best cook on the team? Everyone says it's Anna.\"。Lee 只是知道最好的火锅店在哪儿。"
+    }
+  ]
+}

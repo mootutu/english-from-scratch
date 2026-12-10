@@ -1,0 +1,39 @@
+{
+  "id": "g_discourse_markers",
+  "stage": 3,
+  "titleZh": "话语标记：actually、by the way、anyway、well、I mean",
+  "titleEn": "Discourse markers: actually, by the way, anyway, well, I mean",
+  "explainZh": [
+    "聊天时，母语者常在句首加一个小词或短语，告诉对方「下面这句话是什么作用」：是纠正、换话题、改口，还是要结束了。这些词叫话语标记，本身不改变句子的意思，可是少了它们，话会显得很突然。它们一般放在句首，后面加逗号，说的时候稍微停一下。",
+    "actually（其实）：说出对方没想到的情况，或者温和地纠正对方：Is this your first class? — Actually, it's my third. 也可以说自己的变化：Actually, I feel much more confident now. in fact（事实上；而且）在前一句的基础上再进一步：Your English is good. In fact, it's much better than last year.",
+    "by the way（对了；顺便问一下）：换一个新话题，常常是突然想起来的事：By the way, are you free next Saturday? 比直接问 Are you free on Saturday? 过渡得自然。",
+    "anyway（好啦；总之）：说完一段话，回到正题，或者准备结束谈话：Anyway, I have to go now. Talk to you later! 用降调。",
+    "well（嗯；这个嘛）：回答前想一想，或者答案不是简单的「是 / 不是」：Do you like it? — Well, it's OK, but it's a little slow. 这个 well 和 S1 学的副词 well（He swims well.）不是一个意思。I mean（我是说）：说错了马上改口，或者把话说得更清楚：The party is on Friday. I mean, on Saturday.",
+    "这一课是 S3 的最后一课。话语标记能把学过的句型串起来：Actually, I'm going to… / By the way, would you like to…? / Anyway, if you're free, call me. 关卡的写作和口语题里，用上一两个会让你的英语听起来更自然。"
+  ],
+  "table": {
+    "head": ["话语标记", "作用", "例句"],
+    "rows": [
+      ["actually", "说出意外的情况；温和地纠正", "Actually, it's my third time."],
+      ["in fact", "再进一步补充", "In fact, it's much better than last year."],
+      ["by the way", "换一个新话题", "By the way, are you free next Saturday?"],
+      ["anyway", "回到正题；结束谈话", "Anyway, I have to go now."],
+      ["well", "想一想再回答；委婉", "Well, it's OK, but it's a little slow."],
+      ["I mean", "改口；解释", "On Friday. I mean, on Saturday."]
+    ]
+  },
+  "examples": [
+    { "en": "Is this your first English class? — Actually, it's my third.", "zh": "这是你第一次上英语课吗？——其实是第三次了。" },
+    { "en": "Your English is good. In fact, it's much better than last year.", "zh": "你的英语很好。说真的，比去年好多了。" },
+    { "en": "By the way, are you free next Saturday?", "zh": "对了，你下星期六有空吗？" },
+    { "en": "Anyway, I have to go now. Talk to you later!", "zh": "好啦，我得走了。回头再聊！" },
+    { "en": "Do you like the new app? — Well, it's OK, but it's a little slow.", "zh": "你喜欢那个新 App 吗？——嗯，还行，就是有点慢。" },
+    { "en": "I'm going to sign up next month. I mean, next summer.", "zh": "我打算下个月报名。我是说，明年夏天。" }
+  ],
+  "pitfallZh": "中文的「其实」用得很多，可是 actually 不是每句都能加：它带一点「和你想的不一样」的意思，Actually, I'm Lee. 会让人以为对方叫错了你的名字。另外，by the way 是换话题用的，不能用来接着说同一件事；anyway 常常表示「这个话题说完了」，聊得正热闹时突然说 Anyway…，对方会以为你不想聊了。话语标记后面要加逗号，说的时候停一下。",
+  "quick": [
+    { "type": "choice", "prompt": "你突然想起要换个话题：___, are you free tomorrow?", "options": ["By the way", "I mean", "In fact"], "answer": 0, "explainZh": "换一个新话题用 By the way。" },
+    { "type": "choice", "prompt": "Is it your first time here? — ___, it's my second time.", "options": ["Actually", "Anyway", "By the way"], "answer": 0, "explainZh": "温和地纠正对方用 Actually：其实是第二次了。" },
+    { "type": "choice", "prompt": "It was nice to talk to you. ___, I have to go now.", "options": ["Anyway", "Actually", "I mean"], "answer": 0, "explainZh": "准备结束谈话时用 Anyway。" }
+  ]
+}

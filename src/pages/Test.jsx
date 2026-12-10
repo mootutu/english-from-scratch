@@ -1,9 +1,10 @@
 // #/test/:id — stage gate or S3 unit quiz (content/tests/*.json, lib/gates.js).
 // Intro → one question at a time (no right/wrong shown, only 已作答) → result.
-// test_s0, test_s1, test_s2 and the unit quizzes (quiz_s3_uN, `kind: "quiz"`) share the flow; texts
-// that differ per stage come from gateCopy() (quizzes: quizCopy()). A quiz blocks nothing, has no soft
+// test_s0 … test_s3 and the unit quizzes (quiz_s3_uN, `kind: "quiz"`) share the flow; texts that
+// differ per stage come from gateCopy() (quizzes: quizCopy()). A quiz blocks nothing, has no soft
 // unlock and its own result page (components/test/QuizResult).
-// S1 / S2 / S3 question bodies and result pieces live in components/test/.
+// S1 / S2 / S3 question bodies and result pieces live in components/test/ (the S3 gate, README "M4b
+// additions": EmailQuestion, S3Speaking, S3Result).
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import SpellTiles from '../components/exercises/SpellTiles'
@@ -23,14 +24,19 @@ import { DialogueQuestion, IrregularQuestion } from '../components/test/S2Questi
 import { MAX_PLAYS } from '../components/test/s2Shared'
 import { EssaySummary, IrregularLink, SpeakingSummary } from '../components/test/S2Result'
 import SpeakingQuestion from '../components/test/SpeakingQuestion'
-import QuizResult from '../components/test/QuizResult'
+import QuizResult, { AppropriateReview } from '../components/test/QuizResult'
+import EmailQuestion from '../components/test/EmailQuestion'
+import { ReadAloudQuestion, SituationQuestion } from '../components/test/S3Speaking'
+import { EmailSummary, S3SpeakingSummary } from '../components/test/S3Result'
 import { quizUnitZh } from '../components/test/quizShared'
 import { AppropriateQuestion, ChoosePhraseQuestion } from '../components/test/S3Questions'
 import WeakItem from '../components/test/WeakItem'
-import { lessons, s1Lessons, s2Lessons, s2TestBank, testsById } from '../content'
+import { lessons, s1Lessons, s2Lessons, s2TestBank, s3Lessons, s3TestBank, testsById } from '../content'
+import { s3HasLessons } from '../lib/learning'
 import { isSilent, playAudio, stopAll } from '../lib/audio'
 import { useCanSpeak } from '../lib/capability'
 import {
+  EMAIL_AUTO_ZH,
   buildTest,
   formatGateDate,
   gateOpen,
@@ -55,6 +61,9 @@ function passRuleText(test) {
 }
 
 function typeLabel(q) {
+  if (q.type === 'email') return '写邮件'
+  if (q.type === 'read-aloud') return '朗读'
+  if (q.type === 'situation') return '情景应答'
   if (q.type === 'appropriate') return '怎么说更得体'
   if (q.type === 'choose-phrase') return '看中文选短语'
   if (q.type === 'irregular') return '不规则动词'
@@ -79,6 +88,9 @@ const S1_SKILLS = new Set(['grammar', 'listening', 'reading', 'irregular', 'dial
 
 /** "40 题" / "写 5 句" / S2: "5 段对话" / "2 篇，10 题" / "讲 6 句" / "写约 50 词". */
 function sectionAmount(s) {
+  // S3 gate (README "M4b additions"): an email of about 70 words, 5 sentences to read + 2 situations.
+  if (s.skill === 'email') return `写约 ${s3TestBank?.writing?.targetWords || 70} 词，${s.count} 项清单`
+  if (s.skill === 'speaking' && s.bank === 's3') return `朗读 ${s.readAloud ?? 5} 句 + 情景 ${s.situations ?? Math.max(0, s.count - 5)} 个`
   if (s.skill === 'writing' && s.bank === 's2') return `写约 ${s2TestBank?.writing?.targetWords || 50} 词`
   if (s.skill === 'writing') return `写 ${s.count} 句`
   if (s.skill === 'speaking') return `讲 ${s2TestBank?.speaking?.count || s.count} 句`
@@ -103,6 +115,7 @@ function gateCopy(test) {
       lead: `约 ${test.minutes} 分钟，共 ${totalQ} 题。看看字母音、拼读、最小对立词和问候语是不是已经稳了。通过后进入 S1。`,
       nextLesson: s1Lessons[0] || null,
       nextLessonShort: '去 S1 第 1 课',
+      nextLessonStart: '开始 S1 第 1 课',
       statusSoft: '已先进入 S1',
       softButton: '先继续学 S1（以后再来重测）',
       softNoteIntro: 'S1 已经打开。记得以后回来重测。',
@@ -122,6 +135,7 @@ function gateCopy(test) {
     }
   }
   if (test.stage === 2) return s2Copy(test)
+  if (test.stage === 3) return s3Copy(test)
   const { objective, writing } = questionCount(test)
   // A pass means the total and the sections with their own pass line (passSub) made it; the
   // other sections only have a reference line, so the note doesn't claim them.
@@ -156,26 +170,54 @@ function gateCopy(test) {
   }
 }
 
-/** S2 texts (README "M3b additions"): passing S2 is the end of the course until S3 exists. */
+/**
+ * S2 texts (README "M3b additions"): passing (or soft-unlocking) S2 opens S3 (lib/learning s3Unlocked);
+ * before S3 had lessons it was the end of the course, and the texts said S3 was being made.
+ */
 function s2Copy(test) {
   const subNames = test.sections
     .filter((s) => s.passSub != null)
     .map((s) => `「${s.titleZh}」`)
     .join('、')
   const has = (skill) => test.sections.some((s) => s.skill === skill)
+  const s3Open = s3HasLessons()
+  const next = s3Open
+    ? {
+        nextLesson: s3Lessons[0] || null,
+        nextLessonShort: '去 S3 第 1 课',
+        nextLessonStart: '开始 S3 第 1 课',
+        statusSoft: '已选择先往下学',
+        softButton: '先往下学 S3（以后再来重测）',
+        softNoteIntro: 'S3 已经打开。记得以后回来重测。',
+        softNoteResult: 'S3 已经打开。以后记得回来重测。',
+        softRule: '可以选择先往下学 S3',
+        passedNext: 'S3 已经打开：从做计划、发邀请开始，每课分三天学完。',
+      }
+    : {
+        nextLesson: null,
+        nextLessonShort: '',
+        nextLessonStart: '',
+        statusSoft: '已选择以后再考',
+        softButton: '先不考了（以后再来重测）',
+        softNoteIntro: '已记下。S3 还在制作中，这段时间继续复习、读故事、写日记，以后记得回来重测。',
+        softNoteResult: '已记下。S3 还在制作中，这段时间继续复习、读故事、写日记，以后记得回来重测。',
+        softRule: '可以选择先不考',
+        passedNext: 'S3 还在制作中：这段时间每天做完复习，读读系列故事，写写日记，S3 做好后会出现在今日任务和学习地图里。',
+      }
   return {
     lead: `约 ${test.minutes} 分钟，${test.sections.length} 个部分：词汇、语法、不规则动词、听力对话、阅读，再讲一段、写一段你的上周末。看看 S2 学过的日常生活和讲过去是不是已经稳了。不小心离开或刷新了页面，回到这里可以接着做；点「退出测试」会放弃这次的作答。`,
-    nextLesson: null,
-    nextLessonShort: '',
-    statusSoft: '已选择以后再考',
-    softButton: '先不考了（以后再来重测）',
-    softNoteIntro: '已记下。S3 还在制作中，这段时间继续复习、读故事、写日记，以后记得回来重测。',
-    softNoteResult: '已记下。S3 还在制作中，这段时间继续复习、读故事、写日记，以后记得回来重测。',
-    softRule: '可以选择先不考',
+    nextLesson: next.nextLesson,
+    nextLessonShort: next.nextLessonShort,
+    nextLessonStart: next.nextLessonStart,
+    statusSoft: next.statusSoft,
+    softButton: next.softButton,
+    softNoteIntro: next.softNoteIntro,
+    softNoteResult: next.softNoteResult,
+    softRule: next.softRule,
     noVoice:
       '这台设备没有英语发音。有录音的词照常做；听力对话和没有录音的词需要语音合成，做不了的会跳过，不计分。换到 iPhone 的 Safari 或电脑上的 Edge 可以做全部题目。',
     remedyRule: `没通过也没关系：没答对的词、语块和不规则动词会马上加入复习，错得多的语法点会列出对应的语法卡和课，${test.retestDays} 天后可以重测。`,
-    passedNote: `${subNames ? `总分和${subNames}都过了通过线。` : '总分过了通过线。'}你已经能用英语说日常生活，也能讲过去发生的事。上面各部分里没到参考线的，复习时多练一练。S3 还在制作中：这段时间每天做完复习，读读系列故事，写写日记，S3 做好后会出现在今日任务和学习地图里。`,
+    passedNote: `${subNames ? `总分和${subNames}都过了通过线。` : '总分过了通过线。'}你已经能用英语说日常生活，也能讲过去发生的事。上面各部分里没到参考线的，复习时多练一练。${next.passedNext}`,
     alreadyPassed: '你之前已经通过了这个关卡。这次的结果只用来找出要复习的内容。',
     weakReviewed: (n) => (
       <>
@@ -189,6 +231,58 @@ function s2Copy(test) {
       has('speaking') && '口语部分：讲讲你的上周末，能录音就录下来听一听，再对照范文自评。不计分，只记下来。',
       has('writing') &&
         '写作部分：约 50 词，5 项检查各 1 分：够 40 个词、句首大写、I 大写、半角标点和句末标点、至少 4 个过去式。写完后对照 3 篇范文给自己评一级，自评不计分。',
+    ].filter(Boolean),
+  }
+}
+
+/**
+ * S3 gate texts (README "M4b additions > tests/s3.json"): passing S3 is the end of the shipped course
+ * until S4 exists (Today and the Map say S4 is being made).
+ */
+function s3Copy(test) {
+  const subNames = test.sections
+    .filter((s) => s.passSub != null)
+    .map((s) => `「${s.titleZh}」`)
+    .join('、')
+  const section = (skill) => test.sections.find((s) => s.skill === skill)
+  const email = section('email')
+  const listening = section('dialogue')
+  const reading = section('reading')
+  const checklist = Array.isArray(s3TestBank?.writing?.checklist) ? s3TestBank.writing.checklist : []
+  const autoNames = checklist
+    .filter((c) => EMAIL_AUTO_ZH[c.auto])
+    .map((c) => EMAIL_AUTO_ZH[c.auto])
+    .join('、')
+  const need = email?.passSub != null ? Math.ceil(email.passSub * (email.count || 8) - 1e-9) : null
+  const minWords = Number(s3TestBank?.writing?.minWords) || 0
+  return {
+    lead: `约 ${test.minutes} 分钟，${test.sections.length} 个部分：词汇和短语、语法、怎么说更得体、听力对话、阅读，再写一封邮件，读几句话、回答两个情景。看看 S3 学过的做计划、比较和办事是不是已经稳了。不小心离开或刷新了页面，回到这里可以接着做；点「退出测试」会放弃这次的作答。`,
+    nextLesson: null,
+    nextLessonShort: '',
+    statusSoft: '已选择以后再考',
+    softButton: '先不考了（以后再来重测）',
+    softNoteIntro: '已记下。S4 还在制作中，这段时间继续复习、读读物、写邮件，以后记得回来重测。',
+    softNoteResult: '已记下。S4 还在制作中，这段时间继续复习、读读物、写邮件，以后记得回来重测。',
+    softRule: '可以选择先不考',
+    noVoice:
+      '这台设备没有英语发音。有录音的词照常做；听力对话和没有录音的词需要语音合成，做不了的会跳过，不计分。换到 iPhone 的 Safari 或电脑上的 Edge 可以做全部题目。',
+    remedyRule: `没通过也没关系：没答对的词和短语会马上加入复习，错得多的语法点会列出对应的语法卡和课，${test.retestDays} 天后可以重测。`,
+    passedNote: `${subNames ? `总分和${subNames}都过了通过线。` : '总分过了通过线。'}你已经能用英语做计划、比较、打电话办事，也能写一封得体的邮件。上面各部分里没到参考线的，复习时多练一练。S4 还在制作中：这段时间每天做完复习，读读物，每周写两次邮件，再找人练练口语。S4 做好后会出现在今日任务和学习地图里。`,
+    alreadyPassed: '你之前已经通过了这个关卡。这次的结果只用来找出要复习的内容。',
+    weakReviewed: (n) => (
+      <>
+        没答对的 <span className="mono">{n}</span> 个词、短语和语块已经加入复习，现在就可以练。
+      </>
+    ),
+    extraRules: [
+      section('vocab') && '词汇和短语：听音选意思、看中文写单词、看中文选短语。S1 到 S3 的词都有，S3 的最多。',
+      section('appropriate') && '怎么说更得体：看情景，从三种说法里选最得体的一句。交卷后能看到三种说法各自为什么得体、生硬或不合适。',
+      listening &&
+        `听力部分：${listening.count} 段对话，每段最多播 ${MAX_PLAYS} 次，语速接近正常；设备有两个英语声音时，两个人用不同的声音。先看题再播放。答完一段的题可以看原文，看了以后这段的答案就不能再改。`,
+      reading && `阅读部分：${reading.passages || 1} 篇（邮件、通知或短文），每篇 5 题。短文一直显示在题目上方，可以边看边答。`,
+      email &&
+        `写作部分：写一封约 ${s3TestBank?.writing?.targetWords || 70} 词的邮件，邀请别人，或者回复一封邮件。清单 ${email.count} 项，每项 1 分${need != null ? `，要做到 ${need} 项` : ''}。${autoNames ? `${autoNames}由网站自动检查，` : ''}其他几项写完后对照 3 封范文自己勾${minWords ? `；邮件写到 ${minWords} 个词，自己勾的几项才算分` : ''}。`,
+      section('speaking') && '口语部分：朗读 5 句话（能用语音识别时，网站会听你读出了多少个词；不能用时录音自评），再用英语回答 2 个情景。不计分，只记下来。',
     ].filter(Boolean),
   }
 }
@@ -618,6 +712,7 @@ function Intro({ test, status, progress, onStart, savedRun, onResume }) {
   const phonicsDone = lessons.every((l) => progress.lessons[l.id]?.status === 'done')
   const s1Left = s1Lessons.filter((l) => progress.lessons[l.id]?.status !== 'done').length
   const s2Left = s2Lessons.filter((l) => progress.lessons[l.id]?.status !== 'done').length
+  const s3Left = s3Lessons.filter((l) => progress.lessons[l.id]?.status !== 'done').length
   const rule = test.softUnlock
 
   return (
@@ -651,6 +746,13 @@ function Intro({ test, status, progress, onStart, savedRun, onResume }) {
             <div className="notice test-block">
               <p>
                 S2 还有 {s2Left} 节课没学完。建议先学完全部 {s2Lessons.length} 节课再来。你也可以现在就试一试，看看哪里还要加强。
+              </p>
+            </div>
+          )}
+          {test.stage === 3 && !quiz && s3Left > 0 && !status.passed && (
+            <div className="notice test-block">
+              <p>
+                S3 还有 {s3Left} 节课没学完。建议先学完全部 {s3Lessons.length} 节课再来。你也可以现在就试一试，看看哪里还要加强。
               </p>
             </div>
           )}
@@ -1043,6 +1145,11 @@ function QuestionCard({ q, section, answers, testId, onMeta, onSkipSection, next
       {q.type === 'speaking' && (
         <SpeakingQuestion q={q} testId={testId} answer={answer} onAnswer={onAnswer} onDraft={onDraft} />
       )}
+      {q.type === 'email' && (
+        <EmailQuestion q={q} answer={answer} onAnswer={onAnswer} onDraft={onDraft} passSub={section.passSub} />
+      )}
+      {q.type === 'read-aloud' && <ReadAloudQuestion q={q} testId={testId} answer={answer} onAnswer={onAnswer} />}
+      {q.type === 'situation' && <SituationQuestion q={q} testId={testId} answer={answer} onAnswer={onAnswer} />}
 
       {failedPlays > 0 && !answered && (
         <div className="btn-row test-q__skip">
@@ -1069,8 +1176,13 @@ function Result({ test, result, status, onAgain, built, answers = {} }) {
       .filter(Boolean)
   const writingQ = result.writing ? questionsById[result.writing.questionId] : null
   const essay = writingQ?.type === 'essay'
+  const email = writingQ?.type === 'email'
+  const emailSection = email ? result.sections.find((s) => s.id === writingQ.sectionId) : null
   const writingSentences =
-    result.writing && !essay ? scoreWriting(result.writing.text, result.writing.max).sentences.slice(0, result.writing.max) : []
+    result.writing && !essay && !email ? scoreWriting(result.writing.text, result.writing.max).sentences.slice(0, result.writing.max) : []
+  // S3 gate: every 怎么说更得体 question with the notes on its three replies.
+  const fitQuestions = (built?.sections || []).filter((s) => s.skill === 'appropriate').flatMap((s) => s.questions)
+  const s3Speaking = result.speaking?.kind === 's3' ? result.speaking : null
   const speakingQ = result.speaking ? questionsById[result.speaking.questionId] : null
   const sectionsById = Object.fromEntries((built?.sections || []).map((s) => [s.id, s]))
   const weighted = result.maxPoints != null && result.maxPoints !== result.scored
@@ -1078,9 +1190,12 @@ function Result({ test, result, status, onAgain, built, answers = {} }) {
   const extras = (
     <>
       {result.weakTags?.length > 0 && <GrammarReview testId={test.id} weakTags={result.weakTags} />}
-      {writingQ && !essay && <WritingSummary writing={result.writing} sentences={writingSentences} />}
+      {fitQuestions.length > 0 && <AppropriateReview questions={fitQuestions} result={result} answers={answers} />}
+      {writingQ && !essay && !email && <WritingSummary writing={result.writing} sentences={writingSentences} />}
       {writingQ && essay && <EssaySummary writing={result.writing} q={writingQ} />}
+      {writingQ && email && <EmailSummary writing={result.writing} q={writingQ} passSub={emailSection?.passSub ?? null} />}
       {speakingQ && <SpeakingSummary speaking={result.speaking} q={speakingQ} testId={test.id} />}
+      {s3Speaking && <S3SpeakingSummary speaking={s3Speaking} testId={test.id} />}
     </>
   )
   const markOf = (s) => (s.passSub != null ? s.passSub : test.passTotal)
@@ -1097,7 +1212,9 @@ function Result({ test, result, status, onAgain, built, answers = {} }) {
   for (const s of result.sections) {
     if (s.passSub == null) continue
     if (s.score == null) reasons.push(`「${s.titleZh}」没有计分的题，需要重测。`)
-    else if (s.score < s.passSub) reasons.push(`「${s.titleZh}」${pct(s.score)}%，需要 ${pct(s.passSub)}%。`)
+    else if (s.score < s.passSub && s.skill === 'email') {
+      reasons.push(`「${s.titleZh}」清单做到 ${s.points} 项，需要 ${Math.ceil(s.passSub * s.maxPoints - 1e-9)} 项。`)
+    } else if (s.score < s.passSub) reasons.push(`「${s.titleZh}」${pct(s.score)}%，需要 ${pct(s.passSub)}%。`)
   }
   const [unlockNote, setUnlockNote] = useState('')
   const actionsRef = useRef(null)
@@ -1118,7 +1235,7 @@ function Result({ test, result, status, onAgain, built, answers = {} }) {
           {weighted ? (
             <p className="test-result__count">
               得分 <span className="mono">{result.points}</span> / <span className="mono">{result.maxPoints}</span>
-              {essay ? '（写作按 5 项检查计分）' : '（写作按句计分）'}
+              {email ? '（邮件按清单计分，每项 1 分）' : essay ? '（写作按 5 项检查计分）' : '（写作按句计分）'}
             </p>
           ) : (
             <p className="test-result__count">
@@ -1138,6 +1255,23 @@ function Result({ test, result, status, onAgain, built, answers = {} }) {
             {result.sections.map((s) => {
               const mark = markOf(s)
               const ok = s.score != null && s.score >= mark
+              if (s.unscored && s3Speaking) {
+                const reads = s3Speaking.readAloud.filter((r) => r.mode && r.mode !== 'none').length
+                const sits = s3Speaking.situations.filter((x) => x.mode && x.mode !== 'none').length
+                return (
+                  <li key={s.id} className="test-result__row">
+                    <div className="test-result__row-head">
+                      <span className="test-result__name">{s.titleZh}</span>
+                      <span className="muted">不计分</span>
+                    </div>
+                    <div className="test-result__row-foot muted">
+                      <span>
+                        朗读 {reads} / {s3Speaking.readAloud.length} 句 · 情景 {sits} / {s3Speaking.situations.length} 个
+                      </span>
+                    </div>
+                  </li>
+                )
+              }
               if (s.unscored) {
                 const self = result.speaking?.self
                 return (
@@ -1196,7 +1330,7 @@ function Result({ test, result, status, onAgain, built, answers = {} }) {
               <div className="test-result__actions">
                 {firstS1 && (
                   <Link to={`/lesson/${firstS1.id}`} className="btn btn--primary btn--block">
-                    开始 S1 第 1 课：{firstS1.titleZh}
+                    {copy.nextLessonStart || copy.nextLessonShort}：{firstS1.titleZh}
                     <IconArrow width={18} height={18} />
                   </Link>
                 )}
@@ -1232,6 +1366,21 @@ function Result({ test, result, status, onAgain, built, answers = {} }) {
               <section className="section">
                 <h2 className="section__title">最需要加强的 {weakest.length} 个部分</h2>
                 {weakest.map((s) => {
+                  if (s.skill === 'email' || s.skill === 'appropriate') {
+                    return (
+                      <div key={s.id} className="card test-weak">
+                        <div className="test-weak__head">
+                          <h3 className="test-weak__title">{s.titleZh}</h3>
+                          <span className="mono muted">{pct(s.score)}%</span>
+                        </div>
+                        <p className="muted">
+                          {s.skill === 'email'
+                            ? `清单做到 ${s.points} / ${s.maxPoints} 项。哪几项没做到，看下面的「你的邮件」。`
+                            : `答对 ${s.correct} / ${s.scored} 题。三种说法各自为什么得体、生硬或不合适，看下面的「怎么说更得体」。`}
+                        </p>
+                      </div>
+                    )
+                  }
                   if (S1_SKILLS.has(s.skill) || s.skill === 'writing') {
                     return (
                       <div key={s.id} className="card test-weak">
@@ -1319,7 +1468,7 @@ function Result({ test, result, status, onAgain, built, answers = {} }) {
                 )}
                 {(status.softUnlocked || status.passed) && firstS1 && (
                   <Link to={`/lesson/${firstS1.id}`} className="btn btn--block">
-                    去 S1 第 1 课：{firstS1.titleZh}
+                    {copy.nextLessonShort}：{firstS1.titleZh}
                   </Link>
                 )}
                 <Link to="/" className="btn btn--ghost btn--block">

@@ -1,0 +1,79 @@
+{
+  "id": "s3-r11",
+  "stage": 3,
+  "unit": 3,
+  "order": 11,
+  "afterLessonId": "s3-u3-l4",
+  "kind": "story",
+  "header": null,
+  "titleEn": "Waiting at the airport",
+  "titleZh": "在机场等",
+  "episode": 23,
+  "sentences": [
+    { "en": "On September 30, Sam drove Mei and Mom to the airport.", "zh": "九月三十日，Sam 开车送陈美和妈妈去机场。", "say": "On September thirtieth, Sam drove Mei and Mom to the airport." },
+    { "en": "Tao's family was arriving from Seattle at 4:00 in the afternoon.", "zh": "Tao 一家下午四点从西雅图到。", "say": "Tao's family was arriving from Seattle at four in the afternoon." },
+    { "en": "But the big screen in the airport said, \"6:00.\" The flight was two hours late!", "zh": "可是机场的大屏幕上写着「6:00」。航班晚点两个小时！", "say": "But the big screen in the airport said, \"six o'clock.\" The flight was two hours late!" },
+    { "en": "At 4:30, Mei was practicing her English.", "zh": "四点半，陈美在练英语。", "say": "At four thirty, Mei was practicing her English." },
+    { "en": "\"Welcome to Chengdu! How was your flight?\" she said again and again.", "zh": "「欢迎来成都！路上还好吗？」她一遍又一遍地说。", "say": null },
+    { "en": "Mom was sitting next to her with a big bag of fruit for Lily.", "zh": "妈妈坐在她旁边，手里拿着一大袋给 Lily 的水果。", "say": null },
+    { "en": "At 5:00, Sam was drinking his third coffee.", "zh": "五点，Sam 在喝他的第三杯咖啡。", "say": "At five, Sam was drinking his third coffee." },
+    { "en": "A lot of people were waiting, too. Some of them were holding signs with names on them.", "zh": "很多人也在等。有些人举着写了名字的牌子。", "say": null },
+    { "en": "Mom wasn't talking much. She was nervous.", "zh": "妈妈话不多。她很紧张。", "say": null },
+    { "en": "\"What am I going to say to Lily? She doesn't understand much Chinese.\"", "zh": "「我跟 Lily 说什么好呢？她听不懂多少中文。」", "say": null },
+    { "en": "Mei held her hand. \"Don't worry, Mom. I'll help you.\"", "zh": "陈美握住她的手。「别担心，妈。我帮你。」", "say": null },
+    { "en": "At 6:20, people finally came out with their bags.", "zh": "六点二十分，人们终于拿着行李走了出来。", "say": "At six twenty, people finally came out with their bags." },
+    { "en": "Then they heard someone shout, \"Auntie Mei! Auntie Mei!\"", "zh": "这时他们听到有人大喊：「姑姑！姑姑！」", "say": null },
+    { "en": "Lily was running to them, and Tao and Jenny were walking behind her with three big suitcases.", "zh": "Lily 朝他们跑过来，Tao 和 Jenny 推着三个大行李箱跟在她后面。", "say": null },
+    { "en": "Lily jumped into Mei's arms. Then she saw Mom and stopped.", "zh": "Lily 一下子扑进陈美怀里。接着她看见了妈妈，停了下来。", "say": null },
+    { "en": "For a second, no one said anything.", "zh": "有那么一会儿，谁都没说话。", "say": null },
+    { "en": "Then Lily smiled and said, \"Hello, Grandma\" in Chinese.", "zh": "然后 Lily 笑着用中文说了一句：「奶奶好。」", "say": null },
+    { "en": "Mom cried and laughed at the same time. She gave Lily a big hug and a kiss.", "zh": "妈妈又哭又笑，紧紧抱住 Lily，亲了她一下。", "say": null },
+    { "en": "Sam was taking photos, and Jenny had tears in her eyes.", "zh": "Sam 在拍照，Jenny 的眼里也含着泪。", "say": null },
+    { "en": "\"Sorry about the flight,\" Tao said. \"Were you waiting for a long time?\"", "zh": "「航班晚点了，真不好意思。」Tao 说。「你们等了很久吧？」", "say": null },
+    { "en": "\"Only two hours,\" Sam said. \"And three coffees!\"", "zh": "「才两个小时，」Sam 说，「外加三杯咖啡！」", "say": null },
+    { "en": "Mei opened her mouth, but she forgot all her English. She just said, \"Welcome!\"", "zh": "陈美张开嘴，却把练好的英语全忘了。她只说了一句：「欢迎！」", "say": null }
+  ],
+  "glossary": [
+    { "en": "at the same time", "zh": "同时", "ipa": "/æt ðə seɪm taɪm/", "noteZh": "cried and laughed at the same time：又哭又笑。" },
+    { "en": "mouth", "zh": "嘴", "ipa": "/maʊθ/", "noteZh": null },
+    { "en": "kiss", "zh": "亲吻；亲一下", "ipa": "/kɪs/", "noteZh": "give someone a kiss：亲某人一下。" },
+    { "en": "tears", "zh": "眼泪", "ipa": "/tɪrz/", "noteZh": "单数是 tear /tɪr/。have tears in your eyes：眼里含着泪。" }
+  ],
+  "questions": [
+    {
+      "id": "s3-r11-q1",
+      "prompt": "Why did they wait for a long time?",
+      "options": ["The flight was two hours late.", "They came to the airport early.", "Sam's car was slow."],
+      "answer": 0,
+      "explainZh": "看这一句：\"The flight was two hours late!\"。航班本来四点到，屏幕上改成了六点。"
+    },
+    {
+      "id": "s3-r11-q2",
+      "prompt": "What was Sam doing at 5:00?",
+      "options": ["He was practicing his English.", "He was drinking his third coffee.", "He was holding a sign."],
+      "answer": 1,
+      "explainZh": "看这一句：\"At 5:00, Sam was drinking his third coffee.\"。练英语的是陈美，举牌子的是机场里其他等人的人。"
+    },
+    {
+      "id": "s3-r11-q3",
+      "prompt": "Why was Mom nervous?",
+      "options": ["She was tired.", "Lily doesn't understand much Chinese.", "She didn't like the airport."],
+      "answer": 1,
+      "explainZh": "看这两句：\"Mom wasn't talking much. She was nervous.\" 和 \"She doesn't understand much Chinese.\"。妈妈不会英语，担心没法和 Lily 说话。"
+    },
+    {
+      "id": "s3-r11-q4",
+      "prompt": "What did Lily say to Mom?",
+      "options": ["\"Hello, Grandma\" in English", "\"Hello, Grandma\" in Chinese", "\"Auntie Mei!\""],
+      "answer": 1,
+      "explainZh": "看这一句：\"Then Lily smiled and said, \"Hello, Grandma\" in Chinese.\"。Lily 用中文说的，喊 Auntie Mei 的时候她是在叫陈美。"
+    },
+    {
+      "id": "s3-r11-q5",
+      "prompt": "What did Mei say to Tao's family?",
+      "options": ["\"Welcome to Chengdu! How was your flight?\"", "\"Only two hours.\"", "\"Welcome!\""],
+      "answer": 2,
+      "explainZh": "看最后一句：陈美只说了 \"Welcome!\"。她练了很久的 \"Welcome to Chengdu! How was your flight?\"，见面的时候全忘了；\"Only two hours,\" 是 Sam 说的。"
+    }
+  ]
+}

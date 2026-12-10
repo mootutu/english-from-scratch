@@ -1,0 +1,165 @@
+{
+  "grammar": [
+    {"id":"q3g-u2-01","unit":2,"tag":"comparison","type":"choice","prompt":"The black suitcase is ___ than the gray one.","options":["cheaper","more cheaper","more cheap"],"answer":0,"explainZh":"cheap 是短词，比较级直接加 -er：cheaper。-er 和 more 只能用一个，不说 more cheaper；短词也不用 more，不说 more cheap。"},
+    {"id":"q3g-u2-02","unit":2,"tag":"comparison","type":"choice","prompt":"This hotel is ___ than that one, but it's much nicer.","options":["more expensive","expensiver","more expensiver"],"answer":0,"explainZh":"expensive 是长词，比较级在前面加 more：more expensive。长词不加 -er，所以没有 expensiver；more 和 -er 也不能一起用。"},
+    {"id":"q3g-u2-03","unit":2,"tag":"comparison","type":"choice","prompt":"This suitcase is ___ heavier than that one. I can't carry it!","options":["much","very","more"],"answer":0,"explainZh":"说「……得多」，在比较级前面加 much：much heavier。very 不能放在比较级前面；heavier 已经是比较级了，前面再加 more 就重复了。"},
+    {"id":"q3g-u2-04","unit":2,"tag":"comparison","type":"choice","prompt":"「这家饭馆比那家干净。」英语怎么说？","options":["This restaurant is cleaner than that one.","This restaurant than that one clean.","This restaurant cleaner than that one."],"answer":0,"explainZh":"英语的顺序是 A + be + 比较级 + than + B。中文的「比」在形容词前面，英语的 than 在比较级后面；be 动词 is 也不能少。"},
+    {"id":"q3g-u2-05","unit":2,"tag":"comparison","type":"choice","prompt":"The weather was bad yesterday, but today it's ___.","options":["worse","more bad","worst"],"answer":0,"explainZh":"bad 的比较级不规则，是 worse（更糟）。不说 more bad。worst 是最高级「最糟」，前面要有 the，而且这里只是拿今天和昨天比，用比较级。"},
+    {"id":"q3g-u2-06","unit":2,"tag":"comparison","type":"choice","prompt":"Is the new model ___ than the old one? — Yes, the battery is much better.","options":["better","more good","best"],"answer":0,"explainZh":"good 的比较级不规则，是 better。不说 more good。best 是最高级，不能和 than 一起用；这里比的是新旧两款，用比较级。"},
+    {"id":"q3g-u2-07","unit":2,"tag":"comparison","type":"cloze","sentence":"My new apartment is ___ (big) than my old one.","answers":["bigger"],"hintZh":"写比较级，注意拼写。","explainZh":"big 是「一个元音 + 一个辅音」结尾的短词，先双写最后的 g 再加 -er：bigger。不写 biger。"},
+    {"id":"q3g-u2-08","unit":2,"tag":"comparison","type":"cloze","sentence":"My new suitcase is ___ (heavy) than my old one, but it's much stronger.","answers":["heavier"],"hintZh":"写比较级，注意拼写。","explainZh":"heavy 是「辅音 + y」结尾，把 y 变成 i 再加 -er：heavier。不写 heavyer，也不说 more heavy。"},
+    {"id":"q3g-u2-09","unit":2,"tag":"comparison","type":"cloze","sentence":"This model is ___ (modern) than my old phone.","answers":["more modern"],"hintZh":"填两个词。","explainZh":"modern 有两个音节，比较级在前面加 more：more modern。不说 moderner。"},
+    {"id":"q3g-u2-10","unit":2,"tag":"comparison","type":"cloze","sentence":"A carry-on is smaller ___ a big suitcase.","answers":["than"],"explainZh":"比较级后面用 than 引出比较的对象：smaller than a big suitcase。as 要和原级一起用（as small as），不跟比较级用。"},
+    {"id":"q3g-u2-11","unit":2,"tag":"comparison","type":"choice","prompt":"「这个箱子比那个重一点。」英语怎么说？","options":["This suitcase is a bit heavier than that one.","This suitcase is a bit heavy than that one.","This suitcase is heavier a bit than that one."],"answer":0,"explainZh":"「……一点」用 a bit，放在比较级前面：a bit heavier than。后面有 than，形容词就要用比较级 heavier；a bit 也不放在比较级后面。"},
+    {"id":"q3g-u2-12","unit":2,"tag":"comparison","type":"choice","prompt":"It's ___ hot pot restaurant in Chengdu. There's always a long line.","options":["the most popular","most popular","the popularest"],"answer":0,"explainZh":"popular 是长词，最高级是 the most popular。最高级前面的 the 不能少；长词也不加 -est，没有 popularest。"},
+    {"id":"q3g-u2-13","unit":2,"tag":"comparison","type":"choice","prompt":"It's ___ hotel on the street, but it isn't very clean.","options":["the cheapest","the most cheapest","the most cheap"],"answer":0,"explainZh":"cheap 是短词，最高级加 -est：the cheapest。-est 和 most 只能用一个，不说 the most cheapest；短词也不用 most。"},
+    {"id":"q3g-u2-14","unit":2,"tag":"comparison","type":"choice","prompt":"There are five phones in the store. This one is ___.","options":["the lightest","lighter","the lighter"],"answer":0,"explainZh":"在五部手机里说「最轻」，用最高级 the lightest。比较级 lighter 只比两样东西，这里比的是一群，要用最高级。"},
+    {"id":"q3g-u2-15","unit":2,"tag":"comparison","type":"choice","prompt":"This suitcase is the lightest ___ the three.","options":["of","in","than"],"answer":0,"explainZh":"在一组东西里说「最……」，用 of：the lightest of the three（三个里最轻的）。in 后面接地方（in Chengdu）；than 只跟比较级用。"},
+    {"id":"q3g-u2-16","unit":2,"tag":"comparison","type":"cloze","sentence":"Ben thinks it's the best hot pot ___ the city.","answers":["in"],"explainZh":"说「在哪个地方最……」，地方前面用 in：the best hot pot in the city。不说 of the city，of 用在一组东西前面（of the three）。"},
+    {"id":"q3g-u2-17","unit":2,"tag":"comparison","type":"cloze","sentence":"My old phone was the ___ (bad) phone in the world! The battery was terrible.","answers":["worst"],"explainZh":"bad 的最高级不规则：bad → worse → the worst。不说 the baddest，也不说 the most bad。"},
+    {"id":"q3g-u2-18","unit":2,"tag":"comparison","type":"cloze","sentence":"Try the noodles here. They're ___ (good) noodles in Chengdu.","answers":["the best"],"hintZh":"填两个词。","explainZh":"good 的最高级是 best，前面要有 the：the best noodles in Chengdu。只写 best 漏了 the；也不说 the goodest。"},
+    {"id":"q3g-u2-19","unit":2,"tag":"comparison","type":"cloze","sentence":"Which is the ___ (easy) phone for my mom?","answers":["easiest"],"hintZh":"写最高级，注意拼写。","explainZh":"easy 是「辅音 + y」结尾，把 y 变成 i 再加 -est：easiest。不写 easyest，也不说 the most easy。"},
+    {"id":"q3g-u2-20","unit":2,"tag":"comparison","type":"choice","prompt":"This restaurant isn't the cheapest, but it's the best. 这句话的意思是：","options":["它不是最便宜的，但是最好的","它最便宜，也最好","它比别家便宜，但不是最好的"],"answer":0,"explainZh":"isn't the cheapest 是「不是最便宜的」，it's the best 是「是最好的」。but 把两件事对比起来：贵一点，可是最好。"},
+    {"id":"q3g-u2-21","unit":2,"tag":"comparison","type":"choice","prompt":"My suitcase is as heavy ___ yours.","options":["as","than","like"],"answer":0,"explainZh":"「和……一样」是 as + 原级 + as，两头都用 as：as heavy as yours。than 只跟比较级用（heavier than）。"},
+    {"id":"q3g-u2-22","unit":2,"tag":"comparison","type":"choice","prompt":"Life in Chicago isn't as ___ as life in Chengdu.","options":["relaxed","more relaxed","most relaxed"],"answer":0,"explainZh":"as…as 中间用形容词原级，不变形：isn't as relaxed as。不说 as more relaxed as。"},
+    {"id":"q3g-u2-23","unit":2,"tag":"comparison","type":"choice","prompt":"「芝加哥没有成都热。」英语怎么说？","options":["Chicago isn't as hot as Chengdu.","Chicago doesn't have Chengdu hot.","Chicago isn't hot as Chengdu."],"answer":0,"explainZh":"「A 没有 B 那么……」是 A isn't as + 原级 + as B。照中文的「没有」说成 doesn't have 意思就变了；前面的 as 也不能少。"},
+    {"id":"q3g-u2-24","unit":2,"tag":"comparison","type":"choice","prompt":"The gray suitcase isn't as heavy as the black one. 哪个箱子更重？","options":["黑色的","灰色的","两个一样重"],"answer":0,"explainZh":"not as heavy as 是「没有……重」：灰色的没有黑色的重，所以黑色的更重。换成比较级就是 The black one is heavier than the gray one."},
+    {"id":"q3g-u2-25","unit":2,"tag":"comparison","type":"cloze","sentence":"This hotel ___ as expensive as that one. It's much cheaper.","answers":["isn't","is not"],"hintZh":"用否定形式。","explainZh":"后面说 It's much cheaper.，所以这家没有那家贵：isn't as expensive as。be 动词不能省，不说 This hotel not as expensive；也不用 doesn't。"},
+    {"id":"q3g-u2-26","unit":2,"tag":"comparison","type":"choice","prompt":"Look! Your bag and my bag are ___. Where did you buy yours?","options":["the same","same","a same"],"answer":0,"explainZh":"「一样的」是 the same，the 不能少：They're the same.。不说 They're same.，也不说 a same。"},
+    {"id":"q3g-u2-27","unit":2,"tag":"comparison","type":"cloze","sentence":"My new phone isn't as ___ (fast) as yours, but it's cheaper.","answers":["fast"],"explainZh":"as…as 中间用原级，不加 -er：isn't as fast as yours。faster 要和 than 一起用：Your phone is faster than mine."},
+    {"id":"q3g-u2-28","unit":2,"tag":"comparison","type":"choice","prompt":"These black shoes are too big. Can I try the white ___?","options":["ones","one","it"],"answer":0,"explainZh":"shoes 是复数，用 ones 代替，免得再说一遍 shoes：the white ones。one 只代替一样东西；it 指的是已经说过的那一个，前面也不能加 the white。"},
+    {"id":"q3g-u2-29","unit":2,"tag":"comparison","type":"choice","prompt":"Which bag do you like? — ___","options":["The brown one.","The brown.","Brown one."],"answer":0,"explainZh":"「棕色的那个」是 the brown one：形容词后面要有 one，前面要有 the。中文说「棕色的」就够了，英语不能只说 the brown。"},
+    {"id":"q3g-u2-30","unit":2,"tag":"comparison","type":"choice","prompt":"This phone is too expensive for me. Do you have ___?","options":["a cheaper one","a cheaper","cheaper one"],"answer":0,"explainZh":"「一个便宜点的」是 a + 比较级 + one：a cheaper one。形容词后面要有 one，前面的 a 也不能少。"},
+    {"id":"q3g-u2-31","unit":2,"tag":"comparison","type":"cloze","sentence":"These plates are dirty. Can I have some clean ___?","answers":["ones"],"explainZh":"plates 是复数，用 ones 代替：some clean ones（几个干净的）。只要一个盘子时才说 a clean one。"},
+    {"id":"q3g-u2-32","unit":2,"tag":"comparison","type":"cloze","sentence":"My phone is really slow. I need a new ___.","answers":["one"],"explainZh":"one 代替前面说过的 phone，免得重复：a new one（一部新的）。a new 后面不能什么都没有，英语的形容词后面要有名词或 one。"},
+    {"id":"q3g-u2-33","unit":2,"tag":"comparison","type":"choice","prompt":"水果店里有红苹果，也有绿苹果。你想买几个绿色的，你说：","options":["The green ones, please.","The green one, please.","The green, please."],"answer":0,"explainZh":"要好几个苹果，用复数的 ones：the green ones。the green one 只是一个；只说 the green，后面少了 ones。"},
+    {"id":"q3g-u2-34","unit":2,"tag":"article","type":"choice","prompt":"___ are more independent than dogs.","options":["Cats","The cats","Cat"],"answer":0,"explainZh":"泛泛地说猫这种动物，用复数、不加冠词：Cats are…。The cats 是说具体的那几只猫；单数的 cat 前面不能什么都不加。"},
+    {"id":"q3g-u2-35","unit":2,"tag":"article","type":"cloze","sentence":"There are a lot of good reviews on ___ internet.","answers":["the"],"explainZh":"互联网只有一个，大家都知道是哪一个，前面用 the：on the internet。不说 on internet。"},
+    {"id":"q3g-u2-36","unit":2,"tag":"article","type":"cloze","sentence":"Ben says it's the best hot pot in ___ world!","answers":["the"],"explainZh":"世界只有一个，前面用 the：in the world。和 the sun、the internet 一样。"},
+    {"id":"q3g-u2-37","unit":2,"tag":"article","type":"choice","prompt":"Look! ___ is so beautiful tonight.","options":["The moon","Moon","A moon"],"answer":0,"explainZh":"月亮只有一个，前面用 the：The moon。不说 Moon is…，也不说 A moon（那像是「随便一个月亮」）。"},
+    {"id":"q3g-u2-38","unit":2,"tag":"article","type":"choice","prompt":"Mia 说：The dogs next door are really noisy. 她说的是：","options":["隔壁的那几只狗很吵","所有的狗都很吵","隔壁有一只狗很吵"],"answer":0,"explainZh":"the dogs next door 加了 the，说的是具体的那几只（隔壁的狗）。说狗这种动物都吵，要说 Dogs are noisy.，不加 the。dogs 是复数，所以不只一只。"},
+    {"id":"q3g-u2-39","unit":2,"tag":"article","type":"choice","prompt":"Mia 想说「养狗要花很多时间」，说的是狗这种动物：","options":["Dogs need a lot of time.","The dogs need a lot of time.","Dog needs a lot of time."],"answer":0,"explainZh":"泛指一类东西，用复数、不加冠词：Dogs need…。加了 the 就成了具体的那几只狗；单数的 dog 前面不能什么都不加。"},
+    {"id":"q3g-u2-40","unit":2,"tag":"article","type":"cloze","sentence":"My friend has a cat and a dog. ___ cat is very independent.","answers":["The","the"],"explainZh":"第一次提到用 a（a cat），再次提到同一只猫，对方已经知道是哪一只，就用 The cat。"},
+    {"id":"q3g-u2-41","unit":2,"tag":"article","type":"choice","prompt":"It's a sunny day, and ___ is very blue.","options":["the sky","sky","a sky"],"answer":0,"explainZh":"天空只有一个，大家都知道是哪一个，前面用 the：the sky。不说 sky is blue，也不说 a sky。"}
+  ],
+  "listening": [
+    {"id":"q3l-u2-01","unit":2,"titleZh":"在鞋店买跑鞋","tag":"comparison","lines":[
+      {"speaker":"Clerk","en":"Hi there. Can I help you?","say":null},
+      {"speaker":"Mia","en":"Yes, please. I'm looking for running shoes. Could I see those white ones?","say":null},
+      {"speaker":"Clerk","en":"Sure. They're the most popular model this year. They're very light.","say":null},
+      {"speaker":"Mia","en":"How much are they?","say":null},
+      {"speaker":"Clerk","en":"They're $95.","say":"They're ninety-five dollars."},
+      {"speaker":"Mia","en":"That's a bit expensive. Do you have cheaper ones?","say":null},
+      {"speaker":"Clerk","en":"Yes. These gray ones are $60. They aren't as light as the white ones, but they're very comfortable.","say":"Yes. These gray ones are sixty dollars. They aren't as light as the white ones, but they're very comfortable."},
+      {"speaker":"Mia","en":"Can I try them on?","say":null},
+      {"speaker":"Clerk","en":"Of course.","say":null},
+      {"speaker":"Mia","en":"They're really comfortable. I'll take the gray ones, thanks.","say":null}
+    ],"questions":[
+      {"id":"q3l-u2-01-q1","type":"choice","promptZh":"白色的那双鞋怎么样？","options":["很轻，但是有点贵","很便宜，但是不舒服","比灰色的那双重"],"answer":0,"explainZh":"店员说白色的是最受欢迎的一款，very light；Mia 听了价钱说 that's a bit expensive。灰色的 aren't as light as the white ones，所以白色的更轻。"},
+      {"id":"q3l-u2-01-q2","type":"cloze","sentence":"The gray shoes are ___ dollars.","answers":["sixty","60"],"explainZh":"店员说：These gray ones are $60.（sixty dollars）。白色的那双是 95 美元。"},
+      {"id":"q3l-u2-01-q3","type":"choice","promptZh":"Mia 最后买了哪双鞋？","options":["灰色的那双","白色的那双","两双都买了"],"answer":0,"explainZh":"Mia 试了以后说：I'll take the gray ones, thanks. 鞋是一双，用复数的 ones：the gray ones。"}
+    ]},
+    {"id":"q3l-u2-02","unit":2,"titleZh":"西安和成都","tag":"comparison","lines":[
+      {"speaker":"Mia","en":"Welcome back! How was your trip to Xi'an?","say":null},
+      {"speaker":"Lee","en":"It was great. Xi'an is a really interesting city.","say":null},
+      {"speaker":"Mia","en":"Is it bigger than Chengdu?","say":null},
+      {"speaker":"Lee","en":"No, it isn't as big as Chengdu, but it's very old.","say":null},
+      {"speaker":"Mia","en":"What about the weather?","say":null},
+      {"speaker":"Lee","en":"It was much colder than here, and it wasn't as humid.","say":null},
+      {"speaker":"Mia","en":"And the food? Is it as spicy as Chengdu food?","say":null},
+      {"speaker":"Lee","en":"Not really. But the noodles are the best in the world! I had noodles every day.","say":null},
+      {"speaker":"Mia","en":"So is Xi'an better than Chengdu?","say":null},
+      {"speaker":"Lee","en":"No. Chengdu is still my favorite city.","say":null}
+    ],"questions":[
+      {"id":"q3l-u2-02-q1","type":"choice","promptZh":"西安和成都比，哪一句是对的？","options":["西安没有成都大","西安比成都大","西安和成都一样大"],"answer":0,"explainZh":"Lee 说：it isn't as big as Chengdu。not as big as 是「没有……大」，所以成都更大。"},
+      {"id":"q3l-u2-02-q2","type":"cloze","sentence":"In Xi'an, the weather was much ___ than in Chengdu.","answers":["colder"],"explainZh":"Lee 说：It was much colder than here. cold 是短词，比较级是 colder，前面的 much 是「……得多」。"},
+      {"id":"q3l-u2-02-q3","type":"choice","promptZh":"Lee 觉得西安的什么最好？","options":["面条","天气","火锅"],"answer":0,"explainZh":"Lee 说：the noodles are the best in the world! the best 是 good 的最高级，in the world 是「世界上」。"}
+    ]},
+    {"id":"q3l-u2-03","unit":2,"titleZh":"给爸妈选饭馆","tag":"comparison","lines":[
+      {"speaker":"Anna","en":"My parents are visiting next week. Can you help me choose a restaurant?","say":null},
+      {"speaker":"Lee","en":"Sure. How about this one? It's near your apartment.","say":null},
+      {"speaker":"Anna","en":"Yes, but the reviews aren't very good. People say the service is slow.","say":null},
+      {"speaker":"Lee","en":"What about that one? It has five stars. It's the most popular restaurant on the street.","say":null},
+      {"speaker":"Anna","en":"It's more expensive. Dinner is about $40 for one person.","say":"It's more expensive. Dinner is about forty dollars for one person."},
+      {"speaker":"Lee","en":"That's OK. Your parents are only here for a week.","say":null},
+      {"speaker":"Anna","en":"That's a good point. But my dad is a vegetarian.","say":null},
+      {"speaker":"Lee","en":"Don't worry. The vegetarian dishes are the most popular ones on the menu.","say":null},
+      {"speaker":"Anna","en":"Great! I'll book a table for Friday.","say":null}
+    ],"questions":[
+      {"id":"q3l-u2-03-q1","type":"choice","promptZh":"Anna 为什么不想去第一家饭馆？","options":["评价不好，服务慢","太贵了","离她家太远"],"answer":0,"explainZh":"Anna 说：the reviews aren't very good. People say the service is slow. 第一家其实离她家很近（near your apartment）。"},
+      {"id":"q3l-u2-03-q2","type":"cloze","sentence":"Dinner at the second restaurant is about ___ dollars for one person.","answers":["forty","40"],"explainZh":"Anna 说：Dinner is about $40 for one person.（forty dollars）。所以她说这家 more expensive。"},
+      {"id":"q3l-u2-03-q3","type":"choice","promptZh":"Anna 的爸爸吃素。Lee 怎么让她放心？","options":["那家饭馆的素菜是菜单上最受欢迎的","那家饭馆最便宜","那家饭馆离她家很近"],"answer":0,"explainZh":"Lee 说：The vegetarian dishes are the most popular ones on the menu. the most popular ones 是「最受欢迎的那些」，ones 代替 dishes。"}
+    ]},
+    {"id":"q3l-u2-04","unit":2,"titleZh":"养猫还是养狗","tag":"article","lines":[
+      {"speaker":"Nina","en":"My sister wants a pet, but she can't decide. A cat or a dog?","say":null},
+      {"speaker":"Lee","en":"Does she live in a big apartment?","say":null},
+      {"speaker":"Nina","en":"No, her apartment is really small, and she works long hours.","say":null},
+      {"speaker":"Lee","en":"Then a cat is better. Cats are more independent than dogs.","say":null},
+      {"speaker":"Nina","en":"That's true. You walk a dog every day.","say":null},
+      {"speaker":"Lee","en":"And cats are quieter. The dogs in my building are so noisy at night.","say":null},
+      {"speaker":"Nina","en":"But dogs are friendlier, I think.","say":null},
+      {"speaker":"Lee","en":"I know what you mean. But my cousin's cat is really friendly. It sleeps on her bed every night.","say":null}
+    ],"questions":[
+      {"id":"q3l-u2-04-q1","type":"choice","promptZh":"Lee 为什么觉得 Nina 的姐姐养猫更好？","options":["她的公寓很小，工作时间又长","她很喜欢安静的动物","她楼里的狗太吵了"],"answer":0,"explainZh":"Nina 说姐姐的公寓 really small，又 works long hours，Lee 接着说：Then a cat is better. Cats are more independent than dogs. 很吵的狗是在 Lee 住的楼里。"},
+      {"id":"q3l-u2-04-q2","type":"cloze","sentence":"Lee says cats are more ___ than dogs.","answers":["independent"],"explainZh":"Lee 说：Cats are more independent than dogs. independent 是长词，比较级是 more independent。这里说的是猫这种动物，所以用复数、不加 the。"},
+      {"id":"q3l-u2-04-q3","type":"choice","promptZh":"Lee 说 The dogs in my building are so noisy at night. 他说的是：","options":["他住的楼里的那几只狗晚上很吵","所有的狗晚上都很吵","他自己的狗晚上很吵"],"answer":0,"explainZh":"the dogs in my building 加了 the，说的是具体的那几只狗：他楼里的狗。泛指所有的狗要说 Dogs are noisy.。"}
+    ]}
+  ],
+  "appropriate": [
+    {"id":"q3a-u2-01","unit":2,"situationZh":"你在鞋店看中了架子上的一双白色跑鞋，想试一试。店员走过来。","prompt":"Hi there. Are you looking for anything special?","options":[
+      {"en":"Yes. Could I try those white running shoes, please?","level":"good","noteZh":"先回答 Yes，再用 Could I…, please? 客气地请店员帮忙，店员马上知道你要什么。"},
+      {"en":"Give me those white shoes.","level":"blunt","noteZh":"意思对，可是祈使句 Give me… 像在给店员下命令，听起来不客气。"},
+      {"en":"No, thanks. I have a lot of shoes.","level":"wrong","noteZh":"你说不需要、家里鞋很多，店员会走开，不知道你其实想试那双白鞋。"}
+    ],"tag":"register"},
+    {"id":"q3a-u2-02","unit":2,"situationZh":"店员给你推荐一个随身箱。你觉得它太小了，想看看大一点的。","prompt":"How about this one? It's the most popular carry-on in the store.","options":[
+      {"en":"It's nice, but it's a bit small for me. Do you have a bigger one?","level":"good","noteZh":"先说一句好话，再用 a bit 委婉地说太小，最后问有没有大一点的，店员很容易帮你。"},
+      {"en":"Too small. Bigger one.","level":"blunt","noteZh":"意思对，可是只有几个词，连完整的句子都不是，听起来像在命令店员。"},
+      {"en":"It's perfect. I'll take it.","level":"wrong","noteZh":"It's perfect. I'll take it. 是说「正合适，我买了」，店员会给你结账，可你其实想要大一点的。"}
+    ],"tag":"register"},
+    {"id":"q3a-u2-03","unit":2,"situationZh":"你在手机店看两款手机，看不出它们有什么不同，想请店员给你讲讲。","prompt":"Can I help you?","options":[
+      {"en":"Yes, please. Could you tell me the difference between these two models?","level":"good","noteZh":"Yes, please. 接受帮助，再用 Could you…? 礼貌地请店员讲两款的区别。"},
+      {"en":"Difference? Tell me.","level":"blunt","noteZh":"意思是想知道区别，可是只有一个词加一个命令，不是完整的英语句子，听起来很冲。"},
+      {"en":"No, thanks. I'm happy with my old phone.","level":"wrong","noteZh":"你说不用帮忙、旧手机就挺好，店员会走开，你想问的事就问不成了。"}
+    ],"tag":"register"},
+    {"id":"q3a-u2-04","unit":2,"situationZh":"商店里，你想看看架子最上面的那个棕色的包，可是你够不着，想请店员帮你拿下来。","prompt":null,"options":[
+      {"en":"Excuse me. Could you get that brown bag for me, please?","level":"good","noteZh":"Excuse me 先引起店员注意，再用 Could you…, please? 请他帮忙，说清楚是哪一个包。"},
+      {"en":"Get that brown bag for me.","level":"blunt","noteZh":"意思对，可是没有 Excuse me 和 please，祈使句听起来像在下命令。"},
+      {"en":"Excuse me. Is that brown bag popular?","level":"wrong","noteZh":"你问的是这个包受不受欢迎，店员只会回答 Yes 或 No，不知道你想让他把包拿下来。"}
+    ],"tag":"register"},
+    {"id":"q3a-u2-05","unit":2,"situationZh":"你和一个不能吃辣的朋友去吃火锅。服务员来点菜，你想要一个不辣的锅底。","prompt":"Are you ready to order?","options":[
+      {"en":"Yes. Could we have the mild soup, please? My friend can't eat spicy food.","level":"good","noteZh":"用 Could we have…, please? 点菜很客气，再说一句理由，服务员就明白为什么要不辣的。"},
+      {"en":"Mild soup. No spicy.","level":"blunt","noteZh":"服务员能猜到你的意思，可是只有几个词，No spicy 也不是正确的英语，听起来生硬。"},
+      {"en":"Yes. We'd like the spiciest soup, please.","level":"wrong","noteZh":"the spiciest 是「最辣的」，服务员会给你们上最辣的锅底，正好和你想要的相反。"}
+    ],"tag":"register"},
+    {"id":"q3a-u2-06","unit":2,"situationZh":"朋友说一家饭馆是成都最好的。你去过，觉得菜不错，可是服务太慢。你想委婉地说出不同的看法。","prompt":"This is the best restaurant in Chengdu!","options":[
+      {"en":"The food is great, but I think the service is a bit slow.","level":"good","noteZh":"先同意对方说得对的地方（菜好吃），再用 but I think… 和 a bit 委婉地说出自己的看法，朋友听了不会不舒服。"},
+      {"en":"No. The service is slow.","level":"blunt","noteZh":"意思没错，可是开口就是 No.，也不提菜好吃，听起来像在否定朋友。"},
+      {"en":"You're right. It's the best restaurant in Chengdu.","level":"wrong","noteZh":"你完全同意了，朋友不会知道你觉得服务慢。"}
+    ],"tag":"register"},
+    {"id":"q3a-u2-07","unit":2,"situationZh":"朋友说大城市比小城市好多了，小城市太无聊。你在一个小城市长大，觉得那里的生活更轻松。","prompt":"Big cities are much better than small cities. Small cities are boring.","options":[
+      {"en":"I know what you mean, but I grew up in a small city. Life there is more relaxed.","level":"good","noteZh":"I know what you mean 先表示理解，再用 but 说自己的经历和看法，不同意也不伤和气。"},
+      {"en":"No. Small cities are better.","level":"blunt","noteZh":"意思是不同意，可是一个 No. 加一句反驳，没有理由，听起来像在吵架。"},
+      {"en":"Yes, small cities are really boring.","level":"wrong","noteZh":"你嘴上同意了「小城市很无聊」，朋友不会知道你其实喜欢小城市。"}
+    ],"tag":"register"},
+    {"id":"q3a-u2-08","unit":2,"situationZh":"同事说新款手机比旧款好多了。你用过两款，觉得新款的电池没有旧款好。","prompt":"The new model is much better than the old one.","options":[
+      {"en":"Really? I'm not sure about that. The battery on the new one isn't as good.","level":"good","noteZh":"Really? I'm not sure about that. 委婉地表示怀疑，再用 isn't as good 说出具体的理由，同事听得进去。"},
+      {"en":"No. Old one is better.","level":"blunt","noteZh":"意思是不同意，可是开口就是 No.，没说理由，Old one 前面还少了 the，听起来生硬。"},
+      {"en":"Yes, the new battery is much better, too.","level":"wrong","noteZh":"你说新款的电池也好得多，同事会以为你完全同意，可你其实觉得旧款的电池更好。"}
+    ],"tag":"register"},
+    {"id":"q3a-u2-09","unit":2,"situationZh":"你和朋友在商店里挑外套。你拿着一件蓝的、一件黑的，拿不定主意，想听听朋友的看法。","prompt":null,"options":[
+      {"en":"I can't decide. Which one do you like better?","level":"good","noteZh":"先说自己拿不定主意，再问朋友更喜欢哪一件，朋友知道你在请他帮忙选。"},
+      {"en":"Tell me. Which one?","level":"blunt","noteZh":"意思是想听朋友的意见，可是 Tell me. 像在下命令，话也太短。"},
+      {"en":"I'll take the blue one.","level":"wrong","noteZh":"I'll take the blue one. 是说你已经选好了蓝的，朋友不知道你还想听他的意见。"}
+    ],"tag":"register"},
+    {"id":"q3a-u2-10","unit":2,"situationZh":"店员给你推荐店里最贵的那款手机。你想省点钱，想看看便宜一些的。","prompt":"This is the best model in the store. It's the most expensive, but it's the fastest.","options":[
+      {"en":"It's very nice, but I'd like to save some money. Do you have a cheaper one?","level":"good","noteZh":"先说一句好话，再说出自己想省钱，最后问有没有便宜点的，店员知道该给你推荐什么。"},
+      {"en":"No. Show me a cheaper one.","level":"blunt","noteZh":"意思对，可是开口就是 No.，Show me… 又是祈使句，听起来像在命令店员。"},
+      {"en":"Great. It's the fastest, so I'll take it.","level":"wrong","noteZh":"你说要买最快的这部，店员会去给你结账，可你其实想买便宜一点的。"}
+    ],"tag":"register"},
+    {"id":"q3a-u2-11","unit":2,"situationZh":"店员拿给你一个灰色的行李箱。你喜欢这一款，但想要黑色的。","prompt":"This is the most popular suitcase in the store. What do you think?","options":[
+      {"en":"I like it, but do you have a black one?","level":"good","noteZh":"先说喜欢，再用 but 问有没有黑色的，a black one 说清楚了你要什么。"},
+      {"en":"Black. I want black.","level":"blunt","noteZh":"店员能猜到你要黑色的，可是只有几个词，I want… 也太直接，听起来像在命令店员。"},
+      {"en":"I like it. Gray is my favorite color.","level":"wrong","noteZh":"你说灰色是你最喜欢的颜色，店员会以为你要这个灰色的，不会去拿黑色的。"}
+    ],"tag":"register"}
+  ]
+}

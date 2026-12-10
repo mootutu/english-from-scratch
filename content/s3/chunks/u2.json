@@ -1,0 +1,17 @@
+[
+  { "id": "ch_which_one_do_you_like", "en": "Which one do you like?", "zh": "你喜欢哪一个？", "say": null, "noteZh": "挑东西时问别人的意见。回答 I like this one. 或 I like that one.；想问「两个里更喜欢哪个」，可以说 Which one do you like better?", "audio": "chunks/which_one_do_you_like.mp3", "lessonId": "s3-u2-l1" },
+  { "id": "ch_what_do_you_think", "en": "What do you think?", "zh": "你觉得呢？", "say": null, "noteZh": "说完自己的想法，再问问对方的看法，这是最常用的一句。不说 How do you think?", "audio": "chunks/what_do_you_think.mp3", "lessonId": "s3-u2-l1" },
+  { "id": "ch_let_me_think_about_it", "en": "Let me think about it.", "zh": "让我想想。", "say": null, "noteZh": "还没拿定主意时说，比直接说 No. 柔和。在商店里不想马上买，也可以这样对店员说。", "audio": "chunks/let_me_think_about_it.mp3", "lessonId": "s3-u2-l1" },
+  { "id": "ch_i_think_so", "en": "I think so.", "zh": "我觉得是；我想是吧。", "say": null, "noteZh": "回答问题时表示「我觉得是这样」。同意别人说 I think so, too.；否定说 I don't think so.，不说 I think not so.", "audio": "chunks/i_think_so.mp3", "lessonId": "s3-u2-l2" },
+  { "id": "ch_thats_a_good_point", "en": "That's a good point.", "zh": "有道理；这一点说得对。", "say": null, "noteZh": "对方说出一个你没想到的问题或理由时这样回应，然后再接着说你的想法。口语里也可以只说 Good point.", "audio": "chunks/thats_a_good_point.mp3", "lessonId": "s3-u2-l2" },
+  { "id": "ch_good_choice", "en": "Good choice.", "zh": "选得好。", "say": null, "noteZh": "别人做了选择时称赞一句，朋友和店员都常说。", "audio": "chunks/good_choice.mp3", "lessonId": "s3-u2-l2" },
+  { "id": "ch_whats_it_like", "en": "What's it like?", "zh": "那里怎么样？／它是什么样的？", "say": null, "noteZh": "问一个地方、一样东西或一件事怎么样：What's Chicago like? 这里的 like 是「像」，不是「喜欢」，所以不说 How is it like?", "audio": "chunks/whats_it_like.mp3", "lessonId": "s3-u2-l3" },
+  { "id": "ch_i_know_what_you_mean", "en": "I know what you mean.", "zh": "我明白你的意思。", "say": null, "noteZh": "表示理解、有同感。不完全同意时，也可以先说这一句，再说自己的看法，听起来不冲。", "audio": "chunks/i_know_what_you_mean.mp3", "lessonId": "s3-u2-l3" },
+  { "id": "ch_i_didnt_know_that", "en": "I didn't know that.", "zh": "这个我以前不知道。", "say": null, "noteZh": "听到新信息时的回应，表示你有兴趣。用过去时 didn't，因为说的是「你告诉我以前」。", "audio": "chunks/i_didnt_know_that.mp3", "lessonId": "s3-u2-l3" },
+  { "id": "ch_thats_great_news", "en": "That's great news!", "zh": "真是好消息！", "say": null, "noteZh": "别人告诉你一个好消息时说。news 不可数，不说 a great news。", "audio": "chunks/thats_great_news.mp3", "lessonId": "s3-u2-l4" },
+  { "id": "ch_its_a_lot_of_work", "en": "It's a lot of work.", "zh": "这很费工夫；要做的事很多。", "say": null, "noteZh": "说一件事很累人、要花很多时间。这里的 work 不可数，不加 -s。", "audio": "chunks/its_a_lot_of_work.mp3", "lessonId": "s3-u2-l4" },
+  { "id": "ch_i_cant_decide", "en": "I can't decide.", "zh": "我拿不定主意。", "say": null, "noteZh": "在两个选择之间犹豫时说，后面常跟两个选项：I can't decide. A cat or a dog?", "audio": "chunks/i_cant_decide.mp3", "lessonId": "s3-u2-l4" },
+  { "id": "ch_could_i_see_that_one", "en": "Could I see that one, please?", "zh": "能让我看看那个吗？", "say": null, "noteZh": "在商店请店员把东西拿给你看。Could I…, please? 比 Give me… 客气得多。", "audio": "chunks/could_i_see_that_one.mp3", "lessonId": "s3-u2-l5" },
+  { "id": "ch_whats_the_difference", "en": "What's the difference?", "zh": "有什么区别？", "say": null, "noteZh": "比较两样东西时问店员或朋友。要说清楚是哪两样，可以说 What's the difference between these two?", "audio": "chunks/whats_the_difference.mp3", "lessonId": "s3-u2-l5" },
+  { "id": "ch_thats_perfect", "en": "That's perfect.", "zh": "太好了；正合适。", "say": null, "noteZh": "东西或安排完全合你的意时说：That's perfect for my trip.", "audio": "chunks/thats_perfect.mp3", "lessonId": "s3-u2-l5" }
+]

@@ -512,5 +512,444 @@
       "语气是否礼貌、友好，有没有像命令的句子（Tell me…）",
       "大小写和英文标点"
     ]
+  },
+  {
+    "id": "wt_s3_trip_plan",
+    "stage": 3,
+    "afterLessonId": "s3-u2-l5",
+    "kind": "email",
+    "level": 2,
+    "titleZh": "约朋友去旅行",
+    "titleEn": "Invite a friend on a trip",
+    "promptZh": "下个周末连休三天（星期五也放假），你想去短途旅行。写 60–80 词给你的语伴 Nina：请她一起去短途旅行；比较两个地方（或两家酒店），说你选了哪一个、为什么；再约一个见面商量的时间。邮件分 4 部分写，每个框写一两句，句库里的句子可以点进去再改成你自己的话。",
+    "email": { "to": "Nina", "subject": "A trip next weekend?", "requireSubject": true },
+    "parts": [
+      {
+        "labelZh": "问候和邀请",
+        "hintZh": "第一行写称呼 Hi Nina,，换行后简单问候，再说你想请她做什么、哪个周末。",
+        "bank": [
+          "Hi Nina,",
+          "How are you?",
+          "We have a long weekend next week.",
+          "Would you like to go on a trip with me?",
+          "We can leave on Friday morning."
+        ]
+      },
+      {
+        "labelZh": "比较和选择",
+        "hintZh": "比较两个地方或两家酒店（远近、价钱、好不好玩），说你选了哪一个，用 because 或 so 说理由。",
+        "bank": [
+          "___ is more interesting, but it isn't as cheap as ___.",
+          "It's much cheaper than ___.",
+          "The hotel near the lake has the best reviews.",
+          "I like the smaller one because it's quieter.",
+          "So I chose ___."
+        ]
+      },
+      {
+        "labelZh": "约时间商量",
+        "hintZh": "提一个见面商量的时间和地方，问她有没有空。提建议用 Why don't we…? 或 How about…?",
+        "bank": [
+          "Why don't we meet on ___ and talk about it?",
+          "How about having coffee after work on ___?",
+          "Are you free on ___ evening?",
+          "What do you think?"
+        ]
+      },
+      {
+        "labelZh": "结尾",
+        "hintZh": "说一句你很期待，然后另起一行写结束语，再换一行写你的名字。",
+        "bank": [
+          "I'm really looking forward to it.",
+          "It's going to be fun!",
+          "Best,",
+          "See you,"
+        ]
+      }
+    ],
+    "minWords": 60,
+    "maxWords": 80,
+    "checklistZh": [
+      "称呼单独一行，名字后面用逗号：Hi Nina,",
+      "第一部分就说清楚写信的目的：请她一起去旅行，是哪个周末",
+      "比较了两个地方或两家酒店：短词加 -er / -est，长词用 more / the most，good → better / the best",
+      "说了你选哪一个、为什么：because… 或 …, so…",
+      "邀请和提议用 Would you like to…? / Why don't we…?，还约了一个见面的时间",
+      "结束语（Best, 或 See you,）单独一行，下一行写你的名字",
+      "写了主题，一看就知道邮件说什么：A trip next weekend?",
+      "句首和 I 大写，全部用英文标点，60–80 词"
+    ],
+    "anchors": {
+      "fail": {
+        "en": "Nina，we have three days off next weekend. I want you go to Xi'an with me. Xi'an is more far than Qingcheng Mountain, but it is more interesting. Qingcheng Mountain is more cheap and more quiet. I think Xi'an is the most good. The train is very fast. We go on Friday morning. Tell me OK or not OK.\nLee",
+        "noteZh": "内容都在，可是比较的形式和邀请的语气还要改。① 没有称呼和结尾：第一行写 Hi Nina,（英文逗号），最后写 Best, 再换一行写名字；也别忘了主题。② 邀请别人不说 I want you go…，礼貌的说法是 Would you like to go to Xi'an with me?。③ 比较级：far → farther，cheap → cheaper，quiet → quieter，短词加 -er，不加 more；good 的最高级是 the best，不说 the most good。④ We go on Friday morning. 和 Tell me OK or not OK. 像在下命令，也没有约见面商量的时间，可以写 Why don't we meet on Wednesday and talk about it?。⑤ 第一行的 ， 是中文逗号，换成英文的 ,。"
+      },
+      "pass": {
+        "en": "Hi Nina,\n\nHow are you? We have a long weekend next week. Would you like to go on a trip with me?\n\nI looked at two places. Xi'an is more interesting, but Qingcheng Mountain isn't as far, and it's much cheaper. So I chose Qingcheng Mountain.\n\nWhy don't we meet on Wednesday and talk about it? Are you free after work?\n\nI'm really looking forward to it.\n\nBest,\nLee",
+        "noteZh": "达标：称呼、正文、结束语和名字都在；一开头就用 Would you like to…? 发出邀请；比较级 more interesting、much cheaper 和 isn't as far 都对，用 So 说出选择；用 Why don't we…? 约了见面的时间；标点全是英文的。可以再比较一下酒店，或者用一次最高级，邮件会更具体。"
+      },
+      "good": {
+        "en": "Hi Nina,\n\nWe have a long weekend next week. Would you like to go on a short trip with me?\n\nXi'an is more famous, but it's much farther, and the train tickets are more expensive. Qingcheng Mountain isn't as far, and it's quieter. There's a small hotel on the mountain with the best reviews, so I chose Qingcheng Mountain.\n\nWhy don't we meet for coffee on Wednesday evening and make plans?\n\nSee you,\nLee",
+        "noteZh": "优秀：先邀请，再比较，最后约时间，三部分清清楚楚；比较级（much farther, more expensive, quieter）、not as…as 和最高级（the best reviews）都用得自然，用 so 把理由和选择连起来；Why don't we meet… and make plans? 把约时间说成了友好的建议；还用上了第 1 单元学过的搭配 make plans。"
+      }
+    },
+    "feedbackFocusZh": [
+      "邮件格式：称呼（Hi Nina,）、正文、结束语（Best, / See you,）和署名各占一行，有主题",
+      "邀请和建议的说法：Would you like to + 动词原形？Why don't we + 动词原形？",
+      "比较级和最高级的形式：-er / more、the -est / the most、better / the best，比较级前面用 much 不用 very",
+      "有没有用 because 或 so 说清楚为什么选这个地方",
+      "语气是否友好，有没有像命令的句子（We go… / Tell me…）",
+      "大小写和英文标点"
+    ]
+  },
+  {
+    "id": "wt_s3_book_hotel",
+    "stage": 3,
+    "afterLessonId": "s3-u3-l3",
+    "kind": "email",
+    "level": 2,
+    "titleZh": "给酒店写邮件订房",
+    "titleEn": "Book a hotel room",
+    "promptZh": "你下个月要去旧金山，想住 Park Hotel。前台的 Kate 说也可以发邮件订房。写 60–80 词给她：说你是谁、想订房；写清楚哪天到、哪天走、住几晚、要什么房间；再问两个问题（比如早餐、机场班车）；最后道谢。日期用美式写法，月份在前：June 10th。邮件分 4 部分写。",
+    "email": { "to": "Kate", "subject": "Room reservation, June 10th to 13th", "requireSubject": true },
+    "parts": [
+      {
+        "labelZh": "问候和来意",
+        "hintZh": "第一行写称呼 Hello Kate,，换行后说你是谁、从哪里来，再说你想订房。",
+        "bank": [
+          "Hello Kate,",
+          "My name is ___, and I'm from Chengdu.",
+          "I'm planning to visit San Francisco next month.",
+          "I'd like to book a room at the Park Hotel, please."
+        ]
+      },
+      {
+        "labelZh": "订房的细节",
+        "hintZh": "写清楚哪天到、哪天走、一共住几晚、要单人间还是双人间。日期前面用 on，月份在前。",
+        "bank": [
+          "I'm arriving on ___ and leaving on ___.",
+          "That's ___ nights.",
+          "I'd like a single room, please.",
+          "Do you have a double room available?"
+        ]
+      },
+      {
+        "labelZh": "两个问题",
+        "hintZh": "问两个你想知道的事。注意语序：is / does / can 放在主语前面，疑问词放在最前面。",
+        "bank": [
+          "How much is it per night?",
+          "Does the price include breakfast?",
+          "What time is check-in?",
+          "Can I check in early?",
+          "Is there a shuttle from the airport?"
+        ]
+      },
+      {
+        "labelZh": "道谢和结尾",
+        "hintZh": "道谢，也可以请她确认预订；然后另起一行写结束语，再换一行写你的名字。",
+        "bank": [
+          "Could you confirm my reservation, please?",
+          "Thank you for your help.",
+          "I'm looking forward to your reply.",
+          "Best,",
+          "Thanks,"
+        ]
+      }
+    ],
+    "minWords": 60,
+    "maxWords": 80,
+    "checklistZh": [
+      "称呼单独一行，名字后面用逗号：Hello Kate,",
+      "开头说清楚你是谁、想订房：I'd like to book a room.（不写 I want a room.）",
+      "写清楚哪天到、哪天走、住几晚、要什么房间",
+      "日期月份在前，前面用 on：on June 10th",
+      "两个问题的语序对：Does the price include breakfast? What time is check-in?",
+      "最后道谢，结束语单独一行，下一行写你的名字",
+      "写了主题，对方一看就知道是订房",
+      "句首和 I 大写，全部用英文标点，60–80 词"
+    ],
+    "anchors": {
+      "fail": {
+        "en": "Kate:\n\nI am Lee. I want a room. I come 10 June, I go 13 June, three night. Single room. How much money one night? Breakfast is free? What time check-in is? Tell me soon.\n\nThank you！\nLee",
+        "noteZh": "对方能猜出你想订房，可是这封邮件太像一张纸条。① 称呼后面用逗号，不用冒号：Hello Kate,；最后一行名字前面加结束语 Best,，也别忘了写主题。② I want a room. 太直接，订房说 I'd like to book a room, please.；开头可以说 My name is Lee, and I'm from Chengdu.。③ 日期月份在前、前面加 on：I'm arriving on June 10th and leaving on June 13th. That's three nights.（three 后面的 night 要加 s）。④ 问句的语序：How much is it per night? / Does the price include breakfast? / What time is check-in?（is 放在 check-in 前面）；Breakfast is free? 问的是「免不免费」，不是「包不包含」。⑤ Tell me soon. 像在催人，改成 Thank you for your help.；！ 是中文标点，换成英文的 .。"
+      },
+      "pass": {
+        "en": "Hello Kate,\n\nMy name is Lee, and I'm from Chengdu. I'd like to book a room at the Park Hotel, please.\n\nI'm arriving on June 10th and leaving on June 13th. That's three nights. I'd like a single room.\n\nHow much is it per night? Does the price include breakfast?\n\nCould you confirm my reservation, please? Thank you for your help.\n\nBest,\nLee",
+        "noteZh": "达标：称呼、正文、结束语和名字都在；用 I'd like to book… 礼貌地说来意；日期月份在前、前面有 on，也写了住几晚和房间；两个问题语序正确；最后请她确认、道谢。可以再说说你为什么想要这样的房间，或者问一个和你的行程有关的问题（几点到、要不要班车）。"
+      },
+      "good": {
+        "en": "Hello Kate,\n\nMy name is Lee, and I'm coming to San Francisco for a conference next month. I'd like to book a room at the Park Hotel.\n\nI'm arriving on June 10th and leaving on June 13th, so that's three nights. Do you have a quiet double room available?\n\nI have two questions. Does the price include breakfast? And is there a shuttle from the airport? My flight arrives at nine in the evening.\n\nThanks for your help.\n\nBest,\nLee",
+        "noteZh": "优秀：来意、日期、房间和问题分成清楚的几段；用上了 conference、available、include、shuttle 这些学过的词；问班车时顺便说了航班几点到，Kate 好回答；两个问题都是完整、语序正确的问句；语气礼貌又简洁。"
+      }
+    },
+    "feedbackFocusZh": [
+      "邮件格式：称呼（Hello Kate,）、正文、结束语（Best,）和署名各占一行，有主题",
+      "订房的礼貌说法：I'd like to book…、Do you have… available?、Could you…?",
+      "日期的写法：月份在前，前面用 on（on June 10th），住几晚写清楚（three nights）",
+      "疑问句的语序：Does the price include breakfast? What time is check-in?",
+      "语气是否礼貌，有没有像命令或催促的句子（I want… / Tell me soon.）",
+      "大小写和英文标点"
+    ]
+  },
+  {
+    "id": "wt_s3_sick_day",
+    "stage": 3,
+    "afterLessonId": "s3-u4-l2",
+    "kind": "email",
+    "level": 2,
+    "titleZh": "请病假",
+    "titleEn": "I can't come in today",
+    "promptZh": "你今天早上发烧了，去不了公司。写 60–80 词给同事 Anna：说你今天来不了；哪里不舒服；医生说你必须做什么（have to）、最好做什么（should）；再请她帮你做一件事。邮件分 4 部分写。",
+    "email": { "to": "Anna", "subject": "Sick today, can't come in", "requireSubject": true },
+    "parts": [
+      {
+        "labelZh": "问候和来意",
+        "hintZh": "第一行写称呼 Hi Anna,，换行后马上说你今天来不了。用 I'm afraid… 开头，语气更柔和。",
+        "bank": [
+          "Hi Anna,",
+          "I'm afraid I can't come in today.",
+          "I'm sorry, but I'm sick today."
+        ]
+      },
+      {
+        "labelZh": "哪里不舒服",
+        "hintZh": "说一两个症状。注意 have a fever、have a cough 前面有 a。",
+        "bank": [
+          "I have a fever and a bad cough.",
+          "I have a sore throat, and I feel very tired.",
+          "I feel dizzy this morning.",
+          "I saw the doctor this morning."
+        ]
+      },
+      {
+        "labelZh": "医生怎么说",
+        "hintZh": "医生说你必须做的事用 have to，建议你做的事用 should。主语是 he / she 时用 has to、says。",
+        "bank": [
+          "The doctor says I have to stay home for two days.",
+          "I have to take these pills three times a day.",
+          "He says I should drink a lot of water and get some rest.",
+          "I'll send you a doctor's note."
+        ]
+      },
+      {
+        "labelZh": "请她帮忙和结尾",
+        "hintZh": "用 Could you…, please? 请她帮你做一件事，再道谢；然后另起一行写结束语，再换一行写你的名字。",
+        "bank": [
+          "Could you tell the boss, please?",
+          "Could you call the client for me?",
+          "Thanks for your help.",
+          "I'll be back on ___.",
+          "Thanks,",
+          "Best,"
+        ]
+      }
+    ],
+    "minWords": 60,
+    "maxWords": 80,
+    "checklistZh": [
+      "称呼单独一行，名字后面用逗号：Hi Anna,",
+      "一开头就说今天来不了，语气柔和：I'm afraid I can't come in today.",
+      "说清楚哪里不舒服：I have a fever / a sore throat（别漏了 a）",
+      "医生说必须做的事用 have to / has to，建议用 should，后面都接动词原形",
+      "请她帮忙用 Could you…, please?（不写 You tell the boss.），并且道谢",
+      "结束语（Thanks, 或 Best,）单独一行，下一行写你的名字",
+      "写了主题，一看就知道你今天请假",
+      "句首和 I 大写，全部用英文标点，60–80 词"
+    ],
+    "anchors": {
+      "fail": {
+        "en": "Hi Anna:\n\ni am sick, i can't go to work today. I have fever and cough. The doctor say I must to stay home two days and I should to take medicine. You tell the boss. Tomorrow I don't come too. Sorry！\n\nBest,\nLee",
+        "noteZh": "意思能看懂，可是语法和语气都要改。① 称呼后面用逗号，不用冒号：Hi Anna,；也别忘了写主题。② 句首和 I 要大写：I am sick.；两句话不能只用逗号连起来，开头可以写成 I'm afraid I can't come in today.。③ 症状前面加 a：I have a fever and a cough.。④ The doctor 后面用 says；must、should 后面直接接动词原形，不加 to：I have to stay home for two days. I should take some medicine.（医生定的事用 have to 更自然）。⑤ You tell the boss. 像命令，改成 Could you tell the boss, please?；「明天也来不了」写 I can't come in tomorrow, either.。⑥ ！ 是中文标点，换成英文的 !。"
+      },
+      "pass": {
+        "en": "Hi Anna,\n\nI'm afraid I can't come in today. I have a fever and a bad cough.\n\nI saw the doctor this morning. He says I have to stay home for two days. I should drink a lot of water and get some rest.\n\nCould you tell the boss, please? I'll send you a doctor's note. Thanks for your help.\n\nThanks,\nLee",
+        "noteZh": "达标：称呼、正文、结束语和名字都在；I'm afraid… 开头，语气柔和；症状前面的 a 没漏；have to 说医生的要求，should 说建议，后面都是动词原形；用 Could you…, please? 礼貌地请她帮忙。可以再说一件和工作有关的事，比如今天的会怎么办、你哪天回来。"
+      },
+      "good": {
+        "en": "Hi Anna,\n\nI'm afraid I can't come in today. I have a sore throat and a fever, and I feel very dizzy.\n\nI saw the doctor this morning. He says I have to stay home until Wednesday, and I have to take these pills three times a day.\n\nI'm sorry about the meeting with the client this afternoon. Could you tell the boss, please? I'll send you a doctor's note tonight.\n\nThanks so much,\nLee",
+        "noteZh": "优秀：先说来不了，再说症状和医嘱，最后安排工作，顺序清楚；两个 have to 说的都是医生定的、没有选择的事；想到了今天下午和客户的会，主动说 I'm sorry about…，再请 Anna 帮忙，这是很体贴的同事写法；用上了 dizzy、pills、doctor's note 这些本课的词。"
+      }
+    },
+    "feedbackFocusZh": [
+      "邮件格式：称呼（Hi Anna,）、正文、结束语和署名各占一行，有主题",
+      "请假的说法：I'm afraid I can't come in today.",
+      "症状的说法：have a fever / have a sore throat / feel dizzy",
+      "have to / has to 和 should 的用法：后面接动词原形，不加 to，主语是 he 时用 has to / says",
+      "请别人帮忙是否礼貌：Could you…, please?，有没有像命令的句子",
+      "大小写和英文标点"
+    ]
+  },
+  {
+    "id": "wt_s3_ask_for_help",
+    "stage": 3,
+    "afterLessonId": "s3-u5-l5",
+    "kind": "email",
+    "level": 3,
+    "titleZh": "请同事帮个忙",
+    "titleEn": "Ask a colleague for help",
+    "promptZh": "下周你要用英语给客户做一个汇报。写 60–80 词给同事 Tom：请他帮你看看汇报的幻灯片；说清楚是什么汇报、你什么时候要、为什么找他帮忙；最后道谢。这次自由写一整封邮件，下面的几部分和句库只是提醒。",
+    "email": { "to": "Tom", "subject": "Could you look at my slides?", "requireSubject": true },
+    "parts": [
+      {
+        "labelZh": "开头",
+        "hintZh": "称呼单独一行；打扰别人时先客气一句。",
+        "bank": [
+          "Hi Tom,",
+          "Sorry to bother you.",
+          "Do you have a minute this week?"
+        ]
+      },
+      {
+        "labelZh": "请他帮什么忙",
+        "hintZh": "说清楚是什么汇报、什么时候做，再提出请求。Would you mind 后面接 -ing。",
+        "bank": [
+          "I'm doing a presentation for the client on ___.",
+          "I finished making the slides yesterday.",
+          "Would you mind looking at my slides?",
+          "Could you help me with my English?"
+        ]
+      },
+      {
+        "labelZh": "什么时候要、为什么找他",
+        "hintZh": "说你什么时候需要（need… by…），为什么请他帮忙（because…）。",
+        "bank": [
+          "I need them back by ___.",
+          "I keep making mistakes in my English.",
+          "You know the client well.",
+          "You always do a good job with presentations."
+        ]
+      },
+      {
+        "labelZh": "道谢和结尾",
+        "hintZh": "道谢，可以说一句你怎么谢他；然后另起一行写结束语，再换一行写你的名字。",
+        "bank": [
+          "Thanks so much for your help.",
+          "Lunch is my treat!",
+          "Let me know if you're busy.",
+          "Thanks,",
+          "Best,"
+        ]
+      }
+    ],
+    "minWords": 60,
+    "maxWords": 80,
+    "checklistZh": [
+      "称呼单独一行，名字后面用逗号：Hi Tom,",
+      "说清楚是什么汇报、哪天做",
+      "请求礼貌：Would you mind + -ing? 或 Could you…?（不写 Help me check.）",
+      "说了什么时候要（by Friday），也说了为什么找他",
+      "make / do / take / have 搭配用对：do a presentation, make a mistake, do my best",
+      "最后道谢，结束语单独一行，下一行写你的名字",
+      "写了主题，一看就知道你要请他帮什么忙",
+      "句首和 I 大写，全部用英文标点，60–80 词"
+    ],
+    "anchors": {
+      "fail": {
+        "en": "Hi Tom,\n\nNext Friday I make a presentation to the client in English. I am very nervous. I finished to make the slides, but my English is not good, I always do mistakes. Would you mind to look at my slides? Help me check them before Thursday. Your English is very good.\n\nThank you very much！\nLee",
+        "noteZh": "邮件的骨架有了，可是动词的搭配和语气要改。① 「做汇报」是 do a presentation；「犯错」是 make a mistake（I keep making mistakes.），不说 do mistakes。② finish 和 mind 后面接 -ing：I finished making the slides. / Would you mind looking at my slides?。③ Help me check them… 像命令，改成 Could you look at them by Thursday?；I make a presentation 说的是下周的安排，用 I'm doing a presentation next Friday.。④ my English is not good, I always… 两句话不能只用逗号连起来，中间加 so 或者分成两句。⑤ 结尾：Thank you very much 是正文里的一句话，后面另起一行写 Thanks, 或 Best,，再换一行写名字；！ 是中文标点，换成英文的 !。也别忘了写主题。"
+      },
+      "pass": {
+        "en": "Hi Tom,\n\nSorry to bother you. I'm doing a presentation for the client next Friday. It's in English, so I'm a little nervous.\n\nI finished making the slides yesterday. Would you mind looking at them? I need them back by Thursday. I'm asking you because your English is great, and you know the client well.\n\nThanks so much for your help.\n\nBest,\nLee",
+        "noteZh": "达标：称呼、正文、结束语和名字都在；Sorry to bother you. 开头很客气；do a presentation、finished making、Would you mind looking… 都用对了；说清楚了哪天要、为什么找他。可以再说一句你怎么谢他，或者具体说说你担心什么，邮件会更像真的同事之间的信。"
+      },
+      "good": {
+        "en": "Hi Tom,\n\nSorry to bother you. Next Friday, I'm doing my first presentation in English for the client. I finished making the slides last night, and I did my best. But I keep making small mistakes in my English.\n\nWould you mind looking at the slides? I need them back by Thursday morning. You know the client well, so your advice is really important to me.\n\nLunch on Thursday is my treat!\n\nThanks,\nLee",
+        "noteZh": "优秀：先说背景，再提请求，最后说期限和原因，层次清楚；动词 + -ing（finished making, keep making, Would you mind looking）和搭配（do a presentation, do my best, make mistakes）全对；用 so 说明为什么找 Tom；用 Lunch on Thursday is my treat! 表示感谢，语气友好、不卑不亢。"
+      }
+    },
+    "feedbackFocusZh": [
+      "邮件格式：称呼（Hi Tom,）、正文、结束语和署名各占一行，有主题",
+      "Would you mind + -ing、finish / keep + -ing、need… by…（动词后面的形式）",
+      "make / do / take / have 搭配：do a presentation, make a mistake, do my best",
+      "请求是否礼貌、清楚：要什么、什么时候要、为什么找他",
+      "有没有用逗号把两个完整的句子连在一起",
+      "大小写和英文标点"
+    ]
+  },
+  {
+    "id": "wt_s3_complaint",
+    "stage": 3,
+    "afterLessonId": "s3-u6-l4",
+    "kind": "email",
+    "level": 3,
+    "titleZh": "礼貌地投诉",
+    "titleEn": "A polite complaint",
+    "promptZh": "你在一家网店买了一副耳机，用了几天就出了问题。写 60–80 词给网店的客服（Customer Service）：说你什么时候买的、出了什么问题，再礼貌地说你希望怎么处理（寄一副新的，或者退款）。语气要礼貌：说清楚问题，不发脾气。这次自由写一整封邮件，下面的几部分和句库只是提醒。",
+    "email": { "to": "Customer Service", "subject": "My headphones aren't working", "requireSubject": true },
+    "parts": [
+      {
+        "labelZh": "开头和来意",
+        "hintZh": "称呼单独一行；说你买了什么、哪天买的，订单号是多少。",
+        "bank": [
+          "Hello Customer Service,",
+          "I bought a pair of headphones from your online store on ___.",
+          "My order number is ___.",
+          "I'm afraid there's a problem with them."
+        ]
+      },
+      {
+        "labelZh": "出了什么问题",
+        "hintZh": "说出问题时你正在做什么（过去进行时），现在的情况怎么样。可以用 which / that 说清楚是哪一副。",
+        "bank": [
+          "The headphones that I bought last week keep turning off.",
+          "I was listening to music, and suddenly the sound stopped.",
+          "I plugged them in, but they still aren't working.",
+          "I tried to turn them back on, but nothing happened."
+        ]
+      },
+      {
+        "labelZh": "希望怎么处理",
+        "hintZh": "礼貌地提要求：一个具体的办法（新的一副，或者退款），用 Could you…? 或 I'd like…",
+        "bank": [
+          "Could you send me a new pair, please?",
+          "I'd like a refund, please.",
+          "Could I get a refund?"
+        ]
+      },
+      {
+        "labelZh": "道谢和结尾",
+        "hintZh": "道谢，说你等对方回复；然后另起一行写结束语，再换一行写你的名字。",
+        "bank": [
+          "Thank you for your help.",
+          "I'm looking forward to your reply.",
+          "Best,",
+          "Thanks,"
+        ]
+      }
+    ],
+    "minWords": 60,
+    "maxWords": 80,
+    "checklistZh": [
+      "称呼单独一行，后面用逗号：Hello Customer Service,",
+      "说清楚买了什么、哪天买的（订单号更好）",
+      "用过去进行时说出了问题时你在做什么：I was listening to music, and…",
+      "用 which / that 说明是哪一样东西：the headphones that I bought",
+      "提出一个具体的要求，语气礼貌：Could you…? / I'd like a refund.（不写 Give me my money.）",
+      "最后道谢，结束语单独一行，下一行写你的名字",
+      "写了主题，一看就知道出了什么问题",
+      "句首和 I 大写，全部用英文标点，60–80 词"
+    ],
+    "anchors": {
+      "fail": {
+        "en": "Hello Customer Service,\n\nI buy headphones from your store. They are very bad. Yesterday I listened music, the sound suddenly stopped. I turned off them and turned on them again, but it is not work. Your headphones is terrible and I am very angry. Give me my money back now.\n\nLee",
+        "noteZh": "对方知道你不满意，可是不知道该怎么帮你，语气也太冲。① 先说清楚买了什么、哪天买的：I bought a pair of headphones from your online store on June 2nd.（buy 的过去式是 bought）。② 说问题发生时你在做什么，用过去进行时：I was listening to music, and suddenly the sound stopped.（listen 后面要有 to）。③ 代词放在短语动词中间：I turned them off and turned them back on.；「用不了」说 They aren't working.。④ They are very bad. / Your headphones is terrible and I am very angry. / Give me my money back now. 只是在发脾气，对方很难帮你；改成礼貌、具体的要求：Could you send me a new pair, or could I get a refund?。⑤ 名字前面加结束语 Best,，也别忘了写主题。"
+      },
+      "pass": {
+        "en": "Hello Customer Service,\n\nI bought a pair of headphones from your online store on June 2nd. My order number is 48105.\n\nI'm afraid there's a problem with them. Last night I was listening to music, and suddenly the sound stopped. I turned them off and turned them back on, but they still aren't working.\n\nCould you send me a new pair, please? Thank you for your help.\n\nBest,\nLee",
+        "noteZh": "达标：称呼、正文、结束语和名字都在；买了什么、哪天买的、订单号都写了；用过去进行时 I was listening… 说出问题，turned them off / turned them back on 代词放得对；用 Could you…, please? 提出具体要求，语气礼貌。可以用 that / which 把句子连起来，或者再给对方一个选择（退款）。"
+      },
+      "good": {
+        "en": "Hello Customer Service,\n\nI'm afraid there's a problem with the headphones that I bought from your online store on June 2nd. My order number is 48105.\n\nLast night I was listening to music, and suddenly the sound stopped. Now they keep turning off. I charged them and turned them back on, but they still aren't working.\n\nCould you send me a new pair, or could I get a refund? Thank you for your help.\n\nBest,\nLee",
+        "noteZh": "优秀：第一句就用 the headphones that I bought… 说清楚是哪一样东西出了问题；过去进行时说出事的时候在做什么，keep turning off 说现在还一直这样；短语动词 turned them back on 代词放得对；最后给了两个办法让对方选，礼貌又具体，客服一看就知道怎么帮你。"
+      }
+    },
+    "feedbackFocusZh": [
+      "邮件格式：称呼（Hello Customer Service,）、正文、结束语和署名各占一行，有主题",
+      "投诉的礼貌说法：I'm afraid there's a problem with…、Could you…? / Could I get a refund?",
+      "过去进行时说出问题：I was listening to music, and suddenly…",
+      "定语从句 that / which 说清楚是哪一样东西：the headphones that I bought",
+      "短语动词和代词的位置：turn them off, turn them back on",
+      "语气是否礼貌、具体，有没有发脾气或像命令的句子"
+    ]
   }
 ]

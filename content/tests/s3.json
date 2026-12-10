@@ -1,0 +1,36 @@
+{
+  "id": "test_s3",
+  "stage": 3,
+  "titleZh": "S3 关卡：计划、比较与办事",
+  "minutes": 45,
+  "passTotal": 0.7,
+  "retestDays": 3,
+  "softUnlock": { "fails": 2, "days": 7 },
+  "sections": [
+    { "id": "vocab", "titleZh": "词汇、短语和语块", "skill": "vocab", "count": 50, "draw": { "s1": 5, "s2": 15, "s3": 30 } },
+    { "id": "grammar-core", "titleZh": "核心语法：将来、比较、情态、过去进行、条件句、定语从句", "skill": "grammar", "bank": "s3", "tags": ["future", "comparison", "modal", "past-continuous", "conditional", "relative"], "count": 24, "passSub": 0.65 },
+    { "id": "grammar", "titleZh": "其他语法：冠词、问句、副词、动词用法、搭配、短语动词和话语标记", "skill": "grammar", "bank": "s3", "tags": ["article", "question", "adverb", "verb-pattern", "collocation", "negative-question", "phrasal-verb", "connector"], "count": 16, "passSub": 0.65 },
+    { "id": "appropriate", "titleZh": "怎么说更得体", "skill": "appropriate", "bank": "s3", "count": 5 },
+    { "id": "listening", "titleZh": "听力：6 段对话", "skill": "dialogue", "bank": "s3", "count": 6, "rate": 0.95 },
+    { "id": "reading", "titleZh": "阅读：3 篇短文", "skill": "reading", "bank": "s3", "passages": 3, "count": 15 },
+    { "id": "writing", "titleZh": "写作：一封约 70 词的邀请或回复邮件", "skill": "email", "bank": "s3", "count": 8, "passSub": 0.75 },
+    { "id": "speaking", "titleZh": "口语：朗读 5 句 + 2 个情景应答（自评，不计分）", "skill": "speaking", "bank": "s3", "count": 7 }
+  ],
+  "tagCards": {
+    "future": ["g_going_to", "g_present_cont_future", "g_will_offers", "g_probably_could"],
+    "comparison": ["g_comparatives", "g_superlatives", "g_as_as", "g_one_ones"],
+    "modal": ["g_should", "g_have_to_must", "g_dont_have_to_cant"],
+    "past-continuous": ["g_past_continuous", "g_when_while"],
+    "conditional": ["g_first_conditional"],
+    "relative": ["g_relative_who", "g_relative_which_that"],
+    "article": ["g_articles_generic", "g_articles_fixed"],
+    "question": ["g_question_forms", "g_subject_questions"],
+    "adverb": ["g_adverbs_ly"],
+    "verb-pattern": ["g_verb_to_do", "g_verb_doing", "g_suggestions", "g_invitations"],
+    "collocation": ["g_make_do_take_have"],
+    "negative-question": ["g_negative_questions"],
+    "phrasal-verb": ["g_phrasal_verbs_2"],
+    "connector": ["g_discourse_markers"],
+    "register": ["g_phone_language", "g_suggestions", "g_invitations"]
+  }
+}

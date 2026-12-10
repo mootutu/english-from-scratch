@@ -1,0 +1,154 @@
+{
+  "id": "s3-u6-l1",
+  "stage": 3,
+  "unit": 6,
+  "order": 26,
+  "titleZh": "那个人是谁",
+  "titleEn": "Who's the man who's talking to Ben?",
+  "canDo": [
+    "我能用 who 从句说清楚是哪一个人：He's the engineer who's working with us.",
+    "我能用 tall、curly hair、beard 说一个人的长相，用 outgoing、shy、kind、honest 说一个人的性格。",
+    "朋友想认识一个人时，我能主动说 Come on, I'll introduce you.，帮他们介绍。"
+  ],
+  "dialogue": {
+    "titleZh": "星期六晚上，在 Tom 的欢迎聚会上",
+    "lines": [
+      { "speaker": "A", "name": "Mia", "en": "This is a great party! Lee, who's the man who's talking to Ben?", "zh": "这个聚会真不错！Lee，在和 Ben 说话的那个男的是谁？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "That's Tom. He's the engineer who's working with us.", "zh": "那是 Tom。他就是和我们一起工作的那位工程师。", "say": null,
+        "alts": ["That's Tom. He's the engineer who works with us.", "It's Tom. He's the engineer who's working with us.", "That's Tom. He is the engineer who is working with us."],
+        "choices": [
+          { "en": "That's Tom. He's the engineer who's working with us.", "level": "good", "noteZh": "先说名字，再用 who 从句说明他是谁、和你什么关系，Mia 一下就知道他是谁了。" },
+          { "en": "Tom. Engineer. Work with us.", "level": "blunt", "noteZh": "意思差不多，可只有几个词，Work with us 也不成句，像在念名单，听起来不像在给朋友介绍一个人。" },
+          { "en": "He's the man who's talking to Ben.", "level": "wrong", "noteZh": "这句只是把 Mia 的问题重复了一遍，她还是不知道这个人是谁。" }
+        ]
+      },
+      { "speaker": "A", "name": "Mia", "en": "Oh, the new engineer from San Francisco! What's he like?", "zh": "哦，就是从旧金山来的那位新工程师！他这个人怎么样？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "He's really outgoing. He loves meeting new people, and he's very honest.", "zh": "他特别外向，很喜欢认识新朋友，而且人很诚实。", "say": null,
+        "alts": ["He's very outgoing. He loves meeting new people, and he's really honest.", "He's really outgoing. He likes meeting new people, and he's very honest."]
+      },
+      { "speaker": "A", "name": "Mia", "en": "He seems nice. And who's the young man with the beard? He's very quiet.", "zh": "他看起来人不错。那个留胡子的年轻人是谁？他好安静。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "He's a colleague who works in my department. He's a little shy, but he's very kind.", "zh": "他是我部门里的一位同事。他有点害羞，不过人特别好。", "say": null,
+        "alts": ["He's a colleague who works in my department. He's a bit shy, but he's very kind.", "He's a colleague who works in my department. He's a little shy, but he's really kind."]
+      },
+      { "speaker": "A", "name": "Mia", "en": "Look, Tom and Ben look like brothers. They're both tall, and they both have curly hair!", "zh": "你看，Tom 和 Ben 长得像兄弟俩。两个人都高高的，都是卷头发！", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "That's true! But Ben is much calmer. Tom is the one who talks to everyone.", "zh": "还真是！不过 Ben 沉稳多了。Tom 是那种跟谁都能聊的人。", "say": null,
+        "alts": ["You're right! But Ben is much calmer. Tom is the one who talks to everyone.", "That's true! But Ben is a lot calmer. Tom is the one who talks to everyone."]
+      },
+      { "speaker": "A", "name": "Mia", "en": "I'd like to meet Tom. He looks friendly.", "zh": "我想认识一下 Tom。他看起来挺友善的。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Come on, I'll introduce you.", "zh": "来吧，我给你们介绍一下。", "say": null,
+        "alts": ["Come on. I'll introduce you.", "Sure. Come on, I'll introduce you.", "Come with me. I'll introduce you."],
+        "choices": [
+          { "en": "Come on, I'll introduce you.", "level": "good", "noteZh": "主动带 Mia 过去，用 I'll 当场答应帮她介绍，又热情又自然。" },
+          { "en": "Go and talk to him.", "level": "blunt", "noteZh": "祈使句，像是把 Mia 推过去让她自己去搭话，你没有帮她介绍，她会有点尴尬。" },
+          { "en": "Come on, introduce me to him.", "level": "wrong", "noteZh": "意思反了：变成请 Mia 把你介绍给 Tom。可你早就认识 Tom，想认识他的是 Mia。" }
+        ]
+      }
+    ]
+  },
+  "roleplay": {
+    "learner": "B",
+    "sceneZh": "你是 Lee。星期六晚上，大家给新同事 Tom 开欢迎聚会。你的朋友 Mia 不认识这里的人，她一个一个地问你谁是谁。",
+    "goalsZh": ["用 who 从句说清楚 Tom 是谁：He's the engineer who's working with us.", "说说 Tom 和另一位同事的性格", "Mia 想认识 Tom，主动给他们介绍"]
+  },
+  "newItems": {
+    "A": ["ch_whats_he_like", "ch_he_seems_nice", "ch_ill_introduce_you", "lx_tall", "lx_hair", "lx_curly", "lx_outgoing", "lx_introduce"],
+    "B": ["lx_young", "lx_beard", "lx_shy", "lx_kind", "lx_honest", "lx_calm", "lx_look_like", "lx_personality"]
+  },
+  "grammarCardId": "g_relative_who",
+  "pron": {
+    "titleZh": "who 从句和名词连成一个意群",
+    "pointsZh": [
+      "who 从句紧跟在名词后面，和名词连成一个意群，中间不停顿：the MAN who's TALKing to BEN ｜ is TOM. 停顿放在整个意群说完以后。",
+      "who's 是 who is 的缩写，读 /huːz/。从句里的 who's 读得轻、读得快，重音落在后面的动词和名词上：the ENgineer who's WORKing with us.",
+      "Who's the man who's talking to Ben? 里有两个 who's：第一个是问「谁」，读得清楚一点；第二个在从句里，轻轻带过。",
+      "说性格和长相时，形容词重读：He's REALly OUTgoing. He's a LITtle SHY, but he's VERy KIND."
+    ],
+    "examples": [
+      { "en": "Who's the man who's talking to Ben?", "ipa": "/ˈhuːz ðə ˈmæn huz ˈtɔːkɪŋ tə ˈben/" },
+      { "en": "He's the engineer who's working with us.", "ipa": "/hiz ði ˌendʒɪˈnɪr huz ˈwɝːkɪŋ wɪð əs/" },
+      { "en": "He's a colleague who works in my department.", "ipa": "/hiz ə ˈkɑːliːɡ hu ˈwɝːks ɪn maɪ dɪˈpɑːrtmənt/" },
+      { "en": "Come on, I'll introduce you.", "ipa": "/ˌkʌm ˈɑːn | aɪl ˌɪntrəˈduːs ju/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s3-u6-l1-e1", "day": "A", "type": "listenPick", "itemId": "ch_whats_he_like", "optionIds": ["ch_whats_he_like", "ch_whats_his_name", "ch_whats_it_like", "ch_what_do_you_do"], "explainZh": "What's he like? 问的是「他这个人怎么样」，回答说性格。What's his name? 问名字，What do you do? 问工作。", "tag": "listening" },
+    { "id": "s3-u6-l1-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "tall", "right": "高的" },
+      { "left": "hair", "right": "头发" },
+      { "left": "curly", "right": "卷的（头发）" },
+      { "left": "outgoing", "right": "外向的" },
+      { "left": "introduce", "right": "介绍" }
+    ], "tag": "vocab" },
+    { "id": "s3-u6-l1-e3", "day": "A", "type": "choice", "prompt": "聚会上朋友问你 What's he like?，你想说说这个人的性格。你说：", "options": ["He's very outgoing. He talks to everyone.", "His name is Tom.", "He's an engineer."], "answer": 0, "explainZh": "What's he like? 问性格，所以说 He's very outgoing. 名字和工作回答的是 What's his name? 和 What does he do?", "tag": "chunk" },
+    { "id": "s3-u6-l1-e4", "day": "A", "type": "choice", "prompt": "你的朋友想认识你的新同事。你主动说：", "options": ["Come on, I'll introduce you.", "He seems nice.", "Nice to meet you, too."], "answer": 0, "explainZh": "I'll introduce you. 是「我来给你们介绍一下」，用 will 当场答应帮忙。He seems nice. 是说对一个人的印象；Nice to meet you, too. 是回答别人的 Nice to meet you.", "tag": "chunk" },
+    { "id": "s3-u6-l1-e5", "day": "A", "type": "builder", "zh": "他就是和我们一起工作的那位工程师。", "words": ["He's", "the", "engineer", "who's", "working", "with", "us."], "extra": ["he", "what"], "explainZh": "先说 the engineer，再用 who's working with us 说明是哪位工程师。who 已经代替了 he，后面不再加 he。", "tag": "relative" },
+    { "id": "s3-u6-l1-e6", "day": "A", "type": "choice", "prompt": "Tom and Ben are both tall, and they both have ___ hair.", "options": ["curly", "outgoing", "tall"], "answer": 0, "explainZh": "curly hair 是卷头发。outgoing 说性格，tall 说个子，都不能用来说头发。", "tag": "vocab" },
+
+    { "id": "s3-u6-l1-e7", "day": "B", "type": "choice", "prompt": "Tom is the engineer ___ is working with us.", "options": ["who", "he", "what"], "answer": 0, "explainZh": "说明前面的人（the engineer）是哪一个，用 who 开头的从句：the engineer who is working with us。不能用 he，那样就成了两个句子挤在一起。", "tag": "relative" },
+    { "id": "s3-u6-l1-e8", "day": "B", "type": "choice", "prompt": "I have a colleague who ___ in my department.", "options": ["works", "work", "working"], "answer": 0, "explainZh": "who 代替的是 a colleague（一个人），所以动词按单数加 -s：who works。前面是复数时才不加：colleagues who work…", "tag": "relative" },
+    { "id": "s3-u6-l1-e9", "day": "B", "type": "cloze", "sentence": "The man ___ is talking to Ben is Tom.", "answers": ["who", "that"], "hintZh": "空格后面的半句在说明 the man 是哪一个人。", "explainZh": "the man who is talking to Ben（在和 Ben 说话的那个男人）。说明人用 who，口语里也可以用 that。整个意群 The man who is talking to Ben 是句子的主语，后面再接 is Tom。", "tag": "relative" },
+    { "id": "s3-u6-l1-e10", "day": "B", "type": "combine", "parts": ["I have a friend.", "She works at a hospital."], "instructionZh": "用 who 把两句合成一句：我有一个在医院工作的朋友。", "answers": ["I have a friend who works at a hospital.", "I have a friend that works at a hospital.", "I have a friend who works in a hospital.", "I have a friend that works in a hospital."], "hintZh": "who 代替第二句的 She，放在 a friend 后面。", "explainZh": "把 She 换成 who，整句跟在 a friend 后面：a friend who works at a hospital。who 后面不再加 she；works 的 -s 保留，因为 a friend 是一个人。", "tag": "relative" },
+    { "id": "s3-u6-l1-e11", "day": "B", "type": "combine", "parts": ["That's the man.", "He fixes my computer."], "instructionZh": "用 who 把两句合成一句：那就是帮我修电脑的那个人。", "answers": ["That's the man who fixes my computer.", "That's the man that fixes my computer.", "That is the man who fixes my computer.", "That is the man that fixes my computer."], "hintZh": "He 换成什么？放在哪个名词后面？", "explainZh": "He 换成 who，放在 the man 后面：the man who fixes my computer。中文「帮我修电脑的那个人」说明在前，英语说明在后。", "tag": "relative" },
+    { "id": "s3-u6-l1-e12", "day": "B", "type": "combine", "parts": ["The woman is very kind.", "She lives next door."], "instructionZh": "用 who 把两句合成一句：住在隔壁的那个女人人很好。", "answers": ["The woman who lives next door is very kind.", "The woman that lives next door is very kind."], "hintZh": "从句紧跟在 The woman 后面，is very kind 放在最后。", "explainZh": "说明的是句首的 The woman，所以从句放在句子中间：The woman who lives next door ｜ is very kind。who lives next door 和 the woman 连成一个意群，再接 is。", "tag": "relative" },
+    { "id": "s3-u6-l1-e13", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "young", "right": "年轻的" },
+      { "left": "beard", "right": "胡子" },
+      { "left": "shy", "right": "害羞的" },
+      { "left": "honest", "right": "诚实的" },
+      { "left": "calm", "right": "冷静的" }
+    ], "explainZh": "honest 的 h 不发音，读 /ˈɑːnɪst/，所以前面用 an：an honest man。calm 的 l 也不发音，读 /kɑːm/。", "tag": "vocab" },
+    { "id": "s3-u6-l1-e14", "day": "B", "type": "choice", "prompt": "What does your new colleague look like? — ___", "options": ["He's tall, and he has a beard.", "He's kind and very honest.", "He likes basketball."], "answer": 0, "explainZh": "What does he look like? 问长相，回答个子、头发、胡子：He's tall, and he has a beard. 性格用 What's he like? 问；喜欢什么用 What does he like? 问。", "tag": "vocab" },
+    { "id": "s3-u6-l1-e15", "day": "B", "type": "choice", "prompt": "What's she like? — ___", "options": ["She's outgoing, and she's very kind.", "She has long curly hair.", "She likes tea."], "answer": 0, "explainZh": "What's she like? 里的 like 是「像……样」，问的是性格，所以答 outgoing、kind 这类词。头发是长相（look like），likes tea 是爱好。", "tag": "vocab" },
+    { "id": "s3-u6-l1-e16", "day": "B", "type": "appropriate", "situationZh": "新同事 Tom 走过来，你想把他介绍给你的朋友 Mia。", "prompt": null, "options": [
+      { "en": "Mia, this is Tom. He's the engineer who's working with us.", "level": "good", "noteZh": "先说名字，再用 who 从句说一句他是谁，两个人马上就有话可聊。" },
+      { "en": "This is Tom.", "level": "blunt", "noteZh": "只说了名字，没说他是谁，Mia 不知道接下来该聊什么。" },
+      { "en": "Tom, this is Mia. She's the engineer who's working with us.", "level": "wrong", "noteZh": "把两个人说反了：Mia 是护士，工程师是 Tom，Tom 会以为 Mia 是新同事。" }
+    ], "tag": "register" },
+
+    { "id": "s3-u6-l1-e17", "day": "C", "type": "dictation", "text": "He's the engineer who's working with us.", "hintZh": "七个词，说 Tom 是谁。", "explainZh": "两个 's 都别漏：He's = He is，who's = who is。who's 在从句里读得很轻，但要写出来。", "tag": "dictation" },
+    { "id": "s3-u6-l1-e18", "day": "C", "type": "dictation", "text": "Who's the tall man with the beard?", "hintZh": "七个词，问一个人是谁。", "explainZh": "with the beard 是「留着胡子的」，放在 man 后面，和 who 从句一样，说明在名词后面。beard 读 /bɪrd/。", "tag": "dictation" },
+    { "id": "s3-u6-l1-e19", "day": "C", "type": "transform", "from": "Tom is outgoing and honest.", "instructionZh": "改成问句，问 Tom 的性格：Tom 这个人怎么样？", "answers": ["What's Tom like?", "What is Tom like?"], "hintZh": "用 What … like? 问性格。", "explainZh": "问一个人的性格说 What's Tom like?，like 在句末，不说 How is Tom like?。问长相才说 What does Tom look like?", "tag": "question" },
+    { "id": "s3-u6-l1-e20", "day": "C", "type": "choice", "prompt": "读物里，Mia 和 Tom 在聚会上聊了什么？", "options": ["跑步", "电脑", "旧金山的天气"], "answer": 0, "explainZh": "读物里说：Tom and Mia talked about running, and they laughed a lot. 修电脑的是 Lee 部门里那位留胡子的同事。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Tom's welcome party",
+    "titleZh": "Tom 的欢迎聚会",
+    "sentences": [
+      { "en": "On Saturday evening, the team had a welcome party for Tom.", "zh": "星期六晚上，团队给 Tom 开了个欢迎聚会。" },
+      { "en": "Tom is the engineer who came from San Francisco last month.", "zh": "Tom 就是上个月从旧金山来的那位工程师。" },
+      { "en": "He is tall, and he has curly hair and a big smile.", "zh": "他个子高高的，卷头发，总是笑得很开心。" },
+      { "en": "He looks young, but he is a very good engineer.", "zh": "他看起来很年轻，不过是个很厉害的工程师。" },
+      { "en": "Tom is outgoing, so he talked to everyone at the party.", "zh": "Tom 性格外向，所以聚会上他跟每个人都聊了。" },
+      { "en": "Lee's friend Mia came, too. She is a nurse who works at night, so she doesn't often go to parties.", "zh": "Lee 的朋友 Mia 也来了。她是个上夜班的护士，所以不常参加聚会。" },
+      { "en": "At first, she was a little shy.", "zh": "一开始，她有点害羞。" },
+      { "en": "Then Lee introduced her to Tom.", "zh": "后来 Lee 把她介绍给了 Tom。" },
+      { "en": "Tom and Mia talked about running, and they laughed a lot.", "zh": "Tom 和 Mia 聊起了跑步，两个人笑个不停。" },
+      { "en": "There was also a man who works in Lee's department.", "zh": "还有一位在 Lee 部门工作的同事。" },
+      { "en": "He has a beard, and he is very quiet.", "zh": "他留着胡子，话很少。" },
+      { "en": "He is the person who fixes everyone's computers, and he is always calm and kind.", "zh": "大家的电脑都是他修的，他总是不慌不忙，对人也很好。" },
+      { "en": "After the party, Mia said, \"Your team is great. Everyone is so friendly and honest.\"", "zh": "聚会结束后，Mia 说：「你们团队真好。大家都那么友善、那么实在。」" },
+      { "en": "Lee thinks a good team needs good engineers and good personalities, too.", "zh": "Lee 觉得，一个好团队要有好工程师，也要有好性格的人。" }
+    ]
+  },
+  "output": {
+    "promptZh": "说或写 3–4 句话，介绍你的一位朋友或同事：他 / 她是谁、长什么样、性格怎么样。至少用 1 次 who 从句。",
+    "templates": ["___ is my friend who ___.", "He / She is ___, and he / she has ___ hair.", "He / She is very ___, but he / she is a little ___.", "He / She is the person who ___."],
+    "checklistZh": [
+      "who 从句紧跟在它说明的人后面：a friend who lives in Seattle",
+      "who 后面的动词跟着前面的人变：一个人加 -s（a friend who works…）",
+      "who 后面不再加 he / she",
+      "长相用 has：He has curly hair. 性格用 is：She is outgoing.",
+      "至少说一个长相、一个性格"
+    ],
+    "anchors": {
+      "fail": { "en": "My friend is a teacher who she work at a school. She is curly hair. She very kind.", "noteZh": "who 后面多了 she，work 要加 -s（who works）；头发要用 has（She has curly hair.）；She very kind 漏了 is。" },
+      "pass": { "en": "Nina is a friend who teaches English. She is tall, and she has long hair. She is very outgoing.", "noteZh": "达标：用 who 从句说明是哪个朋友，动词加了 -s；长相用 has，性格用 is。" },
+      "good": { "en": "Nina is a friend who helps me with my English every week. She is tall, and she has long curly hair. She is very outgoing and honest, so she always tells me about my mistakes. Her brother is a little shy, but he is the person who makes the best coffee in Chengdu!", "noteZh": "优秀：两个 who 从句都放在名词后面，动词跟着人变；长相、性格都有，还用 so 说了结果，把朋友写得很具体。" }
+    }
+  }
+}

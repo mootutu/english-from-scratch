@@ -1,0 +1,155 @@
+{
+  "id": "s3-u2-l2",
+  "stage": 3,
+  "unit": 2,
+  "order": 7,
+  "titleZh": "最好吃的火锅",
+  "titleEn": "The best hot pot in Chengdu",
+  "canDo": [
+    "我能用最高级说「最……」：It's the most popular restaurant in Chengdu. It has the best reviews.",
+    "我能看懂网上的饭馆点评，说出服务、分量、干不干净和价格。",
+    "我能推荐一家饭馆并说出理由；朋友有顾虑时，我能先说 Don't worry，再给出办法。"
+  ],
+  "dialogue": {
+    "titleZh": "星期三中午，在咖啡店里看网上的点评",
+    "lines": [
+      { "speaker": "A", "name": "Ben", "en": "My parents are coming from Canada next week. Can you help me choose a hot pot restaurant?", "zh": "我爸妈下周从加拿大过来。你能帮我挑一家火锅店吗？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Sure. Let's look at the reviews. This one is the most popular in Chengdu.", "zh": "当然。我们看看点评吧。这家是成都最火的。", "say": null,
+        "alts": ["Sure. Let's look at the reviews online. This one is the most popular in Chengdu.", "Sure. Let's look at the reviews. This one is the most popular restaurant in Chengdu.", "Of course. Let's look at the reviews. This one is the most popular in Chengdu."]
+      },
+      { "speaker": "A", "name": "Ben", "en": "It's the most popular, but it's also the most expensive. And the service is slow.", "zh": "它是最火的，可也是最贵的。而且服务很慢。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "That's a good point. How about this one? It has the best reviews.", "zh": "有道理。这家怎么样？它的评价最好。", "say": null,
+        "alts": ["Good point. How about this one? It has the best reviews.", "That's a good point. What about this one? It has the best reviews."],
+        "choices": [
+          { "en": "That's a good point. How about this one? It has the best reviews.", "level": "good", "noteZh": "先认可 Ben 的顾虑，再用 How about…? 推荐另一家，还说出了理由：评价最好。" },
+          { "en": "This one. Book it.", "level": "blunt", "noteZh": "意思也是推荐这家，可是只有几个词，还用祈使句让 Ben 去订，像在替他做决定。" },
+          { "en": "Did you eat at this one? It has the best reviews.", "level": "wrong", "noteZh": "Did you eat at…? 问的是 Ben 以前去没去过这家，他会以为你在问他的经历，不是在推荐。" }
+        ]
+      },
+      { "speaker": "A", "name": "Ben", "en": "Five stars! But my mom is a vegetarian, and she can't eat spicy food.", "zh": "五星！不过我妈吃素，而且她不能吃辣。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Don't worry. They have a mild soup and a lot of vegetables, too.", "zh": "别担心。他们也有不辣的锅底，还有很多蔬菜。", "say": null,
+        "alts": ["Don't worry. They also have a mild soup and a lot of vegetables.", "Don't worry. They have a mild soup, and a lot of vegetables, too."],
+        "choices": [
+          { "en": "Don't worry. They have a mild soup and a lot of vegetables, too.", "level": "good", "noteZh": "先用 Don't worry 让 Ben 放心，再告诉他有不辣的锅底和很多蔬菜，正好解决他的担心。" },
+          { "en": "Then order the mild soup.", "level": "blunt", "noteZh": "祈使句像在命令 Ben 怎么点菜，也没有先回应他的担心。" },
+          { "en": "Don't worry. They don't have a mild soup.", "level": "wrong", "noteZh": "说成了「他们没有不辣的锅底」，Ben 会更担心，以为这家不适合他妈妈。" }
+        ]
+      },
+      { "speaker": "A", "name": "Ben", "en": "Great. What about the portions? My dad eats a lot.", "zh": "太好了。分量怎么样？我爸很能吃。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "The portions are huge, and it's the cleanest restaurant on the street.", "zh": "分量特别大，而且它是这条街上最干净的饭馆。", "say": null,
+        "alts": ["The reviews say the portions are huge, and it's the cleanest restaurant on the street.", "The portions are huge. And it's the cleanest restaurant on the street."]
+      },
+      { "speaker": "A", "name": "Ben", "en": "Good choice! It isn't the cheapest, but it's the best.", "zh": "选得好！它不是最便宜的，但是最好的。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "I think so, too. Why don't you book a table for Saturday?", "zh": "我也这么觉得。你订个星期六的位子吧？", "say": null,
+        "alts": ["I think so, too. How about booking a table for Saturday?", "I think so, too. Let's book a table for Saturday."]
+      }
+    ]
+  },
+  "roleplay": {
+    "learner": "B",
+    "sceneZh": "你是 Lee。Ben 的爸妈下周从加拿大来成都，他想请他们吃火锅。你们一起在手机上看网上的点评，你帮他选饭馆。",
+    "goalsZh": ["用最高级说出饭馆的特点：the most popular, the best reviews", "用 How about…? 推荐一家，并说出理由", "Ben 担心太辣时，先让他放心，再说有什么可选", "最后建议他订位子"]
+  },
+  "newItems": {
+    "A": ["ch_i_think_so", "ch_thats_a_good_point", "ch_good_choice", "lx_review", "lx_popular", "lx_star", "lx_service", "lx_portion"],
+    "B": ["lx_vegetarian", "lx_mild", "lx_clean_adj", "lx_dirty", "lx_convenient", "lx_huge", "lx_choose", "lx_customer"]
+  },
+  "grammarCardId": "g_superlatives",
+  "pron": {
+    "titleZh": "最高级里的 the 读得轻，重音在形容词上",
+    "pointsZh": [
+      "最高级前面的 the 弱读：辅音前读 /ðə/（the best），元音前读 /ði/（the oldest）。the 很轻，重音落在后面的形容词上：the BIGgest，the CLEANest。",
+      "-est 读 /ɪst/，最后的 /st/ 要连着发出来，后面不要加元音：cleanest /ˈkliːnɪst/、biggest /ˈbɪɡɪst/。",
+      "the most + 长形容词时，most 比形容词轻，重音放在形容词的重读音节上：the most POPular，the most exPENsive。",
+      "best 后面紧跟辅音开头的词时，t 常常轻得几乎听不见：the bes(t) reVIEWS。听的时候别以为少了一个词。"
+    ],
+    "examples": [
+      { "en": "It's the most popular, but it's the most expensive, too.", "ipa": "/ɪts ðə moʊst ˈpɑːpjələr bət ɪts ðə moʊst ɪkˈspensɪv tuː/" },
+      { "en": "It has the best reviews.", "ipa": "/ɪt hæz ðə ˈbes(t) rɪˈvjuːz/" },
+      { "en": "It's the cleanest restaurant on the street.", "ipa": "/ɪts ðə ˈkliːnɪst ˈrestərɑːnt ɑːn ðə ˈstriːt/" },
+      { "en": "It isn't the cheapest, but I think it's the best.", "ipa": "/ɪt ˈɪzənt ðə ˈtʃiːpɪst bət aɪ ˈθɪŋk ɪts ðə ˈbest/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s3-u2-l2-e1", "day": "A", "type": "listenPick", "itemId": "ch_thats_a_good_point", "optionIds": ["ch_thats_a_good_point", "ch_good_idea", "ch_good_choice", "ch_thats_too_bad"], "explainZh": "That's a good point. 是「有道理」，回应对方说的理由。Good idea. 是「好主意」，Good choice. 是「选得好」，That's too bad. 是「太遗憾了」。", "tag": "listening" },
+    { "id": "s3-u2-l2-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "review", "right": "评价；点评" },
+      { "left": "popular", "right": "受欢迎的" },
+      { "left": "star", "right": "星；（评分的）星级" },
+      { "left": "service", "right": "服务" },
+      { "left": "portion", "right": "（一份饭菜的）分量" }
+    ], "tag": "vocab" },
+    { "id": "s3-u2-l2-e3", "day": "A", "type": "choice", "prompt": "朋友问：Is this restaurant good? 你觉得是，但没去过。你说：", "options": ["I think so.", "I think yes.", "I think."], "answer": 0, "explainZh": "「我觉得是」英语说 I think so.。不说 I think yes.，也不能只说 I think.。", "tag": "chunk" },
+    { "id": "s3-u2-l2-e4", "day": "A", "type": "choice", "prompt": "Ben 选了一家评价最好的饭馆。你夸他：", "options": ["Good choice!", "Good luck!", "Lucky you."], "answer": 0, "explainZh": "称赞别人选得好说 Good choice!。Good luck! 是「祝你好运」，Lucky you. 是「你真走运」。", "tag": "chunk" },
+    { "id": "s3-u2-l2-e5", "day": "A", "type": "builder", "zh": "它是成都最受欢迎的饭馆。", "words": ["It's", "the", "most", "popular", "restaurant", "in", "Chengdu."], "extra": ["more", "of"], "explainZh": "最高级：the most + 长形容词。「在成都」这个范围用 in Chengdu，不用 of。", "tag": "comparison" },
+
+    { "id": "s3-u2-l2-e6", "day": "B", "type": "choice", "prompt": "This is the ___ restaurant on the street.", "options": ["cleanest", "most clean", "cleaner"], "answer": 0, "explainZh": "clean 是短词，最高级加 -est：the cleanest。前面有 the、后面说范围 on the street，用最高级。", "tag": "comparison" },
+    { "id": "s3-u2-l2-e7", "day": "B", "type": "choice", "prompt": "It's the ___ hot pot restaurant in Chengdu.", "options": ["most expensive", "expensivest", "more expensive"], "answer": 0, "explainZh": "expensive 是长词，最高级在前面加 most：the most expensive。-est 只加在短词后面。", "tag": "comparison" },
+    { "id": "s3-u2-l2-e8", "day": "B", "type": "cloze", "sentence": "Five stars! This restaurant has the ___ reviews in Chengdu.", "answers": ["best"], "hintZh": "good 的最高级，不是加 -est。", "explainZh": "good → better → the best。五星的评价就是 the best reviews。", "tag": "comparison" },
+    { "id": "s3-u2-l2-e9", "day": "B", "type": "cloze", "sentence": "The food is cold, and the service is slow. It's the ___ restaurant on this street.", "answers": ["worst"], "hintZh": "bad 的最高级。", "explainZh": "bad → worse → the worst。饭菜凉、服务慢，是这条街上最差的饭馆。", "tag": "comparison" },
+    { "id": "s3-u2-l2-e10", "day": "B", "type": "choice", "prompt": "It's the biggest restaurant ___ Chengdu.", "options": ["in", "of", "than"], "answer": 0, "explainZh": "在一个地方的范围里「最……」，用 in：the biggest restaurant in Chengdu。of 用在一组东西前面（the biggest of the three）；than 只跟比较级用。", "tag": "comparison" },
+    { "id": "s3-u2-l2-e11", "day": "B", "type": "transform", "from": "This restaurant is popular.", "instructionZh": "改成最高级：这家是成都最受欢迎的饭馆。用 in Chengdu 结尾。", "answers": ["This restaurant is the most popular in Chengdu.", "This restaurant is the most popular restaurant in Chengdu.", "This is the most popular restaurant in Chengdu."], "hintZh": "popular 是长词；the 别忘了。", "explainZh": "长词的最高级是 the most + 形容词：the most popular。范围「在成都」放在最后：in Chengdu。", "tag": "comparison" },
+    { "id": "s3-u2-l2-e12", "day": "B", "type": "transform", "from": "This portion is bigger than that one.", "instructionZh": "现在桌上有三份。改成最高级：这一份是三份里最大的。用 of the three 结尾。", "answers": ["This portion is the biggest of the three.", "This is the biggest portion of the three.", "This portion is the biggest one of the three."], "hintZh": "big 变最高级时，最后的 g 怎么写？", "explainZh": "比两个用比较级 bigger than，比三个用最高级 the biggest。big 以一个元音加一个辅音结尾，双写 g 再加 -est；「三份里」用 of the three。", "tag": "comparison" },
+    { "id": "s3-u2-l2-e13", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "vegetarian", "right": "素食者；吃素的人" },
+      { "left": "mild", "right": "不辣的；（味道）温和的" },
+      { "left": "convenient", "right": "方便的" },
+      { "left": "huge", "right": "巨大的；特别大的" },
+      { "left": "customer", "right": "顾客；客人" }
+    ], "explainZh": "vegetarian 是「吃素的人」：My mom is a vegetarian.；mild 说菜不辣、味道温和。huge 比 big 还大，所以很少说 very huge。", "tag": "vocab" },
+    { "id": "s3-u2-l2-e14", "day": "B", "type": "choice", "prompt": "The floor is ___, and the tables aren't clean. Let's choose another restaurant.", "options": ["dirty", "mild", "convenient"], "answer": 0, "explainZh": "地板和桌子不干净，就是 dirty（脏的），它的反义词是 clean。mild 是不辣的，convenient 是方便的。", "tag": "vocab" },
+    { "id": "s3-u2-l2-e15", "day": "B", "type": "appropriate", "situationZh": "你推荐朋友去一家火锅店。朋友有点担心，因为她不能吃辣。", "prompt": "It looks great, but I can't eat spicy food.", "options": [
+      { "en": "Don't worry. They have a mild soup, too. The reviews say it's really good.", "level": "good", "noteZh": "先让朋友放心，再告诉她有不辣的锅底，还用点评说明它不错，朋友就不担心了。" },
+      { "en": "They have a mild soup. Order that.", "level": "blunt", "noteZh": "意思和好的回答一样，可是话太短，又用祈使句让朋友点什么，没先让她放心。" },
+      { "en": "Don't worry. The food there is very spicy.", "level": "wrong", "noteZh": "先说别担心，又说那里的菜很辣，朋友只会更担心，以为那家店不适合她。" }
+    ], "tag": "register" },
+
+    { "id": "s3-u2-l2-e16", "day": "C", "type": "dictation", "text": "It's the most popular, but it's the most expensive, too.", "hintZh": "十个词，说一家饭馆。", "explainZh": "the most 读得很轻，但两个词都要写出来；too 前面有逗号。", "tag": "dictation" },
+    { "id": "s3-u2-l2-e17", "day": "C", "type": "dictation", "text": "The portions are huge, and the service is good.", "hintZh": "九个词，说分量和服务。", "explainZh": "portions 是复数，-s 别漏；service 的 c 读 /s/：/ˈsɝːvɪs/。", "tag": "dictation" },
+    { "id": "s3-u2-l2-e18", "day": "C", "type": "transform", "from": "This restaurant is convenient.", "instructionZh": "我们在比较三家饭馆。改成最高级：这家是三家里最方便的。用 of the three 结尾。", "answers": ["This restaurant is the most convenient of the three.", "This restaurant is the most convenient restaurant of the three.", "This is the most convenient restaurant of the three."], "hintZh": "convenient 是长词。", "explainZh": "convenient 有四个音节，最高级是 the most convenient；「三家里」用 of the three。", "tag": "comparison" },
+    { "id": "s3-u2-l2-e19", "day": "C", "type": "transform", "from": "The service here is bad.", "instructionZh": "改成最高级：这里的服务是这条街上最差的。用 on this street 结尾。", "answers": ["The service here is the worst on this street."], "hintZh": "bad 的最高级不规则。", "explainZh": "bad → worse → the worst：The service here is the worst on this street. the 不能少。", "tag": "comparison" },
+    { "id": "s3-u2-l2-e20", "day": "C", "type": "choice", "prompt": "读物里，谁点了不辣的锅底？", "options": ["Ben 的妈妈", "Ben 的爸爸", "Lee"], "answer": 0, "explainZh": "读物里说：Ben's mom is a vegetarian, so she ordered the mild soup and a lot of vegetables. Ben 的爸爸吃的是辣锅。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Five stars",
+    "titleZh": "五星好评",
+    "sentences": [
+      { "en": "On Saturday, Ben took his parents to the hot pot restaurant, and Lee went with them.", "zh": "星期六，Ben 带爸妈去了那家火锅店，Lee 也一起去了。" },
+      { "en": "It was the busiest night of the week, and there were a lot of customers.", "zh": "那是一周里最忙的晚上，客人很多。" },
+      { "en": "But the service was fast, and the waiters were very nice.", "zh": "不过上菜很快，服务员也很好。" },
+      { "en": "Ben's mom is a vegetarian, so she ordered the mild soup and a lot of vegetables.", "zh": "Ben 的妈妈吃素，所以她点了不辣的锅底和很多蔬菜。" },
+      { "en": "\"This tofu is the best!\" she said.", "zh": "「这豆腐最好吃了！」她说。" },
+      { "en": "Ben's dad tried the spicy soup.", "zh": "Ben 的爸爸尝了辣锅。" },
+      { "en": "It was very spicy, and he drank a lot of water.", "zh": "辣得很，他喝了好多水。" },
+      { "en": "But he loved it, and he ate the biggest plate of beef on the table.", "zh": "不过他很喜欢，还吃掉了桌上最大的一盘牛肉。" },
+      { "en": "The portions were huge, so they took some food home.", "zh": "分量特别大，所以他们把一些菜打包带回家了。" },
+      { "en": "The restaurant wasn't the cheapest in Chengdu, but the price was OK.", "zh": "这家店不是成都最便宜的，不过价格还可以。" },
+      { "en": "It was clean and convenient, too.", "zh": "店里也干净，去那儿也方便。" },
+      { "en": "After dinner, Ben's dad wrote a review online.", "zh": "吃完饭，Ben 的爸爸在网上写了一条点评。" },
+      { "en": "He gave the restaurant five stars.", "zh": "他给了这家店五星。" },
+      { "en": "\"The most delicious hot pot in Chengdu!\" he wrote.", "zh": "「成都最好吃的火锅！」他写道。" },
+      { "en": "Ben smiled at Lee. \"Good choice,\" he said.", "zh": "Ben 冲 Lee 笑了笑。「选得好，」他说。" }
+    ]
+  },
+  "output": {
+    "promptZh": "给朋友推荐你家附近的一家饭馆。说或写 4 句话：用最高级说它哪里最好（最好吃、最干净、最方便……），也说一个缺点。",
+    "templates": ["___ is the best restaurant in my neighborhood.", "It's the most ___ restaurant on my street.", "The ___ is the ___est in the city.", "It isn't the ___est, but ___.", "The portions are ___, and the service is ___."],
+    "checklistZh": [
+      "最高级前面的 the 没有漏",
+      "短词加 -est（the cheapest），长词前面加 most（the most popular）",
+      "good → the best，bad → the worst",
+      "范围：地方用 in / on（in Chengdu, on my street），一组东西用 of（of the three）",
+      "推荐的同时也说了一个缺点（It isn't the ___est, but…）"
+    ],
+    "anchors": {
+      "fail": { "en": "Lucky Noodles is most delicious restaurant of my neighborhood. It is the most cheap. The service is the goodest.", "noteZh": "最高级前面要有 the：the most delicious；「这一带」用 in my neighborhood；cheap 是短词，用 the cheapest；good 的最高级是 the best。" },
+      "pass": { "en": "Lucky Noodles is the best restaurant in my neighborhood. It's the cheapest, and the portions are huge. The service is fast. It isn't the cleanest, but the food is delicious.", "noteZh": "达标：the 都没漏，-est、the best 用得对，有范围 in my neighborhood，也说了一个缺点。" },
+      "good": { "en": "Lucky Noodles is the most popular restaurant on my street. The beef noodles are the best in the neighborhood, and the portions are huge. It's also the most convenient for me because it's across from my apartment. It isn't the cleanest restaurant, and we usually wait in line for twenty minutes. But the reviews are great. Five stars!", "noteZh": "优秀：三种最高级（the most、-est、the best）都用对了，有 in / on 说范围，用 because 说理由，缺点和优点都说到了，还用上了 portion、convenient、review、star。" }
+    }
+  }
+}

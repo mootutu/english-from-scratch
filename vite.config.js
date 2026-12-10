@@ -40,8 +40,16 @@ export default defineConfig({
     rolldownOptions: {
       output: {
         // Libraries change rarely: keep them in their own long-cached chunk, apart from app code + content.
+        // Content JSON is split by stage (M4b): one bundle would pass the 2 MiB a file the service
+        // worker precaches (workbox maximumFileSizeToCacheInBytes), and an S3 edit then leaves the
+        // cached S0–S2 chunks alone.
         codeSplitting: {
-          groups: [{ name: 'vendor', test: /node_modules[\\/]/ }],
+          groups: [
+            { name: 'vendor', test: /node_modules[\\/]/, priority: 10 },
+            { name: 'content-s3', test: /[\\/]content[\\/](s3[\\/]|tests[\\/](s3|quiz-s3))/, priority: 5 },
+            { name: 'content-s2', test: /[\\/]content[\\/](s2[\\/]|tests[\\/]s2)/, priority: 5 },
+            { name: 'content', test: /[\\/]content[\\/]/, priority: 1 },
+          ],
         },
       },
     },

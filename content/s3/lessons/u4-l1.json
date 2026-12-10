@@ -1,0 +1,154 @@
+{
+  "id": "s3-u4-l1",
+  "stage": 3,
+  "unit": 4,
+  "order": 16,
+  "titleZh": "哪里不舒服",
+  "titleEn": "I have a sore throat",
+  "canDo": [
+    "我能向医生说清楚自己的症状和开始的时间：I have a sore throat and a runny nose. It started on Saturday.",
+    "我能用 Should I…? 问医生的建议，听懂 You should… / You shouldn't…。",
+    "朋友生病了，我能用 should / shouldn't 给他一两个简单的建议。"
+  ],
+  "dialogue": {
+    "titleZh": "星期一傍晚，在 Ben 的诊所",
+    "lines": [
+      { "speaker": "A", "name": "Ben", "en": "Hi, Lee. Come in and have a seat. What's wrong?", "zh": "嗨，Lee。进来坐吧。哪里不舒服？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "I have a sore throat, and I feel very tired.", "zh": "我嗓子疼，还觉得特别累。", "say": null,
+        "alts": ["I have a sore throat and I feel very tired.", "I have a sore throat, and I feel really tired.", "I have a sore throat. I feel very tired, too."],
+        "choices": [
+          { "en": "I have a sore throat, and I feel very tired.", "level": "good", "noteZh": "先说清楚哪里不舒服，医生才知道该怎么帮你。I have a… 是说症状最常用的说法。" },
+          { "en": "I'm sick. Give me medicine.", "level": "blunt", "noteZh": "意思是你病了、想要药，可是没说哪里不舒服；Give me… 又像在下命令，对医生不太客气。" },
+          { "en": "I had a sore throat last week, but I feel OK now.", "level": "wrong", "noteZh": "had 和 last week 说的是上周的事，后面又说现在没事了，Ben 会以为你已经好了，不明白你今天为什么来。" }
+        ]
+      },
+      { "speaker": "A", "name": "Ben", "en": "I'm sorry to hear that. When did it start?", "zh": "那可真糟糕。什么时候开始的？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "On Saturday. I have a runny nose, too, and I cough a lot at night.", "zh": "星期六。我还流鼻涕，晚上咳得很厉害。", "say": null,
+        "alts": ["It started on Saturday. I have a runny nose, too, and I cough a lot at night.", "On Saturday. I also have a runny nose, and I cough a lot at night.", "On Saturday. I have a runny nose, and I cough a lot at night."]
+      },
+      { "speaker": "A", "name": "Ben", "en": "Let me take your temperature. It's 38.5, so you have a fever. Are you allergic to any medicine?", "zh": "我给你量一下体温。38.5 度，你发烧了。你对什么药过敏吗？", "say": "Let me take your temperature. It's thirty-eight point five, so you have a fever. Are you allergic to any medicine?" },
+      {
+        "speaker": "B", "name": "Lee", "en": "No, I'm not. Is it the flu?", "zh": "不过敏。是流感吗？", "say": null,
+        "alts": ["No. Is it the flu?", "No, I'm not allergic to any medicine. Is it the flu?", "No, I'm not. Do I have the flu?"]
+      },
+      { "speaker": "A", "name": "Ben", "en": "No, it's just a bad cold. It's nothing serious. You should drink a lot of water and get some rest.", "zh": "不是，只是重感冒。没什么大问题。你应该多喝水，好好休息。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Should I stay home tomorrow?", "zh": "我明天应该在家休息吗？", "say": null,
+        "alts": ["Should I stay at home tomorrow?", "Should I stay home from work tomorrow?", "OK. Should I stay home tomorrow?"],
+        "choices": [
+          { "en": "Should I stay home tomorrow?", "level": "good", "noteZh": "用 Should I…? 问医生的建议，完整又客气，Ben 一听就知道你在问上不上班的事。" },
+          { "en": "Tomorrow work or no?", "level": "blunt", "noteZh": "只是几个词拼在一起，像在打电报，Ben 得猜你想问什么。" },
+          { "en": "Are you staying home tomorrow?", "level": "wrong", "noteZh": "这是在问 Ben 明天是不是在家（他的安排），不是问你自己该不该休息，Ben 会一头雾水。" }
+        ]
+      },
+      { "speaker": "A", "name": "Ben", "en": "Yes, you should. You shouldn't go to work for two days. You'll get better soon.", "zh": "对，应该在家。这两天你最好别去上班。你很快就会好的。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "OK. Thanks, Ben. I'll go home and get some rest.", "zh": "好的。谢谢你，Ben。我回家好好休息。", "say": null,
+        "alts": ["OK, thanks, Ben. I'll go home and get some rest.", "Thanks, Ben. I'll go home and get some rest.", "OK. Thank you, Ben. I'll go home and get some rest."]
+      }
+    ]
+  },
+  "roleplay": {
+    "learner": "B",
+    "sceneZh": "你是 Lee。星期一下班后你去朋友 Ben 的诊所看病：从星期六开始嗓子疼、流鼻涕，晚上咳嗽，还特别累。",
+    "goalsZh": ["用 I have a… 说清楚你的症状", "回答症状是什么时候开始的", "回答过敏的问题，问是不是流感", "用 Should I…? 问明天该不该在家休息"]
+  },
+  "newItems": {
+    "A": ["ch_when_did_it_start", "ch_its_nothing_serious", "ch_get_some_rest", "lx_sore_throat", "lx_cough", "lx_runny_nose", "lx_have_a_fever", "lx_temperature"],
+    "B": ["lx_clinic", "lx_symptom", "lx_flu", "lx_allergic", "lx_get_better", "lx_sneeze", "lx_stomachache", "lx_tissue"]
+  },
+  "grammarCardId": "g_should",
+  "pron": {
+    "titleZh": "should 读得轻，shouldn't 读得重",
+    "pointsZh": [
+      "should 里的 l 不发音：/ʃʊd/，和 good /ɡʊd/ 押韵。could、would 也一样，l 都不读。",
+      "在句子中间 should 读得又轻又短 /ʃəd/，重音落在后面的动词和名词上：You should DRINK a LOT of WAter.",
+      "shouldn't /ˈʃʊdnt/ 是句子的重点，要重读；-dn't 中间几乎没有元音，舌尖抵住上齿龈直接发 n：You SHOULDn't GO to WORK.",
+      "问句 Should I…? 用升调；简短回答在句末，读强式 /ʃʊd/：Yes, you SHOULD."
+    ],
+    "examples": [
+      { "en": "You should drink a lot of water.", "ipa": "/jə ʃəd ˈdrɪŋk ə ˈlɑːt əv ˈwɔːtər/" },
+      { "en": "You shouldn't go to work for two days.", "ipa": "/jə ˈʃʊdnt ˈɡoʊ tə ˈwɝːk fər ˈtuː ˈdeɪz/" },
+      { "en": "Should I stay home tomorrow?", "ipa": "/ʃəd aɪ ˌsteɪ ˈhoʊm təˈmɑːroʊ/" },
+      { "en": "Yes, you should.", "ipa": "/ˈjes jə ˈʃʊd/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s3-u4-l1-e1", "day": "A", "type": "listenPick", "itemId": "ch_when_did_it_start", "optionIds": ["ch_when_did_it_start", "ch_what_happened", "ch_whats_wrong", "ch_how_are_you_feeling"], "explainZh": "When did it start? 问的是「什么时候开始的」。What happened? 问发生了什么事，What's wrong? 问哪里不舒服，How are you feeling? 问现在感觉怎么样。", "tag": "listening" },
+    { "id": "s3-u4-l1-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "sore throat", "right": "嗓子疼" },
+      { "left": "cough", "right": "咳嗽" },
+      { "left": "runny nose", "right": "流鼻涕" },
+      { "left": "temperature", "right": "体温" },
+      { "left": "have a fever", "right": "发烧" }
+    ], "tag": "vocab" },
+    { "id": "s3-u4-l1-e3", "day": "A", "type": "choice", "prompt": "医生看完以后说：It's nothing serious. 他的意思是：", "options": ["没什么大问题。", "你病得很重。", "我也不知道是什么病。"], "answer": 0, "explainZh": "It's nothing serious. 是「不严重、没什么大问题」。serious 是「严重的」，前面的 nothing 说明一点也不严重。", "tag": "chunk" },
+    { "id": "s3-u4-l1-e4", "day": "A", "type": "choice", "prompt": "医生问你 When did it start? 你说：", "options": ["On Saturday.", "Yes, it did.", "For two days."], "answer": 0, "explainZh": "When 问的是「什么时候」，回答一个时间：On Saturday. / Last night.。Yes, it did. 回答的是 Did it…? 开头的问句；For two days. 说的是「多长时间」。", "tag": "chunk" },
+    { "id": "s3-u4-l1-e5", "day": "A", "type": "builder", "zh": "我嗓子疼，还流鼻涕。", "words": ["I", "have", "a", "sore", "throat", "and", "a", "runny", "nose."], "extra": ["am", "is"], "explainZh": "说症状用 have：I have a sore throat. 不说 I am sore throat。两个症状用 and 连起来，每个前面都有 a。", "tag": "vocab" },
+    { "id": "s3-u4-l1-e6", "day": "A", "type": "choice", "prompt": "Let me take your ___. — It's 38.5. You have a fever.", "promptAudio": { "text": "Let me take your temperature. It's 38.5. You have a fever.", "say": "Let me take your temperature. It's thirty-eight point five. You have a fever." }, "options": ["temperature", "throat", "medicine"], "answer": 0, "explainZh": "「量体温」说 take your temperature，38.5 读作 thirty-eight point five。throat 是嗓子，medicine 是药。", "tag": "vocab" },
+
+    { "id": "s3-u4-l1-e7", "day": "B", "type": "choice", "prompt": "You have a fever. You ___ drink a lot of water.", "options": ["should", "should to", "shoulds"], "answer": 0, "explainZh": "给建议用 should + 动词原形。should 后面不加 to，也永远不加 -s。", "tag": "modal" },
+    { "id": "s3-u4-l1-e8", "day": "B", "type": "cloze", "sentence": "You ___ go to work tomorrow. Stay home and get some rest.", "answers": ["shouldn't", "should not"], "hintZh": "Ben 不想让你去上班，用一个带 not 的词。", "explainZh": "劝别人不要做某事用 shouldn't（should not）+ 动词原形：You shouldn't go to work.", "tag": "modal" },
+    { "id": "s3-u4-l1-e9", "day": "B", "type": "transform", "from": "You drink cold drinks.", "instructionZh": "改成医生的建议：你不应该喝冷饮。", "answers": ["You shouldn't drink cold drinks.", "You should not drink cold drinks."], "hintZh": "在动词前面加上 should 的否定。", "explainZh": "建议别做某事：shouldn't + 动词原形。drink 不变形，也不加 don't。", "tag": "modal" },
+    { "id": "s3-u4-l1-e10", "day": "B", "type": "transform", "from": "I should stay home tomorrow.", "instructionZh": "改成问句，问医生的建议：我明天应该在家休息吗？", "answers": ["Should I stay home tomorrow?"], "hintZh": "把 should 移到主语前面。", "explainZh": "should 的问句不加 do，直接把 should 放到句首：Should I stay home tomorrow? 回答 Yes, you should. / No, you shouldn't.", "tag": "modal" },
+    { "id": "s3-u4-l1-e11", "day": "B", "type": "choice", "prompt": "朋友说他头疼，晚上也睡不好。你想给他一个建议。哪一句最合适？", "options": ["You should take a nap.", "You're going to take a nap.", "You took a nap."], "answer": 0, "explainZh": "给建议用 should。You're going to… 是在说他已经打算好的事，You took a nap. 是在说过去，都不是建议。", "tag": "modal" },
+    { "id": "s3-u4-l1-e12", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "clinic", "right": "诊所" },
+      { "left": "symptom", "right": "症状" },
+      { "left": "flu", "right": "流感" },
+      { "left": "allergic", "right": "过敏的" },
+      { "left": "tissue", "right": "纸巾" }
+    ], "explainZh": "cough、sore throat、runny nose 都是 symptom（症状）。the flu 前面一般加 the：I have the flu.", "tag": "vocab" },
+    { "id": "s3-u4-l1-e13", "day": "B", "type": "choice", "prompt": "Are you allergic ___ any medicine?", "options": ["to", "at", "of"], "answer": 0, "explainZh": "「对……过敏」说 allergic to…：I'm allergic to cats. 介词固定用 to。", "tag": "prep" },
+    { "id": "s3-u4-l1-e14", "day": "B", "type": "listenPick", "itemId": "lx_sneeze", "optionIds": ["lx_sneeze", "lx_cough", "lx_stomachache", "lx_get_better"], "explainZh": "sneeze /sniːz/ 是打喷嚏，别人打喷嚏时可以说 S2 学过的 Bless you.。cough 是咳嗽，stomachache 是肚子疼，get better 是好起来。", "tag": "listening" },
+    { "id": "s3-u4-l1-e15", "day": "B", "type": "choice", "prompt": "I ate too much last night, and now my stomach hurts. I have a ___.", "options": ["stomachache", "runny nose", "sore throat"], "answer": 0, "explainZh": "stomach（肚子）+ ache（疼）= stomachache，肚子疼。S1 学过的 headache 也是这样构成的。", "tag": "vocab" },
+    { "id": "s3-u4-l1-e16", "day": "B", "type": "appropriate", "situationZh": "同事 Anna 一直在咳嗽，还发烧，可她说今天工作太多，不想回家。你想给她一个建议。", "prompt": "I have a fever, but I have a lot of work today.", "options": [
+      { "en": "Maybe you should go home and get some rest.", "level": "good", "noteZh": "Maybe you should… 是委婉的建议，关心对方又不像在命令。" },
+      { "en": "Go home.", "level": "blunt", "noteZh": "意思对，可只有两个字，像在下命令，听起来不太关心她。" },
+      { "en": "Maybe I should go home and get some rest.", "level": "wrong", "noteZh": "说成了 I，变成你自己该回家休息，Anna 会以为你也病了。" }
+    ], "tag": "register" },
+
+    { "id": "s3-u4-l1-e17", "day": "C", "type": "dictation", "text": "You should drink a lot of water.", "hintZh": "七个词，医生的建议。", "explainZh": "should 里的 l 不发音，读得很轻，可是要写出来；a lot of 连读，别漏掉 a 和 of。", "tag": "dictation" },
+    { "id": "s3-u4-l1-e18", "day": "C", "type": "dictation", "text": "I have a sore throat and a runny nose.", "hintZh": "九个词，说两个症状。", "explainZh": "两个症状前面都有 a：a sore throat、a runny nose。runny 有两个 n。", "tag": "dictation" },
+    { "id": "s3-u4-l1-e19", "day": "C", "type": "transform", "from": "Drink a lot of water.", "instructionZh": "这是祈使句，听起来像命令。改成建议：用 You should 开头。", "answers": ["You should drink a lot of water."], "hintZh": "You should + 动词原形", "explainZh": "祈使句 Drink… 是直接让对方做；You should drink… 是建议，对朋友、同事说更客气。should 后面用原形 drink。", "tag": "modal" },
+    { "id": "s3-u4-l1-e20", "day": "C", "type": "choice", "prompt": "读物里，Lee 在回家的路上买了什么？", "options": ["纸巾和水果", "药和冷饮", "一杯热茶和蛋糕"], "answer": 0, "explainZh": "读物里说：He bought some tissues and some fruit. Ben 说他不应该喝冷饮；热茶是他回家以后喝的。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "A bad cold",
+    "titleZh": "重感冒",
+    "sentences": [
+      { "en": "Lee came back from San Francisco last week.", "zh": "Lee 上星期从旧金山回来了。" },
+      { "en": "On Saturday, he started to feel sick.", "zh": "星期六，他开始觉得不舒服。" },
+      { "en": "He had a sore throat and a runny nose.", "zh": "他嗓子疼，还流鼻涕。" },
+      { "en": "On Monday, he went to work, but he coughed all day and felt very tired.", "zh": "星期一他去上班了，可是咳了一整天，觉得特别累。" },
+      { "en": "After work, he went to Ben's clinic.", "zh": "下班以后，他去了 Ben 的诊所。" },
+      { "en": "Ben is his friend, and he is a very good doctor.", "zh": "Ben 是他的朋友，也是一位很好的医生。" },
+      { "en": "Lee told Ben about his symptoms, and Ben took his temperature.", "zh": "Lee 跟 Ben 说了自己的症状，Ben 给他量了体温。" },
+      { "en": "He had a fever, but it wasn't the flu.", "zh": "他发烧了，可不是流感。" },
+      { "en": "\"It's just a bad cold,\" Ben said. \"You should drink a lot of water and get some rest.\"", "zh": "「只是重感冒，」Ben 说，「你应该多喝水，好好休息。」" },
+      { "en": "\"You shouldn't go to work for two days, and you shouldn't drink cold drinks.\"", "zh": "「这两天你最好别去上班，也别喝冷饮。」" },
+      { "en": "Lee isn't allergic to any medicine, so Ben gave him some medicine for his cough.", "zh": "Lee 对什么药都不过敏，所以 Ben 给他开了些止咳的药。" },
+      { "en": "On the way home, Lee sneezed five times.", "zh": "回家的路上，Lee 打了五个喷嚏。" },
+      { "en": "He bought some tissues and some fruit.", "zh": "他买了些纸巾和水果。" },
+      { "en": "Now he is in bed with a cup of hot tea.", "zh": "现在他躺在床上，喝着一杯热茶。" },
+      { "en": "Ben says he will get better in two or three days.", "zh": "Ben 说他两三天就会好起来。" }
+    ]
+  },
+  "output": {
+    "promptZh": "你的朋友感冒了。写 4 句话：先说他有哪些症状，再用 should / shouldn't 给他至少 2 个建议。",
+    "templates": ["My friend has a ___ and a ___.", "He feels ___.", "He should ___.", "He shouldn't ___."],
+    "checklistZh": [
+      "说症状用 have / has + a + 症状：She has a sore throat.",
+      "建议用 should + 动词原形，不加 to，不加 -s",
+      "至少一句 shouldn't + 动词原形",
+      "主语是 he / she 时，has 加了 -s，should 后面的动词不加"
+    ],
+    "anchors": {
+      "fail": { "en": "My friend is sore throat and fever. He should to drink water. He shoulds rest. He not should go to work.", "noteZh": "说症状要用 has a…：He has a sore throat and a fever.；should 后面不加 to，自己也不加 -s；否定是 shouldn't go，不说 not should。" },
+      "pass": { "en": "My friend has a sore throat and a fever. He feels very tired. He should drink a lot of water. He shouldn't go to work tomorrow.", "noteZh": "达标：症状用 has a… 说清楚了，用了 should 和 shouldn't + 动词原形。" },
+      "good": { "en": "My friend Nina has a bad cold. She has a sore throat and a runny nose, and she coughs a lot at night. She should drink a lot of hot water and get some rest. She shouldn't drink cold drinks, and she shouldn't go to work for two days. I'm going to bring her some fruit and tissues tonight.", "noteZh": "优秀：症状具体，has 和 coughs 都加了 -s，建议有做的也有不做的，最后还用 going to 说了自己打算怎么帮她。" }
+    }
+  }
+}

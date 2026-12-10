@@ -1,0 +1,155 @@
+{
+  "id": "s3-u5-l4",
+  "stage": 3,
+  "unit": 5,
+  "order": 24,
+  "titleZh": "你不吃辣吗",
+  "titleEn": "Don't you eat spicy food?",
+  "canDo": [
+    "我能按事实回答否定疑问句：Don't you eat spicy food? — No, I don't. / Aren't you hungry? — Yes, I am.",
+    "我能用 Don't you…? / Aren't you…? 表示惊讶、请对方确认。",
+    "在食堂吃午饭时，我能问座位、请同事尝我带的饭、请客。"
+  ],
+  "dialogue": {
+    "titleZh": "星期二中午，公司食堂里人很多，Tom 端着餐盘找座位",
+    "lines": [
+      { "speaker": "A", "name": "Tom", "en": "Hi, Lee. Is anyone sitting here?", "zh": "嗨，Lee。这儿有人坐吗？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "No, go ahead.", "zh": "没人，坐吧。", "say": null,
+        "alts": ["No. Go ahead.", "No, please sit down.", "No, have a seat."]
+      },
+      { "speaker": "A", "name": "Tom", "en": "Thanks. Wait, don't you eat spicy food? Your lunch box has only noodles and vegetables.", "zh": "谢谢。咦，你不吃辣吗？你的饭盒里只有面条和蔬菜。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "No, I don't. Not these days. It's bad for my stomach.", "zh": "对，我最近不吃。吃辣的我胃不舒服。", "say": null,
+        "alts": ["No, I don't. Spicy food is bad for my stomach.", "No, I don't. It's bad for my stomach.", "No, not these days. It's bad for my stomach."],
+        "choices": [
+          { "en": "No, I don't. Not these days. It's bad for my stomach.", "level": "good", "noteZh": "按事实回答：不吃就说 No, I don't.，再说一句原因，Tom 一听就明白。" },
+          { "en": "No.", "level": "blunt", "noteZh": "意思对，可是只有一个词，听起来不想聊，也没说为什么。" },
+          { "en": "Yes. It's bad for my stomach.", "level": "wrong", "noteZh": "照中文「对，我不吃」说了 Yes，可英语的 Yes 是「我吃」，和后半句矛盾，Tom 会糊涂。" }
+        ]
+      },
+      { "speaker": "A", "name": "Tom", "en": "Really? Aren't you from Chengdu? Everyone here loves spicy food!", "zh": "真的？你不是成都人吗？这儿的人都爱吃辣！", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Yes, I am, but I'm a bit picky. I bring leftovers from home and heat them up in the microwave.", "zh": "我是成都人，不过我有点挑食。我从家里带剩菜，用微波炉热一下。", "say": null,
+        "alts": ["Yes, I am. But I'm a bit picky. I bring leftovers from home and heat them up in the microwave.", "Yes, I am, but I'm a bit picky. I bring leftovers and heat them up in the microwave."]
+      },
+      { "speaker": "A", "name": "Tom", "en": "Isn't the cafeteria food good?", "zh": "食堂的饭不好吃吗？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "It's OK, but it's always crowded. Would you like to try some of my noodles?", "zh": "还行，可是食堂总是人很多。你想尝尝我的面条吗？", "say": null,
+        "alts": ["It's OK, but it's always crowded. Would you like to try some?", "It's OK, but it's always crowded. Do you want to try some of my noodles?"],
+        "choices": [
+          { "en": "It's OK, but it's always crowded. Would you like to try some of my noodles?", "level": "good", "noteZh": "先回答他的问题，再用 Would you like to try some…? 请他尝，热情又客气。" },
+          { "en": "It's OK. Eat this.", "level": "blunt", "noteZh": "请他吃的意思对，可是祈使句像在命令 Tom，听起来很生硬。" },
+          { "en": "It's OK, but it's always crowded. Don't you like noodles?", "level": "wrong", "noteZh": "否定疑问句带着惊讶，好像 Tom 说过不喜欢面条；他会莫名其妙，也听不出你在请他尝。" }
+        ]
+      },
+      { "speaker": "A", "name": "Tom", "en": "Sure! Oh, they're really good. But aren't you hungry? You only ate a little.", "zh": "好啊！哦，真好吃。可是你不饿吗？你才吃了一点。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Yes, I am! Let's get some snacks after lunch. My treat.", "zh": "饿啊！午饭后我们去买点零食吧，我请客。", "say": null,
+        "alts": ["Yes, I am. Let's get some snacks after lunch. My treat.", "Yes, I am! Let's buy some snacks after lunch. It's my treat."]
+      }
+    ]
+  },
+  "roleplay": {
+    "learner": "B",
+    "sceneZh": "你是 Lee。星期二中午你在食堂吃自己带的饭，新同事 Tom 端着餐盘过来。他看到你的饭盒，问了你好几个问题。",
+    "goalsZh": ["告诉 Tom 这个座位没人", "按事实回答否定疑问句：不吃辣、是成都人、饿了", "说你为什么带饭", "请 Tom 尝尝你的面条，午饭后请他吃零食"]
+  },
+  "newItems": {
+    "A": ["ch_is_anyone_sitting_here", "ch_my_treat", "ch_im_good_thanks", "lx_cafeteria", "lx_lunch_box", "lx_full", "lx_picky", "lx_takeout"],
+    "B": ["lx_microwave", "lx_heat_up", "lx_leftovers", "lx_tray", "lx_vending_machine", "lx_catch_up", "lx_pass", "lx_do_well"]
+  },
+  "grammarCardId": "g_negative_questions",
+  "pron": {
+    "titleZh": "否定疑问句的升调；回答时重读 don't",
+    "pointsZh": [
+      "表示惊讶的否定疑问句用升调，句末往上扬：Don't you LIKE it? ↗ Aren't you HUNgry? ↗",
+      "n't 和后面的 you 连读：don't you /ˈdoʊntʃə/、aren't you /ˈɑːrntʃə/、didn't you /ˈdɪdntʃə/，t 和 y 合成 /tʃ/。",
+      "回答时简短回答里的助动词要重读，让对方听清是「是」还是「不是」：No, I DON'T. / Yes, I AM.",
+      "isn't it 的 t 碰到元音，美式里读得像轻轻的 d：/ˈɪzənt̬ ɪt/。"
+    ],
+    "examples": [
+      { "en": "Don't you eat spicy food?", "ipa": "/ˈdoʊntʃə ˈiːt ˈspaɪsi ˈfuːd ↗/" },
+      { "en": "No, I don't.", "ipa": "/ˈnoʊ aɪ ˈdoʊnt/" },
+      { "en": "Aren't you hungry?", "ipa": "/ˈɑːrntʃə ˈhʌŋɡri ↗/" },
+      { "en": "Yes, I am!", "ipa": "/ˈjes aɪ ˈæm/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s3-u5-l4-e1", "day": "A", "type": "listenPick", "itemId": "ch_is_anyone_sitting_here", "optionIds": ["ch_is_anyone_sitting_here", "ch_have_a_seat", "ch_what_are_you_doing_here", "ch_help_yourself"], "explainZh": "Is anyone sitting here? 是「这儿有人坐吗？」。Have a seat. 是「请坐」，What are you doing here? 是「你怎么在这儿？」。", "tag": "listening" },
+    { "id": "s3-u5-l4-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "cafeteria", "right": "食堂" },
+      { "left": "lunch box", "right": "饭盒" },
+      { "left": "full", "right": "（吃）饱的" },
+      { "left": "picky", "right": "挑食的" },
+      { "left": "takeout", "right": "外卖" }
+    ], "explainZh": "美式英语说公司、学校的食堂用 cafeteria。takeout 是买了带走吃的饭菜，也就是外卖：Let's get takeout.", "tag": "vocab" },
+    { "id": "s3-u5-l4-e3", "day": "A", "type": "choice", "prompt": "你想请同事喝咖啡。你说：", "options": ["Let's get coffee. My treat.", "Let's get coffee. Help yourself.", "Let's get coffee. Here's your change."], "answer": 0, "explainZh": "My treat. 是「我请客」。Help yourself. 是请客人随便吃，Here's your change. 是找零钱时说的。", "tag": "chunk" },
+    { "id": "s3-u5-l4-e4", "day": "A", "type": "choice", "prompt": "朋友问：Do you want some cake? 你已经吃饱了，不想要。你说：", "options": ["I'm good, thanks.", "I'm hungry.", "Can I try some?"], "answer": 0, "explainZh": "美式口语 I'm good, thanks. 是「我不用了，谢谢」。I'm hungry. 和 Can I try some? 都是想吃。", "tag": "chunk" },
+    { "id": "s3-u5-l4-e5", "day": "A", "type": "choice", "prompt": "I can't eat any more. I'm ___.", "options": ["full", "picky", "hungry"], "answer": 0, "explainZh": "吃不下了是 full（饱了）。picky 是挑食，hungry 是饿。", "tag": "vocab" },
+
+    { "id": "s3-u5-l4-e6", "day": "B", "type": "choice", "prompt": "Don't you eat spicy food? — ___（你不吃辣）", "options": ["No, I don't.", "Yes, I don't.", "Yes, I do."], "answer": 0, "explainZh": "回答只看事实：不吃就是 No, I don't.。Yes, I do. 是「我吃」；Yes, I don't. 前后矛盾。", "tag": "negative-question" },
+    { "id": "s3-u5-l4-e7", "day": "B", "type": "choice", "prompt": "Aren't you hungry? — ___（你饿了）", "options": ["Yes, I am.", "No, I am.", "Yes, I'm not."], "answer": 0, "explainZh": "饿了就是 Yes, I am.。Yes 后面跟肯定，No 后面跟否定，不能混。", "tag": "negative-question" },
+    { "id": "s3-u5-l4-e8", "day": "B", "type": "choice", "prompt": "___ you go to class last night? I didn't see you.", "options": ["Didn't", "Don't", "Weren't"], "answer": 0, "explainZh": "last night 是过去，后面的 go 是原形，用 Didn't you go…?", "tag": "negative-question" },
+    { "id": "s3-u5-l4-e9", "day": "B", "type": "cloze", "sentence": "Isn't the cafeteria open? — No, it ___. It opens at eleven thirty.", "answers": ["isn't", "is not"], "hintZh": "事实是：食堂还没开门。", "explainZh": "食堂还没开，回答 No, it isn't.。回答只看事实，不看问题里有没有 not。", "tag": "negative-question" },
+    { "id": "s3-u5-l4-e10", "day": "B", "type": "cloze", "sentence": "Didn't you pass the exam? — Yes, I ___! I got a good grade.", "answers": ["did"], "hintZh": "事实是：考过了。", "explainZh": "考过了就是 Yes, I did.，过去时用 did 回答。", "tag": "negative-question" },
+    { "id": "s3-u5-l4-e11", "day": "B", "type": "transform", "from": "Do you like coffee?", "instructionZh": "你看到 Tom 一口咖啡也没喝，很惊讶。改成否定疑问句：你不喜欢咖啡吗？", "answers": ["Don't you like coffee?"], "hintZh": "do 加上 n't 放在句首。", "explainZh": "否定疑问句把 don't 放在句首：Don't you like coffee? 表示「我以为你喜欢，难道不是吗？」", "tag": "negative-question" },
+    { "id": "s3-u5-l4-e12", "day": "B", "type": "transform", "from": "Are you hungry?", "instructionZh": "Tom 只吃了一点，你很惊讶。改成否定疑问句：你不饿吗？", "answers": ["Aren't you hungry?"], "hintZh": "are 加上 n't。", "explainZh": "be 动词的否定疑问句：Aren't you hungry? Isn't it good?", "tag": "negative-question" },
+    { "id": "s3-u5-l4-e13", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "microwave", "right": "微波炉" },
+      { "left": "heat up", "right": "加热" },
+      { "left": "leftovers", "right": "剩菜" },
+      { "left": "tray", "right": "托盘" },
+      { "left": "vending machine", "right": "自动售货机" }
+    ], "explainZh": "heat up 中间可以放代词：heat them up（把它们热一下）。leftovers 常用复数。", "tag": "vocab" },
+    { "id": "s3-u5-l4-e14", "day": "B", "type": "choice", "prompt": "I missed two classes, so I have to ___ this week.", "options": ["catch up", "heat up", "give up"], "answer": 0, "explainZh": "落下了课，要把进度赶上：catch up。heat up 是加热，give up 是放弃。", "tag": "phrasal-verb" },
+    { "id": "s3-u5-l4-e15", "day": "B", "type": "choice", "prompt": "Don't worry about the exam. I'm sure you'll ___.", "options": ["do well", "do the dishes", "do homework"], "answer": 0, "explainZh": "do well 是「考得好、做得好」。do the dishes 是洗碗，do homework 是做作业。", "tag": "collocation" },
+    { "id": "s3-u5-l4-e16", "day": "B", "type": "choice", "prompt": "Lee ___ his English exam. He got a good grade!", "options": ["passed", "failed", "missed"], "answer": 0, "explainZh": "考试通过了是 pass。fail 是没通过，miss 是错过。", "tag": "vocab" },
+    { "id": "s3-u5-l4-e17", "day": "B", "type": "appropriate", "situationZh": "同事们要去外面吃午饭。你今天带了饭盒，不和他们一起去。", "prompt": "Aren't you coming to lunch with us?", "options": [
+      { "en": "No, I'm not. I brought my lunch box today. Maybe next time.", "level": "good", "noteZh": "按事实答 No, I'm not.，说明原因，再加一句 Maybe next time.，同事知道你下次愿意去。" },
+      { "en": "No. Lunch box.", "level": "blunt", "noteZh": "意思对，可是话太短，像不想和他们说话。" },
+      { "en": "Yes. I brought my lunch box today.", "level": "wrong", "noteZh": "Yes 的意思是「我要去」，同事会等你；可你后面又说带了饭，他们会糊涂。" }
+    ], "tag": "register" },
+
+    { "id": "s3-u5-l4-e18", "day": "C", "type": "dictation", "text": "Don't you eat spicy food?", "hintZh": "五个词，惊讶地问对方是不是不吃辣。", "explainZh": "Don't 放句首，有撇号；问句结尾是问号。", "tag": "dictation" },
+    { "id": "s3-u5-l4-e19", "day": "C", "type": "dictation", "text": "No, I don't. It's bad for my stomach.", "hintZh": "八个词，按事实回答：我不吃辣，还说了原因。", "explainZh": "不吃就答 No, I don't.，后面补一句原因。", "tag": "dictation" },
+    { "id": "s3-u5-l4-e20", "day": "C", "type": "transform", "from": "Did you see the email?", "instructionZh": "Anna 早上发了邮件，你以为 Tom 看到了，可他好像不知道。改成否定疑问句：你没看到那封邮件吗？", "answers": ["Didn't you see the email?"], "hintZh": "did 加上 n't 放在句首。", "explainZh": "过去时的否定疑问句用 Didn't 开头，后面的动词用原形：Didn't you see…? 不说 Didn't you saw…?", "tag": "negative-question" },
+    { "id": "s3-u5-l4-e21", "day": "C", "type": "choice", "prompt": "读物里，Tom 吃了午饭以后怎么样？", "options": ["吃得太饱，吃不下了", "还很饿，又去买了外卖", "觉得太辣，没吃完"], "answer": 0, "explainZh": "读物里说：Ten minutes later, Tom can't eat any more. \"I'm full,\" he says.", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Lunch Time",
+    "titleZh": "午饭时间",
+    "sentences": [
+      { "en": "At twelve, the cafeteria is always crowded.", "zh": "十二点的食堂总是人很多。" },
+      { "en": "People wait in line for a long time.", "zh": "大家要排很久的队。" },
+      { "en": "Lee avoids the cafeteria at twelve, so he usually brings a lunch box.", "zh": "Lee 十二点尽量不去食堂，所以一般带饭盒。" },
+      { "en": "Today he has some leftovers from last night's dinner.", "zh": "今天他带的是昨天晚饭剩的菜。" },
+      { "en": "He heats them up in the microwave and sits by the window.", "zh": "他用微波炉热了热，坐到窗边。" },
+      { "en": "Tom comes over with a big tray of chicken and rice.", "zh": "Tom 端着满满一盘鸡肉和米饭走了过来。" },
+      { "en": "\"Isn't that too much food?\" Lee asks.", "zh": "「这不是太多了吗？」Lee 问。" },
+      { "en": "\"No, it isn't. I'm really hungry!\" Tom says.", "zh": "「不多，我饿坏了！」Tom 说。" },
+      { "en": "Ten minutes later, Tom can't eat any more. \"I'm full,\" he says.", "zh": "十分钟以后，Tom 吃不下了。「我饱了，」他说。" },
+      { "en": "Lee laughs. Then Tom asks about Lee's English class.", "zh": "Lee 笑了。然后 Tom 问起 Lee 的英语课。" },
+      { "en": "\"Didn't you have an exam last night?\"", "zh": "「你昨晚不是有考试吗？」" },
+      { "en": "\"Yes, I did. It was hard,\" Lee says.", "zh": "「是啊。挺难的，」Lee 说。" },
+      { "en": "\"Aren't you nervous about your grade?\"", "zh": "「你不担心成绩吗？」" },
+      { "en": "\"No, I'm not. I passed! The teacher told me after class.\"", "zh": "「不担心。我过了！下课后老师告诉我的。」" },
+      { "en": "\"Great! Let's get some coffee from the vending machine. My treat,\" Tom says.", "zh": "「太好了！我们去自动售货机买咖啡吧，我请客，」Tom 说。" }
+    ]
+  },
+  "output": {
+    "promptZh": "你在食堂和同事吃午饭。写一段 4–6 句的小对话：同事用否定疑问句问你两件事（Don't you…? / Aren't you…? / Didn't you…?），你按事实回答，再请他尝尝你带的饭。",
+    "templates": ["Don't you like ___? — No, I don't. / Yes, I do.", "Aren't you ___? — Yes, I am. / No, I'm not.", "Didn't you ___? — Yes, I did. / No, I didn't.", "Would you like to try some ___?"],
+    "checklistZh": [
+      "回答否定疑问句只看事实：喜欢就 Yes, I do，不喜欢就 No, I don't",
+      "Yes 后面跟肯定，No 后面跟否定，不说 Yes, I don't",
+      "否定疑问句用 Don't / Aren't / Didn't 开头，后面的动词用原形",
+      "请别人尝用 Would you like to try some…?"
+    ],
+    "anchors": {
+      "fail": { "en": "Don't you eat spicy food? — Yes, I don't eat. Aren't you hungry? — No, I am hungry. Eat this.", "noteZh": "不吃要答 No, I don't.；饿了要答 Yes, I am.；Eat this. 像命令，请别人尝要说 Would you like to try some?" },
+      "pass": { "en": "Don't you eat spicy food? — No, I don't. Not these days. It's bad for my stomach. Aren't you hungry? — Yes, I am. Would you like to try some noodles?", "noteZh": "达标：两个否定疑问句都按事实回答，Yes / No 和后面一致，请对方尝也很客气。" },
+      "good": { "en": "Don't you like the cafeteria food? — No, I don't. It's always crowded, so I bring a lunch box. Aren't you full? — No, I'm not. I'm still hungry! Didn't you bring any fruit? — Yes, I did. Would you like to try some?", "noteZh": "优秀：用了 Don't you / Aren't you / Didn't you 三种，回答都按事实说完整，还说了原因，用上了本课的 cafeteria、lunch box、full。" }
+    }
+  }
+}

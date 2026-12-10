@@ -127,9 +127,11 @@ function WordsSection({ s, plan }) {
       {parts.length > 0 && <p className="progress-note">其中：{parts.join(' · ')}</p>}
 
       <div className="card progress-card">
-        <WordsBar words={words} refs={s.reference.refs} scaleMax={s.reference.scaleMax} currentStage={s.stage} />
+        <WordsBar words={words} refs={s.reference.refs} scaleMax={s.reference.scaleMax} currentStage={ref.stage} />
         <p className="progress-card__text">
-          你在 S{s.stage}（{plan.nameZh}，{plan.level}）。按路线图，学完 S{s.stage} 时累计约 {ref.words} 词
+          {s.stageDone
+            ? `你学完了 S${s.stage}（${plan.nameZh}，${plan.level}），S${s.nextPlan.stage}（${s.nextPlan.nameZh}）正在制作。按路线图，学完 S${s.nextPlan.stage} 时累计约 ${ref.words} 词`
+            : `你在 S${s.stage}（${plan.nameZh}，${plan.level}）。按路线图，学完 S${s.stage} 时累计约 ${ref.words} 词`}
           {ref.cefr ? `，大约是 ${ref.cefr} 的词汇量` : ''}。
           {words === 0
             ? '学完第一课以后，这里就有数字了。'

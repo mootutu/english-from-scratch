@@ -1,0 +1,77 @@
+{
+  "id": "s3-r22",
+  "stage": 3,
+  "unit": 6,
+  "order": 22,
+  "afterLessonId": "s3-u6-l2",
+  "kind": "article",
+  "header": null,
+  "titleEn": "Red pandas: the other pandas",
+  "titleZh": "小熊猫：另一种熊猫",
+  "sentences": [
+    { "en": "Everyone knows the giant panda, the big black and white animal that lives in China.", "zh": "人人都知道大熊猫，就是那种生活在中国的黑白相间的大动物。", "say": null },
+    { "en": "But there's another panda, and it's much smaller. It's the red panda.", "zh": "可是还有另一种熊猫，个头小得多。它就是小熊猫。", "say": null },
+    { "en": "Red pandas are wild animals that live in the mountain forests of Sichuan and some other places in Asia.", "zh": "小熊猫是野生动物，生活在四川和亚洲其他一些地方的山林里。", "say": null },
+    { "en": "A red panda is about as big as a cat.", "zh": "一只小熊猫差不多和一只猫一样大。", "say": null },
+    { "en": "It has red and brown fur and a long tail with rings on it.", "zh": "它长着红棕色的毛，还有一条带一圈圈花纹的长尾巴。", "say": null },
+    { "en": "Its favorite food is bamboo, the same plant that giant pandas eat.", "zh": "它最爱吃竹子，和大熊猫吃的是同一种植物。", "say": null },
+    { "en": "It eats the young leaves, which are fresh and easy to eat.", "zh": "它吃嫩竹叶，嫩叶新鲜，吃起来也容易。", "say": null },
+    { "en": "It eats fruit, eggs and insects, too.", "zh": "它也吃水果、鸟蛋和昆虫。", "say": null },
+    { "en": "But bamboo is a food that doesn't have much energy, so red pandas eat for about thirteen hours a day.", "zh": "可是竹子是一种没多少能量的食物，所以小熊猫一天要吃大约十三个小时。", "say": null },
+    { "en": "Red pandas climb very well, and they spend most of their time in trees.", "zh": "小熊猫很会爬树，大部分时间都待在树上。", "say": null },
+    { "en": "They sleep up there, too, on branches that are high in the tree.", "zh": "它们睡觉也在树上，睡在高高的树枝上。", "say": null },
+    { "en": "Why? Trees are safe places. Dangerous animals can't find them easily.", "zh": "为什么呢？树上很安全，危险的动物不容易找到它们。", "say": null },
+    { "en": "On cold nights, a red panda puts its long tail around its body, like a warm blanket.", "zh": "冷的晚上，小熊猫会用长尾巴围住身体，就像盖了一条暖和的毯子。", "say": null },
+    { "en": "Here's a surprise: the red panda got the name \"panda\" first.", "zh": "告诉你一件意外的事：「熊猫」这个名字是小熊猫先有的。", "say": null },
+    { "en": "Scientists started to call the giant panda a \"panda\" more than forty years later!", "zh": "四十多年以后，科学家才开始把大熊猫也叫作「熊猫」！", "say": null },
+    { "en": "Sadly, red pandas are rare now. There are no more than 10,000 in the wild.", "zh": "可惜的是，小熊猫现在很稀少了。野外最多只有一万只。", "say": "Sadly, red pandas are rare now. There are no more than ten thousand in the wild." },
+    { "en": "People are cutting down the forests that they live in.", "zh": "人们在砍伐它们生活的森林。", "say": null },
+    { "en": "Now, many people are working hard to protect them.", "zh": "现在，很多人在努力保护它们。", "say": null },
+    { "en": "In Chengdu, you can see red pandas at the panda base.", "zh": "在成都，你可以在熊猫基地看到小熊猫。", "say": null }
+  ],
+  "glossary": [
+    { "en": "giant", "zh": "巨大的；特别大的", "ipa": "/ˈdʒaɪənt/", "noteZh": "giant panda：大熊猫。" },
+    { "en": "fur", "zh": "（动物的）毛；皮毛", "ipa": "/fɝː/", "noteZh": "不可数名词：soft fur。" },
+    { "en": "branch", "zh": "树枝", "ipa": "/bræntʃ/", "noteZh": "复数 branches。" },
+    { "en": "scientist", "zh": "科学家", "ipa": "/ˈsaɪəntɪst/", "noteZh": null },
+    { "en": "protect", "zh": "保护", "ipa": "/prəˈtekt/", "noteZh": "protect animals：保护动物。" },
+    { "en": "base", "zh": "基地", "ipa": "/beɪs/", "noteZh": "the panda base：（成都的）大熊猫繁育研究基地，常简称「熊猫基地」。" }
+  ],
+  "questions": [
+    {
+      "id": "s3-r22-q1",
+      "prompt": "How big is a red panda?",
+      "options": ["about as big as a cat", "about as big as a giant panda", "about as big as a dog"],
+      "answer": 0,
+      "explainZh": "看这一句：\"A red panda is about as big as a cat.\"。开头还说，它比大熊猫小得多。"
+    },
+    {
+      "id": "s3-r22-q2",
+      "prompt": "What is the red panda's favorite food?",
+      "options": ["insects", "bamboo", "fruit"],
+      "answer": 1,
+      "explainZh": "看这一句：\"Its favorite food is bamboo, the same plant that giant pandas eat.\"。水果和昆虫它也吃，但最爱的是竹子。"
+    },
+    {
+      "id": "s3-r22-q3",
+      "prompt": "Why do red pandas eat for about thirteen hours a day?",
+      "options": ["Bamboo doesn't have much energy.", "They are very big.", "They live in the mountains."],
+      "answer": 0,
+      "explainZh": "看这一句：\"But bamboo is a food that doesn't have much energy, so red pandas eat for about thirteen hours a day.\"。so 前面就是原因。"
+    },
+    {
+      "id": "s3-r22-q4",
+      "prompt": "Where do red pandas usually sleep?",
+      "options": ["by the river", "in trees", "near the lake"],
+      "answer": 1,
+      "explainZh": "看这两句：\"Red pandas climb very well, and they spend most of their time in trees.\" 和 \"They sleep up there, too, on branches that are high in the tree.\"。"
+    },
+    {
+      "id": "s3-r22-q5",
+      "prompt": "Which animal got the name \"panda\" first?",
+      "options": ["the giant panda", "the red panda", "the cat"],
+      "answer": 1,
+      "explainZh": "看这一句：\"Here's a surprise: the red panda got the name \"panda\" first.\"。大熊猫是四十多年以后才被叫作 panda 的。"
+    }
+  ]
+}
