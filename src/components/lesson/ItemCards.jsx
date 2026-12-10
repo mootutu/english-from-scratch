@@ -3,7 +3,7 @@ import { irrPastSound } from '../../lib/srs'
 import AudioButton from '../AudioButton'
 import IpaText from '../IpaText'
 
-const POS_ZH = { n: '名词', v: '动词', adj: '形容词', adv: '副词', pron: '代词', prep: '介词', conj: '连词', num: '数词', det: '限定词', int: '感叹词', aux: '助动词' }
+const POS_ZH = { n: '名词', v: '动词', adj: '形容词', adv: '副词', pron: '代词', prep: '介词', conj: '连词', num: '数词', det: '限定词', int: '感叹词', aux: '助动词', phrase: '短语' }
 
 /**
  * An irregular verb (iv_, S2 U4–U7): base → past, both with sound, plus its example sentence.
