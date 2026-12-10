@@ -1,0 +1,83 @@
+{
+  "id": "s3-r24",
+  "stage": 3,
+  "unit": 6,
+  "order": 24,
+  "afterLessonId": "s3-u6-l4",
+  "kind": "email",
+  "header": { "from": "Lee", "to": "Sound Shop Customer Service", "subject": "Problem with my new headphones" },
+  "titleEn": "Problem with my new headphones",
+  "titleZh": "新耳机出了问题",
+  "sentences": [
+    { "en": "Hello,", "zh": "您好：", "say": null },
+    { "en": "I'm writing about the headphones that I bought from your online store last week. My order number is 52806.", "zh": "我写信是为了上周在你们网店买的耳机。我的订单号是 52806。", "say": "I'm writing about the headphones that I bought from your online store last week. My order number is five two eight zero six." },
+    { "en": "They arrived on Monday, but I'm afraid there's a problem with them.", "zh": "耳机星期一到了，可是恐怕出了点问题。", "say": null },
+    { "en": "On Tuesday morning, I was listening to music on the subway, and suddenly the sound stopped.", "zh": "星期二早上，我在地铁上听音乐，声音突然就没了。", "say": null },
+    { "en": "At first, I thought the battery was low, so I plugged them in for three hours.", "zh": "一开始我以为是电量低了，所以插上电充了三个小时。", "say": null },
+    { "en": "Then I turned them off and turned them back on, but nothing changed.", "zh": "然后我把耳机关掉又重新打开，可还是老样子。", "say": null },
+    { "en": "Now the right one works, but the left one doesn't make any sound.", "zh": "现在右边那只能用，左边那只一点声音都没有。", "say": null },
+    { "en": "I need them for video calls at work, so this is a big problem for me.", "zh": "我上班开视频会议要用耳机，所以这对我来说是个大问题。", "say": null },
+    { "en": "I'd like a refund, please. How can I send them back?", "zh": "我想退款。我该怎么把耳机寄回去？", "say": null },
+    { "en": "Thank you for your help.", "zh": "谢谢你们的帮助。", "say": null },
+    { "en": "Best,", "zh": "祝好，", "say": null },
+    { "en": "Lee", "zh": "Lee", "say": null },
+    { "en": "The next day, Lee received this reply:", "zh": "第二天，Lee 收到了这样一封回信：", "say": null },
+    { "en": "Hi Lee,", "zh": "Lee，您好：", "say": null },
+    { "en": "Thank you for your email. We're very sorry, and we apologize for the problem.", "zh": "谢谢您的来信。我们非常抱歉，为这个问题向您道歉。", "say": null },
+    { "en": "You have two choices.", "zh": "您有两种选择。", "say": null },
+    { "en": "1. We'll send you a replacement. It'll probably arrive in three days.", "zh": "1. 我们给您寄一副新的来换。大概三天就能到。", "say": "Number one. We'll send you a replacement. It'll probably arrive in three days." },
+    { "en": "2. We'll give you a full refund.", "zh": "2. 我们给您全额退款。", "say": "Number two. We'll give you a full refund." },
+    { "en": "First, please log in to your account on our online store and fill out the return form.", "zh": "首先，请登录您在我们网店的账户，填好退货单。", "say": null },
+    { "en": "Then put the headphones back in the box that they came in.", "zh": "然后把耳机放回原来的盒子里。", "say": null },
+    { "en": "You don't have to pay for shipping. A driver will pick up the box at your home on Friday.", "zh": "运费不用您付。星期五会有司机到您家来取盒子。", "say": null },
+    { "en": "Which one would you like? Please reply to this email.", "zh": "您想选哪一种？请回复这封邮件。", "say": null },
+    { "en": "Best,", "zh": "祝好，", "say": null },
+    { "en": "The Sound Shop Team", "zh": "Sound Shop 团队", "say": null },
+    { "en": "Lee wrote back right away: \"A replacement, please! I need them for my video calls.\"", "zh": "Lee 马上回了信：「请给我换一副新的！我开视频会议要用。」", "say": null }
+  ],
+  "glossary": [
+    { "en": "receive", "zh": "收到", "ipa": "/rɪˈsiːv/", "noteZh": "receive an email：收到一封邮件。" },
+    { "en": "apologize", "zh": "道歉", "ipa": "/əˈpɑːlədʒaɪz/", "noteZh": "apologize for…：为……道歉；比 sorry 更正式，常见于商家的回信。" },
+    { "en": "replacement", "zh": "换的新东西；替换品", "ipa": "/rɪˈpleɪsmənt/", "noteZh": "send a replacement：寄一个新的来换。" },
+    { "en": "account", "zh": "账户；账号", "ipa": "/əˈkaʊnt/", "noteZh": "log in to your account：登录你的账户。" },
+    { "en": "return", "zh": "退货；退回", "ipa": "/rɪˈtɝːn/", "noteZh": "a return form：退货单。" },
+    { "en": "shipping", "zh": "运费；寄送", "ipa": "/ˈʃɪpɪŋ/", "noteZh": "pay for shipping：付运费。美国网店常写 free shipping（免运费）。" }
+  ],
+  "questions": [
+    {
+      "id": "s3-r24-q1",
+      "prompt": "When did the sound stop?",
+      "options": ["when Lee was listening to music on the subway", "when Lee was on a video call", "when Lee was at home on Monday"],
+      "answer": 0,
+      "explainZh": "看这一句：\"On Tuesday morning, I was listening to music on the subway, and suddenly the sound stopped.\"。过去进行时 was listening 说的是声音停下的时候他正在做的事。"
+    },
+    {
+      "id": "s3-r24-q2",
+      "prompt": "What is the problem now?",
+      "options": ["The headphones don't turn on.", "The left one doesn't make any sound.", "The right one doesn't make any sound."],
+      "answer": 1,
+      "explainZh": "看这一句：\"Now the right one works, but the left one doesn't make any sound.\"。右边那只是好的。"
+    },
+    {
+      "id": "s3-r24-q3",
+      "prompt": "What does Lee ask for in his email?",
+      "options": ["a new pair of headphones", "a refund", "a bigger box"],
+      "answer": 1,
+      "explainZh": "看这一句：\"I'd like a refund, please.\"。他在第一封邮件里要的是退款，后来才改成换新的。"
+    },
+    {
+      "id": "s3-r24-q4",
+      "prompt": "What does Lee have to do first?",
+      "options": ["log in and fill out a form", "go to the store", "pay for shipping"],
+      "answer": 0,
+      "explainZh": "看这一句：\"First, please log in to your account on our online store and fill out the return form.\"。运费不用他付，司机会上门取。"
+    },
+    {
+      "id": "s3-r24-q5",
+      "prompt": "What does Lee choose in the end?",
+      "options": ["a full refund", "a replacement", "a new phone"],
+      "answer": 1,
+      "explainZh": "看最后一句：Lee 回信说 \"A replacement, please!\"。因为开视频会议离不开耳机，他选了换新的。"
+    }
+  ]
+}

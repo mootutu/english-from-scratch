@@ -1,0 +1,78 @@
+{
+  "id": "s3-r19",
+  "stage": 3,
+  "unit": 5,
+  "order": 19,
+  "afterLessonId": "s3-u5-l4",
+  "kind": "story",
+  "header": null,
+  "titleEn": "A new friend",
+  "titleZh": "新朋友",
+  "episode": 25,
+  "sentences": [
+    { "en": "On October 8, the vacation was over, and children went back to school.", "zh": "十月八日，国庆假期结束了，孩子们回到了学校。", "say": "On October eighth, the vacation was over, and children went back to school." },
+    { "en": "Jenny teaches at an elementary school in Seattle, and she wanted to see a school in China.", "zh": "Jenny 在西雅图的一所小学教书，她想看看中国的学校。", "say": null },
+    { "en": "Mei's friend teaches English at an elementary school near Mei's home, so she invited them to her school.", "zh": "陈美的一个朋友在她家附近的一所小学教英语，就请他们去她的学校参观。", "say": null },
+    { "en": "They got there at 7:30. Children were already arriving with their grandparents.", "zh": "他们七点半到了那儿。孩子们已经陆陆续续跟着爷爷奶奶来了。", "say": "They got there at seven thirty. Children were already arriving with their grandparents." },
+    { "en": "\"Isn't it early for little children?\" Jenny asked.", "zh": "「这对小孩子来说不是太早了吗？」Jenny 问。", "say": null },
+    { "en": "\"Yes, it is,\" Mei's friend said. \"But they go to bed early, too.\"", "zh": "「是挺早的，」陈美的朋友说，「不过他们晚上睡得也早。」", "say": null },
+    { "en": "In the classroom, forty children stood up and said, \"Good morning!\" in English.", "zh": "教室里，四十个孩子站起来，用英语说：「早上好！」", "say": null },
+    { "en": "Lily was surprised. \"Aren't they Chinese?\"", "zh": "Lily 很吃惊。「他们不是中国人吗？」", "say": null },
+    { "en": "\"Yes, they are,\" Mei said. \"They're learning English, and you're learning Chinese.\"", "zh": "「是中国人呀，」陈美说，「他们在学英语，你在学中文嘛。」", "say": null },
+    { "en": "At 11:40, the children had lunch in the classroom.", "zh": "十一点四十，孩子们在教室里吃午饭。", "say": "At eleven forty, the children had lunch in the classroom." },
+    { "en": "\"Don't they go home for lunch?\" Jenny asked.", "zh": "「他们不回家吃午饭吗？」Jenny 问。", "say": null },
+    { "en": "\"No, they don't,\" the teacher said. \"They take a nap at their desks after lunch.\"", "zh": "「不回家，」老师说，「他们吃完午饭就趴在课桌上午睡。」", "say": null },
+    { "en": "After lunch, the room was quiet. Only one girl wasn't sleeping. She was drawing a panda.", "zh": "午饭后，教室里很安静。只有一个女孩没睡，她在画熊猫。", "say": null },
+    { "en": "Lily sat next to her. They didn't speak the same language, so they drew.", "zh": "Lily 在她旁边坐下。她们说的不是同一种语言，就一起画画。", "say": null },
+    { "en": "Lily drew Tofu, Auntie Mei's cat.", "zh": "Lily 画了 Tofu，陈美姑姑的猫。", "say": null },
+    { "en": "Then the girl gave her panda to Lily, and Lily gave her cat to the girl.", "zh": "然后女孩把她画的熊猫送给了 Lily，Lily 把她画的猫送给了女孩。", "say": null },
+    { "en": "Later, Jenny asked, \"Who cleans the classroom?\"", "zh": "后来，Jenny 问：「谁打扫教室？」", "say": null },
+    { "en": "\"The children do. Every afternoon, they sweep the floor and clean the windows.\"", "zh": "「孩子们自己打扫。每天下午，他们扫地、擦窗户。」", "say": null },
+    { "en": "At 4:30, Lily waved goodbye to her new friend.", "zh": "四点半，Lily 挥手跟她的新朋友说再见。", "say": "At four thirty, Lily waved goodbye to her new friend." },
+    { "en": "That night, she put the panda on the wall of the hotel room.", "zh": "那天晚上，她把那张熊猫画贴在酒店房间的墙上。", "say": null },
+    { "en": "\"I have a Chinese friend now,\" she told Grandma, and Mei translated.", "zh": "「我现在有一个中国朋友了，」她对奶奶说，陈美在一旁翻译。", "say": null }
+  ],
+  "glossary": [
+    { "en": "classroom", "zh": "教室", "ipa": "/ˈklæsruːm/", "noteZh": null },
+    { "en": "surprised", "zh": "感到吃惊的；感到意外的", "ipa": "/sərˈpraɪzd/", "noteZh": "说人「吃惊」用 surprised；名词 surprise 是「惊喜；意外的事」。" },
+    { "en": "language", "zh": "语言", "ipa": "/ˈlæŋɡwɪdʒ/", "noteZh": "the same language：同一种语言。" },
+    { "en": "sweep", "zh": "扫（地）；打扫", "ipa": "/swiːp/", "noteZh": "sweep the floor：扫地。过去式是 swept。" }
+  ],
+  "questions": [
+    {
+      "id": "s3-r19-q1",
+      "prompt": "Why did Jenny want to visit the school?",
+      "options": ["She is a teacher, and she wanted to see a school in China.", "Lily wanted to go to school in China.", "Mei's friend needed an English teacher."],
+      "answer": 0,
+      "explainZh": "看这一句：\"Jenny teaches at an elementary school in Seattle, and she wanted to see a school in China.\"。Jenny 自己就是小学老师。"
+    },
+    {
+      "id": "s3-r19-q2",
+      "prompt": "Why did Lily ask, \"Aren't they Chinese?\"",
+      "options": ["The children were drawing pandas.", "The children said \"Good morning!\" in English.", "The children had lunch at school."],
+      "answer": 1,
+      "explainZh": "看这一句：\"Lily was surprised.\"。她吃惊，是因为前面四十个中国孩子站起来用英语说了 Good morning!。Mei 回答 Yes, they are.，意思是「是中国人」。"
+    },
+    {
+      "id": "s3-r19-q3",
+      "prompt": "Do the children go home for lunch?",
+      "options": ["Yes, they do.", "No, they don't.", "Only the little children do."],
+      "answer": 1,
+      "explainZh": "看老师的回答：\"No, they don't,\" the teacher said. 他们吃完午饭就在课桌上午睡。回答 Don't they…? 和回答 Do they…? 一样：不回家就说 No, they don't.。"
+    },
+    {
+      "id": "s3-r19-q4",
+      "prompt": "What did Lily give the girl?",
+      "options": ["a panda", "her lunch", "a cat"],
+      "answer": 2,
+      "explainZh": "看这两句：\"Lily drew Tofu, Auntie Mei's cat.\" 和 \"Then the girl gave her panda to Lily, and Lily gave her cat to the girl.\"。女孩送给 Lily 的是熊猫，Lily 送给女孩的是她画的猫。"
+    },
+    {
+      "id": "s3-r19-q5",
+      "prompt": "Who cleans the classroom?",
+      "options": ["the teachers", "the children", "the grandparents"],
+      "answer": 1,
+      "explainZh": "看这一句：\"The children do. Every afternoon, they sweep the floor and clean the windows.\"。The children do. 回答的是主语疑问句 Who cleans the classroom?。"
+    }
+  ]
+}

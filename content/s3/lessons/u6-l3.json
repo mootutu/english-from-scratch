@@ -1,0 +1,156 @@
+{
+  "id": "s3-u6-l3",
+  "stage": 3,
+  "unit": 6,
+  "order": 28,
+  "titleZh": "明天会下雨吗",
+  "titleEn": "It'll probably rain",
+  "canDo": [
+    "我能用 will probably / probably won't 说将来很可能怎样：It'll probably rain on Saturday.",
+    "我能用 could 说有可能、但不一定的事：It could be cold at the top.，并分清它和 We could…（提建议）。",
+    "天气不好时，我能委婉地不同意原来的计划，用 Why don't we…instead? 提出另一个方案。"
+  ],
+  "dialogue": {
+    "titleZh": "星期四晚上，打完羽毛球以后",
+    "lines": [
+      { "speaker": "A", "name": "Ben", "en": "Are we still going hiking on Saturday? We could take the cable car to the top.", "zh": "我们星期六还去爬山吗？我们可以坐缆车到山顶。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "I'm not sure. It'll probably rain in the afternoon.", "zh": "我有点拿不准。下午很可能会下雨。", "say": null,
+        "alts": ["I'm not sure. It will probably rain in the afternoon.", "I'm not sure. It's probably going to rain in the afternoon."],
+        "choices": [
+          { "en": "I'm not sure. It'll probably rain in the afternoon.", "level": "good", "noteZh": "先用 I'm not sure. 委婉地表示犹豫，再用 It'll probably… 说出理由，Ben 不会觉得你在否定他的计划。" },
+          { "en": "No, bad plan.", "level": "blunt", "noteZh": "只说「不行，计划不好」，又不说为什么，Ben 会觉得你在否定他。" },
+          { "en": "I'm not sure. It rained in the afternoon.", "level": "wrong", "noteZh": "rained 是过去时，说的是已经下过的雨，Ben 听不出你是在担心星期六的天气。" }
+        ]
+      },
+      { "speaker": "A", "name": "Ben", "en": "Really? Let me check the forecast. Oh, you're right. There could be a storm.", "zh": "真的吗？我查查天气预报。哦，你说得对，还可能有暴风雨。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "And the path will probably be slippery. It's very steep near the top.", "zh": "而且路很可能会滑。快到山顶那段很陡。", "say": null,
+        "alts": ["And the path will probably be slippery. It's really steep near the top.", "The path will probably be slippery, too. It's very steep near the top."]
+      },
+      { "speaker": "A", "name": "Ben", "en": "OK. If it rains on Saturday, we'll go on Sunday.", "zh": "好吧。要是星期六下雨，我们就星期天去。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Sunday could be cold and cloudy, too. Why don't we go next weekend instead?", "zh": "星期天可能也又冷又阴。我们干脆下个周末去吧？", "say": null,
+        "alts": ["Sunday could be cold and cloudy, too. How about going next weekend instead?", "Sunday could be cold and cloudy, too. Why don't we go next weekend?"],
+        "choices": [
+          { "en": "Sunday could be cold and cloudy, too. Why don't we go next weekend instead?", "level": "good", "noteZh": "先说星期天也不理想，再用 Why don't we…instead? 提出另一个方案，是商量的语气。" },
+          { "en": "We go next weekend.", "level": "blunt", "noteZh": "像是你一个人替两个人做了决定，没有一点商量的语气；We go 这种一般现在时也不是英语里提议将来安排的说法。" },
+          { "en": "Why didn't we go last weekend instead?", "level": "wrong", "noteZh": "Why didn't we… last weekend? 问的是「上个周末怎么没去」，像在抱怨过去，Ben 听不出你在提新的时间。" }
+        ]
+      },
+      { "speaker": "A", "name": "Ben", "en": "Good idea. Will it be sunny then?", "zh": "好主意。到时候会是晴天吗？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "It's hard to say, but it probably won't rain. We could leave early and watch the sunrise.", "zh": "很难说，不过很可能不会下雨。我们可以早点出发，看日出。", "say": null,
+        "alts": ["It's hard to say, but it probably won't rain. We could leave early and see the sunrise.", "It's hard to say. It probably won't rain. We could leave early and watch the sunrise."]
+      },
+      { "speaker": "A", "name": "Ben", "en": "Great! It could be cold in the morning, so bring a warm jacket, just in case.", "zh": "太好了！早上可能会冷，带件厚外套，以防万一。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "I will. And sunscreen! Fingers crossed for good weather!", "zh": "我会带的。还有防晒霜！希望天气好！", "say": null,
+        "alts": ["I will. And sunscreen, too! Fingers crossed for good weather!", "OK, I will. And sunscreen! Fingers crossed for good weather!"]
+      }
+    ]
+  },
+  "roleplay": {
+    "learner": "B",
+    "sceneZh": "你是 Lee。星期四晚上打完羽毛球，Ben 问你星期六还去不去爬山。你看过天气预报，星期六下午很可能下雨，山上的路又陡又滑。",
+    "goalsZh": ["用 It'll probably… 委婉地说出你的担心", "说路可能会滑、星期天可能也不好", "用 Why don't we…instead? 建议改到下个周末"]
+  },
+  "newItems": {
+    "A": ["ch_its_hard_to_say", "ch_just_in_case", "ch_fingers_crossed", "lx_forecast", "lx_storm", "lx_slippery", "lx_steep", "lx_cable_car"],
+    "B": ["lx_sunrise", "lx_sunscreen", "lx_degree", "lx_chance", "lx_rainy", "lx_cloud", "lx_get_wet", "lx_have_fun"]
+  },
+  "grammarCardId": "g_probably_could",
+  "pron": {
+    "titleZh": "it'll、won't 和 probably 的读法",
+    "pointsZh": [
+      "it'll 是 it will 的缩写，读 /ˈɪtəl/：两个音节，美式口语里中间的 t 常读得像轻轻的 /d/。重音不在 it'll 上，在后面的动词上：It'll PRObably RAIN.",
+      "won't /woʊnt/ 要读清楚、读重，整句的意思靠它：It PRObably WON'T RAIN. 别和 want /wɑːnt/ 混在一起（U1 学过）。",
+      "probably 在美式快速口语里常常只读两个音节 /ˈprɑːbli/。听到要能认出来；自己说 /ˈprɑːbəbli/ 也完全可以。",
+      "表示可能的 could 在句中弱读 /kəd/，重音在后面的形容词和名词上：It could be COLD at the TOP."
+    ],
+    "examples": [
+      { "en": "It'll probably rain in the afternoon.", "ipa": "/ˈɪtəl ˈprɑːbli ˈreɪn ɪn ði ˌæftərˈnuːn/" },
+      { "en": "It probably won't rain.", "ipa": "/ɪt ˈprɑːbli ˈwoʊnt ˈreɪn/" },
+      { "en": "There could be a storm.", "ipa": "/ðer kəd bi ə ˈstɔːrm/" },
+      { "en": "Sunday could be cold and cloudy, too.", "ipa": "/ˈsʌndeɪ kəd bi ˈkoʊld ən ˈklaʊdi ˈtuː/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s3-u6-l3-e1", "day": "A", "type": "listenPick", "itemId": "ch_its_hard_to_say", "optionIds": ["ch_its_hard_to_say", "ch_its_not_far", "ch_its_up_to_you", "ch_its_nothing_serious"], "explainZh": "It's hard to say. 是「很难说」，对还不确定的事说。It's not far. 是「不远」，It's up to you. 是「你决定吧」，It's nothing serious. 是「不要紧」。", "tag": "listening" },
+    { "id": "s3-u6-l3-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "forecast", "right": "天气预报" },
+      { "left": "storm", "right": "暴风雨" },
+      { "left": "slippery", "right": "滑的" },
+      { "left": "steep", "right": "陡的" },
+      { "left": "cable car", "right": "缆车" }
+    ], "tag": "vocab" },
+    { "id": "s3-u6-l3-e3", "day": "A", "type": "choice", "prompt": "朋友问你明天会不会下雨。你看了预报，还是拿不准。你说：", "options": ["It's hard to say.", "It's up to you.", "Fingers crossed!"], "answer": 0, "explainZh": "It's hard to say. 是「很难说」，回答拿不准的事。It's up to you. 是让对方决定；Fingers crossed! 是盼着有好结果。", "tag": "chunk" },
+    { "id": "s3-u6-l3-e4", "day": "A", "type": "choice", "prompt": "Take your raincoat, ___ It could rain.", "options": ["just in case.", "it's hard to say.", "fingers crossed."], "answer": 0, "explainZh": "Take your raincoat, just in case. 意思是「带上雨衣，以防万一」：不一定会下雨，但带着更保险。", "tag": "chunk" },
+    { "id": "s3-u6-l3-e5", "day": "A", "type": "builder", "zh": "星期六下午很可能会下雨。", "words": ["It'll", "probably", "rain", "on", "Saturday", "afternoon."], "extra": ["rains", "to"], "explainZh": "probably 放在 will（'ll）后面、动词前面：It'll probably rain。will 后面用原形 rain，不加 -s，也不加 to。", "tag": "future" },
+
+    { "id": "s3-u6-l3-e6", "day": "B", "type": "choice", "prompt": "哪一句说的是「明天很可能不下雨」？", "options": ["It probably won't rain tomorrow.", "It won't probably rain tomorrow.", "It'll probably rain tomorrow."], "answer": 0, "explainZh": "否定时 probably 放在 won't 前面：It probably won't rain. 肯定时放在 will 后面：It'll probably rain.（意思正相反）。", "tag": "future" },
+    { "id": "s3-u6-l3-e7", "day": "B", "type": "choice", "prompt": "天气预报说：There's only a small chance of rain. 哪一句说得对？", "options": ["It could rain, but it probably won't.", "It'll rain all day.", "It rained all day."], "answer": 0, "explainZh": "a small chance 是「可能性很小」：有可能下（could rain），但很可能不下（probably won't）。It'll rain all day. 是肯定会下一整天；rained 是过去的事。", "tag": "future" },
+    { "id": "s3-u6-l3-e8", "day": "B", "type": "choice", "prompt": "Ben 说 We could take the cable car to the top. 这里的 could 是什么意思？", "options": ["提建议：我们可以坐缆车上山", "说可能性：缆车有可能会坏", "问能力：你会不会坐缆车"], "answer": 0, "explainZh": "We could… 是 U1 学的提建议（比 Let's… 更软）。It could rain. 这种句子里的 could 才是说可能性。看主语和上下文就能分清。", "tag": "modal" },
+    { "id": "s3-u6-l3-e9", "day": "B", "type": "cloze", "sentence": "Bring a warm jacket. It ___ be cold at the top.", "answers": ["could"], "hintZh": "山顶有可能冷，但不一定。填表示「有可能」的那个词。", "explainZh": "could + 动词原形表示「有可能」：It could be cold. could 后面用原形 be，不加 to。", "tag": "modal" },
+    { "id": "s3-u6-l3-e10", "day": "B", "type": "transform", "from": "It will rain on Saturday.", "instructionZh": "加上 probably：星期六很可能会下雨。", "answers": ["It will probably rain on Saturday.", "It'll probably rain on Saturday.", "On Saturday it will probably rain.", "On Saturday, it will probably rain.", "On Saturday it'll probably rain.", "On Saturday, it'll probably rain."], "hintZh": "probably 放在 will 和动词中间。", "explainZh": "肯定句里 probably 放在 will 后面、动词前面：It will probably rain. 不说 It will rain probably.（美式口语很少这样放）。", "tag": "future" },
+    { "id": "s3-u6-l3-e11", "day": "B", "type": "transform", "from": "It will probably rain tomorrow.", "instructionZh": "改成否定：明天很可能不下雨。", "answers": ["It probably won't rain tomorrow.", "It probably will not rain tomorrow.", "Tomorrow it probably won't rain.", "Tomorrow, it probably won't rain."], "hintZh": "否定时 probably 和 won't 谁在前？", "explainZh": "否定句里 probably 要放在 won't 前面：It probably won't rain. 不说 It won't probably rain.", "tag": "future" },
+    { "id": "s3-u6-l3-e12", "day": "B", "type": "combine", "parts": ["It rains on Saturday.", "We'll go on Sunday."], "instructionZh": "用 if 把两句合成一句：如果星期六下雨，我们就星期天去。", "answers": ["If it rains on Saturday, we'll go on Sunday.", "If it rains on Saturday, we will go on Sunday.", "We'll go on Sunday if it rains on Saturday.", "We will go on Sunday if it rains on Saturday."], "hintZh": "if 放在说条件的那半句前面。", "explainZh": "if 后面用一般现在时说将来（if it rains），结果用 will（we'll go）。if 句放在前面时后面加逗号，放在后面就不加。", "tag": "conditional" },
+    { "id": "s3-u6-l3-e13", "day": "B", "type": "combine", "parts": ["We get to the top.", "We'll watch the sunrise."], "instructionZh": "用 when 把两句合成一句：我们到了山顶就看日出。", "answers": ["When we get to the top, we'll watch the sunrise.", "When we get to the top, we will watch the sunrise.", "We'll watch the sunrise when we get to the top.", "We will watch the sunrise when we get to the top."], "hintZh": "when 后面用一般现在时，不用 will。", "explainZh": "到山顶是一定会发生的事，用 when（到时候）；when 后面说将来也用一般现在时：when we get to the top，不说 when we will get。", "tag": "conditional" },
+    { "id": "s3-u6-l3-e14", "day": "B", "type": "combine", "parts": ["The path is slippery.", "We'll take the cable car."], "instructionZh": "用 if 把两句合成一句：如果路滑，我们就坐缆车。", "answers": ["If the path is slippery, we'll take the cable car.", "If the path is slippery, we will take the cable car.", "We'll take the cable car if the path is slippery.", "We will take the cable car if the path is slippery."], "hintZh": "路滑不滑还不知道，所以用 if。", "explainZh": "不一定发生的条件用 if：If the path is slippery, we'll take the cable car. if 句里用 is，不用 will be。", "tag": "conditional" },
+    { "id": "s3-u6-l3-e15", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "sunrise", "right": "日出" },
+      { "left": "sunscreen", "right": "防晒霜" },
+      { "left": "degree", "right": "度（温度）" },
+      { "left": "cloud", "right": "云" },
+      { "left": "rainy", "right": "下雨的" }
+    ], "explainZh": "cloud（云）加 -y 是 cloudy（多云的），rain 加 -y 是 rainy（下雨的）：a rainy day。说温度用 degrees：It's ten degrees.", "tag": "vocab" },
+    { "id": "s3-u6-l3-e16", "day": "B", "type": "choice", "prompt": "The forecast says there's a ___ of rain in the afternoon.", "options": ["chance", "degree", "cloud"], "answer": 0, "explainZh": "a chance of rain 是「有下雨的可能」。degree 是温度的「度」，cloud 是「云」。", "tag": "vocab" },
+    { "id": "s3-u6-l3-e17", "day": "B", "type": "choice", "prompt": "It's raining, and we don't have an umbrella. We're going to ___.", "options": ["get wet", "have fun", "get together"], "answer": 0, "explainZh": "下雨又没伞，会被淋湿：get wet。have fun 是玩得开心，get together 是聚一聚。", "tag": "collocation" },
+    { "id": "s3-u6-l3-e18", "day": "B", "type": "appropriate", "situationZh": "朋友提议明天去河边野餐，可是天气预报说明天可能有暴风雨。", "prompt": "Let's have a picnic by the river tomorrow!", "options": [
+      { "en": "I'm not sure. There could be a storm tomorrow. How about Sunday?", "level": "good", "noteZh": "先委婉地说拿不准，再说出理由（可能有暴风雨），最后提另一个时间，朋友很容易接受。" },
+      { "en": "No. Bad weather.", "level": "blunt", "noteZh": "理由是对的，可只有几个词，听起来像一口回绝，朋友会有点扫兴。" },
+      { "en": "Great idea! There could be a storm tomorrow.", "level": "wrong", "noteZh": "先说「好主意」，又说可能有暴风雨，朋友不知道你到底去不去。" }
+    ], "tag": "register" },
+
+    { "id": "s3-u6-l3-e19", "day": "C", "type": "dictation", "text": "It'll probably rain in the afternoon.", "hintZh": "六个词，说下午的天气。", "explainZh": "It'll 是 It will 的缩写，别漏了撇号和 ll；probably 放在 'll 后面，快读时只听得到两个音节 /ˈprɑːbli/。", "tag": "dictation" },
+    { "id": "s3-u6-l3-e20", "day": "C", "type": "dictation", "text": "There could be a storm on Saturday.", "hintZh": "七个词，说星期六可能的天气。", "explainZh": "could 读得很轻 /kəd/，后面接原形 be；Saturday 首字母大写。", "tag": "dictation" },
+    { "id": "s3-u6-l3-e21", "day": "C", "type": "choice", "prompt": "读物里，如果爬累了，Ben 和 Lee 打算怎么办？", "options": ["坐缆车下山", "在山顶住一晚", "给 Mia 打电话"], "answer": 0, "explainZh": "读物里 Ben 说：If we get tired, we'll take the cable car down.", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "The weekend forecast",
+    "titleZh": "周末的天气预报",
+    "sentences": [
+      { "en": "Ben and Lee are going to climb Qingcheng Mountain this Saturday.", "zh": "Ben 和 Lee 打算这个星期六去爬青城山。" },
+      { "en": "Last weekend was rainy, so they changed the plan.", "zh": "上个周末一直下雨，所以他们改了计划。" },
+      { "en": "On Wednesday, Lee checked the forecast for the weekend.", "zh": "星期三，Lee 查了周末的天气预报。" },
+      { "en": "It'll probably be sunny on Saturday morning.", "zh": "星期六上午很可能是晴天。" },
+      { "en": "In the afternoon, there could be some clouds, but it probably won't rain.", "zh": "下午可能会有些云，不过很可能不会下雨。" },
+      { "en": "There's only a small chance of a storm.", "zh": "有暴风雨的可能性很小。" },
+      { "en": "At the top of the mountain, it could be cold, about eight degrees.", "zh": "山顶上可能会冷，大约八度。" },
+      { "en": "So Lee is going to bring a warm jacket and a raincoat, just in case.", "zh": "所以 Lee 打算带一件厚外套和一件雨衣，以防万一。" },
+      { "en": "Ben is going to bring sunscreen, water and some snacks.", "zh": "Ben 打算带防晒霜、水和一些零食。" },
+      { "en": "The view from the top is beautiful, so they want to leave very early and watch the sunrise.", "zh": "山顶上的风景很美，所以他们想很早出发，去看日出。" },
+      { "en": "On the way up, there's a quiet forest and a small river.", "zh": "上山的路上有一片安静的森林和一条小河。" },
+      { "en": "\"The path is steep, and it could be slippery,\" Ben said.", "zh": "「那条路很陡，还可能很滑，」Ben 说。" },
+      { "en": "\"If we get tired, we'll take the cable car down.\"", "zh": "「要是我们爬累了，就坐缆车下山。」" },
+      { "en": "\"And if it rains, we'll get wet,\" Lee said. \"But that's OK.\"", "zh": "「要是下雨，我们就会淋湿，」Lee 说，「不过没关系。」" },
+      { "en": "Rain or shine, they will probably have fun.", "zh": "不管下雨还是晴天，他们多半都会玩得很开心。" }
+    ]
+  },
+  "output": {
+    "promptZh": "说或写 3–4 句话：看看这个周末的天气预报，说说天气很可能怎样、有可能怎样，你的计划会怎么变。用上 will probably、probably won't 或 could，再加一个 if 句。",
+    "templates": ["This weekend it'll probably ___.", "It probably won't ___.", "It could ___, so I'm going to bring ___.", "If it ___, I'll ___."],
+    "checklistZh": [
+      "很可能：will probably + 动词原形（It'll probably rain.）",
+      "很可能不：probably won't，probably 放在 won't 前面",
+      "有可能：could + 动词原形，不加 to",
+      "if 后面用一般现在时：If it rains, I'll…",
+      "至少说一个你的计划"
+    ],
+    "anchors": {
+      "fail": { "en": "This weekend it will rain probably. It won't probably be hot. It could to be windy. If it will rain, I stay home.", "noteZh": "probably 的位置不对（It'll probably rain / It probably won't be hot）；could 后面不加 to；if 后面不用 will，结果部分要用 will（I'll stay home）。" },
+      "pass": { "en": "This weekend it'll probably be cloudy. It probably won't rain. If it rains, I'll stay home and read.", "noteZh": "达标：will probably 和 probably won't 的位置都对；if 后面用一般现在时，结果用 will。" },
+      "good": { "en": "This weekend it'll probably be sunny on Saturday, but it could be windy in the afternoon. It probably won't rain, so I'm going to go hiking with my cousin. It could be cold at the top, so I'm going to bring a warm jacket, just in case. If it rains on Sunday, we'll stay home and watch a movie.", "noteZh": "优秀：will probably、could、probably won't 都用得准确，用 so 说出计划，还有 just in case 和一个 if 句，把天气和计划连在了一起。" }
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "id": "s3-u4-l4",
+  "stage": 3,
+  "unit": 4,
+  "order": 19,
+  "titleZh": "如果早点睡",
+  "titleEn": "If you go to bed early",
+  "canDo": [
+    "我能用 If you…, you'll… 说一件事会带来的结果，委婉地给朋友建议：If you go to bed early, you'll feel better.",
+    "我能用 when / after + 一般现在时说将来的事：Call me when you finish the test.",
+    "朋友紧张、担心的时候，我能先安慰再建议：Don't worry. You'll be fine."
+  ],
+  "dialogue": {
+    "titleZh": "星期三晚上，语言交换的时候",
+    "lines": [
+      {
+        "speaker": "A", "name": "Lee", "en": "You look tired, Nina. Are you OK?", "zh": "Nina，你看起来很累。你没事吧？", "say": null,
+        "alts": ["You look tired. Are you OK?", "Nina, you look tired. Are you OK?", "You look tired, Nina. What's wrong?"]
+      },
+      { "speaker": "B", "name": "Nina", "en": "Not really. I have a big Chinese test on Friday, and I'm so stressed. I can't sleep at night.", "zh": "不太好。星期五我有一场很重要的中文考试，压力特别大，晚上都睡不着。", "say": null },
+      {
+        "speaker": "A", "name": "Lee", "en": "Maybe you should go to bed early tonight.", "zh": "要不你今晚早点睡吧。", "say": null,
+        "alts": ["Maybe you should go to bed early.", "I think you should go to bed early tonight.", "Maybe you should go to bed earlier tonight."],
+        "choices": [
+          { "en": "Maybe you should go to bed early tonight.", "level": "good", "noteZh": "Maybe you should… 是朋友之间委婉的建议，关心她，又让她自己决定。" },
+          { "en": "You must sleep now.", "level": "blunt", "noteZh": "意思是让她去睡，可是 must 在口语里很重，听起来像在下命令。" },
+          { "en": "Maybe I should go to bed early tonight.", "level": "wrong", "noteZh": "说成了 I，变成你自己该早点睡，Nina 会以为你在说你自己累了。" }
+        ]
+      },
+      { "speaker": "B", "name": "Nina", "en": "But if I go to bed early, I won't sleep. I'll just think about the test.", "zh": "可我要是早睡，也睡不着，只会一直想着考试。", "say": null },
+      {
+        "speaker": "A", "name": "Lee", "en": "Tonight, lie down and take a deep breath. If you calm down, you'll fall asleep. And you should cut down on coffee.", "zh": "今晚躺下以后，深吸一口气。你平静下来就能睡着了。还有，你该少喝点咖啡。", "say": null,
+        "alts": ["Tonight, lie down and take a deep breath. You'll fall asleep if you calm down. And you should cut down on coffee.", "Tonight, lie down and take a deep breath. If you calm down, you'll fall asleep. You should cut down on coffee, too.", "Lie down and take a deep breath tonight. If you calm down, you'll fall asleep. And you should cut down on coffee."]
+      },
+      { "speaker": "B", "name": "Nina", "en": "I drink four cups a day! OK, I'll try. But what if I fail?", "zh": "我一天喝四杯呢！好，我试试。可万一考不过怎么办？", "say": null },
+      {
+        "speaker": "A", "name": "Lee", "en": "Don't worry. If you study a little every day, you'll be fine.", "zh": "别担心。你每天学一点，就没问题。", "say": null,
+        "alts": ["Don't worry. You'll be fine if you study a little every day.", "Don't worry. If you study a little every day, you will be fine.", "Don't worry. If you study a bit every day, you'll be fine."],
+        "choices": [
+          { "en": "Don't worry. If you study a little every day, you'll be fine.", "level": "good", "noteZh": "先用 Don't worry. 安慰她，再用 If you…, you'll… 说出好的结果，让她有信心。" },
+          { "en": "Study every day. You'll be fine.", "level": "blunt", "noteZh": "意思对，可是一上来就是命令，没有先安慰她，听起来像老师在训学生。" },
+          { "en": "Don't worry. If you study all night, you'll be fine.", "level": "wrong", "noteZh": "这等于劝她熬夜学习，和你刚才说的「早点睡」正好相反，Nina 会更不知道该怎么办。" }
+        ]
+      },
+      { "speaker": "B", "name": "Nina", "en": "You're right. Thanks, Lee. I feel better now.", "zh": "你说得对。谢谢你，Lee。我现在好多了。", "say": null },
+      {
+        "speaker": "A", "name": "Lee", "en": "Good. Call me when you finish the test. We'll eat out and celebrate.", "zh": "那就好。考完给我打电话，我们去外面吃饭庆祝一下。", "say": null,
+        "alts": ["Good. Call me after the test. We'll eat out and celebrate.", "Good. When you finish the test, call me. We'll eat out and celebrate.", "Great. Call me when you finish the test. We'll eat out and celebrate."]
+      },
+      { "speaker": "B", "name": "Nina", "en": "Good idea. If I do well, I'll buy you dinner!", "zh": "好主意。要是我考得好，我请你吃晚饭！", "say": null }
+    ]
+  },
+  "roleplay": {
+    "learner": "A",
+    "sceneZh": "你是 Lee。星期三晚上语言交换时，你发现语伴 Nina 很累：她星期五有一场重要的中文考试，压力很大，晚上睡不着。",
+    "goalsZh": ["关心她怎么了", "用 Maybe you should… 委婉地建议她早点睡", "用 If you…, you'll… 告诉她这样做会有什么好结果", "先安慰她，再约她考完试一起吃饭庆祝"]
+  },
+  "newItems": {
+    "A": ["ch_youll_be_fine", "ch_youre_right", "ch_ill_try", "lx_test", "lx_stressed", "lx_fail", "lx_take_a_deep_breath", "lx_calm_down"],
+    "B": ["lx_cut_down_on", "lx_give_up", "lx_get_enough_sleep", "lx_prepare", "lx_focus", "lx_brain", "lx_energy", "lx_caffeine"]
+  },
+  "grammarCardId": "g_first_conditional",
+  "pron": {
+    "titleZh": "if 从句的意群和语调；will 的缩读",
+    "pointsZh": [
+      "if 那半句放在前面时，它是一个意群，末尾用升调，表示「话还没说完」，稍停一下再说结果，结果句用降调：If you GO to bed EARly, ↗ | you'll FEEL BETter. ↘",
+      "结果放在前面时，中间不停，也不加逗号，整句用降调：You'll FEEL BETter if you GO to bed EARly. ↘",
+      "will 在 if 句的结果部分常常缩读：you'll /jʊl/、I'll /aɪl/、we'll /wil/（和 wheel 很像）、she'll /ʃil/。'll 很轻，但一定要发出来：If it RAINS, ↗ | we'll STAY HOME. ↘ 说成 we stay home 就成了另一个意思。",
+      "when 从句说将来，读法一样：When you FINish, ↗ | CALL me. ↘ S3 学过 when 从句末尾的升调（s3-u3-l5），这里用在将来的事上。"
+    ],
+    "examples": [
+      { "en": "If you go to bed early, you'll feel better.", "ipa": "/ɪf jə ˌɡoʊ tə ˌbed ˈɝːli | jʊl ˌfiːl ˈbetər/" },
+      { "en": "If it rains, we'll stay home.", "ipa": "/ɪf ɪt ˈreɪnz | wil ˌsteɪ ˈhoʊm/" },
+      { "en": "If you calm down, you'll fall asleep.", "ipa": "/ɪf jə ˌkɑːm ˈdaʊn | jʊl ˌfɔːl əˈsliːp/" },
+      { "en": "Call me when you finish the test.", "ipa": "/ˈkɔːl mi wen jə ˈfɪnɪʃ ðə ˈtest/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s3-u4-l4-e1", "day": "A", "type": "listenPick", "itemId": "ch_youll_be_fine", "optionIds": ["ch_youll_be_fine", "ch_youre_right", "ch_ill_try", "ch_i_wont_be_late"], "explainZh": "You'll be fine. 是安慰别人「你会没事的」。You're right. 是「你说得对」，I'll try. 是「我试试」，I won't be late. 是「我不会迟到」。", "tag": "listening" },
+    { "id": "s3-u4-l4-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "test", "right": "考试" },
+      { "left": "stressed", "right": "压力大的" },
+      { "left": "fail", "right": "没通过（考试）" },
+      { "left": "take a deep breath", "right": "深吸一口气" },
+      { "left": "calm down", "right": "冷静下来" }
+    ], "tag": "vocab" },
+    { "id": "s3-u4-l4-e3", "day": "A", "type": "choice", "prompt": "朋友劝你喝咖啡别喝那么多。你觉得有道理，打算试一试。你说：", "options": ["You're right. I'll try.", "You're right. You'll be fine.", "I'll try. You're welcome."], "answer": 0, "explainZh": "同意对方说 You're right.，答应试一试说 I'll try.。You'll be fine. 是安慰别人的话；You're welcome. 是回答别人的道谢。", "tag": "chunk" },
+    { "id": "s3-u4-l4-e4", "day": "A", "type": "choice", "prompt": "Nina 明天要考试，很紧张。你安慰她：", "options": ["Don't worry. You'll be fine.", "Don't worry. You're right.", "Don't worry. I'll try."], "answer": 0, "explainZh": "安慰紧张的朋友：Don't worry. You'll be fine.（别担心，你会没事的）。另外两句接在 Don't worry. 后面意思不通。", "tag": "chunk" },
+    { "id": "s3-u4-l4-e5", "day": "A", "type": "builder", "zh": "如果你早点睡，你会感觉好一些。", "words": ["If", "you", "go", "to", "bed", "early,", "you'll", "feel", "better."], "extra": ["will", "went"], "alternatives": ["You'll feel better if you go to bed early."], "explainZh": "if 后面用一般现在时 go，不用 will go；结果部分用 you'll（you will）+ 动词原形。", "tag": "conditional" },
+    { "id": "s3-u4-l4-e6", "day": "A", "type": "choice", "prompt": "I'm so ___. I have three tests this week, and I can't sleep.", "options": ["stressed", "allergic", "dizzy"], "answer": 0, "explainZh": "考试多、睡不着，是压力大：stressed。allergic 是过敏的，dizzy 是头晕的。", "tag": "vocab" },
+
+    { "id": "s3-u4-l4-e7", "day": "B", "type": "choice", "prompt": "If you ___ to bed early, you'll feel better.", "options": ["go", "will go", "went"], "answer": 0, "explainZh": "if 那半句说的虽然是将来，却用一般现在时：If you go…。will 只放在结果部分：you'll feel better。", "tag": "conditional" },
+    { "id": "s3-u4-l4-e8", "day": "B", "type": "cloze", "sentence": "If it rains tomorrow, we ___ stay home.", "answers": ["will", "'ll"], "hintZh": "结果部分说将来的事，填一个词。", "explainZh": "第一条件句：If + 一般现在时（rains），结果用 will + 动词原形：we will stay home，口语里缩写成 we'll。", "tag": "conditional" },
+    { "id": "s3-u4-l4-e9", "day": "B", "type": "combine", "parts": ["You go to bed early.", "You'll feel better tomorrow."], "instructionZh": "用 if 把两句合成一句：如果你早点睡，明天就会感觉好一些。", "answers": ["If you go to bed early, you'll feel better tomorrow.", "If you go to bed early you'll feel better tomorrow.", "If you go to bed early, you will feel better tomorrow.", "If you go to bed early you will feel better tomorrow.", "You'll feel better tomorrow if you go to bed early.", "You will feel better tomorrow if you go to bed early."], "hintZh": "if 放在「早点睡」那半句前面。", "explainZh": "if 加在条件那半句前面：If you go to bed early, you'll feel better tomorrow. if 句放前面时后面加逗号；放后面不加逗号：You'll feel better tomorrow if you go to bed early.", "tag": "conditional" },
+    { "id": "s3-u4-l4-e10", "day": "B", "type": "combine", "parts": ["You drink coffee in the evening.", "You won't sleep well."], "instructionZh": "用 if 合成一句：如果你晚上喝咖啡，就会睡不好。", "answers": ["If you drink coffee in the evening, you won't sleep well.", "If you drink coffee in the evening you won't sleep well.", "If you drink coffee in the evening, you will not sleep well.", "If you drink coffee in the evening you will not sleep well.", "You won't sleep well if you drink coffee in the evening.", "You will not sleep well if you drink coffee in the evening."], "hintZh": "if 放在「喝咖啡」那半句前面。", "explainZh": "条件那半句用一般现在时 drink，结果用 won't + 动词原形。不说 If you will drink coffee…", "tag": "conditional" },
+    { "id": "s3-u4-l4-e11", "day": "B", "type": "combine", "parts": ["You finish the test.", "Call me."], "instructionZh": "用 when 合成一句：考完试给我打电话。", "answers": ["Call me when you finish the test.", "When you finish the test, call me.", "When you finish the test call me."], "hintZh": "when 放在「考完试」那半句前面。", "explainZh": "when 说将来「到时候」的事，后面也用一般现在时：when you finish，不说 when you will finish。when 句放前面时后面加逗号。", "tag": "conditional" },
+    { "id": "s3-u4-l4-e12", "day": "B", "type": "choice", "prompt": "I'll call you when I ___ home tonight.", "options": ["get", "will get", "got"], "answer": 0, "explainZh": "when / after / before 后面说将来的事也用一般现在时：when I get home。will 只放在主句里：I'll call you。", "tag": "conditional" },
+    { "id": "s3-u4-l4-e13", "day": "B", "type": "transform", "from": "You should cut down on coffee.", "instructionZh": "改成 if 句，说出好结果：如果你少喝点咖啡，就会睡得更好。用 If you cut down on coffee 开头。", "answers": ["If you cut down on coffee, you'll sleep better.", "If you cut down on coffee you'll sleep better.", "If you cut down on coffee, you will sleep better.", "If you cut down on coffee you will sleep better."], "hintZh": "结果部分用 you'll + 动词原形 + 比较级。", "explainZh": "劝朋友时说出好结果，比直接说 You should… 更有说服力：If you cut down on coffee, you'll sleep better.", "tag": "conditional" },
+    { "id": "s3-u4-l4-e14", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "cut down on", "right": "减少（……的量）" },
+      { "left": "give up", "right": "放弃" },
+      { "left": "prepare", "right": "准备" },
+      { "left": "focus", "right": "集中注意力" },
+      { "left": "energy", "right": "精力" }
+    ], "explainZh": "cut down on 是三个词的短语，后面接名词：cut down on coffee（少喝点咖啡）。give up 的过去式是 gave up。", "tag": "phrasal-verb" },
+    { "id": "s3-u4-l4-e15", "day": "B", "type": "choice", "prompt": "If you don't get enough sleep, your brain can't ___.", "options": ["focus", "fail", "give up"], "answer": 0, "explainZh": "睡不够，大脑就没法集中注意力：focus。fail 是没通过，give up 是放弃。", "tag": "vocab" },
+    { "id": "s3-u4-l4-e16", "day": "B", "type": "cloze", "sentence": "Coffee and some teas have a lot of ___.", "answers": ["caffeine"], "options": ["caffeine", "energy", "sugar"], "explainZh": "咖啡和茶里有咖啡因 caffeine，读 /kæˈfiːn/，重音在后面。", "tag": "vocab" },
+    { "id": "s3-u4-l4-e17", "day": "B", "type": "appropriate", "situationZh": "同事说他最近压力很大，每天只睡五个小时。你想委婉地给他一个建议。", "prompt": "I'm so stressed. I only sleep five hours a night.", "options": [
+      { "en": "That's not enough. If you get more sleep, you'll feel better.", "level": "good", "noteZh": "先说出问题，再用 If you…, you'll… 说出好的结果，是委婉又有说服力的建议。" },
+      { "en": "Sleep more.", "level": "blunt", "noteZh": "意思对，可是两个词的命令，听起来不关心他，像在教训人。" },
+      { "en": "That's great. You'll have more time for work.", "level": "wrong", "noteZh": "这是在夸他睡得少、能多干活，同事会以为你觉得这样很好，和你想劝他多睡正好相反。" }
+    ], "tag": "register" },
+
+    { "id": "s3-u4-l4-e18", "day": "C", "type": "dictation", "text": "If you go to bed early, you'll feel better.", "hintZh": "九个词，一个建议和它的结果。", "explainZh": "if 句在前面，后面有逗号；you'll 是 you will 的缩写，读 /jʊl/，别漏写 'll。", "tag": "dictation" },
+    { "id": "s3-u4-l4-e19", "day": "C", "type": "dictation", "text": "Call me when you finish the test.", "hintZh": "七个词，考完试以后。", "explainZh": "when 后面用一般现在时 finish，不写 will finish；这里 when 句在后面，不加逗号。", "tag": "dictation" },
+    { "id": "s3-u4-l4-e20", "day": "C", "type": "choice", "prompt": "读物里，Nina 下午打算喝什么？", "options": ["水", "咖啡", "茶"], "answer": 0, "explainZh": "读物里说：She is going to drink water in the afternoon, not coffee. 茶里也有咖啡因，所以她也不喝茶。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Nina's big test",
+    "titleZh": "Nina 的大考",
+    "sentences": [
+      { "en": "Nina is learning Chinese, and she has a big test on Friday.", "zh": "Nina 在学中文，星期五她有一场很重要的考试。" },
+      { "en": "This week she is very stressed.", "zh": "这个星期她压力很大。" },
+      { "en": "She can't focus at work, and she can't sleep at night.", "zh": "上班的时候她没法集中注意力，晚上也睡不着。" },
+      { "en": "She drinks four cups of coffee a day, so she has a lot of energy, but her brain is still busy at midnight.", "zh": "她一天喝四杯咖啡，所以精力很足，可是到了半夜脑子还停不下来。" },
+      { "en": "On Wednesday, Lee gave her some advice.", "zh": "星期三，Lee 给了她一些建议。" },
+      { "en": "\"If you get enough sleep, your brain will work better.\"", "zh": "「如果你睡够了，脑子会更好用。」" },
+      { "en": "\"If you cut down on caffeine, you'll sleep better.\"", "zh": "「如果你少摄入点咖啡因，就会睡得更好。」" },
+      { "en": "\"And when you feel stressed, take a deep breath and calm down.\"", "zh": "「还有，觉得压力大的时候，深吸一口气，让自己平静下来。」" },
+      { "en": "Nina made a new plan.", "zh": "Nina 做了一个新计划。" },
+      { "en": "She is going to prepare a little every day, not all night.", "zh": "她打算每天准备一点，而不是熬一整夜。" },
+      { "en": "She is going to drink water in the afternoon, not coffee.", "zh": "下午她打算喝水，不喝咖啡。" },
+      { "en": "Tea has caffeine, too, so no tea after lunch!", "zh": "茶里也有咖啡因，所以午饭后也不喝茶！" },
+      { "en": "\"I won't give up,\" she says.", "zh": "「我不会放弃的。」她说。" },
+      { "en": "\"When I finish the test on Friday, I'll call Lee.\"", "zh": "「星期五考完试，我就给 Lee 打电话。」" },
+      { "en": "\"And if I do well, I'll buy him dinner!\"", "zh": "「要是我考得好，我就请他吃晚饭！」" }
+    ]
+  },
+  "output": {
+    "promptZh": "你的朋友遇到了一个问题（考试紧张、睡不着、工作太累……）。写 4 句话：先安慰他，再给建议。至少 2 句 If you…, you'll…，1 句 when + 一般现在时。",
+    "templates": ["Don't worry. If you ___, you'll ___.", "If you ___, you won't ___.", "Maybe you should ___.", "Call me when you ___."],
+    "checklistZh": [
+      "if 后面用一般现在时，不用 will：If you go…",
+      "结果部分用 will / won't + 动词原形（you'll feel better）",
+      "if 句放前面时，后面加逗号",
+      "when 说将来时，后面也用一般现在时：when you finish",
+      "先安慰（Don't worry.），再委婉地建议，不用命令"
+    ],
+    "anchors": {
+      "fail": { "en": "Don't worry. If you will sleep early, you feel better. If you drink coffee, so you can't sleep. Call me when you will finish.", "noteZh": "if 和 when 后面都不用 will：If you go to bed early、when you finish；结果部分要有 will：you'll feel better；if 和 so 不一起用。" },
+      "pass": { "en": "Don't worry. If you go to bed early, you'll feel better. If you drink coffee at night, you won't sleep well. Call me when you finish the test.", "noteZh": "达标：两句 if 句形式正确，if 后面一般现在时、结果用 will / won't，when 后面也用一般现在时。" },
+      "good": { "en": "Don't worry. You'll be fine. Maybe you should cut down on coffee. If you drink water in the afternoon, you'll sleep better at night. And if you study a little every day, you won't feel so stressed. When you finish the test, call me. We'll go out for dinner and celebrate!", "noteZh": "优秀：先安慰，再用 should 和两句 if 句给建议，when 句放在前面还加了逗号；最后的邀请让朋友有了盼头。" }
+    }
+  }
+}

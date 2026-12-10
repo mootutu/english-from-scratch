@@ -1,0 +1,155 @@
+{
+  "id": "s3-u2-l3",
+  "stage": 3,
+  "unit": 2,
+  "order": 8,
+  "titleZh": "成都和芝加哥",
+  "titleEn": "Chengdu and Chicago",
+  "canDo": [
+    "我能用 as…as 说两样东西一样：Chicago food is as good as Chengdu food.",
+    "我能用 not as…as 说「没有……那么……」：Chicago isn't as big as Chengdu.",
+    "我能问一个城市怎么样（What's it like?），比较天气、吃的、人和生活；不同意时，我能用 Really? I think… 委婉地说出自己的看法。"
+  ],
+  "dialogue": {
+    "titleZh": "星期一早上，在办公室的茶水间",
+    "lines": [
+      { "speaker": "A", "name": "Anna", "en": "My mom called this morning. It's snowing in Chicago!", "zh": "我妈今天早上打电话来了。芝加哥在下雪！", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Really? What's Chicago like?", "zh": "真的吗？芝加哥是什么样的？", "say": null,
+        "alts": ["What's Chicago like?", "Really? What's it like?"],
+        "choices": [
+          { "en": "Really? What's Chicago like?", "level": "good", "noteZh": "What's … like? 请对方描述一个地方，Anna 可以从天气、吃的、人聊起，是个很好的开头。" },
+          { "en": "Chicago is good or bad?", "level": "blunt", "noteZh": "这是中文「芝加哥好还是不好」照着字面说出来的，英语里语序不对，还只让对方二选一，像在考她，话题聊不开。" },
+          { "en": "Really? What does Chicago like?", "level": "wrong", "noteZh": "What does Chicago like? 的意思是「芝加哥喜欢什么」，Anna 会听糊涂。问一个地方怎么样要说 What's Chicago like?" }
+        ]
+      },
+      { "speaker": "A", "name": "Anna", "en": "I grew up there. It's a big city, but it isn't as big as Chengdu. It has about three million people.", "zh": "我在那儿长大。它是个大城市，不过没有成都大。那里大约有三百万人。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "I didn't know that. Chengdu's population is much bigger. Is Chicago as hot as Chengdu in summer?", "zh": "我以前不知道。成都的人口多得多。芝加哥夏天和成都一样热吗？", "say": null,
+        "alts": ["I didn't know that. The population of Chengdu is much bigger. Is Chicago as hot as Chengdu in summer?", "I didn't know that. Chengdu's population is much bigger. Is Chicago as hot as Chengdu in the summer?"]
+      },
+      { "speaker": "A", "name": "Anna", "en": "Summer is hot, but it isn't as humid as here. And the winters are much colder.", "zh": "夏天挺热的，不过没有这里闷。冬天也冷得多。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "What about the people? Are they friendly?", "zh": "那里的人呢？友好吗？", "say": null,
+        "alts": ["How about the people? Are they friendly?", "And the people? Are they friendly?"]
+      },
+      { "speaker": "A", "name": "Anna", "en": "Yes, they're friendly and polite. But life in Chengdu is more relaxed. And Chicago food is as good as Chengdu food!", "zh": "友好，人们又热情又有礼貌。不过成都的生活更悠闲。还有，芝加哥的菜和成都的菜一样好吃！", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Really? I think Chengdu food is better.", "zh": "真的吗？我觉得成都的菜更好吃。", "say": null,
+        "alts": ["Really? I think Chengdu food is better than Chicago food.", "Really? I think hot pot is better."],
+        "choices": [
+          { "en": "Really? I think Chengdu food is better.", "level": "good", "noteZh": "先用 Really? 表示有点意外，再用 I think… 说出自己的看法。不同意，但不冲。" },
+          { "en": "No, you're wrong.", "level": "blunt", "noteZh": "意思是不同意，可是直接说对方错了，口气很冲，聊天的气氛一下就僵了。" },
+          { "en": "Yes, I think Chicago food is better.", "level": "wrong", "noteZh": "你想说的是成都的菜更好吃，这样说却变成了同意 Anna，还说芝加哥的菜更好。" }
+        ]
+      },
+      { "speaker": "A", "name": "Anna", "en": "OK, OK. I know what you mean. But come and try the food in Chicago one day.", "zh": "好吧好吧，我明白你的意思。不过哪天你来尝尝芝加哥的菜吧。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "I'd love to. Maybe next summer!", "zh": "我很想去。也许明年夏天吧！", "say": null,
+        "alts": ["I'd love to. Maybe next year!", "I'd love to!"]
+      }
+    ]
+  },
+  "roleplay": {
+    "learner": "B",
+    "sceneZh": "你是 Lee。星期一早上在办公室的茶水间，同事 Anna 说她老家芝加哥在下雪。你问问芝加哥是什么样的，和成都比一比。",
+    "goalsZh": ["用 What's … like? 问芝加哥怎么样", "用 as…as 问天气：Is Chicago as hot as Chengdu?", "问那里的人怎么样", "不同意时，用 Really? I think… 说出自己的看法"]
+  },
+  "newItems": {
+    "A": ["ch_whats_it_like", "ch_i_know_what_you_mean", "ch_i_didnt_know_that", "lx_friendly", "lx_polite", "lx_population", "lx_million", "lx_life"],
+    "B": ["lx_local", "lx_relaxed", "lx_humid", "lx_safe", "lx_wide", "lx_same", "lx_grow_up", "lx_for_example"]
+  },
+  "grammarCardId": "g_as_as",
+  "pron": {
+    "titleZh": "as…as 的两个 as 都读得轻",
+    "pointsZh": [
+      "as…as 里的两个 as 都弱读成 /əz/，又轻又快；重音落在中间的形容词和后面比较的对象上：It's as GOOD as CHENGdu FOOD.",
+      "否定句里 isn't 要重读，因为它决定了意思：It ISN'T as BIG as CHENGdu. 没听到 isn't，意思就反了。",
+      "as 的 s 在这里读 /z/，后面的词以元音开头时连在一起读：as easy as → /əˈziːzi əz/。",
+      "What's Chicago LIKE? 重音在地名和 like 上，What's 读得很快，句末用降调。"
+    ],
+    "examples": [
+      { "en": "It isn't as big as Chengdu.", "ipa": "/ɪt ˈɪzənt əz ˈbɪɡ əz ˌtʃʌŋˈduː/" },
+      { "en": "Chicago food is as good as Chengdu food.", "ipa": "/ʃɪˈkɑːɡoʊ ˈfuːd ɪz əz ˈɡʊd əz ˌtʃʌŋˈduː ˈfuːd/" },
+      { "en": "It isn't as humid as here.", "ipa": "/ɪt ˈɪzənt əz ˈhjuːmɪd əz ˈhɪr/" },
+      { "en": "What's Chicago like?", "ipa": "/wʌts ʃɪˈkɑːɡoʊ ˈlaɪk/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s3-u2-l3-e1", "day": "A", "type": "listenPick", "itemId": "ch_whats_it_like", "optionIds": ["ch_whats_it_like", "ch_whats_the_weather_like", "ch_what_do_you_like_doing", "ch_what_food_do_you_like"], "explainZh": "What's it like? 问「那里怎么样」，这里的 like 是「像」。What's the weather like? 只问天气；What do you like doing? 和 What food do you like? 里的 like 是「喜欢」。", "tag": "listening" },
+    { "id": "s3-u2-l3-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "friendly", "right": "友好的；热情的" },
+      { "left": "polite", "right": "有礼貌的；客气的" },
+      { "left": "population", "right": "人口" },
+      { "left": "million", "right": "百万" },
+      { "left": "life", "right": "生活" }
+    ], "tag": "vocab" },
+    { "id": "s3-u2-l3-e3", "day": "A", "type": "choice", "prompt": "同事告诉你：芝加哥大约只有三百万人。你以前不知道。你说：", "options": ["I didn't know that.", "I don't know.", "Me neither."], "answer": 0, "explainZh": "听到新信息时说 I didn't know that.（这个我以前不知道）。I don't know. 是回答不了问题；Me neither. 是「我也不」。", "tag": "chunk" },
+    { "id": "s3-u2-l3-e4", "day": "A", "type": "choice", "prompt": "朋友说：成都的夏天太闷热了。你也有同感。你说：", "options": ["I know what you mean.", "What do you mean?", "It's up to you."], "answer": 0, "explainZh": "有同感时说 I know what you mean.（我明白你的意思）。What do you mean? 是没听懂、请对方解释；It's up to you. 是「你决定吧」。", "tag": "chunk" },
+    { "id": "s3-u2-l3-e5", "day": "A", "type": "builder", "zh": "芝加哥没有成都大。", "words": ["Chicago", "isn't", "as", "big", "as", "Chengdu."], "extra": ["than", "bigger"], "explainZh": "「没有……那么……」：isn't as + 形容词原级 + as。中间用原级 big，不用 bigger；两头都是 as，不用 than。", "tag": "comparison" },
+
+    { "id": "s3-u2-l3-e6", "day": "B", "type": "choice", "prompt": "Chicago food is as ___ as Chengdu food.", "options": ["good", "better", "best"], "answer": 0, "explainZh": "as…as 中间用形容词原级：as good as。better 是比较级，要和 than 一起用。", "tag": "comparison" },
+    { "id": "s3-u2-l3-e7", "day": "B", "type": "choice", "prompt": "Chicago isn't ___ humid as Chengdu.", "options": ["as", "more", "than"], "answer": 0, "explainZh": "not as…as 的两头都是 as：isn't as humid as Chengdu。", "tag": "comparison" },
+    { "id": "s3-u2-l3-e8", "day": "B", "type": "choice", "prompt": "Chicago isn't as hot as Chengdu. 这句话的意思是：", "options": ["成都比芝加哥热", "芝加哥比成都热", "两个城市一样热"], "answer": 0, "explainZh": "not as hot as 是「没有……热」，所以热的是成都：Chengdu is hotter than Chicago.", "tag": "comparison" },
+    { "id": "s3-u2-l3-e9", "day": "B", "type": "cloze", "sentence": "Chengdu's population is much ___ than Chicago's.", "answers": ["bigger", "larger"], "hintZh": "后面有 than，用 big 的比较级。", "explainZh": "人口多，英语说 population is big / large，比较级是 bigger / larger。有 than 就用比较级，much 表示「多得多」。", "tag": "comparison" },
+    { "id": "s3-u2-l3-e10", "day": "B", "type": "transform", "from": "Chengdu is hotter than Chicago.", "instructionZh": "用 not as…as 改写，意思不变：芝加哥没有成都热。用 Chicago 开头。", "answers": ["Chicago isn't as hot as Chengdu.", "Chicago is not as hot as Chengdu.", "Chicago's not as hot as Chengdu."], "hintZh": "Chicago + isn't as + 原级 + as…", "explainZh": "A 比 B 热 = B 没有 A 热。换成 not as…as 时，主语换成 Chicago，hotter 变回原级 hot，than 换成 as。", "tag": "comparison" },
+    { "id": "s3-u2-l3-e11", "day": "B", "type": "transform", "from": "Your phone is good, and my phone is good, too.", "instructionZh": "用 as…as 改成一句：我的手机和你的一样好。用 My phone 开头。", "answers": ["My phone is as good as your phone.", "My phone is as good as yours."], "hintZh": "as + 原级 + as", "explainZh": "两样东西一样好：My phone is as good as your phone. 后面的 your phone 也可以说成 yours。", "tag": "comparison" },
+    { "id": "s3-u2-l3-e12", "day": "B", "type": "transform", "from": "Life in Chicago is busier than life in Chengdu.", "instructionZh": "用 not as…as 改写，意思不变。用 Life in Chengdu 开头。", "answers": ["Life in Chengdu isn't as busy as life in Chicago.", "Life in Chengdu is not as busy as life in Chicago.", "Life in Chengdu isn't as busy as in Chicago.", "Life in Chengdu is not as busy as in Chicago."], "hintZh": "busier 变回原级。", "explainZh": "芝加哥的生活更忙 = 成都的生活没有那么忙：Life in Chengdu isn't as busy as life in Chicago. busier 变回 busy，than 换成 as。", "tag": "comparison" },
+    { "id": "s3-u2-l3-e13", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "local", "right": "本地的；当地的" },
+      { "left": "relaxed", "right": "轻松的；悠闲的" },
+      { "left": "humid", "right": "潮湿的；（天气）闷热的" },
+      { "left": "safe", "right": "安全的" },
+      { "left": "grow up", "right": "长大" }
+    ], "explainZh": "grow up 的过去式不规则：I grew up in Chicago.（我在芝加哥长大）local food 是本地菜。humid 说的是空气里水汽多、又闷又潮。", "tag": "vocab" },
+    { "id": "s3-u2-l3-e14", "day": "B", "type": "choice", "prompt": "We have the ___ phone, but my phone is black and yours is white.", "options": ["same", "wide", "local"], "answer": 0, "explainZh": "「一样的手机」是 the same phone，same 前面要有 the。wide 是宽的，local 是本地的。", "tag": "vocab" },
+    { "id": "s3-u2-l3-e15", "day": "B", "type": "cloze", "sentence": "There are a lot of fun things in Chengdu, ___ example, pandas, hot pot and teahouses.", "answers": ["for"], "hintZh": "「比如」是一个两个词的固定说法。", "explainZh": "for example 是「比如」，前后常加逗号，后面列出例子。", "tag": "vocab" },
+    { "id": "s3-u2-l3-e16", "day": "B", "type": "appropriate", "situationZh": "同事说芝加哥比成都好玩多了。你不同意。", "prompt": "Chicago is much more fun than Chengdu.", "options": [
+      { "en": "Really? I'm not sure about that. Chengdu has a lot of fun things, too. For example, the night markets.", "level": "good", "noteZh": "先用 Really? I'm not sure about that. 柔和地表示不同意，再举一个例子说明理由，同事听了不会不舒服。" },
+      { "en": "No. Chengdu is better.", "level": "blunt", "noteZh": "意思是不同意，可是一开口就是 No，也不说理由，听起来像在争。" },
+      { "en": "Yes, Chicago is much more fun.", "level": "wrong", "noteZh": "你其实不同意，这样说却是在附和对方，同事会以为你也觉得芝加哥更好玩。" }
+    ], "tag": "register" },
+
+    { "id": "s3-u2-l3-e17", "day": "C", "type": "dictation", "text": "It isn't as humid as here.", "hintZh": "六个词，说芝加哥的夏天。", "explainZh": "两个 as 都读得很轻，但都要写出来；isn't 带撇号。", "tag": "dictation" },
+    { "id": "s3-u2-l3-e18", "day": "C", "type": "dictation", "text": "Life in Chengdu is more relaxed.", "hintZh": "六个词，说成都的生活。", "explainZh": "relaxed 结尾的 -ed 读 /t/：/rɪˈlækst/，听起来很短，别漏写。", "tag": "dictation" },
+    { "id": "s3-u2-l3-e19", "day": "C", "type": "transform", "from": "Chicago is safe. Chengdu is safe, too.", "instructionZh": "用 as…as 改成一句：芝加哥和成都一样安全。用 Chicago 开头。", "answers": ["Chicago is as safe as Chengdu."], "hintZh": "as + 原级 + as", "explainZh": "两样东西一样：A is as + 形容词原级 + as B：Chicago is as safe as Chengdu.", "tag": "comparison" },
+    { "id": "s3-u2-l3-e20", "day": "C", "type": "choice", "prompt": "读物里，芝加哥哪一点和成都不一样？", "options": ["芝加哥的夏天没有成都闷热", "芝加哥的人没有成都的人友好", "芝加哥没有成都安全"], "answer": 0, "explainZh": "读物里说 in summer, it isn't as humid as Chengdu。两个城市的人都友好、有礼貌，也都安全。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Anna's two cities",
+    "titleZh": "Anna 的两座城市",
+    "sentences": [
+      { "en": "Anna grew up in Chicago, but now she lives in Chengdu.", "zh": "Anna 在芝加哥长大，不过她现在住在成都。" },
+      { "en": "She often compares the two cities.", "zh": "她常常比较这两座城市。" },
+      { "en": "Chicago is a big city, but its population isn't as big as Chengdu's.", "zh": "芝加哥是个大城市，不过人口没有成都多。" },
+      { "en": "The streets in Chicago are wide, and there are a lot of big buildings downtown.", "zh": "芝加哥的街道很宽，市中心有很多大楼。" },
+      { "en": "In winter, Chicago is much colder than Chengdu, and it snows a lot.", "zh": "冬天，芝加哥比成都冷得多，雪也下得多。" },
+      { "en": "But in summer, it isn't as humid as Chengdu.", "zh": "不过到了夏天，它没有成都那么闷热。" },
+      { "en": "People in the two cities are friendly and polite.", "zh": "两座城市的人都友好、有礼貌。" },
+      { "en": "The two cities are safe, too.", "zh": "两座城市也都很安全。" },
+      { "en": "But life in Chengdu is more relaxed.", "zh": "不过成都的生活更悠闲。" },
+      { "en": "People here drink tea in teahouses and chat for hours.", "zh": "这里的人在茶馆里喝茶，一聊就是好几个小时。" },
+      { "en": "In Chicago, people walk fast, and they're always busy.", "zh": "在芝加哥，人们走路很快，总是很忙。" },
+      { "en": "Anna loves the local food in the two cities.", "zh": "Anna 喜欢两座城市的本地菜。" },
+      { "en": "For example, she eats hot pot every week.", "zh": "比如说，她每个星期都吃火锅。" },
+      { "en": "\"Chicago food is as good as Chengdu food,\" she always says.", "zh": "「芝加哥的菜和成都的菜一样好吃，」她总是这么说。" },
+      { "en": "But her coworkers in Chengdu think Chengdu food is better!", "zh": "可她成都的同事们觉得成都的菜更好吃！" }
+    ]
+  },
+  "output": {
+    "promptZh": "比较你的家乡（或你住的城市）和另一个你知道的城市。说或写 4–5 句话：天气、吃的、人、生活。至少用一次 as…as，一次 not as…as。",
+    "templates": ["___ is as ___ as ___.", "___ isn't as ___ as ___.", "In summer, ___ is ___er than ___.", "Life in ___ is more ___.", "People in ___ are ___ and ___."],
+    "checklistZh": [
+      "as…as 中间用原级（as big as），不用 bigger",
+      "not as…as 的 be 没有漏：isn't as hot as",
+      "比较级后面用 than，as…as 后面用 as，没有混用",
+      "说到了至少三个方面：天气、吃的、人或生活",
+      "用 I think… 说出了自己的看法"
+    ],
+    "anchors": {
+      "fail": { "en": "My hometown is as bigger as Chengdu. My hometown not as hot as Chengdu. The food is as good than Chengdu.", "noteZh": "as…as 中间用原级 big；第二句漏了 is，要写 isn't as hot as；as…as 后面用 as，不用 than。" },
+      "pass": { "en": "My hometown is a small city. It isn't as big as Chengdu, but it's as hot as Chengdu in summer. The food is as spicy as Chengdu food. Life in my hometown is more relaxed.", "noteZh": "达标：as…as 和 not as…as 都用对了，说到了大小、天气、吃的和生活。" },
+      "good": { "en": "I grew up in the countryside, and now I live in Chengdu. My hometown isn't as busy as Chengdu, and it's much quieter. The streets are cleaner, too. People there are as friendly as people in Chengdu, but life is more relaxed. I think the local food in my hometown is the best!", "noteZh": "优秀：as…as、not as…as、比较级和最高级都用上了，说到了城市、人、生活和吃的，还用上了 grow up、local、relaxed。" }
+    }
+  }
+}

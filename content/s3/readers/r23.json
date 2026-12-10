@@ -1,0 +1,77 @@
+{
+  "id": "s3-r23",
+  "stage": 3,
+  "unit": 6,
+  "order": 23,
+  "afterLessonId": "s3-u6-l3",
+  "kind": "story",
+  "header": null,
+  "titleEn": "Goodbye, pandas",
+  "titleZh": "再见，熊猫",
+  "episode": 26,
+  "sentences": [
+    { "en": "October 9 was the family's last day in Chengdu.", "zh": "十月九日是一家人在成都的最后一天。", "say": "October ninth was the family's last day in Chengdu." },
+    { "en": "In the morning, Mei checked the forecast on her phone. \"It'll probably rain this afternoon,\" she said.", "zh": "早上，Mei 用手机查了天气预报。「下午大概会下雨，」她说。", "say": null },
+    { "en": "\"Then let's go to the panda base now,\" Tao said. \"We could be back before the rain.\"", "zh": "「那我们现在就去熊猫基地吧，」Tao 说，「说不定能在下雨前回来。」", "say": null },
+    { "en": "They got there at 7:30, and the paths were still quiet.", "zh": "他们七点半就到了，小路上还很安静。", "say": "They got there at seven thirty, and the paths were still quiet." },
+    { "en": "The giant pandas were eating bamboo. Lily liked them, but she was more interested in the animal that sleeps in trees.", "zh": "大熊猫正在吃竹子。Lily 也喜欢它们，不过她更想看那种在树上睡觉的动物。", "say": null },
+    { "en": "Finally, they found a red panda. It was sleeping on a high branch, with its long tail around its body.", "zh": "最后，他们找到了一只小熊猫。它正睡在一根高高的树枝上，长尾巴围着身子。", "say": null },
+    { "en": "\"That's the panda that I love the most!\" Lily said quietly.", "zh": "「这就是我最喜欢的熊猫！」Lily 小声说。", "say": null },
+    { "en": "Mom took a photo of Lily with the red panda.", "zh": "妈妈给 Lily 和小熊猫拍了一张照片。", "say": null },
+    { "en": "At eleven, it started to rain, so they took a taxi to Sam's Kitchen for their last lunch.", "zh": "十一点开始下雨了，于是他们打车去 Sam's Kitchen 吃最后一顿午饭。", "say": null },
+    { "en": "Sam cooked two kinds of food: American burgers and Sichuan noodles.", "zh": "Sam 做了两种菜：美式汉堡和四川面条。", "say": null },
+    { "en": "\"Which one is better?\" he asked. \"Both!\" Jenny said.", "zh": "「哪个更好吃？」他问。「两个都好吃！」Jenny 说。", "say": null },
+    { "en": "At the airport, nobody wanted to say goodbye.", "zh": "到了机场，谁都不想说再见。", "say": null },
+    { "en": "Mom held Lily's hand tightly and didn't say much.", "zh": "妈妈紧紧拉着 Lily 的手，没怎么说话。", "say": null },
+    { "en": "Then Lily looked at Mei. \"Next summer you're going to come to Seattle again, right?\"", "zh": "然后 Lily 看着 Mei。「明年夏天你还会来西雅图，对吧？」", "say": null },
+    { "en": "\"I will. I promise,\" Mei said.", "zh": "「我会去的。我保证，」Mei 说。", "say": null },
+    { "en": "\"It'll probably be sunny in Seattle in July,\" Tao said. \"But it could rain. It's Seattle!\"", "zh": "「七月的西雅图大概会是晴天，」Tao 说，「不过也可能下雨。那可是西雅图！」", "say": null },
+    { "en": "Everyone laughed. Then the family walked through security and waved one last time.", "zh": "大家都笑了。然后 Tao 一家过了安检，最后一次挥手告别。", "say": null },
+    { "en": "Sam drove Mei and Mom home in the rain.", "zh": "Sam 冒着雨开车送 Mei 和妈妈回家。", "say": null },
+    { "en": "In the car, Mom said quietly, \"I'm going to miss that little girl.\"", "zh": "在车里，妈妈轻声说：「我会想那个小姑娘的。」", "say": null },
+    { "en": "\"Me too,\" Mei said.", "zh": "「我也是，」Mei 说。", "say": null }
+  ],
+  "glossary": [
+    { "en": "interested", "zh": "感兴趣的", "ipa": "/ˈɪntrəstɪd/", "noteZh": "be interested in…：对……感兴趣；more interested in…：对……更感兴趣。" },
+    { "en": "tightly", "zh": "紧紧地", "ipa": "/ˈtaɪtli/", "noteZh": "hold someone's hand tightly：紧紧拉着某人的手。" },
+    { "en": "nobody", "zh": "没有人；谁都不", "ipa": "/ˈnoʊbɑːdi/", "noteZh": "和 no one 意思一样，动词用单数：Nobody wants to go.。" },
+    { "en": "security", "zh": "（机场的）安检", "ipa": "/səˈkjʊrəti/", "noteZh": "walk through security：过安检。" }
+  ],
+  "questions": [
+    {
+      "id": "s3-r23-q1",
+      "prompt": "What did the forecast say?",
+      "options": ["It'll probably rain in the afternoon.", "It'll be sunny all day.", "It'll probably rain in the morning."],
+      "answer": 0,
+      "explainZh": "看这一句：Mei 说 \"It'll probably rain this afternoon\"。所以他们一早就去了熊猫基地。"
+    },
+    {
+      "id": "s3-r23-q2",
+      "prompt": "Which animal did Lily want to see?",
+      "options": ["the giant panda", "the red panda", "a cat"],
+      "answer": 1,
+      "explainZh": "看这两句：\"Lily liked them, but she was more interested in the animal that sleeps in trees.\" 和 \"Finally, they found a red panda.\"。大熊猫她也喜欢，可她最想看的是在树上睡觉的小熊猫。"
+    },
+    {
+      "id": "s3-r23-q3",
+      "prompt": "Where did the family have lunch on the last day?",
+      "options": ["at the airport", "at the panda base", "at Sam's Kitchen"],
+      "answer": 2,
+      "explainZh": "看这一句：\"At eleven, it started to rain, so they took a taxi to Sam's Kitchen for their last lunch.\""
+    },
+    {
+      "id": "s3-r23-q4",
+      "prompt": "What did Lily ask Mei at the airport?",
+      "options": ["Is Mei coming to Seattle next summer?", "Is it going to rain?", "Can she stay in Chengdu?"],
+      "answer": 0,
+      "explainZh": "看这一句：\"Next summer you're going to come to Seattle again, right?\"。Lily 是在问 Mei 明年夏天会不会再去西雅图，Mei 答应了：I will. I promise."
+    },
+    {
+      "id": "s3-r23-q5",
+      "prompt": "Who drove Mei and Mom home?",
+      "options": ["Tao", "Sam", "Mei"],
+      "answer": 1,
+      "explainZh": "看这一句：\"Sam drove Mei and Mom home in the rain.\"。Tao 一家已经过了安检。"
+    }
+  ]
+}

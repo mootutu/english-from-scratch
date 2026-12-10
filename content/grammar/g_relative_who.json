@@ -1,0 +1,38 @@
+{
+  "id": "g_relative_who",
+  "stage": 3,
+  "titleZh": "定语从句 who：the man who's talking to Ben",
+  "titleEn": "Relative clauses with who",
+  "explainZh": [
+    "说「哪一个人」时，中文把说明放在名词前面：「在和 Ben 说话的那个男人」。英语正好反过来：先说名词，再用 who 引出一句说明，放在名词后面：the man who's talking to Ben。who 后面的这半句叫定语从句，告诉对方你说的是哪个人，或者他是什么样的人。",
+    "who 在从句里当主语，后面直接接动词：a colleague who works in my department。动词跟着前面的人变：a friend who lives in Seattle（一个人，加 -s），two cousins who live in Canada（复数，不加）。这和「主语疑问句：Who knows…? Which team works…? How many people…?」里的 Who knows the client? 一样，who 后面不加 do / does。",
+    "who 已经代替了那个人，从句里不要再加 he / she / they：the engineer who's working with us，不说 the engineer who he's working with us。",
+    "两句合成一句：That's the man. He fixes my computer. → That's the man who fixes my computer. 把第二句的 He 换成 who，整句放到 the man 后面。被说明的人在句子前面时，从句就跟着放在中间：The woman is very kind. She lives next door. → The woman who lives next door is very kind.",
+    "从句里可以用学过的各种时态：the man who's talking to Ben（现在进行时）、the woman who planned the party（一般过去时）、the friend who's going to visit me（be going to）。说人时，口语里也可以用 that 代替 who：a friend that lives in Seattle。下一课学说东西和动物时用的 which / that。",
+    "说一个人的样子，还可以在名词后面加 with：the man with the beard（留胡子的那个男人）、the woman with curly hair（卷头发的那个女人）。问性格说 What's he like?，问长相说 What does he look like?"
+  ],
+  "table": {
+    "head": ["两句话", "合成一句", "说明"],
+    "rows": [
+      ["That's the engineer. He's working with us.", "That's the engineer who's working with us.", "He 换成 who"],
+      ["I have a friend. She lives in Seattle.", "I have a friend who lives in Seattle.", "一个人：lives 加 -s"],
+      ["I have two cousins. They live in Canada.", "I have two cousins who live in Canada.", "复数：live 不加 -s"],
+      ["The woman planned the party. She's very kind.", "The woman who planned the party is very kind.", "从句放在句子中间"],
+      ["The man is Tom. He's talking to Ben.", "The man who's talking to Ben is Tom.", "名词 + who 从句连成一个意群"]
+    ]
+  },
+  "examples": [
+    { "en": "Who's the man who's talking to Ben? — That's Tom.", "zh": "在和 Ben 说话的那个男的是谁？——那是 Tom。" },
+    { "en": "He's the engineer who's working with us.", "zh": "他就是和我们一起工作的那位工程师。" },
+    { "en": "I have a friend who lives in Seattle.", "zh": "我有个朋友住在西雅图。" },
+    { "en": "The woman who planned the party is very kind.", "zh": "策划这次聚会的那个女人人很好。" },
+    { "en": "He's a colleague who works in my department. He's shy, but he's very kind.", "zh": "他是我部门里的一位同事。他很害羞，不过人特别好。" },
+    { "en": "What's he like? — He's outgoing. What does he look like? — He's tall, and he has curly hair.", "zh": "他这个人怎么样？——他很外向。他长什么样？——他个子高，卷头发。" }
+  ],
+  "pitfallZh": "中文的说明放在名词前面（「在和 Ben 说话的那个男人」），所以很容易照中文语序说成 the talking to Ben man，或者干脆说成两句挤在一起：The man he is talking to Ben is Tom. 英语要先说名词，再用 who 接说明：the man who's talking to Ben。另一个常见的问题是 who 后面又加了 he / she：a friend who she lives in Seattle。who 已经代替了 she，不要再说一遍。",
+  "quick": [
+    { "type": "choice", "prompt": "I have a friend ___ lives in Seattle.", "options": ["who", "he", "what"], "answer": 0, "explainZh": "说明前面的人用 who：a friend who lives in Seattle。" },
+    { "type": "choice", "prompt": "Tom is the engineer who ___ with us.", "options": ["works", "work", "working"], "answer": 0, "explainZh": "who 代替 the engineer（一个人），动词加 -s：who works。" },
+    { "type": "choice", "prompt": "哪一句是对的？", "options": ["The man who is talking to Ben is Tom.", "The man who he is talking to Ben is Tom.", "The talking to Ben man is Tom."], "answer": 0, "explainZh": "从句放在 the man 后面，who 后面不再加 he。" }
+  ]
+}

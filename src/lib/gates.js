@@ -6,7 +6,11 @@
 // with `bank: "s2"` (tests/s2-*-bank.json), irregular (s2/irregular-verbs.json), dialogue and
 // speaking. S3 unit quizzes (README "M4a additions > Unit quizzes", `kind: "quiz"`) use vocab with
 // `draw: { s3Unit }`, grammar / dialogue with `bank: "quiz-s3"` filtered by the section's `unit`, and
-// appropriate (which reply fits). Items seen in the last attempt are avoided where the pool allows.
+// appropriate (which reply fits). The S3 gate (README "M4b additions > tests/s3.json") uses vocab with
+// `draw: { s1, s2, s3 }`, grammar / appropriate / dialogue (section `rate`) / reading (`passages: 3`)
+// with `bank: "s3"` (tests/s3-*-bank.json), email (one prompt of the production bank, scored by its
+// 8-item checklist) and speaking (read aloud + situations, saved, not scored). Items seen in the last
+// attempt are avoided where the pool allows.
 //
 //   buildTest(testId, state)            → { test, sections: [{ id, titleZh, skill, passSub, questions, passage?, passages?, dialogues? }] } | null
 //   scoreTest(testId, built, answers)   → { total, subs, passed, weakItemIds, weakTags, writing, speaking?, ... }
@@ -22,6 +26,8 @@
 //   offeredQuizzes(progress, now)       → the quizzes Today should offer now (ready, not passed, not waiting)
 //   writingSentences(text) / scoreWriting(text, max)   the S1 writing section's per-sentence check
 //   scoreEssay(text, q)                 the S2 writing section's word-based checks (0–5 points)
+//   scoreEmail(value, q)                the S3 email's checklist: auto items (checkEmail) + ticked items (≥ minWords)
+//   EMAIL_AUTO_ZH                       how the result names the auto checks
 //
 // Question shape (all questions):
 //   { id, sectionId, skill, type, itemId, prompt,
@@ -57,6 +63,20 @@
 //   appropriate  (S3 quiz) situationZh, line (the other person's English line, or null), prompt,
 //                options: [{ id, label, level: 'good' | 'blunt' | 'wrong', noteZh }] (shuffled),
 //                answer = the good option's id; itemId = the bank item (q3a-…), tag (default register)
+//   email        (S3 gate writing) promptId (seenId), kind 'invite' | 'reply', titleEn, titleZh, prompt,
+//                email { to, subject, requireSubject }, incoming { from, subject, body: [lines] } | null,
+//                anchors, parts | null, checklist: [{ id, zh, auto: 'greeting' | … | null }], minWords,
+//                targetWords, maxWords, maxPoints (checklist length, 8); value = { subject, text,
+//                ticks: [ids of the items the learner ticked], self: 'fail' | 'pass' | 'good' | null };
+//                points = scoreEmail(value, q).points (auto items decided by checkEmail, never by ticks;
+//                ticked items count only when the email has minWords words)
+//   read-aloud   (S3 gate speaking) en, zh, say, focusZh, index / of; maxPoints 0; seenId = readAloud id;
+//                value = { mode: 'speech', heard, score, ok } (speech recognition, lib/roleplay matchSpoken)
+//                | { mode: 'self', self: 'good' | 'ok' | 'hard' } (recorded or read aloud, self-checked)
+//                | { mode: 'none' } (skipped)
+//   situation    (S3 gate speaking) situationZh, line (the other person's English, or null), hintsZh,
+//                checklistZh, sample { en, zh }; maxPoints 0; seenId = situation id;
+//                value = { recorded, seconds, checks: [index ticked], mode: 'record' | 'aloud' | 'none' }
 // Answers: { [questionId]: { value } | { skipped: true } | { draft } }. Skipped questions (nothing
 // could be heard on this device) are left out of every score; a draft (unfinished writing) is not
 // an answer. Other keys (the dialogue play counts, "plays:<dialogueId>") are ignored here.
@@ -84,6 +104,7 @@ import {
   s2Lexicon,
   s2TestBank,
   s3Chunks,
+  s3TestBank,
   s3Lessons,
   s3LessonsById,
   s3Lexicon,
@@ -96,7 +117,7 @@ import { enrollItem, recordPairAnswer, s1Unlocked, s2Unlocked, s3Unlocked } from
 import { letterOptions, letterSoundPrompt, shuffle } from './letterQuiz'
 import { answersMatch } from './normalize'
 import { getState, update } from './storage'
-import { checkEssay, checkWriting } from './writingCheck'
+import { EMAIL_AUTO_KINDS, checkEssay, checkWriting, emailAutoChecks } from './writingCheck'
 
 const DAY_MS = 24 * 60 * 60 * 1000
 /** Dialogue speed in the S3 unit quizzes (README "M4a additions": S3 dialogues play at 0.9–1.0). */
@@ -454,6 +475,7 @@ function acceptedSpellings(target, lex = s1Lexicon) {
 
 function vocabQuestions(section, seen) {
   if (section.draw?.s3Unit != null) return vocabUnitQuestions(section, seen)
+  if (section.draw?.s3) return vocabS3DrawQuestions(section, seen)
   if (section.draw) return vocabDrawQuestions(section, seen)
   const spellCount = Math.round(section.count / 3)
   const listenCount = section.count - spellCount
@@ -599,11 +621,18 @@ function pickBalanced(pool, count, seen, label) {
 }
 
 /**
- * The question bank a section draws from: tests/s1-bank.json, the merged S2 bank (`bank: "s2"`), or the
- * unit-quiz bank (`bank: "quiz-s3"`, tests/quiz-s3-bank.json).
+ * The question bank a section draws from: tests/s1-bank.json, the merged S2 bank (`bank: "s2"`), the
+ * merged S3 gate bank (`bank: "s3"`, tests/s3-*-bank.json), or the unit-quiz bank (`bank: "quiz-s3"`,
+ * tests/quiz-s3-bank*.json).
  */
 const bank = (section) =>
-  (section?.bank === 'quiz-s3' ? quizBank : section?.bank === 's2' ? s2TestBank : s1TestBank) || {}
+  (section?.bank === 'quiz-s3'
+    ? quizBank
+    : section?.bank === 's3'
+      ? s3TestBank
+      : section?.bank === 's2'
+        ? s2TestBank
+        : s1TestBank) || {}
 /** A section with `unit` (unit quizzes) only draws bank items of that unit; others draw everything. */
 const inUnit = (section) => (x) => section?.unit == null || Number(x?.unit) === Number(section.unit)
 const validOptions = (x) =>
@@ -745,7 +774,15 @@ function readingPassagesQuestions(section, seen) {
   const passages = []
   const questions = []
   for (const p of picked) {
-    passages.push({ id: p.id, titleEn: p.titleEn || '', titleZh: p.titleZh || '', sentences: p.sentences.map((s) => ({ en: s.en })) })
+    passages.push({
+      id: p.id,
+      titleEn: p.titleEn || '',
+      titleZh: p.titleZh || '',
+      sentences: p.sentences.map((s) => ({ en: s.en })),
+      // S3 passages: an email / notice shows its header above the text (README "M4b additions").
+      ...(p.kind ? { kind: p.kind } : {}),
+      ...(p.header && typeof p.header === 'object' ? { header: p.header } : {}),
+    })
     p.questions
       .filter((q) => q.prompt && validOptions(q))
       .slice(0, per)
@@ -855,8 +892,9 @@ function dialogueQuestions(section, seen) {
   // Dialogues and speaking only exist in the S2 bank: that is the default. Unit quizzes: their unit only.
   const unitOk = inUnit(section)
   const pool = (bank({ bank: section.bank || 's2' }).listening || []).filter((d) => validDialogue(d) && unitOk(d))
-  // S3 quizzes play at the S3 rate (README: S3 0.9–1.0); the S2 gate keeps its player default (0.85).
-  const rate = section.bank === 'quiz-s3' ? S3_DIALOGUE_RATE : null
+  // The section's own `rate` (S3 gate 0.95); S3 quizzes play at the S3 rate (README: S3 0.9–1.0);
+  // the S2 gate keeps its player default (0.85).
+  const rate = Number(section.rate) > 0 ? Number(section.rate) : section.bank === 'quiz-s3' ? S3_DIALOGUE_RATE : null
   const picked = [...new Map(pickBalanced(pool, section.count, seen, `${section.id} (dialogues)`).map((d) => [d.id, d])).values()]
   const dialogues = []
   const questions = []
@@ -908,7 +946,8 @@ function dialogueQuestions(section, seen) {
 }
 
 /** Speaking (S2): one question, recorded and self-assessed, never scored (maxPoints 0). */
-function speakingQuestions(section) {
+function speakingQuestions(section, seen) {
+  if (section.bank === 's3') return s3SpeakingQuestions(section, seen)
   const sp = bank({ bank: section.bank || 's2' }).speaking
   if (!sp?.promptZh) return []
   return [
@@ -1159,6 +1198,280 @@ function appropriateQuestions(section, seen) {
   })
 }
 
+/* ------------------------------------------------------------------ S3 gate generators */
+
+/**
+ * Vocab with `draw: { s1, s2, s3 }` (S3 gate): `s1` and `s2` questions as in the S2 gate (a third typed
+ * spelling, the rest listen-pick), `s3` questions on taught S3 items like a unit quiz (a quarter typed
+ * spelling of single words, a quarter "see the Chinese, choose the phrase" for `type: "phrase"`
+ * entries, the rest listen-pick on words, phrases and chunks). Meanings are drawn from every S1 and
+ * taught S2 / S3 item. An English item is asked at most once per attempt; a part short of items is
+ * topped up from its other kinds.
+ */
+function vocabS3DrawQuestions(section, seen) {
+  const s2Lex = taughtS2(s2Lexicon)
+  const s2Ch = taughtS2(s2Chunks)
+  const s3Lex = taughtS3(s3Lexicon)
+  const s3Ch = taughtS3(s3Chunks)
+  const allLex = [...s1Lexicon, ...s2Lex, ...s3Lex]
+  const allItems = [...allLex, ...s1Chunks, ...s2Ch, ...s3Ch]
+  const s3Phrases = s3Lex.filter(isPhrase)
+  const s2Phrases = s2Lex.filter((x) => /\s/.test(String(x.en || '').trim()))
+  const key = (x) => x.id
+  const usedEn = new Set()
+  const fresh = (x) => !usedEn.has(soundKey(x.en))
+  const markUsed = (x) => usedEn.add(soundKey(x.en))
+  // Whether an item has 3 clean meaning distractors. Checked lazily (memoized) while walking a shuffled
+  // pool: running it on the whole S1–S3 pool up front made building this test slow on phones.
+  const listenOk = new Map()
+  const canListen = (x) => {
+    if (!listenOk.has(x.id)) listenOk.set(x.id, Boolean(x.zh && x.en && meaningDistractors(x, allLex, allItems).length === 3))
+    return listenOk.get(x.id)
+  }
+  const always = () => true
+  const listen = []
+  const other = []
+  const parts = [
+    { stage: 's1', n: section.draw.s1 || 0, lex: s1Lexicon, chunks: s1Chunks, spellShare: 1 / 3, phraseShare: 0 },
+    { stage: 's2', n: section.draw.s2 || 0, lex: s2Lex, chunks: s2Ch, spellShare: 1 / 3, phraseShare: 0 },
+    { stage: 's3', n: section.draw.s3 || 0, lex: s3Lex, chunks: s3Ch, spellShare: 1 / 4, phraseShare: 1 / 4 },
+  ]
+  for (const part of parts) {
+    if (!part.n) continue
+    const label = (what) => `${section.id} (${part.stage}, ${what})`
+    // Up to `count` items of `pool` that pass `ok`, items not seen in the last attempt first; each
+    // English item once per attempt.
+    const take = (pool, count, what, ok = always) => {
+      logPool(label(what), pool.length, count)
+      const order = [...shuffle(pool.filter((x) => !seen.has(key(x)))), ...shuffle(pool.filter((x) => seen.has(key(x))))]
+      const out = []
+      for (const x of order) {
+        if (out.length >= count) break
+        if (!fresh(x) || !ok(x)) continue
+        markUsed(x)
+        out.push(x)
+      }
+      return out
+    }
+    const spellPool = part.lex.filter((x) => x.zh && !isPhrase(x) && isSingleWord(x) && fresh(x))
+    const spellItems = take(spellPool, Math.round(part.n * part.spellShare), 'type the word')
+    const phrasePool = part.phraseShare
+      ? part.lex.filter((x) => isPhrase(x) && x.zh && fresh(x) && phraseDistractors(x, s3Phrases, s2Phrases).length === 2)
+      : []
+    const phraseItems = take(phrasePool, Math.round(part.n * part.phraseShare), 'choose the phrase')
+    const taken = new Set([...spellItems, ...phraseItems].map(key))
+    const listenPool = [...part.lex, ...part.chunks].filter((x) => !taken.has(x.id) && fresh(x))
+    const listenItems = take(listenPool, part.n - spellItems.length - phraseItems.length, 'listen, pick the meaning', canListen)
+    for (const x of listenItems) taken.add(x.id)
+    // Too few of one kind: more listening, then spelling, then phrases (each English item once).
+    for (const [pool, out, ok] of [
+      [listenPool, listenItems, canListen],
+      [spellPool, spellItems, always],
+      [phrasePool, phraseItems, always],
+    ]) {
+      const extra = shuffle(pool.filter((x) => !taken.has(x.id)))
+      while (spellItems.length + phraseItems.length + listenItems.length < part.n && extra.length) {
+        const x = extra.shift()
+        if (!fresh(x) || !ok(x)) continue
+        markUsed(x)
+        taken.add(x.id)
+        out.push(x)
+      }
+    }
+    const base = (x) => ({ sectionId: section.id, skill: section.skill, itemId: x.id })
+    for (const x of listenItems) {
+      const sound = { audio: x.audio || null, fallbackText: x.say || x.en }
+      listen.push({
+        ...base(x),
+        type: 'listen-pick',
+        prompt: kindOf(x.id) === 'chunk' ? '听这句英语，选出它的意思。' : isPhrase(x) ? '听这个短语，选出它的意思。' : '听这个词，选出它的意思。',
+        listen: sound,
+        sounds: [sound],
+        optionsZh: true,
+        options: shuffle([x, ...meaningDistractors(x, allLex, allItems)]).map((o) => ({ id: o.id, label: shownZh(o) })),
+        answer: x.id,
+      })
+    }
+    for (const w of spellItems) {
+      other.push({
+        ...base(w),
+        type: 'type-word',
+        prompt: '看中文意思，写出这个英语单词。',
+        zh: shownZh(w),
+        pos: w.pos || null,
+        hint: { first: w.en[0], length: w.en.length },
+        sounds: [],
+        answers: acceptedSpellings(w, allLex),
+        answer: w.en,
+      })
+    }
+    for (const x of phraseItems) {
+      other.push({
+        ...base(x),
+        type: 'choose-phrase',
+        prompt: '看中文意思，选出对应的英语短语。',
+        zh: shownZh(x),
+        pos: x.pos || null,
+        sounds: [],
+        options: shuffle([x, ...phraseDistractors(x, s3Phrases, s2Phrases)]).map((o) => ({ id: o.id, label: o.en })),
+        answer: x.id,
+      })
+    }
+  }
+  // All stages mixed; listening and the other kinds take turns.
+  const l = shuffle(listen)
+  const r = shuffle(other)
+  const mixed = []
+  while (l.length || r.length) {
+    if (l.length && l.length >= r.length) mixed.push(l.shift())
+    if (r.length) mixed.push(r.shift())
+  }
+  return mixed.map((q, i) => ({ id: `${section.id}-${i + 1}`, ...q }))
+}
+
+const validAnchor = (a) => Boolean(a && typeof a.en === 'string' && a.en.trim())
+const validEmailPrompt = (p) =>
+  Boolean(p?.id && p.promptZh && p.email && typeof p.email === 'object' && p.anchors && ['fail', 'pass', 'good'].some((k) => validAnchor(p.anchors[k])))
+
+/** The checklist of the S3 email: [{ id, zh, auto }] (auto: a kind lib/writingCheck decides, or null). */
+function emailChecklist(w) {
+  return (Array.isArray(w?.checklist) ? w.checklist : [])
+    .filter((c) => c?.id && c.zh)
+    .map((c) => ({ id: String(c.id), zh: c.zh, auto: EMAIL_AUTO_KINDS.includes(c.auto) ? c.auto : null }))
+}
+
+/**
+ * S3 gate writing (`skill: "email"`): one prompt of the production bank's `writing.prompts`, one not
+ * written last time where possible (an invitation to write, or an incoming email to reply to).
+ */
+function emailQuestions(section, seen) {
+  const w = bank(section).writing
+  const prompts = (Array.isArray(w?.prompts) ? w.prompts : []).filter(validEmailPrompt)
+  const checklist = emailChecklist(w)
+  if (!prompts.length || !checklist.length) return []
+  const [p] = pickFresh(prompts, 1, seen, (x) => x.id, `${section.id} (email prompts)`)
+  const inc = p.incoming && typeof p.incoming === 'object' ? p.incoming : null
+  return [
+    {
+      id: `${section.id}-1`,
+      sectionId: section.id,
+      skill: section.skill,
+      type: 'email',
+      itemId: null,
+      seenId: p.id,
+      promptId: p.id,
+      kind: p.kind || (inc ? 'reply' : 'invite'),
+      titleEn: p.titleEn || '',
+      titleZh: p.titleZh || '',
+      prompt: p.promptZh,
+      email: { to: p.email.to || '', subject: p.email.subject || null, requireSubject: p.email.requireSubject !== false },
+      incoming: inc
+        ? {
+            from: inc.from || '',
+            to: inc.to || '',
+            subject: inc.subject || '',
+            body: Array.isArray(inc.body) ? inc.body.map(String) : String(inc.body || '').split('\n'),
+          }
+        : null,
+      anchors: p.anchors,
+      parts: Array.isArray(p.parts) && p.parts.length ? p.parts : null,
+      checklist,
+      minWords: w.minWords || 60,
+      targetWords: w.targetWords || 70,
+      maxWords: w.maxWords || 90,
+      maxPoints: checklist.length,
+      sounds: [],
+      answer: null,
+    },
+  ]
+}
+
+/** How the result and the editor name the automatic checks. */
+export const EMAIL_AUTO_ZH = {
+  greeting: '称呼',
+  closing: '结束语和名字',
+  subject: '主题',
+  words: '字数',
+  mechanics: '大小写和标点',
+}
+
+/**
+ * The S3 email's checklist for an answer { subject, text, ticks }: an item with `auto` is met when
+ * lib/writingCheck emailAutoChecks says so (ticks don't count for it); the others when the learner
+ * ticked them, and only once the email has q.minWords words: the self-checked items (purpose,
+ * details, …) can't be met by a few lines, and without this a 12-word email with every box ticked
+ * passed the section. `short` says the ticks were not counted.
+ * → { points, max, words, short, items: [{ id, zh, auto, ok, ticked, detailZh }] }
+ */
+export function scoreEmail(value, q = {}) {
+  const text = String(value?.text ?? '')
+  const ticks = new Set((Array.isArray(value?.ticks) ? value.ticks : []).map(String))
+  const auto = emailAutoChecks(text, { email: q.email, minWords: q.minWords, maxWords: q.maxWords }, { subject: value?.subject ?? '' })
+  const minWords = Number(q.minWords) || 0
+  const short = minWords > 0 && auto.words < minWords
+  const items = (q.checklist || []).map((c) => {
+    if (c.auto) {
+      const r = auto.items[c.auto] || { ok: false, detailZh: '' }
+      return { id: c.id, zh: c.zh, auto: c.auto, ok: Boolean(r.ok), ticked: false, detailZh: r.detailZh }
+    }
+    const ticked = ticks.has(c.id)
+    return {
+      id: c.id,
+      zh: c.zh,
+      auto: null,
+      ok: ticked && !short,
+      ticked,
+      detailZh: ticked && short ? `邮件不到 ${minWords} 个词，这一项勾了也不算分。` : '',
+    }
+  })
+  return { points: items.filter((i) => i.ok).length, max: items.length, words: auto.words, short, items }
+}
+
+/**
+ * S3 gate speaking (README "M4b additions"): `readAloud` sentences to read (5) and `situations` to
+ * answer (the rest of `count`, 2), each its own question; recorded and self-checked, never scored.
+ */
+function s3SpeakingQuestions(section, seen) {
+  const sp = s3TestBank?.speaking
+  if (!sp) return []
+  const readCount = Number.isInteger(section.readAloud) ? section.readAloud : 5
+  const sitCount = Number.isInteger(section.situations) ? section.situations : Math.max(0, (section.count || 7) - readCount)
+  const readPool = (Array.isArray(sp.readAloud) ? sp.readAloud : []).filter((r) => r?.id && r.en)
+  const sitPool = (Array.isArray(sp.situations) ? sp.situations : []).filter((x) => x?.id && x.situationZh)
+  const reads = pickFresh(readPool, Math.min(readCount, readPool.length), seen, (x) => x.id, `${section.id} (read aloud)`)
+  const sits = pickFresh(sitPool, Math.min(sitCount, sitPool.length), seen, (x) => x.id, `${section.id} (situations)`)
+  const base = (i) => ({ id: `${section.id}-${i}`, sectionId: section.id, skill: section.skill, itemId: null, maxPoints: 0, sounds: [], answer: null })
+  const out = reads.map((r, k) => ({
+    ...base(k + 1),
+    type: 'read-aloud',
+    seenId: r.id,
+    prompt: '大声读出这句话。',
+    en: r.en,
+    zh: r.zh || '',
+    say: r.say || null,
+    focusZh: r.focusZh || '',
+    index: k + 1,
+    of: reads.length,
+  }))
+  sits.forEach((x, k) => {
+    out.push({
+      ...base(out.length + 1),
+      type: 'situation',
+      seenId: x.id,
+      prompt: '用英语回答。',
+      situationZh: x.situationZh,
+      line: typeof x.prompt === 'string' && x.prompt.trim() ? x.prompt.trim() : null,
+      say: x.say || null,
+      hintsZh: Array.isArray(x.hintsZh) ? x.hintsZh : [],
+      checklistZh: Array.isArray(x.checklistZh) ? x.checklistZh : [],
+      sample: x.sample || null,
+      index: k + 1,
+      of: sits.length,
+    })
+  })
+  return out
+}
+
 /* ------------------------------------------------------------------ writing check */
 
 // A dot after these doesn't end the sentence ("7 a.m. every day", "Mr. Smith").
@@ -1275,10 +1588,13 @@ export const GRAMMAR_TAG_ZH = {
   'negative-question': '否定疑问句和回答',
 }
 
-/** S3 wording for S2 tags whose S3 items test other patterns (suggestions and invitations in U1, verb + to do / doing in U3 and U5). */
+/** S3 wording for S2 tags whose S3 items test other patterns (suggestions and invitations in U1, verb + to do / doing in U3 and U5, discourse markers in U6). */
 const GRAMMAR_TAG_ZH_S3 = {
   'verb-pattern': '动词搭配：Let\'s / Why don\'t we + 原形、How about + -ing、动词 + to do / doing',
   polite: '礼貌说法：Would you like to …、I\'d love to、I\'m afraid …',
+  // S3 gate (tests/s3.json tagCards): connectors and discourse markers, phrasal verbs of S3.
+  connector: '连接词和话语标记：because / so、actually / by the way / anyway',
+  'phrasal-verb': '短语动词：check in、log in、run out of …',
 }
 
 /**
@@ -1372,6 +1688,7 @@ export function offeredQuizzes(progress = getState().progress, now = new Date())
 
 const GENERATORS = {
   appropriate: appropriateQuestions,
+  email: emailQuestions,
   irregular: irregularQuestions,
   dialogue: dialogueQuestions,
   speaking: speakingQuestions,
@@ -1400,7 +1717,7 @@ export function buildTest(testId, state = getState()) {
     // A generator returns the questions, or { questions, passage | passages | dialogues }.
     const questions = Array.isArray(out) ? out : out.questions || []
     // (writing / speaking: one question for `count` sentences; dialogue: `count` dialogues)
-    if (gen && questions.length < (s.skill === 'writing' || s.skill === 'speaking' ? 1 : s.count)) {
+    if (gen && questions.length < (s.skill === 'writing' || s.skill === 'speaking' || s.skill === 'email' ? 1 : s.count)) {
       console.info(`[gates] ${testId} / ${s.id}: ${questions.length} of ${s.count} questions (content missing?).`)
     }
     return {
@@ -1434,6 +1751,7 @@ function isCorrect(q, given) {
 function pointsFor(q, given) {
   if (q.type === 'writing') return given?.text ? scoreWriting(given.text, maxPointsOf(q)).points : 0
   if (q.type === 'essay') return given?.text ? Math.min(maxPointsOf(q), scoreEssay(given.text, q).points) : 0
+  if (q.type === 'email') return given ? Math.min(maxPointsOf(q), scoreEmail(given, q).points) : 0
   return isCorrect(q, given) ? 1 : 0
 }
 
@@ -1480,6 +1798,32 @@ export function scoreTest(testId, built, answers = {}) {
             mode: v?.mode || null,
           }
         }
+        if (q.type === 'read-aloud' || q.type === 'situation') {
+          speaking = speaking?.kind === 's3' ? speaking : { kind: 's3', readAloud: [], situations: [] }
+          if (q.type === 'read-aloud') {
+            speaking.readAloud.push({
+              questionId: q.id,
+              id: q.seenId || null,
+              en: q.en,
+              mode: v?.mode || null,
+              score: typeof v?.score === 'number' ? v.score : null,
+              ok: typeof v?.ok === 'boolean' ? v.ok : null,
+              heard: v?.heard || '',
+              self: v?.self || null,
+            })
+          } else {
+            speaking.situations.push({
+              questionId: q.id,
+              id: q.seenId || null,
+              situationZh: q.situationZh,
+              mode: v?.mode || null,
+              recorded: Boolean(v?.recorded),
+              seconds: v?.seconds ?? null,
+              checks: Array.isArray(v?.checks) ? v.checks : [],
+              checkCount: q.checklistZh?.length || 0,
+            })
+          }
+        }
         details.push({
           questionId: q.id,
           sectionId: s.id,
@@ -1514,6 +1858,21 @@ export function scoreTest(testId, built, answers = {}) {
       }
       if (q.type === 'essay') {
         writing = { questionId: q.id, kind: 'essay', text: a?.value?.text || '', self: a?.value?.self || null, points: got, max }
+      }
+      if (q.type === 'email') {
+        const v = a?.value || null
+        writing = {
+          questionId: q.id,
+          kind: 'email',
+          promptId: q.promptId || null,
+          subject: v?.subject || '',
+          text: v?.text || '',
+          self: v?.self || null,
+          ticks: Array.isArray(v?.ticks) ? v.ticks : [],
+          met: v ? scoreEmail(v, q).items.filter((i) => i.ok).map((i) => i.id) : [],
+          points: got,
+          max,
+        }
       }
       details.push({
         questionId: q.id,
@@ -1661,6 +2020,8 @@ export function recordAttempt(testId, result, now = new Date()) {
       const w = result.writing
       rec.lastWriting = { text: w.text, self: w.self, points: w.points, max: w.max, at }
       if (w.kind) rec.lastWriting.kind = w.kind
+      // S3 email: the subject, the prompt and which checklist items were met.
+      if (w.kind === 'email') Object.assign(rec.lastWriting, { subject: w.subject, promptId: w.promptId, met: w.met })
     }
     // S2 speaking: the self-assessment only (the recording stays in lib/recordings, on this device).
     if (result.speaking) rec.lastSpeaking = { ...result.speaking, at }

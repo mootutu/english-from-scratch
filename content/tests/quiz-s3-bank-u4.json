@@ -1,0 +1,231 @@
+{
+  "grammar": [
+    {"id":"q3g-u4-01","unit":4,"tag":"modal","type":"choice","prompt":"My brother has a bad cough. He ___ a doctor.","options":["should see","should to see","should sees"],"answer":0,"explainZh":"should 后面直接跟动词原形：should see。不加 to；主语是 he 也不给后面的动词加 -s。"},
+    {"id":"q3g-u4-02","unit":4,"tag":"modal","type":"cloze","sentence":"I have a stomachache. What ___ I do? — Lie down and get some rest.","answers":["should"],"explainZh":"不知道该怎么办，问别人的建议：What should I do?。should 放在主语 I 前面，不加 do，不说 What do I should do?。"},
+    {"id":"q3g-u4-03","unit":4,"tag":"modal","type":"choice","prompt":"Should I take a pill? — No, ___ Just drink a lot of water.","options":["you shouldn't.","you don't.","you aren't."],"answer":0,"explainZh":"Should I…? 的简短回答用 should：Yes, you should. / No, you shouldn't.。No, you don't. 回答的是 Do I…?，No, you aren't. 回答的是 Am I…?。"},
+    {"id":"q3g-u4-04","unit":4,"tag":"modal","type":"choice","prompt":"朋友对你说：You shouldn't drink so much coffee. 他的意思是：","options":["他建议你少喝点咖啡","他说这里规定不许喝咖啡","他问你平时喝不喝咖啡"],"answer":0,"explainZh":"You shouldn't… 是建议：你最好别……，听不听由你决定。说规定不允许用 can't；问习惯要用 Do you drink…?。"},
+    {"id":"q3g-u4-05","unit":4,"tag":"modal","type":"choice","prompt":"「你嗓子疼，最好别喝冷饮。」哪一句是对的？","options":["You shouldn't have cold drinks.","You don't should have cold drinks.","You should don't have cold drinks."],"answer":0,"explainZh":"should 的否定是在 should 后面加 not：shouldn't + 动词原形。不用 don't 来帮忙，也不把 don't 放在 should 后面。"},
+    {"id":"q3g-u4-06","unit":4,"tag":"modal","type":"cloze","sentence":"Tom ___ (should / not) work late every night. He looks really tired.","answers":["shouldn't","should not"],"hintZh":"用 should 的否定形式。","explainZh":"建议别做某事：shouldn't（should not）+ 动词原形。主语是 Tom 也一样，不说 doesn't should。"},
+    {"id":"q3g-u4-07","unit":4,"tag":"modal","type":"choice","prompt":"My dad ___ get up at six every day for work.","options":["has to","have to","has"],"answer":0,"explainZh":"主语 my dad 是「他」，用 has to + 动词原形。have to 配 I / you / we / they；只写 has 少了 to，意思就变成「有」了。"},
+    {"id":"q3g-u4-08","unit":4,"tag":"modal","type":"cloze","sentence":"___ Lee have to stay home tomorrow? — Yes, he does. He has a fever.","answers":["Does","does"],"explainZh":"have to 的问句像普通动词一样用 do / does 开头。主语 Lee 是「他」，用 Does：Does Lee have to…?，回答也是 Yes, he does.。不说 Has Lee to…?。"},
+    {"id":"q3g-u4-09","unit":4,"tag":"modal","type":"choice","prompt":"My car didn't start yesterday, so I ___ take a taxi to work.","options":["had to","must","have to"],"answer":0,"explainZh":"说过去不得不做的事用 had to。must 没有过去式；have to 是现在，和 yesterday 对不上。"},
+    {"id":"q3g-u4-10","unit":4,"tag":"modal","type":"choice","prompt":"The doctor says I ___ stay in bed today, so I can't come to your party.","options":["have to","has to","must to"],"answer":0,"explainZh":"主语是 I，用 have to + 动词原形。has to 配 he / she / it；must 后面直接跟原形，不加 to。"},
+    {"id":"q3g-u4-11","unit":4,"tag":"modal","type":"choice","prompt":"Do I have to bring my passport? — Yes, ___","options":["you do.","you have.","you must to."],"answer":0,"explainZh":"Do I have to…? 用 do 提问，简短回答也用 do：Yes, you do. / No, you don't.。不说 Yes, you have.；must 后面也不加 to。"},
+    {"id":"q3g-u4-12","unit":4,"tag":"modal","type":"cloze","sentence":"I ___ (have to) work late last night, so I didn't go to the gym.","answers":["had to"],"hintZh":"说昨天晚上不得不做的事，填两个词。","explainZh":"last night 是过去，have to 的过去式是 had to，所有人称都一样：I had to work late.。"},
+    {"id":"q3g-u4-13","unit":4,"tag":"modal","type":"choice","prompt":"Tomorrow is Sunday, so I ___ get up early. I can stay in bed.","options":["don't have to","can't","have to"],"answer":0,"explainZh":"星期天不用早起，想起不想起都行：don't have to（不必）。can't 是「不许、不能」，有人不让你早起才这样说；have to 是「必须」，和后面的 I can stay in bed 对不上。"},
+    {"id":"q3g-u4-14","unit":4,"tag":"modal","type":"choice","prompt":"This is a library. You ___ eat or drink in here.","options":["can't","don't have to","doesn't have to"],"answer":0,"explainZh":"图书馆的规定不允许吃喝，口语说「不许」用 can't。don't have to 是「不必」：吃不吃都行，意思完全不同；doesn't 也配不上主语 you。"},
+    {"id":"q3g-u4-15","unit":4,"tag":"modal","type":"cloze","sentence":"Mia ___ (not / have to) pay for the classes at the gym. She's a member.","answers":["doesn't have to","does not have to"],"hintZh":"「不必」，主语是 Mia。","explainZh":"「不用、不必」是 don't have to。主语 Mia 是「她」，用 doesn't have to，后面的 have 不变：不说 doesn't has to，也不说 hasn't to。"},
+    {"id":"q3g-u4-16","unit":4,"tag":"modal","type":"choice","prompt":"健身房的牌子上写着：Members must not eat in the locker room. 意思是：","options":["会员不许在更衣室吃东西","会员不用在更衣室吃东西","会员必须在更衣室吃东西"],"answer":0,"explainZh":"must not 是「不许、不得」，语气很重，多见于书面规定和标牌。自己说话时用 can't：You can't eat in here.。「不用」是 don't have to。"},
+    {"id":"q3g-u4-17","unit":4,"tag":"modal","type":"choice","prompt":"Can I take photos in the museum? — No, ___ It's a rule.","options":["you can't.","you don't have to.","you don't."],"answer":0,"explainZh":"Can I…? 问可不可以，回答「不可以」用 No, you can't.。No, you don't have to. 是「不必」，回答的是 Do I have to…?；No, you don't. 回答的是 Do I…?。"},
+    {"id":"q3g-u4-18","unit":4,"tag":"modal","type":"choice","prompt":"「明天你不用来接我，我坐出租车。」 You ___ pick me up tomorrow. I'll take a taxi.","options":["don't have to","can't","have to"],"answer":0,"explainZh":"「不用来接」是不必：don't have to。说成 can't 就变成「你不许来接我」，听起来像不让对方来；have to 是「必须」，意思反了。"},
+    {"id":"q3g-u4-19","unit":4,"tag":"modal","type":"choice","prompt":"朋友说：You don't have to come to the airport. 他的意思是：","options":["你不用来机场，来不来都行","你不许来机场","你一定要来机场"],"answer":0,"explainZh":"don't have to 是「不必、不用」：不来也可以，来了也没问题。「不许」用 can't；「一定要」是 have to。中文「不用」和「不许」只差一个字，英语差得很远。"},
+    {"id":"q3g-u4-20","unit":4,"tag":"conditional","type":"choice","prompt":"If you ___ this medicine, you'll feel better tomorrow.","options":["take","will take","took"],"answer":0,"explainZh":"if 那半句说的虽然是将来，也用一般现在时：If you take…。will 只放在结果部分（you'll feel better）；took 是过去式，说的是已经吃过了。"},
+    {"id":"q3g-u4-21","unit":4,"tag":"conditional","type":"cloze","sentence":"Hurry up! If we don't leave now, we ___ (be) late for the train.","answers":["'ll be","will be"],"hintZh":"结果部分用 will。","explainZh":"if 条件句的结果部分用 will + 动词原形：we'll be late（也可以写 we will be late）。不说 we are late，也不说 we'll are late。"},
+    {"id":"q3g-u4-22","unit":4,"tag":"conditional","type":"choice","prompt":"I'll call you when I ___ at the hotel.","options":["arrive","will arrive","arrived"],"answer":0,"explainZh":"when 说将来的事，后面也用一般现在时：when I arrive。不说 when I will arrive；arrived 是过去式，可到酒店是以后的事。"},
+    {"id":"q3g-u4-23","unit":4,"tag":"conditional","type":"choice","prompt":"「如果明天下雨，我们就去看电影。」哪一句是对的？","options":["If it rains tomorrow, we'll go to the movies.","If it rains tomorrow, so we go to the movies.","If it will rain tomorrow, we go to the movies."],"answer":0,"explainZh":"If + 一般现在时, will + 动词原形：If it rains…, we'll go…。「就」不要翻成 so，if 和 so 不一起用；will 放在结果部分，不放在 if 后面。"},
+    {"id":"q3g-u4-24","unit":4,"tag":"conditional","type":"cloze","sentence":"If Nina ___ (pass) the test, she'll buy Lee dinner.","answers":["passes"],"hintZh":"if 后面用一般现在时。","explainZh":"if 后面用一般现在时说将来：If Nina passes…。主语 Nina 是「她」，动词加 -es：passes。不说 If Nina will pass。"},
+    {"id":"q3g-u4-25","unit":4,"tag":"conditional","type":"choice","prompt":"「我到家以后给你打电话。」（你今晚肯定会回家）","options":["When I get home, I'll call you.","If I get home, I'll call you.","When I will get home, I call you."],"answer":0,"explainZh":"肯定会发生的事用 when（到时候）：When I get home, I'll call you.。if 是「如果」，说的是不一定发生的事，听起来像你可能回不了家。when 后面用一般现在时，will 放在结果部分。"},
+    {"id":"q3g-u4-26","unit":4,"tag":"conditional","type":"choice","prompt":"If you feel dizzy, ___ down for a while.","options":["lie","will lie","lying"],"answer":0,"explainZh":"结果部分可以是祈使句，直接用动词原形：If you feel dizzy, lie down.（如果头晕，就躺一会儿）。祈使句前面不加 will，也不用 -ing。"},
+    {"id":"q3g-u4-27","unit":4,"tag":"conditional","type":"cloze","sentence":"Please turn off the lights before you ___ (leave).","answers":["leave"],"explainZh":"before、after、when 说将来的事，后面用一般现在时：before you leave。不说 before you will leave。"},
+    {"id":"q3g-u4-28","unit":4,"tag":"conditional","type":"choice","prompt":"If you eat too much cake, you ___ a stomachache.","options":["will have","had","to have"],"answer":0,"explainZh":"结果部分说将来会怎样：will + 动词原形，will have a stomachache。had 是过去式；to have 前面少了 will，不是完整的句子。"},
+    {"id":"q3g-u4-29","unit":4,"tag":"adverb","type":"choice","prompt":"Nina speaks Chinese very ___. She studies every day.","options":["well","good","nice"],"answer":0,"explainZh":"说一件事「做得怎么样」用副词。good 的副词是 well：She speaks Chinese very well.。中文「说得很好」的「好」容易照着用 good，可是 good、nice 是形容词，说人和东西。"},
+    {"id":"q3g-u4-30","unit":4,"tag":"adverb","type":"cloze","sentence":"Please read the instructions ___ (careful) before you take the pills.","answers":["carefully"],"explainZh":"说「怎么读」要用副词：careful 是形容词（Ben is careful.），加 -ly 变成副词 carefully：read the instructions carefully。"},
+    {"id":"q3g-u4-31","unit":4,"tag":"adverb","type":"choice","prompt":"My grandpa walks very ___ because his legs hurt.","options":["slowly","slow","slowing"],"answer":0,"explainZh":"说「走得怎么样」用副词 slowly。slow 是形容词，说人和东西；slowing 是 -ing 形式，不能这样放在 very 后面。"},
+    {"id":"q3g-u4-32","unit":4,"tag":"adverb","type":"choice","prompt":"「她英语说得很好。」哪一句是对的？","options":["She speaks English very well.","She speaks very well English.","She very well speaks English."],"answer":0,"explainZh":"-ly 副词和 well 一般放在句末：动词有宾语时，放在宾语后面。speak English 中间不能插 well：She speaks English very well.。"},
+    {"id":"q3g-u4-33","unit":4,"tag":"adverb","type":"cloze","sentence":"The test is easy. If you study a little every day, you'll pass it ___ (easy).","answers":["easily"],"hintZh":"把 easy 变成副词。","explainZh":"以辅音加 y 结尾的形容词，先把 y 变成 i 再加 -ly：easy → easily。不写 easyly。"},
+    {"id":"q3g-u4-34","unit":4,"tag":"adverb","type":"cloze","sentence":"The bus is leaving! We have to walk ___ (quick).","answers":["quickly"],"explainZh":"说「怎么走」用副词：quick 加 -ly 变成 quickly。walk quickly 就是「走快点」。"},
+    {"id":"q3g-u4-35","unit":4,"tag":"adverb","type":"choice","prompt":"I had a bad cough, so I slept ___ last night.","options":["badly","bad","good"],"answer":0,"explainZh":"说「睡得怎么样」用副词：bad 的副词是 badly，slept badly（睡得不好）。bad 和 good 是形容词；咳嗽了也睡不好，意思上也对不上 good。"},
+    {"id":"q3g-u4-36","unit":4,"tag":"adverb","type":"cloze","sentence":"Nina has a big test on Friday, so she's studying ___ (hard) this week.","answers":["hard"],"hintZh":"填「努力地」的英语。","explainZh":"hard 作副词「努力地、用功地」时和形容词一样，不加 -ly：study hard, work hard。加了 -ly 的 hardly 是另一个词，意思是「几乎不」。"}
+  ],
+  "listening": [
+    {
+      "id": "q3l-u4-01", "unit": 4, "titleZh": "Mia 去看医生", "tag": "modal",
+      "lines": [
+        { "speaker": "Ben", "en": "Hi, Mia. Come in. What's wrong?", "say": null },
+        { "speaker": "Mia", "en": "I have a bad stomachache, and I feel a little dizzy.", "say": null },
+        { "speaker": "Ben", "en": "I'm sorry to hear that. When did it start?", "say": null },
+        { "speaker": "Mia", "en": "Last night, after dinner. I ate a lot of spicy food at a new restaurant.", "say": null },
+        { "speaker": "Ben", "en": "Let me take your temperature. OK, you don't have a fever. It's nothing serious.", "say": null },
+        { "speaker": "Mia", "en": "That's good. Should I take any medicine?", "say": null },
+        { "speaker": "Ben", "en": "Yes. Take one pill after breakfast and one after dinner. And you shouldn't eat spicy food this week.", "say": null },
+        { "speaker": "Mia", "en": "Do I have to stay home tomorrow?", "say": null },
+        { "speaker": "Ben", "en": "No, you don't have to. But if you feel dizzy at work, lie down for a while.", "say": null },
+        { "speaker": "Mia", "en": "OK. Thanks, Ben.", "say": null }
+      ],
+      "questions": [
+        { "id": "q3l-u4-01-q1", "type": "choice", "promptZh": "Ben 给 Mia 量了体温。她发烧了吗？", "options": ["没有发烧", "发烧了", "体温有点低"], "answer": 0, "explainZh": "Ben 说：OK, you don't have a fever. It's nothing serious. 没有发烧，也不严重。" },
+        { "id": "q3l-u4-01-q2", "type": "cloze", "sentence": "Mia has to take ___ pills a day.", "answers": ["two", "2"], "explainZh": "Ben 说：Take one pill after breakfast and one after dinner. 早饭后一片、晚饭后一片，一天两片。" },
+        { "id": "q3l-u4-01-q3", "type": "choice", "promptZh": "Mia 明天要在家休息吗？", "options": ["不必，她可以去上班", "必须在家休息", "医生不许她去上班"], "answer": 0, "explainZh": "Mia 问 Do I have to stay home tomorrow?，Ben 说 No, you don't have to.：不必在家，可以去上班。他只是说上班时头晕就躺一会儿（if you feel dizzy at work, lie down）。" }
+      ]
+    },
+    {
+      "id": "q3l-u4-02", "unit": 4, "titleZh": "Anna 打电话请病假", "tag": "modal",
+      "lines": [
+        { "speaker": "Anna", "en": "Hi, Lee. It's Anna. I'm afraid I can't come in today.", "say": null },
+        { "speaker": "Lee", "en": "Oh no. Are you OK?", "say": null },
+        { "speaker": "Anna", "en": "I have the flu. The doctor says I have to stay home for three days.", "say": null },
+        { "speaker": "Lee", "en": "I'm sorry to hear that. What about the meeting with the client this afternoon?", "say": null },
+        { "speaker": "Anna", "en": "Could you go to the meeting for me, please?", "say": null },
+        { "speaker": "Lee", "en": "Sure, I'll go. Do I have to bring anything?", "say": null },
+        { "speaker": "Anna", "en": "Just bring your laptop. And you don't have to stay late. The meeting finishes at four.", "say": null },
+        { "speaker": "Lee", "en": "OK. Don't worry about work. Get some rest.", "say": null },
+        { "speaker": "Anna", "en": "Thanks, Lee. I'll send you an email when I feel better.", "say": null },
+        { "speaker": "Lee", "en": "Take care, Anna. Get well soon!", "say": null }
+      ],
+      "questions": [
+        { "id": "q3l-u4-02-q1", "type": "choice", "promptZh": "医生说 Anna 要在家待几天？", "options": ["三天", "两天", "一个星期"], "answer": 0, "explainZh": "Anna 说：The doctor says I have to stay home for three days. have to 说的是医生的要求，必须在家待三天。" },
+        { "id": "q3l-u4-02-q2", "type": "cloze", "sentence": "This afternoon Lee is going to a meeting with the ___.", "answers": ["client"], "explainZh": "Lee 问：What about the meeting with the client this afternoon? Anna 请他替自己去：Could you go to the meeting for me, please?" },
+        { "id": "q3l-u4-02-q3", "type": "choice", "promptZh": "关于下午的会，Anna 说了什么？", "options": ["Lee 不用待到很晚", "Lee 不许带电脑", "Lee 必须待到很晚"], "answer": 0, "explainZh": "Anna 说：Just bring your laptop. And you don't have to stay late. 要带电脑；don't have to stay late 是「不用待到很晚」，会四点就结束。" }
+      ]
+    },
+    {
+      "id": "q3l-u4-03", "unit": 4, "titleZh": "在药店拿药", "tag": "modal",
+      "lines": [
+        { "speaker": "Pharmacist", "en": "Hi. Can I help you?", "say": null },
+        { "speaker": "Lee", "en": "Yes. Here's my prescription.", "say": null },
+        { "speaker": "Pharmacist", "en": "Thanks. These pills are for your cough. Take one pill three times a day, after meals.", "say": null },
+        { "speaker": "Lee", "en": "Do I have to take them with food?", "say": null },
+        { "speaker": "Pharmacist", "en": "Yes, you do. And if you take them, you'll feel tired. So you shouldn't drive.", "say": null },
+        { "speaker": "Lee", "en": "That's OK. I usually take the subway. How much are they?", "say": null },
+        { "speaker": "Pharmacist", "en": "That's 38 yuan. Do you have insurance?", "say": "That's thirty-eight yuan. Do you have insurance?" },
+        { "speaker": "Lee", "en": "Yes, here's my card.", "say": null },
+        { "speaker": "Pharmacist", "en": "Great. Read the instructions carefully, and get well soon.", "say": null }
+      ],
+      "questions": [
+        { "id": "q3l-u4-03-q1", "type": "cloze", "sentence": "Lee has to take one pill ___ times a day.", "answers": ["three", "3"], "explainZh": "药剂师说：Take one pill three times a day, after meals. 一天三次，每次一片，饭后吃。" },
+        { "id": "q3l-u4-03-q2", "type": "choice", "promptZh": "药剂师为什么说 Lee 不应该开车？", "options": ["吃了药会觉得累", "药要和饭一起吃", "Lee 没带保险卡"], "answer": 0, "explainZh": "药剂师说：if you take them, you'll feel tired. So you shouldn't drive. 吃了药会累，所以最好别开车。药要和饭一起吃是真的，但不是不开车的原因。" },
+        { "id": "q3l-u4-03-q3", "type": "choice", "promptZh": "药一共多少钱？", "options": ["38 元", "18 元", "83 元"], "answer": 0, "explainZh": "药剂师说：That's thirty-eight yuan. thirty-eight 是 38，别和 eighty-three（83）听反了；yuan 就是人民币「元」。" }
+      ]
+    },
+    {
+      "id": "q3l-u4-04", "unit": 4, "titleZh": "劝 Mia 去看医生", "tag": "conditional",
+      "lines": [
+        { "speaker": "Lee", "en": "Mia, are you OK? You're coughing a lot.", "say": null },
+        { "speaker": "Mia", "en": "I have a bad cough, and I can't sleep well at night.", "say": null },
+        { "speaker": "Lee", "en": "When did it start?", "say": null },
+        { "speaker": "Mia", "en": "Last Monday. But I don't have time to see a doctor. I have to work every night this week.", "say": null },
+        { "speaker": "Lee", "en": "Maybe you should call in sick tonight. If you don't get some rest, you'll feel worse.", "say": null },
+        { "speaker": "Mia", "en": "You're right. But I don't have an appointment.", "say": null },
+        { "speaker": "Lee", "en": "Call the clinic when you get home. Ben can see you tomorrow morning.", "say": null },
+        { "speaker": "Mia", "en": "OK, I'll call them. Thanks, Lee.", "say": null }
+      ],
+      "questions": [
+        { "id": "q3l-u4-04-q1", "type": "choice", "promptZh": "Mia 是什么时候开始咳嗽的？", "options": ["上个星期一", "昨天晚上", "今天早上"], "answer": 0, "explainZh": "Lee 问 When did it start?，Mia 说：Last Monday.（上个星期一）。" },
+        { "id": "q3l-u4-04-q2", "type": "cloze", "sentence": "Mia has to ___ every night this week.", "answers": ["work"], "explainZh": "Mia 说：I have to work every night this week. 所以她说没时间去看医生。" },
+        { "id": "q3l-u4-04-q3", "type": "choice", "promptZh": "Lee 建议 Mia 什么时候给诊所打电话？", "options": ["到家以后", "上班的时候", "明天早上"], "answer": 0, "explainZh": "Lee 说：Call the clinic when you get home. when 说将来，后面用一般现在时 get。明天早上是 Ben 给她看病的时间。" }
+      ]
+    }
+  ],
+  "appropriate": [
+    {
+      "id": "q3a-u4-01", "unit": 4,
+      "situationZh": "同事咳嗽了一个星期，还不肯去看医生。你想劝他去看看。",
+      "prompt": "I can't stop coughing.",
+      "options": [
+        { "en": "Maybe you should see a doctor. It's not good for you.", "level": "good", "noteZh": "Maybe you should… 是委婉的建议，听不听由对方决定，再说一句理由，对方容易接受。" },
+        { "en": "See a doctor.", "level": "blunt", "noteZh": "意思对，但祈使句像在下命令，对同事说太直接。" },
+        { "en": "I saw a doctor last week.", "level": "wrong", "noteZh": "说的是你自己上星期看过医生，同事听不出你在劝他去。" }
+      ],
+      "tag": "register"
+    },
+    {
+      "id": "q3a-u4-02", "unit": 4,
+      "situationZh": "早上你发烧了，给同事 Anna 打电话，说今天去不了公司。",
+      "prompt": "Hello, this is Anna.",
+      "options": [
+        { "en": "Hi Anna, it's Lee. I'm sorry, but I can't come in today. I have a bad cold.", "level": "good", "noteZh": "先说是谁，再用 I'm sorry, but I can't come in today 说请假，最后说明原因，清楚又礼貌。" },
+        { "en": "Lee. Sick. No work today.", "level": "blunt", "noteZh": "意思能听懂，但只是几个词拼在一起，不是完整的英语句子，请假时这样说太生硬。" },
+        { "en": "Hi Anna, it's Lee. I'm going to be a little late today.", "level": "wrong", "noteZh": "这句是说你会晚一点到，Anna 会等你来上班，可你今天其实来不了。" }
+      ],
+      "tag": "register"
+    },
+    {
+      "id": "q3a-u4-03", "unit": 4,
+      "situationZh": "同事说她每天都加班，累得不行。你想建议她休一天假。",
+      "prompt": "I'm so tired. I work late every night.",
+      "options": [
+        { "en": "You should take a day off. You really need some rest.", "level": "good", "noteZh": "You should… 是给建议，再说一句为什么，体贴又自然。" },
+        { "en": "Take a day off.", "level": "blunt", "noteZh": "意思一样，但祈使句像在命令对方，少了关心的语气。" },
+        { "en": "I took a day off last month.", "level": "wrong", "noteZh": "说的是你自己上个月休过假，同事不知道你在建议她休息。" }
+      ],
+      "tag": "register"
+    },
+    {
+      "id": "q3a-u4-04", "unit": 4,
+      "situationZh": "你星期四上午约了看医生，想问经理那天能不能请一天假。",
+      "prompt": "Hi, Lee. What can I do for you?",
+      "options": [
+        { "en": "Could I take a day off on Thursday? I have an appointment at the clinic.", "level": "good", "noteZh": "Could I…? 是礼貌地请求，又说了理由，经理容易同意。" },
+        { "en": "I want a day off on Thursday.", "level": "blunt", "noteZh": "意思对，但 I want… 只是在说自己要什么，对经理说太直接，也没说原因。" },
+        { "en": "I took a day off on Thursday.", "level": "wrong", "noteZh": "took 是过去式，说的是已经休过假了，经理听不出你在请假。" }
+      ],
+      "tag": "register"
+    },
+    {
+      "id": "q3a-u4-05", "unit": 4,
+      "situationZh": "朋友腿疼，可还是想去跑步。你想劝他今天别跑。",
+      "prompt": "My leg hurts, but I'm going to go for a run.",
+      "options": [
+        { "en": "Maybe you shouldn't run today. If you rest, it'll get better.", "level": "good", "noteZh": "Maybe you shouldn't… 委婉地劝，再用 If…, it'll… 说出休息的好处，朋友听了容易接受。" },
+        { "en": "No running. Rest.", "level": "blunt", "noteZh": "意思对，但只有几个词，不是完整的句子，像在下命令。" },
+        { "en": "Great! Have a good run.", "level": "wrong", "noteZh": "这是在支持他去跑步，和你想劝他别跑的意思正好相反。" }
+      ],
+      "tag": "register"
+    },
+    {
+      "id": "q3a-u4-06", "unit": 4,
+      "situationZh": "你打电话到诊所，想约星期五看病。",
+      "prompt": "Good morning, City Clinic. How can I help you?",
+      "options": [
+        { "en": "Hello, I'd like to make an appointment for Friday, please.", "level": "good", "noteZh": "I'd like to… please 是礼貌的说法，一句话就说清楚了要做什么、哪一天。" },
+        { "en": "Appointment. Friday.", "level": "blunt", "noteZh": "只有两个词，不是完整的英语句子，对方能猜到意思，但听起来很生硬。" },
+        { "en": "Hello, I made an appointment for Friday.", "level": "wrong", "noteZh": "made 是过去式，意思是「我已经约好了」，对方会去查你的预约，而不是给你约时间。" }
+      ],
+      "tag": "register"
+    },
+    {
+      "id": "q3a-u4-07", "unit": 4,
+      "situationZh": "你请了病假。经理打电话问你什么时候能回来上班。医生说你得在家休息两天，所以你星期四回去。",
+      "prompt": "When can you come back to work?",
+      "options": [
+        { "en": "The doctor says I have to stay home for two days, so I'll be back on Thursday.", "level": "good", "noteZh": "先说医生的要求（have to），再说哪天回来，经理听得清清楚楚。" },
+        { "en": "Thursday.", "level": "blunt", "noteZh": "回答了问题，但只有一个词，听起来不想多说。" },
+        { "en": "The doctor says I don't have to stay home.", "level": "wrong", "noteZh": "don't have to 是「不必在家」，经理会以为你明天就能来上班，可你其实要休息两天。" }
+      ],
+      "tag": "register"
+    },
+    {
+      "id": "q3a-u4-08", "unit": 4,
+      "situationZh": "朋友明天考驾照，很紧张。你想安慰她。",
+      "prompt": "My driving test is tomorrow. I'm so stressed.",
+      "options": [
+        { "en": "Don't worry. If you take a deep breath and drive carefully, you'll be fine.", "level": "good", "noteZh": "先安慰，再用 If…, you'll… 告诉她怎么做就没问题，温和又有用。" },
+        { "en": "Take a deep breath. Drive carefully.", "level": "blunt", "noteZh": "建议的内容一样，但两句祈使句像在下命令，也没有先安慰她。" },
+        { "en": "I passed my driving test last year.", "level": "wrong", "noteZh": "说的是你自己的事，朋友听不出你在安慰她，还可能觉得你在炫耀。" }
+      ],
+      "tag": "register"
+    },
+    {
+      "id": "q3a-u4-09", "unit": 4,
+      "situationZh": "开会时同事一直打喷嚏，看起来很难受。你递给他纸巾，想劝他早点回家。",
+      "prompt": "Sorry, I can't stop sneezing.",
+      "options": [
+        { "en": "Here's a tissue. Maybe you should go home early today.", "level": "good", "noteZh": "先递纸巾，再用 Maybe you should… 委婉地建议，体贴又不强迫。" },
+        { "en": "Go home. You're sick.", "level": "blunt", "noteZh": "意思一样，但祈使句加上 You're sick. 像在赶他走。" },
+        { "en": "I'm going to go home early today.", "level": "wrong", "noteZh": "说的是你自己要早点回家，同事听不出你在劝他回家休息。" }
+      ],
+      "tag": "register"
+    },
+    {
+      "id": "q3a-u4-10", "unit": 4,
+      "situationZh": "你发烧了，医生让你在家休息。朋友打电话请你今晚出去吃饭，你想婉拒。",
+      "prompt": "Do you want to eat out tonight? There's a new restaurant near my place.",
+      "options": [
+        { "en": "Thanks, but I'm afraid I can't. I have a fever, so I have to stay home.", "level": "good", "noteZh": "先道谢，用 I'm afraid I can't 婉拒，再用 have to 说明原因，朋友能理解。" },
+        { "en": "No. I'm sick.", "level": "blunt", "noteZh": "意思对，但开头一个 No.，也没有谢谢对方，听起来很冷。" },
+        { "en": "Sure! What time? I have a fever.", "level": "wrong", "noteZh": "先答应了又说自己发烧，朋友不知道你到底来不来。" }
+      ],
+      "tag": "register"
+    }
+  ]
+}

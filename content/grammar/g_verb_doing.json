@@ -1,0 +1,42 @@
+{
+  "id": "g_verb_doing",
+  "stage": 3,
+  "titleZh": "动词 + doing：enjoy / finish / mind / avoid……",
+  "titleEn": "Verb + -ing",
+  "explainZh": [
+    "S2 学过 like / love / hate / enjoy 后面接动词 -ing（见「like / love / hate / enjoy + 动词-ing：说爱好」）：I enjoy cooking. U3 又学了一批接 to + 动词原形的动词（见「动词 + to do：need to / hope to / forget to……」）：I need to call the hotel. 还有一批常用动词，后面只接 -ing。",
+    "这一课学 8 个：finish（做完）、stop（不再做、停下）、keep（一直、不停地做）、mind（介意）、avoid（避免、尽量不做）、practice（练习）、miss（想念以前常做的事）、feel like（想要做，口语）。加上 S2 的 enjoy、like、love、hate，一共 12 个。",
+    "Do you mind + -ing? 和 Would you mind + -ing? 是客气地请别人做一件事、或者问别人同不同意（Would 更客气）：Do you mind sitting by the window? 注意回答：mind 是「介意」，愿意的时候答 No, not at all. 或 Sure, no problem.。照中文「好的」答 Yes, I do.，意思就成了「我介意」。",
+    "时态只变在前面的动词上，后面的 -ing 不变：I finished writing my email. Tom keeps calling me. Did you stop drinking coffee? 否定也放在前面：I don't feel like going out tonight. feel like 多用在问句和否定句里：Do you feel like trying hot pot?",
+    "U1 学过 look forward to 和 How about…?，它们后面的动词也用 -ing：I'm looking forward to working with you. How about going bowling? look forward to 里的 to 不是 to + 动词原形的 to，所以后面是 working，不是 work。",
+    "怎么记：想做、要做、打算做（还没做）的，多数接 to do：want to, need to, hope to, plan to, decide to。喜欢不喜欢、做完、停下、一直做、介意、避免的，接 -ing：enjoy, finish, stop, keep, mind, avoid。stop 在 S3 只学 stop + -ing（不再做某事）这一种用法。"
+  ],
+  "table": {
+    "head": ["动词", "意思", "例句"],
+    "rows": [
+      ["finish + -ing", "做完", "I finished writing my email."],
+      ["stop + -ing", "不再做；停下", "I stopped drinking coffee at night."],
+      ["keep + -ing", "一直、不停地做", "Tom keeps talking about San Francisco."],
+      ["mind + -ing", "介意", "Do you mind sitting by the window?"],
+      ["avoid + -ing", "避免；尽量不做", "I avoid eating late at night."],
+      ["practice + -ing", "练习", "I practice speaking English every day."],
+      ["miss + -ing", "想念（以前常做的事）", "Tom misses walking in San Francisco."],
+      ["feel like + -ing", "想要做（口语）", "Do you feel like trying hot pot?"],
+      ["enjoy / like / love / hate + -ing", "喜欢、讨厌（S2 学过）", "I enjoy working with new people."]
+    ]
+  },
+  "examples": [
+    { "en": "Do you mind sitting by the window? — No, not at all.", "zh": "你介意坐窗边吗？——一点也不介意。" },
+    { "en": "I enjoy working with new people.", "zh": "我喜欢和新同事一起工作。" },
+    { "en": "Did you finish writing the email? — Yes, I did.", "zh": "邮件你写完了吗？——写完了。" },
+    { "en": "Tom keeps talking about the food here.", "zh": "Tom 一直在说这里的吃的。" },
+    { "en": "I don't feel like cooking tonight. Let's eat out.", "zh": "我今晚不想做饭。我们出去吃吧。" },
+    { "en": "I'm looking forward to working with you.", "zh": "我很期待和你一起工作。" }
+  ],
+  "pitfallZh": "中文「我喜欢和新同事工作」「你介意坐这儿吗」，第二个动词不变形，所以很多人说成 I enjoy work with… / Do you mind to sit here?。enjoy、finish、mind、avoid、keep、feel like 后面一定是 -ing：I enjoy working. Do you mind sitting here? 另一个常见问题是回答 Do you mind…? 时照中文说「好的」Yes.，对方会以为你不愿意；愿意要说 No, not at all.",
+  "quick": [
+    { "type": "choice", "prompt": "Do you mind ___ the door?", "options": ["opening", "to open", "open"], "answer": 0, "explainZh": "mind 后面接 -ing：Do you mind opening the door?" },
+    { "type": "choice", "prompt": "I finished ___ my email at six.", "options": ["writing", "to write", "write"], "answer": 0, "explainZh": "finish 后面接 -ing：finished writing。时态变在 finished 上，writing 不变。" },
+    { "type": "choice", "prompt": "Do you mind sitting here? — ___ （你不介意）", "options": ["No, not at all.", "Yes, I do.", "Yes, please."], "answer": 0, "explainZh": "mind 是「介意」。不介意要答 No, not at all.；Yes, I do. 是「我介意」。" }
+  ]
+}

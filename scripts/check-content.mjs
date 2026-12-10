@@ -1431,14 +1431,27 @@ const S3_NAMES = ['Tom', 'Kate', 'San Francisco', 'Chicago', 'Park Hotel', 'Gree
 const s3NameEntries = S3_NAMES.map((n) => ({ id: `name_${n}`, en: n, pos: 'name' }))
 const s2StoryWords = s2Stories.flatMap((s) => glossEntries(s.data.glossary || [], 'rw'))
 // Function words an S3 grammar card teaches without a lexicon item (no SRS card of their own): bare
-// "be" (be going to, g_going_to) and "will" / "'ll" (g_will_offers). Known from the card's lesson on.
+// "be" (be going to, g_going_to) and "will" / "'ll" (g_will_offers); M4b: than (g_comparatives), most
+// (g_superlatives), as (g_as_as), while (g_when_while), should (g_should), must (g_have_to_must),
+// if (g_first_conditional), probably (g_probably_could). Known from the card's lesson on.
 const S3_GRAMMAR_WORDS = [
   { en: 'be', lessonId: 's3-u1-l1', card: 'g_going_to' },
   { en: 'will', lessonId: 's3-u1-l3', card: 'g_will_offers' },
   { en: 'll', lessonId: 's3-u1-l3', card: 'g_will_offers' },
+  { en: 'than', lessonId: 's3-u2-l1', card: 'g_comparatives' },
+  { en: 'most', lessonId: 's3-u2-l2', card: 'g_superlatives' },
+  { en: 'as', lessonId: 's3-u2-l3', card: 'g_as_as' },
+  { en: 'while', lessonId: 's3-u3-l5', card: 'g_when_while' },
+  { en: 'should', lessonId: 's3-u4-l1', card: 'g_should' },
+  { en: 'must', lessonId: 's3-u4-l2', card: 'g_have_to_must' },
+  { en: 'if', lessonId: 's3-u4-l4', card: 'g_first_conditional' },
+  { en: 'probably', lessonId: 's3-u6-l3', card: 'g_probably_could' },
 ]
 for (const g of S3_GRAMMAR_WORDS) {
-  if (!grammarIds.has(g.card)) err(`check-content S3_GRAMMAR_WORDS: grammar card ${g.card} (for "${g.en}") does not exist`)
+  // Checked once the lesson exists (the card comes with it).
+  if (!grammarIds.has(g.card) && s3LessonIds.has(g.lessonId)) err(`check-content S3_GRAMMAR_WORDS: grammar card ${g.card} (for "${g.en}", ${g.lessonId}) does not exist`)
+  const plan = s3Syllabus.lessons.get(g.lessonId)
+  if (plan?.grammarCardId && plan.grammarCardId !== g.card) warn(`check-content S3_GRAMMAR_WORDS: "${g.en}" is listed under ${g.card} but content/s3/SYLLABUS.md gives ${g.lessonId} ${plan.grammarCardId}`)
 }
 const grammarWordEntries = (order) =>
   S3_GRAMMAR_WORDS.filter((g) => s3Order(g.lessonId) <= order).map((g) => ({ id: `gw_${g.en}`, en: g.en, pos: 'grammar' }))
@@ -1619,14 +1632,23 @@ for (const { data: r } of [...s1Readers, ...s2Stories, ...s3Readers]) {
 const SKILLS = new Set(['letter-sound', 'phonics', 'pairs', 'chunk-meaning', 'vocab', 'grammar', 'listening', 'reading', 'writing'])
 // M3b: skills only the S2 gate has (README "tests/s2.json").
 const S2_SKILLS = new Set(['irregular', 'dialogue', 'speaking'])
+// M4b: skills only the S3 gate has (README "M4b additions > tests/s3.json").
+const S3_GATE_SKILLS = new Set(['appropriate', 'email'])
+// README "M4b additions": the six core S3 tags (grammar-core, ≥ 8 bank items each) and the others (≥ 4 each).
+const S3_CORE_TAGS = new Set(['future', 'comparison', 'modal', 'past-continuous', 'conditional', 'relative'])
+/** S3 grammar cards planned in content/s3/SYLLABUS.md → the lesson that teaches each. */
+const s3CardLesson = new Map([...s3Syllabus.lessons].filter(([, p]) => p.grammarCardId).map(([id, p]) => [p.grammarCardId, id]))
 const GRAMMAR_TAGS = new Set(['be', 'third-person-s', 'do-does', 'there-be', 'can', 'a-an', 'plural', 'this-that', 'have-has', 'wh', 'prep', 'imperative'])
 const LISTENING_TAGS = new Set(['number', 'price', 'time', 'personal'])
 const isRatio = (x) => typeof x === 'number' && x >= 0 && x <= 1
-const BANK_SKILLS = new Set(['grammar', 'reading', 'writing', 'dialogue', 'speaking'])
+const BANK_SKILLS = new Set(['grammar', 'reading', 'writing', 'dialogue', 'speaking', 'appropriate', 'email'])
+// S3 gate sections that draw from tests/s3-*-bank.json (lib/gates.js bank(); speaking reads it directly).
+const S3_BANK_SKILLS = new Set(['grammar', 'reading', 'dialogue', 'appropriate', 'email'])
+const s3CardsMissing = [] // "id (lesson)" of tagCards cards whose lesson is not written yet
 for (const { file, data: t } of tests) {
   const where = file
   const stage = Number.isInteger(t.stage) ? t.stage : t.id === 'test_s2' ? 2 : 1
-  const gTags = stage >= 2 ? S2_TAGS : GRAMMAR_TAGS
+  const gTags = stage >= 3 ? S3_TAGS : stage >= 2 ? S2_TAGS : GRAMMAR_TAGS
   if (!isText(t.titleZh)) err(`${where}: missing titleZh`)
   if (!isRatio(t.passTotal)) err(`${where}: passTotal must be between 0 and 1`)
   if (!(t.retestDays > 0)) err(`${where}: retestDays must be positive`)
@@ -1641,6 +1663,8 @@ for (const { file, data: t } of tests) {
     if (!isText(s.id) || !isText(s.titleZh)) err(`${sw}: needs id and titleZh`)
     if (S2_SKILLS.has(s.skill)) {
       if (stage < 2) err(`${sw}: skill "${s.skill}" exists only in the S2 gate`)
+    } else if (S3_GATE_SKILLS.has(s.skill)) {
+      if (stage < 3) err(`${sw}: skill "${s.skill}" exists only in the S3 gate`)
     } else if (!SKILLS.has(s.skill)) err(`${sw}: unknown skill "${s.skill}"`)
     if (!Number.isInteger(s.count) || s.count <= 0) err(`${sw}: count must be a positive integer`)
     if (s.passSub != null && !isRatio(s.passSub)) err(`${sw}: passSub must be between 0 and 1`)
@@ -1649,25 +1673,51 @@ for (const { file, data: t } of tests) {
       else for (const tag of s.tags) if (!gTags.has(tag)) err(`${sw}: unknown grammar tag "${tag}"`)
     }
     // M3b section fields: bank, draw, passages (lib/gates.js).
-    if (s.bank != null && s.bank !== 's1' && s.bank !== 's2') err(`${sw}: bank "${s.bank}" should be "s2" (or "s1")`)
-    // grammar / reading / writing fall back to the S1 bank without it (dialogue / speaking default to s2).
-    if (stage >= 2 && ['grammar', 'reading', 'writing'].includes(s.skill) && s.bank !== 's2') {
-      err(`${sw}: needs bank: "s2" (otherwise it draws from tests/s1-bank.json)`)
+    if (stage >= 3) {
+      // M4b: the S3 gate draws everything but vocab from the S3 bank (tests/s3-*-bank.json).
+      if (s.bank != null && s.bank !== 's3') err(`${sw}: bank "${s.bank}" should be "s3"`)
+      if (S3_BANK_SKILLS.has(s.skill) && s.bank !== 's3') err(`${sw}: needs bank: "s3" (tests/s3-*-bank.json)`)
+    } else {
+      if (s.bank != null && s.bank !== 's1' && s.bank !== 's2') err(`${sw}: bank "${s.bank}" should be "s2" (or "s1")`)
+      // grammar / reading / writing fall back to the S1 bank without it (dialogue / speaking default to s2).
+      if (stage >= 2 && ['grammar', 'reading', 'writing'].includes(s.skill) && s.bank !== 's2') {
+        err(`${sw}: needs bank: "s2" (otherwise it draws from tests/s1-bank.json)`)
+      }
     }
     if (s.bank != null && !BANK_SKILLS.has(s.skill)) warn(`${sw}: bank is ignored for skill "${s.skill}"`)
     if (s.draw != null) {
       const d = s.draw
+      // S3 adds draw.s3 (README "M4b additions": { s1, s2, s3 }).
+      const drawKeys = stage >= 3 ? ['s1', 's2', 's3'] : ['s1', 's2']
       if (s.skill !== 'vocab') err(`${sw}: draw is only for vocab sections`)
-      if (!d || typeof d !== 'object' || Array.isArray(d)) err(`${sw}: draw must be an object { s1, s2 }`)
+      if (!d || typeof d !== 'object' || Array.isArray(d)) err(`${sw}: draw must be an object { ${drawKeys.join(', ')} }`)
       else {
         for (const [k, n] of Object.entries(d)) {
-          if (k !== 's1' && k !== 's2') err(`${sw}: draw.${k} (only s1 and s2)`)
+          if (!drawKeys.includes(k)) err(`${sw}: draw.${k} (only ${drawKeys.join(stage >= 3 ? ', ' : ' and ')})`)
           else if (!Number.isInteger(n) || n < 0) err(`${sw}: draw.${k} must be a non-negative integer`)
         }
-        const sum = (d.s1 || 0) + (d.s2 || 0)
+        const sum = drawKeys.reduce((a, k) => a + (Number.isInteger(d[k]) ? d[k] : 0), 0)
         if (Number.isInteger(s.count) && sum !== s.count) err(`${sw}: draw adds up to ${sum}, count is ${s.count}`)
+        if (stage >= 3 && !d.s3) warn(`${sw}: draw.s3 is 0; the S3 gate should test S3 words`)
       }
-    } else if (stage >= 2 && s.skill === 'vocab') warn(`${sw}: no draw ({ s1, s2 }); it would draw S1 items only`)
+    } else if (stage >= 2 && s.skill === 'vocab') warn(`${sw}: no draw ({ s1, s2${stage >= 3 ? ', s3' : ''} }); it would draw S1 items only`)
+    if (s.rate != null) {
+      // M4b: the dialogue speed (README: S3 gate 0.95).
+      if (s.skill !== 'dialogue') warn(`${sw}: rate is only used by dialogue sections`)
+      if (typeof s.rate !== 'number' || !(s.rate >= 0.5 && s.rate <= 1.2)) err(`${sw}: rate must be a number between 0.5 and 1.2 (got ${JSON.stringify(s.rate)})`)
+    }
+    if (stage >= 3 && s.skill === 'speaking') {
+      // S3 speaking: readAloud sentences + situations (lib/gates.js: readAloud defaults to 5, situations to the rest).
+      for (const k of ['readAloud', 'situations']) {
+        if (s[k] != null && (!Number.isInteger(s[k]) || s[k] < 0)) err(`${sw}: ${k} must be a non-negative integer`)
+      }
+      const read = Number.isInteger(s.readAloud) ? s.readAloud : 5
+      const sit = Number.isInteger(s.situations) ? s.situations : (s.count || 0) - read
+      if (Number.isInteger(s.count) && read + sit !== s.count) err(`${sw}: ${read} read-aloud + ${sit} situations, count is ${s.count}`)
+      else if (sit < 1) err(`${sw}: count ${s.count} leaves no situations after ${read} read-aloud sentences (README: 5 + 2)`)
+      if (s.passSub != null) warn(`${sw}: passSub is ignored (speaking is saved, not scored)`)
+    }
+    if (stage >= 3 && s.skill === 'email' && s.passSub == null) warn(`${sw}: no passSub (README: writing ≥ 0.75, 6 of 8)`)
     if (s.passages != null) {
       if (s.skill !== 'reading') err(`${sw}: passages is only for reading sections`)
       if (!Number.isInteger(s.passages) || s.passages < 1) err(`${sw}: passages must be a positive integer`)
@@ -1676,7 +1726,9 @@ for (const { file, data: t } of tests) {
   }
   if (t.tagCards != null) {
     // Cards must exist once every lesson of the stage is written; before that a missing card is planned.
-    const allLessons = stage >= 2 ? s2Lessons.length >= S2_BUDGET_LESSONS : s1Lessons.length >= 24
+    // S3 (M4b): a card must exist once the lesson that teaches it (content/s3/SYLLABUS.md) is written.
+    const allLessons =
+      stage >= 3 ? s3Lessons.length >= S3_BUDGET_LESSONS : stage >= 2 ? s2Lessons.length >= S2_BUDGET_LESSONS : s1Lessons.length >= 24
     if (typeof t.tagCards !== 'object' || Array.isArray(t.tagCards)) err(`${where}: tagCards must be an object`)
     else {
       for (const [tag, ids] of Object.entries(t.tagCards)) {
@@ -1685,6 +1737,12 @@ for (const { file, data: t } of tests) {
         else {
           for (const id of ids) {
             if (grammarIds.has(id)) continue
+            if (stage >= 3 && !allLessons) {
+              const at = s3CardLesson.get(id)
+              if (!at || s3LessonIds.has(at)) err(`${where} tagCards.${tag}: grammar card "${id}" does not exist (no content/grammar/${id}.json${at ? `; ${at} teaches it` : ', not planned in content/s3/SYLLABUS.md'})`)
+              else s3CardsMissing.push(`${id} (${at})`)
+              continue
+            }
             if (allLessons) err(`${where} tagCards.${tag}: grammar card "${id}" does not exist (no content/grammar/${id}.json)`)
             else warn(`${where} tagCards.${tag}: grammar card "${id}" does not exist yet`)
           }
@@ -1692,9 +1750,37 @@ for (const { file, data: t } of tests) {
       }
       const used = new Set(secs.filter((s) => s.skill === 'grammar').flatMap((s) => s.tags || []))
       for (const tag of used) if (!t.tagCards[tag]) warn(`${where} tagCards: no cards for tag "${tag}"`)
+      // S3: appropriateness misses count under register (lib/gates.js), which needs cards too.
+      if (stage >= 3 && secs.some((s) => s.skill === 'appropriate') && !t.tagCards.register) warn(`${where} tagCards: no cards for tag "register" (the appropriate section)`)
+      if (stage >= 3 && s3Syllabus.found) {
+        // content/s3/SYLLABUS.md: the gate links what the unit quizzes link, plus the U6 cards it names.
+        const planned = {}
+        for (const src of [...[...s3Syllabus.quizzes.values()].map((q) => q.tagCards), s3Syllabus.gateTagCards]) {
+          for (const [tag, ids] of Object.entries(src || {})) planned[tag] = uniq([...(planned[tag] || []), ...ids])
+        }
+        for (const [tag, ids] of Object.entries(planned)) {
+          const have = isTextList(t.tagCards[tag]) ? t.tagCards[tag] : []
+          const missing = ids.filter((id) => !have.includes(id))
+          if (missing.length) warn(`${where} tagCards.${tag}: content/s3/SYLLABUS.md links ${missing.join(', ')} (missing here)`)
+        }
+        const linked = new Set(Object.values(t.tagCards).flat())
+        const unlinked = [...s3CardLesson.keys()].filter((id) => !linked.has(id))
+        if (unlinked.length) warn(`${where} tagCards: S3 grammar cards no tag links to: ${unlinked.join(', ')}`)
+      }
+    }
+  }
+  if (stage >= 3) {
+    // M4b: each S3 tag in one grammar section only (a tag drawn twice is asked twice as often).
+    const seenTag = new Map()
+    for (const s of secs.filter((x) => x.skill === 'grammar')) {
+      for (const tag of s.tags || []) {
+        if (seenTag.has(tag)) warn(`${where} section ${s.id}: tag "${tag}" is also drawn by section ${seenTag.get(tag)}`)
+        else seenTag.set(tag, s.id)
+      }
     }
   }
 }
+for (const x of uniq(s3CardsMissing)) group('warn', 'tests/s3.json tagCards: cards of S3 lessons not written yet', x)
 
 /* ---------- M2b: S1 gate question bank (tests/s1-bank.json) ---------- */
 const testS1 = tests.find((t) => t.data.id === 'test_s1')?.data || null
@@ -2011,6 +2097,400 @@ if (s2BankFiles.length || testS2) {
   for (const x of untaught) group('warn', 'S2 bank: words not taught in S0–S2 (README: only words taught in S1–S2)', x)
 }
 
+/* ---------- M4b: S3 gate question bank (tests/s3-*-bank.json, merged like content/index.js s3TestBank) ---------- */
+const testS3 = tests.find((t) => t.data.id === 'test_s3')?.data || null
+const s3BankFiles = readDir('tests', /^s3-.+-bank\.json$/)
+/**
+ * The S3 gate's automatic email checklist items (README "M4b additions"): lib/writingCheck.js
+ * emailAutoChecks when it exists (what the gate scores), otherwise checkEmail's issues by kind.
+ * → { words, items: { greeting|closing|subject|words|mechanics: { ok, detailZh } } }
+ */
+const EMAIL_AUTO_KINDS = Array.isArray(writingCheck.EMAIL_AUTO_KINDS) ? writingCheck.EMAIL_AUTO_KINDS : ['greeting', 'closing', 'subject', 'words', 'mechanics']
+function s3EmailAuto(text, task, subject) {
+  if (typeof writingCheck.emailAutoChecks === 'function') return writingCheck.emailAutoChecks(text, task, { subject })
+  // (Runs before the email-task helpers below are defined: only lib/writingCheck.js and plainWordCount here.)
+  const r = writingCheck.checkEmail(text, { ...task, kind: 'email', level: 3, email: { ...(task.email || {}), requireSubject: true } }, { subject })
+  const types = new Set((r.issues || []).map((i) => i.type))
+  const none = (list) => !list.some((x) => types.has(x))
+  const n = plainWordCount(text)
+  return {
+    words: n,
+    items: {
+      greeting: { ok: none(['greeting', 'greetingLine', 'greetingName', 'greetingComma', 'greetingCase']), detailZh: '' },
+      closing: { ok: none(['closing', 'signature', 'closingLine', 'closingComma', 'signatureName']), detailZh: '' },
+      subject: { ok: /[\p{L}\p{N}]/u.test(String(subject ?? '')), detailZh: '' },
+      words: { ok: (!task.minWords || n >= task.minWords) && (!task.maxWords || n <= task.maxWords), detailZh: `${n} words` },
+      mechanics: { ok: none(['capital', 'lowerI', 'fullwidth', 'final']), detailZh: '' },
+    },
+  }
+}
+if (s3BankFiles.length || testS3) {
+  const ARRAYS = ['grammar', 'appropriate', 'listening', 'reading']
+  const OBJECTS = ['writing', 'speaking']
+  // Arrays concatenate in file-name order, objects replace (content/index.js); keep each item's file.
+  const parts = Object.fromEntries(ARRAYS.map((k) => [k, []]))
+  const objects = { writing: null, speaking: null }
+  for (const { file, data } of s3BankFiles) {
+    if (!data || typeof data !== 'object' || Array.isArray(data)) {
+      err(`${file}: must be an object ({ "grammar": [...] } etc.)`)
+      continue
+    }
+    for (const [key, val] of Object.entries(data)) {
+      if (ARRAYS.includes(key)) {
+        if (!Array.isArray(val)) err(`${file}: ${key} must be an array`)
+        else parts[key].push(...val.map((item) => ({ file, item })))
+      } else if (OBJECTS.includes(key)) {
+        if (val == null) continue
+        if (typeof val !== 'object' || Array.isArray(val)) err(`${file}: ${key} must be an object or null`)
+        else {
+          if (objects[key]) warn(`${file}: ${key} replaces the one in ${objects[key].file} (objects do not merge)`)
+          objects[key] = { file, item: val }
+        }
+      } else warn(`${file}: unknown key "${key}" (${[...ARRAYS, ...OBJECTS].join(', ')})`)
+    }
+  }
+  if (!s3BankFiles.length) warn('tests/s3.json: no tests/s3-*-bank.json files')
+
+  const bankIds = new Set()
+  const bankId = (id, w, re, shape) => {
+    if (!isText(id)) return err(`${w}: missing id`)
+    if (bankIds.has(id)) err(`${w}: duplicate id "${id}"`)
+    bankIds.add(id)
+    if (re && !re.test(id)) err(`${w}: id "${id}" should look like ${shape}`)
+  }
+  // Only S0–S3 material (README): words are checked against every S3 lesson, so only once all 30 exist.
+  const allS3 = s3Lessons.length >= S3_BUDGET_LESSONS
+  const allKnown = allS3 ? knownIndexS3(Infinity) : null
+  const untaught = [] // "word (item id)"
+  const noteUntaught = (texts, id) => {
+    if (!allKnown) return
+    for (const w of uniq(unknownWords(texts.filter(isText), allKnown).unknown)) untaught.push(`${w} (${id})`)
+  }
+  const secsBy = (skill) => (testS3?.sections || []).filter((s) => s.skill === skill)
+  // Pool sizes: errors once a part has items, warnings while it is empty; one line while the bank is empty.
+  const anyItems = ARRAYS.some((k) => parts[k].length) || Boolean(objects.writing || objects.speaking)
+  if (!anyItems) warn('S3 bank (tests/s3-*-bank.json): not written yet (the S3 gate has no questions but vocab)')
+  const pool = (filled) => (filled ? err : anyItems ? warn : () => {})
+
+  /* grammar: choice / cloze items, s3g-NNN, S3 tags */
+  const grammar = parts.grammar
+  const gSecs = secsBy('grammar')
+  const drawnTags = new Set(gSecs.flatMap((s) => s.tags || []))
+  const seenText = new Map()
+  grammar.forEach(({ file, item: q }, k) => {
+    const qw = `${file} ${q?.id || `grammar ${k + 1}`}`
+    if (!q || typeof q !== 'object') return err(`${qw}: must be an object`)
+    bankId(q.id, qw, /^s3g-\d{3,}$/, 's3g-NNN')
+    if (!S3_TAGS.has(q.tag)) err(`${qw}: unknown tag "${q.tag}" (README: S3 tag list)`)
+    else if (drawnTags.size && !drawnTags.has(q.tag)) warn(`${qw}: tag "${q.tag}" is not drawn by any grammar section of tests/s3.json`)
+    if (q.type === 'choice') checkChoice(q, qw)
+    else if (q.type === 'cloze') checkExercise(q, qw)
+    else err(`${qw}: type must be choice or cloze (got "${q.type}")`)
+    if (!isText(q.explainZh)) err(`${qw}: missing explainZh (README: on every item)`)
+    const key = sentenceKey(q.type === 'cloze' ? q.sentence : q.prompt)
+    if (key && q.type === 'cloze') {
+      if (seenText.has(key)) warn(`${qw}: same sentence as ${seenText.get(key)}`)
+      else seenText.set(key, q.id)
+    }
+    noteUntaught([q.prompt, q.sentence?.replace(/_{2,}/g, ' '), ...(q.options || []), ...(q.answers || [])], q.id)
+  })
+  for (const s of gSecs) {
+    const tags = s.tags || []
+    const n = grammar.filter(({ item }) => tags.includes(item?.tag)).length
+    const need = 3 * (s.count || 0)
+    if (n < need) pool(grammar.length)(`S3 bank: grammar section "${s.id}" has ${n} items (need ≥ ${need})`)
+    const thin = tags
+      .map((t) => [t, grammar.filter(({ item }) => item?.tag === t).length, S3_CORE_TAGS.has(t) ? 8 : 4])
+      .filter(([, c, min]) => c < min)
+    if (thin.length) pool(grammar.length)(`S3 bank: grammar tags with too few items: ${thin.map(([t, c, min]) => `${t} (${c} of ≥ ${min})`).join(', ')}`)
+  }
+
+  /* appropriate: s3a-NN, the quiz shape (README "Exercise type appropriate") */
+  const appropriate = parts.appropriate
+  const otherGood = new Map() // good reply → lesson exercise / quiz item id
+  for (const { data: l } of s3Lessons) {
+    for (const ex of l.exercises || []) {
+      const good = ex?.type === 'appropriate' && Array.isArray(ex.options) ? ex.options.find((o) => o?.level === 'good') : null
+      if (isText(good?.en)) otherGood.set(compareKey(good.en), ex.id)
+    }
+  }
+  for (const a of quizBankRaw?.appropriate || []) {
+    const good = Array.isArray(a?.options) ? a.options.find((o) => o?.level === 'good') : null
+    if (isText(good?.en) && !otherGood.has(compareKey(good.en))) otherGood.set(compareKey(good.en), a.id)
+  }
+  appropriate.forEach(({ file, item: a }, k) => {
+    const aw = `${file} ${a?.id || `appropriate ${k + 1}`}`
+    if (!a || typeof a !== 'object') return err(`${aw}: must be an object`)
+    bankId(a.id, aw, /^s3a-\d{2,}$/, 's3a-NN')
+    if (a.day != null) warn(`${aw}: day is not used in the bank`)
+    checkAppropriate(a, aw)
+    if (a.tag !== 'register') warn(`${aw}: tag "${a.tag}" (README: tag "register")`)
+    const good = Array.isArray(a.options) ? a.options.find((o) => o?.level === 'good') : null
+    if (isText(good?.en) && otherGood.has(compareKey(good.en))) warn(`${aw}: same good reply as ${otherGood.get(compareKey(good.en))} (use a new situation in the gate)`)
+    noteUntaught([a.prompt, ...(Array.isArray(a.options) ? a.options.map((o) => o?.en) : [])], a.id)
+  })
+  {
+    const sec = secsBy('appropriate')[0]
+    const need = Math.max(15, 3 * (sec?.count || 0))
+    if (appropriate.length < need) pool(appropriate.length)(`S3 bank: appropriate has ${appropriate.length} items (need ≥ ${need})`)
+  }
+
+  /* listening: dialogues s3l-NN (S2 dialogue shape, longer) */
+  const S3_DIALOGUE_TAGS = new Set([...S3_TAGS, 'personal', 'polite', 'connector', 'prep'])
+  const S3_CAST = new Set('Lee Anna Ben Mia Nina Tom Kate Mei Sam Jun Tao Jenny Lily Mom'.split(' '))
+  const S3_ROLE = /^(receptionist|doctor|nurse|shop assistant|assistant|clerk|waiter|waitress|server|teacher|pharmacist|driver|agent|manager|staff|operator|guide|cashier|officer)$/i
+  const NUMBER_WORDS = new Set(
+    'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred'.split(' '),
+  )
+  const listening = parts.listening
+  listening.forEach(({ file, item: d }, k) => {
+    const dw = `${file} ${d?.id || `listening ${k + 1}`}`
+    if (!d || typeof d !== 'object') return err(`${dw}: must be an object`)
+    bankId(d.id, dw, /^s3l-\d{2,}$/, 's3l-NN')
+    if (!isText(d.titleZh)) err(`${dw}: missing titleZh`)
+    if (d.tag == null) warn(`${dw}: missing tag (weak tags link to grammar cards)`)
+    else if (!S3_DIALOGUE_TAGS.has(d.tag)) err(`${dw}: tag "${d.tag}" is not an S3 tag`)
+    const lines = Array.isArray(d.lines) ? d.lines : []
+    if (lines.length < 6 || lines.length > 10) err(`${dw}: ${lines.length} lines (should be 6–10)`)
+    lines.forEach((ln, j) => {
+      if (!isText(ln?.speaker) || !isText(ln?.en)) err(`${dw}: line ${j + 1} needs speaker and en`)
+      else if (/[\d$]/.test(ln.en) && !isText(ln.say)) err(`${dw}: line ${j + 1} "${ln.en}" has digits or $ and needs a say field`)
+    })
+    const speakers = uniq(lines.map((ln) => ln?.speaker).filter(isText))
+    if (speakers.length !== 2) err(`${dw}: ${speakers.length} speakers (should be 2)`)
+    for (const sp of speakers) if (!S3_CAST.has(sp) && !S3_ROLE.test(sp)) warn(`${dw}: speaker "${sp}" is neither in the course cast nor a role (receptionist, doctor, shop assistant …)`)
+    const n = lines.reduce((a, ln) => a + plainWordCount(ln?.en), 0)
+    if (lines.length && (n < 70 || n > 120)) err(`${dw}: ${n} words (should be 70–120)`)
+    noteUntaught(lines.map((ln) => ln?.en), d.id)
+    const qs = Array.isArray(d.questions) ? d.questions : []
+    if (qs.length < 2 || qs.length > 3) err(`${dw}: ${qs.length} questions (should be 2–3)`)
+    if (qs.length && !qs.some((q) => q?.type === 'cloze')) err(`${dw}: needs at least one cloze question`)
+    qs.forEach((q, j) => {
+      const qw = `${dw} question ${j + 1}`
+      bankId(q?.id, qw)
+      if (isText(q?.id) && isText(d.id) && q.id !== `${d.id}-q${j + 1}`) warn(`${qw}: id "${q.id}" should be "${d.id}-q${j + 1}"`)
+      if (!isText(q?.explainZh)) err(`${qw}: missing explainZh (README: on every item)`)
+      if (q?.type === 'cloze') {
+        if (gapCount(q.sentence) !== 1) err(`${qw}: sentence must contain exactly one ___ (found ${gapCount(q.sentence)})`)
+        if (!isTextList(q.answers)) return err(`${qw}: answers must be a non-empty list of strings`)
+        for (const a of q.answers) if (/\s/.test(a.trim()) && !/^\d/.test(a.trim())) warn(`${qw}: answer "${a}" is more than one word (README: one word or number)`)
+        const digits = q.answers.some((a) => /^\d+$/.test(a.trim()))
+        const words = q.answers.some((a) => NUMBER_WORDS.has(a.trim().toLowerCase()))
+        if (digits && !words) warn(`${qw}: answers have a number in digits but not in words (README: list both)`)
+        if (words && !digits) warn(`${qw}: answers have a number word but not its digits (README: list both)`)
+        noteUntaught([q.sentence?.replace(/_{2,}/g, ' ')], d.id)
+      } else if (q?.type === 'choice') {
+        checkChoice({ ...q, prompt: q.promptZh }, qw) // reports a missing promptZh as "missing prompt"
+        if (Array.isArray(q.options) && (q.options.length < 2 || q.options.length > 4)) err(`${qw}: needs 2–4 options`)
+      } else err(`${qw}: type must be choice or cloze (got "${q?.type}")`)
+    })
+  })
+  {
+    const sec = secsBy('dialogue')[0]
+    const need = Math.max(18, 3 * (sec?.count || 0))
+    if (listening.length < need) pool(listening.length)(`S3 bank: listening has ${listening.length} dialogues (need ≥ ${need})`)
+  }
+
+  /* reading: passages s3rd-N, 190–220 words, email / notice / article / profile */
+  const READ_KINDS = new Set(['email', 'notice', 'article', 'profile'])
+  const reading = parts.reading
+  const readerTitles = new Map(s3Readers.map((r) => [norm(r.data.titleEn), r.data.id]))
+  const readerSentences = new Map()
+  for (const { data: r } of s3Readers) for (const x of r.sentences || []) if (isText(x?.en)) readerSentences.set(sentenceKey(x.en), r.id)
+  reading.forEach(({ file, item: p }, k) => {
+    const pw = `${file} ${p?.id || `reading ${k + 1}`}`
+    if (!p || typeof p !== 'object') return err(`${pw}: must be an object`)
+    bankId(p.id, pw, /^s3rd-\d+$/, 's3rd-N')
+    if (!isText(p.titleEn) || !isText(p.titleZh)) err(`${pw}: needs titleEn and titleZh`)
+    if (!READ_KINDS.has(p.kind)) err(`${pw}: kind "${p.kind}" should be one of ${[...READ_KINDS].join(', ')}`)
+    const h = p.header
+    if (p.kind === 'email') {
+      if (!h || typeof h !== 'object') err(`${pw}: an email needs header { from, to, subject }`)
+      else for (const f of ['from', 'to', 'subject']) if (!isText(h[f])) err(`${pw}: header.${f} is missing (email)`)
+    } else if (p.kind === 'notice') {
+      if (!h || typeof h !== 'object' || !isText(h.titleEn)) err(`${pw}: a notice needs header { titleEn }`)
+    } else if (h != null && READ_KINDS.has(p.kind)) warn(`${pw}: header is only for email and notice passages (use null)`)
+    checkSentences(p.sentences, pw, { minWords: 190, maxWords: 220 })
+    checkQuestions(p.questions, pw, { count: 5, idPrefix: p.id, seenIds: bankIds })
+    ;(p.questions || []).forEach((q, j) => {
+      if (!isText(q?.explainZh)) err(`${pw} question ${j + 1}: missing explainZh`)
+    })
+    const ss = (p.sentences || []).filter((s) => isText(s?.en))
+    if (allKnown) {
+      const { total, unknown } = unknownWords(ss, allKnown)
+      if (total && unknown.length / total > 0.03) {
+        warn(`${pw}: ${unknown.length} of ${total} words (${((100 * unknown.length) / total).toFixed(1)}%) are not taught in S0–S3 (max 3%): ${uniq(unknown).join(', ')}`)
+      }
+      const qWords = uniq(unknownWords((p.questions || []).flatMap((q) => [q?.prompt, ...(q?.options || [])]).filter(isText), allKnown).unknown)
+      if (qWords.length) warn(`${pw}: questions use words not taught in S0–S3 (README: none): ${qWords.join(', ')}`)
+    }
+    if (isText(p.titleEn) && readerTitles.has(norm(p.titleEn))) warn(`${pw}: same title as reader ${readerTitles.get(norm(p.titleEn))} (README: not one of the s3/readers)`)
+    const copied = ss.filter((s) => readerSentences.has(sentenceKey(s.en)))
+    if (copied.length >= 3) warn(`${pw}: ${copied.length} sentences are copied from ${readerSentences.get(sentenceKey(copied[0].en))} (README: not one of the s3/readers)`)
+  })
+  {
+    const sec = secsBy('reading')[0]
+    const need = Math.max(9, 3 * (sec?.passages || 1))
+    if (reading.length < need) pool(reading.length)(`S3 bank: reading has ${reading.length} passages (need ≥ ${need})`)
+  }
+
+  /* production: writing (email prompts + 8-item checklist) */
+  const wr = objects.writing
+  if (!wr) {
+    if (anyItems) warn('tests/s3-production-bank.json: writing is not written yet')
+  }
+  else {
+    const w = wr.item
+    const ww = `${wr.file} writing`
+    const nums = ['minWords', 'targetWords', 'maxWords'].map((f) => w[f])
+    if (!nums.every((x) => Number.isInteger(x) && x > 0)) err(`${ww}: minWords, targetWords and maxWords must be positive integers`)
+    else if (!(nums[0] <= nums[1] && nums[1] <= nums[2])) err(`${ww}: needs minWords ≤ targetWords ≤ maxWords (got ${nums.join(', ')})`)
+    const checklist = Array.isArray(w.checklist) ? w.checklist : []
+    if (!Array.isArray(w.checklist)) err(`${ww}: checklist must be a list of { id, zh, auto }`)
+    else if (checklist.length !== 8) err(`${ww}: checklist has ${checklist.length} items (README: exactly 8)`)
+    const cIds = new Set()
+    const autos = []
+    checklist.forEach((c, k) => {
+      const cw = `${ww} checklist ${k + 1}`
+      if (!c || typeof c !== 'object') return err(`${cw}: must be an object { id, zh, auto }`)
+      if (!isText(c.id)) err(`${cw}: missing id`)
+      else if (cIds.has(c.id)) err(`${cw}: duplicate id "${c.id}"`)
+      else cIds.add(c.id)
+      if (!isText(c.zh)) err(`${cw}: missing zh`)
+      if (c.auto != null) {
+        if (!EMAIL_AUTO_KINDS.includes(c.auto)) err(`${cw}: auto "${c.auto}" should be one of ${EMAIL_AUTO_KINDS.join(', ')} (or null)`)
+        else if (autos.includes(c.auto)) err(`${cw}: auto "${c.auto}" is used twice`)
+        else autos.push(c.auto)
+      } else if (c.auto === undefined) warn(`${cw}: missing auto (use null for an item the learner ticks)`)
+    })
+    if (Array.isArray(w.checklist) && autos.length < 3) err(`${ww}: ${autos.length} checklist items with auto (README: ≥ 3)`)
+    const sec = secsBy('email')[0]
+    if (sec && Number.isInteger(sec.count) && sec.count !== checklist.length) err(`tests/s3.json section ${sec.id}: count ${sec.count} but the checklist has ${checklist.length} items (points = items met)`)
+    const task = { minWords: w.minWords, maxWords: w.maxWords }
+    const prompts = Array.isArray(w.prompts) ? w.prompts : []
+    if (!Array.isArray(w.prompts)) err(`${ww}: prompts must be a list`)
+    const pIds = new Set()
+    const kinds = { invite: 0, reply: 0 }
+    prompts.forEach((p, k) => {
+      const pw = `${ww} prompt ${p?.id || k + 1}`
+      if (!p || typeof p !== 'object') return err(`${pw}: must be an object`)
+      if (!isText(p.id)) err(`${pw}: missing id`)
+      else {
+        if (pIds.has(p.id) || bankIds.has(p.id)) err(`${pw}: duplicate id "${p.id}"`)
+        pIds.add(p.id)
+        if (!/^s3w-[a-z]+-\d+$/.test(p.id)) warn(`${pw}: id "${p.id}" should look like s3w-invite-1 / s3w-reply-1`)
+      }
+      if (p.kind === 'invite' || p.kind === 'reply') kinds[p.kind] += 1
+      else err(`${pw}: kind "${p.kind}" should be invite or reply`)
+      for (const f of ['titleEn', 'titleZh', 'promptZh']) if (!isText(p[f])) err(`${pw}: missing ${f}`)
+      const e = p.email
+      if (!e || typeof e !== 'object') err(`${pw}: missing email { to, subject, requireSubject }`)
+      else {
+        if (!isText(e.to)) err(`${pw}: email.to is missing (the greeting names this person)`)
+        if (e.subject != null && !isText(e.subject)) err(`${pw}: email.subject must be text or null`)
+        if (e.requireSubject != null && typeof e.requireSubject !== 'boolean') err(`${pw}: email.requireSubject must be true or false`)
+      }
+      const inc = p.incoming
+      if (p.kind === 'reply') {
+        if (!inc || typeof inc !== 'object') err(`${pw}: a reply prompt needs incoming { from, subject, body }`)
+        else {
+          if (!isText(inc.from) || !isText(inc.subject)) err(`${pw}: incoming needs from and subject`)
+          const body = Array.isArray(inc.body) ? inc.body : isText(inc.body) ? String(inc.body).split('\n') : []
+          if (!body.some(isText)) err(`${pw}: incoming.body is empty`)
+          noteUntaught(body, p.id)
+        }
+      } else if (p.kind === 'invite' && inc != null) warn(`${pw}: an invite prompt has incoming (use null)`)
+      // The anchors are shown with this subject (components/test/s3Shared.js anchorSubject).
+      const subject = (isText(e?.subject) ? e.subject : '') || (isText(inc?.subject) ? `Re: ${inc.subject}` : '')
+      for (const key of ['fail', 'pass', 'good']) {
+        const a = p.anchors?.[key]
+        if (!isText(a?.en) || !isText(a?.noteZh)) {
+          err(`${pw}: anchor "${key}" needs en and noteZh`)
+          continue
+        }
+        const r = s3EmailAuto(a.en, { ...task, email: e && typeof e === 'object' ? e : {} }, a.subject ?? subject)
+        const failed = autos.filter((kind) => !(kind === 'subject' && !isText(a.subject ?? subject)) && !r.items?.[kind]?.ok)
+        if (key === 'fail') {
+          if (!failed.length && autos.length) warn(`${pw}: anchor "fail" meets every automatic item; make sure it is clearly weak in content`)
+          continue
+        }
+        // README: every pass anchor meets all auto items (and the good one all 8).
+        if (failed.length) err(`${pw}: anchor "${key}" misses automatic item(s): ${failed.map((kind) => `${kind}${r.items?.[kind]?.detailZh ? ` (${r.items[kind].detailZh})` : ''}`).join('; ')}`)
+        // lib/gates scoreEmail counts the ticked items only from minWords words on: a shorter pass / good
+        // anchor could not reach the pass line it stands for.
+        if (Number.isInteger(w.minWords) && Number.isFinite(r.words) && r.words < w.minWords) {
+          err(`${pw}: anchor "${key}" has ${r.words} words, under minWords ${w.minWords} (ticked items count only from ${w.minWords} words)`)
+        } else if (Number.isInteger(w.maxWords) && Number.isFinite(r.words) && r.words > w.maxWords) {
+          warn(`${pw}: anchor "${key}" has ${r.words} words (task asks for ${w.minWords}–${w.maxWords})`)
+        }
+        noteUntaught([a.en], `${p.id} ${key}`)
+      }
+      if (autos.includes('subject') && !subject && !isText(p.anchors?.pass?.subject)) {
+        warn(`${pw}: no email.subject (nor incoming.subject): the anchors are shown without a subject, so the "subject" item cannot be checked on them`)
+      }
+    })
+    if (kinds.invite < 2 || kinds.reply < 2 || prompts.length < 4) err(`${ww}: ${prompts.length} prompts (${kinds.invite} invite, ${kinds.reply} reply); README: ≥ 4 with ≥ 2 invite and ≥ 2 reply`)
+  }
+
+  /* production: speaking (read aloud + situations) */
+  const spk = objects.speaking
+  if (!spk) {
+    if (anyItems) warn('tests/s3-production-bank.json: speaking is not written yet')
+  }
+  else {
+    const s = spk.item
+    const sw = `${spk.file} speaking`
+    const read = Array.isArray(s.readAloud) ? s.readAloud : []
+    const sits = Array.isArray(s.situations) ? s.situations : []
+    if (!Array.isArray(s.readAloud)) err(`${sw}: readAloud must be a list`)
+    if (!Array.isArray(s.situations)) err(`${sw}: situations must be a list`)
+    const sIds = new Set()
+    const sid = (id, w, re, shape) => {
+      if (!isText(id)) return err(`${w}: missing id`)
+      if (sIds.has(id) || bankIds.has(id)) err(`${w}: duplicate id "${id}"`)
+      sIds.add(id)
+      if (!re.test(id)) warn(`${w}: id "${id}" should look like ${shape}`)
+    }
+    read.forEach((r, k) => {
+      const rw = `${sw} readAloud ${r?.id || k + 1}`
+      if (!r || typeof r !== 'object') return err(`${rw}: must be an object`)
+      sid(r.id, rw, /^s3s-r\d{2,}$/, 's3s-rNN')
+      if (!isText(r.en) || !isText(r.zh)) err(`${rw}: needs en and zh`)
+      else {
+        const n = plainWordCount(r.en)
+        if (n < 8 || n > 14) err(`${rw}: ${n} words (README: 8–14)`)
+        if (needsSay(r.en) && !isText(r.say)) err(`${rw}: "${r.en}" has digits, $ or : and needs a say field`)
+      }
+      if (!isText(r.focusZh)) warn(`${rw}: missing focusZh (stress and pause hints)`)
+      noteUntaught([r.en], r.id)
+    })
+    sits.forEach((x, k) => {
+      const xw = `${sw} situation ${x?.id || k + 1}`
+      if (!x || typeof x !== 'object') return err(`${xw}: must be an object`)
+      sid(x.id, xw, /^s3s-s\d{2,}$/, 's3s-sNN')
+      if (!isText(x.situationZh)) err(`${xw}: missing situationZh`)
+      if (x.prompt != null && !isText(x.prompt)) err(`${xw}: prompt must be the other person's line or null`)
+      if (isText(x.prompt) && needsSay(x.prompt) && !isText(x.say)) err(`${xw}: prompt "${x.prompt}" has digits, $ or : and needs a say field`)
+      if (!isTextList(x.hintsZh)) warn(`${xw}: hintsZh should be a non-empty list`)
+      if (!isTextList(x.checklistZh)) err(`${xw}: checklistZh must be a non-empty list`)
+      if (!isText(x.sample?.en) || !isText(x.sample?.zh)) err(`${xw}: sample needs en and zh`)
+      noteUntaught([x.prompt, x.sample?.en], x.id)
+    })
+    const sec = secsBy('speaking')[0]
+    const readN = Number.isInteger(sec?.readAloud) ? sec.readAloud : 5
+    const sitN = Number.isInteger(sec?.situations) ? sec.situations : Math.max(0, (sec?.count || 7) - readN)
+    if (read.length < Math.max(15, 3 * readN)) err(`${sw}: readAloud has ${read.length} sentences (need ≥ ${Math.max(15, 3 * readN)})`)
+    if (sits.length < Math.max(6, 3 * sitN)) err(`${sw}: situations has ${sits.length} (need ≥ ${Math.max(6, 3 * sitN)})`)
+  }
+
+  const vSec = (testS3?.sections || []).find((s) => s.skill === 'vocab')
+  if (allS3 && vSec?.draw?.s3 && s3Lexicon.length + s3Chunks.length < 3 * vSec.draw.s3) {
+    warn(`tests/s3.json section ${vSec.id}: draws ${vSec.draw.s3} S3 items but S3 has only ${s3Lexicon.length + s3Chunks.length} words + chunks`)
+  }
+  if (anyItems && !allS3) warn(`S3 bank: the word checks (only S0–S3 words, new words ≤ 3%) wait until all ${S3_BUDGET_LESSONS} S3 lessons exist (${s3Lessons.length} now)`)
+  for (const x of untaught) group('warn', 'S3 bank: words not taught in S0–S3 (README: only S0–S3 material)', x)
+}
+
 /* ---------- M4a: S3 unit quizzes (tests/quiz-s3-uN.json) ---------- */
 // README "M4a additions > Unit quizzes": vocab draws { s3Unit }, the other skills draw the unit's
 // part of tests/quiz-s3-bank.json. Pools must hold 3x what one attempt draws.
@@ -2024,6 +2504,8 @@ const unitWritten = (unit) => {
 }
 const unitOfItem = (x) => Number(/^s3-u(\d+)-/.exec(String(x?.lessonId ?? ''))?.[1]) || null
 const quizDraws = [] // { quiz, section, part, unit, need }
+// content/s3/SYLLABUS.md 单元小测: every unit quiz has the shape of quiz_s3_u1.
+const QUIZ_SHAPE = { minutes: 10, passTotal: 0.7, sections: 'vocab:8 grammar:8 dialogue:1 appropriate:3' }
 for (const { file, name, data: q } of quizConfigs) {
   const where = file
   const m = /^quiz-s3-u(\d+)$/.exec(name)
@@ -2049,6 +2531,14 @@ for (const { file, name, data: q } of quizConfigs) {
   const plan = s3Syllabus.quizzes.get(q.id)
   if (s3Syllabus.quizzes.size && !plan) warn(`${where}: ${q.id} is not in the content/s3/SYLLABUS.md quiz table`)
   else if (plan && plan.afterLessonId !== q.afterLessonId) err(`${where}: afterLessonId ${q.afterLessonId} but SYLLABUS.md opens it after ${plan.afterLessonId}`)
+  // M4b: SYLLABUS 单元小测: 10 minutes, the structure of quiz_s3_u1 (vocab 8 + grammar 8 + 1 dialogue +
+  // appropriate 3), pass 0.7.
+  if (q.minutes !== QUIZ_SHAPE.minutes) warn(`${where}: minutes ${q.minutes} (SYLLABUS: ${QUIZ_SHAPE.minutes})`)
+  if (q.passTotal !== QUIZ_SHAPE.passTotal) warn(`${where}: passTotal ${q.passTotal} (SYLLABUS: ${QUIZ_SHAPE.passTotal})`)
+  {
+    const shape = (Array.isArray(q.sections) ? q.sections : []).map((x) => `${x?.skill}:${x?.count}`).join(' ')
+    if (shape !== QUIZ_SHAPE.sections) warn(`${where}: sections are ${shape || 'none'} (SYLLABUS: the structure of quiz_s3_u1, ${QUIZ_SHAPE.sections})`)
+  }
 
   const secs = Array.isArray(q.sections) ? q.sections : []
   if (!secs.length) err(`${where}: no sections`)
@@ -2256,6 +2746,27 @@ if (quizBankRaw != null || quizConfigs.length) {
     const units = uniq(list.map((x) => x?.unit).filter(Number.isInteger))
     for (const u of units) if (!quizUnits.has(u)) warn(`${where}: ${key} has items for unit ${u} but there is no tests/quiz-s3-u${u}.json`)
   }
+  // M4b: one file per unit (README "Unit-quiz bank: one file per unit"): quiz-s3-bank-uN.json holds unit N only.
+  for (const f of quizBankFiles) {
+    const m = /^quiz-s3-bank-u(\d+)\.json$/.exec(f)
+    if (!m) {
+      warn(`tests/${f}: the unit-quiz bank is one file per unit (tests/quiz-s3-bank-uN.json)`)
+      continue
+    }
+    const data = readJson(`tests/${f}`)
+    for (const [key, list] of Object.entries(data && typeof data === 'object' ? data : {})) {
+      if (!Array.isArray(list)) continue
+      const wrong = list.filter((x) => x && Number.isInteger(x.unit) && x.unit !== Number(m[1]))
+      if (wrong.length) err(`tests/${f}: ${key} has items of another unit (${wrong.map((x) => `${x.id}: unit ${x.unit}`).slice(0, 5).join(', ')}); this file is unit ${m[1]}`)
+    }
+  }
+  // Weak tags link to grammar cards: every tag a quiz's grammar draws should have tagCards.
+  for (const { file, data: q } of quizConfigs) {
+    if (!Number.isInteger(q.unit) || !q.tagCards || typeof q.tagCards !== 'object') continue
+    const tags = uniq(parts.grammar.filter((x) => x?.unit === q.unit).map((x) => x?.tag).filter(isText))
+    const bare = tags.filter((t) => !isTextList(q.tagCards[t]))
+    if (bare.length) warn(`${file} tagCards: no cards for tag(s) ${bare.join(', ')} that unit ${q.unit} grammar items use`)
+  }
   for (const x of untaught) group('warn', 'Quiz bank: words not taught by the end of the unit (README: only what the unit and earlier lessons teach)', x)
 }
 
@@ -2411,6 +2922,16 @@ function checkEmailTask(t, where) {
     if (plan.level != null && t.level !== plan.level) err(`${where}: level ${t.level} but content/s3/SYLLABUS.md plans level ${plan.level}`)
     if (t.stage !== 3) err(`${where}: stage ${t.stage} but it is an S3 task (SYLLABUS.md)`)
   } else if (t.stage === 3 && s3Syllabus.writeTasks.size) warn(`${where}: S3 task not in the content/s3/SYLLABUS.md email task table`)
+  // M4b: SYLLABUS 邮件写作任务: 60–80 words (level 1, fill-in: 40–70).
+  if (t.stage === 3 && Number.isInteger(t.minWords) && Number.isInteger(t.maxWords)) {
+    const [lo, hi] = t.level === 1 ? [40, 70] : [60, 80]
+    if (t.minWords < lo || t.maxWords > hi) warn(`${where}: ${t.minWords}–${t.maxWords} words (SYLLABUS: level ${t.level} within ${lo}–${hi})`)
+  }
+  // Day C of the lesson that opens it links to it (README: output { writeTaskId }).
+  const opener = s3Lessons.find((l) => l.data.id === t.afterLessonId)?.data
+  if (t.stage === 3 && opener && opener.output?.writeTaskId !== t.id) {
+    warn(`${where}: ${opener.id} opens it but its output does not link it ({ "writeTaskId": "${t.id}" })`)
+  }
 }
 const lessonStage = (id) => (s1LessonIds.has(id) ? 1 : s2LessonIds.has(id) ? 2 : s3LessonIds.has(id) ? 3 : null)
 const plainWords = (text) => String(text ?? '').trim().split(/\s+/).filter(Boolean).length

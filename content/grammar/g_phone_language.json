@@ -1,0 +1,39 @@
+{
+  "id": "g_phone_language",
+  "stage": 3,
+  "titleZh": "电话用语：This is… / Is this…? / Can I speak to…?",
+  "titleEn": "On the phone",
+  "explainZh": [
+    "电话里看不见对方，所以说自己是谁、问对方是谁，都有固定的说法。说「我是 Lee」用 This is…：Hello, this is Lee from Chengdu. 当面介绍自己才说 I'm Lee.（见「be 动词：am / is / are」）。",
+    "问接电话的是不是某人，美式英语用 Is this…?：Is this Tom? 英式英语常说 Is that Tom?，美国人也听得懂。不说 Are you Tom?，那像是当面认人。",
+    "找人用 Can I speak to…, please?，更客气一点用 Could I speak to…, please?（S1 学过 Can I…? 礼貌地要东西，见「Can I have …? 礼貌地要东西」）。接电话的正好是那个人，就说 Speaking.（我就是）或 This is Tom.；不是的话，说 Hold on, please.（S2 的语块）去叫人。",
+    "说明为什么打电话：I'm calling about my trip.（我打电话是为了说说……）。没听清：Sorry, I didn't catch that. Could you say that again?；声音太小：Could you speak up, please?；信号不好：Sorry, the signal is bad here. 请别人做事用 Could you…?（见「Could you …? 礼貌地请别人帮忙」）。",
+    "找的人不在：打电话的人说 Can I leave a message?（我能留个言吗？），接电话的人说 Can I take a message?（要我帮你转告吗？）。He'll call you back. 是「他会给你回电话」。打错了：Sorry, wrong number. 挂电话前道谢，再说 Bye. 或 Talk to you later.（S2 的语块）。",
+    "电话号码一位一位地读，按意群停顿：555-213-4806 读成 five five five ｜ two one three ｜ four eight zero six。0 读 zero，美国人也常读成字母 O。"
+  ],
+  "table": {
+    "head": ["想说什么", "电话里这样说", "不这样说"],
+    "rows": [
+      ["我是 Lee", "This is Lee.", "I am Lee."],
+      ["你是 Tom 吗？", "Is this Tom?", "Are you Tom?"],
+      ["我找 Tom", "Can I speak to Tom, please?", "I want Tom."],
+      ["我就是（Tom）", "Speaking.", "I am Tom."],
+      ["我没听清", "Sorry, I didn't catch that.", "What?"],
+      ["我能留个言吗？", "Can I leave a message?", "Can I make a message?"]
+    ]
+  },
+  "examples": [
+    { "en": "Hello, this is Lee from Chengdu. Can I speak to Tom, please?", "zh": "你好，我是成都的 Lee。请问 Tom 在吗？" },
+    { "en": "Speaking. Hi, Lee!", "zh": "我就是。你好，Lee！" },
+    { "en": "Hi, is this Nina? — Yes, it's me.", "zh": "你好，是 Nina 吗？——是我。" },
+    { "en": "Sorry, I didn't catch that. Could you say that again?", "zh": "不好意思，我没听清。你能再说一遍吗？" },
+    { "en": "Anna isn't here right now. Can I take a message?", "zh": "Anna 现在不在。要我帮你转告吗？" },
+    { "en": "OK, I'll call you back after lunch.", "zh": "好的，我吃完午饭给你回电话。" }
+  ],
+  "pitfallZh": "中文电话里说「我是 Lee」「你是 Tom 吗」，直译成 I am Lee. Are you Tom? 英语母语者听来很别扭，像是当面认人。电话里说 This is Lee. 和 Is this Tom?。另一个问题是没听清时只说 What?，语气很冲；先说 Sorry, I didn't catch that.，再请对方重复。",
+  "quick": [
+    { "type": "choice", "prompt": "（电话里）Hello, ___ Lee. Can I speak to Anna, please?", "options": ["this is", "I am", "he is"], "answer": 0, "explainZh": "电话里说自己是谁用 This is…：Hello, this is Lee." },
+    { "type": "choice", "prompt": "Can I speak to Tom, please? — ___（你就是 Tom）", "options": ["Speaking.", "I am Tom.", "Yes, you can."], "answer": 0, "explainZh": "对方找的就是你，回答 Speaking.（我就是）或 This is Tom.。Yes, you can. 是在回答「我可以吗」，听起来很怪。" },
+    { "type": "choice", "prompt": "Tom isn't here right now. Can I ___ a message?", "options": ["take", "make", "do"], "answer": 0, "explainZh": "接电话的人帮忙记下留言，说 take a message；打电话的人留言，说 leave a message。" }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "id": "s3-u3-l5",
+  "stage": 3,
+  "unit": 3,
+  "order": 15,
+  "titleZh": "旅途中的小插曲",
+  "titleEn": "Some funny things happened",
+  "canDo": [
+    "我能用 while 和 when 把过去的两件事连成一句：While I was looking for Tom's coworker, I met Tom's boss. When I got to the hotel, it was raining.",
+    "朋友问起我的旅行，我能把一件小插曲按顺序讲清楚：先说背景，再说发生了什么，最后用 In the end… 收尾。",
+    "朋友主动帮忙时，我能得体地接受并道谢：That's very kind of you, thanks."
+  ],
+  "dialogue": {
+    "titleZh": "回到成都后的星期三中午，Lee 和 Ben 在饭馆吃午饭",
+    "lines": [
+      { "speaker": "A", "name": "Ben", "en": "Welcome back! How was your trip?", "zh": "欢迎回来！这次出差怎么样？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "It was great, but some funny things happened.", "zh": "挺好的，不过发生了几件好玩的事。", "say": null,
+        "alts": ["It was really great, but some funny things happened.", "Thanks! It was great, but some funny things happened.", "It's good to be back. It was great, but some funny things happened."],
+        "choices": [
+          { "en": "It was great, but some funny things happened.", "level": "good", "noteZh": "先回答「挺好的」，再说「发生了几件好玩的事」，Ben 一听就想问下去，话题就聊开了。" },
+          { "en": "Good.", "level": "blunt", "noteZh": "只说一个 Good.，Ben 不知道该怎么接，听起来像你不想聊。" },
+          { "en": "It's going to be great.", "level": "wrong", "noteZh": "going to 说的是将来，Ben 会以为你还没出发。旅行已经结束了，要用过去时 It was…" }
+        ]
+      },
+      { "speaker": "A", "name": "Ben", "en": "Really? Did you have a good flight?", "zh": "是吗？飞机坐得顺利吗？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Not really. There was a two-hour delay. While I was waiting at the gate, I watched a movie.", "zh": "不太顺利。航班延误了两个小时。我在登机口等的时候，看了一部电影。", "say": null,
+        "alts": ["Not really. There was a two-hour delay. I watched a movie while I was waiting at the gate.", "Not really. There was a two-hour delay, so I watched a movie while I was waiting at the gate."]
+      },
+      { "speaker": "A", "name": "Ben", "en": "That's a long wait! What happened when you landed?", "zh": "等得可真久！落地以后呢？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "You won't believe this. While I was looking for Tom's coworker at baggage claim, I met Tom's boss. We were on the same flight!", "zh": "你绝对想不到。我在行李提取处找 Tom 的同事的时候，遇见了 Tom 的老板。我们坐的是同一班飞机！", "say": null,
+        "alts": ["You won't believe this. I met Tom's boss while I was looking for Tom's coworker at baggage claim. We were on the same flight!", "You won't believe this. While I was looking for Tom's coworker, I met Tom's boss. We were on the same flight!"]
+      },
+      { "speaker": "A", "name": "Ben", "en": "That's funny! How did you get to the hotel?", "zh": "真巧！那你是怎么去酒店的？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Tom's coworker couldn't wait, so in the end, Tom's boss drove me. When we got to the hotel, it was raining, so he gave me his umbrella!", "zh": "Tom 的同事没法等那么久，所以最后是 Tom 的老板开车送我去的。我们到酒店的时候，正在下雨，他还把他的伞给了我！", "say": null,
+        "alts": ["Tom's coworker couldn't wait, so in the end, Tom's boss drove me. It was raining when we got to the hotel, so he gave me his umbrella!", "Tom's coworker couldn't wait, so in the end, he drove me. When we got to the hotel, it was raining, so he gave me his umbrella!"]
+      },
+      { "speaker": "A", "name": "Ben", "en": "What a nice man! You look tired. I'll drop you off at home after lunch.", "zh": "他人真好！你看起来很累。吃完午饭我开车送你回家吧。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "That's very kind of you, thanks.", "zh": "你真好，谢谢。", "say": null,
+        "alts": ["That's very kind of you. Thanks!", "Thanks, that's very kind of you.", "That's very kind of you. Thank you."],
+        "choices": [
+          { "en": "That's very kind of you, thanks.", "level": "good", "noteZh": "用 That's very kind of you. 表示感谢，接受了 Ben 的好意，又很有礼貌。" },
+          { "en": "Yes, drive me.", "level": "blunt", "noteZh": "意思是接受，可是 drive me 像在下命令，也没谢谢 Ben。" },
+          { "en": "Thanks. I'll drop you off at home.", "level": "wrong", "noteZh": "I'll drop you off 是「我开车送你」，主语和宾语反了。Ben 会以为你要开车送他。" }
+        ]
+      }
+    ]
+  },
+  "roleplay": {
+    "learner": "B",
+    "sceneZh": "你是 Lee。你刚从旧金山出差回来。星期三中午，你和朋友 Ben 在饭馆吃午饭，他问你这次出差怎么样。",
+    "goalsZh": ["回答这次旅行怎么样，引出几件小插曲", "用 while / when 讲在机场和酒店发生的事", "用 In the end… 说最后怎么样了", "Ben 主动要送你回家，得体地接受并道谢"]
+  },
+  "newItems": {
+    "A": ["ch_its_good_to_be_back", "ch_thats_funny", "ch_you_wont_believe_this", "lx_delay", "lx_gate", "lx_land", "lx_baggage_claim", "lx_drop_off"],
+    "B": ["lx_have_a_good_flight", "lx_boarding_pass", "lx_window_seat", "lx_go_sightseeing", "lx_souvenir", "lx_take_a_taxi", "lx_in_the_end", "lx_look_around"]
+  },
+  "grammarCardId": "g_when_while",
+  "pron": {
+    "titleZh": "长句按意群停顿：从句末尾用升调",
+    "pointsZh": [
+      "when / while 那半句放在前面时，自成一个意群：说完它稍停一下，末尾用升调 ↗，表示「还没说完」；后半句用降调 ↘ 结束：When I GOT to the hoTEL, ↗ ｜ it was RAINing. ↘",
+      "while / when 本身读得轻，重音落在后面的动词和名词上：while I was WAITing at the GATE, ↗ ｜ I WATCHED two MOVies. ↘",
+      "when / while 那半句放在后面时，中间一般不停：I MET Tom's BOSS while I was WAITing for my LUGgage. ↘",
+      "讲故事时，开头的 In the END, 和 You WON'T beLIEVE this. 后面也稍停一下，让对方准备听下一件事。"
+    ],
+    "examples": [
+      { "en": "When I got to the hotel, it was raining.", "ipa": "/wen aɪ ˈɡɑːt tə ðə hoʊˈtel ↗ | ɪt wəz ˈreɪnɪŋ ↘/" },
+      { "en": "While I was waiting at the gate, I watched a movie.", "ipa": "/waɪl aɪ wəz ˈweɪtɪŋ ət ðə ˈɡeɪt ↗ | aɪ ˈwɑːtʃt ə ˈmuːvi ↘/" },
+      { "en": "I met Tom's boss while I was looking for his coworker.", "ipa": "/aɪ ˈmet ˈtɑːmz ˈbɑːs waɪl aɪ wəz ˈlʊkɪŋ fər ɪz ˈkoʊwɝːkər ↘/" },
+      { "en": "In the end, he drove me there.", "ipa": "/ɪn ði ˈend ↗ | hi ˈdroʊv mi ˈðer ↘/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s3-u3-l5-e1", "day": "A", "type": "listenPick", "itemId": "ch_you_wont_believe_this", "optionIds": ["ch_you_wont_believe_this", "ch_i_cant_believe_it", "ch_i_wont_be_late", "ch_i_know_what_you_mean"], "explainZh": "听开头的 You won't：You won't believe this. 是讲一件意外的事之前说的「你绝对想不到」。I can't believe it. 是「真不敢相信」，是听完以后的反应。", "tag": "listening" },
+    { "id": "s3-u3-l5-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "delay", "right": "延误；耽搁" },
+      { "left": "gate", "right": "登机口" },
+      { "left": "land", "right": "（飞机）降落" },
+      { "left": "baggage claim", "right": "行李提取处" },
+      { "left": "drop off", "right": "开车把人送到" }
+    ], "explainZh": "「起飞」是 S2 学过的 take off，「降落」是 land：The plane took off at nine and landed at three.", "tag": "vocab" },
+    { "id": "s3-u3-l5-e3", "day": "A", "type": "choice", "prompt": "你出差刚回来，同事说：Welcome back! 你回答：", "options": ["Thanks! It's good to be back.", "Welcome back, too.", "Have a good trip."], "answer": 0, "explainZh": "It's good to be back. 是「回来真好」。Have a good trip. 是别人出发前说的「一路顺风」。", "tag": "chunk" },
+    { "id": "s3-u3-l5-e4", "day": "A", "type": "choice", "prompt": "Lee 说他在机场碰到了 Tom 的老板，两人坐的竟是同一班飞机。你觉得很巧，你说：", "options": ["That's funny!", "That's too bad.", "I'm sorry to hear that."], "answer": 0, "explainZh": "听到好玩、巧合的事说 That's funny!。That's too bad. 和 I'm sorry to hear that. 是听到坏消息时说的。", "tag": "chunk" },
+    { "id": "s3-u3-l5-e5", "day": "A", "type": "builder", "zh": "我在登机口等的时候，看了一部电影。", "words": ["While", "I", "was", "waiting", "at", "the", "gate,", "I", "watched", "a", "movie."], "extra": ["am", "watching"], "alternatives": ["I watched a movie while I was waiting at the gate."], "explainZh": "while 后面接正在进行的长事（was waiting），后半句用一般过去时说中间做的事（watched）。while 那半句在前，后面加逗号。", "tag": "past-continuous" },
+
+    { "id": "s3-u3-l5-e6", "day": "B", "type": "choice", "prompt": "___ I was looking for Tom's coworker, I met Tom's boss.", "options": ["While", "So", "But"], "answer": 0, "explainZh": "「在……的时候」用 while，后面接正在进行的事：While I was looking for Tom's coworker, …", "tag": "past-continuous" },
+    { "id": "s3-u3-l5-e7", "day": "B", "type": "cloze", "sentence": "When I got to the hotel, it ___ raining.", "answers": ["was"], "options": ["was", "were", "is"], "explainZh": "我到的时候，雨正在下：过去进行时 it was raining。主语 it 用 was。", "tag": "past-continuous" },
+    { "id": "s3-u3-l5-e8", "day": "B", "type": "combine", "parts": ["I was looking for Tom's coworker.", "I met Tom's boss."], "instructionZh": "用 while 把两句合成一句：我在找 Tom 的同事的时候，遇见了 Tom 的老板。", "answers": ["While I was looking for Tom's coworker, I met Tom's boss.", "I met Tom's boss while I was looking for Tom's coworker."], "hintZh": "while 放在「正在等」那一句的前面。", "explainZh": "while 接正在进行的长事：While I was looking for Tom's coworker, I met Tom's boss. while 那半句在前要加逗号，在后就不加。", "tag": "past-continuous" },
+    { "id": "s3-u3-l5-e9", "day": "B", "type": "combine", "parts": ["I got to the hotel.", "It was raining."], "instructionZh": "用 when 把两句合成一句：我到酒店的时候，正在下雨。", "answers": ["When I got to the hotel, it was raining.", "It was raining when I got to the hotel."], "hintZh": "when 放在「到酒店」那一句的前面。", "explainZh": "when 接中间发生的短事（got to the hotel）；雨在那之前就开始下了，用过去进行时 was raining。when 那半句在前要加逗号。", "tag": "past-continuous" },
+    { "id": "s3-u3-l5-e10", "day": "B", "type": "combine", "parts": ["We landed.", "I called Tom."], "instructionZh": "用 when 把两句合成一句：飞机落地以后，我给 Tom 打了电话。", "answers": ["When we landed, I called Tom.", "I called Tom when we landed."], "hintZh": "先发生的那件事前面加 when。", "explainZh": "两件一先一后的事都用一般过去时，when 放在先发生的那件前面：When we landed, I called Tom.", "tag": "past-continuous" },
+    { "id": "s3-u3-l5-e11", "day": "B", "type": "combine", "parts": ["I was looking around the city.", "I found a great souvenir store."], "instructionZh": "用 when 或 while 把两句合成一句：我在城里逛的时候，发现了一家很棒的纪念品店。", "answers": ["While I was looking around the city, I found a great souvenir store.", "I found a great souvenir store while I was looking around the city.", "I was looking around the city when I found a great souvenir store.", "When I was looking around the city, I found a great souvenir store.", "I found a great souvenir store when I was looking around the city."], "hintZh": "while 接正在进行的那件事；when 可以接中间发生的那件事。", "explainZh": "两种说法都对：While I was looking around the city, I found…（while 接长事）/ I was looking around the city when I found…（when 接短事）。", "tag": "past-continuous" },
+    { "id": "s3-u3-l5-e12", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "boarding pass", "right": "登机牌" },
+      { "left": "window seat", "right": "靠窗的座位" },
+      { "left": "go sightseeing", "right": "去观光；去游览" },
+      { "left": "souvenir", "right": "纪念品" },
+      { "left": "take a taxi", "right": "打车；坐出租车" }
+    ], "explainZh": "souvenir 的重音在最后：sou-ve-NIR。go sightseeing 和 go shopping 一样，go 后面直接接 -ing，不加 to。", "tag": "vocab" },
+    { "id": "s3-u3-l5-e13", "day": "B", "type": "choice", "prompt": "At the gate, the woman asked for my passport and my ___.", "options": ["boarding pass", "window seat", "baggage claim"], "answer": 0, "explainZh": "登机口要看护照和登机牌（boarding pass）。window seat 是靠窗的座位，baggage claim 是取行李的地方。", "tag": "vocab" },
+    { "id": "s3-u3-l5-e14", "day": "B", "type": "cloze", "sentence": "We waited for the shuttle for an hour. In the ___, we took a taxi.", "answers": ["end"], "hintZh": "「最后；到头来」：In the ___.", "explainZh": "In the end 用在故事的结尾，说经过一番波折以后最后怎么样了。", "tag": "connector" },
+    { "id": "s3-u3-l5-e15", "day": "B", "type": "choice", "prompt": "Ben 要开车送 Lee 回家。他说：", "options": ["I'll drop you off at home.", "I'll pick you up at home.", "I'll drop off at home."], "answer": 0, "explainZh": "drop you off 是「开车把你送到」，人放在 drop 和 off 中间。pick you up at home 是「到你家来接你」，方向正好相反。", "tag": "phrasal-verb" },
+    { "id": "s3-u3-l5-e16", "day": "B", "type": "appropriate", "situationZh": "同事刚出差回来，你在办公室碰到他。", "prompt": "Hi! I'm back from my trip.", "options": [
+      { "en": "Welcome back! How was your trip?", "level": "good", "noteZh": "先说欢迎回来，再问旅行怎么样，同事很乐意讲给你听。" },
+      { "en": "Trip good?", "level": "blunt", "noteZh": "意思是问旅行怎么样，可是只有两个词，听起来很随便，像不太关心。" },
+      { "en": "Have a good trip!", "level": "wrong", "noteZh": "Have a good trip! 是别人出发前说的「一路顺风」。同事已经回来了，他会以为你没听清。" }
+    ], "tag": "register" },
+
+    { "id": "s3-u3-l5-e17", "day": "C", "type": "dictation", "text": "While I was waiting at the gate, I watched a movie.", "hintZh": "十一个词，while 开头。", "explainZh": "While 开头的半句在前，后面有逗号；waiting 和 watched 一个是 -ing，一个是 -ed。", "tag": "dictation" },
+    { "id": "s3-u3-l5-e18", "day": "C", "type": "dictation", "text": "When I got to the hotel, it was raining.", "hintZh": "九个词，when 开头。", "explainZh": "got 是 get 的过去式；hotel 后面有逗号；raining 是 rain 加 -ing。", "tag": "dictation" },
+    { "id": "s3-u3-l5-e19", "day": "C", "type": "transform", "from": "I was looking for Tom's coworker when I met Tom's boss.", "instructionZh": "用 While 开头改写，意思不变：我在找 Tom 的同事的时候，遇见了 Tom 的老板。", "answers": ["While I was looking for Tom's coworker, I met Tom's boss."], "hintZh": "while 放在正在进行的那件事前面，别忘了逗号。", "explainZh": "两句意思一样：when 接短事（met），while 接长事（was looking for）。while 那半句放在句首，后面加逗号。", "tag": "past-continuous" },
+    { "id": "s3-u3-l5-e20", "day": "C", "type": "choice", "prompt": "读物里，Lee 在纪念品店遇见了谁？", "options": ["酒店前台的 Kate", "Tom 的老板", "Ben"], "answer": 0, "explainZh": "读物里说：When he was paying, someone called his name. It was Kate from the hotel! 她也在那里买东西。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "The last day",
+    "titleZh": "最后一天",
+    "sentences": [
+      { "en": "On Sunday, the conference was over, so Lee went sightseeing with Tom.", "zh": "星期天会议结束了，Lee 和 Tom 一起去观光。" },
+      { "en": "In the morning, they looked around the city.", "zh": "上午，他们在城里四处逛逛。" },
+      { "en": "While they were walking near the water, the sun came out.", "zh": "他们在水边散步的时候，太阳出来了。" },
+      { "en": "Lee took a lot of photos.", "zh": "Lee 拍了很多照片。" },
+      { "en": "In the afternoon, he went to a souvenir store and bought gifts for his friends.", "zh": "下午，他去了一家纪念品店，给朋友们买了礼物。" },
+      { "en": "He bought chocolate for Anna and a T-shirt for Ben.", "zh": "他给 Anna 买了巧克力，给 Ben 买了一件 T 恤。" },
+      { "en": "When he was paying, someone called his name.", "zh": "他正在付钱的时候，有人叫了他的名字。" },
+      { "en": "It was Kate from the hotel! She was shopping there, too.", "zh": "是酒店的 Kate！她也在那儿买东西。" },
+      { "en": "On Monday, Lee checked out and took the shuttle to the airport.", "zh": "星期一，Lee 退了房，坐班车去机场。" },
+      { "en": "When he was checking in for his flight, he asked for a window seat.", "zh": "他办登机手续的时候，要了一个靠窗的座位。" },
+      { "en": "The woman gave him his boarding pass and said, \"Have a good flight!\"", "zh": "工作人员把登机牌给了他，说：「一路顺利！」" },
+      { "en": "While the plane was taking off, he looked down at the city.", "zh": "飞机起飞的时候，他往下看着这座城市。" },
+      { "en": "He was tired, so he slept for most of the flight.", "zh": "他很累，所以一路上大部分时间都在睡觉。" },
+      { "en": "When he landed in Chengdu, it was raining there, too.", "zh": "他在成都降落的时候，那里也在下雨。" },
+      { "en": "In the end, he took a taxi home and slept for twelve hours.", "zh": "最后，他打车回了家，睡了十二个小时。" }
+    ]
+  },
+  "output": {
+    "promptZh": "讲一件你旅行或出差时遇到的小插曲（4–6 句）：先说什么时候、去了哪里，再说当时你正在做什么、发生了什么，最后用 In the end… 说结果。至少用一次 while、一次 when。",
+    "templates": ["Last ___, I went to ___.", "While I was ___, ___.", "When I got to ___, it was ___.", "In the end, ___."],
+    "checklistZh": [
+      "while 后面接正在进行的事：while I was waiting…",
+      "when 后面接中间发生的短事：when I got to…",
+      "when / while 那半句在前时，后面加逗号",
+      "背景用过去进行时，发生的事用一般过去时",
+      "用 In the end… 说最后的结果"
+    ],
+    "anchors": {
+      "fail": { "en": "Last month I go to Xi'an. I was wait at the airport, I meet my teacher. When I get to the hotel, it raining. In the end I happy.", "noteZh": "讲过去的事要用过去时：went、met、got；I was wait 要改成 I was waiting；两句之间要用 while 连起来；it raining 漏了 was；I happy 漏了 was。" },
+      "pass": { "en": "Last month I went to Xi'an. While I was waiting at the airport, I met my old teacher. When I got to the hotel, it was raining. In the end, I took a taxi to a restaurant.", "noteZh": "达标：用了 while 和 when，背景用过去进行时，发生的事用一般过去时，从句在前加了逗号，用 In the end 收尾。" },
+      "good": { "en": "Last month I went to Xi'an on a business trip. There was a two-hour delay, so I waited at the gate for a long time. While I was reading a book, someone called my name. It was my old English teacher! We were on the same flight. When we landed, it was raining, so she drove me to my hotel. In the end, we had dinner together. It was a funny trip.", "noteZh": "优秀：故事有背景、有意外、有结果；用了 while、when、so 和 In the end；过去进行时和一般过去时分得很清楚；还用上了 delay、gate、land。" }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "g_adverbs_ly",
+  "stage": 3,
+  "titleZh": "副词 -ly：说一件事怎么做（good / well、fast、hard）",
+  "titleEn": "Adverbs: slowly, carefully, well",
+  "explainZh": [
+    "形容词说人或东西「怎么样」（S1 学过，见「形容词：a red dress, It's too big.」）：Ben is careful. 副词说一件事「怎么做」：Ben drives carefully. 中文常用「……地」或「……得」：小心地开车、跑得很轻松。",
+    "大多数副词 = 形容词 + -ly：slow → slowly，quick → quickly，quiet → quietly，careful → carefully，bad → badly，regular → regularly。以辅音 + y 结尾的，把 y 变成 i 再加 -ly：easy → easily，happy → happily。",
+    "几个特殊的：good 的副词是 well（Her English is good. → She speaks English well.）；fast 和 hard 形容词、副词一样，不加 -ly：He runs fast. She works hard.（hardly 是另一个意思，不是「努力地」）；early、late 也一样：I get up early.",
+    "副词放在动词后面；动词有宾语时，放在宾语后面：Stretch your legs slowly. / She speaks English well. 不说 She speaks well English. very、really、too 放在副词前面：You're running too fast. You run really well.",
+    "S2 学过 usually、often 这些频率副词，它们放在动词前面（见「频率副词的位置和 How often?」）：I usually run in the morning. 这一课的 -ly 副词说「怎么做」，一般放在句末：I run slowly.",
+    "说感觉和样子用形容词，不用副词（S2 学过，见「feel / look + 形容词：说感受和样子」）：I feel good. You look tired. 不说 I feel goodly、You look tiredly。"
+  ],
+  "table": {
+    "head": ["形容词", "副词", "例句"],
+    "rows": [
+      ["slow", "slowly", "Breathe slowly."],
+      ["careful", "carefully", "Stretch your legs carefully."],
+      ["easy", "easily", "Ben runs easily."],
+      ["regular", "regularly", "I go for a run regularly."],
+      ["good", "well", "You run really well."],
+      ["fast", "fast", "You're running too fast."],
+      ["hard", "hard", "She works hard."]
+    ]
+  },
+  "examples": [
+    { "en": "Relax and breathe slowly.", "zh": "放松，慢慢地呼吸。" },
+    { "en": "Stretch your legs slowly and carefully.", "zh": "慢慢地、仔细地拉伸你的腿。" },
+    { "en": "You run really well!", "zh": "你跑得真好！" },
+    { "en": "Ben goes for a run regularly, so he runs fast and easily.", "zh": "Ben 经常跑步，所以他跑得又快又轻松。" },
+    { "en": "Nina works hard, but she doesn't stay late.", "zh": "Nina 工作很努力，可是不加班到很晚。" }
+  ],
+  "pitfallZh": "中文说「他跑得很快」「她英语说得很好」，「得」后面是形容词「快」「好」，很容易照着说成 He runs very quick.、She speaks English very good.。说「怎么做」要用副词：He runs very fast. She speaks English very well. 另外 fast 不加 -ly（没有 fastly），hard 加了 -ly 就变成另一个词 hardly（几乎不）。",
+  "quick": [
+    { "type": "choice", "prompt": "It's raining. Please drive ___.", "options": ["carefully", "careful", "care"], "answer": 0, "explainZh": "说「怎么开车」用副词 carefully；careful 是形容词。" },
+    { "type": "choice", "prompt": "Ben swims really ___.", "options": ["well", "good", "goodly"], "answer": 0, "explainZh": "good 的副词是 well：He swims well. 没有 goodly 这个词。" },
+    { "type": "choice", "prompt": "Nina studies every evening for her big test. She works very ___.", "options": ["hard", "hardly", "good"], "answer": 0, "explainZh": "「努力地」是 hard，不加 -ly；hardly 是「几乎不」，意思完全不同。" }
+  ]
+}

@@ -76,6 +76,13 @@ const IRREGULAR_LEMMAS = {
   best: ['good', 'well'],
   worse: ['bad'],
   worst: ['bad'],
+  // S3 comparison (g_comparatives, g_superlatives): the irregular ones not listed above.
+  less: ['little'],
+  least: ['little'],
+  further: ['far'],
+  furthest: ['far'],
+  farther: ['far'],
+  farthest: ['far'],
 }
 
 // Contractions that are not just "word + n't" etc.
@@ -172,6 +179,11 @@ export function deriveLemmas(word) {
     const stem = w.slice(0, -2)
     add(stem, RULE_ADJ) // quickly
     if (stem.endsWith('i')) add(`${stem.slice(0, -1)}y`, RULE_ADJ) // happily
+    // -le adjectives drop the e: simply, gently, comfortably (simple, gentle, comfortable)
+    if (/[^aeiou]ly$/.test(w) && /[bcdfgkpstz]$/.test(stem)) add(`${w.slice(0, -1)}e`, RULE_ADJ)
+    if (w.endsWith('ically')) add(w.slice(0, -4), RULE_ADJ) // basically, automatically
+    if (w.endsWith('ully')) add(`${stem}l`, RULE_ADJ) // fully
+    if (stem.endsWith('u')) add(`${stem}e`, RULE_ADJ) // truly
   }
   return out
 }
@@ -364,6 +376,9 @@ function lemmaKeys(w, index) {
 // Phrase matching (S3 lexicon `type: "phrase"` entries: find out, take a photo, do your best).
 const POSSESSIVES = new Set(['my', 'your', 'his', 'her', 'its', 'our', 'their'])
 const OBJECT_PRONOUNS = new Set(['it', 'them', 'him', 'her', 'me', 'us', 'you', 'this', 'that'])
+// A short noun object may stand between a phrasal verb and its particle too: a determiner and one
+// word (turn the TV off, fill the form out, back your files up) or a name (pick Lily up, call Tom back).
+const OBJECT_DETERMINERS = new Set(['the', 'a', 'an', 'my', 'your', 'his', 'her', 'its', 'our', 'their', 'this', 'that', 'these', 'those'])
 const PARTICLES = new Set(['up', 'down', 'out', 'off', 'on', 'in', 'back', 'away', 'over', 'around'])
 // After "verb + pronoun + particle" the particle ends the verb phrase only before punctuation, the
 // end, or one of these: a preposition or conjunction that starts something new (pick me up at the
@@ -381,8 +396,9 @@ const AFTER_PARTICLE = new Set([
  * way), `phrase` ({ id, text, words, candidates }) shared by every word of that phrase. A phrase
  * matches with its verb inflected (gets up, took a photo: the verb's forms, `forms` of the entry or
  * an irregular verb's past), any possessive for a possessive (do your best → did my best) and, for a
- * two-word phrasal verb, an object pronoun between its words (turn it off, turn it back on; the
- * pronoun keeps its own reading and is not part of the phrase, but `text` spans it).
+ * two-word phrasal verb, a short object between its words: a pronoun (turn it off, turn it back on),
+ * a determiner and one word (turn the TV off, back your files up) or a name (pick Lily up, call Tom
+ * back). The object keeps its own reading and is not part of the phrase, but `text` spans it.
  */
 export function annotate(sentence, index = getLemmaIndex()) {
   const toks = tokenize(sentence).map((t) => ({ ...t }))
@@ -404,28 +420,54 @@ export function annotate(sentence, index = getLemmaIndex()) {
   // any possessive (do your best → did my best).
   const wordMatches = (ti, w) =>
     toks[ti].norm === w || keysOf(ti).has(w) || (POSSESSIVES.has(w) && POSSESSIVES.has(toks[ti].norm))
-  /** Token indexes of the phrase's words when phrase `p` starts at word k, else null. */
-  const matchAt = (p, k) => {
-    const span = wordIdx.slice(k, k + p.words.length)
-    if (span.length === p.words.length && p.words.slice(1).every((w, r) => adjacent(span[r], span[r + 1]) && wordMatches(span[r + 1], w))) {
-      return span
+  // A name: a capitalised word that is not "I" (the verb comes first, so it never starts the sentence).
+  const isName = (ti) => /^[A-Z][a-z]+$/.test(toks[ti].text) && toks[ti].norm !== 'i'
+  /**
+   * The ways an object can follow the verb at word k - 1, starting at word k: a pronoun or a name
+   * (ends at k), a determiner + one word that is not a particle (ends at k + 1; her / this / that can
+   * be either). → the word indexes where the object may end.
+   */
+  const objectEnds = (k) => {
+    const first = wordIdx[k]
+    if (first === undefined || !adjacent(wordIdx[k - 1], first)) return []
+    const w = toks[first].norm
+    const out = []
+    if (OBJECT_PRONOUNS.has(w) || isName(first)) out.push(k)
+    const noun = wordIdx[k + 1]
+    if (OBJECT_DETERMINERS.has(w) && noun !== undefined && adjacent(first, noun) && !PARTICLES.has(toks[noun].norm)) {
+      out.push(k + 1)
     }
-    // A two-word phrasal verb with an object pronoun between its words: turn it off, pick her up,
-    // turn it back on. Only when the particle ends the verb phrase (AFTER_PARTICLE): in "put it on the
-    // table" or "got it on Monday", on is a preposition.
-    if (p.words.length !== 2 || !PARTICLES.has(p.words[1]) || p.cand.pos !== 'v') return null
-    const [pron, next, after] = wordIdx.slice(k + 1, k + 4)
-    if (pron === undefined || !OBJECT_PRONOUNS.has(toks[pron].norm) || !adjacent(wordIdx[k], pron)) return null
-    let prev = pron
+    return out
+  }
+  /** The particle of phrase `p` after an object ending at word objEnd (optionally "back" first), or null. */
+  const particleAfter = (p, objEnd) => {
+    const [next, after] = wordIdx.slice(objEnd + 1, objEnd + 3)
+    let prev = wordIdx[objEnd]
     let part = next
-    if (part !== undefined && toks[part].norm === 'back' && p.words[1] !== 'back' && adjacent(pron, part)) {
+    if (part !== undefined && toks[part].norm === 'back' && p.words[1] !== 'back' && adjacent(prev, part)) {
       prev = part
       part = after
     }
     if (part === undefined || !adjacent(prev, part) || toks[part].norm !== p.words[1]) return null
     const follow = wordIdx[wordIdx.indexOf(part) + 1]
     if (follow !== undefined && adjacent(part, follow) && !AFTER_PARTICLE.has(toks[follow].norm)) return null
-    return [wordIdx[k], part]
+    return part
+  }
+  /** Token indexes of the phrase's words when phrase `p` starts at word k, else null. */
+  const matchAt = (p, k) => {
+    const span = wordIdx.slice(k, k + p.words.length)
+    if (span.length === p.words.length && p.words.slice(1).every((w, r) => adjacent(span[r], span[r + 1]) && wordMatches(span[r + 1], w))) {
+      return span
+    }
+    // A two-word phrasal verb with a short object between its words: turn it off, pick her up,
+    // turn it back on, turn the TV off, pick Lily up. Only when the particle ends the verb phrase
+    // (AFTER_PARTICLE): in "put it on the table" or "got it on Monday", on is a preposition.
+    if (p.words.length !== 2 || !PARTICLES.has(p.words[1]) || p.cand.pos !== 'v') return null
+    for (const objEnd of objectEnds(k + 1)) {
+      const part = particleAfter(p, objEnd)
+      if (part !== null) return [wordIdx[k], part]
+    }
+    return null
   }
   let nPhrase = 0
   for (let k = 0; k < wordIdx.length; k += 1) {

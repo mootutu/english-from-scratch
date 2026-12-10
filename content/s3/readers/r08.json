@@ -1,0 +1,75 @@
+{
+  "id": "s3-r08",
+  "stage": 3,
+  "unit": 2,
+  "order": 8,
+  "afterLessonId": "s3-u2-l4",
+  "kind": "article",
+  "header": null,
+  "titleEn": "Pets in the city",
+  "titleZh": "城市里的宠物",
+  "sentences": [
+    { "en": "All over the world, more and more people in big cities have pets.", "zh": "在世界各地，大城市里养宠物的人越来越多。", "say": null },
+    { "en": "Cats and dogs are the most popular pets, but some people have fish, birds or hamsters.", "zh": "猫和狗是最受欢迎的宠物，不过也有人养鱼、养鸟或者养仓鼠。", "say": null },
+    { "en": "Why do people love pets? Pets are good friends.", "zh": "人们为什么喜欢宠物？因为宠物是好朋友。", "say": null },
+    { "en": "Life in a big city is often busy and lonely, but a pet is always happy to see you.", "zh": "大城市的生活常常又忙又孤单，可宠物见到你总是很高兴。", "say": null },
+    { "en": "Dogs are good for you, too.", "zh": "狗对你的身体也有好处。", "say": null },
+    { "en": "Dog owners go on walks two or three times a day, so they get a lot of exercise.", "zh": "养狗的人每天要出去遛两三次狗，所以运动量很大。", "say": null },
+    { "en": "But dogs are a lot of work, and big dogs aren't easy in a small apartment.", "zh": "不过养狗很费工夫，在小公寓里养大狗也不容易。", "say": null },
+    { "en": "\"Dogs are friendly animals,\" one woman in Chengdu told us.", "zh": "「狗是很友好的动物。」成都的一位女士对我们说。", "say": null },
+    { "en": "\"But the dogs next door bark all night, and I can't sleep!\"", "zh": "「可是隔壁的狗整夜都在叫，我睡不着！」", "say": null },
+    { "en": "So a lot of people in cities choose cats.", "zh": "所以城市里很多人选择养猫。", "say": null },
+    { "en": "Cats are quieter than dogs, and they're more independent.", "zh": "猫比狗安静，也更独立。", "say": null },
+    { "en": "You don't walk a cat, and a cat is happy at home alone.", "zh": "猫不用遛，自己待在家里也挺开心。", "say": null },
+    { "en": "Cats sleep for about fifteen hours a day, and they love sleeping in the sun by a window.", "zh": "猫一天大约睡十五个小时，它们最喜欢在窗边晒着太阳睡觉。", "say": null },
+    { "en": "Pets are famous on the internet, too.", "zh": "宠物在网上也很出名。", "say": null },
+    { "en": "Every day, people share a lot of photos and videos of cats and dogs online.", "zh": "每天都有很多人在网上分享猫和狗的照片和视频。", "say": null },
+    { "en": "Some cats on the internet are more famous than people on TV!", "zh": "网上有些猫比电视上的人还出名！", "say": null },
+    { "en": "Do you want a pet? Then think about your time and your money first.", "zh": "你想养宠物吗？那先想想你的时间和钱。", "say": null },
+    { "en": "A cat or a dog can live for fifteen years or more.", "zh": "一只猫或一只狗能活十五年，甚至更久。", "say": null },
+    { "en": "A pet isn't a toy. It's a friend, and you are its family.", "zh": "宠物不是玩具。它是你的朋友，你就是它的家人。", "say": null }
+  ],
+  "glossary": [
+    { "en": "hamster", "zh": "仓鼠", "ipa": "/ˈhæmstər/", "noteZh": null },
+    { "en": "owner", "zh": "主人（拥有某物的人）", "ipa": "/ˈoʊnər/", "noteZh": "dog owner：养狗的人。" },
+    { "en": "bark", "zh": "（狗）叫", "ipa": "/bɑːrk/", "noteZh": "The dogs bark all night.：狗整夜都在叫。" },
+    { "en": "share", "zh": "分享", "ipa": "/ʃer/", "noteZh": "share photos online：在网上分享照片。" }
+  ],
+  "questions": [
+    {
+      "id": "s3-r08-q1",
+      "prompt": "What are the most popular pets?",
+      "options": ["fish and birds", "cats and dogs", "rabbits"],
+      "answer": 1,
+      "explainZh": "看这一句：\"Cats and dogs are the most popular pets, but some people have fish, birds or hamsters.\"。养鱼、养鸟的人也有，但最受欢迎的是猫和狗。"
+    },
+    {
+      "id": "s3-r08-q2",
+      "prompt": "Why are dogs good for you?",
+      "options": ["They sleep a lot.", "You go on walks two or three times a day.", "They are quiet."],
+      "answer": 1,
+      "explainZh": "看这一句：\"Dog owners go on walks two or three times a day, so they get a lot of exercise.\"。每天遛狗两三次，运动量就大了。"
+    },
+    {
+      "id": "s3-r08-q3",
+      "prompt": "What is the woman's problem?",
+      "options": ["The dogs next door are noisy at night.", "Her dog is too big.", "Her cat sleeps all day."],
+      "answer": 0,
+      "explainZh": "看这一句：\"But the dogs next door bark all night, and I can't sleep!\"。她说的是隔壁的那几只狗，不是所有的狗：她觉得狗是友好的动物。"
+    },
+    {
+      "id": "s3-r08-q4",
+      "prompt": "Why do a lot of people in cities choose cats?",
+      "options": ["Cats are cheaper than dogs.", "Cats are bigger than dogs.", "Cats are quieter and more independent."],
+      "answer": 2,
+      "explainZh": "看这一句：\"Cats are quieter than dogs, and they're more independent.\"。文章没有说猫更便宜。"
+    },
+    {
+      "id": "s3-r08-q5",
+      "prompt": "Where do cats love sleeping?",
+      "options": ["in the sun by a window", "on the internet", "next door"],
+      "answer": 0,
+      "explainZh": "看这一句：\"Cats sleep for about fifteen hours a day, and they love sleeping in the sun by a window.\"。the sun 只有一个，所以前面用 the。"
+    }
+  ]
+}

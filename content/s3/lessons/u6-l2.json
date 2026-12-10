@@ -1,0 +1,155 @@
+{
+  "id": "s3-u6-l2",
+  "stage": 3,
+  "unit": 6,
+  "order": 27,
+  "titleZh": "会爬树的熊猫",
+  "titleEn": "An animal that lives in trees",
+  "canDo": [
+    "我能用 which / that 从句说明是哪一样东西、哪一种动物：This is the path that goes to the lake.",
+    "我能分清说人用 who，说动物和东西用 which / that。",
+    "听到不懂的词时，我能礼貌地问 Sorry, what's a…?；我能请别人帮我拍照：Could you take a photo of me, please?"
+  ],
+  "dialogue": {
+    "titleZh": "星期天上午，在成都郊外的自然公园",
+    "lines": [
+      { "speaker": "A", "name": "Nina", "en": "What a view! Look at the river and the forest down there.", "zh": "风景真美！你看下面的河和森林。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "It's beautiful. And this is the path that goes to the lake. Let's take it.", "zh": "真漂亮。这条就是通往湖边的小路。我们走这条吧。", "say": null,
+        "alts": ["It's beautiful. This is the path that goes to the lake. Let's take it.", "It's beautiful. And this is the path which goes to the lake. Let's take it.", "It's really beautiful. And this is the path that goes to the lake. Let's take it."]
+      },
+      { "speaker": "A", "name": "Nina", "en": "OK. Watch your step. Oh, look! A red panda, up in that tree!", "zh": "好。小心脚下。哦，快看！树上有只 red panda！", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Sorry, what's a \"red panda\"?", "zh": "不好意思，red panda 是什么？", "say": null,
+        "alts": ["Sorry, what's a red panda?", "Sorry, what does \"red panda\" mean?", "Sorry, what is a \"red panda\"?"],
+        "choices": [
+          { "en": "Sorry, what's a \"red panda\"?", "level": "good", "noteZh": "先说 Sorry，再把不懂的词重复一遍来问，Nina 马上知道你哪里没听懂，会给你解释。" },
+          { "en": "Red panda? What?", "level": "blunt", "noteZh": "只有几个词，语气像在质问，听起来很突然。" },
+          { "en": "Yes, I love red pandas.", "level": "wrong", "noteZh": "你其实不知道 red panda 是什么。这样说 Nina 会以为你懂了，就不会给你解释了。" }
+        ]
+      },
+      { "speaker": "A", "name": "Nina", "en": "It's an animal that lives in trees. It has a long tail, and it's very rare.", "zh": "是一种住在树上的动物。它有条长尾巴，非常少见。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Oh, I know! In Chinese, we call it a \"small panda\". It eats bamboo, right?", "zh": "哦，我知道了！中文叫它「小熊猫」。它吃竹子，对吧？", "say": null,
+        "alts": ["Oh, I know! In Chinese we call it a \"small panda\". It eats bamboo, right?", "Oh, I know it! In Chinese, we call it a \"small panda\". It eats bamboo, right?"]
+      },
+      { "speaker": "A", "name": "Nina", "en": "Yes, bamboo leaves are its favorite food. It eats fruit and insects, too.", "zh": "对，竹叶是它最爱吃的。它也吃水果和虫子。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Could you take a photo of me with the red panda, please?", "zh": "你能帮我和小熊猫拍张照吗？", "say": null,
+        "alts": ["Can you take a photo of me with the red panda, please?", "Could you please take a photo of me with the red panda?"],
+        "choices": [
+          { "en": "Could you take a photo of me with the red panda, please?", "level": "good", "noteZh": "用 Could you…, please? 请人帮忙，说清楚要拍谁、和什么一起拍，礼貌又清楚。" },
+          { "en": "Take a photo of me.", "level": "blunt", "noteZh": "意思对，可是祈使句像在下命令，朋友之间也显得不客气。" },
+          { "en": "Could you take a photo of the red panda, please?", "level": "wrong", "noteZh": "少了 of me with，Nina 只会拍小熊猫，照片里没有你。" }
+        ]
+      },
+      { "speaker": "A", "name": "Nina", "en": "Sure. Stand next to the tree. OK, say cheese!", "zh": "当然。站到树旁边。好，笑一个！", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Thanks! I'll send it to my mom. She loves animals.", "zh": "谢谢！我要发给我妈。她特别喜欢动物。", "say": null,
+        "alts": ["Thank you! I'll send it to my mom. She loves animals.", "Thanks! I'm going to send it to my mom. She loves animals."]
+      }
+    ]
+  },
+  "roleplay": {
+    "learner": "B",
+    "sceneZh": "你是 Lee。星期天上午，你和语伴 Nina 去郊外的自然公园散步。Nina 是美国人，她看到一种动物，说了一个你不知道的英文名字。",
+    "goalsZh": ["用 This is the path that… 说这条路通向哪儿", "听到不懂的 red panda，礼貌地问是什么", "请 Nina 帮你和小熊猫拍张照"]
+  },
+  "newItems": {
+    "A": ["ch_what_a_view", "ch_watch_your_step", "ch_say_cheese", "lx_river", "lx_forest", "lx_path", "lx_red_panda", "lx_bamboo"],
+    "B": ["lx_view", "lx_nature", "lx_wild", "lx_insect", "lx_leaf", "lx_rare", "lx_bridge", "lx_take_care_of"]
+  },
+  "grammarCardId": "g_relative_which_that",
+  "pron": {
+    "titleZh": "从句里的 that 弱读，指示词 that 才重读",
+    "pointsZh": [
+      "定语从句里的 that 读得又轻又短：/ðət/，元音弱成 /ə/。重音落在从句里的动词和名词上：the PATH that GOES to the LAKE.",
+      "指示词 that（那个）要重读，读 /ðæt/：up in THAT tree! 听到重读的 /ðæt/ 是在指东西；轻轻带过的 /ðət/ 是在连接后面的说明。",
+      "which 读 /wɪtʃ/，在从句里也读得轻：the BRIDGE which GOES over the RIVer.",
+      "名词和后面的从句连成一个意群，中间不要停：an ANimal that LIVES in TREES."
+    ],
+    "examples": [
+      { "en": "This is the path that goes to the lake.", "ipa": "/ðɪs ɪz ðə ˈpæθ ðət ˌɡoʊz tə ðə ˈleɪk/" },
+      { "en": "It's an animal that lives in trees.", "ipa": "/ɪts ən ˈænɪməl ðət ˌlɪvz ɪn ˈtriːz/" },
+      { "en": "A red panda, up in that tree!", "ipa": "/ə ˌred ˈpændə | ˈʌp ɪn ˈðæt ˈtriː/" },
+      { "en": "The bridge which goes over the river is very old.", "ipa": "/ðə ˈbrɪdʒ wɪtʃ ˌɡoʊz ˌoʊvər ðə ˈrɪvər | ɪz ˌveri ˈoʊld/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s3-u6-l2-e1", "day": "A", "type": "listenPick", "itemId": "ch_watch_your_step", "optionIds": ["ch_watch_your_step", "ch_wait_for_me", "ch_go_straight", "ch_take_care"], "explainZh": "Watch your step. 是「小心脚下」，提醒别人路滑或者有台阶。Wait for me. 是「等等我」，Go straight. 是「一直往前走」，Take care. 是告别时说「保重」。", "tag": "listening" },
+    { "id": "s3-u6-l2-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "river", "right": "河" },
+      { "left": "forest", "right": "森林" },
+      { "left": "path", "right": "小路" },
+      { "left": "red panda", "right": "小熊猫" },
+      { "left": "bamboo", "right": "竹子" }
+    ], "tag": "vocab" },
+    { "id": "s3-u6-l2-e3", "day": "A", "type": "choice", "prompt": "你和朋友爬到山上，看到下面的河和森林，特别美。你说：", "options": ["What a view!", "What a day!", "Watch your step."], "answer": 0, "explainZh": "What a view! 是「风景真美！」。What a day! 常说「这一天真够呛」，Watch your step. 是提醒对方小心脚下。", "tag": "chunk" },
+    { "id": "s3-u6-l2-e4", "day": "A", "type": "choice", "prompt": "你给朋友拍照，按快门前想让她笑一笑。你说：", "options": ["Say cheese!", "Watch your step.", "Here you are."], "answer": 0, "explainZh": "拍照时说 Say cheese!，就像中文说「茄子」。Here you are. 是把东西递给别人时说的。", "tag": "chunk" },
+    { "id": "s3-u6-l2-e5", "day": "A", "type": "builder", "zh": "这条就是通往湖边的小路。", "words": ["This", "is", "the", "path", "that", "goes", "to", "the", "lake."], "extra": ["it", "who"], "explainZh": "先说 the path，再用 that goes to the lake 说明是哪条路。that 已经代替了 it，后面不再加 it；路不是人，不用 who。", "tag": "relative" },
+    { "id": "s3-u6-l2-e6", "day": "A", "type": "choice", "prompt": "Red pandas and pandas both eat a lot of ___.", "options": ["bamboo", "rivers", "paths"], "answer": 0, "explainZh": "bamboo 是竹子，熊猫和小熊猫都爱吃。river 是河，path 是小路。", "tag": "vocab" },
+
+    { "id": "s3-u6-l2-e7", "day": "B", "type": "choice", "prompt": "A red panda is an animal ___ lives in trees.", "options": ["that", "who", "it"], "answer": 0, "explainZh": "说明动物和东西用 that 或 which：an animal that lives in trees。who 用来说人；it 会让句子变成两句挤在一起。", "tag": "relative" },
+    { "id": "s3-u6-l2-e8", "day": "B", "type": "choice", "prompt": "Is this the bus ___ goes downtown?", "options": ["which", "who", "what"], "answer": 0, "explainZh": "bus 是东西，用 which（或 that）：the bus which goes downtown。who 只用来说人；what 不能放在名词后面引出说明。", "tag": "relative" },
+    { "id": "s3-u6-l2-e9", "day": "B", "type": "cloze", "sentence": "I want a phone ___ takes great photos.", "answers": ["that", "which"], "hintZh": "空格后面的半句在说明 a phone 是什么样的手机。", "explainZh": "说明东西用 that 或 which：a phone that takes great photos。that 代替 a phone，所以 takes 加 -s。", "tag": "relative" },
+    { "id": "s3-u6-l2-e10", "day": "B", "type": "combine", "parts": ["This is the path.", "It goes to the lake."], "instructionZh": "用 that 或 which 把两句合成一句：这就是通往湖边的小路。", "answers": ["This is the path that goes to the lake.", "This is the path which goes to the lake."], "hintZh": "It 换成 that 或 which，放在 the path 后面。", "explainZh": "把 It 换成 that / which，跟在 the path 后面：the path that goes to the lake。that 后面不再加 it。", "tag": "relative" },
+    { "id": "s3-u6-l2-e11", "day": "B", "type": "combine", "parts": ["A red panda is an animal.", "It lives in trees."], "instructionZh": "用 that 或 which 把两句合成一句：小熊猫是一种住在树上的动物。", "answers": ["A red panda is an animal that lives in trees.", "A red panda is an animal which lives in trees."], "hintZh": "动物用 that / which，不用 who。", "explainZh": "It 换成 that / which：an animal that lives in trees。动物和东西用 that / which，说人才用 who。", "tag": "relative" },
+    { "id": "s3-u6-l2-e12", "day": "B", "type": "combine", "parts": ["The bridge is very old.", "It goes over the river."], "instructionZh": "用 that 或 which 把两句合成一句：河上的那座桥很旧了。", "answers": ["The bridge that goes over the river is very old.", "The bridge which goes over the river is very old."], "hintZh": "从句紧跟在 The bridge 后面，is very old 放在最后。", "explainZh": "说明的是句首的 The bridge，从句就放在句子中间：The bridge that goes over the river ｜ is very old。", "tag": "relative" },
+    { "id": "s3-u6-l2-e13", "day": "B", "type": "combine", "parts": ["I have a friend.", "She takes care of animals at the zoo."], "instructionZh": "把两句合成一句：我有个朋友在动物园照顾动物。注意说的是人。", "answers": ["I have a friend who takes care of animals at the zoo.", "I have a friend that takes care of animals at the zoo."], "hintZh": "说人用哪个词？", "explainZh": "a friend 是人，用 who（口语也可以用 that）：a friend who takes care of animals。句子里虽然有 animals，但 who 说明的是 a friend。", "tag": "relative" },
+    { "id": "s3-u6-l2-e14", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "view", "right": "风景" },
+      { "left": "nature", "right": "大自然" },
+      { "left": "wild", "right": "野生的" },
+      { "left": "insect", "right": "昆虫" },
+      { "left": "rare", "right": "少见的" }
+    ], "explainZh": "nature 说「大自然」时前面不加 the：I love nature. wild animals 是野生动物，和动物园里的动物相对。", "tag": "vocab" },
+    { "id": "s3-u6-l2-e15", "day": "B", "type": "choice", "prompt": "The park workers ___ the red pandas. They feed them every day.", "options": ["take care of", "look like", "get together"], "answer": 0, "explainZh": "take care of 是「照顾、照料」，和 U2 学过的 look after 意思一样。look like 是长得像，get together 是聚一聚。", "tag": "collocation" },
+    { "id": "s3-u6-l2-e16", "day": "B", "type": "choice", "prompt": "In the fall, the ___ on the trees turn red and brown.", "options": ["leaves", "leafs", "leaf"], "answer": 0, "explainZh": "leaf（叶子）的复数是 leaves：f 变成 v 再加 -es，和 knife → knives 一样。树上的叶子很多，用复数。", "tag": "plural" },
+    { "id": "s3-u6-l2-e17", "day": "B", "type": "appropriate", "situationZh": "你和朋友在公园的桥上，想请旁边的一位陌生人帮你们俩拍张照。", "prompt": null, "options": [
+      { "en": "Excuse me, could you take a photo of us, please?", "level": "good", "noteZh": "先用 Excuse me 打招呼，再用 Could you…, please? 请人帮忙，对陌生人很有礼貌。" },
+      { "en": "Take a photo of us.", "level": "blunt", "noteZh": "意思对，可是对陌生人用祈使句，像在下命令，很不客气。" },
+      { "en": "Excuse me, could I take a photo of you?", "level": "wrong", "noteZh": "意思变成「我能给你拍张照吗」，对方会以为你要拍他，而不是请他帮你们拍。" }
+    ], "tag": "register" },
+
+    { "id": "s3-u6-l2-e18", "day": "C", "type": "dictation", "text": "It's an animal that lives in trees.", "hintZh": "七个词，说小熊猫是什么。", "explainZh": "从句里的 that 读得很轻 /ðət/，但要写出来；lives 的 -s 跟着 an animal，别漏。", "tag": "dictation" },
+    { "id": "s3-u6-l2-e19", "day": "C", "type": "dictation", "text": "This is the path that goes to the lake.", "hintZh": "九个词，说这条路通到哪儿。", "explainZh": "the path that goes… 中间不停顿，that 轻读；goes 加 -es，因为说的是一条路。", "tag": "dictation" },
+    { "id": "s3-u6-l2-e20", "day": "C", "type": "transform", "from": "Pandas eat bamboo.", "instructionZh": "用 that 或 which 从句改写：熊猫是吃竹子的动物。", "answers": ["Pandas are animals that eat bamboo.", "Pandas are animals which eat bamboo.", "A panda is an animal that eats bamboo.", "A panda is an animal which eats bamboo."], "hintZh": "Pandas are animals ___ …", "explainZh": "先说 animals，再用 that / which 说明是什么样的动物：animals that eat bamboo。animals 是复数，eat 不加 -s。", "tag": "relative" },
+    { "id": "s3-u6-l2-e21", "day": "C", "type": "choice", "prompt": "读物里，公园的工作人员说他们照顾哪些动物？", "options": ["生病或受伤的动物", "所有的鸟", "游客带来的宠物"], "answer": 0, "explainZh": "读物里工作人员说：We take care of wild animals that are sick or hurt.", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "A day in nature",
+    "titleZh": "在大自然里的一天",
+    "sentences": [
+      { "en": "On Sunday, Lee and Nina went to a nature park near Chengdu.", "zh": "星期天，Lee 和 Nina 去了成都附近的一个自然公园。" },
+      { "en": "It's a big park that has a forest, a river and a small lake.", "zh": "那是个很大的公园，里面有森林、一条河和一个小湖。" },
+      { "en": "They walked on a long path that goes to the lake.", "zh": "他们沿着一条通往湖边的长长的小路走。" },
+      { "en": "Then they crossed an old bridge which goes over the river.", "zh": "然后他们走过一座横跨河上的老桥。" },
+      { "en": "The view from the bridge was beautiful.", "zh": "从桥上看出去，风景很美。" },
+      { "en": "In the forest, Lee saw a lot of birds and insects.", "zh": "在森林里，Lee 看到了很多鸟和虫子。" },
+      { "en": "Then Nina saw a red panda in a tree.", "zh": "后来 Nina 看见树上有一只小熊猫。" },
+      { "en": "Red pandas are wild animals. They are shy, and they are very rare.", "zh": "小熊猫是野生动物，很怕人，也非常少见。" },
+      { "en": "This one was eating bamboo leaves.", "zh": "这只小熊猫正在吃竹叶。" },
+      { "en": "A kind young woman who works in the park told them about the animals that live there.", "zh": "一位在公园工作的年轻姑娘人很好，给他们讲了住在公园里的动物。" },
+      { "en": "\"We take care of wild animals that are sick or hurt,\" she said.", "zh": "「我们照顾生病或者受伤的野生动物，」她说。" },
+      { "en": "Lee learned the English name for the red panda, and Nina learned the Chinese name.", "zh": "Lee 学会了小熊猫的英文名字，Nina 学会了它的中文名字。" },
+      { "en": "At the end of the day, they were tired but happy.", "zh": "到了傍晚，他们很累，但是很开心。" },
+      { "en": "Next month, Lee is going to bring his parents to the park, because they love nature, too.", "zh": "下个月，Lee 打算带爸妈来这个公园，因为他们也喜欢大自然。" }
+    ]
+  },
+  "output": {
+    "promptZh": "说或写 3–4 句话，介绍你喜欢的一个地方或一种动物：它是什么样的、有什么。至少用 2 次 that / which 从句。",
+    "templates": ["___ is a place that ___.", "There is a ___ which ___.", "A ___ is an animal that ___.", "I like it because ___."],
+    "checklistZh": [
+      "说东西和动物用 that / which，说人用 who",
+      "从句紧跟在它说明的名词后面",
+      "that / which 后面不再加 it / they",
+      "从句里的动词跟着前面的名词变：a park that has… / animals that eat…",
+      "至少用了 2 个从句"
+    ],
+    "anchors": {
+      "fail": { "en": "I like the nature park. It is a park which it has a lake. There are animals who eat bamboo. The path go to the river.", "noteZh": "which 后面多了 it；动物用 that / which，不用 who；最后一句没有用从句，go 也要加 -es（The path goes…）。" },
+      "pass": { "en": "My favorite place is a park that has a big lake. There is a bridge which goes over the lake. I like it because it is quiet.", "noteZh": "达标：两个从句都紧跟在名词后面，that / which 后面没有再加 it，动词加了 -s。" },
+      "good": { "en": "My favorite place is a small park that is near my home. It has a path which goes to a bamboo forest, and there is a river that has a lot of fish. In the morning, I see old people who dance there. I like it because it is quiet, and I can enjoy nature in the city.", "noteZh": "优秀：东西用 that / which，人用 who，分得很清楚；从句的动词都跟着名词变；最后用 because 说了喜欢的理由。" }
+    }
+  }
+}

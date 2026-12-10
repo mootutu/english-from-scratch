@@ -1,0 +1,145 @@
+{
+  "id": "s3-u3-l3",
+  "stage": 3,
+  "unit": 3,
+  "order": 13,
+  "titleZh": "我想订一个房间",
+  "titleEn": "I'd like to book a room",
+  "canDo": [
+    "我能打电话订酒店：说清楚哪几天、要什么房间，问价格和入住时间：How much is it per night? What time is check-in?",
+    "我能按英语疑问句的规则提问：助动词放在主语前面（Does that include breakfast?），疑问词放在最前面，介词留在句末（What dates are you looking for?）。",
+    "办完事挂电话前，我能礼貌地道谢：Thank you for your help."
+  ],
+  "dialogue": {
+    "titleZh": "当天晚上十一点（旧金山是早上八点），Lee 给 Park Hotel 打电话",
+    "lines": [
+      { "speaker": "A", "name": "Kate", "en": "Good morning, Park Hotel. This is Kate. How can I help you?", "zh": "早上好，这里是 Park Hotel，我是 Kate。有什么可以帮您？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Hi, this is Lee from Chengdu. I'd like to book a room, please.", "zh": "你好，我是成都的 Lee。我想订一个房间。", "say": null,
+        "alts": ["Hi, this is Lee from Chengdu. I'd like to make a reservation, please.", "Hello, this is Lee from Chengdu. I'd like to book a room, please.", "Hi, this is Lee from Chengdu. I'd like to book a room."],
+        "choices": [
+          { "en": "Hi, this is Lee from Chengdu. I'd like to book a room, please.", "level": "good", "noteZh": "先说你是谁，再用 I'd like to… 说来意，Kate 马上知道你要订房。" },
+          { "en": "I want a room.", "level": "blunt", "noteZh": "意思对，可是不说你是谁，I want… 也太直接，像在下命令；订房时用 I'd like to… 更礼貌。" },
+          { "en": "Hi, this is Lee from Chengdu. I'd like to book a table, please.", "level": "wrong", "noteZh": "book a table 是订餐厅的座位。Kate 会以为你要订酒店餐厅的位子，或者打错了电话。" }
+        ]
+      },
+      { "speaker": "A", "name": "Kate", "en": "Sure. What dates are you looking for?", "zh": "好的。您想订哪几天？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "From May 15th to May 19th. Do you have a single room available?", "zh": "5 月 15 日到 19 日。还有单人间吗？", "say": "From May fifteenth to May nineteenth. Do you have a single room available?",
+        "alts": ["From May 15th to May 19th. Is there a single room available?", "From May 15th to the 19th. Do you have a single room available?", "May 15th to May 19th. Do you have a single room available?"]
+      },
+      { "speaker": "A", "name": "Kate", "en": "Let me check. I'm sorry, the single rooms are fully booked that week, but a double room is available.", "zh": "我查一下。不好意思，那一周的单人间都订满了，不过还有一间双人间。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "How much is it per night?", "zh": "一晚多少钱？", "say": null,
+        "alts": ["How much is it a night?", "How much is the double room per night?", "OK. How much is it per night?"],
+        "choices": [
+          { "en": "How much is it per night?", "level": "good", "noteZh": "完整的问句，疑问词 How much 放在前面，is 放在 it 前面，Kate 一听就知道你问房价。" },
+          { "en": "Price?", "level": "blunt", "noteZh": "一个词 Kate 也听得懂，可是像在审问，电话里显得很不客气。" },
+          { "en": "How much is breakfast?", "level": "wrong", "noteZh": "你问的是早餐多少钱。Kate 会告诉你早餐的价格，房间一晚多少钱你还是不知道。" }
+        ]
+      },
+      { "speaker": "A", "name": "Kate", "en": "It's $180 a night.", "zh": "一晚 180 美元。", "say": "It's a hundred and eighty dollars a night." },
+      {
+        "speaker": "B", "name": "Lee", "en": "Does that include breakfast? And what time is check-in?", "zh": "包括早餐吗？还有，几点可以办入住？", "say": null,
+        "alts": ["Does that include breakfast? What time is check-in?", "Does it include breakfast? And what time is check-in?"]
+      },
+      { "speaker": "A", "name": "Kate", "en": "Yes, it does. Check-in is at three in the afternoon. Your reservation number is 4512.", "zh": "包括。下午三点可以办入住。您的预订号是 4512。", "say": "Yes, it does. Check-in is at three in the afternoon. Your reservation number is four five one two." },
+      {
+        "speaker": "B", "name": "Lee", "en": "Great. Thank you for your help. Bye.", "zh": "太好了。谢谢你的帮助。再见。", "say": null,
+        "alts": ["Great. Thank you for your help. Goodbye.", "Great, thanks for your help. Bye.", "Perfect. Thank you for your help. Bye."],
+        "choices": [
+          { "en": "Great. Thank you for your help. Bye.", "level": "good", "noteZh": "Kate 刚帮你订好房间，先道谢再说再见，电话结束得很自然。" },
+          { "en": "Bye.", "level": "blunt", "noteZh": "只说 Bye. 就挂电话，好像事情办完就不理人了，听起来不太礼貌。" },
+          { "en": "Great. Thank you for your help. See you tomorrow.", "level": "wrong", "noteZh": "你 5 月 15 日才到，说 See you tomorrow.，Kate 会以为你明天就来入住。" }
+        ]
+      }
+    ]
+  },
+  "roleplay": {
+    "learner": "B",
+    "sceneZh": "你是 Lee。下星期四你要去旧金山出差，酒店还没订。成都时间晚上十一点（旧金山是早上八点），你给 Park Hotel 打电话订房，前台 Kate 接了电话。",
+    "goalsZh": ["说你是谁、打电话来订房间", "说清楚哪几天、要什么房间", "问一晚多少钱、包不包括早餐、几点入住", "道谢以后再挂电话"]
+  },
+  "newItems": {
+    "A": ["ch_let_me_check", "ch_does_that_include_breakfast", "ch_thank_you_for_your_help", "lx_single_room", "lx_double_room", "lx_available", "lx_per_night", "lx_include"],
+    "B": ["lx_fully_booked", "lx_check_in_n", "lx_confirmation", "lx_reservation", "lx_make_a_reservation", "lx_cancel", "lx_shuttle", "lx_total"]
+  },
+  "grammarCardId": "g_question_forms",
+  "pron": {
+    "titleZh": "问句的重音：疑问词和实词重读，助动词弱读",
+    "pointsZh": [
+      "问句里重读的是疑问词和关键的实词（名词、动词、形容词）：How MUCH is a ROOM? / What TIME is CHECK-in? 里的 is、a 读得很轻。",
+      "do / does / did 放在句首时弱读，和后面的代词连在一起：Does it inCLUDE BREAKfast? 里 does it 读 /dəzɪt/，重音落在 include 的第二个音节和 breakfast 上。",
+      "一般疑问句（用 Yes / No 回答的）结尾用升调 ↗：Do you have a SINGle room aVAILable? ↗；特殊疑问句（What / How much…）一般用降调 ↘：How MUCH is it per NIGHT? ↘",
+      "介词留在句末时不重读，但要保留完整的元音：What DATES are you LOOKing for? ↘ 句末的 for 读 /fɔːr/，不弱读成 /fər/（和上一课 I forGOT to. 句末的 to 读 /tuː/ 一样），整句降调。"
+    ],
+    "examples": [
+      { "en": "How much is a room per night?", "ipa": "/ˌhaʊ ˈmʌtʃ ɪz ə ˈruːm pər ˈnaɪt ↘/" },
+      { "en": "Does it include breakfast?", "ipa": "/dəz ɪt ɪnˈkluːd ˈbrekfəst ↗/" },
+      { "en": "What time is check-in?", "ipa": "/ˌwʌt ˈtaɪm ɪz ˈtʃek ɪn ↘/" },
+      { "en": "What dates are you looking for?", "ipa": "/ˌwʌt ˈdeɪts ər jə ˈlʊkɪŋ fɔːr ↘/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s3-u3-l3-e1", "day": "A", "type": "listenPick", "itemId": "ch_does_that_include_breakfast", "optionIds": ["ch_does_that_include_breakfast", "ch_did_you_check_your_bag", "ch_did_you_have_a_good_time", "ch_do_you_have_a_minute"], "explainZh": "四句都是一般疑问句，听开头的 does 和后面的 include breakfast：Does that include breakfast? 问价格里有没有早餐。", "tag": "listening" },
+    { "id": "s3-u3-l3-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "single room", "right": "单人间" },
+      { "left": "double room", "right": "双人间" },
+      { "left": "available", "right": "还有的；可预订的" },
+      { "left": "per night", "right": "每晚" },
+      { "left": "include", "right": "包括" }
+    ], "tag": "vocab" },
+    { "id": "s3-u3-l3-e3", "day": "A", "type": "choice", "prompt": "你问前台还有没有房间，她说：Let me check. 她的意思是：", "options": ["我查一下。", "请你自己看看。", "房间都订满了。"], "answer": 0, "explainZh": "Let me check. 是「我查一下」，接下来她会告诉你结果。订满了是 We're fully booked.", "tag": "chunk" },
+    { "id": "s3-u3-l3-e4", "day": "A", "type": "choice", "prompt": "前台帮你订好了房间。挂电话前你说：", "options": ["Thank you for your help.", "Thank you for your call.", "You're welcome."], "answer": 0, "explainZh": "别人帮了你，说 Thank you for your help.。Thank you for your call. 是酒店谢谢客人打来电话；You're welcome. 是回答别人的感谢。", "tag": "chunk" },
+    { "id": "s3-u3-l3-e5", "day": "A", "type": "builder", "zh": "一晚多少钱？", "words": ["How", "much", "is", "it", "per", "night?"], "extra": ["it's", "does"], "explainZh": "特殊疑问句：How much 放最前面，is 放在 it 前面：How much is it per night? 不说 How much it is?", "tag": "question" },
+
+    { "id": "s3-u3-l3-e6", "day": "B", "type": "choice", "prompt": "___ the price include breakfast?", "options": ["Does", "Is", "Do"], "answer": 0, "explainZh": "include 是普通动词，问句要加 do / does。主语 the price 是三单，用 Does，后面的 include 用原形。", "tag": "question" },
+    { "id": "s3-u3-l3-e7", "day": "B", "type": "transform", "from": "It includes breakfast.", "instructionZh": "改成一般疑问句：包括早餐吗？", "answers": ["Does it include breakfast?"], "hintZh": "加 Does，动词变回原形。", "explainZh": "句子里没有 be、can、will，就在主语前加 does，后面的 includes 变回原形 include：Does it include breakfast?", "tag": "question" },
+    { "id": "s3-u3-l3-e8", "day": "B", "type": "transform", "from": "Check-in is at three.", "instructionZh": "就时间提问：几点可以办入住？", "answers": ["What time is check-in?", "When is check-in?"], "hintZh": "What time + is + 主语?", "explainZh": "疑问词放最前面，is 放在 check-in 前面：What time is check-in? 不说 What time check-in is?", "tag": "question" },
+    { "id": "s3-u3-l3-e9", "day": "B", "type": "transform", "from": "You are calling from Chengdu.", "instructionZh": "就「从哪儿」提问，介词留在句末：您是从哪儿打来的？", "answers": ["Where are you calling from?"], "hintZh": "Where + are + you + 动词-ing + 介词?", "explainZh": "英语口语把介词留在句末：Where are you calling from? 不说 From where are you calling?", "tag": "question" },
+    { "id": "s3-u3-l3-e10", "day": "B", "type": "choice", "prompt": "How much ___?", "options": ["is it per night", "it is per night", "does it per night"], "answer": 0, "explainZh": "How much 后面是「be + 主语」：How much is it per night? 句子里已经有 is，不再加 does。", "tag": "question" },
+    { "id": "s3-u3-l3-e11", "day": "B", "type": "cloze", "sentence": "Who is the room ___? — It's for my boss.", "answers": ["for"], "options": ["for", "from", "with"], "explainZh": "「房间是给谁订的」：Who is the room for? 回答 It's for my boss. 介词 for 留在问句的句末。", "tag": "question" },
+    { "id": "s3-u3-l3-e12", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "fully booked", "right": "订满了；客满" },
+      { "left": "check-in", "right": "入住登记" },
+      { "left": "reservation", "right": "预订" },
+      { "left": "cancel", "right": "取消" },
+      { "left": "shuttle", "right": "班车；接驳车" }
+    ], "explainZh": "check-in 带连字符是名词：What time is check-in?；动词说 check in（下一课学）。美式拼写 canceled 只有一个 l。", "tag": "vocab" },
+    { "id": "s3-u3-l3-e13", "day": "B", "type": "choice", "prompt": "Sorry, we don't have any rooms that week. We're ___.", "options": ["fully booked", "available", "included"], "answer": 0, "explainZh": "没有空房了：We're fully booked.（订满了）。available 意思正相反，是「还有、可以订」。", "tag": "vocab" },
+    { "id": "s3-u3-l3-e14", "day": "B", "type": "cloze", "sentence": "I'd like to ___ a reservation for two nights.", "answers": ["make"], "hintZh": "「预订」：___ a reservation，用一个很常用的动词。", "explainZh": "reservation 和 make 搭配：make a reservation（= book a room）。不说 do a reservation。", "tag": "collocation" },
+    { "id": "s3-u3-l3-e15", "day": "B", "type": "choice", "prompt": "Four nights, $180 per night. What's the total?", "promptAudio": { "text": "Four nights, $180 per night. What's the total?", "say": "Four nights, a hundred and eighty dollars per night. What's the total?" }, "options": ["$720", "$180", "$640"], "answer": 0, "explainZh": "total 是「总共」：四晚，每晚 180 美元，总共 720 美元（seven hundred and twenty dollars）。", "tag": "vocab" },
+    { "id": "s3-u3-l3-e16", "day": "B", "type": "appropriate", "situationZh": "你下个月去不了了，打电话给酒店，想取消你的预订。", "prompt": "Good afternoon, Park Hotel. How can I help you?", "options": [
+      { "en": "Hi, this is Lee. I'd like to cancel my reservation, please.", "level": "good", "noteZh": "先说你是谁，再用 I'd like to… 说清楚要取消预订，前台好查。" },
+      { "en": "Cancel my reservation.", "level": "blunt", "noteZh": "意思对，可是祈使句像在下命令，也没说你是谁。" },
+      { "en": "Hi, this is Lee. I'd like to make a reservation, please.", "level": "wrong", "noteZh": "make a reservation 是「预订」，意思正相反。前台会帮你再订一个房间。" }
+    ], "tag": "register" },
+
+    { "id": "s3-u3-l3-e17", "day": "C", "type": "dictation", "text": "Does that include breakfast?", "hintZh": "四个词，问价格里有没有早餐。", "explainZh": "Does 开头，后面的 include 用原形，不加 s；breakfast 是一个词。", "tag": "dictation" },
+    { "id": "s3-u3-l3-e18", "day": "C", "type": "dictation", "text": "What dates are you looking for?", "hintZh": "六个词，前台问你想订哪几天。", "explainZh": "介词 for 在句末，读得很轻，别漏写；dates 是复数。", "tag": "dictation" },
+    { "id": "s3-u3-l3-e19", "day": "C", "type": "transform", "from": "The shuttle leaves at nine.", "instructionZh": "就时间提问：班车几点出发？", "answers": ["What time does the shuttle leave?", "When does the shuttle leave?"], "hintZh": "What time + does + 主语 + 动词原形?", "explainZh": "leaves 是普通动词，问句加 does，动词变回原形：What time does the shuttle leave? 不说 What time the shuttle leaves?", "tag": "question" },
+    { "id": "s3-u3-l3-e20", "day": "C", "type": "choice", "prompt": "读物里，Lee 为什么又给酒店打了一次电话？", "options": ["他想问怎么从酒店去机场", "他想换一间单人间", "他想取消预订"], "answer": 0, "explainZh": "读物里说：How can he get from the hotel to the airport? 所以他打电话问有没有去机场的班车。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "The confirmation",
+    "titleZh": "确认邮件",
+    "sentences": [
+      { "en": "After the phone call, Lee checked his email.", "zh": "打完电话，Lee 查了一下邮箱。" },
+      { "en": "There was a confirmation from the Park Hotel.", "zh": "Park Hotel 发来了一封确认邮件。" },
+      { "en": "His reservation was for a double room from May 15th to May 19th.", "zh": "他订的是一间双人间，从 5 月 15 日到 19 日。", "say": "His reservation was for a double room from May fifteenth to May nineteenth." },
+      { "en": "The room was $180 per night, and the price included breakfast.", "zh": "房间每晚 180 美元，价格包括早餐。", "say": "The room was a hundred and eighty dollars per night, and the price included breakfast." },
+      { "en": "The total for four nights was $720.", "zh": "四晚总共 720 美元。", "say": "The total for four nights was seven hundred and twenty dollars." },
+      { "en": "But Lee had a question.", "zh": "可是 Lee 有一个问题。" },
+      { "en": "His flight home leaves on Monday afternoon. How can he get from the hotel to the airport?", "zh": "他回国的航班星期一下午起飞。从酒店怎么去机场呢？" },
+      { "en": "At the end of the email, there was a phone number.", "zh": "邮件最后有一个电话号码。" },
+      { "en": "So he made another phone call, and Kate answered again.", "zh": "于是他又打了一个电话，接电话的又是 Kate。" },
+      { "en": "\"Is there a shuttle to the airport?\" Lee asked.", "zh": "「有去机场的班车吗？」Lee 问。" },
+      { "en": "\"Yes, there is,\" Kate said. \"It leaves every hour, and it's for hotel guests.\"", "zh": "「有，」Kate 说，「每小时一班，是给酒店客人坐的。」" },
+      { "en": "\"Great. Can I cancel the reservation later?\"", "zh": "「太好了。我以后可以取消预订吗？」" },
+      { "en": "\"Yes, you can cancel it before May 13th.\"", "zh": "「可以，5 月 13 日以前都可以取消。」", "say": "\"Yes, you can cancel it before May thirteenth.\"" },
+      { "en": "Lee said thank you and hung up.", "zh": "Lee 道了谢，挂了电话。" },
+      { "en": "Now he has a room, and the shuttle can take him to the airport on Monday.", "zh": "现在他有了房间，星期一班车也能把他送到机场。" }
+    ]
+  },
+  "output": { "writeTaskId": "wt_s3_book_hotel" }
+}

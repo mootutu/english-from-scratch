@@ -8,8 +8,8 @@
   "softUnlock": { "fails": 2, "days": 7 },
   "sections": [
     { "id": "vocab", "titleZh": "词汇、短语和语块", "skill": "vocab", "count": 50, "draw": { "s1": 5, "s2": 15, "s3": 30 } },
-    { "id": "grammar-core", "titleZh": "核心语法：将来、比较、情态、过去进行、条件、从句", "skill": "grammar", "bank": "s3", "tags": ["future", "comparison", "modal", "past-continuous", "conditional", "relative"], "count": 24, "passSub": 0.65 },
-    { "id": "grammar", "titleZh": "其他语法：冠词、问句、搭配和短语动词", "skill": "grammar", "bank": "s3", "tags": ["article", "question", "adverb", "verb-pattern", "collocation", "negative-question", "phrasal-verb", "connector"], "count": 16, "passSub": 0.65 },
+    { "id": "grammar-core", "titleZh": "核心语法：将来、比较、情态、过去进行、条件句、定语从句", "skill": "grammar", "bank": "s3", "tags": ["future", "comparison", "modal", "past-continuous", "conditional", "relative"], "count": 24, "passSub": 0.65 },
+    { "id": "grammar", "titleZh": "其他语法：冠词、问句、副词、动词用法、搭配、短语动词和话语标记", "skill": "grammar", "bank": "s3", "tags": ["article", "question", "adverb", "verb-pattern", "collocation", "negative-question", "phrasal-verb", "connector"], "count": 16, "passSub": 0.65 },
     { "id": "appropriate", "titleZh": "怎么说更得体", "skill": "appropriate", "bank": "s3", "count": 5 },
     { "id": "listening", "titleZh": "听力：6 段对话", "skill": "dialogue", "bank": "s3", "count": 6, "rate": 0.95 },
     { "id": "reading", "titleZh": "阅读：3 篇短文", "skill": "reading", "bank": "s3", "passages": 3, "count": 15 },

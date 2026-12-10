@@ -1,0 +1,17 @@
+[
+  { "id": "ch_welcome_to_the_team", "en": "Welcome to the team.", "zh": "欢迎加入我们团队。", "say": null, "noteZh": "新同事第一天来上班时说。也可以说 Welcome aboard.（欢迎加入）。对方一般回答 Thanks! I'm happy to be here.", "audio": "chunks/welcome_to_the_team.mp3", "lessonId": "s3-u5-l1" },
+  { "id": "ch_not_at_all", "en": "Not at all.", "zh": "一点也不（介意）。／没关系。", "say": null, "noteZh": "回答 Do you mind…? 时表示「不介意，可以」：Do you mind sitting here? — Not at all. 别照中文「好的」答 Yes，Yes 在这里是「我介意」。", "audio": "chunks/not_at_all.mp3", "lessonId": "s3-u5-l1" },
+  { "id": "ch_let_me_know_if_you_need_anything", "en": "Let me know if you need anything.", "zh": "需要什么就跟我说。", "say": null, "noteZh": "照顾新同事、客人时常说。if 从句用一般现在时（见 if 条件句的语法卡）。对方回答 Thanks, I will.", "audio": "chunks/let_me_know_if_you_need_anything.mp3", "lessonId": "s3-u5-l1" },
+  { "id": "ch_sorry_to_bother_you", "en": "Sorry to bother you.", "zh": "不好意思，打扰一下。", "say": null, "noteZh": "打断别人、找正在忙的人说话时先说这一句，再说正事：Sorry to bother you, Anna. Do you have a minute?", "audio": "chunks/sorry_to_bother_you.mp3", "lessonId": "s3-u5-l2" },
+  { "id": "ch_im_on_it", "en": "I'm on it.", "zh": "我这就去办。", "say": null, "noteZh": "接下任务、表示马上去做时说，同事之间很常用，比只说 OK. 更积极。", "audio": "chunks/im_on_it.mp3", "lessonId": "s3-u5-l2" },
+  { "id": "ch_sounds_like_a_plan", "en": "Sounds like a plan.", "zh": "就这么办吧。／好主意。", "say": null, "noteZh": "同意别人安排的计划时说，比 Sounds good. 多一点「那就这样定了」的意思，口语，很随意。", "audio": "chunks/sounds_like_a_plan.mp3", "lessonId": "s3-u5-l2" },
+  { "id": "ch_practice_makes_perfect", "en": "Practice makes perfect.", "zh": "熟能生巧。", "say": null, "noteZh": "鼓励别人（或自己）多练习时说。practice 在这里是名词「练习」，makes 是「让……变得」。", "audio": "chunks/practice_makes_perfect.mp3", "lessonId": "s3-u5-l3" },
+  { "id": "ch_im_not_a_morning_person", "en": "I'm not a morning person.", "zh": "我早上起不来。／我不是早起的人。", "say": null, "noteZh": "说自己早上没精神、不喜欢早起。反过来说 I'm a morning person.（我喜欢早起）。", "audio": "chunks/im_not_a_morning_person.mp3", "lessonId": "s3-u5-l3" },
+  { "id": "ch_its_worth_it", "en": "It's worth it.", "zh": "值得。", "say": null, "noteZh": "做一件事很辛苦、花钱或花时间，但结果很好，就说 It's worth it. 比如：The class is a lot of work, but it's worth it.", "audio": "chunks/its_worth_it.mp3", "lessonId": "s3-u5-l3" },
+  { "id": "ch_is_anyone_sitting_here", "en": "Is anyone sitting here?", "zh": "这儿有人坐吗？", "say": null, "noteZh": "在食堂、咖啡馆想坐空位时先问一句。对方回答 No, go ahead.（没人，坐吧）或 Sorry, my friend is sitting here.", "audio": "chunks/is_anyone_sitting_here.mp3", "lessonId": "s3-u5-l4" },
+  { "id": "ch_my_treat", "en": "My treat.", "zh": "我请客。", "say": null, "noteZh": "请对方吃饭、喝咖啡时说。也可以说 It's my treat. 对方会说 Thanks! Next time it's my treat.", "audio": "chunks/my_treat.mp3", "lessonId": "s3-u5-l4" },
+  { "id": "ch_im_good_thanks", "en": "I'm good, thanks.", "zh": "我不用了，谢谢。（美式口语）", "say": null, "noteZh": "美式口语里，别人请你吃东西、问你要不要什么时，I'm good. 是「我不用了」，不是「我很好」。也可以说 No, thanks.", "audio": "chunks/im_good_thanks.mp3", "lessonId": "s3-u5-l4" },
+  { "id": "ch_lets_get_started", "en": "Let's get started.", "zh": "我们开始吧。", "say": null, "noteZh": "开会、上课开始时说。和 Let's start. 意思一样，更常用在会议上。", "audio": "chunks/lets_get_started.mp3", "lessonId": "s3-u5-l5" },
+  { "id": "ch_where_were_we", "en": "Where were we?", "zh": "我们刚才说到哪儿了？", "say": null, "noteZh": "休息或被打断以后，想接着刚才的话题时说。", "audio": "chunks/where_were_we.mp3", "lessonId": "s3-u5-l5" },
+  { "id": "ch_lets_call_it_a_day", "en": "Let's call it a day.", "zh": "今天就到这儿吧。", "say": null, "noteZh": "一天的工作或会议结束时说，意思是「今天就做到这里」。call it a day 是固定说法，不是「打电话」。", "audio": "chunks/lets_call_it_a_day.mp3", "lessonId": "s3-u5-l5" }
+]

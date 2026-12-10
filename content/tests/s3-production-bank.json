@@ -1,1 +1,297 @@
-{ "writing": null, "speaking": null }
+{
+  "writing": {
+    "minWords": 60,
+    "targetWords": 70,
+    "maxWords": 90,
+    "checklist": [
+      { "id": "greeting", "zh": "称呼单独一行，名字后面用英文逗号：Hi Nina,", "auto": "greeting" },
+      { "id": "subject", "zh": "写了主题，几个词就够，一看就知道邮件说什么", "auto": "subject" },
+      { "id": "purpose", "zh": "第一段就说清楚写信的目的：发出邀请；回复时先道谢，再说能不能去", "auto": null },
+      { "id": "details", "zh": "细节写清楚了：哪天、几点、在哪儿；回复时回答了对方问你的事", "auto": null },
+      { "id": "polite", "zh": "邀请、接受或婉拒用了得体的说法（Would you like to…? / I'd love to… / I'm afraid I can't…），婉拒时说了理由", "auto": null },
+      { "id": "future", "zh": "说计划和安排用对了将来的说法（going to / I'm + -ing / I'll）", "auto": null },
+      { "id": "closing", "zh": "结束语（Best, / See you, / Thanks,）单独一行，下一行写你的名字", "auto": "closing" },
+      { "id": "mechanics", "zh": "句首和 I 大写，全部用英文标点，每句末尾都有标点", "auto": "mechanics" }
+    ],
+    "prompts": [
+      {
+        "id": "s3w-invite-1", "kind": "invite",
+        "titleEn": "A day at the nature park", "titleZh": "约朋友去自然公园",
+        "promptZh": "这个星期六你想去城外的自然公园走走。写 60–90 词给你的语伴 Nina：邀请她一起去；说清楚几点、在哪儿见面、怎么去；提一个建议（走哪条路、中午吃什么、下雨怎么办都可以）；问她能不能来，最后说一句友好的话。",
+        "email": { "to": "Nina", "subject": "Nature park on Saturday?", "requireSubject": true },
+        "incoming": null,
+        "anchors": {
+          "fail": {
+            "en": "nina，this saturday i go to nature park. you come with me. we take bus in the morning. the park is very beautiful and have many animal, we can see red panda. we eat lunch there. tell me ok or not。\nLee",
+            "noteZh": "想做的事说清楚了，可是还不像一封得体的邀请邮件。① 第一行写 Hi Nina,（英文逗号），最后写 Best, 再换一行写名字。② 句首和 i 都要大写：This、I、You、We、The；，和 。是中文标点，换成英文的 , 和 .。③ you come with me 和 tell me ok or not 像在下命令，邀请要说 Would you like to come with me?；计划用 I'm going to…。④ 没写几点、在哪儿见面；the park have many animal 要改成 The park has a lot of animals.。"
+          },
+          "pass": {
+            "en": "Hi Nina,\n\nWould you like to go to the nature park with me this Saturday? I'm going to take the bus at nine in the morning. It stops near the park gate.\n\nWe can walk on the Lake Path because it has the best views. How about having lunch near the lake?\n\nPlease tell me if you can come.\n\nBest,\nLee",
+            "noteZh": "达标：称呼、主题、结束语和名字都在，标点全是英文的；第一句就用 Would you like to…? 发出邀请；用 going to 说了计划，How about + -ing 提了建议。还可以更好：写清楚在哪儿见面，加一句下雨怎么办（If it rains, …），结尾用 I'm looking forward to it. 代替 Please tell me…，语气更热情。"
+          },
+          "good": {
+            "en": "Hi Nina,\n\nWould you like to come to the nature park with me this Saturday? I'm taking the 9:00 bus from the city center, and it takes about an hour.\n\nThe Lake Path isn't as steep as the Mountain Path, and it has the best views. Why don't we bring some fruit and have lunch by the lake? If it rains, we'll go on Sunday instead.\n\nCan you meet me at the bus stop at 8:45? I'm really looking forward to it!\n\nBest,\nLee",
+            "noteZh": "优秀：开头发出邀请，中间写清楚时间、地点和怎么去，最后约好见面的地方；I'm taking the 9:00 bus 说已经定好的安排，If it rains, we'll… 想到了下雨的情况；用 not as…as 和最高级说明为什么选湖边那条路，Why don't we…? 提建议很自然；结尾一句 I'm really looking forward to it! 很友好。"
+          }
+        }
+      },
+      {
+        "id": "s3w-invite-2", "kind": "invite",
+        "titleEn": "Hot pot with a new colleague", "titleZh": "请新同事吃火锅",
+        "promptZh": "新同事 Tom 刚从旧金山来成都。你和 Anna 打算这个星期五下班后去吃火锅。写 60–90 词给 Tom：邀请他一起去；说清楚几点、在哪家店、怎么过去；问他能不能吃辣（或者问他想吃什么）；最后说一句友好的话。",
+        "email": { "to": "Tom", "subject": "Hot pot on Friday?", "requireSubject": true },
+        "incoming": null,
+        "anchors": {
+          "fail": {
+            "en": "Tom,\nI invite you eat hot pot on Friday. Hot pot is very spicy but very delicious, you must try it. We go at 6:30. I will order everything for you. You can come?\nLee",
+            "noteZh": "热情是有的，可是不够礼貌，也太短（不到 40 词）。① 第一行写 Hi Tom,，最后写 Best, 再换一行写名字，主题也别忘了。② I invite you eat… 不是英语的说法，邀请要说 Would you like to have hot pot with us on Friday?；you must try it 和 I will order everything for you 太强硬，可以问 Can you eat spicy food?。③ You can come? 的语序不对，写成 Can you come?。④ 没写在哪家店、怎么过去；两句话不能只用逗号连起来，中间用 so 或者分成两句。"
+          },
+          "pass": {
+            "en": "Hi Tom,\n\nAnna and I are going to have hot pot after work on Friday. Would you like to join us? The restaurant is on Green Street, near the subway station. It's the most popular hot pot place in the city. We're meeting there at 6:30.\n\nCan you eat spicy food? We can order a mild pot, too.\n\nPlease let me know by Thursday.\n\nBest,\nLee",
+            "noteZh": "达标：格式和标点都对；用 going to 和 We're meeting 说了计划和约好的时间，Would you like to join us? 发出邀请；问了 Tom 能不能吃辣，还想到了微辣的锅。还可以更好：第一句先欢迎他，说清楚怎么过去（We can take the subway together.），结尾加一句 I'm looking forward to it.。"
+          },
+          "good": {
+            "en": "Hi Tom,\n\nWelcome to Chengdu! Anna and I are going to have hot pot after work on Friday. Would you like to join us?\n\nThe restaurant on Green Street is the most popular hot pot place in the city, so I'm going to make a reservation for 6:30. We can take the subway there together after work.\n\nCan you eat spicy food? If it's too hot for you, we'll order a mild pot, too.\n\nSee you on Friday,\nLee",
+            "noteZh": "优秀：先欢迎，再邀请，然后把时间、地点和怎么过去都写清楚了；用最高级说明为什么选这家店，用 so 连出订位的计划；If it's too hot for you, we'll… 想得很周到；问题 Can you eat spicy food? 礼貌又好回答。结束语 See you on Friday, 单独一行，下面写名字。"
+          }
+        }
+      },
+      {
+        "id": "s3w-invite-3", "kind": "invite",
+        "titleEn": "My birthday dinner", "titleZh": "请朋友来过生日",
+        "promptZh": "下个星期六是你的生日，你打算在家做饭，请几个朋友来。写 60–90 词给 Mia：邀请她来；说清楚日期、几点、你家在哪儿、还有谁来；告诉她要不要带东西，再问她一个问题（比如那天晚上要不要上班）；最后说一句友好的话。",
+        "email": { "to": "Mia", "subject": "My birthday dinner on Saturday", "requireSubject": true },
+        "incoming": null,
+        "anchors": {
+          "fail": {
+            "en": "Hi Mia\nNext saturday is my birthday. I want you come to my home eat dinner. Many friends come. You must bring a gift！ My home is near the subway, you can find it. Come at 7 o'clock.\nBest\nLee",
+            "noteZh": "邀请的意思有了，可是语气和格式都还要改。① Hi Mia 和 Best 后面都要加英文逗号。② saturday 要大写成 Saturday；！是中文感叹号，换成 !。③ I want you come… 和 You must bring a gift! 太直接，甚至有点失礼，邀请要说 Would you like to come to my birthday dinner?，要不要带东西可以说 You don't have to bring anything.。④ Many friends come. 没说清楚还有谁，可以写 Nina and Ben are coming, too.；也没有问她问题，结尾少了一句友好的话。"
+          },
+          "pass": {
+            "en": "Hi Mia,\n\nMy birthday is next Saturday, and I'm having a small dinner at my place. Would you like to come? Dinner is at seven, and Nina and Ben are coming, too.\n\nMy apartment is near Green Street subway station. It's only a short walk from the station. You don't have to bring anything.\n\nAre you working that night? I hope you can come!\n\nBest,\nLee",
+            "noteZh": "达标：格式和标点都对；用 I'm having… 和 are coming 说已经定好的安排，Would you like to come? 发出邀请；时间、地点、还有谁来都写了，也问了她那天要不要上班。还可以更好：用 going to 或 I'll 说说你打算做什么菜、怎么把地址给她，最后用 I'm looking forward to it. 收尾。"
+          },
+          "good": {
+            "en": "Hi Mia,\n\nMy birthday is next Saturday, and I'm going to cook dinner for some friends at my place. Would you like to come?\n\nDinner starts at seven. Nina and Ben are coming, too. My apartment is five minutes from Green Street subway station, and I'll send you the address.\n\nYou don't have to bring anything. Are you working that night?\n\nI'm really looking forward to it.\n\nBest,\nLee",
+            "noteZh": "优秀：开头一句就说清楚为什么写信、请她做什么；going to 说打算，are coming 说定好的安排，I'll send you the address 是当场答应的事，三种将来说法都用对了；You don't have to bring anything. 让对方放心；问她那天要不要上班，很体贴；最后一句友好的话收尾。"
+          }
+        }
+      },
+      {
+        "id": "s3w-reply-1", "kind": "reply",
+        "titleEn": "Lunch with Anna's parents", "titleZh": "和 Anna 的爸妈吃午饭",
+        "promptZh": "Anna 的爸妈要从芝加哥来成都，她请你星期天一起吃午饭（邮件在上面）。写 60–90 词回复她：先道谢，接受邀请；问一两个问题（比如餐厅在哪儿、她爸妈能不能吃辣）；主动说一件你能做的事（比如带点东西，或者饭后带他们去哪儿走走）；最后说你很期待。",
+        "email": { "to": "Anna", "subject": null, "requireSubject": true },
+        "incoming": {
+          "from": "Anna",
+          "subject": "Lunch with my parents on Sunday",
+          "body": [
+            "Hi Lee,",
+            "My parents are visiting from Chicago next week!",
+            "On Sunday, we're going to have lunch at a Sichuan restaurant near my place.",
+            "Would you like to join us? My parents want to meet my friends in Chengdu.",
+            "Lunch is at 12:30. Can you come?",
+            "Best,",
+            "Anna"
+          ]
+        },
+        "anchors": {
+          "fail": {
+            "en": "Anna，Thank you. I very want to come. Your parents is from Chicago, Chicago is more big than Chengdu? I eat spicy food every day, no problem. See you sunday。\nLee",
+            "noteZh": "看得出你想去，可是还不是一封得体的回复。① 第一行写 Hi Anna,（英文逗号），最后写 Best, 再换一行写名字，主题可以写 Re: Lunch with my parents on Sunday。② 接受邀请说 Thanks for the invitation. I'd love to join you.，不说 I very want to come.。③ Your parents is → Your parents are；more big → bigger，问题也和午饭没关系。④ 没有回答时间，也没问餐厅在哪儿；sunday 要大写，，和 。换成英文标点。"
+          },
+          "pass": {
+            "en": "Hi Anna,\n\nThanks for the invitation. I'd love to have lunch with you and your parents on Sunday. Lunch at 12:30 is fine for me, and I'm free all day on Sunday.\n\nWhere is the restaurant? Is it near the subway station? Do your parents like spicy food?\n\nPlease say hello to them for me. I'm really looking forward to meeting them.\n\nBest,\nLee",
+            "noteZh": "达标：先道谢，再用 I'd love to… 接受，回答了 12:30 可以；问题的语序都对；结尾说很期待见到她爸妈。还可以更好：主动说一件你能做的事，比如 I'll bring… 或 After lunch, I could show them around…，回复会更热情、更具体。"
+          },
+          "good": {
+            "en": "Hi Anna,\n\nThanks so much for the invitation. I'd love to meet your parents, and 12:30 on Sunday works for me.\n\nWhere is the restaurant? I'm going to take the subway, so I'll meet you there. Can your parents eat spicy food?\n\nAfter lunch, I could show them around the old streets near the river. I'll bring a small gift from Chengdu, too.\n\nI'm really looking forward to it!\n\nBest,\nLee",
+            "noteZh": "优秀：道谢、接受、确认时间，一句话就说清楚了；问了地点和能不能吃辣，两个问题都实用；I'm going to take the subway 说打算，I'll meet you there / I'll bring… 主动安排和帮忙，I could show them around… 提了一个贴心的建议；最后一句很热情。"
+          }
+        }
+      },
+      {
+        "id": "s3w-reply-2", "kind": "reply",
+        "titleEn": "Sorry, I can't come", "titleZh": "婉拒一次爬山的邀请",
+        "promptZh": "Ben 请你星期六和他、Tom 一起去青城山（邮件在上面），可是那天你表哥（或表姐）结婚，你去不了。写 60–90 词回复他：先道谢，礼貌地婉拒并说明理由；再提一个别的时间一起去；最后祝他们玩得开心。",
+        "email": { "to": "Ben", "subject": null, "requireSubject": true },
+        "incoming": {
+          "from": "Ben",
+          "subject": "Hiking on Saturday?",
+          "body": [
+            "Hi Lee,",
+            "Tom and I are going to Qingcheng Mountain this Saturday.",
+            "We're taking the early train at 7:00, and we're coming back in the evening.",
+            "The forecast says it's going to be sunny. Would you like to come with us?",
+            "See you,",
+            "Ben"
+          ]
+        },
+        "anchors": {
+          "fail": {
+            "en": "Ben，Saturday I can't go. I have a wedding. Maybe next time.\nLee",
+            "noteZh": "太短（十几个词），读起来也有点冷淡。① 第一行写 Hi Ben,，最后写 Best, 再换一行写名字，主题写 Re: Hiking on Saturday?。② 先道谢：Thanks for the invitation.；婉拒用 I'd love to, but I'm afraid I can't.，比直接说 I can't go 客气。③ 理由说清楚：是谁的婚礼、你那天要做什么（My cousin's wedding is on Saturday.）。④ Maybe next time. 可以说得更具体：提一个别的时间，再祝他们玩得开心。"
+          },
+          "pass": {
+            "en": "Hi Ben,\n\nThanks so much for asking me. I'd love to go, but I'm afraid I can't. My cousin's wedding is on Saturday. It starts at ten in the morning, so I'm going to be with my family all day.\n\nCould we go hiking together next month?\n\nHave a great time with Tom, and take a lot of photos!\n\nBest,\nLee",
+            "noteZh": "达标：先道谢，再用 I'd love to, but I'm afraid I can't. 婉拒，理由说清楚了；提了下个月再一起去，最后祝他们玩得开心。还可以更好：把别的时间说具体（哪个周末），再加一个建议，比如这次坐缆车上山。"
+          },
+          "good": {
+            "en": "Hi Ben,\n\nThanks for the invitation. I'd love to come, but I'm afraid I can't make it this Saturday. My cousin's wedding is on Saturday, and I'm helping my family all day.\n\nWhy don't we go together next month? I'm free on the weekend of June 21. If you like, we could take the cable car to the top this time.\n\nHave a great time, and take a lot of photos!\n\nBest,\nLee",
+            "noteZh": "优秀：道谢、婉拒、说理由，一步一步很得体；I'm helping my family 说已经定好的安排；Why don't we…? 提了一个具体的日期，we could… 又加了一个有意思的建议，对方很容易回复；结尾的祝福让婉拒听起来一点也不冷淡。"
+          }
+        }
+      },
+      {
+        "id": "s3w-reply-3", "kind": "reply",
+        "titleEn": "A new time for the language exchange", "titleZh": "语言交换换个时间",
+        "promptZh": "你的语伴 Nina 这周四去不了，问你周末能不能见面，让你来选时间和地点（邮件在上面）。写 60–90 词回复她：说你哪天、几点可以；提一个见面的地方并说为什么；说说这次你想练什么；再问她一个问题，最后说一句友好的话。",
+        "email": { "to": "Nina", "subject": null, "requireSubject": true },
+        "incoming": {
+          "from": "Nina",
+          "subject": "Language exchange this week",
+          "body": [
+            "Hi Lee,",
+            "I'm afraid I can't meet on Thursday evening this week. I have to work late.",
+            "Could we meet on the weekend instead? I'm free on Saturday afternoon and Sunday morning.",
+            "Where would you like to meet? You can choose this time!",
+            "Talk soon,",
+            "Nina"
+          ]
+        },
+        "anchors": {
+          "fail": {
+            "en": "Hi nina\nok saturday. We meet at coffee shop, 3 o'clock. i want practice english speaking。you can?\nLee",
+            "noteZh": "时间和地点有了，可是太短，格式和语气也要改。① Hi Nina,：名字大写，后面加英文逗号；最后写 See you, 再换一行写名字；主题写 Re: Language exchange this week。② 句首和 i 要大写：OK、I、You；。是中文句号。③ We meet at… 像在下命令，提议用 How about meeting at…? 或 Why don't we meet…?；是哪家咖啡店也没说。④ i want practice 少了 to：I'd like to practice…；you can? 的语序不对，写成 Is that OK with you?。"
+          },
+          "pass": {
+            "en": "Hi Nina,\n\nNo problem at all. I'm going to the gym on Sunday morning, so Saturday afternoon is better for me. How about meeting at three at the coffee shop near Green Street subway station?\n\nThis time, I'd like to practice talking about my business trip, because I'm giving a presentation next week.\n\nIs that time OK with you?\n\nSee you,\nLee",
+            "noteZh": "达标：一开头就回答了哪天可以，还用现在进行时 I'm going to the gym 说了星期天已经定好的安排；How about + -ing 提了时间和地点；说了想练什么、为什么（I'm giving a presentation 是定好的安排）；最后问 Is that OK with you?。还可以更好：说说为什么选那家咖啡店，结尾加一句 I'm looking forward to it.。"
+          },
+          "good": {
+            "en": "Hi Nina,\n\nNo problem. I hope you're not too tired after work! Saturday afternoon works for me. Why don't we meet at three at the coffee shop near Green Street? It's quieter than the one by your office.\n\nI'm giving a presentation next week, so I'd like to practice it with you. Could you listen and help me with my English?\n\nSee you on Saturday,\nLee",
+            "noteZh": "优秀：先体贴地回应对方，再给出具体的时间和地点，还用比较级说明为什么选那家咖啡店；I'm giving a presentation 说定好的安排，so 连出想练什么；Could you…? 礼貌地请她帮忙；结束语 See you on Saturday, 既是结尾，也再确认了一次时间。"
+          }
+        }
+      }
+    ]
+  },
+  "speaking": {
+    "readAloud": [
+      { "id": "s3s-r01", "en": "I'm going to visit my grandparents in the countryside this weekend.", "zh": "这个周末我打算去乡下看爷爷奶奶。", "say": null, "focusZh": "going to 弱读 /ˈɡoʊɪŋ tə/，重音落在计划里的实词上：I'm going to VISit my GRANDparents ｜ in the COUNtryside this WEEKend." },
+      { "id": "s3s-r02", "en": "I'm meeting a client on Thursday, so I can't make it.", "zh": "星期四我要见客户，所以去不了。", "say": null, "focusZh": "按意群停顿：I'm MEETing a CLIent ｜ on THURSday, ｜ so I CAN'T make it. can't /kænt/ 要读重、读满。" },
+      { "id": "s3s-r03", "en": "I'd love to come, but I'm afraid I'm busy that night.", "zh": "我很想去，可是那天晚上恐怕没空。", "say": null, "focusZh": "I'd LOVE to come 重读 love，语气热情；but 后面放慢：I'm aFRAID I'm BUSy that NIGHT，句末柔和地降调。" },
+      { "id": "s3s-r04", "en": "Why don't we go to the night market after work?", "zh": "我们下班后去夜市怎么样？", "say": null, "focusZh": "Why don't we 读得轻快，重音在 NIGHT market 和 WORK 上（night market 是复合名词，重音落在前一个词）；建议的语气友好，句末用降调，不是真的在问「为什么」。" },
+      { "id": "s3s-r05", "en": "This phone is cheaper than that one, but the screen is smaller.", "zh": "这部手机比那部便宜，可是屏幕小一些。", "say": null, "focusZh": "than 弱读 /ðən/，-er 读 /ər/；this 和 that 是对比，都要重读：THIS phone is CHEAPer than THAT one, ｜ but the SCREEN is SMALLer." },
+      { "id": "s3s-r06", "en": "Chengdu isn't as cold as Chicago in the winter.", "zh": "成都的冬天没有芝加哥冷。", "say": null, "focusZh": "两个 as 都弱读 /əz/，重音在 ISN'T、COLD 和 chiCAgo 上：Chengdu ISN'T as COLD as chiCAgo in the WINter.（Chicago 读 /ʃɪˈkɑːɡoʊ/，重音在第二个音节）" },
+      { "id": "s3s-r07", "en": "Would you like the blue one or the black one?", "zh": "你要蓝色的那个还是黑色的那个？", "say": null, "focusZh": "选择疑问句：the BLUE one 用升调 ↗，or the BLACK one 用降调 ↘；one 读得轻。" },
+      { "id": "s3s-r08", "en": "Hi, this is Lee. Can I speak to Tom, please?", "zh": "你好，我是 Lee。请问 Tom 在吗？", "say": null, "focusZh": "电话开头：this is LEE 降调说清自己是谁；Can I SPEAK to TOM, please? 用升调，can 弱读 /kən/。" },
+      { "id": "s3s-r09", "en": "I was taking a shower when the hot water stopped.", "zh": "我正在洗澡，热水突然停了。", "say": null, "focusZh": "was 弱读 /wəz/，-ing 动词和名词重读：I was TAKing a SHOWer ｜ when the HOT WAter STOPPED." },
+      { "id": "s3s-r10", "en": "When I got to the hotel, it was raining hard.", "zh": "我到酒店的时候，雨下得很大。", "say": null, "focusZh": "从句末尾用升调表示「还没说完」：When I GOT to the hoTEL, ↗ ｜ it was RAINing HARD. ↘" },
+      { "id": "s3s-r11", "en": "You should drink a lot of water and get some rest.", "zh": "你应该多喝水，多休息。", "say": null, "focusZh": "should 弱读 /ʃəd/，l 不发音；重音在 DRINK、WAter 和 REST 上，a lot of 连读 /əˈlɑːtəv/。" },
+      { "id": "s3s-r12", "en": "You don't have to pay today, but you can't use your phone here.", "zh": "你今天不用付钱，可是这里不许用手机。", "say": null, "focusZh": "don't HAVE to（have 读 /hæf/）和 CAN'T /kænt/ 都要重读，两种意思（不必 / 不许）才分得清：You don't HAVE to PAY today, ｜ but you CAN'T USE your PHONE here." },
+      { "id": "s3s-r13", "en": "If you go to bed early, you'll feel much better tomorrow.", "zh": "如果你早点睡，明天会感觉好得多。", "say": null, "focusZh": "If 从句末尾升调、稍停：If you go to BED EARly, ↗ ｜ you'll FEEL much BETter toMORrow. ↘ you'll 缩读成 /jʊl/。" },
+      { "id": "s3s-r14", "en": "Who knows the client? Tom does. He's in charge of the project.", "zh": "谁认识这个客户？Tom 认识。他负责这个项目。", "say": null, "focusZh": "主语疑问句短、没有 do：WHO KNOWS the CLIent?；回答 TOM does 重读 Tom；in CHARGE of the PROject，of 弱读 /əv/。" },
+      { "id": "s3s-r15", "en": "Don't you eat spicy food? No, I don't. It's bad for my stomach.", "zh": "你不吃辣吗？对，我不吃，吃辣对我的胃不好。", "say": null, "focusZh": "否定疑问句表示惊讶，用升调：Don't you EAT SPIcy food? ↗；回答 No, I DON'T. 重读 don't，降调。" },
+      { "id": "s3s-r16", "en": "Let's take a short break and make a decision after lunch.", "zh": "我们先休息一会儿，午饭后再做决定。", "say": null, "focusZh": "搭配里动词轻、名词重，a 弱读 /ə/：take a SHORT BREAK ｜ and make a deCIsion after LUNCH." },
+      { "id": "s3s-r17", "en": "The man who's talking to Ben is my new colleague, Tom.", "zh": "在和 Ben 说话的那个人是我的新同事 Tom。", "say": null, "focusZh": "who 从句和前面的名词连成一个意群，中间不停：the MAN who's TALKing to BEN ｜ is my new COLleague, TOM." },
+      { "id": "s3s-r18", "en": "A red panda is a shy animal that lives in the forest.", "zh": "小熊猫是一种住在森林里、很怕生的动物。", "say": null, "focusZh": "从句里的 that 弱读 /ðət/，和前面的 animal 连成一个意群，中间不停：a RED PANda is a SHY ANimal that LIVES in the FORest." },
+      { "id": "s3s-r19", "en": "It'll probably rain on Saturday, so we could go on Sunday instead.", "zh": "星期六很可能下雨，所以我们可以改到星期天去。", "say": null, "focusZh": "it'll 读 /ˈɪtəl/，probably 美式口语常读 /ˈprɑːbli/：it'll PROBably RAIN on SATurday, ｜ so we could GO on SUNday inSTEAD." },
+      { "id": "s3s-r20", "en": "Turn it off, wait a minute, and turn it back on.", "zh": "把它关掉，等一分钟，再重新打开。", "say": null, "focusZh": "短语动词的重音落在小品词上，代词 it 弱读夹在中间：turn it OFF, ｜ wait a MINute, ｜ and turn it back ON." },
+      { "id": "s3s-r21", "en": "Actually, I called the hotel and booked a room in English.", "zh": "其实，我是用英语打电话订的房间。", "say": null, "focusZh": "Actually 自成一个意群，后面稍停：ACtually, ｜ I CALLED the hoTEL and BOOKED a ROOM in ENGlish." },
+      { "id": "s3s-r22", "en": "By the way, are you free for dinner next Friday?", "zh": "对了，你下周五有空一起吃晚饭吗？", "say": null, "focusZh": "By the WAY 后面停一下，表示换个话题；一般疑问句用升调：are you FREE for DINner next FRIday? ↗" }
+    ],
+    "situations": [
+      {
+        "id": "s3s-s01",
+        "situationZh": "你的语伴 Nina 请你这个星期六一起去看电影。你很想去。接受邀请，再问一个问题（几点、在哪儿见面）。",
+        "prompt": "Are you free on Saturday? Would you like to see a movie with me?",
+        "say": null,
+        "hintsZh": ["先接受：I'd love to! / That sounds great!", "问时间：What time does the movie start?", "约地方：Why don't we meet in front of the theater?"],
+        "checklistZh": ["用 I'd love to… 接受，语气热情", "问了一个问题，语序正确", "提了见面的时间或地点"],
+        "sample": { "en": "I'd love to! What time does the movie start? Why don't we meet in front of the theater?", "zh": "我很想去！电影几点开始？我们在电影院门口见面怎么样？" }
+      },
+      {
+        "id": "s3s-s02",
+        "situationZh": "Ben 请你星期天上午去打羽毛球，可是那天你要去看爸妈。礼貌地婉拒，说明理由，再提一个别的时间。",
+        "prompt": "Do you want to play badminton on Sunday morning?",
+        "say": null,
+        "hintsZh": ["先道谢：Thanks for asking.", "婉拒：I'm afraid I can't.", "理由用现在进行时说安排：I'm visiting my parents on Sunday.", "换个时间：How about next Saturday?"],
+        "checklistZh": ["没有直接说 No，用了 I'm afraid I can't", "说了理由", "提了一个别的时间"],
+        "sample": { "en": "Thanks for asking, but I'm afraid I can't. I'm visiting my parents on Sunday. How about next Saturday?", "zh": "谢谢你叫我，可是恐怕不行。星期天我要去看爸妈。下星期六怎么样？" }
+      },
+      {
+        "id": "s3s-s03",
+        "situationZh": "你在商店买行李箱，店员问你要灰色的还是黑色的。选一个，用比较级说出理由。",
+        "prompt": "Which one would you like, the gray one or the black one?",
+        "say": null,
+        "hintsZh": ["说你要哪个：I'll take the gray one, please.", "比较：It's lighter than the black one.", "再加一个理由：and it's cheaper, too."],
+        "checklistZh": ["用 the + 颜色 + one 说出你的选择", "至少用了一个比较级", "说了 please，语气礼貌"],
+        "sample": { "en": "I'll take the gray one, please. It's lighter than the black one, and it's cheaper, too.", "zh": "我要灰色的那个，谢谢。它比黑色的轻，也更便宜。" }
+      },
+      {
+        "id": "s3s-s04",
+        "situationZh": "你打电话到旧金山的 Park Hotel 订房，前台接了电话。说你想订一间单人房，住这个星期五和星期六两晚，再问房价包不包括早餐。",
+        "prompt": "Good afternoon, Park Hotel. This is Kate. How can I help you?",
+        "say": null,
+        "hintsZh": ["说来意：I'd like to book a single room, please.", "说日期：for two nights, this Friday and Saturday", "问问题：Does the price include breakfast?"],
+        "checklistZh": ["用 I'd like to… 说明来意", "说清楚房型和住几晚", "问题的语序正确：Does… include…?"],
+        "sample": { "en": "Hi, I'd like to book a single room for two nights, this Friday and Saturday. Does the price include breakfast?", "zh": "你好，我想订一间单人房，住两晚，这个星期五和星期六。房价包括早餐吗？" }
+      },
+      {
+        "id": "s3s-s05",
+        "situationZh": "你感冒了，去诊所看病。医生问你哪里不舒服。说说你的症状、什么时候开始的，再问医生你该怎么做。",
+        "prompt": "Hello. What's the problem today?",
+        "say": null,
+        "hintsZh": ["症状：I have a sore throat and a bad cough.", "什么时候开始：It started on Monday.", "问建议：Should I take some medicine?"],
+        "checklistZh": ["至少说了两个症状", "说了什么时候开始的（用过去时）", "用 Should I…? 问了医生的建议"],
+        "sample": { "en": "I have a sore throat and a bad cough, and I had a fever last night. It started on Monday. Should I take some medicine?", "zh": "我喉咙疼，咳得厉害，昨晚还发烧了。是星期一开始的。我该吃点药吗？" }
+      },
+      {
+        "id": "s3s-s06",
+        "situationZh": "你发烧了，今天去不了公司。给同事 Anna 打电话请病假：说你今天来不了、为什么，医生怎么说，再请她帮你一个忙。",
+        "prompt": "Hello, this is Anna.",
+        "say": null,
+        "hintsZh": ["开头：Hi Anna, it's Lee.", "请假：I'm afraid I can't come in today.", "医嘱：The doctor says I have to stay home.", "请她帮忙：Could you tell Tom about the meeting?"],
+        "checklistZh": ["用 I'm afraid I can't come in today. 开口", "用 have to 说了医生的要求", "用 Could you…? 礼貌地请她帮忙"],
+        "sample": { "en": "Hi Anna, it's Lee. I'm afraid I can't come in today. I have a fever, and the doctor says I have to stay home. Could you tell Tom about the meeting?", "zh": "你好 Anna，我是 Lee。我今天恐怕来不了了。我发烧了，医生说我得在家待着。你能跟 Tom 说一下开会的事吗？" }
+      },
+      {
+        "id": "s3s-s07",
+        "situationZh": "新同事 Tom 第一天上班，他问你介不介意带他在公司里转转。你很乐意。回答他，再介绍一两个地方。",
+        "prompt": "Do you mind showing me around the office?",
+        "say": null,
+        "hintsZh": ["同意时别说 Yes（那是「介意」），说 Not at all. / Sure, no problem.", "介绍地方：This is the cafeteria. The printer is next to my desk.", "最后：Let me know if you need anything."],
+        "checklistZh": ["用 Not at all. 或 Sure, no problem. 表示不介意", "介绍了至少一个地方", "最后说了一句友好的话"],
+        "sample": { "en": "Not at all. This is the cafeteria, and the printer is next to my desk. Let me know if you need anything.", "zh": "一点也不介意。这是食堂，打印机在我桌子旁边。需要什么就跟我说。" }
+      },
+      {
+        "id": "s3s-s08",
+        "situationZh": "你和 Ben 约好星期六去爬山，可是天气预报说星期六很可能下雨。Ben 问你还去不去。说说天气，再提一个办法。",
+        "prompt": "Are we still going hiking on Saturday?",
+        "say": null,
+        "hintsZh": ["说不确定：I'm not sure.", "说可能性：It'll probably rain on Saturday.", "用 if 提办法：If it rains, why don't we go on Sunday instead?"],
+        "checklistZh": ["用 will probably 或 could 说了可能性", "if 从句用一般现在时（If it rains），不说 If it will rain", "提了一个办法"],
+        "sample": { "en": "I'm not sure. The forecast says it'll probably rain on Saturday. If it rains, why don't we go on Sunday instead?", "zh": "我不确定。天气预报说星期六很可能下雨。如果下雨，我们改到星期天去怎么样？" }
+      },
+      {
+        "id": "s3s-s09",
+        "situationZh": "在一个周末聚会上，Mia 问你正在和 Anna 说话的那个女人是谁。告诉她那是 Kate，用 who 从句说说她是做什么的，再主动给她们介绍。",
+        "prompt": "Who's the woman who's talking to Anna?",
+        "say": null,
+        "hintsZh": ["说是谁：That's Kate.", "用 who 从句描述：She's the woman who works at the Park Hotel in San Francisco.", "主动介绍：Come on, I'll introduce you."],
+        "checklistZh": ["说出了她的名字", "用 who 从句说了她是做什么的", "用 I'll… 主动帮忙介绍"],
+        "sample": { "en": "That's Kate. She's the woman who works at the Park Hotel in San Francisco. She's Tom's friend. Come on, I'll introduce you.", "zh": "那是 Kate，就是在旧金山 Park Hotel 工作的那位，她是 Tom 的朋友。走，我给你介绍一下。" }
+      },
+      {
+        "id": "s3s-s10",
+        "situationZh": "同事 Anna 的电脑出了问题，马上要开视频会议了，她来问你怎么办。给她一两个建议。",
+        "prompt": "My computer isn't working, and I have a video call in ten minutes. What should I do?",
+        "say": null,
+        "hintsZh": ["先让她别着急：Don't worry.", "短语动词：Turn it off and turn it back on.", "再给一个办法：If that doesn't work, call Tom."],
+        "checklistZh": ["用了 turn it off / turn it back on 这样的短语动词，it 放在中间", "给了至少两个建议", "语气轻松，能让对方放心"],
+        "sample": { "en": "Don't worry. Turn it off and turn it back on. If that doesn't work, you could use my computer for the call.", "zh": "别着急。先关机再重新打开。如果还不行，你可以用我的电脑开会。" }
+      }
+    ]
+  }
+}

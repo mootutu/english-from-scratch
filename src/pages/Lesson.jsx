@@ -26,6 +26,7 @@ import {
   s2CourseComplete,
   s2Unlocked,
   s3CourseComplete,
+  s3UnitComplete,
   s3Unlocked,
   stageOfLessonId,
   startLesson,
@@ -756,7 +757,7 @@ function LessonSummary({ lesson, final, stars, progress, onRestart }) {
         {moreComing && (
           <p className="muted">
             {stage === 3
-              ? '这是 S3 目前上线的最后一课，后面的单元正在制作。这段时间每天做复习，读一读读物。'
+              ? `这是 S3 目前上线的最后一课，${s3UnitComplete(lesson.unit) ? '后面的单元' : '这个单元后面的课'}正在制作。这段时间每天做复习，读一读读物。`
               : `这是 S${stage} 目前上线的最后一课，后面的课正在制作。这段时间每天做复习${stage === 2 ? '，读一读故事' : ''}。`}
           </p>
         )}
@@ -768,7 +769,11 @@ function LessonSummary({ lesson, final, stars, progress, onRestart }) {
               : '建议明天先做复习，再去参加。'}
           </p>
         )}
-        {gatePassed && <p className="muted">S{stage} 的课都学完了，S{stage} 关卡你也已经通过。</p>}
+        {gatePassed && (
+          <p className="muted">
+            S{stage} 的课都学完了，S{stage} 关卡你也已经通过。{stage === 3 ? 'S4 正在制作，这段时间每天做复习、读一篇读物。' : ''}
+          </p>
+        )}
         {quizNext && (
           <p className="muted">
             第 {quiz.unit} 单元学完了。有一个约 {quiz.minutes || 10} 分钟的单元小测，选做，不影响往下学

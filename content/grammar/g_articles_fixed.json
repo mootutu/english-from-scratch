@@ -1,0 +1,37 @@
+{
+  "id": "g_articles_fixed",
+  "stage": 3,
+  "titleZh": "冠词（四）：go to work、by bus、have lunch 为什么没有冠词",
+  "titleEn": "No article: go to work, by bus, have lunch",
+  "explainZh": [
+    "这些说法 S1–S2 早就会说了：go to work, go to bed, go home, have lunch, by bus, at home（见「a 和 the：第一次提到、再次提到和泛指」「介词进阶：on Monday morning、next week 和 by bus」，以及「冠词（三）：泛指不加冠词，独一无二用 the」）。这张卡不教新说法，而是讲为什么这里不加 a / the，以及加了以后意思怎么变。",
+    "说的是「去做那件事」，不是去某个具体的地方，就不加冠词：go to work（去上班）、go to school（去上学）、go to class（去上课）、go to bed（去睡觉），在那儿做事就是 at work（在上班）、at school（在上学）、at home（在家）。说的是那个地方本身时才加 the：go to the office（去办公室）、Is the college near here?（那所大学在这附近吗？）。",
+    "早饭、午饭、晚饭说的是吃饭这件事，不加冠词：have breakfast, have lunch at work, after dinner。前面加了形容词，说的是「一顿……的饭」时，才用 a：We had a big lunch.",
+    "by + 交通工具，说的是交通方式，中间不加 a / the / my：by bus, by subway, by car, by taxi, by train；走路是 on foot。用动词 take 时说的是坐某一班车，要加冠词：take the subway, take the bus, take a taxi。I go to work by subway. = I take the subway to work.",
+    "所以这几组意思不一样：I go to work.（去上班）/ I go to the office.（去办公室那个地方）；I go to bed at eleven.（去睡觉）/ My phone is on the bed.（在那张床上）；I go to work by subway.（坐地铁这种方式）/ I take the subway.（坐地铁）。"
+  ],
+  "table": {
+    "head": ["不加冠词：说做这件事", "意思", "加冠词：说那个东西、那个地方"],
+    "rows": [
+      ["go to work / at work", "去上班 / 在上班", "go to the office（去办公室）"],
+      ["go to class", "去上课", "go to the college（去那所学校）"],
+      ["go to bed", "去睡觉", "It's on the bed.（在床上）"],
+      ["have lunch", "吃午饭", "We had a big lunch.（一顿丰盛的午饭）"],
+      ["by subway / by bus", "坐地铁 / 坐公交（方式）", "take the subway / take the bus"]
+    ]
+  },
+  "examples": [
+    { "en": "How do you get to work? — By subway.", "zh": "你怎么去上班？——坐地铁。" },
+    { "en": "I go to work by subway every day.", "zh": "我每天坐地铁上班。" },
+    { "en": "I take the subway to work.", "zh": "我坐地铁上班。" },
+    { "en": "Do you have lunch at work? — Yes, usually.", "zh": "你在单位吃午饭吗？——一般是。" },
+    { "en": "I go to class on Tuesday evenings.", "zh": "我每星期二晚上去上课。" },
+    { "en": "I go to bed at eleven and go to work at eight.", "zh": "我十一点睡觉，八点去上班。" }
+  ],
+  "pitfallZh": "中文「坐地铁上班」「吃午饭」本来就没有冠词，可是学了 the 以后，很多人反而到处加：go to the work, by the subway, have a lunch。这些固定说法里不加冠词。反过来，用 take 时要加：take the subway，不说 take subway。",
+  "quick": [
+    { "type": "choice", "prompt": "I go to ___ at eight every morning.", "options": ["work", "the work", "a work"], "answer": 0, "explainZh": "go to work 是「去上班」，固定说法，不加冠词。" },
+    { "type": "choice", "prompt": "We usually have ___ at twelve.", "options": ["lunch", "the lunch", "a lunch"], "answer": 0, "explainZh": "三餐前面不加冠词：have lunch。" },
+    { "type": "choice", "prompt": "「我坐地铁上班。」", "options": ["I take the subway to work.", "I take subway to work.", "I go to work by the subway."], "answer": 0, "explainZh": "用 take 要加 the：take the subway；用 by 不加冠词：by subway。" }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "grammar": [
+    {"id":"q3g-u3-01","unit":3,"tag":"register","type":"choice","prompt":"（电话里）Hi, ___ Mia? — Yes, it's me. Hi, Lee!","options":["is this","are you","you are"],"answer":0,"explainZh":"电话里问接电话的是不是某人，美式英语用 Is this…?（英式英语常说 Is that…?）。Are you Mia? 像是当面认人，电话里听起来很别扭；you are Mia? 是陈述句的语序，不是问句。"},
+    {"id":"q3g-u3-02","unit":3,"tag":"register","type":"cloze","sentence":"Hi, this is Lee. I'm calling ___ my reservation for next week.","answers":["about"],"explainZh":"电话里说明为什么打来：I'm calling about + 事情（我打电话是为了……这件事）。about 是「关于」。"},
+    {"id":"q3g-u3-03","unit":3,"tag":"register","type":"cloze","sentence":"Sorry, I didn't ___ that. Could you say that again?","answers":["catch"],"hintZh":"填一个动词。","explainZh":"没听清说 Sorry, I didn't catch that.，catch 在这里是「听清」。不说 I didn't listen that.；也别只说 What?，那样语气很冲。"},
+    {"id":"q3g-u3-04","unit":3,"tag":"register","type":"cloze","sentence":"I can't hear you very well. Could you speak ___, please?","answers":["up"],"explainZh":"speak up 是「大声点说」。照中文「说大声点」容易说成 speak loud 或 speak big；电话里请对方大声点说：Could you speak up, please?"},
+    {"id":"q3g-u3-05","unit":3,"tag":"register","type":"choice","prompt":"（你打电话找 Tom，他不在）Tom isn't here right now. — OK. Can I ___ a message for him?","options":["leave","take","make"],"answer":0,"explainZh":"打电话的人留言说 leave a message；接电话的人帮忙记下来才说 Can I take a message?。make a message 不是英语的说法。"},
+    {"id":"q3g-u3-06","unit":3,"tag":"register","type":"cloze","sentence":"Hello, is this the Park Hotel? — No, sorry. You have the ___ number.","answers":["wrong"],"explainZh":"打错电话了：You have the wrong number.（你打错了），也可以只说 Sorry, wrong number.。wrong number 是这个单元学的词条。"},
+    {"id":"q3g-u3-07","unit":3,"tag":"register","type":"choice","prompt":"Can I speak to Anna, please? — Sure. ___ I'll get her.","options":["Hold on, please.","Wait me, please.","Stop, please."],"answer":0,"explainZh":"电话里请对方稍等，说 Hold on, please.（S2 学过的语块），然后去叫人。照中文「等我」说成 Wait me 少了 for，电话里也不这样说；Stop 是「停下」，意思不对。"},
+    {"id":"q3g-u3-08","unit":3,"tag":"register","type":"choice","prompt":"Hello, can I speak to Lee, please? —（你就是 Lee）___","options":["Speaking.","Yes, I am.","Yes, you can."],"answer":0,"explainZh":"对方找的就是你，回答 Speaking.（我就是），也可以说 This is Lee.。Yes, I am. 回答的是 Are you…?；Yes, you can. 是在回答「我可以吗」，对方会以为你要去叫 Lee。"},
+
+    {"id":"q3g-u3-09","unit":3,"tag":"verb-pattern","type":"choice","prompt":"Oh no! I forgot ___ my passport!","options":["to bring","bring","to brought"],"answer":0,"explainZh":"forget 后面接 to + 动词原形：forgot to bring（忘了带）。中文「忘了带」两个动词直接连着，英语中间要加 to；时态只变在 forgot 上，to 后面永远是原形，不说 to brought。"},
+    {"id":"q3g-u3-10","unit":3,"tag":"verb-pattern","type":"cloze","sentence":"Lee needs ___ (print) his boarding pass before the flight.","answers":["to print"],"hintZh":"填两个词。","explainZh":"need 后面接动作时用 need to + 动词原形：needs to print。中文「需要打印」两个动词连在一起，英语中间要加 to。"},
+    {"id":"q3g-u3-11","unit":3,"tag":"verb-pattern","type":"choice","prompt":"It was raining, so we decided ___ go sightseeing.","options":["not to","no to","didn't"],"answer":0,"explainZh":"「决定不做」把 not 放在 to 前面：decided not to go。no 不能这样用；decided didn't go 一句里有两个过去时的动词，也不对。"},
+    {"id":"q3g-u3-12","unit":3,"tag":"verb-pattern","type":"cloze","sentence":"I hope ___ (visit) you in Chicago next year.","answers":["to visit"],"hintZh":"填两个词。","explainZh":"hope 后面接 to + 动词原形：hope to visit（希望去看你）。不说 I hope visit you。"},
+    {"id":"q3g-u3-13","unit":3,"tag":"verb-pattern","type":"cloze","sentence":"Lily is learning ___ (swim) this summer.","answers":["to swim"],"hintZh":"填两个词。","explainZh":"learn to + 动词原形：学会做某事。is learning to swim（在学游泳）。"},
+    {"id":"q3g-u3-14","unit":3,"tag":"verb-pattern","type":"choice","prompt":"Kate agreed ___ my bags at the front desk until three.","options":["to keep","keep","keeping"],"answer":0,"explainZh":"agree 后面接 to + 动词原形：agreed to keep（答应帮我看着行李）。不能少了 to，也不接 -ing。"},
+    {"id":"q3g-u3-15","unit":3,"tag":"verb-pattern","type":"choice","prompt":"哪一句是对的？","options":["I promised to call my mom every week.","I promised call my mom every week.","I promised to called my mom every week."],"answer":0,"explainZh":"promise to + 动词原形：promised to call（答应打电话）。第二句少了 to；第三句 to 后面用了过去式，过去时只体现在 promised 上，to 后面永远是原形。"},
+    {"id":"q3g-u3-16","unit":3,"tag":"verb-pattern","type":"cloze","sentence":"Did you call the hotel? — Oh no, I forgot ___!","answers":["to"],"hintZh":"填一个词。","explainZh":"后面的动作刚说过（call the hotel），就不再重复，只留下 to：I forgot to!（我忘了打）。句末这个 to 要读完整的 /tuː/。"},
+    {"id":"q3g-u3-17","unit":3,"tag":"verb-pattern","type":"choice","prompt":"I tried ___ Tom, but the signal was bad.","options":["to call","call","called"],"answer":0,"explainZh":"try to + 动词原形：设法做某事。tried to call（想办法给 Tom 打电话），时态变在 tried 上，to 后面用原形。"},
+
+    {"id":"q3g-u3-18","unit":3,"tag":"question","type":"choice","prompt":"What time ___ the shuttle leave?","options":["does","is","do"],"answer":0,"explainZh":"leave 是普通动词，问句要加 do / does；主语 the shuttle 是三单，用 does，后面 leave 用原形。is 后面不能直接接动词原形 leave。"},
+    {"id":"q3g-u3-19","unit":3,"tag":"question","type":"choice","prompt":"How much ___ a double room per night?","options":["is","does","are"],"answer":0,"explainZh":"问价格：How much is + 单数的东西?。句子里没有别的动词，用 be；a double room 是单数，用 is。"},
+    {"id":"q3g-u3-20","unit":3,"tag":"question","type":"cloze","sentence":"Where ___ you calling from? — From San Francisco.","answers":["are"],"explainZh":"现在进行时的问句：疑问词 + are + you + 动词-ing。介词 from 留在句末，不说 From where are you calling?。"},
+    {"id":"q3g-u3-21","unit":3,"tag":"question","type":"choice","prompt":"你想问：这封邮件是谁发来的？","options":["Who is this email from?","From who is this email?","Who this email is from?"],"answer":0,"explainZh":"疑问词 who 放在最前面，is 放在主语 this email 前面，介词 from 留在句末：Who is this email from?。第二句照中文把介词放到了前面；第三句忘了把 is 放到主语前面。"},
+    {"id":"q3g-u3-22","unit":3,"tag":"question","type":"choice","prompt":"Does the room ___ breakfast?","options":["include","includes","including"],"answer":0,"explainZh":"问句里有了 Does，「三单」已经由 does 表示，后面的动词用原形 include，不再加 -s。"},
+    {"id":"q3g-u3-23","unit":3,"tag":"question","type":"cloze","sentence":"___ you book a single room or a double room last week? — A double room.","answers":["Did"],"explainZh":"问过去做过的事，句子里没有 be / can，就在主语前面加 Did，后面的动词用原形 book。"},
+    {"id":"q3g-u3-24","unit":3,"tag":"question","type":"choice","prompt":"你想问 Kate：早餐几点开始？","options":["What time does breakfast start?","What time breakfast starts?","What time does breakfast starts?"],"answer":0,"explainZh":"疑问词 + does + 主语 + 动词原形：What time does breakfast start?。第二句没有把助动词放到主语前面；第三句用了 does，start 就不能再加 -s。"},
+    {"id":"q3g-u3-25","unit":3,"tag":"question","type":"cloze","sentence":"Who are you waiting ___? — My boss. Her flight was late.","answers":["for"],"explainZh":"等某人是 wait for 某人。问「你在等谁」，who 放到最前面，for 留在句末：Who are you waiting for?"},
+    {"id":"q3g-u3-26","unit":3,"tag":"question","type":"choice","prompt":"___ the hotel have a shuttle to the airport?","options":["Does","Is","Has"],"answer":0,"explainZh":"have 是普通动词，问句前面加 Does（the hotel 是三单），后面 have 用原形。Is 不能和 have 一起用；美式英语也不说 Has the hotel a shuttle?。"},
+
+    {"id":"q3g-u3-27","unit":3,"tag":"past-continuous","type":"choice","prompt":"At eight last night, Tom and I ___ dinner at the hotel.","options":["were having","was having","are having"],"answer":0,"explainZh":"过去某个时刻正在做的事用 was / were + 动词-ing。主语 Tom and I 是两个人，用 were。are having 是现在进行时，和 last night 对不上。"},
+    {"id":"q3g-u3-28","unit":3,"tag":"past-continuous","type":"cloze","sentence":"The elevator ___ (not / work) yesterday morning, so I was late for breakfast.","answers":["wasn't working","was not working"],"hintZh":"用过去进行时的否定，填两个或三个词。","explainZh":"过去进行时的否定：wasn't + 动词-ing。主语 the elevator 是单数，用 was。不说 didn't working。"},
+    {"id":"q3g-u3-29","unit":3,"tag":"past-continuous","type":"choice","prompt":"What were you doing at two in the morning? — I ___.","options":["was sleeping","slept","am sleeping"],"answer":0,"explainZh":"问的是过去某个时刻正在做什么（What were you doing…?），回答也用过去进行时：I was sleeping.。I slept. 说的是一件做完了的事；I am sleeping. 是现在。"},
+    {"id":"q3g-u3-30","unit":3,"tag":"past-continuous","type":"choice","prompt":"Lee 说：At eleven last night, I was taking a shower. 意思是：","options":["昨晚十一点那会儿，他正在洗澡","昨晚十一点他洗了个澡，很快就洗完了","他每天晚上十一点洗澡"],"answer":0,"explainZh":"was taking 是过去进行时，说的是十一点那个时刻「正在做」、还没做完的事。说一件做完了的事用 took a shower；说习惯用一般现在时 take。"},
+    {"id":"q3g-u3-31","unit":3,"tag":"past-continuous","type":"cloze","sentence":"___ the kids sleeping at ten last night? — Yes, they were.","answers":["Were"],"explainZh":"过去进行时的问句把 was / were 放到主语前面。the kids 是复数，用 Were；回答 Yes, they were. 也用 were。"},
+    {"id":"q3g-u3-32","unit":3,"tag":"past-continuous","type":"choice","prompt":"Yesterday at three, Anna ___ an email to the hotel.","options":["was writing","is writing","writes"],"answer":0,"explainZh":"yesterday at three 是过去的一个时刻，那时正在做的事用 was + 动词-ing。is writing 是现在，writes 说的是习惯。"},
+    {"id":"q3g-u3-33","unit":3,"tag":"past-continuous","type":"choice","prompt":"___ we were having lunch, Tom's boss called.","options":["While","Because","So"],"answer":0,"explainZh":"「在……的时候」用 while，后面接正在进行的事（we were having lunch）。Because 说原因，So 说结果，吃午饭不是 Tom 的老板打电话的原因，也不是结果。"},
+    {"id":"q3g-u3-34","unit":3,"tag":"past-continuous","type":"cloze","sentence":"I was buying a souvenir ___ Tom called me.","answers":["when"],"explainZh":"长的事（was buying，正在买）在前，中间发生的短事（Tom called me，Tom 打来电话）前面用 when。"},
+    {"id":"q3g-u3-35","unit":3,"tag":"past-continuous","type":"choice","prompt":"哪一句是对的？","options":["While I was waiting for the shuttle, I saw Tom.","I was waiting for the shuttle, I saw Tom.","While I waiting for the shuttle, I saw Tom."],"answer":0,"explainZh":"第二句照中文「我等班车的时候，看见了 Tom」，两句话中间只有逗号，漏了 while；第三句漏了 was，过去进行时要有 was + 动词-ing。"},
+    {"id":"q3g-u3-36","unit":3,"tag":"past-continuous","type":"choice","prompt":"When the plane ___, I turned on my phone.","options":["landed","lands","is landing"],"answer":0,"explainZh":"飞机落地是过去发生的一件短事，用一般过去时 landed：先落地，再开手机。lands / is landing 是现在时，和后面的 turned 对不上。"},
+    {"id":"q3g-u3-37","unit":3,"tag":"past-continuous","type":"cloze","sentence":"While I ___ (wait) for my luggage, I called my mom.","answers":["was waiting"],"hintZh":"填两个词。","explainZh":"while 后面接那件正在进行的「长」事，用过去进行时：was waiting。中间发生的「短」事用一般过去时：called。"},
+    {"id":"q3g-u3-38","unit":3,"tag":"past-continuous","type":"choice","prompt":"When I got to the hotel, it was raining. 意思是：","options":["我到酒店的时候，雨已经在下了","我到酒店以后，才开始下雨","我到酒店以后，雨就停了"],"answer":0,"explainZh":"was raining 是过去进行时：我到的那一刻，雨正在下，是在我到之前就开始的。要说「到了以后才开始下雨」，英语说 When I got to the hotel, it started to rain.。"},
+    {"id":"q3g-u3-39","unit":3,"tag":"past-continuous","type":"choice","prompt":"When we landed, I ___ Anna. She answered right away.","options":["called","call","am calling"],"answer":0,"explainZh":"两件一先一后的事都用一般过去时：When we landed, I called Anna.（落地以后打了电话）。call / am calling 是现在时，和 landed、answered 对不上。"}
+  ],
+  "listening": [
+    {
+      "id": "q3l-u3-01", "unit": 3, "titleZh": "打电话订酒店", "tag": "question",
+      "lines": [
+        { "speaker": "Receptionist", "en": "Good afternoon, Lake Hotel. How can I help you?", "say": null },
+        { "speaker": "Ben", "en": "Hi, this is Ben. I'd like to make a reservation, please.", "say": null },
+        { "speaker": "Receptionist", "en": "Sure. What dates are you looking for?", "say": null },
+        { "speaker": "Ben", "en": "From June 2nd to June 5th. Do you have a double room available?", "say": "From June second to June fifth. Do you have a double room available?" },
+        { "speaker": "Receptionist", "en": "Let me check. Yes, we do. It's $160 per night.", "say": "Let me check. Yes, we do. It's a hundred and sixty dollars per night." },
+        { "speaker": "Ben", "en": "Does that include breakfast?", "say": null },
+        { "speaker": "Receptionist", "en": "No, it doesn't. Breakfast is $15.", "say": "No, it doesn't. Breakfast is fifteen dollars." },
+        { "speaker": "Ben", "en": "That's OK. And is there a shuttle from the airport?", "say": null },
+        { "speaker": "Receptionist", "en": "Yes, there is. It leaves every thirty minutes.", "say": null },
+        { "speaker": "Ben", "en": "Great. Thank you for your help.", "say": null }
+      ],
+      "questions": [
+        { "id": "q3l-u3-01-q1", "type": "cloze", "sentence": "Ben is staying at the hotel for ___ nights.", "answers": ["three", "3"], "explainZh": "Ben 说：From June 2nd to June 5th.（读作 June second to June fifth）。六月二日入住，五日离开，一共住三晚。" },
+        { "id": "q3l-u3-01-q2", "type": "choice", "promptZh": "早餐怎么算？", "options": ["不包括在房价里，另外付 15 美元", "包括在每晚 160 美元里", "酒店不提供早餐"], "answer": 0, "explainZh": "Ben 问 Does that include breakfast?，前台说：No, it doesn't. Breakfast is $15.（读作 fifteen dollars）。房价不包括早餐，要另外付钱。" },
+        { "id": "q3l-u3-01-q3", "type": "choice", "promptZh": "机场的班车多久一班？", "options": ["每三十分钟一班", "每十五分钟一班", "每天一班"], "answer": 0, "explainZh": "前台说：It leaves every thirty minutes. every thirty minutes 是「每三十分钟」。" }
+      ]
+    },
+    {
+      "id": "q3l-u3-02", "unit": 3, "titleZh": "打电话订餐厅", "tag": "register",
+      "lines": [
+        { "speaker": "Waiter", "en": "Hello, Green Garden Restaurant. How can I help you?", "say": null },
+        { "speaker": "Nina", "en": "Hi, I'd like to book a table for Friday evening, please.", "say": null },
+        { "speaker": "Waiter", "en": "Sure. For how many people?", "say": null },
+        { "speaker": "Nina", "en": "For six. We're having a birthday dinner for my friend.", "say": null },
+        { "speaker": "Waiter", "en": "What time would you like?", "say": null },
+        { "speaker": "Nina", "en": "Seven o'clock, please.", "say": null },
+        { "speaker": "Waiter", "en": "I'm sorry, we're fully booked at seven. Is eight OK?", "say": null },
+        { "speaker": "Nina", "en": "Yes, that works for me. Can we sit by the window?", "say": null },
+        { "speaker": "Waiter", "en": "Sure. Can I have your name and phone number?", "say": null },
+        { "speaker": "Nina", "en": "It's Nina. My number is 555-307-2194.", "say": "It's Nina. My number is five five five, three zero seven, two one nine four." }
+      ],
+      "questions": [
+        { "id": "q3l-u3-02-q1", "type": "cloze", "sentence": "Nina's dinner is at ___ o'clock on Friday.", "answers": ["eight", "8"], "explainZh": "Nina 想订七点，服务员说 we're fully booked at seven（七点订满了），问 Is eight OK?，Nina 说 Yes, that works for me. 所以是八点。" },
+        { "id": "q3l-u3-02-q2", "type": "choice", "promptZh": "这顿饭一共几个人？", "options": ["6 个人", "7 个人", "8 个人"], "answer": 0, "explainZh": "服务员问 For how many people?，Nina 说：For six. 7 和 8 是对话里说到的时间，不是人数。" },
+        { "id": "q3l-u3-02-q3", "type": "choice", "promptZh": "Nina 为什么订这顿饭？", "options": ["给朋友过生日", "和同事一起开会", "欢迎新同事"], "answer": 0, "explainZh": "Nina 说：We're having a birthday dinner for my friend. 是给朋友过生日的晚饭。" }
+      ]
+    },
+    {
+      "id": "q3l-u3-03", "unit": 3, "titleZh": "Lee 不在，Tom 留言", "tag": "register",
+      "lines": [
+        { "speaker": "Anna", "en": "Hello, this is Anna.", "say": null },
+        { "speaker": "Tom", "en": "Hi, Anna. This is Tom from San Francisco. Can I speak to Lee, please?", "say": null },
+        { "speaker": "Anna", "en": "Sorry, he isn't here right now. He's in a meeting. Can I take a message?", "say": null },
+        { "speaker": "Tom", "en": "Yes, please. The meeting on Thursday is at ten, not at nine.", "say": null },
+        { "speaker": "Anna", "en": "Sorry, I didn't catch that. Could you say that again?", "say": null },
+        { "speaker": "Tom", "en": "The meeting on Thursday is at ten o'clock, not nine.", "say": null },
+        { "speaker": "Anna", "en": "Got it. Ten o'clock. I'll tell him.", "say": null },
+        { "speaker": "Tom", "en": "Thanks. And could he call me back after six?", "say": null },
+        { "speaker": "Anna", "en": "Sure. I'll give him the message. Bye.", "say": null }
+      ],
+      "questions": [
+        { "id": "q3l-u3-03-q1", "type": "cloze", "sentence": "The meeting on Thursday is at ___ o'clock.", "answers": ["ten", "10"], "explainZh": "Tom 说：The meeting on Thursday is at ten, not at nine. 会议从九点改到了十点。Anna 没听清，Tom 又说了一遍。" },
+        { "id": "q3l-u3-03-q2", "type": "choice", "promptZh": "Lee 为什么不能接电话？", "options": ["他在开会", "他去旧金山出差了", "他在吃午饭"], "answer": 0, "explainZh": "Anna 说：Sorry, he isn't here right now. He's in a meeting. 然后问 Can I take a message?，帮 Tom 记下留言。" },
+        { "id": "q3l-u3-03-q3", "type": "choice", "promptZh": "Tom 请 Lee 做什么？", "options": ["六点以后给他回电话", "星期四九点去开会", "给他发一封邮件"], "answer": 0, "explainZh": "Tom 说：Could he call me back after six? call back 是「回电话」。九点是原来的时间，已经改成十点了。" }
+      ]
+    },
+    {
+      "id": "q3l-u3-04", "unit": 3, "titleZh": "晚上打电话给前台", "tag": "past-continuous",
+      "lines": [
+        { "speaker": "Kate", "en": "Front desk. This is Kate. How can I help you?", "say": null },
+        { "speaker": "Lee", "en": "Hi, this is Lee in room 1208. I'm afraid there's a problem.", "say": "Hi, this is Lee in room twelve oh eight. I'm afraid there's a problem." },
+        { "speaker": "Kate", "en": "I'm sorry to hear that. What happened?", "say": null },
+        { "speaker": "Lee", "en": "I was watching TV, and suddenly the TV and the lights went off.", "say": null },
+        { "speaker": "Kate", "en": "Oh, I'm so sorry. We're having some problems on your floor tonight.", "say": null },
+        { "speaker": "Lee", "en": "I see. Can someone come and look at it?", "say": null },
+        { "speaker": "Kate", "en": "Yes. Someone is coming right away. Would you like another room?", "say": null },
+        { "speaker": "Lee", "en": "No, thanks. I'm going to bed soon. Thank you for your help.", "say": null }
+      ],
+      "questions": [
+        { "id": "q3l-u3-04-q1", "type": "choice", "promptZh": "出问题的时候，Lee 正在做什么？", "options": ["看电视", "洗澡", "睡觉"], "answer": 0, "explainZh": "Lee 说：I was watching TV, and suddenly the TV and the lights went off. was watching 是过去进行时：灯灭的那一刻他正在看电视。" },
+        { "id": "q3l-u3-04-q2", "type": "cloze", "sentence": "Lee is staying in room ___.", "answers": ["1208"], "explainZh": "Lee 说：this is Lee in room 1208.（读作 twelve oh eight）。房间号一般两位两位地读，0 读成字母 O。" },
+        { "id": "q3l-u3-04-q3", "type": "choice", "promptZh": "Lee 想换房间吗？", "options": ["不想，他很快就要睡觉了", "想，他要一间安静的房间", "想，他想换到别的楼层"], "answer": 0, "explainZh": "Kate 问 Would you like another room?，Lee 说：No, thanks. I'm going to bed soon. 他只请人来看看哪里坏了。" }
+      ]
+    }
+  ],
+  "appropriate": [
+    {
+      "id": "q3a-u3-01", "unit": 3,
+      "situationZh": "你打电话到朋友 Ben 工作的诊所找他。接电话的是前台，你听得出不是 Ben。",
+      "prompt": "Good morning. How can I help you?",
+      "options": [
+        { "en": "Good morning. This is Lee, a friend of Ben's. Could I speak to him, please?", "level": "good", "noteZh": "先用 This is… 说自己是谁、和 Ben 是什么关系，再用 Could I speak to…, please? 客气地找人，前台马上知道该怎么做。" },
+        { "en": "Ben. I want to talk to Ben.", "level": "blunt", "noteZh": "意思能懂，但没有问好、没说自己是谁，I want… 听起来像在提要求，很生硬。" },
+        { "en": "Hi, Ben! It's Lee. How are you?", "level": "wrong", "noteZh": "接电话的是前台，不是 Ben。你把对方当成了 Ben，前台会很奇怪。" }
+      ],
+      "tag": "register"
+    },
+    {
+      "id": "q3a-u3-02", "unit": 3,
+      "situationZh": "你在办公室接起同事 Anna 桌上的电话。对方找 Anna，可她现在不在。",
+      "prompt": "Hi, can I speak to Anna, please?",
+      "options": [
+        { "en": "Sorry, she isn't here right now. Can I take a message?", "level": "good", "noteZh": "先说 Anna 不在，再主动问要不要帮忙转告（take a message），对方知道下一步怎么办。" },
+        { "en": "No. Not here.", "level": "blunt", "noteZh": "只说了几个词，开头一个 No，也没问对方要不要留言，听起来像不想管。" },
+        { "en": "Speaking.", "level": "wrong", "noteZh": "Speaking. 是「我就是」，只有你就是对方要找的人时才这样说。你不是 Anna，对方会被搞糊涂。" }
+      ],
+      "tag": "register"
+    },
+    {
+      "id": "q3a-u3-03", "unit": 3,
+      "situationZh": "你给朋友 Ben 打电话，有人接了，你听不太出来是不是 Ben。",
+      "prompt": "Hello?",
+      "options": [
+        { "en": "Hi, is this Ben? This is Lee.", "level": "good", "noteZh": "电话里问对方是不是某人，美式英语用 Is this…?，再用 This is… 说自己是谁，是最自然的开头。" },
+        { "en": "Who are you?", "level": "blunt", "noteZh": "是你打过去的电话，却先问对方是谁，听起来像在审问，很不客气。" },
+        { "en": "Hi, this is Ben. Can I speak to Lee, please?", "level": "wrong", "noteZh": "你把两个人说反了：这样说是告诉对方你是 Ben，要找 Lee。其实你是 Lee，要找 Ben。" }
+      ],
+      "tag": "register"
+    },
+    {
+      "id": "q3a-u3-04", "unit": 3,
+      "situationZh": "你家的电话响了。对方以为打到了一家酒店，可这是你家。",
+      "prompt": "Hello, is this the Park Hotel? I'd like to book a room.",
+      "options": [
+        { "en": "Sorry, I think you have the wrong number.", "level": "good", "noteZh": "用 Sorry 开头，再说 you have the wrong number（您打错了），客气又清楚。" },
+        { "en": "No! Wrong!", "level": "blunt", "noteZh": "意思是「打错了」，但只有两个词，还带着感叹号，听起来像在发脾气。" },
+        { "en": "Sure. What dates are you looking for?", "level": "wrong", "noteZh": "这是酒店前台的话。你不是酒店，这样回答对方会以为真的订上了房间。" }
+      ],
+      "tag": "register"
+    },
+    {
+      "id": "q3a-u3-05", "unit": 3,
+      "situationZh": "酒店前台在电话里很快地说了你的预订号码，你没记下来。",
+      "prompt": "OK. Your reservation number is four, five, one, two.",
+      "options": [
+        { "en": "Sorry, could you repeat the number, please?", "level": "good", "noteZh": "先说 Sorry，再用 Could you…, please? 请对方把号码再说一遍，礼貌又具体。" },
+        { "en": "Again. Number.", "level": "blunt", "noteZh": "对方能猜到你的意思，但只有两个词，像在下命令，听起来很生硬。" },
+        { "en": "Thanks, I got it.", "level": "wrong", "noteZh": "你其实没记下来，却说「记下了」，对方就不会再说一遍，号码就丢了。" }
+      ],
+      "tag": "register"
+    },
+    {
+      "id": "q3a-u3-06", "unit": 3,
+      "situationZh": "你在地铁站里接到 Nina 的电话。信号不好，她的声音很小，你听不清她说了什么。",
+      "prompt": "Hi, Lee. It's Nina. Are you free on Saturday? We could…",
+      "options": [
+        { "en": "Sorry, Nina, the signal is bad here. Could you speak up a little?", "level": "good", "noteZh": "先说明原因（这里信号不好），再用 Could you speak up…? 请她大声点，Nina 不会觉得你在怪她。" },
+        { "en": "Louder! I can't hear you!", "level": "blunt", "noteZh": "意思清楚，但开头一个 Louder! 像命令，两句又都带着感叹号，像在冲对方喊。" },
+        { "en": "Yes, I'm free. See you then!", "level": "wrong", "noteZh": "你还没听清 Nina 要做什么，就先答应了。没听清的时候应该先请对方再说一遍。" }
+      ],
+      "tag": "register"
+    },
+    {
+      "id": "q3a-u3-07", "unit": 3,
+      "situationZh": "你在电话里问酒店的退房时间和机场班车。前台说了两个时间，你只听清了第一个。",
+      "prompt": "Check-out is at eleven, and the shuttle leaves at eleven thirty.",
+      "options": [
+        { "en": "Sorry, what time does the shuttle leave?", "level": "good", "noteZh": "只问自己没听清的那一部分，对方马上知道要再说什么。问句语序也对：what time + does + 主语 + 原形。" },
+        { "en": "What? What? Say again.", "level": "blunt", "noteZh": "连着说 What? 语气很冲；Say again. 少了 that，不是完整的说法，又像命令，听起来不客气。" },
+        { "en": "Thank you. Enjoy your stay.", "level": "wrong", "noteZh": "Enjoy your stay. 是酒店的人对客人说的话。你是客人，这样说不对，而且你还没听清班车的时间。" }
+      ],
+      "tag": "register"
+    },
+    {
+      "id": "q3a-u3-08", "unit": 3,
+      "situationZh": "你和 Ben 在一家很吵的饭馆吃饭。他问了你一句话，你完全没听见。",
+      "prompt": "Do you want to go sightseeing on Sunday?",
+      "options": [
+        { "en": "Sorry, it's really loud in here. What did you say?", "level": "good", "noteZh": "先说 Sorry 和原因（这里太吵），再问他刚才说了什么，自然又客气。" },
+        { "en": "What?", "level": "blunt", "noteZh": "朋友之间能懂，但只说一个 What?，语气很冲，听起来有点不耐烦。" },
+        { "en": "Yes, the food is really good!", "level": "wrong", "noteZh": "你没听见问题就随口回答，答的和 Ben 问的不是一回事。" }
+      ],
+      "tag": "register"
+    },
+    {
+      "id": "q3a-u3-09", "unit": 3,
+      "situationZh": "你住在酒店里，房间的 Wi-Fi 一直连不上。你打电话到前台。",
+      "prompt": "Front desk. How can I help you?",
+      "options": [
+        { "en": "Hi, this is Lee. I'm afraid the Wi-Fi in my room isn't working.", "level": "good", "noteZh": "先说自己是谁，再用 I'm afraid… 委婉地说出问题，前台听了会马上帮你。" },
+        { "en": "Wi-Fi bad. Fix it now.", "level": "blunt", "noteZh": "几个词拼在一起，Wi-Fi bad 也不是完整的英语句子；Fix it now. 是命令，很不客气。" },
+        { "en": "Hi, how much is the Wi-Fi per night?", "level": "wrong", "noteZh": "你在问 Wi-Fi 多少钱，前台听不出它坏了、你需要帮忙。" }
+      ],
+      "tag": "register"
+    },
+    {
+      "id": "q3a-u3-10", "unit": 3,
+      "situationZh": "你给酒店打电话。你订的是单人间，可酒店发来的确认邮件上写的是双人间。",
+      "prompt": "Good morning, Park Hotel. How can I help you?",
+      "options": [
+        { "en": "Hi, this is Lee. I'm afraid there's a problem with my confirmation. I booked a single room, not a double room.", "level": "good", "noteZh": "先说自己是谁，用 I'm afraid there's a problem with… 引出问题，再说清楚哪里不对，对方好查。" },
+        { "en": "Your email is wrong. Change it.", "level": "blunt", "noteZh": "直接说对方错了，再加一句命令，没有说清楚哪里错了，听起来像在指责。" },
+        { "en": "Hi, this is Lee. I'd like to book a double room, please.", "level": "wrong", "noteZh": "这是在再订一个双人间，酒店会以为你还要一间房。你想说的是确认邮件上的房间不对。" }
+      ],
+      "tag": "register"
+    },
+    {
+      "id": "q3a-u3-11", "unit": 3,
+      "situationZh": "你回到酒店房间门口，刷了几次房卡，门都打不开。你下楼到前台。",
+      "prompt": "Hi. How can I help you?",
+      "options": [
+        { "en": "Hi, I'm afraid my key card isn't working. I can't open my door.", "level": "good", "noteZh": "用 I'm afraid… 委婉地说问题，再补一句具体情况（开不了门），前台马上知道要给你换卡。" },
+        { "en": "Card bad. Open my door.", "level": "blunt", "noteZh": "Card bad 不是完整的英语句子，Open my door. 又是命令，听起来很冲。" },
+        { "en": "Hi, I'd like to check out, please.", "level": "wrong", "noteZh": "check out 是退房。你只是进不了房间，这样说前台会给你办退房。" }
+      ],
+      "tag": "register"
+    },
+    {
+      "id": "q3a-u3-12", "unit": 3,
+      "situationZh": "你昨天打电话订了今晚七点的位子。到了餐厅，服务员说找不到你的预订。",
+      "prompt": "I'm sorry, I can't find your name.",
+      "options": [
+        { "en": "Oh, I made a reservation yesterday, for two people at seven. Could you check again, please?", "level": "good", "noteZh": "冷静地说出你什么时候订的、几个人、几点，再请对方再查一下，问题最容易解决。" },
+        { "en": "You lost my reservation. Find it.", "level": "blunt", "noteZh": "一上来就说是对方弄丢的，再加一句命令，听起来像在发火。" },
+        { "en": "OK, no problem. Thank you. Bye.", "level": "wrong", "noteZh": "你确实订过位子，却说「没关系」就走了，问题没有说出来，晚饭也吃不成。" }
+      ],
+      "tag": "register"
+    }
+  ]
+}

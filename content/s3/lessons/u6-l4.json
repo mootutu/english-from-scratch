@@ -1,0 +1,140 @@
+{
+  "id": "s3-u6-l4",
+  "stage": 3,
+  "unit": 6,
+  "order": 29,
+  "titleZh": "电脑出问题了",
+  "titleEn": "Turn it off and turn it back on",
+  "canDo": [
+    "电脑、手机出了问题，我能说清楚哪里不好用：It keeps turning off. I can't hear anything.",
+    "我能听懂并用上科技场景的短语动词：plug it in, turn it back on, log in, back up your files, turn it down.",
+    "别人帮了我，我能热情地道谢：Thanks so much. That's really kind of you. I owe you one."
+  ],
+  "dialogue": {
+    "titleZh": "星期一上午，视频会议开始前十分钟",
+    "lines": [
+      {
+        "speaker": "A", "name": "Lee", "en": "Tom, do you have a minute? Could you help me with my laptop? It keeps turning off.", "zh": "Tom，你有空吗？能帮我看看笔记本电脑吗？它老是自己关机。", "say": null,
+        "alts": ["Tom, do you have a minute? Can you help me with my laptop? It keeps turning off.", "Sorry to bother you, Tom. Could you help me with my laptop? It keeps turning off."],
+        "choices": [
+          { "en": "Tom, do you have a minute? Could you help me with my laptop? It keeps turning off.", "level": "good", "noteZh": "先问对方有没有空，再用 Could you…? 请他帮忙，最后说清楚出了什么问题，礼貌又清楚。" },
+          { "en": "Fix my laptop.", "level": "blunt", "noteZh": "意思对，可是一句命令，没有问 Tom 有没有空，也没说出了什么问题，像在差使他。" },
+          { "en": "Tom, do you have a minute? Could I help you with your laptop?", "level": "wrong", "noteZh": "you 和 I 说反了，意思变成「我来帮你修电脑吧」，Tom 会以为是他的电脑坏了。" }
+        ]
+      },
+      { "speaker": "B", "name": "Tom", "en": "Sure. Let me have a look. Your laptop is running out of battery. Did you plug it in?", "zh": "没问题，我来看看。你的电脑快没电了。你插电源了吗？", "say": null },
+      {
+        "speaker": "A", "name": "Lee", "en": "Yes, but it's not working. And my video call starts at ten!", "zh": "插了，可还是不行。我的视频会议十点就开始了！", "say": null,
+        "alts": ["Yes, I did, but it's not working. And my video call starts at ten!", "Yes, but it's not working. My video call starts at ten!"]
+      },
+      { "speaker": "B", "name": "Tom", "en": "OK. Turn it off and turn it back on. Then log in with your password.", "zh": "好。先关机，再重新打开。然后用密码登录。", "say": null },
+      {
+        "speaker": "A", "name": "Lee", "en": "It's working now! But I can't hear anything.", "zh": "好了！可是我什么都听不见。", "say": null,
+        "alts": ["It works now! But I can't hear anything.", "It's working now. But I can't hear anything."]
+      },
+      { "speaker": "B", "name": "Tom", "en": "Plug in your headphones, and turn up the sound.", "zh": "把耳机插上，再把声音调大。", "say": null },
+      {
+        "speaker": "A", "name": "Lee", "en": "OK. Oh no, now it's too loud!", "zh": "好。哎呀，现在声音太大了！", "say": null,
+        "alts": ["OK. Oh, now it's too loud!", "OK. Oh no, it's too loud now!"]
+      },
+      { "speaker": "B", "name": "Tom", "en": "Then turn it down a little. And back up your files. You could lose them.", "zh": "那就调小一点。还有，把你的文件备份一下，不然可能会丢。", "say": null },
+      {
+        "speaker": "A", "name": "Lee", "en": "Thanks so much. That's really kind of you. I owe you one.", "zh": "太谢谢了。你人真好。我欠你一个人情。", "say": null,
+        "alts": ["Thank you so much. That's really kind of you. I owe you one.", "Thanks so much. That's very kind of you. I owe you one.", "Thanks so much. That's really kind of you."],
+        "choices": [
+          { "en": "Thanks so much. That's really kind of you. I owe you one.", "level": "good", "noteZh": "先道谢，再说对方人好，最后一句 I owe you one. 表示下次换你帮他，热情又自然。" },
+          { "en": "Good.", "level": "blunt", "noteZh": "只说一个 Good.，像是在检查 Tom 的工作做得好不好，听不出你在感谢他。" },
+          { "en": "Thanks so much. You owe me one.", "level": "wrong", "noteZh": "意思反了：You owe me one. 是「你欠我一个人情」，好像是你帮了 Tom 的忙。" }
+        ]
+      },
+      { "speaker": "B", "name": "Tom", "en": "No problem. Call me if it turns off again.", "zh": "不客气。要是它再关机，就给我打电话。", "say": null }
+    ]
+  },
+  "roleplay": {
+    "learner": "A",
+    "sceneZh": "你是 Lee。星期一上午十点你有个视频会议，可是你的新笔记本电脑老是自己关机。同事 Tom 很懂电脑，你去请他帮忙。",
+    "goalsZh": ["礼貌地请 Tom 帮忙，说清楚电脑出了什么问题", "照 Tom 说的做，再说出新的问题：听不见声音", "热情地道谢"]
+  },
+  "newItems": {
+    "A": ["ch_let_me_have_a_look", "ch_its_not_working", "ch_i_owe_you_one", "lx_video_call", "lx_plug_in", "lx_run_out_of", "lx_log_in", "lx_password"],
+    "B": ["lx_headphones", "lx_turn_up", "lx_turn_down", "lx_back_up", "lx_file", "lx_wi_fi", "lx_update", "lx_refund"]
+  },
+  "grammarCardId": "g_phrasal_verbs_2",
+  "pron": {
+    "titleZh": "短语动词的重音落在小词上",
+    "pointsZh": [
+      "短语动词里，后面的小词（on、off、in、up、down）一般重读，动词反而轻一些：turn it OFF, log IN, back it UP, turn it DOWN.",
+      "代词 it / them 夹在中间，读得很轻，和前面的动词连在一起：turn‿it /ˈtɝːnɪt/、plug‿them /ˈplʌɡðəm/。",
+      "turn it back on 里 back 和 on 都要读清楚，重音在最后的 ON：turn it back ON. 听起来像 /ˌtɝːnɪt ˌbæk ˈɑːn/。",
+      "三个词的短语动词 run out of 里，of 很轻 /əv/：It's RUNning OUT of BATtery."
+    ],
+    "examples": [
+      { "en": "Turn it off and turn it back on.", "ipa": "/ˌtɝːnɪt ˈɔːf ən ˌtɝːnɪt ˌbæk ˈɑːn/" },
+      { "en": "Then log in with your password.", "ipa": "/ðen ˌlɑːɡ ˈɪn wɪð jər ˈpæswɝːd/" },
+      { "en": "Plug in your headphones, and turn up the sound.", "ipa": "/ˌplʌɡ ˈɪn jər ˈhedfoʊnz | ən ˌtɝːn ˈʌp ðə ˈsaʊnd/" },
+      { "en": "Your laptop is running out of battery.", "ipa": "/jər ˈlæptɑːp ɪz ˌrʌnɪŋ ˈaʊt əv ˈbætəri/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s3-u6-l4-e1", "day": "A", "type": "listenPick", "itemId": "ch_its_not_working", "optionIds": ["ch_its_not_working", "ch_its_not_far", "ch_its_too_big", "ch_its_nothing_serious"], "explainZh": "It's not working. 是说机器「不好用了、出问题了」。It's not far. 是「不远」，It's too big. 是「太大了」，It's nothing serious. 是「不要紧」。", "tag": "listening" },
+    { "id": "s3-u6-l4-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "video call", "right": "视频通话" },
+      { "left": "plug in", "right": "插上（电源）" },
+      { "left": "run out of", "right": "用完" },
+      { "left": "log in", "right": "登录" },
+      { "left": "password", "right": "密码" }
+    ], "tag": "vocab" },
+    { "id": "s3-u6-l4-e3", "day": "A", "type": "choice", "prompt": "同事说他的手机坏了。你想帮他看看。你说：", "options": ["Let me have a look.", "I owe you one.", "Let me know."], "answer": 0, "explainZh": "Let me have a look. 是「我来看看」，主动帮忙时说。I owe you one. 是别人帮了你以后道谢用的。", "tag": "chunk" },
+    { "id": "s3-u6-l4-e4", "day": "A", "type": "choice", "prompt": "同事帮你修好了电脑。你道谢时可以加一句：", "options": ["I owe you one.", "It's not working.", "You owe me one."], "answer": 0, "explainZh": "I owe you one. 是「我欠你一个人情」，下次换我帮你。You owe me one. 意思正相反，是说对方欠你的。", "tag": "chunk" },
+    { "id": "s3-u6-l4-e5", "day": "A", "type": "builder", "zh": "先关机，再重新打开。", "words": ["Turn", "it", "off", "and", "turn", "it", "back", "on."], "extra": ["again"], "explainZh": "代词 it 放在 turn 和 off / on 中间；「重新打开」说 turn it back on，back 紧跟在 it 后面。", "tag": "phrasal-verb" },
+    { "id": "s3-u6-l4-e6", "day": "A", "type": "choice", "prompt": "My phone is running ___ battery. Can I use your charger?", "options": ["out of", "out", "of"], "answer": 0, "explainZh": "run out of 是三个词的短语动词，「用完、快没了」：running out of battery。of 不能丢。", "tag": "phrasal-verb" },
+
+    { "id": "s3-u6-l4-e7", "day": "B", "type": "choice", "prompt": "These are your headphones. Plug ___.", "options": ["them in", "in them", "it in"], "answer": 0, "explainZh": "headphones 是复数，代词用 them；代词放在动词和小词中间：Plug them in. 不说 Plug in them.", "tag": "phrasal-verb" },
+    { "id": "s3-u6-l4-e8", "day": "B", "type": "choice", "prompt": "The music is too loud. Can you turn it ___?", "options": ["down", "up", "on"], "answer": 0, "explainZh": "太吵了就把声音调小：turn it down。turn it up 是调大，turn it on 是打开。", "tag": "phrasal-verb" },
+    { "id": "s3-u6-l4-e9", "day": "B", "type": "choice", "prompt": "哪一句是对的？", "options": ["We ran out of milk.", "We ran out milk.", "We ran milk out of."], "answer": 0, "explainZh": "run out of 三个词不能拆开，宾语放在最后：ran out of milk。过去式 run → ran。", "tag": "phrasal-verb" },
+    { "id": "s3-u6-l4-e10", "day": "B", "type": "transform", "from": "Turn off the laptop.", "instructionZh": "把 the laptop 换成代词 it：把它关掉。", "answers": ["Turn it off."], "hintZh": "代词放在哪儿？", "explainZh": "宾语是代词时只能放在中间：Turn it off. 不说 Turn off it.（S2 学过）", "tag": "phrasal-verb" },
+    { "id": "s3-u6-l4-e11", "day": "B", "type": "transform", "from": "Turn it on again.", "instructionZh": "用 back 改写：把它重新打开。", "answers": ["Turn it back on."], "hintZh": "back 放在 it 和 on 中间。", "explainZh": "「重新打开」说 turn it back on，back 紧跟在代词后面，on 在最后。不说 Turn back it on.", "tag": "phrasal-verb" },
+    { "id": "s3-u6-l4-e12", "day": "B", "type": "transform", "from": "Back up your files.", "instructionZh": "把 your files 换成代词：把它们备份一下。", "answers": ["Back them up."], "hintZh": "files 是复数，用哪个代词？", "explainZh": "files 换成 them，放在 back 和 up 中间：Back them up.", "tag": "phrasal-verb" },
+    { "id": "s3-u6-l4-e13", "day": "B", "type": "cloze", "sentence": "I can't hear you. Can you turn ___ the sound?", "answers": ["up"], "hintZh": "听不见，声音要变大。", "explainZh": "把声音调大是 turn up：turn up the sound / turn the sound up。调小是 turn down。", "tag": "phrasal-verb" },
+    { "id": "s3-u6-l4-e14", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "headphones", "right": "耳机" },
+      { "left": "back up", "right": "备份" },
+      { "left": "file", "right": "文件" },
+      { "left": "update", "right": "更新" },
+      { "left": "refund", "right": "退款" }
+    ], "explainZh": "headphones 一般用复数，就像 glasses。退款是 refund：I'd like a refund, please.", "tag": "vocab" },
+    { "id": "s3-u6-l4-e15", "day": "B", "type": "choice", "prompt": "The ___ in this coffee shop is really slow. I can't open my email.", "options": ["Wi-Fi", "password", "refund"], "answer": 0, "explainZh": "网速慢说的是 Wi-Fi（无线网络）。password 是密码，refund 是退款。", "tag": "vocab" },
+    { "id": "s3-u6-l4-e16", "day": "B", "type": "choice", "prompt": "Your phone is very slow. You need to ___ it.", "options": ["update", "refund", "turn down"], "answer": 0, "explainZh": "手机、电脑太慢了，常常需要 update（更新系统）。need to 后面接动词原形 update。", "tag": "vocab" },
+    { "id": "s3-u6-l4-e17", "day": "B", "type": "appropriate", "situationZh": "你在网上买的耳机坏了，你给商店打电话。", "prompt": "Hello, how can I help you?", "options": [
+      { "en": "Hi. I'm afraid the headphones that I bought last week aren't working. Could I get a refund, please?", "level": "good", "noteZh": "用 I'm afraid… 委婉地说出问题，用 that 从句说清楚是哪副耳机，再用 Could I…? 礼貌地提要求。" },
+      { "en": "Your headphones are broken. Give me my money back.", "level": "blunt", "noteZh": "问题和要求都对，可是一开口就是命令，听起来像在吵架，对方不一定愿意帮你。" },
+      { "en": "Hi. I'd like to buy some headphones, please.", "level": "wrong", "noteZh": "这样说，店员会以为你要买新耳机，不知道你买的耳机坏了。" }
+    ], "tag": "register" },
+
+    { "id": "s3-u6-l4-e18", "day": "C", "type": "dictation", "text": "Turn it off and turn it back on.", "hintZh": "八个词，修电脑最常听到的一句话。", "explainZh": "it 读得很轻，夹在 turn 和 off / back 中间，别漏；back on 两个词分开写。", "tag": "dictation" },
+    { "id": "s3-u6-l4-e19", "day": "C", "type": "dictation", "text": "My laptop is running out of battery.", "hintZh": "七个词，说电脑快没电了。", "explainZh": "run out of 三个词连着写，of 读得很轻 /əv/。laptop 是一个词。", "tag": "dictation" },
+    { "id": "s3-u6-l4-e20", "day": "C", "type": "choice", "prompt": "读物里，Lee 的耳机是什么时候出问题的？", "options": ["他在地铁上听音乐的时候", "他在开视频会议的时候", "他在网上买耳机的时候"], "answer": 0, "explainZh": "读物里说：while Lee was listening to music on the subway, the sound stopped.", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Lee's new headphones",
+    "titleZh": "Lee 的新耳机",
+    "sentences": [
+      { "en": "Last week, Lee bought some new headphones online.", "zh": "上星期，Lee 在网上买了一副新耳机。" },
+      { "en": "They were the same headphones that Tom uses at work, and they weren't cheap.", "zh": "就是 Tom 上班用的那款，价钱可不便宜。" },
+      { "en": "They arrived on Monday, and Lee loved them.", "zh": "耳机星期一到了，Lee 特别喜欢。" },
+      { "en": "But on Tuesday morning, while Lee was listening to music on the subway, the sound stopped.", "zh": "可是星期二早上，Lee 在地铁上听音乐的时候，声音突然没了。" },
+      { "en": "He turned the headphones off and turned them back on, but they still didn't work.", "zh": "他把耳机关了又重新打开，还是不行。" },
+      { "en": "At work, he plugged them in and charged them for three hours.", "zh": "到了公司，他插上电源，充了三个小时的电。" },
+      { "en": "After that, the right one worked, but the left one didn't make any sound.", "zh": "充完以后，右边那只能用了，左边那只却一点声音都没有。" },
+      { "en": "Lee asked Tom for help, because Tom is always calm and honest about problems like this.", "zh": "Lee 去找 Tom 帮忙，因为遇到这种问题，Tom 总是很冷静，也会实话实说。" },
+      { "en": "Tom asked, \"Did you update your phone? That could help.\"", "zh": "Tom 问：「你更新手机了吗？更新一下也许有用。」" },
+      { "en": "Lee updated his phone, but nothing changed.", "zh": "Lee 更新了手机，可是一点用都没有。" },
+      { "en": "\"I need them for my video calls,\" Lee said. \"I'm going to ask for a refund.\"", "zh": "「我开视频会议要用耳机，」Lee 说，「我要去申请退款。」" },
+      { "en": "\"Good idea,\" Tom said. \"But be polite. Then they'll be polite, too.\"", "zh": "「好主意，」Tom 说，「不过要客气一点，这样他们也会客客气气的。」" },
+      { "en": "So Lee logged in to the online store and wrote a polite email.", "zh": "于是 Lee 登录了那家网店，写了一封很有礼貌的邮件。" }
+    ]
+  },
+  "output": {
+    "writeTaskId": "wt_s3_complaint"
+  }
+}

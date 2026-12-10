@@ -1,0 +1,43 @@
+{
+  "id": "g_verb_to_do",
+  "stage": 3,
+  "titleZh": "动词 + to do：need to / hope to / forget to……",
+  "titleEn": "Verb + to + verb",
+  "explainZh": [
+    "S2 学过 want to / would like to + 动词原形（见「want to / would like to + 动词原形」）：I want to visit my parents. 很多动词后面都可以这样接「to + 动词原形」，说需要、希望、打算、决定、忘了、记得……做某事。",
+    "这一课一起学 10 个：need to（需要）、hope to（希望）、plan to（打算）、decide to（决定）、forget to（忘了去做）、remember to（记得去做）、learn to（学会）、try to（尽量、设法）、agree to（同意）、promise to（答应）。",
+    "to 后面永远是动词原形，时态只变在前面的动词上：I need to call the hotel. / I needed to call the hotel. / Did you remember to book the hotel? 不说 I decided to took… 或 I decided to taking…。",
+    "否定一般放在前面的动词上：I didn't forget to pack. 想说「决定不做」「答应不做」，把 not 放在 to 前面：I decided not to take a big suitcase. / I promise not to be late.",
+    "后面的动词刚说过，就只留下 to，不再重复：Did you book the hotel? — Oh no, I forgot to! S3 学过的 I'd love to. 也是这样。句末的 to 要读完整的 /tuː/。",
+    "need 后面接名词 S2 已经学过（We need a cake.）；接动作时用 need to + 动词原形。remember、forget、try 后面在 S3 只学「+ to + 动词原形」这一种用法：remember to call（记得去打电话）、forget to book（忘了去订）、try to sleep（尽量睡一会儿）。"
+  ],
+  "table": {
+    "head": ["动词", "意思", "例句"],
+    "rows": [
+      ["need to", "需要做", "I need to call the hotel."],
+      ["hope to", "希望做", "I hope to see you in May."],
+      ["plan to", "打算做", "Are you planning to visit Tom's office?"],
+      ["decide to", "决定做", "I decided to take a carry-on."],
+      ["forget to", "忘了去做", "I forgot to book the hotel."],
+      ["remember to", "记得去做", "Remember to bring your passport."],
+      ["learn to", "学会做", "My cousin is learning to drive."],
+      ["try to", "尽量、设法做", "Try to sleep on the plane."],
+      ["agree to", "同意做", "Tom agreed to meet me."],
+      ["promise to", "答应做", "I promised to call my mom."]
+    ]
+  },
+  "examples": [
+    { "en": "Did you remember to book the hotel? — Oh no, I forgot to!", "zh": "你记得订酒店了吗？——糟了，我忘了！" },
+    { "en": "I need to call them today.", "zh": "我今天得给他们打个电话。" },
+    { "en": "I decided to take only a carry-on.", "zh": "我决定只带一个登机箱。" },
+    { "en": "Tom agreed to meet me after the conference.", "zh": "Tom 答应会后和我见面。" },
+    { "en": "I hope to have a free day in San Francisco.", "zh": "我希望在旧金山能有一天空闲。" },
+    { "en": "Try to sleep on the plane.", "zh": "在飞机上尽量睡一会儿。" }
+  ],
+  "pitfallZh": "中文「我需要打电话」「我忘了订酒店」，两个动词直接连在一起，所以很多人说成 I need call them. / I forgot book the hotel.。英语两个动词连在一起时，后一个前面要加 to：I need to call them. I forgot to book the hotel. 另外 to 后面一定是原形：I decided to stay.，不说 I decided to stayed.",
+  "quick": [
+    { "type": "choice", "prompt": "Did you remember ___ the hotel?", "options": ["to book", "book", "booked"], "answer": 0, "explainZh": "remember 后面接 to + 动词原形：remember to book（记得去订）。" },
+    { "type": "choice", "prompt": "I hope ___ you next month.", "options": ["to see", "see", "seeing"], "answer": 0, "explainZh": "hope 后面接 to + 动词原形：I hope to see you." },
+    { "type": "choice", "prompt": "We decided ___ a taxi to the airport.", "options": ["to take", "take", "took"], "answer": 0, "explainZh": "时态变在 decided 上，to 后面用原形：decided to take。" }
+  ]
+}

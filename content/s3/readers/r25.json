@@ -1,0 +1,83 @@
+{
+  "id": "s3-r25",
+  "stage": 3,
+  "unit": 6,
+  "order": 25,
+  "afterLessonId": "s3-u6-l5",
+  "kind": "email",
+  "header": { "from": "Lily", "to": "Auntie Mei", "subject": "A red panda for you!" },
+  "titleEn": "A red panda for you!",
+  "titleZh": "送你一只小熊猫！",
+  "episode": 27,
+  "sentences": [
+    { "en": "Hi Auntie Mei,", "zh": "Mei 姑姑，你好：", "say": null },
+    { "en": "It's Lily! My mom is typing for me, because I'm only six.", "zh": "我是 Lily！妈妈在帮我打字，因为我才六岁。", "say": null },
+    { "en": "Thank you for a great time in Chengdu!", "zh": "谢谢你让我们在成都玩得这么开心！", "say": null },
+    { "en": "I made a drawing for you. Mom attached it to this email.", "zh": "我给你画了一幅画。妈妈把它附在这封邮件里了。", "say": null },
+    { "en": "It's the red panda that was sleeping in the tree. Do you remember it?", "zh": "画的就是那只在树上睡觉的小熊猫。你还记得它吗？", "say": null },
+    { "en": "Yesterday, I told my class at kindergarten about Chengdu.", "zh": "昨天，我在幼儿园给全班同学讲了成都。", "say": null },
+    { "en": "I showed them Grandma's photo of me and the red panda.", "zh": "我给他们看了奶奶给我和小熊猫拍的照片。", "say": null },
+    { "en": "I told them about hot pot, too. My friends think it's too spicy.", "zh": "我还给他们讲了火锅。我的朋友们觉得火锅太辣了。", "say": null },
+    { "en": "Actually, it's really good! Well, the white soup is good.", "zh": "其实火锅可好吃了！嗯，白色的那锅汤好吃。", "say": null },
+    { "en": "By the way, I'm still practicing my Chinese. I can say \"thank you\" and \"I love pandas\" in Chinese now!", "zh": "对了，我还在练中文。我现在会用中文说「谢谢」和「我爱熊猫」了！", "say": null },
+    { "en": "Please say hi to Grandma, Sam and Tofu. I miss Grandma's porridge.", "zh": "请替我向奶奶、Sam 和 Tofu 问好。我想奶奶煮的粥了。", "say": null },
+    { "en": "Love,", "zh": "爱你的，", "say": null },
+    { "en": "Lily", "zh": "Lily", "say": null },
+    { "en": "That evening, Mei wrote back:", "zh": "那天晚上，Mei 回了信：", "say": null },
+    { "en": "Hi Lily,", "zh": "Lily，你好：", "say": null },
+    { "en": "Thank you for the beautiful red panda! It's on my fridge now, next to your photo.", "zh": "谢谢你画的漂亮小熊猫！它现在贴在我的冰箱上，就在你的照片旁边。", "say": null },
+    { "en": "Grandma comes to look at it every day. In fact, she wants one for her wall, too.", "zh": "奶奶每天都来看它。其实，她也想要一幅挂在自己墙上。", "say": null },
+    { "en": "Could you draw another one for her?", "zh": "你能再给她画一幅吗？", "say": null },
+    { "en": "I have some big news, too. Next summer, I'm going to take an English exam.", "zh": "我也有一个大消息。明年夏天，我要去考一个英语考试。", "say": null },
+    { "en": "It's a hard exam, so I'm studying every night, and Sam is helping me.", "zh": "这个考试很难，所以我每天晚上都在学习，Sam 也在帮我。", "say": null },
+    { "en": "After the exam, I'm going to visit you in Seattle. I promised, remember?", "zh": "考完试，我就去西雅图看你们。我答应过的，记得吗？", "say": null },
+    { "en": "Oh, Tofu just walked across my keyboard and typed this: \"jjjjjkkkkk.\"", "zh": "哎呀，Tofu 刚从我的键盘上走过去，打出了这么一串：「jjjjjkkkkk」。", "say": null },
+    { "en": "I think it means \"I miss you, Lily!\"", "zh": "我想它的意思是：「Lily，我想你！」", "say": null },
+    { "en": "Anyway, I have to go now. Tofu is sitting on my keyboard again.", "zh": "好了，我得走了。Tofu 又坐到我的键盘上了。", "say": null },
+    { "en": "Love,", "zh": "爱你的，", "say": null },
+    { "en": "Auntie Mei", "zh": "Mei 姑姑", "say": null }
+  ],
+  "glossary": [
+    { "en": "type", "zh": "打字", "ipa": "/taɪp/", "noteZh": "My mom is typing for me.：妈妈在帮我打字。" },
+    { "en": "attach", "zh": "（给邮件）添加附件；附上", "ipa": "/əˈtætʃ/", "noteZh": "attach a photo to an email：在邮件里附一张照片。" },
+    { "en": "kindergarten", "zh": "幼儿园", "ipa": "/ˈkɪndərˌɡɑːrtən/", "noteZh": "美国的 kindergarten 是上小学前的那一年，五六岁的孩子上。" },
+    { "en": "keyboard", "zh": "键盘", "ipa": "/ˈkiːbɔːrd/", "noteZh": null }
+  ],
+  "questions": [
+    {
+      "id": "s3-r25-q1",
+      "prompt": "Who is typing Lily's email for her?",
+      "options": ["her mom", "her teacher", "Grandma"],
+      "answer": 0,
+      "explainZh": "看这一句：\"My mom is typing for me, because I'm only six.\"。Lily 的妈妈就是 Jenny。"
+    },
+    {
+      "id": "s3-r25-q2",
+      "prompt": "What is in Lily's drawing?",
+      "options": ["a giant panda", "Tofu", "the red panda from the panda base"],
+      "answer": 2,
+      "explainZh": "看这一句：\"It's the red panda that was sleeping in the tree.\"。就是第 26 集里她在熊猫基地看到的那只。"
+    },
+    {
+      "id": "s3-r25-q3",
+      "prompt": "What did Lily tell her class about?",
+      "options": ["Seattle", "Chengdu", "her new school"],
+      "answer": 1,
+      "explainZh": "看这一句：\"Yesterday, I told my class at kindergarten about Chengdu.\""
+    },
+    {
+      "id": "s3-r25-q4",
+      "prompt": "What is Mei going to do next summer?",
+      "options": ["take an English exam and then visit Seattle", "work at Sam's Kitchen", "visit the panda base with Lily"],
+      "answer": 0,
+      "explainZh": "看这两句：\"Next summer, I'm going to take an English exam.\" 和 \"After the exam, I'm going to visit you in Seattle.\""
+    },
+    {
+      "id": "s3-r25-q5",
+      "prompt": "What did Tofu do?",
+      "options": ["He walked across Mei's keyboard.", "He drew a red panda.", "He sat on Lily's drawing."],
+      "answer": 0,
+      "explainZh": "看这一句：\"Oh, Tofu just walked across my keyboard and typed this\"。那一串字母就是猫走过键盘时打出来的。"
+    }
+  ]
+}

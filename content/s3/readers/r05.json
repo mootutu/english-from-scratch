@@ -1,0 +1,76 @@
+{
+  "id": "s3-r05",
+  "stage": 3,
+  "unit": 2,
+  "order": 5,
+  "afterLessonId": "s3-u2-l1",
+  "kind": "article",
+  "header": null,
+  "titleEn": "Two phones, one choice",
+  "titleZh": "两部手机，选哪一部",
+  "sentences": [
+    { "en": "Do you need a new phone?", "zh": "你需要一部新手机吗？", "say": null },
+    { "en": "There are a lot of phones in the stores, and it isn't easy to decide.", "zh": "店里的手机很多，很难拿主意。", "say": null },
+    { "en": "This week, we compared two new phones: the Panda 5 and the Bamboo 8.", "zh": "这周我们比较了两部新手机：Panda 5 和 Bamboo 8。", "say": "This week, we compared two new phones: the Panda five and the Bamboo eight." },
+    { "en": "First, the price. The Panda 5 costs $250, but the Bamboo 8 costs $400.", "zh": "先说价格。Panda 5 卖二百五十美元，Bamboo 8 卖四百美元。", "say": "First, the price. The Panda five costs two hundred and fifty dollars, but the Bamboo eight costs four hundred dollars." },
+    { "en": "So the Panda is much cheaper, and you can save $150.", "zh": "所以 Panda 便宜得多，你能省下一百五十美元。", "say": "So the Panda is much cheaper, and you can save a hundred and fifty dollars." },
+    { "en": "Next, the screen. The Bamboo's screen is bigger, so it's better for movies and games.", "zh": "再说屏幕。Bamboo 的屏幕更大，所以看电影、玩游戏更好。", "say": null },
+    { "en": "But the Bamboo is heavier. It weighs 210 grams.", "zh": "不过 Bamboo 更重。它重二百一十克。", "say": "But the Bamboo is heavier. It weighs two hundred and ten grams." },
+    { "en": "The Panda weighs only 170 grams, so it's lighter, and it's easy to carry in your pocket.", "zh": "Panda 只有一百七十克，所以更轻，放在口袋里带着很方便。", "say": "The Panda weighs only a hundred and seventy grams, so it's lighter, and it's easy to carry in your pocket." },
+    { "en": "Now the battery. Here, the Panda is much better.", "zh": "再看电池。这一点 Panda 好得多。", "say": null },
+    { "en": "You can use it for two days, and then you charge it.", "zh": "它能用两天，然后再充电。", "say": null },
+    { "en": "With the Bamboo, you charge your phone every night.", "zh": "用 Bamboo 的话，你每天晚上都得充电。", "say": null },
+    { "en": "What about the camera? The Bamboo's camera is better, and its photos are clearer.", "zh": "相机怎么样？Bamboo 的相机更好，拍的照片更清楚。", "say": null },
+    { "en": "The Panda's photos are good in the day, but at night they are too dark.", "zh": "Panda 白天拍的照片还不错，可是晚上拍就太暗了。", "say": null },
+    { "en": "Both phones are fast. The Bamboo is a bit faster, but you can't really feel it.", "zh": "两部手机都很快。Bamboo 稍微快一点，不过你其实感觉不出来。", "say": null },
+    { "en": "So, which one is better for you?", "zh": "那么，哪一部更适合你呢？", "say": null },
+    { "en": "Do you take a lot of photos, or do you watch movies on your phone? Then buy the Bamboo 8.", "zh": "你常拍照，或者常用手机看电影吗？那就买 Bamboo 8。", "say": "Do you take a lot of photos, or do you watch movies on your phone? Then buy the Bamboo eight." },
+    { "en": "Is your phone only for calls, messages and maps? Then the Panda 5 is better.", "zh": "你的手机只用来打电话、发消息和看地图吗？那 Panda 5 更好。", "say": "Is your phone only for calls, messages and maps? Then the Panda five is better." },
+    { "en": "It's cheaper and lighter, and the battery is great.", "zh": "它更便宜、更轻，电池也很棒。", "say": null },
+    { "en": "It's simpler, too, so it's a good phone for older people.", "zh": "它用起来也更简单，所以很适合年纪大一些的人。", "say": null },
+    { "en": "And remember: a more expensive phone isn't always a better phone.", "zh": "还有，记住：更贵的手机不一定是更好的手机。", "say": null }
+  ],
+  "glossary": [
+    { "en": "weigh", "zh": "重（多少）；称重", "ipa": "/weɪ/", "noteZh": "It weighs 210 grams.：它重二百一十克。gh 不发音。" },
+    { "en": "gram", "zh": "克（重量单位）", "ipa": "/ɡræm/", "noteZh": "复数是 grams。" },
+    { "en": "clear", "zh": "清楚的；清晰的", "ipa": "/klɪr/", "noteZh": "比较级是 clearer：更清楚。" },
+    { "en": "dark", "zh": "暗的；黑的", "ipa": "/dɑːrk/", "noteZh": "照片太暗：The photos are too dark." }
+  ],
+  "questions": [
+    {
+      "id": "s3-r05-q1",
+      "prompt": "How much is the Panda 5?",
+      "options": ["$250", "$400", "$150"],
+      "answer": 0,
+      "explainZh": "看这一句：\"The Panda 5 costs $250, but the Bamboo 8 costs $400.\"。四百美元是 Bamboo 8 的价格，一百五十美元是两部手机的差价。"
+    },
+    {
+      "id": "s3-r05-q2",
+      "prompt": "Why is the Bamboo 8 better for movies?",
+      "options": ["Its screen is bigger.", "It's lighter.", "Its battery is better."],
+      "answer": 0,
+      "explainZh": "看这一句：\"The Bamboo's screen is bigger, so it's better for movies and games.\"。so 前面说的是原因：屏幕更大。更轻、电池更好说的都是 Panda。"
+    },
+    {
+      "id": "s3-r05-q3",
+      "prompt": "How often do you charge the Bamboo 8?",
+      "options": ["every two days", "every night", "every week"],
+      "answer": 1,
+      "explainZh": "看这一句：\"With the Bamboo, you charge your phone every night.\"。能用两天再充电的是 Panda。"
+    },
+    {
+      "id": "s3-r05-q4",
+      "prompt": "What is the problem with the Panda's camera?",
+      "options": ["It's very slow.", "Its photos aren't good at night.", "It's too expensive."],
+      "answer": 1,
+      "explainZh": "看这一句：\"The Panda's photos are good in the day, but at night they are too dark.\"。白天还行，晚上照片太暗。"
+    },
+    {
+      "id": "s3-r05-q5",
+      "prompt": "Why is the Panda 5 a good phone for older people?",
+      "options": ["Its camera is better.", "Its screen is bigger.", "It's simpler."],
+      "answer": 2,
+      "explainZh": "看这一句：\"It's simpler, too, so it's a good phone for older people.\"。相机更好、屏幕更大说的都是 Bamboo。"
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "id": "s3-u5-l1",
+  "stage": 3,
+  "unit": 5,
+  "order": 21,
+  "titleZh": "新同事来了",
+  "titleEn": "Welcome to the team",
+  "canDo": [
+    "我能欢迎新同事、带他熟悉办公室：Welcome to Chengdu! Let me show you around.",
+    "我能用 Do you mind + -ing? 客气地征求对方的意见，也会回答 No, not at all.",
+    "我能用 enjoy / finish / avoid / keep / feel like 等动词 + -ing 说喜好和习惯。"
+  ],
+  "dialogue": {
+    "titleZh": "星期一早上，Tom 第一天到成都的办公室上班",
+    "lines": [
+      {
+        "speaker": "A", "name": "Lee", "en": "Welcome to Chengdu, Tom! Let me show you around.", "zh": "欢迎来到成都，Tom！我带你四处看看。", "say": null,
+        "alts": ["Welcome to Chengdu! Let me show you around.", "Welcome to Chengdu, Tom. Let me show you around.", "Welcome to the team, Tom! Let me show you around."],
+        "choices": [
+          { "en": "Welcome to Chengdu, Tom! Let me show you around.", "level": "good", "noteZh": "先欢迎，再主动说要带他参观，新同事第一天听到这句会很安心。" },
+          { "en": "This way.", "level": "blunt", "noteZh": "意思是要带他走，可是只有两个词，没有一句欢迎的话，Tom 会觉得你很冷淡。" },
+          { "en": "Welcome to Chengdu, Tom! Can you show me around?", "level": "wrong", "noteZh": "意思反了：Tom 第一天来，是你带他参观；这样说像是请他带你转转。" }
+        ]
+      },
+      { "speaker": "B", "name": "Tom", "en": "Thanks, Lee. I'm really looking forward to working with your team.", "zh": "谢谢，Lee。我很期待和你们团队一起工作。", "say": null },
+      {
+        "speaker": "A", "name": "Lee", "en": "This is the department, and this is your desk. Do you mind sitting by the window?", "zh": "这是我们部门，这是你的桌子。你介意坐窗边吗？", "say": null,
+        "alts": ["This is the department, and this is your desk. Would you mind sitting by the window?", "This is the department. This is your desk. Do you mind sitting by the window?"],
+        "choices": [
+          { "en": "This is the department, and this is your desk. Do you mind sitting by the window?", "level": "good", "noteZh": "用 Do you mind + -ing? 先问他愿不愿意，客气又周到。" },
+          { "en": "This is your desk. Sit by the window.", "level": "blunt", "noteZh": "座位是安排了，可是祈使句像在下命令，没问 Tom 愿不愿意。" },
+          { "en": "This is your desk. Did you sit by the window in San Francisco?", "level": "wrong", "noteZh": "问的是他以前在旧金山坐哪儿，Tom 听不出你是在安排他今天的座位。" }
+        ]
+      },
+      { "speaker": "B", "name": "Tom", "en": "No, not at all. I enjoy sitting by the window.", "zh": "不介意，一点也不。我喜欢坐窗边。", "say": null },
+      {
+        "speaker": "A", "name": "Lee", "en": "Great. The printer is next to the kitchen. You can make copies there, too.", "zh": "太好了。打印机在厨房旁边，复印也在那儿。", "say": null,
+        "alts": ["Great. The printer is next to the kitchen, and you can make copies there, too.", "OK. The printer is next to the kitchen. You can make copies there, too."]
+      },
+      { "speaker": "B", "name": "Tom", "en": "Thanks. My new colleagues look really friendly.", "zh": "谢谢。我的新同事看起来都很友好。", "say": null },
+      {
+        "speaker": "A", "name": "Lee", "en": "They are. Everyone is hardworking and easygoing. You'll get along with them.", "zh": "是的。大家都很勤快，也很好相处。你会和他们处得很好的。", "say": null,
+        "alts": ["They are. Everyone is hardworking and easygoing. You'll get along with them well.", "They are. Everyone here is hardworking and easygoing. You'll get along with them."]
+      },
+      { "speaker": "B", "name": "Tom", "en": "Good to know. When do people usually have lunch?", "zh": "那就好。大家一般什么时候吃午饭？", "say": null },
+      {
+        "speaker": "A", "name": "Lee", "en": "At twelve. Do you feel like trying hot pot today?", "zh": "十二点。你今天想不想尝尝火锅？", "say": null,
+        "alts": ["At twelve. Would you like to try hot pot today?", "At twelve o'clock. Do you feel like trying hot pot today?", "Usually at twelve. Do you feel like trying hot pot today?"]
+      },
+      { "speaker": "B", "name": "Tom", "en": "Sure! I love trying new food.", "zh": "好啊！我很喜欢尝新的东西。", "say": null }
+    ]
+  },
+  "roleplay": {
+    "learner": "A",
+    "sceneZh": "你是 Lee。星期一早上，旧金山的工程师 Tom 第一天来成都的办公室上班，他会和你们团队一起工作三个月。你欢迎他，带他熟悉环境。",
+    "goalsZh": ["欢迎 Tom，说你带他四处看看", "用 Do you mind + -ing? 问他愿不愿意坐窗边", "介绍打印机和同事", "用 Do you feel like + -ing? 约他吃午饭"]
+  },
+  "newItems": {
+    "A": ["ch_welcome_to_the_team", "ch_not_at_all", "ch_let_me_know_if_you_need_anything", "lx_colleague", "lx_team", "lx_department", "lx_mind", "lx_show_around"],
+    "B": ["lx_company", "lx_printer", "lx_make_copies", "lx_avoid", "lx_feel_like", "lx_hardworking", "lx_easygoing", "lx_get_along_with"]
+  },
+  "grammarCardId": "g_verb_doing",
+  "pron": {
+    "titleZh": "-ing 和后面的词连着读；Would you mind 的连读",
+    "pointsZh": [
+      "-ing 读 /ɪŋ/，结尾是鼻音 /ŋ/：舌根抬起贴住上颚，气从鼻子出来，后面不加 /ɡ/。sitting /ˈsɪtɪŋ/、working /ˈwɝːkɪŋ/。",
+      "动词和后面的 -ing 词连成一个意群，中间不停，重音落在 -ing 动词上：I enJOY SITting by the WINdow. Do you feel like TRYing HOT POT?",
+      "-ing 后面是元音开头的词时，/ŋ/ 直接连过去：trying‿it、working‿on it。",
+      "Would you mind 读得很快：would 的 d 和 you 的 y 连成 /dʒ/，读成 /wʊdʒə ˈmaɪnd/；Do you mind 读成 /dʊjə ˈmaɪnd/。mind 要重读。回答 Not at all. 连成一串 /ˌnɑːt̬ ət ˈɔːl/，美式的 t 在两个元音之间读得像轻轻的 d。"
+    ],
+    "examples": [
+      { "en": "I enjoy sitting by the window.", "ipa": "/aɪ ɪnˈdʒɔɪ ˈsɪt̬ɪŋ baɪ ðə ˈwɪndoʊ/" },
+      { "en": "Do you mind sitting by the window?", "ipa": "/dʊjə ˈmaɪnd ˈsɪt̬ɪŋ baɪ ðə ˈwɪndoʊ/" },
+      { "en": "Would you mind making copies?", "ipa": "/wʊdʒə ˈmaɪnd ˈmeɪkɪŋ ˈkɑːpiz/" },
+      { "en": "No, not at all.", "ipa": "/ˈnoʊ | ˌnɑːt̬ ət ˈɔːl/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s3-u5-l1-e1", "day": "A", "type": "listenPick", "itemId": "ch_welcome_to_the_team", "optionIds": ["ch_welcome_to_the_team", "ch_welcome_back", "ch_nice_to_meet_you", "ch_good_to_know"], "explainZh": "Welcome to the team. 是「欢迎加入我们团队」，对新同事说。Welcome back. 是「欢迎回来」，对出差、休假回来的人说。", "tag": "listening" },
+    { "id": "s3-u5-l1-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "colleague", "right": "同事" },
+      { "left": "team", "right": "团队；小组" },
+      { "left": "department", "right": "部门" },
+      { "left": "mind", "right": "介意" },
+      { "left": "show around", "right": "带……四处看看" }
+    ], "explainZh": "colleague 和 S2 学过的 coworker 意思一样，都是「同事」。show around 带人参观：Let me show you around.", "tag": "vocab" },
+    { "id": "s3-u5-l1-e3", "day": "A", "type": "choice", "prompt": "Tom 问你：Do you mind sitting here? 你不介意。你说：", "options": ["Not at all.", "Yes, I do.", "Yes, please."], "answer": 0, "explainZh": "mind 是「介意」。Not at all. 是「一点也不介意」。Yes, I do. 是「我介意」，意思正好反了。", "tag": "chunk" },
+    { "id": "s3-u5-l1-e4", "day": "A", "type": "choice", "prompt": "新同事今天第一天来上班。你对他说：", "options": ["Welcome to the team.", "Welcome back.", "Take care."], "answer": 0, "explainZh": "欢迎新同事说 Welcome to the team.。Welcome back. 是对回来的人说的，Take care. 是道别时说的。", "tag": "chunk" },
+    { "id": "s3-u5-l1-e5", "day": "A", "type": "builder", "zh": "我带你四处看看。", "words": ["Let", "me", "show", "you", "around."], "extra": ["to", "for"], "explainZh": "show around 中间可以放人：show you around。Let me 后面直接跟动词原形，不加 to。", "tag": "phrasal-verb" },
+    { "id": "s3-u5-l1-e6", "day": "A", "type": "choice", "prompt": "你帮新同事安排好了座位，最后想说「需要什么就跟我说」：", "options": ["Let me know if you need anything.", "Let me think about it.", "Let me check."], "answer": 0, "explainZh": "Let me know if you need anything. 是「需要什么就跟我说」。Let me think about it. 是「让我想想」，Let me check. 是「我查一下」。", "tag": "chunk" },
+
+    { "id": "s3-u5-l1-e7", "day": "B", "type": "choice", "prompt": "Do you mind ___ by the window?", "options": ["sitting", "to sit", "sit"], "answer": 0, "explainZh": "mind 后面接动词 -ing：Do you mind sitting…? sit 要双写 t 再加 -ing。", "tag": "verb-pattern" },
+    { "id": "s3-u5-l1-e8", "day": "B", "type": "choice", "prompt": "Tom finished ___ his emails, and then he went to lunch.", "options": ["reading", "to read", "read"], "answer": 0, "explainZh": "finish 后面接 -ing：finished reading（看完了）。时态变在 finished 上，reading 不变。", "tag": "verb-pattern" },
+    { "id": "s3-u5-l1-e9", "day": "B", "type": "cloze", "sentence": "I usually avoid ___ coffee at night.", "answers": ["drinking"], "hintZh": "用 drink 的正确形式。", "explainZh": "avoid 后面接 -ing：avoid drinking coffee（晚上尽量不喝咖啡）。", "tag": "verb-pattern" },
+    { "id": "s3-u5-l1-e10", "day": "B", "type": "cloze", "sentence": "Do you feel like ___ out for lunch?", "answers": ["going"], "hintZh": "用 go 的正确形式。", "explainZh": "feel like 后面接 -ing：Do you feel like going out?（想不想出去吃？）", "tag": "verb-pattern" },
+    { "id": "s3-u5-l1-e11", "day": "B", "type": "choice", "prompt": "Tom keeps ___ about San Francisco. He really misses it.", "options": ["talking", "to talk", "talk"], "answer": 0, "explainZh": "keep + -ing 是「一直、不停地做」：keeps talking（老是说起）。", "tag": "verb-pattern" },
+    { "id": "s3-u5-l1-e12", "day": "B", "type": "choice", "prompt": "哪一句是对的？", "options": ["I'm looking forward to working with you.", "I'm looking forward to work with you.", "I'm looking forward working with you."], "answer": 0, "explainZh": "look forward to 的 to 是介词，后面的动词用 -ing：look forward to working。to 不能省。", "tag": "verb-pattern" },
+    { "id": "s3-u5-l1-e13", "day": "B", "type": "transform", "from": "Can you sit by the window?", "instructionZh": "改成更客气的问法，用 Do you mind + -ing：你介意坐窗边吗？", "answers": ["Do you mind sitting by the window?", "Would you mind sitting by the window?"], "hintZh": "mind 后面的动词怎么变？", "explainZh": "Do you mind / Would you mind 后面接 -ing：sitting。这样问比 Can you…? 更客气，是在征求对方同不同意。", "tag": "verb-pattern" },
+    { "id": "s3-u5-l1-e14", "day": "B", "type": "transform", "from": "I don't want to eat spicy food today.", "instructionZh": "用 feel like 改写，意思不变：我今天不想吃辣的。", "answers": ["I don't feel like eating spicy food today.", "I do not feel like eating spicy food today.", "Today I don't feel like eating spicy food.", "Today, I don't feel like eating spicy food."], "hintZh": "否定放在 feel like 前面。", "explainZh": "want to + 原形 换成 feel like + -ing：I don't feel like eating…。don't 放在 feel like 前面，eating 不变。", "tag": "verb-pattern" },
+    { "id": "s3-u5-l1-e15", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "printer", "right": "打印机" },
+      { "left": "company", "right": "公司" },
+      { "left": "avoid", "right": "避免" },
+      { "left": "hardworking", "right": "勤奋的" },
+      { "left": "easygoing", "right": "随和的" }
+    ], "explainZh": "hardworking 是 hard（努力地）+ working；easygoing 是「很好相处的、不爱计较的」。", "tag": "vocab" },
+    { "id": "s3-u5-l1-e16", "day": "B", "type": "choice", "prompt": "Tom is easygoing, so he ___ everyone.", "options": ["gets along with", "gets up with", "gets back with"], "answer": 0, "explainZh": "get along with 是「和……相处得好」。get up 是起床，get back 是回来。", "tag": "phrasal-verb" },
+    { "id": "s3-u5-l1-e17", "day": "B", "type": "choice", "prompt": "Where's the printer? I need to ___ for the meeting.", "options": ["make copies", "set the table", "eat out"], "answer": 0, "explainZh": "用打印机复印叫 make copies。set the table 是摆餐具，eat out 是去外面吃饭。", "tag": "collocation" },
+    { "id": "s3-u5-l1-e18", "day": "B", "type": "appropriate", "situationZh": "新同事第一天来，在找打印机。你告诉他在哪儿，还想让他知道有事可以找你。", "prompt": "Excuse me, where's the printer?", "options": [
+      { "en": "It's next to the kitchen. Let me know if you need anything.", "level": "good", "noteZh": "先回答问题，再加一句「需要什么就跟我说」，新同事会觉得你很热心。" },
+      { "en": "Kitchen. Next to it.", "level": "blunt", "noteZh": "信息是对的，可是只有几个词，听起来不耐烦，好像不想被打扰。" },
+      { "en": "It was next to the kitchen.", "level": "wrong", "noteZh": "用了过去时 was，他会以为打印机以前在那儿、现在搬走了。" }
+    ], "tag": "register" },
+
+    { "id": "s3-u5-l1-e19", "day": "C", "type": "dictation", "text": "Do you mind sitting by the window?", "hintZh": "七个词，客气地问对方愿不愿意坐窗边。", "explainZh": "mind 后面是 sitting，双写 t。问句结尾是问号。", "tag": "dictation" },
+    { "id": "s3-u5-l1-e20", "day": "C", "type": "transform", "from": "Could you make some copies for me?", "instructionZh": "用 Would you mind + -ing 改写这个请求。", "answers": ["Would you mind making some copies for me?", "Would you mind making copies for me?", "Do you mind making some copies for me?", "Do you mind making copies for me?"], "hintZh": "make 去掉 e 再加 -ing。", "explainZh": "Would you mind + -ing? 是很客气的请求：Would you mind making some copies? make 变 -ing 要去掉 e：making。", "tag": "verb-pattern" },
+    { "id": "s3-u5-l1-e21", "day": "C", "type": "choice", "prompt": "读物里，Tom 吃火锅的时候怎么样？", "options": ["火锅很辣，但他一直在吃", "太辣了，他一口也没吃", "火锅不辣，他不太喜欢"], "answer": 0, "explainZh": "读物里说：The hot pot is very spicy, but he keeps eating. keep + -ing 是「一直、不停地做」。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Tom's First Day",
+    "titleZh": "Tom 上班第一天",
+    "sentences": [
+      { "en": "It's Monday morning, and Tom is at his new office in Chengdu.", "zh": "星期一早上，Tom 来到了他在成都的新办公室。" },
+      { "en": "He works for a company in San Francisco, but he's going to work with Lee's team for three months.", "zh": "他在旧金山的一家公司工作，不过接下来三个月他要和 Lee 的团队一起工作。" },
+      { "en": "Lee shows him around the department.", "zh": "Lee 带他在部门里四处看看。" },
+      { "en": "\"This is the printer, and that's the kitchen,\" Lee says.", "zh": "「这是打印机，那边是厨房，」Lee 说。" },
+      { "en": "Then Tom meets his new colleagues.", "zh": "然后 Tom 见了他的新同事。" },
+      { "en": "Anna is from Chicago, and she enjoys talking with new people.", "zh": "Anna 来自芝加哥，她很喜欢和新来的人聊天。" },
+      { "en": "\"Do you mind telling me about San Francisco later?\" she asks. \"Not at all,\" Tom says.", "zh": "「待会儿给我讲讲旧金山，你介意吗？」她问。「一点也不，」Tom 说。" },
+      { "en": "Everyone on the team is hardworking, but they're easygoing, too.", "zh": "团队里每个人都很勤快，可是也都很随和。" },
+      { "en": "At lunch, Lee asks, \"Do you feel like trying hot pot?\"", "zh": "午饭的时候，Lee 问：「你想尝尝火锅吗？」" },
+      { "en": "Tom loves trying new food, so he says yes.", "zh": "Tom 很喜欢尝新的东西，所以他说好。" },
+      { "en": "The hot pot is very spicy, but he keeps eating.", "zh": "火锅很辣，可是他一直吃个不停。" },
+      { "en": "After lunch, he finishes reading his emails and makes copies of his plan for the team.", "zh": "午饭后，他看完了邮件，又把他的计划复印给团队。" },
+      { "en": "At six o'clock, Lee says, \"Let me know if you need anything.\"", "zh": "六点钟，Lee 说：「需要什么就跟我说。」" },
+      { "en": "Tom smiles. \"Thanks. I think I'll get along with everyone here.\"", "zh": "Tom 笑了。「谢谢。我觉得我会和这里的每个人都处得很好。」" }
+    ]
+  },
+  "output": {
+    "promptZh": "你的部门来了一位新同事。说或写 4–5 句：欢迎他、带他熟悉环境，用 Do you mind + -ing? 问他一件事，再用 enjoy / feel like 等 + -ing 说一件事。",
+    "templates": ["Welcome to the team! Let me show you around.", "This is ___, and that's ___.", "Do you mind ___ing ___?", "Everyone here enjoys ___ing ___.", "Do you feel like ___ing ___?"],
+    "checklistZh": [
+      "欢迎新同事，说要带他参观：Let me show you around.",
+      "Do you mind / Would you mind 后面用动词 -ing",
+      "enjoy、finish、avoid、feel like 后面用动词 -ing，不用 to",
+      "至少介绍一样东西或一个同事"
+    ],
+    "anchors": {
+      "fail": { "en": "Welcome! Let me show around you. Do you mind to sit here? We enjoy to eat hot pot.", "noteZh": "show you around 的 you 要放在中间；mind 和 enjoy 后面要用 -ing：Do you mind sitting…? We enjoy eating…" },
+      "pass": { "en": "Welcome to the team! Let me show you around. This is the printer. Do you mind sitting here? We enjoy eating hot pot.", "noteZh": "达标：有欢迎和带路的话，mind、enjoy 后面都用了 -ing。" },
+      "good": { "en": "Welcome to the team! Let me show you around. This is the department, and that's the printer. Do you mind sitting by the window? Everyone here is easygoing, and we enjoy having lunch together. Do you feel like trying hot pot today?", "noteZh": "优秀：介绍了部门和打印机，用 Do you mind + -ing 问座位，用 enjoy、feel like + -ing 说团队的习惯和邀请，用上了本课的 department、easygoing。" }
+    }
+  }
+}

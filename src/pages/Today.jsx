@@ -21,11 +21,13 @@ import {
   nextStep,
   s1AllDone,
   s2AllDone,
+  s3AllDone,
   S0_GATE_ID,
   S1_GATE_ID,
   S1_PLANNED_LESSONS,
   S2_GATE_ID,
   S2_PLANNED_LESSONS,
+  S3_GATE_ID,
   S3_PLANNED_LESSONS,
 } from '../lib/today'
 import { streak, unreadableKeys, useStore } from '../lib/storage'
@@ -109,7 +111,7 @@ function gateText(progress, testId = S0_GATE_ID) {
   if (!testsById[testId]) return ''
   const st = testStatus(testId, progress)
   if (st.passed) return '关卡已通过'
-  if (st.softUnlocked) return testId === S0_GATE_ID ? '已选择先进入 S1' : '已选择先往下走'
+  if (st.softUnlocked) return testId === S0_GATE_ID ? '已选择先进入 S1' : testId === S3_GATE_ID ? '已选择以后再考' : '已选择先往下走'
   if (!st.attempts) return testId === S0_GATE_ID ? '关卡未参加' : '可以参加关卡'
   if (st.canRetestAt) return `${formatShortDate(st.canRetestAt)} 起可重测`
   return '关卡可以重测'
@@ -125,6 +127,9 @@ function MapSummary({ stats, progress }) {
     stats.s2Unlocked && (s2AllDone(progress) || stats.s3Unlocked) ? gateText(progress, S2_GATE_ID) : ''
   // Only while S2 lessons are genuinely missing (learning.s2CourseComplete).
   const s2Pilot = stats.s2Coming ? ` · 已上线 ${stats.s2Total} 课` : ''
+  // The S3 gate once every S3 lesson is done, or once it was taken / passed early (M4b).
+  const s3Gate =
+    stats.s3Open && (s3AllDone(progress) || progress.tests?.[S3_GATE_ID]?.attempts) ? gateText(progress, S3_GATE_ID) : ''
   return (
     <Link to="/map" className="card today-mapcard">
       <span className="today-mapcard__row">
@@ -191,6 +196,7 @@ function MapSummary({ stats, progress }) {
           <span className="today-mapcard__name">计划、比较与办事</span>
           <span className="today-mapcard__meta">
             已完成 {stats.s3Done} / {S3_PLANNED_LESSONS} 课{stats.s3Coming ? ` · 已上线 ${stats.s3Total} 课` : ''}
+            {s3Gate ? ` · ${s3Gate}` : ''}
           </span>
           <span
             className="progress today-mapcard__bar"
@@ -211,9 +217,18 @@ function MapSummary({ stats, progress }) {
           <span className="today-mapcard__meta">正在制作，做好后会在这里打开</span>
         </span>
       )}
+      {stats.s3Finished && (
+        <span className="today-mapcard__row today-mapcard__row--locked">
+          <span className="today-mapcard__stage mono">S4 · A2.2</span>
+          <span className="today-mapcard__name">经历与连贯表达</span>
+          <span className="today-mapcard__meta">正在制作，做好后会在这里打开</span>
+        </span>
+      )}
       <span className="today-mapcard__foot">
         <span>
-          {stats.s3Open || (stats.s3Unlocked && s2AllDone(progress))
+          {stats.s3Finished
+            ? 'S4–S5 · A2.2 → B1，S4 正在制作'
+            : stats.s3Open || (stats.s3Unlocked && s2AllDone(progress))
             ? 'S4–S5 · A2.2 → B1，学完一段开一段'
             : stats.s2Unlocked
               ? 'S3–S5 · A2.1 → B1，学完一段开一段'
@@ -276,6 +291,8 @@ export default function Today() {
   const inS3 = stats.s3Open
   // S2 finished (every lesson done, gate passed or soft-unlocked) while S3 has no lessons: S3 is being made.
   const s2Over = inS2 && !inS3 && stats.s3Unlocked && s2AllDone(state.progress)
+  // S3 finished (every lesson done, the S3 gate passed or soft-unlocked): S4 is being made.
+  const s3Over = inS3 && stats.s3Finished
   // No story open today: the reading step points outside, so the 站外学习 log starts open.
   // Decided once per visit, so logging minutes (which marks the step done) doesn't fold it away.
   const [extOpen] = useState(() => steps.some((s) => s.id === 'reader' && s.to === '/links' && !s.done))
@@ -340,7 +357,9 @@ export default function Today() {
     <>
       <PageHero
         eyebrow={
-          inS3
+          s3Over
+            ? 'Stage 3 · 已学完'
+            : inS3
             ? 'Stage 3 · 计划、比较与办事'
             : s2Over
             ? 'Stage 2 · 已学完'
@@ -353,7 +372,9 @@ export default function Today() {
         title="English from Scratch"
         titleZh="从零开始学英语"
         lead={
-          inS3
+          s3Over
+            ? '写给零基础的中文母语者。S3 学完了：你能说计划、做比较、打电话办事，也能写一封短邮件。S4 正在制作，这段时间每天复习，读一篇读物或站外的英语，每周找人用英语聊一次，别让学过的东西生疏。'
+            : inS3
             ? '写给零基础的中文母语者。现在进入 S3：说计划、做比较、去办事，还要写短邮件。每课 C 日有角色扮演，你来演对话里的一个人。每天按「复习 → 今天的课 → 读一篇」走一遍，每周有两天换成写邮件。'
             : s2Over
             ? '写给零基础的中文母语者。S2 学完了：你能讲日常，也能讲过去。S3 正在制作，这段时间每天复习，再读一点故事或站外的慢速英语，别让学过的东西生疏。'
@@ -469,7 +490,7 @@ export default function Today() {
               我的进度
             </h2>
             <Link to={courseTarget(state.progress)} className="text-link today-map__hint">
-              {inS3 ? '去 S3 课程' : s2Over ? '看后面的阶段' : inS2 ? '去 S2 课程' : inS1 ? '去 S1 课程' : '去拼读课'}
+              {s3Over ? '看后面的阶段' : inS3 ? '去 S3 课程' : s2Over ? '看后面的阶段' : inS2 ? '去 S2 课程' : inS1 ? '去 S1 课程' : '去拼读课'}
             </Link>
           </div>
           <div className="today-progress">

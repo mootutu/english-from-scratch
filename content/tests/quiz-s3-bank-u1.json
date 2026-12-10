@@ -111,7 +111,7 @@
   "appropriate": [
     {
       "id": "q3a-u1-01", "unit": 1,
-      "situationZh": "同事 Nina 有两张星期六晚上的演出票，请你一起去。可你那天晚上已经约了客户吃饭。",
+      "situationZh": "语伴 Nina 有两张星期六晚上的演出票，请你一起去。可你那天晚上已经约了客户吃饭。",
       "prompt": "I have two tickets for a show on Saturday night. Would you like to come?",
       "options": [
         { "en": "Thanks for asking, but I'm afraid I can't. I'm having dinner with a client on Saturday.", "level": "good", "noteZh": "先谢谢对方，用 I'm afraid I can't 代替 No，再用现在进行时说已经约好的安排，Nina 听了不会不舒服。" },

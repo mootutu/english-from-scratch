@@ -1,0 +1,153 @@
+{
+  "id": "s3-u3-l4",
+  "stage": 3,
+  "unit": 3,
+  "order": 14,
+  "titleZh": "房间有点问题",
+  "titleEn": "There's a problem with my room",
+  "canDo": [
+    "我能用过去进行时说过去某个时候正在做什么：Last night I was taking a shower, and suddenly the water got cold.",
+    "在酒店前台，我能礼貌地说出问题、提出要求：I'm afraid there's a problem with my room. Could I change rooms, please?",
+    "我能用 check in、check out、front desk、key card、luggage 办理入住、退房和寄存行李。"
+  ],
+  "dialogue": {
+    "titleZh": "在旧金山的第二天早上，Lee 来到 Park Hotel 的前台",
+    "lines": [
+      {
+        "speaker": "A", "name": "Lee", "en": "Good morning. I'm afraid there's a problem with my room.", "zh": "早上好。不好意思，我的房间有点问题。", "say": null,
+        "alts": ["Hi. I'm afraid there's a problem with my room.", "Good morning, Kate. I'm afraid there's a problem with my room.", "Excuse me. I'm afraid there's a problem with my room."],
+        "choices": [
+          { "en": "Good morning. I'm afraid there's a problem with my room.", "level": "good", "noteZh": "I'm afraid… 让坏消息听起来柔和；先说「有个问题」，Kate 就会认真听你往下说。" },
+          { "en": "My room is bad. Fix it.", "level": "blunt", "noteZh": "意思是房间有问题，可是 Fix it. 是命令，My room is bad. 也说得太重，听起来像在发脾气。" },
+          { "en": "Good morning. Is there a problem with my room?", "level": "wrong", "noteZh": "这是在问 Kate「我的房间有问题吗？」，好像该由她来告诉你。她会一头雾水，不知道你遇到了什么事。" }
+        ]
+      },
+      { "speaker": "B", "name": "Kate", "en": "Oh, I'm sorry to hear that. What happened?", "zh": "哦，真抱歉。出什么事了？", "say": null },
+      {
+        "speaker": "A", "name": "Lee", "en": "Last night I was taking a shower, and suddenly the water got cold.", "zh": "昨晚我正在洗澡，水突然变凉了。", "say": null,
+        "alts": ["Last night I was taking a shower, and the water got cold.", "I was taking a shower last night, and suddenly the water got cold.", "Last night I was taking a shower, and the water was cold."]
+      },
+      { "speaker": "B", "name": "Kate", "en": "I'm so sorry. We were having some problems with the hot water last night.", "zh": "真对不起。昨晚我们的热水出了点问题。", "say": null },
+      {
+        "speaker": "A", "name": "Lee", "en": "I see. And at two in the morning, the people next door were having a party. The music was really loud.", "zh": "原来是这样。还有，凌晨两点隔壁的人在开派对，音乐特别吵。", "say": null,
+        "alts": ["I see. And at two in the morning, the people next door were having a party. It was really loud.", "I see. Also, at two in the morning, the people next door were having a party. The music was really loud."]
+      },
+      { "speaker": "B", "name": "Kate", "en": "That's terrible. I'm really sorry about the noise.", "zh": "太糟糕了。吵到您了，真对不起。", "say": null },
+      {
+        "speaker": "A", "name": "Lee", "en": "Could I change rooms, please?", "zh": "我能换个房间吗？", "say": null,
+        "alts": ["Can I change rooms, please?", "Could I change rooms?", "Could I have a different room, please?", "Could I have another room, please?"],
+        "choices": [
+          { "en": "Could I change rooms, please?", "level": "good", "noteZh": "Could I…, please? 是礼貌的请求，Kate 很乐意帮你换。" },
+          { "en": "Give me another room.", "level": "blunt", "noteZh": "意思对，可是祈使句像在下命令，前台会觉得你很不客气。" },
+          { "en": "Could I stay in this room, please?", "level": "wrong", "noteZh": "意思反了：这是说你想继续住这个房间，Kate 会以为你不想换了。" }
+        ]
+      },
+      { "speaker": "B", "name": "Kate", "en": "Of course. I'll do it right away. Here's a key card for room 1208. It's far from the elevator.", "zh": "当然可以，我马上给您办。这是 1208 房间的房卡。那间离电梯很远。", "say": "Of course. I'll do it right away. Here's a key card for room twelve oh eight. It's far from the elevator." },
+      {
+        "speaker": "A", "name": "Lee", "en": "Thanks. I'm checking out on Monday. Can I leave my luggage at the front desk until my flight?", "zh": "谢谢。我星期一退房。退房以后，我能把行李寄存在前台，等到去赶飞机吗？", "say": null,
+        "alts": ["Thanks. I'm checking out on Monday. Could I leave my luggage at the front desk until my flight?", "Thank you. I'm checking out on Monday. Can I leave my luggage at the front desk until my flight?", "Thanks. I'm checking out on Monday. Can I leave my luggage here until my flight?"]
+      },
+      { "speaker": "B", "name": "Kate", "en": "Sure, no problem. Enjoy your stay.", "zh": "当然可以，没问题。祝您住得愉快。", "say": null }
+    ]
+  },
+  "roleplay": {
+    "learner": "A",
+    "sceneZh": "你是 Lee。你在旧金山出差，住在 Park Hotel。第二天早上，你去前台找 Kate：昨晚洗澡时水突然变凉了，凌晨隔壁又很吵。",
+    "goalsZh": ["用 I'm afraid… 礼貌地说房间有问题", "用过去进行时说昨晚那个时候正在做什么、发生了什么", "礼貌地请求换房间", "说你哪天退房，问能不能把行李寄存在前台"]
+  },
+  "newItems": {
+    "A": ["ch_im_sorry_to_hear_that", "ch_i_see", "ch_enjoy_your_stay", "lx_front_desk", "lx_heater", "lx_loud", "lx_change_rooms", "lx_key_card"],
+    "B": ["lx_elevator", "lx_noise", "lx_luggage", "lx_check_out", "lx_check_in", "lx_lobby", "lx_blanket", "lx_right_away"]
+  },
+  "grammarCardId": "g_past_continuous",
+  "pron": {
+    "titleZh": "过去进行时整句的重音：I was TAKing a SHOWer.",
+    "pointsZh": [
+      "S2 学过 was / were 的弱读（s2-u4-l1）：在句子中间读 /wəz/、/wər/，又轻又短。过去进行时的整句里，重读的是 -ing 动词和名词：I was TAKing a SHOWer. / The PEOple next DOOR were HAVing a PARty.",
+      "加了 -ing，重音还在动词原来的音节上：TAKing、HAVing、TRYing。-ing 读 /ɪŋ/，舌根抬起贴住上腭，不读成 /ɪn/。",
+      "否定 wasn't /ˈwʌzənt/、weren't /wɝːnt/ 是句子的重点，要重读：The HEATer WASn't WORKing.",
+      "简短回答里的 was 在句末，读强式 /wʌz/：Were you SLEEPing? — Yes, I WAS. / No, I WASn't."
+    ],
+    "examples": [
+      { "en": "I was taking a shower.", "ipa": "/aɪ wəz ˈteɪkɪŋ ə ˈʃaʊər/" },
+      { "en": "The people next door were having a party.", "ipa": "/ðə ˈpiːpəl ˌnekst ˈdɔːr wər ˈhævɪŋ ə ˈpɑːrti/" },
+      { "en": "The heater wasn't working.", "ipa": "/ðə ˈhiːtər ˈwʌzənt ˈwɝːkɪŋ/" },
+      { "en": "Yes, I was.", "ipa": "/ˈjes aɪ ˈwʌz/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s3-u3-l4-e1", "day": "A", "type": "listenPick", "itemId": "ch_im_sorry_to_hear_that", "optionIds": ["ch_im_sorry_to_hear_that", "ch_i_cant_believe_it", "ch_i_dont_feel_well", "ch_im_not_sure_about_that"], "explainZh": "听 I'm sorry 后面：to hear that 是「听到这件事」。I'm sorry to hear that. 是听到别人遇到麻烦时的回应。", "tag": "listening" },
+    { "id": "s3-u3-l4-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "front desk", "right": "（酒店）前台" },
+      { "left": "key card", "right": "房卡" },
+      { "left": "heater", "right": "取暖器；暖气" },
+      { "left": "loud", "right": "（声音）大的；吵的" },
+      { "left": "change rooms", "right": "换房间" }
+    ], "tag": "vocab" },
+    { "id": "s3-u3-l4-e3", "day": "A", "type": "choice", "prompt": "你告诉前台昨晚房间很吵。她说：I'm sorry to hear that. 她的意思是：", "options": ["听你这么说，我很抱歉。", "对不起，我听不见。", "我没听说过这件事。"], "answer": 0, "explainZh": "I'm sorry to hear that. 是听到别人的麻烦或坏消息时表示同情：「听你这么说，真抱歉。」", "tag": "chunk" },
+    { "id": "s3-u3-l4-e4", "day": "A", "type": "choice", "prompt": "前台把房卡给你，说：Enjoy your stay. 你回答：", "options": ["Thank you.", "Enjoy your stay, too.", "I'm sorry to hear that."], "answer": 0, "explainZh": "前台祝你住得愉快，你说 Thank you. 就好。她不住酒店，所以不说 Enjoy your stay, too.", "tag": "chunk" },
+    { "id": "s3-u3-l4-e5", "day": "A", "type": "builder", "zh": "昨晚我正在洗澡。", "words": ["I", "was", "taking", "a", "shower", "last", "night."], "extra": ["am", "take"], "alternatives": ["Last night I was taking a shower.", "Last night, I was taking a shower."], "explainZh": "过去某个时候正在做的事：was + 动词-ing。I 后面用 was，不用 am。", "tag": "past-continuous" },
+
+    { "id": "s3-u3-l4-e6", "day": "B", "type": "choice", "prompt": "At two in the morning, the people next door ___ a party.", "options": ["were having", "was having", "are having"], "answer": 0, "explainZh": "过去某个时刻正在做的事用过去进行时；主语 the people 是复数，用 were：were having。", "tag": "past-continuous" },
+    { "id": "s3-u3-l4-e7", "day": "B", "type": "cloze", "sentence": "What ___ you doing at eleven last night?", "answers": ["were"], "hintZh": "be 动词的过去式；主语是 you。", "explainZh": "问过去某个时刻在做什么：What were you doing…? 主语 you 用 were。", "tag": "past-continuous" },
+    { "id": "s3-u3-l4-e8", "day": "B", "type": "transform", "from": "I take a shower every night.", "instructionZh": "改成过去进行时：昨晚十一点，我正在洗澡。用 At eleven last night 开头。", "answers": ["At eleven last night, I was taking a shower.", "At eleven last night I was taking a shower."], "hintZh": "was + 动词-ing；every night 换成具体的时间。", "explainZh": "every night 说的是习惯，用一般现在时；昨晚某个时刻正在做的事，用 was + 动词-ing：I was taking a shower.", "tag": "past-continuous" },
+    { "id": "s3-u3-l4-e9", "day": "B", "type": "transform", "from": "The heater was working.", "instructionZh": "改成否定句：取暖器（那时）没在工作。", "answers": ["The heater wasn't working.", "The heater was not working."], "hintZh": "在 was 后面加 not。", "explainZh": "过去进行时的否定：was / were + not + 动词-ing，常缩写成 wasn't / weren't。", "tag": "past-continuous" },
+    { "id": "s3-u3-l4-e10", "day": "B", "type": "transform", "from": "You were sleeping.", "instructionZh": "改成一般疑问句：你（那时）在睡觉吗？", "answers": ["Were you sleeping?"], "hintZh": "把 were 移到主语前面。", "explainZh": "过去进行时的问句不加 did，把 was / were 移到主语前面：Were you sleeping? 回答 Yes, I was. / No, I wasn't.", "tag": "past-continuous" },
+    { "id": "s3-u3-l4-e11", "day": "B", "type": "choice", "prompt": "I ___ a quiet room, so I asked Kate for a new one.", "options": ["wanted", "was wanting", "am wanting"], "answer": 0, "explainZh": "want 表示想法和状态，一般不用进行时：I wanted a quiet room. like、know、want 都是这样。", "tag": "past-continuous" },
+    { "id": "s3-u3-l4-e12", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "elevator", "right": "电梯" },
+      { "left": "noise", "right": "噪音；吵闹声" },
+      { "left": "luggage", "right": "行李" },
+      { "left": "lobby", "right": "（酒店）大堂" },
+      { "left": "blanket", "right": "毯子；被子" }
+    ], "explainZh": "elevator 是美式说法（英式说 lift），重音在第一个音节：EL-e-va-tor。noise 是名词，形容词「吵的」是 noisy 或 loud。", "tag": "vocab" },
+    { "id": "s3-u3-l4-e13", "day": "B", "type": "choice", "prompt": "Could I leave my ___ at the front desk?", "options": ["luggage", "luggages", "a luggage"], "answer": 0, "explainZh": "luggage（行李）不能数，没有复数，也不加 a。想说一件，可以说 a bag 或 a suitcase。", "tag": "countable" },
+    { "id": "s3-u3-l4-e14", "day": "B", "type": "cloze", "sentence": "I'm ___ out on Monday. Can I leave my bags here?", "answers": ["checking"], "options": ["checking", "checked", "check"], "explainZh": "check out 是「退房」。已经定好的安排用现在进行时：I'm checking out on Monday.", "tag": "phrasal-verb" },
+    { "id": "s3-u3-l4-e15", "day": "B", "type": "choice", "prompt": "你刚到酒店，要去前台登记入住。你说：", "options": ["Hi, I'd like to check in, please.", "Hi, I'd like to check out, please.", "Hi, I'd like to change rooms, please."], "answer": 0, "explainZh": "到酒店登记入住是 check in；离开时结账退房是 check out。change rooms 是换房间。", "tag": "phrasal-verb" },
+    { "id": "s3-u3-l4-e16", "day": "B", "type": "appropriate", "situationZh": "夜里你觉得酒店房间有点冷，想再要一条毯子。你打电话到前台。", "prompt": "Front desk. How can I help you?", "options": [
+      { "en": "Hi, I'm afraid my room is a little cold. Could I have another blanket, please?", "level": "good", "noteZh": "先说清楚问题，再用 Could I…, please? 提出要求，前台马上知道该送什么来。" },
+      { "en": "Bring me a blanket.", "level": "blunt", "noteZh": "意思对，可是祈使句像命令，也没说为什么要。" },
+      { "en": "Hi, I'm afraid my room is a little cold. Could you turn off the heater, please?", "level": "wrong", "noteZh": "意思反了：turn off 是「关掉」，heater 是取暖器。关了取暖器房间只会更冷，前台会弄不明白你到底想要什么。" }
+    ], "tag": "register" },
+
+    { "id": "s3-u3-l4-e17", "day": "C", "type": "dictation", "text": "I was taking a shower, and the water got cold.", "hintZh": "十个词，说昨晚出的问题。", "explainZh": "was 读得很轻，别漏写；taking 是 take 去 e 加 -ing；and 前面有逗号。", "tag": "dictation" },
+    { "id": "s3-u3-l4-e18", "day": "C", "type": "dictation", "text": "Could I change rooms, please?", "hintZh": "五个词，请前台给你换房间。", "explainZh": "change rooms 里 rooms 是复数（从一个房间换到另一个）；please 前面有逗号。", "tag": "dictation" },
+    { "id": "s3-u3-l4-e19", "day": "C", "type": "transform", "from": "The people next door had a party.", "instructionZh": "改成过去进行时，说凌晨两点那个时刻正在发生的事：隔壁的人正在开派对。", "answers": ["The people next door were having a party.", "At two in the morning, the people next door were having a party.", "At two in the morning the people next door were having a party."], "hintZh": "the people 是复数：were + 动词-ing。", "explainZh": "had a party 只说开过派对；were having a party 说的是那个时刻派对正在进行。have 加 -ing 去掉 e：having。", "tag": "past-continuous" },
+    { "id": "s3-u3-l4-e20", "day": "C", "type": "choice", "prompt": "读物里，凌晨一点，是什么发出了奇怪的声音？", "options": ["电梯", "隔壁的音乐", "取暖器"], "answer": 0, "explainZh": "读物里说：At one, the elevator was making a strange noise. 隔壁开派对是两点。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "A long night",
+    "titleZh": "漫长的一夜",
+    "sentences": [
+      { "en": "Lee's first night at the Park Hotel was not easy.", "zh": "Lee 在 Park Hotel 的第一个晚上过得很不容易。" },
+      { "en": "He arrived in the afternoon and checked in at the front desk.", "zh": "他下午到了酒店，在前台办了入住。" },
+      { "en": "The lobby was beautiful, and his room was big and clean.", "zh": "大堂很漂亮，他的房间又大又干净。" },
+      { "en": "But he had bad jet lag, and he wasn't sleepy at all.", "zh": "可是他时差反应很厉害，一点也不困。" },
+      { "en": "At eleven, he was taking a shower, and suddenly the water got cold.", "zh": "十一点，他正在洗澡，水突然变凉了。" },
+      { "en": "At midnight, he was reading in bed, but he wasn't tired.", "zh": "半夜十二点，他躺在床上看书，可是一点也不累。" },
+      { "en": "At one, the elevator was making a strange noise.", "zh": "一点钟，电梯发出奇怪的声音。" },
+      { "en": "At two, the people next door were having a party.", "zh": "两点钟，隔壁的人在开派对。" },
+      { "en": "They were singing and laughing, and the music was very loud.", "zh": "他们又唱又笑，音乐声特别大。" },
+      { "en": "The room was cold, too, so Lee called the front desk for another blanket.", "zh": "房间也有点冷，Lee 就给前台打电话，要了一条毯子。" },
+      { "en": "In the morning, he went down to the lobby and talked to Kate.", "zh": "第二天早上，他下楼到大堂，找 Kate 说了这些事。" },
+      { "en": "She was very kind, and she gave Lee a key card for a new room.", "zh": "她很热心，给了 Lee 一张新房间的房卡。" },
+      { "en": "The new room was quiet and far from the elevator.", "zh": "新房间很安静，离电梯很远。" },
+      { "en": "That night, Lee slept for nine hours!", "zh": "那天晚上，Lee 睡了九个小时！" }
+    ]
+  },
+  "output": {
+    "promptZh": "你住的酒店房间昨晚出了问题。写 4–5 句话，在前台礼貌地说明：昨晚某个时间你正在做什么、出了什么事，最后提一个要求。",
+    "templates": ["I'm afraid there's a problem with my room.", "Last night at ___, I was ___, and ___.", "At ___ in the morning, the people next door were ___.", "Could I ___, please?"],
+    "checklistZh": [
+      "开头用 I'm afraid there's a problem with… 礼貌地说问题",
+      "用 was / were + 动词-ing 说那个时候正在做什么",
+      "was / were 跟着主语变：I was，they were",
+      "用 Could I…, please? 提出要求，不用祈使句"
+    ],
+    "anchors": {
+      "fail": { "en": "My room is bad. Last night I take a shower and the water cold. People next door was have a party. Give me another room.", "noteZh": "My room is bad. 和 Give me… 太冲；昨晚正在做的事要用 was taking；the water cold 漏了动词；people 是复数，用 were having。" },
+      "pass": { "en": "I'm afraid there's a problem with my room. Last night at eleven, I was taking a shower, and the water got cold. Could I change rooms, please?", "noteZh": "达标：用 I'm afraid… 礼貌地开头，用过去进行时说了昨晚正在做的事，用 Could I…, please? 提出要求。" },
+      "good": { "en": "Good morning. I'm afraid there's a problem with my room. Last night at eleven, I was taking a shower, and suddenly the water got cold. Then at two in the morning, the people next door were having a party, and the music was really loud. I was trying to sleep, but I couldn't. Could I change rooms, please? I'd like a quiet room far from the elevator.", "noteZh": "优秀：两件事都说清楚了时间和正在发生的事，用了 I was / they were 两种形式，还用 try to 说自己当时想睡觉；要求具体又礼貌。" }
+    }
+  }
+}

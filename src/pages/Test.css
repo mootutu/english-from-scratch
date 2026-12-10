@@ -1440,6 +1440,225 @@
   color: var(--text-soft);
 }
 
+/* ------------------------------------------------------------------ S3 gate (README "M4b additions") */
+
+/* Reading: an email passage keeps its greeting, closing and name on lines of their own. */
+.test-passage .reader-mail,
+.test-passage .reader-notice {
+  margin-bottom: 12px;
+}
+
+.test-passage__text + .test-passage__text {
+  margin-top: 0.6em;
+}
+
+/* Email writing */
+.test-email__incoming {
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px;
+  background: var(--surface-strong);
+}
+
+.test-email__incoming > .chip {
+  justify-self: start;
+}
+
+.test-email__list {
+  display: grid;
+  gap: 6px;
+}
+
+.test-email__list-title {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.test-email__auto {
+  margin-left: 6px;
+  font-size: 0.72rem;
+  vertical-align: 0.1em;
+}
+
+.test-email__area {
+  min-height: 240px;
+}
+
+.test-email__part {
+  display: grid;
+  gap: 8px;
+}
+
+.test-email__part .test-write__legend {
+  margin: 0;
+}
+
+.test-email__points {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface-strong);
+  font-size: 0.95rem;
+}
+
+.test-email__reply-to {
+  font-size: 0.9rem;
+}
+
+.test-email__reply-to summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--text-soft);
+}
+
+.test-email__reply-to .email-view {
+  margin-top: 4px;
+}
+
+.test-email__result-list {
+  margin-top: 4px;
+}
+
+.test-write__anchor .email-view {
+  margin: 0;
+}
+
+/* Speaking: read aloud */
+.test-read {
+  display: grid;
+  gap: 12px;
+}
+
+.test-read > p {
+  margin: 0;
+}
+
+.test-read__sentence {
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: var(--surface-strong);
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.test-read__focus {
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+
+.test-read__zh {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+}
+
+.test-read__zh p {
+  margin: 0;
+}
+
+.test-read__probe {
+  display: grid;
+  gap: 8px;
+}
+
+.test-read__probe p {
+  margin: 0;
+}
+
+.test-read__status {
+  min-height: 1.4em;
+  font-size: 0.9rem;
+  color: var(--text-soft);
+  overflow-wrap: anywhere;
+}
+
+.test-read__mode {
+  justify-self: start;
+}
+
+.test-read__speech {
+  display: grid;
+  gap: 10px;
+}
+
+.test-read__speech > p,
+.test-read__speech .test-read__status {
+  margin: 0;
+}
+
+.test-read__result {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+}
+
+.test-read__result p {
+  margin: 0;
+}
+
+.test-read__heard {
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.test-read__self {
+  display: grid;
+  gap: 12px;
+}
+
+/* Three self-check levels with longer labels: one per row on narrow screens. */
+@media (max-width: 520px) {
+  .test-read__self-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Speaking: situations */
+.test-situation .test-q__prompt {
+  margin: 0;
+}
+
+.test-situation__sample {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+/* Result: the speaking summary */
+.test-s3speak__list {
+  margin: 0;
+  padding-left: 1.4em;
+  display: grid;
+  gap: 10px;
+}
+
+.test-s3speak__item {
+  display: grid;
+  gap: 2px;
+  overflow-wrap: anywhere;
+}
+
+.test-s3speak__en {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.test-s3speak__how {
+  font-size: 0.85rem;
+}
+
+.test-s3speak__item .btn-row {
+  margin-top: 4px;
+}
+
 @media (max-width: 380px) {
   .test-run__section {
     padding: 6px;

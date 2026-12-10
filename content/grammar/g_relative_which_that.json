@@ -1,0 +1,39 @@
+{
+  "id": "g_relative_which_that",
+  "stage": 3,
+  "titleZh": "定语从句 which / that：an animal that lives in trees",
+  "titleEn": "Relative clauses with which and that",
+  "explainZh": [
+    "上一课学了说人用 who（见「定语从句 who：the man who's talking to Ben」）。说动物和东西，用 which 或 that：an animal that lives in trees, the path which goes to the lake. 美式口语里 that 用得更多，which 显得正式一点，意思一样。",
+    "规则和 who 一样：which / that 在从句里当主语，后面直接接动词，动词跟着前面的名词变：a phone that takes great photos（一部手机，加 -s）/ animals that eat bamboo（复数，不加）。which / that 已经代替了那样东西，从句里不要再加 it / they：the path that goes to the lake，不说 the path that it goes to the lake。",
+    "两句合成一句：This is the path. It goes to the lake. → This is the path that goes to the lake. 把第二句的 It 换成 that / which，放在 the path 后面。被说明的东西在句子前面时，从句就放在中间：The bridge is very old. It goes over the river. → The bridge that goes over the river is very old.",
+    "怎么选：说人用 who（口语里也可以用 that）；说动物、东西、地方用 which 或 that。不说 a phone who…，也不说 the man which…。",
+    "that / which 也可以代替从句里的「宾语」：I took a photo yesterday. It's great. → The photo that I took yesterday is great.（我昨天拍的那张照片很好看。）这时 that 后面跟着另一个主语（I），it 也要去掉：不说 the photo that I took it。",
+    "从句里的 that 和指示词 that（那个）不一样：Look at that tree!（那棵树，重读 /ðæt/）/ the tree that has a nest（连接从句，轻读 /ðət/）。"
+  ],
+  "table": {
+    "head": ["两句话", "合成一句", "说明"],
+    "rows": [
+      ["This is the path. It goes to the lake.", "This is the path that goes to the lake.", "It → that / which"],
+      ["A red panda is an animal. It lives in trees.", "A red panda is an animal that lives in trees.", "动物用 that / which"],
+      ["Pandas are animals. They eat bamboo.", "Pandas are animals that eat bamboo.", "复数：eat 不加 -s"],
+      ["The bridge is very old. It goes over the river.", "The bridge that goes over the river is very old.", "从句放在句子中间"],
+      ["I took a photo yesterday. It's great.", "The photo that I took yesterday is great.", "that 后面接另一个主语，去掉 it"],
+      ["I have a friend. She works at the zoo.", "I have a friend who works at the zoo.", "人还是用 who"]
+    ]
+  },
+  "examples": [
+    { "en": "A red panda is an animal that lives in trees.", "zh": "小熊猫是一种住在树上的动物。" },
+    { "en": "This is the path that goes to the lake.", "zh": "这条就是通往湖边的小路。" },
+    { "en": "The bridge which goes over the river is very old.", "zh": "河上的那座桥很旧了。" },
+    { "en": "Pandas are animals that eat bamboo.", "zh": "熊猫是吃竹子的动物。" },
+    { "en": "I want a phone that takes great photos.", "zh": "我想要一部拍照好看的手机。" },
+    { "en": "The photo that I took yesterday is my favorite.", "zh": "我昨天拍的那张照片是我最喜欢的。" }
+  ],
+  "pitfallZh": "中文「住在树上的动物」「通往湖边的小路」，说明都在名词前面；英语要先说名词，再用 that / which 接说明：an animal that lives in trees。常见的问题有三个：① 从句里多加了 it：the path that it goes to the lake；② 说动物或东西用了 who：a phone who takes great photos；③ 漏掉 that，两个动词挤在一起：This is the path goes to the lake.",
+  "quick": [
+    { "type": "choice", "prompt": "A red panda is an animal ___ lives in trees.", "options": ["that", "who", "it"], "answer": 0, "explainZh": "说明动物用 that 或 which：an animal that lives in trees。" },
+    { "type": "choice", "prompt": "This is the bus which ___ downtown.", "options": ["goes", "go", "going"], "answer": 0, "explainZh": "which 代替 the bus（一辆车），动词加 -es：which goes。" },
+    { "type": "choice", "prompt": "哪一句是对的？", "options": ["This is the path that goes to the lake.", "This is the path that it goes to the lake.", "This is the path goes to the lake."], "answer": 0, "explainZh": "that 代替 the path，后面不再加 it，也不能把 that 漏掉。" }
+  ]
+}

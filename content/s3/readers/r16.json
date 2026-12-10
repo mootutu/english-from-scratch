@@ -1,0 +1,76 @@
+{
+  "id": "s3-r16",
+  "stage": 3,
+  "unit": 4,
+  "order": 16,
+  "afterLessonId": "s3-u4-l5",
+  "kind": "profile",
+  "header": null,
+  "titleEn": "Mia's healthy nights",
+  "titleZh": "夜班护士 Mia 的健康习惯",
+  "sentences": [
+    { "en": "Mia is a nurse at a big hospital in Chengdu.", "zh": "Mia 是成都一家大医院的护士。", "say": null },
+    { "en": "Three or four nights a week, she works from eight in the evening to eight in the morning.", "zh": "她每星期有三四个晚上要上班，从晚上八点上到第二天早上八点。", "say": null },
+    { "en": "\"Night work isn't easy,\" she says. \"So I'm very careful about my habits.\"", "zh": "「上夜班不容易，」她说，「所以我对自己的生活习惯特别注意。」", "say": null },
+    { "en": "After a night shift, she goes home, eats a small breakfast and goes to bed at nine.", "zh": "下了夜班，她回家吃一顿简单的早饭，九点上床睡觉。", "say": null },
+    { "en": "She sleeps until four in the afternoon.", "zh": "她一直睡到下午四点。", "say": null },
+    { "en": "Her bedroom has thick, dark curtains, and she always turns off her phone.", "zh": "她的卧室挂着又厚又暗的窗帘，她也总是把手机关掉。", "say": null },
+    { "en": "\"If I don't get enough sleep, I'll be slow at work. And nurses can't be slow!\"", "zh": "「要是睡不够，上班的时候我就会反应慢。护士可不能慢！」", "say": null },
+    { "en": "Mia eats regularly: three small meals a day.", "zh": "Mia 吃饭很有规律：一天三顿，每顿吃得不多。", "say": null },
+    { "en": "She brings her own food to work: rice, vegetables, fruit and a yogurt.", "zh": "她自己带饭去上班：米饭、蔬菜、水果，还有一盒酸奶。", "say": null },
+    { "en": "\"If you eat a big meal at midnight, you won't sleep well,\" she says.", "zh": "「要是半夜吃一大顿，就会睡不好。」她说。", "say": null },
+    { "en": "She drinks one cup of coffee slowly at the start of her shift, but never after three in the morning.", "zh": "上班一开始，她会慢慢喝一杯咖啡，但凌晨三点以后从来不喝。", "say": null },
+    { "en": "On her days off, she goes for a run in the park near her home.", "zh": "休息的日子，她去家附近的公园跑步。", "say": null },
+    { "en": "She warms up carefully, and then she runs slowly for the first ten minutes.", "zh": "她先认真热身，然后头十分钟慢慢地跑。", "say": null },
+    { "en": "After that, she runs faster.", "zh": "之后，她才跑得快一些。", "say": null },
+    { "en": "She also goes to the gym twice a week and works out hard.", "zh": "她每星期还去两次健身房，练得很卖力。", "say": null },
+    { "en": "Her friends often ask, \"How do you do it?\"", "zh": "朋友们常常问她：「你是怎么做到的？」", "say": null },
+    { "en": "Mia laughs. \"It's easy. If you're good to your body, your body will be good to you.\"", "zh": "Mia 笑了。「很简单。你对身体好，身体也会对你好。」", "say": null },
+    { "en": "She gave Lee some advice, too.", "zh": "她也给了 Lee 一些建议。", "say": null },
+    { "en": "\"Go to bed at the same time every night, and you'll fall asleep easily.\"", "zh": "「每天晚上同一个时间上床，你就会很容易睡着。」", "say": null },
+    { "en": "Lee tried it, and now he sleeps well.", "zh": "Lee 试了试，现在他睡得很好。", "say": null }
+  ],
+  "glossary": [
+    { "en": "shift", "zh": "（轮班的）班；班次", "ipa": "/ʃɪft/", "noteZh": "night shift：夜班。work the night shift：上夜班。" },
+    { "en": "thick", "zh": "厚的", "ipa": "/θɪk/", "noteZh": "th 读 /θ/，舌尖放在上下牙之间。" },
+    { "en": "curtains", "zh": "窗帘", "ipa": "/ˈkɝːtənz/", "noteZh": "单数是 curtain。窗帘一般成对挂，所以常用复数。" },
+    { "en": "yogurt", "zh": "酸奶", "ipa": "/ˈjoʊɡərt/", "noteZh": "美式拼写 yogurt，开头读 /joʊ/。" }
+  ],
+  "questions": [
+    {
+      "id": "s3-r16-q1",
+      "prompt": "When does Mia go to bed after a night shift?",
+      "options": ["at eight in the evening", "at nine in the morning", "at four in the afternoon"],
+      "answer": 1,
+      "explainZh": "看这一句：\"After a night shift, she goes home, eats a small breakfast and goes to bed at nine.\"。下了夜班是早上，所以是早上九点睡；下午四点是她起床的时间。"
+    },
+    {
+      "id": "s3-r16-q2",
+      "prompt": "Why does Mia need enough sleep?",
+      "options": ["She is going to run in the park.", "She wants to drink less coffee.", "She doesn't want to be slow at work."],
+      "answer": 2,
+      "explainZh": "看这一句：\"If I don't get enough sleep, I'll be slow at work. And nurses can't be slow!\"。睡不够，上班就会反应慢。"
+    },
+    {
+      "id": "s3-r16-q3",
+      "prompt": "What does Mia never do?",
+      "options": ["drink coffee after three in the morning", "bring her own food to work", "eat breakfast"],
+      "answer": 0,
+      "explainZh": "看这一句：\"She drinks one cup of coffee slowly at the start of her shift, but never after three in the morning.\"。她上班开始时会喝一杯，凌晨三点以后不喝；饭她是自己带的。"
+    },
+    {
+      "id": "s3-r16-q4",
+      "prompt": "How does Mia run for the first ten minutes?",
+      "options": ["fast", "slowly", "with Lee"],
+      "answer": 1,
+      "explainZh": "看这一句：\"She warms up carefully, and then she runs slowly for the first ten minutes.\"。头十分钟慢慢跑，之后才跑快一些。"
+    },
+    {
+      "id": "s3-r16-q5",
+      "prompt": "What was Mia's advice for Lee?",
+      "options": ["Go to the gym twice a week.", "Drink a cup of coffee at night.", "Go to bed at the same time every night."],
+      "answer": 2,
+      "explainZh": "看这一句：\"Go to bed at the same time every night, and you'll fall asleep easily.\"。每天同一时间睡觉，就容易睡着。"
+    }
+  ]
+}

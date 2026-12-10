@@ -1,0 +1,78 @@
+{
+  "id": "s3-r12",
+  "stage": 3,
+  "unit": 3,
+  "order": 12,
+  "afterLessonId": "s3-u3-l5",
+  "kind": "email",
+  "header": { "from": "Lee", "to": "Tom", "subject": "Back in Chengdu" },
+  "titleEn": "Back in Chengdu",
+  "titleZh": "回到成都",
+  "sentences": [
+    { "en": "Hi Tom,", "zh": "Tom，你好：", "say": null },
+    { "en": "I'm back in Chengdu now. Thank you for a great week in San Francisco!", "zh": "我已经回到成都了。谢谢你让我在旧金山过了很棒的一周！", "say": null },
+    { "en": "I really enjoyed the conference, and the dinner at the seafood restaurant was delicious.", "zh": "大会我很喜欢，海鲜餐馆的那顿晚饭也特别好吃。", "say": null },
+    { "en": "And thank you for Sunday. I loved the city, and I took more than 200 photos!", "zh": "还要谢谢你星期天陪我。我很喜欢这座城市，拍了两百多张照片！", "say": "And thank you for Sunday. I loved the city, and I took more than two hundred photos!" },
+    { "en": "My trip home was easy. There was no delay this time, and we landed in Chengdu on time.", "zh": "回来的路上很顺利。这次航班没有延误，准时降落在成都。", "say": null },
+    { "en": "But two funny things happened.", "zh": "不过发生了两件好玩的事。", "say": null },
+    { "en": "First, while I was waiting at the gate in San Francisco, a woman sat down next to me.", "zh": "第一件：我在旧金山的登机口等飞机的时候，一位女士坐到了我旁边。", "say": null },
+    { "en": "She was reading a guidebook about Chengdu!", "zh": "她正在看一本成都的旅游指南！", "say": null },
+    { "en": "It was her first trip to China, so she had a lot of questions.", "zh": "那是她第一次来中国，所以有好多问题要问。", "say": null },
+    { "en": "We talked in English for an hour about hot pot, pandas and night markets.", "zh": "我们用英语聊了一个小时，聊火锅、熊猫和夜市。", "say": null },
+    { "en": "It was great practice for me, and next Saturday, my friends and I are taking her to a hot pot restaurant.", "zh": "这对我是很好的练习。下星期六，我和朋友们要带她去吃火锅。", "say": null },
+    { "en": "Second, when I was unpacking my suitcase last night, I found an umbrella.", "zh": "第二件：昨晚我打开行李箱收拾东西的时候，发现了一把伞。", "say": null },
+    { "en": "It was your boss's umbrella!", "zh": "是你老板的伞！", "say": null },
+    { "en": "He gave it to me on my first day, because it was raining when we got to the hotel.", "zh": "我到的第一天他把伞给了我，因为我们到酒店的时候正在下雨。", "say": null },
+    { "en": "I forgot to give it back to him. I'm so sorry!", "zh": "我忘了还给他。真不好意思！", "say": null },
+    { "en": "Please tell him thank you, and sorry. I'll mail it to him next week.", "zh": "请替我跟他说声谢谢，也说声抱歉。我下周把伞寄给他。", "say": null },
+    { "en": "Did he like the Chinese tea? I hope so.", "zh": "他喜欢那些中国茶吗？希望他喜欢。", "say": null },
+    { "en": "My jet lag is really bad this time.", "zh": "这次我倒时差倒得很辛苦。", "say": null },
+    { "en": "Last night, I was awake at 3:00 in the morning, so I'm writing this email at 5:00!", "zh": "昨晚凌晨三点我就醒了，所以我五点就在给你写这封邮件！", "say": "Last night, I was awake at three in the morning, so I'm writing this email at five!" },
+    { "en": "I hope to see you in Chengdu soon.", "zh": "希望很快能在成都见到你。", "say": null },
+    { "en": "Best,", "zh": "祝好，", "say": null },
+    { "en": "Lee", "zh": "Lee", "say": null }
+  ],
+  "glossary": [
+    { "en": "guidebook", "zh": "旅游指南（书）", "ipa": "/ˈɡaɪdbʊk/", "noteZh": "guide（导游）+ book（书）。" },
+    { "en": "unpack", "zh": "打开（行李）把东西拿出来", "ipa": "/ʌnˈpæk/", "noteZh": "和 pack（收拾行李）意思相反。" },
+    { "en": "mail", "zh": "邮寄", "ipa": "/meɪl/", "noteZh": "mail it to him：把它寄给他。" },
+    { "en": "awake", "zh": "醒着的", "ipa": "/əˈweɪk/", "noteZh": "I was awake at 3:00.：我三点就醒着了（睡不着）。" }
+  ],
+  "questions": [
+    {
+      "id": "s3-r12-q1",
+      "prompt": "Where was Lee when the woman sat down next to him?",
+      "options": ["on the plane", "at the gate in San Francisco", "at the hotel"],
+      "answer": 1,
+      "explainZh": "看这一句：\"First, while I was waiting at the gate in San Francisco, a woman sat down next to me.\"。while 后面说的是当时 Lee 正在做的事：在登机口等飞机。"
+    },
+    {
+      "id": "s3-r12-q2",
+      "prompt": "Why did the woman have a lot of questions?",
+      "options": ["It was her first trip to China.", "She was a teacher.", "She didn't like hot pot."],
+      "answer": 0,
+      "explainZh": "看这一句：\"It was her first trip to China, so she had a lot of questions.\"。so 前面说的是原因。"
+    },
+    {
+      "id": "s3-r12-q3",
+      "prompt": "What did Lee find in his suitcase?",
+      "options": ["a guidebook", "an umbrella", "some Chinese tea"],
+      "answer": 1,
+      "explainZh": "看这一句：\"Second, when I was unpacking my suitcase last night, I found an umbrella.\"。旅游指南是那位女士在看的书，茶是 Lee 送给 Tom 老板的。"
+    },
+    {
+      "id": "s3-r12-q4",
+      "prompt": "Why did Tom's boss give Lee the umbrella?",
+      "options": ["It was raining.", "Lee asked for it.", "It was a gift for Anna."],
+      "answer": 0,
+      "explainZh": "看这一句：\"He gave it to me on my first day, because it was raining when we got to the hotel.\"。because 后面说的是原因：到酒店的时候正在下雨。"
+    },
+    {
+      "id": "s3-r12-q5",
+      "prompt": "What is Lee going to do with the umbrella?",
+      "options": ["He's going to keep it.", "He's going to mail it to Tom's boss.", "He's going to give it to the woman."],
+      "answer": 1,
+      "explainZh": "看这一句：\"I'll mail it to him next week.\"。him 指 Tom 的老板，伞是他的。"
+    }
+  ]
+}

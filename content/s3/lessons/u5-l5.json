@@ -1,0 +1,141 @@
+{
+  "id": "s3-u5-l5",
+  "stage": 3,
+  "unit": 5,
+  "order": 25,
+  "titleZh": "开会做决定",
+  "titleEn": "Let's make a decision",
+  "canDo": [
+    "开会时，我能用 make / do / take / have 的固定搭配说事情：make a decision, take notes, have a meeting, take a break.",
+    "我能委婉地表示不同意：I'm not sure that's a good idea.，再说出理由。",
+    "我能用 Why don't we take a break? 建议休息，用 Let's call it a day. 结束一天的工作。"
+  ],
+  "dialogue": {
+    "titleZh": "星期二下午，Anna 和 Lee 在会议室开项目会",
+    "lines": [
+      { "speaker": "A", "name": "Anna", "en": "OK, let's get started. We have to make a decision today.", "zh": "好，我们开始吧。今天得做个决定。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "About the presentation for the client? Tom is doing it on Friday, right?", "zh": "关于给客户的汇报吗？星期五由 Tom 来讲，对吧？", "say": null,
+        "alts": ["About the presentation for the client? Tom is doing the presentation on Friday, right?", "Is it about the presentation for the client? Tom is doing it on Friday, right?"]
+      },
+      { "speaker": "A", "name": "Anna", "en": "Yes, but I want to put it off until next week. The slides aren't ready.", "zh": "对，可是我想把它推到下星期。幻灯片还没做好。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "I'm not sure that's a good idea. The client is flying back to San Francisco on Saturday.", "zh": "我觉得这样可能不太好。客户星期六就飞回旧金山了。", "say": null,
+        "alts": ["I'm not sure about that. The client is flying back to San Francisco on Saturday.", "Sorry, I'm not sure that's a good idea. The client is flying back to San Francisco on Saturday."],
+        "choices": [
+          { "en": "I'm not sure that's a good idea. The client is flying back to San Francisco on Saturday.", "level": "good", "noteZh": "用 I'm not sure… 委婉地表示不同意，再马上说出理由，Anna 不会觉得你在否定她。" },
+          { "en": "No, that's wrong.", "level": "blunt", "noteZh": "意思是不同意，可是一句「你错了」太直接，在会上会让 Anna 很没面子，也没说理由。" },
+          { "en": "I'm sure that's a good idea. The client is flying back to San Francisco on Saturday.", "level": "wrong", "noteZh": "少了 not，意思变成「我肯定这是个好主意」，Anna 会以为你同意推迟。" }
+        ]
+      },
+      { "speaker": "A", "name": "Anna", "en": "Oh, you're right. I made a mistake. So we have to finish the slides by Thursday.", "zh": "哦，你说得对，是我弄错了。那我们得在星期四之前把幻灯片做完。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Don't worry. I'll help Tom with them. I'll do my best.", "zh": "别担心，我来帮 Tom 做。我会尽力的。", "say": null,
+        "alts": ["Don't worry. I'll help Tom with the slides. I'll do my best.", "Don't worry, I'll help Tom with them. I'll do my best."]
+      },
+      { "speaker": "A", "name": "Anna", "en": "Thanks. Let's have a meeting with Tom tomorrow. Can you take notes?", "zh": "谢谢。我们明天和 Tom 开个会。你能做一下记录吗？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Sure. We started at two, and it's four now. Why don't we take a break?", "zh": "好的。我们两点开始，现在都四点了。我们休息一下吧？", "say": null,
+        "alts": ["Sure. We started at two, and it's four now. Let's take a break.", "Sure. We started at two, and now it's four. Why don't we take a break?", "Sure. We started at two, and it's four now. How about taking a break?"],
+        "choices": [
+          { "en": "Sure. We started at two, and it's four now. Why don't we take a break?", "level": "good", "noteZh": "先答应 Anna 的请求，再说开了多久，用 Why don't we…? 建议休息，语气商量。" },
+          { "en": "I'm tired. Stop.", "level": "blunt", "noteZh": "想休息的意思对，可是只说自己累、再用命令式叫停，会让人觉得你不耐烦。" },
+          { "en": "Sure. We started at two, and it's four now. Why didn't we take a break?", "level": "wrong", "noteZh": "Why didn't we…? 问的是「刚才为什么没休息」，像在抱怨，Anna 听不出你是建议现在休息。" }
+        ]
+      },
+      { "speaker": "A", "name": "Anna", "en": "Good idea. Let's get some coffee and have a chat.", "zh": "好主意。我们去喝杯咖啡，聊一聊。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Great. I'll make the coffee.", "zh": "好，咖啡我来泡。", "say": null,
+        "alts": ["Great. I'll make coffee.", "Good. I'll make the coffee."]
+      }
+    ]
+  },
+  "roleplay": {
+    "learner": "B",
+    "sceneZh": "你是 Lee。星期二下午你和 Anna 开项目会，商量星期五给客户的汇报。Anna 想把汇报推迟，你觉得不行。",
+    "goalsZh": ["确认星期五由 Tom 汇报", "委婉地表示不同意推迟，说出理由", "主动帮忙，说你会尽力", "开了两个小时，建议休息一下"]
+  },
+  "newItems": {
+    "A": ["ch_lets_get_started", "ch_where_were_we", "ch_lets_call_it_a_day", "lx_have_a_meeting", "lx_make_a_decision", "lx_presentation", "lx_take_notes", "lx_put_off"],
+    "B": ["lx_make_a_mistake", "lx_do_a_project", "lx_do_your_best", "lx_take_a_break", "lx_have_a_chat", "lx_slide", "lx_goal", "lx_suggestion"]
+  },
+  "grammarCardId": "g_make_do_take_have",
+  "pron": {
+    "titleZh": "搭配里动词轻、名词重；a 弱读 /ə/",
+    "pointsZh": [
+      "make / do / take / have 搭配里，动词读得轻，重音落在后面的名词上：make a deCIsion, take a BREAK, have a MEETing。",
+      "中间的 a 弱读成很短的 /ə/，和前面的动词连在一起：take‿a /ˈteɪkə/、make‿a /ˈmeɪkə/、have‿a /ˈhævə/。",
+      "do your best 里 your 也很轻，读成 /jər/：do your BEST。take notes 两个词都要读清楚，notes 更重：take NOTES。",
+      "委婉地不同意时，not sure 要重读、语气放慢：I'm NOT SURE that's a good iDEa."
+    ],
+    "examples": [
+      { "en": "We have to make a decision today.", "ipa": "/wi ˈhæf tə ˌmeɪkə dɪˈsɪʒən təˈdeɪ/" },
+      { "en": "Why don't we take a break?", "ipa": "/ˈwaɪ doʊnt wi ˌteɪkə ˈbreɪk/" },
+      { "en": "Let's have a meeting with Tom.", "ipa": "/lets ˌhævə ˈmiːtɪŋ wɪð ˈtɑːm/" },
+      { "en": "I'm not sure that's a good idea.", "ipa": "/aɪm ˈnɑːt ˈʃʊr ðæts ə ˌɡʊd aɪˈdiːə/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s3-u5-l5-e1", "day": "A", "type": "listenPick", "itemId": "ch_lets_get_started", "optionIds": ["ch_lets_get_started", "ch_lets_go", "ch_lets_eat", "ch_lets_make_a_list"], "explainZh": "Let's get started. 是「我们开始吧」，开会、上课开始时说。Let's go. 是「我们走吧」，Let's eat. 是「我们开吃吧」。", "tag": "listening" },
+    { "id": "s3-u5-l5-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "have a meeting", "right": "开会" },
+      { "left": "make a decision", "right": "做决定" },
+      { "left": "presentation", "right": "汇报" },
+      { "left": "take notes", "right": "记笔记" },
+      { "left": "put off", "right": "推迟" }
+    ], "explainZh": "「开会」用 have，「做决定」用 make，「记笔记」用 take。put off 中间可以放代词：put it off（把它推迟）。", "tag": "vocab" },
+    { "id": "s3-u5-l5-e3", "day": "A", "type": "choice", "prompt": "开会时休息了一会儿。回来以后，你想接着刚才的话题说。你说：", "options": ["Where were we?", "Where are you from?", "Where were you yesterday?"], "answer": 0, "explainZh": "Where were we? 是「我们刚才说到哪儿了？」。另外两句是问对方是哪里人、昨天在哪儿。", "tag": "chunk" },
+    { "id": "s3-u5-l5-e4", "day": "A", "type": "choice", "prompt": "已经晚上六点了，会也开完了。你想说「今天就到这儿吧」：", "options": ["Let's call it a day.", "Let's get started.", "Let's make a list."], "answer": 0, "explainZh": "Let's call it a day. 是「今天就到这儿吧」。Let's get started. 是「我们开始吧」，正好相反。", "tag": "chunk" },
+    { "id": "s3-u5-l5-e5", "day": "A", "type": "builder", "zh": "我们今天得做个决定。", "words": ["We", "have", "to", "make", "a", "decision", "today."], "extra": ["do", "take"], "explainZh": "「做决定」是 make a decision，不用 do。have to 后面接动词原形 make。", "tag": "collocation" },
+
+    { "id": "s3-u5-l5-e6", "day": "B", "type": "choice", "prompt": "Sorry, I ___ a mistake in the report.", "options": ["made", "did", "took"], "answer": 0, "explainZh": "「犯错、弄错」是 make a mistake，过去式 made a mistake。", "tag": "collocation" },
+    { "id": "s3-u5-l5-e7", "day": "B", "type": "choice", "prompt": "We're ___ a meeting with the client at three.", "options": ["having", "making", "doing"], "answer": 0, "explainZh": "「开会」是 have a meeting。这里用进行时说约好的安排：We're having a meeting at three.", "tag": "collocation" },
+    { "id": "s3-u5-l5-e8", "day": "B", "type": "choice", "prompt": "Can you ___ notes at the meeting tomorrow?", "options": ["take", "make", "do"], "answer": 0, "explainZh": "「记笔记、做记录」是 take notes。", "tag": "collocation" },
+    { "id": "s3-u5-l5-e9", "day": "B", "type": "cloze", "sentence": "Don't worry about the presentation. Just do your ___.", "answers": ["best"], "hintZh": "「尽力」：do your …", "explainZh": "do your best 是「尽力、尽最大努力」。说自己就是 I'll do my best.", "tag": "collocation" },
+    { "id": "s3-u5-l5-e10", "day": "B", "type": "choice", "prompt": "Tom is ___ a project with the team in San Francisco.", "options": ["doing", "making", "taking"], "answer": 0, "explainZh": "「做项目」是 do a project，进行时 doing a project。", "tag": "collocation" },
+    { "id": "s3-u5-l5-e11", "day": "B", "type": "transform", "from": "We have to decide today.", "instructionZh": "用 make a decision 改写，意思不变：我们今天得做个决定。", "answers": ["We have to make a decision today.", "Today we have to make a decision.", "Today, we have to make a decision."], "hintZh": "decide 换成名词 decision，前面用哪个动词？", "explainZh": "decide（决定）换成名词 decision 时，要和 make 搭配：make a decision。have to 后面接原形 make。", "tag": "collocation" },
+    { "id": "s3-u5-l5-e12", "day": "B", "type": "transform", "from": "I was wrong about the date.", "instructionZh": "用 make a mistake 改写：日期的事是我弄错了。", "answers": ["I made a mistake about the date.", "I made a mistake with the date.", "I made a mistake on the date."], "hintZh": "过去的事，make 用过去式。", "explainZh": "「弄错、犯错」是 make a mistake，过去式 made：I made a mistake about the date.", "tag": "collocation" },
+    { "id": "s3-u5-l5-e13", "day": "B", "type": "transform", "from": "Let's stop and rest for ten minutes.", "instructionZh": "用 take a break 改写：我们休息十分钟吧。", "answers": ["Let's take a break for ten minutes.", "Let's take a ten-minute break.", "Let's take a ten minute break.", "Let's take a break for 10 minutes.", "Let's take a 10-minute break."], "hintZh": "Let's 后面接动词原形 take。", "explainZh": "「休息一下」是 take a break，不说 make a break。for ten minutes 放在句末。", "tag": "collocation" },
+    { "id": "s3-u5-l5-e14", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "slide", "right": "幻灯片" },
+      { "left": "goal", "right": "目标" },
+      { "left": "suggestion", "right": "建议" },
+      { "left": "make a mistake", "right": "犯错" },
+      { "left": "have a chat", "right": "聊一聊" }
+    ], "explainZh": "suggestion 是名词「建议」：I have a suggestion. 提建议时常接着说 Why don't we…?", "tag": "vocab" },
+    { "id": "s3-u5-l5-e15", "day": "B", "type": "choice", "prompt": "The slides aren't ready. Can we ___ the presentation until Monday?", "options": ["put off", "put on", "turn off"], "answer": 0, "explainZh": "「推迟」是 put off。put on 是穿上，turn off 是关掉。", "tag": "phrasal-verb" },
+    { "id": "s3-u5-l5-e16", "day": "B", "type": "choice", "prompt": "I have a ___. Why don't we have the meeting in the morning?", "options": ["suggestion", "slide", "goal"], "answer": 0, "explainZh": "后面提了一个建议，所以是 I have a suggestion.（我有个建议）。slide 是幻灯片，goal 是目标。", "tag": "vocab" },
+    { "id": "s3-u5-l5-e17", "day": "B", "type": "appropriate", "situationZh": "开会时，同事建议这个星期六大家都来加班。你觉得这不是个好主意，大家都太累了。", "prompt": "Why don't we all work overtime on Saturday?", "options": [
+      { "en": "I'm not sure about that. Everyone is really tired.", "level": "good", "noteZh": "用 I'm not sure about that. 委婉地表示不同意，再说出理由，同事比较容易接受。" },
+      { "en": "No. Bad idea.", "level": "blunt", "noteZh": "意思是不同意，可是太直接，在会上会让提建议的人很尴尬。" },
+      { "en": "Good idea. Everyone is really tired.", "level": "wrong", "noteZh": "先说「好主意」，同事会以为你同意星期六加班，后半句又让人糊涂。" }
+    ], "tag": "register" },
+
+    { "id": "s3-u5-l5-e18", "day": "C", "type": "dictation", "text": "Why don't we take a break?", "hintZh": "六个词，建议大家休息一下。", "explainZh": "「休息一下」是 take a break。Why don't we…? 是提建议，句末是问号。", "tag": "dictation" },
+    { "id": "s3-u5-l5-e19", "day": "C", "type": "dictation", "text": "We have to make a decision today.", "hintZh": "七个词，说今天得做个决定。", "explainZh": "「做决定」是 make a decision；decision 的 -sion 读 /ʒən/。", "tag": "dictation" },
+    { "id": "s3-u5-l5-e20", "day": "C", "type": "choice", "prompt": "读物里，汇报的时候出了什么小问题？", "options": ["一张幻灯片上有个错", "客户没有来", "Tom 忘了带幻灯片"], "answer": 0, "explainZh": "读物里说：There's a mistake on one slide. Tom 说 Sorry, I made a mistake here.，然后改了过来。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "The Big Day",
+    "titleZh": "重要的一天",
+    "sentences": [
+      { "en": "On Friday morning, Tom does the presentation for the client.", "zh": "星期五上午，Tom 给客户做汇报。" },
+      { "en": "It was a busy week for everyone in the department.", "zh": "这一周部门里每个人都很忙。" },
+      { "en": "They had a meeting every day, and Lee took notes.", "zh": "他们每天都开会，Lee 负责做记录。" },
+      { "en": "Tom and Lee worked overtime on Wednesday and Thursday to finish the design and the slides.", "zh": "星期三和星期四 Tom 和 Lee 都加班，把设计和幻灯片做完。" },
+      { "en": "Before the presentation, Tom is a little nervous.", "zh": "汇报之前，Tom 有点紧张。" },
+      { "en": "\"Don't worry,\" Lee says. \"Just do your best.\"", "zh": "「别担心，」Lee 说，「尽力就好。」" },
+      { "en": "The client asks a lot of questions about the details, and Tom answers all of them.", "zh": "客户问了很多细节上的问题，Tom 都回答了。" },
+      { "en": "There's only one small problem: there's a mistake on one slide.", "zh": "只有一个小问题：有一张幻灯片上有个错。" },
+      { "en": "\"Sorry, I made a mistake here,\" Tom says, and he fixes it.", "zh": "「抱歉，这里我弄错了，」Tom 说，然后把它改了过来。" },
+      { "en": "After the presentation, the client has a suggestion.", "zh": "汇报结束后，客户提了一个建议。" },
+      { "en": "\"Why don't we have a video meeting every month?\"", "zh": "「我们每个月开一次视频会，怎么样？」" },
+      { "en": "That's a good idea, and the team makes a decision quickly: yes!", "zh": "这是个好主意，团队很快就做了决定：好！" },
+      { "en": "At five o'clock, Anna says, \"Great job, everyone. Let's call it a day.\"", "zh": "五点钟，Anna 说：「大家干得好。今天就到这儿吧。」" },
+      { "en": "\"It was a long week,\" Tom says, \"but it was worth it.\"", "zh": "「这一周真长，」Tom 说，「不过很值得。」" }
+    ]
+  },
+  "output": {
+    "writeTaskId": "wt_s3_ask_for_help"
+  }
+}

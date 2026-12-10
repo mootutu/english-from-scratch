@@ -1,0 +1,154 @@
+{
+  "id": "s3-u4-l3",
+  "stage": 3,
+  "unit": 4,
+  "order": 18,
+  "titleZh": "健身房的规定",
+  "titleEn": "You don't have to pay today",
+  "canDo": [
+    "我能分清 don't have to（不必）和 can't（不许）：You don't have to pay today. You can't use your phone here.",
+    "到一个新地方，我能用 Do I have to…? 问规定，用 Could I borrow…? 向别人借东西。",
+    "我能看懂墙上规定和标牌里的 must not：Members must not use phones in the locker room."
+  ],
+  "dialogue": {
+    "titleZh": "星期六上午，Lee 第一次跟 Mia 去她的健身房",
+    "lines": [
+      { "speaker": "A", "name": "Mia", "en": "Welcome to my gym! I'm a member here, so you don't have to pay today.", "zh": "欢迎来我的健身房！我是这里的会员，所以你今天不用付钱。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Great, thanks. Do I have to bring my own towel?", "zh": "太好了，谢谢。我得自己带毛巾吗？", "say": null,
+        "alts": ["Great, thanks. Do I have to bring a towel?", "Thanks. Do I have to bring my own towel?", "Great. Do I have to bring my own towel?"],
+        "choices": [
+          { "en": "Great, thanks. Do I have to bring my own towel?", "level": "good", "noteZh": "先道谢，再用 Do I have to…? 问这里的规定，清楚又有礼貌。" },
+          { "en": "Towel?", "level": "blunt", "noteZh": "只有一个词，Mia 得猜你想问什么：要不要带？在哪儿拿？还是要买？" },
+          { "en": "Great, thanks. Did you bring your towel?", "level": "wrong", "noteZh": "你问的是 Mia 自己带没带毛巾，不是问你要不要带。Mia 会以为你在关心她，你还是不知道这里的规定。" }
+        ]
+      },
+      { "speaker": "A", "name": "Mia", "en": "No, you don't have to. They give you one here. But you have to wear sneakers.", "zh": "不用。这里会给你一条。不过你得穿运动鞋。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Good to know. My sneakers are in my bag. Where's the locker room?", "zh": "好的，知道了。我的运动鞋在包里。更衣室在哪儿？", "say": null,
+        "alts": ["Good to know. My sneakers are in my bag. Where is the locker room?", "OK. My sneakers are in my bag. Where's the locker room?", "Good to know. I have my sneakers in my bag. Where's the locker room?"]
+      },
+      { "speaker": "A", "name": "Mia", "en": "It's over there. But look at the sign. You can't use your phone in the locker room.", "zh": "在那边。不过你看那个牌子：更衣室里不许用手机。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Oh, I don't have a lock. Could I borrow your lock?", "zh": "哦，我没有锁。能借你的锁用一下吗？", "say": null,
+        "alts": ["Oh, I don't have a lock. Could I borrow your lock, please?", "Oh, I don't have a lock. Could I borrow yours?", "Oh, I don't have a lock. Can I borrow your lock?"],
+        "choices": [
+          { "en": "Oh, I don't have a lock. Could I borrow your lock?", "level": "good", "noteZh": "先说明你没有锁，再用 Could I borrow…? 客气地借，Mia 马上就明白。" },
+          { "en": "Give me your lock.", "level": "blunt", "noteZh": "意思是要借锁，可是祈使句像在命令，向朋友借东西也要用请求的语气。" },
+          { "en": "Oh, I don't have a lock. Could you borrow my lock?", "level": "wrong", "noteZh": "意思反了：这是请 Mia 借你的锁。你自己没有锁，是你要借她的。" }
+        ]
+      },
+      { "speaker": "A", "name": "Mia", "en": "Sure, here you are. Now you're all set. There are some rules for the machines, too.", "zh": "当然，给你。好了，都齐了。器械也有一些规定。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "OK. Do I have to book the machines?", "zh": "好。器械得预约吗？", "say": null,
+        "alts": ["OK. Do I have to book a machine?", "Do I have to book the machines?", "OK. Do we have to book the machines?"]
+      },
+      { "speaker": "A", "name": "Mia", "en": "No, you don't. But you can't use one for more than thirty minutes. Let's warm up first.", "zh": "不用。不过一台器械不能用超过三十分钟。我们先热身吧。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "That makes sense. OK, let's work out!", "zh": "有道理。好，开练吧！", "say": null,
+        "alts": ["That makes sense. Let's work out!", "OK, that makes sense. Let's work out!", "That makes sense. OK, let's warm up!"]
+      }
+    ]
+  },
+  "roleplay": {
+    "learner": "B",
+    "sceneZh": "你是 Lee。病好了，星期六上午你第一次跟朋友 Mia 去她的健身房。你不知道这里的规定，也忘了带锁。",
+    "goalsZh": ["用 Do I have to…? 问要不要自己带毛巾", "问更衣室在哪儿", "用 Could I borrow…? 向 Mia 借锁", "问器械要不要预约，回应 Mia 说的规定"]
+  },
+  "newItems": {
+    "A": ["ch_good_to_know", "ch_that_makes_sense", "ch_youre_all_set", "lx_member", "lx_towel", "lx_sneakers", "lx_locker_room", "lx_lock"],
+    "B": ["lx_sign", "lx_rule", "lx_borrow", "lx_own", "lx_machine", "lx_trainer", "lx_work_out", "lx_warm_up"]
+  },
+  "grammarCardId": "g_dont_have_to_cant",
+  "pron": {
+    "titleZh": "don't HAVE to 和 CAN'T 的重音",
+    "pointsZh": [
+      "don't have to 里 have 重读，读 /hæf/，to 很轻：You don't HAVE to PAY. don't 也要读清楚，结尾的 t 常常只是轻轻一顿。",
+      "表示「不许」的 can't 一定重读，美式读 /kænt/，元音和 cat 一样：You CAN'T USE your PHONE here.",
+      "S1 学过 can 和 can't 的对比：肯定的 can 在句子中间弱读 /kən/，can't 从来不弱读。can't 结尾的 t 有时听不清，要靠元音的长短和重音分辨：You can USE it. / You CAN'T use it.",
+      "简短回答 No, you DON'T. 重读 don't，句末用降调。"
+    ],
+    "examples": [
+      { "en": "You don't have to pay today.", "ipa": "/jə ˈdoʊnt ˈhæf tə ˈpeɪ təˈdeɪ/" },
+      { "en": "You can't use your phone in the locker room.", "ipa": "/jə ˈkænt ˈjuːz jər ˈfoʊn ɪn ðə ˈlɑːkər ˌruːm/" },
+      { "en": "Do I have to bring my own towel?", "ipa": "/də aɪ ˈhæf tə ˌbrɪŋ maɪ ˈoʊn ˈtaʊəl/" },
+      { "en": "No, you don't.", "ipa": "/ˈnoʊ jə ˈdoʊnt/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s3-u4-l3-e1", "day": "A", "type": "listenPick", "itemId": "ch_youre_all_set", "optionIds": ["ch_youre_all_set", "ch_good_to_know", "ch_that_makes_sense", "ch_here_you_are"], "explainZh": "You're all set. 是「都办好了，可以了」。Good to know. 是「知道了，有用」，That makes sense. 是「有道理」，Here you are. 是递东西时说的「给你」。", "tag": "listening" },
+    { "id": "s3-u4-l3-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "member", "right": "会员" },
+      { "left": "towel", "right": "毛巾" },
+      { "left": "sneakers", "right": "运动鞋" },
+      { "left": "locker room", "right": "更衣室" },
+      { "left": "lock", "right": "锁" }
+    ], "tag": "vocab" },
+    { "id": "s3-u4-l3-e3", "day": "A", "type": "choice", "prompt": "Mia 说：一台器械不能用超过三十分钟，因为人很多。你觉得这个规定挺合理。你说：", "options": ["That makes sense.", "You're all set.", "Take care."], "answer": 0, "explainZh": "听了解释、觉得合理，说 That makes sense.。You're all set. 是告诉别人「都办好了」；Take care. 是道别时的「保重」。", "tag": "chunk" },
+    { "id": "s3-u4-l3-e4", "day": "A", "type": "choice", "prompt": "Do I have to bring my own towel? — No, you don't have to. 意思是：", "options": ["不用自己带。", "不许自己带。", "一定要自己带。"], "answer": 0, "explainZh": "don't have to 是「不必、不用」：带也行，不带也行。「不许」要说 can't。", "tag": "modal" },
+    { "id": "s3-u4-l3-e5", "day": "A", "type": "builder", "zh": "你今天不用付钱。", "words": ["You", "don't", "have", "to", "pay", "today."], "extra": ["can't", "doesn't"], "explainZh": "「不用、不必」：don't have to + 动词原形。主语是 you，用 don't；can't 是「不许」，意思不一样。", "tag": "modal" },
+    { "id": "s3-u4-l3-e6", "day": "A", "type": "choice", "prompt": "I'm going to the gym. I need my sneakers and a ___.", "options": ["towel", "tissue", "pill"], "answer": 0, "explainZh": "去健身房带运动鞋和毛巾（towel）。tissue 是擦鼻子的纸巾，pill 是药片。", "tag": "vocab" },
+
+    { "id": "s3-u4-l3-e7", "day": "B", "type": "choice", "prompt": "I'm a member, so you ___ pay today.", "options": ["don't have to", "can't", "have to"], "answer": 0, "explainZh": "Mia 是会员，你今天「不用」付钱：don't have to。can't 是「不许」，have to 是「必须」。", "tag": "modal" },
+    { "id": "s3-u4-l3-e8", "day": "B", "type": "choice", "prompt": "This is the locker room. You ___ take photos here. It's a rule.", "options": ["can't", "don't have to", "should"], "answer": 0, "explainZh": "规定不允许做的事，美式口语用 can't：You can't take photos here. don't have to 是「不必」，意思不对。", "tag": "modal" },
+    { "id": "s3-u4-l3-e9", "day": "B", "type": "choice", "prompt": "健身房墙上的牌子：Members must not use phones in the locker room. 意思是：", "options": ["会员不许在更衣室用手机。", "会员不必在更衣室用手机。", "会员最好在更衣室用手机。"], "answer": 0, "explainZh": "must not 是「不许、禁止」，语气很重，多见于标牌和书面规定。自己说话时用 can't：You can't use your phone in there.", "tag": "modal" },
+    { "id": "s3-u4-l3-e10", "day": "B", "type": "transform", "from": "You have to book the machines.", "instructionZh": "改成否定：你不必预约器械。", "answers": ["You don't have to book the machines.", "You do not have to book the machines."], "hintZh": "否定和普通动词一样，在 have to 前面加 don't。", "explainZh": "have to 的否定是 don't have to，意思是「不必」，不是「不许」。不说 You haven't to book。", "tag": "modal" },
+    { "id": "s3-u4-l3-e11", "day": "B", "type": "transform", "from": "Members must not eat in the locker room.", "instructionZh": "这是墙上的规定。改成口语，告诉朋友：你不能在更衣室吃东西。用 You 开头。", "answers": ["You can't eat in the locker room.", "You cannot eat in the locker room."], "hintZh": "口语里说「不许」用哪个词？", "explainZh": "must not 是书面规定的说法；跟朋友说话时，美式英语用 can't：You can't eat in the locker room.", "tag": "modal" },
+    { "id": "s3-u4-l3-e12", "day": "B", "type": "transform", "from": "I have to bring my own towel.", "instructionZh": "改成问句，问规定：我得自己带毛巾吗？", "answers": ["Do I have to bring my own towel?"], "hintZh": "用 do 开头。", "explainZh": "问「必须吗？」用 Do I have to…? 回答 Yes, you do. / No, you don't.", "tag": "modal" },
+    { "id": "s3-u4-l3-e13", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "rule", "right": "规定" },
+      { "left": "borrow", "right": "借（别人的东西）" },
+      { "left": "machine", "right": "（健身）器械" },
+      { "left": "trainer", "right": "健身教练" },
+      { "left": "sign", "right": "牌子；标牌" }
+    ], "explainZh": "borrow 是向别人借来用：Could I borrow your lock? 你是拿东西的那个人。", "tag": "vocab" },
+    { "id": "s3-u4-l3-e14", "day": "B", "type": "cloze", "sentence": "I don't have a pen. Could I ___ yours?", "answers": ["borrow"], "options": ["borrow", "bring", "buy"], "explainZh": "向别人借东西用 borrow：Could I borrow yours? 比 Give me your pen. 客气得多。", "tag": "vocab" },
+    { "id": "s3-u4-l3-e15", "day": "B", "type": "choice", "prompt": "We should ___ first. Then we can run.", "options": ["warm up", "lie down", "call in sick"], "answer": 0, "explainZh": "运动前先热身：warm up。lie down 是躺下，call in sick 是打电话请病假。", "tag": "phrasal-verb" },
+    { "id": "s3-u4-l3-e16", "day": "B", "type": "choice", "prompt": "Mia is a member. She ___ at the gym three times a week.", "options": ["works out", "warms up", "gets better"], "answer": 0, "explainZh": "work out 是在健身房锻炼。主语是 Mia，works 加 -s，out 不变。warm up 只是运动前的热身。", "tag": "phrasal-verb" },
+    { "id": "s3-u4-l3-e17", "day": "B", "type": "appropriate", "situationZh": "你和朋友在健身房的更衣室，他拿出手机要拍照。你想告诉他这里不许拍照。", "prompt": null, "options": [
+      { "en": "Sorry, but you can't take photos in here. It's a rule.", "level": "good", "noteZh": "先说 Sorry, but…，再用 can't 说规定，最后说明是规定，不是你自己不让。" },
+      { "en": "No photos!", "level": "blunt", "noteZh": "意思对，可是像在大声呵斥，朋友会觉得很没面子。" },
+      { "en": "Sorry, but you don't have to take photos in here.", "level": "wrong", "noteZh": "don't have to 是「不必」，朋友会以为拍不拍都行，根本听不出这里不许拍。" }
+    ], "tag": "register" },
+
+    { "id": "s3-u4-l3-e18", "day": "C", "type": "dictation", "text": "You don't have to pay today.", "hintZh": "六个词，告诉朋友今天不用付钱。", "explainZh": "don't 有撇号；have to 读 /hæf tə/，要写成 have to。", "tag": "dictation" },
+    { "id": "s3-u4-l3-e19", "day": "C", "type": "dictation", "text": "You can't use your phone in the locker room.", "hintZh": "九个词，更衣室的规定。", "explainZh": "can't 重读 /kænt/，别听成 can；locker room 是两个词。", "tag": "dictation" },
+    { "id": "s3-u4-l3-e20", "day": "C", "type": "choice", "prompt": "读物里，器械可以用多长时间？", "options": ["不能超过三十分钟", "不能超过一小时", "想用多久都行"], "answer": 0, "explainZh": "读物里 Mia 说：You don't have to book the machines, but you can't use one for more than thirty minutes.", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "The rules at Mia's gym",
+    "titleZh": "Mia 健身房的规定",
+    "sentences": [
+      { "en": "On Saturday morning, Lee went to Mia's gym for the first time.", "zh": "星期六上午，Lee 第一次去了 Mia 的健身房。" },
+      { "en": "His cold was better, and he wanted to get healthy.", "zh": "他的感冒好些了，他想让身体更健康。" },
+      { "en": "Mia is a member, so Lee didn't have to pay.", "zh": "Mia 是会员，所以 Lee 不用付钱。" },
+      { "en": "At the front desk, a man gave him a towel. Lee didn't have a lock, so he borrowed Mia's.", "zh": "在前台，一个男工作人员给了他一条毛巾。Lee 没有锁，就借了 Mia 的。" },
+      { "en": "There were a lot of signs on the walls.", "zh": "墙上贴着很多牌子。" },
+      { "en": "One sign said, \"Members must not use phones in the locker room.\"", "zh": "一个牌子上写着：「会员不得在更衣室使用手机。」" },
+      { "en": "Another sign said, \"Members must not eat in the gym.\"", "zh": "另一个牌子上写着：「会员不得在健身区吃东西。」" },
+      { "en": "Mia told Lee about the other rules.", "zh": "Mia 给 Lee 讲了其他的规定。" },
+      { "en": "\"You don't have to book the machines, but you can't use one for more than thirty minutes,\" she said.", "zh": "「器械不用预约，不过一台不能用超过三十分钟。」她说。" },
+      { "en": "Then a trainer showed Lee the machines.", "zh": "然后一位健身教练带 Lee 看了看器械。" },
+      { "en": "\"You should warm up for ten minutes first,\" the trainer said.", "zh": "「你应该先热身十分钟。」教练说。" },
+      { "en": "Lee worked out for an hour with Mia.", "zh": "Lee 和 Mia 一起练了一个小时。" },
+      { "en": "After that, he was very tired, but he felt great.", "zh": "练完以后他很累，但感觉好极了。" },
+      { "en": "\"Can I come again next week?\" he asked.", "zh": "「我下星期还能来吗？」他问。" },
+      { "en": "\"Sure,\" Mia said. \"But next time, you have to pay!\"", "zh": "「当然，」Mia 说，「不过下次你得自己付钱了！」" }
+    ]
+  },
+  "output": {
+    "promptZh": "你的朋友第一次去你常去的地方（健身房、游泳池、图书馆或你的公司）。写 4 句话告诉他那里的规定：至少 1 句 have to（必须），1 句 don't have to（不必），1 句 can't（不许）。",
+    "templates": ["At my ___, you have to ___.", "You don't have to ___.", "You can't ___ in the ___.", "But you can ___."],
+    "checklistZh": [
+      "必须做的事用 have to + 动词原形",
+      "不必做的事用 don't have to，不用 can't",
+      "不许做的事用 can't，不用 don't have to",
+      "自己说话用 can't，不用 must not 或 mustn't"
+    ],
+    "anchors": {
+      "fail": { "en": "At my gym, you don't have to use your phone in the locker room. You can't pay today. You must to wear sneakers.", "noteZh": "前两句把「不许」和「不必」用反了：更衣室里是 can't use your phone，今天是 don't have to pay；must 后面不加 to，口语里说 have to wear sneakers。" },
+      "pass": { "en": "At my gym, you have to wear sneakers. You don't have to bring a towel. You can't use your phone in the locker room. But you can use the pool.", "noteZh": "达标：have to、don't have to、can't 三种意思都用对了，后面都是动词原形。" },
+      "good": { "en": "At my office, you have to show your card at the front desk. You don't have to wear a jacket, and you don't have to come in at eight every day. But you can't eat at your desk, and you can't take photos in the meeting rooms. We have a nice coffee shop on the first floor, so you can eat there.", "noteZh": "优秀：规定具体，必须、不必、不许分得清清楚楚，最后还用 so 说了可以怎么做。" }
+    }
+  }
+}

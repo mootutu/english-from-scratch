@@ -170,6 +170,45 @@ try {
     hasNot('mother', 'w_moth')
     hasNot('matter', 'w_mat')
   })
+  test('S3 comparison and -ly adverbs: -le adjectives, -ically, irregular less / further (M4b)', () => {
+    const idx = L.createLemmaIndex({
+      lexicon: [
+        { id: 'lx_simple', en: 'simple', pos: 'adj' },
+        { id: 'lx_gentle', en: 'gentle', pos: 'adj' },
+        { id: 'lx_comfortable', en: 'comfortable', pos: 'adj' },
+        { id: 'lx_basic', en: 'basic', pos: 'adj' },
+        { id: 'lx_full', en: 'full', pos: 'adj' },
+        { id: 'lx_true', en: 'true', pos: 'adj' },
+        { id: 'lx_careful', en: 'careful', pos: 'adj' },
+        { id: 'lx_easy', en: 'easy', pos: 'adj' },
+        { id: 'lx_little', en: 'little', pos: 'adj' },
+        { id: 'lx_far', en: 'far', pos: 'adj' },
+        { id: 'lx_able', en: 'able', pos: 'adj' },
+        { id: 'lx_table', en: 'table', pos: 'n' },
+      ],
+    })
+    const at = (tok) => L.lookup(tok, idx).map((c) => c.itemId)
+    for (const [tok, id] of [
+      ['simply', 'lx_simple'],
+      ['gently', 'lx_gentle'],
+      ['comfortably', 'lx_comfortable'],
+      ['basically', 'lx_basic'],
+      ['fully', 'lx_full'],
+      ['truly', 'lx_true'],
+      ['carefully', 'lx_careful'],
+      ['easily', 'lx_easy'],
+      ['simpler', 'lx_simple'],
+      ['simplest', 'lx_simple'],
+      ['easier', 'lx_easy'],
+      ['less', 'lx_little'],
+      ['least', 'lx_little'],
+      ['further', 'lx_far'],
+      ['farther', 'lx_far'],
+    ])
+      assert.ok(at(tok).includes(id), `${tok} → ${JSON.stringify(at(tok))}, expected ${id}`)
+    assert.deepEqual(at('tably'), [], 'a noun takes no -ly')
+    assert.deepEqual(at('ably'), ['lx_able'], 'able → ably')
+  })
   test('function words never take endings', () => {
     none('as') // not a + s
     hasNot('its', 'sw_it') // its is its own word
@@ -223,7 +262,11 @@ try {
     assert.deepEqual(phraseOf('He went home late.', 'went'), ['lx_go_home'])
     assert.deepEqual(phraseOf('We watched TV.', 'tv'), ['lx_watch_tv'])
     assert.deepEqual(phraseOf('Tom is from the US.', 'us'), ['lx_the_us'])
-    assert.deepEqual(phraseOf('Mei looks after the cat.', 'after'), ['rw_look_after'])
+    // rw_look_after (an S2 story word), and lx_look_after once a lesson teaches it (S3 U2).
+    assert.deepEqual(
+      phraseOf('Mei looks after the cat.', 'after'),
+      [...(C.lexById.lx_look_after ? ['lx_look_after'] : []), 'rw_look_after'],
+    )
     assert.deepEqual(phraseOf('I get. Up!', 'get'), [], 'punctuation breaks a phrase')
     assert.deepEqual(phraseOf('Take the bus home.', 'bus'), ['lx_take_the_bus'])
   })
@@ -280,7 +323,45 @@ try {
     assert.deepEqual(s3Phrase("I'll pick you up at the station.", 'pick'), ['lx_pick_up'], 'at starts something new')
     assert.deepEqual(s3Phrase('Pick me up after work.', 'pick'), ['lx_pick_up'])
     assert.ok(!L.itemIdsInText(['I got it on Monday.'], s3Idx).has('lx_get_on'))
-    assert.deepEqual(s3Phrase('Turn the light on.', 'turn'), [], 'only a pronoun may stand between')
+    assert.deepEqual(s3Phrase('Turn the big light on.', 'turn'), [], 'only a pronoun, a name or a determiner + one word may stand between')
+  })
+  test('S3 phrases: a short noun object or a name inside a phrasal verb (M4b)', () => {
+    assert.deepEqual(s3Phrase('Turn the light on.', 'turn'), ['lx_turn_on'])
+    assert.deepEqual(s3Phrase('Please turn the TV back on.', 'on'), ['lx_turn_on'])
+    assert.deepEqual(s3Phrase('Back your files up before you go.', 'up'), ['lx_back_up'])
+    assert.deepEqual(s3Phrase('Can you pick Lily up at six?', 'pick'), ['lx_pick_up'])
+    assert.deepEqual(s3Phrase('Pick her bag up, please.', 'up'), ['lx_pick_up'], 'her as a determiner')
+    assert.deepEqual(s3Phrase('Pick her up after work.', 'pick'), ['lx_pick_up'], 'her as a pronoun')
+    assert.deepEqual(s3Phrase('Put your coat on.', 'put'), ['lx_put_on'])
+    const toks = L.annotate('Turn the light on.', s3Idx)
+    assert.equal(toks.find((t) => t.norm === 'light').phrase, undefined, 'the object is not part of the phrase')
+    assert.equal(toks.find((t) => t.norm === 'turn').phrase.text, 'Turn the light on')
+    // Still a preposition when something else follows the particle.
+    assert.deepEqual(s3Phrase('Put the cake on the table.', 'put'), [])
+    assert.deepEqual(s3Phrase('We got the tickets on Friday.', 'got'), [])
+    assert.deepEqual(s3Phrase('I got Lily on Monday.', 'got'), [])
+    assert.deepEqual(s3Phrase('I get a bus on weekdays.', 'get'), [])
+    assert.deepEqual(s3Phrase('Turn the up.', 'turn'), [], 'a determiner needs a word that is not the particle')
+  })
+  test('three-word phrasal verbs and collocations stay together, with their verb inflected (M4b)', () => {
+    const idx = L.createLemmaIndex({
+      lexicon: [
+        { id: 'lx_run_out_of', en: 'run out of', pos: 'v', type: 'phrase', forms: ['ran out of'] },
+        { id: 'lx_cut_down_on', en: 'cut down on', pos: 'v', type: 'phrase', forms: [] },
+        { id: 'lx_get_along_with', en: 'get along with', pos: 'v', type: 'phrase', forms: ['got along with'] },
+        { id: 'lx_make_a_decision', en: 'make a decision', pos: 'v', type: 'phrase', forms: ['made a decision'] },
+        { id: 'lx_turn_up', en: 'turn up', pos: 'v', type: 'phrase', forms: [] },
+      ],
+    })
+    const ph = (s, word) => L.annotate(s, idx).find((t) => t.norm === word)?.phrase?.candidates.map((c) => c.itemId) || []
+    assert.deepEqual(ph('We ran out of milk.', 'of'), ['lx_run_out_of'])
+    assert.deepEqual(ph("We're running out of time.", 'running'), ['lx_run_out_of'])
+    assert.deepEqual(ph('I am cutting down on sugar.', 'cutting'), ['lx_cut_down_on'])
+    assert.deepEqual(ph('He cuts down on coffee.', 'on'), ['lx_cut_down_on'])
+    assert.deepEqual(ph('Tom gets along with everyone.', 'with'), ['lx_get_along_with'])
+    assert.deepEqual(ph('We made a decision.', 'decision'), ['lx_make_a_decision'])
+    assert.deepEqual(ph('Turn the music up, please.', 'up'), ['lx_turn_up'])
+    assert.deepEqual(ph('We ran out.', 'ran'), [], 'not the whole phrase')
   })
   test('S3 phrase words in a text are not new words', () => {
     const unknown = (s) =>

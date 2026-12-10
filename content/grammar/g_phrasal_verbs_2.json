@@ -1,0 +1,39 @@
+{
+  "id": "g_phrasal_verbs_2",
+  "stage": 3,
+  "titleZh": "短语动词（二）：turn it back on、run out of",
+  "titleEn": "Phrasal verbs 2: turn it back on, run out of",
+  "explainZh": [
+    "S2 学过（见「动词短语：put on、take off、turn on / off、pick up」）：动词加一个小词，组成意思固定的短语。宾语是名词时，放在小词前后都可以：Turn off the light. = Turn the light off. 宾语是代词时，只能放在中间：Turn it off.（不说 Turn off it.）这一课科技场景的短语也按这个规则：plug in（Plug in your headphones. / Plug them in.）、turn up / turn down（Turn up the sound. / Turn it down.）、back up（Back up your files. / Back them up.）。",
+    "log in 一般后面不带宾语：Log in with your password. 要说登录哪里，加 to：log in to the online store。",
+    "三个词的短语动词不能拆开，宾语（包括代词）一律放在最后：run out of（My laptop is running out of battery. We ran out of milk.）。前面几个单元已经学过几个：look forward to（I'm looking forward to it.）、cut down on（cut down on coffee）、get along with（I get along with him.）。不说 run out it of，也不说 look forward it to。",
+    "turn it back on：back 表示「回到原来的样子」，紧跟在代词或名词后面，on 放在最后：Turn it off and turn it back on.（关掉再重新打开）。Turn the laptop back on. U3 学的 call back 也是这样：Can you call me back?",
+    "变时态只变动词，小词不动：plug in → plugged in、log in → logged in、back up → backed up、run out of → ran out of。进行时也一样：It's running out of battery. I'm plugging it in.",
+    "读的时候，小词重读，代词轻读夹在中间：turn it OFF, log IN, back them UP。"
+  ],
+  "table": {
+    "head": ["短语", "意思", "宾语是名词", "宾语是代词"],
+    "rows": [
+      ["plug in", "插上（电源）", "Plug in your headphones. / Plug your headphones in.", "Plug them in."],
+      ["turn up / turn down", "把声音调大 / 调小", "Turn up the sound. / Turn the sound up.", "Turn it down."],
+      ["back up", "备份", "Back up your files. / Back your files up.", "Back them up."],
+      ["turn … back on", "重新打开", "Turn the laptop back on.", "Turn it back on."],
+      ["run out of", "用完（不能拆）", "We ran out of milk.", "We ran out of it."],
+      ["look forward to", "盼望（不能拆）", "I'm looking forward to the party.", "I'm looking forward to it."]
+    ]
+  },
+  "examples": [
+    { "en": "Turn it off and turn it back on.", "zh": "先关掉，再重新打开。" },
+    { "en": "Plug in your headphones. — OK, I'm plugging them in.", "zh": "把耳机插上。——好，我正在插。" },
+    { "en": "It's too loud. Can you turn it down?", "zh": "声音太大了，你能调小一点吗？" },
+    { "en": "My laptop is running out of battery.", "zh": "我的笔记本电脑快没电了。" },
+    { "en": "Back up your files. You could lose them.", "zh": "把文件备份一下，不然可能会丢。" },
+    { "en": "Log in again with your password.", "zh": "用你的密码再登录一次。" }
+  ],
+  "pitfallZh": "中文说「把它关掉再打开」「把声音调大」，宾语放在动词后面，所以很容易说成 Turn off it. / Turn on back it. 记住：代词放在动词和小词中间，back 紧跟在代词后面：Turn it back on. 另一个常见问题是把三个词的短语拆开：We ran out it of. 三个词的短语动词，宾语一律放在最后：We ran out of it.",
+  "quick": [
+    { "type": "choice", "prompt": "It's too loud. Please turn ___.", "options": ["it down", "down it", "it up"], "answer": 0, "explainZh": "太吵要调小：turn it down，代词 it 放在中间。" },
+    { "type": "choice", "prompt": "哪一句是对的？", "options": ["Turn it off and turn it back on.", "Turn off it and turn on it back.", "Turn it off and turn back it on."], "answer": 0, "explainZh": "代词放在 turn 和小词中间，back 紧跟在 it 后面：turn it back on。" },
+    { "type": "choice", "prompt": "We ran ___ milk. Can you get some?", "options": ["out of", "out", "of out"], "answer": 0, "explainZh": "run out of 三个词不能拆，也不能少：ran out of milk。" }
+  ]
+}

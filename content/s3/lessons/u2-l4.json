@@ -1,0 +1,154 @@
+{
+  "id": "s3-u2-l4",
+  "stage": 3,
+  "unit": 2,
+  "order": 9,
+  "titleZh": "猫还是狗",
+  "titleEn": "A cat or a dog?",
+  "canDo": [
+    "我能用复数、不加冠词来泛指一类东西：Cats are quieter than dogs.",
+    "我能分清泛指和特指：Dogs are noisy.（狗都吵）/ The dogs next door are noisy.（隔壁那几只狗吵）",
+    "我能用 the 说世界上独一无二的东西：the sun, the moon, the sky, the world, on the internet。"
+  ],
+  "dialogue": {
+    "titleZh": "星期天下午，在公园散步",
+    "lines": [
+      { "speaker": "A", "name": "Mia", "en": "Guess what? I'm going to get a pet!", "zh": "你猜怎么着？我要养宠物了！", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "That's great news! A cat or a dog?", "zh": "真是好消息！养猫还是养狗？", "say": null,
+        "alts": ["That's great news! Is it a cat or a dog?", "That's great! A cat or a dog?"],
+        "choices": [
+          { "en": "That's great news! A cat or a dog?", "level": "good", "noteZh": "先热情地回应好消息，再接着问一句，Mia 会觉得你真的为她高兴。" },
+          { "en": "Good.", "level": "blunt", "noteZh": "只说一个词，听起来没什么兴趣，Mia 会有点失望。" },
+          { "en": "That's too bad. A cat or a dog?", "level": "wrong", "noteZh": "That's too bad. 是「真遗憾」，用来回应坏消息。Mia 说的是好消息，她会以为你不希望她养宠物。" }
+        ]
+      },
+      { "speaker": "A", "name": "Mia", "en": "I can't decide. Dogs are friendly and loyal. What do you think?", "zh": "我拿不定主意。狗又友好又忠诚。你觉得呢？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "I think cats are easier than dogs.", "zh": "我觉得养猫比养狗省事。", "say": null,
+        "alts": ["I think cats are easier.", "I think a cat is easier than a dog."],
+        "choices": [
+          { "en": "I think cats are easier than dogs.", "level": "good", "noteZh": "用 I think 说出自己的看法，把决定留给 Mia。泛指猫、狗这类动物，用复数，不加 the。" },
+          { "en": "Get a cat.", "level": "blunt", "noteZh": "意思也是推荐养猫，可是祈使句像在替 Mia 做决定，她问的只是你的看法。" },
+          { "en": "I think the cats are easier than the dogs.", "level": "wrong", "noteZh": "加了 the，就成了在说「那几只（特定的）猫」和「那几只狗」，Mia 会问你说的是哪些猫狗。泛指一类动物不加 the。" }
+        ]
+      },
+      { "speaker": "A", "name": "Mia", "en": "Really? Why?", "zh": "真的吗？为什么？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Cats are quiet and independent. You walk a dog every day, and you train it. It's a lot of work.", "zh": "猫安静，又独立。狗呢，你每天都要遛，还要训练它。很费工夫。", "say": null,
+        "alts": ["Cats are quiet and independent. You walk a dog every day, and you train it. Dogs are a lot of work."]
+      },
+      { "speaker": "A", "name": "Mia", "en": "That's a good point. And the dogs next door are so noisy. I sleep in the morning!", "zh": "有道理。而且隔壁那几只狗太吵了。我上午要睡觉呢！", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "I read about cats on the internet. They sleep about fifteen hours a day.", "zh": "我在网上看过关于猫的文章。它们一天大概睡十五个小时。", "say": null,
+        "alts": ["I read about cats on the internet. They sleep for about fifteen hours a day.", "I read about cats online. They sleep about fifteen hours a day."]
+      },
+      { "speaker": "A", "name": "Mia", "en": "Fifteen hours? Then a cat is the best pet for me!", "zh": "十五个小时？那猫是最适合我的宠物了！", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Good choice! And cats are really cute.", "zh": "选得好！而且猫真的很可爱。", "say": null,
+        "alts": ["Good choice! Cats are really cute.", "Good idea! And cats are really cute."]
+      }
+    ]
+  },
+  "roleplay": {
+    "learner": "B",
+    "sceneZh": "你是 Lee。星期天下午你和朋友 Mia 在公园散步。她告诉你一个好消息：她要养宠物了，可是拿不定主意养猫还是养狗。",
+    "goalsZh": ["热情地回应好消息", "用 I think… 说出你的看法：养猫和养狗哪个更省事", "用复数泛指一类动物：Cats are…, Dogs are…", "说你在网上（on the internet）看到的信息"]
+  },
+  "newItems": {
+    "A": ["ch_thats_great_news", "ch_its_a_lot_of_work", "ch_i_cant_decide", "lx_independent", "lx_loyal", "lx_train_v", "lx_feed", "lx_look_after"],
+    "B": ["lx_smart", "lx_careful", "lx_dangerous", "lx_lonely", "lx_internet", "lx_world", "lx_sky", "lx_moon"]
+  },
+  "grammarCardId": "g_articles_generic",
+  "pron": {
+    "titleZh": "英语按重音打拍子",
+    "pointsZh": [
+      "汉语每个字读得差不多一样长；英语不一样：重读音节之间的时间大致相等，中间的小词（a, the, are, and, your, will）挤在一起，读得又轻又快。",
+      "拍手练习：每个重音拍一下手。CATS LIKE FISH. 三个重音，拍三下。My CATS will LIKE your FISH. 多了 my、will、your，可还是拍三下、用的时间差不多，所以这几个小词要读得很快。",
+      "对话里的句子也一样：CATS are QUIet and indePENdent. are 和 and 很轻，重音落在 cats、quiet、independent 上。",
+      "the 在 the internet、the moon 里也读得很轻：on the INternet 里 the 在元音前读 /ði/，the MOON 读 /ðə/。"
+    ],
+    "examples": [
+      { "en": "Cats like fish.", "ipa": "/ˈkæts ˈlaɪk ˈfɪʃ/" },
+      { "en": "My cats will like your fish.", "ipa": "/maɪ ˈkæts wɪl ˈlaɪk jər ˈfɪʃ/" },
+      { "en": "Cats are quiet and independent.", "ipa": "/ˈkæts ər ˈkwaɪət ən ˌɪndɪˈpendənt/" },
+      { "en": "I read about cats on the internet.", "ipa": "/aɪ ˈred əˌbaʊt ˈkæts ɑːn ði ˈɪntərnet/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s3-u2-l4-e1", "day": "A", "type": "listenPick", "itemId": "ch_thats_great_news", "optionIds": ["ch_thats_great_news", "ch_thats_too_bad", "ch_good_luck", "ch_good_choice"], "explainZh": "That's great news! 回应好消息。That's too bad. 回应坏消息，Good luck! 是祝对方好运，Good choice. 是称赞对方选得好。", "tag": "listening" },
+    { "id": "s3-u2-l4-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "independent", "right": "独立的；不依赖别人的" },
+      { "left": "loyal", "right": "忠诚的" },
+      { "left": "train", "right": "训练" },
+      { "left": "feed", "right": "喂（食）" },
+      { "left": "look after", "right": "照顾" }
+    ], "tag": "vocab" },
+    { "id": "s3-u2-l4-e3", "day": "A", "type": "choice", "prompt": "朋友问你：今晚吃火锅还是吃面条？两个你都想吃。你说：", "options": ["I can't decide.", "I can't make it.", "I can't find it."], "answer": 0, "explainZh": "两个都想要、定不下来，说 I can't decide.。I can't make it. 是「我去不了」；I can't find it. 是「我找不到它」，和朋友的问题对不上。", "tag": "chunk" },
+    { "id": "s3-u2-l4-e4", "day": "A", "type": "choice", "prompt": "You walk a dog every day, you feed it and you train it. ___", "options": ["It's a lot of work.", "It's not far.", "It's up to you."], "answer": 0, "explainZh": "要做的事很多，说 It's a lot of work.。It's not far. 是「不远」，It's up to you. 是「你决定吧」。", "tag": "chunk" },
+    { "id": "s3-u2-l4-e5", "day": "A", "type": "builder", "zh": "猫比狗安静。（泛指）", "words": ["Cats", "are", "quieter", "than", "dogs."], "extra": ["the", "is"], "explainZh": "泛指猫、狗这类动物，用复数、不加 the。主语是复数 cats，所以用 are。", "tag": "article" },
+
+    { "id": "s3-u2-l4-e6", "day": "B", "type": "choice", "prompt": "___ are good pets for busy people.", "options": ["Cats", "The cats", "Cat"], "answer": 0, "explainZh": "泛指一类动物，用复数、不加冠词：Cats are good pets. The cats 是说「那几只猫」；单数的 cat 前面不能什么都不加。", "tag": "article" },
+    { "id": "s3-u2-l4-e7", "day": "B", "type": "choice", "prompt": "I read about it on ___ internet.", "options": ["the", "a", "an"], "answer": 0, "explainZh": "互联网只有一个，前面用 the：on the internet。不加冠词的说法是 online：I read about it online.", "tag": "article" },
+    { "id": "s3-u2-l4-e8", "day": "B", "type": "choice", "prompt": "Dogs are noisy. 和 The dogs next door are noisy. 有什么不同？", "options": ["第一句说狗一般都吵，第二句说隔壁那几只狗吵", "两句意思一样", "第一句说隔壁的狗，第二句说所有的狗"], "answer": 0, "explainZh": "复数不加 the 是泛指一类东西；加了 the，就是双方都知道的那几只：the dogs next door。", "tag": "article" },
+    { "id": "s3-u2-l4-e9", "day": "B", "type": "cloze", "sentence": "Look at ___ moon! It's so big tonight.", "answers": ["the"], "hintZh": "天上只有一个月亮。", "explainZh": "世界上只有一个的东西前面用 the：the moon, the sun, the sky。不说 Look at moon.", "tag": "article" },
+    { "id": "s3-u2-l4-e10", "day": "B", "type": "cloze", "sentence": "I like dogs, but ___ dog next door is really noisy.", "answers": ["the"], "hintZh": "说的是哪一只？你和朋友都知道。", "explainZh": "I like dogs 是泛指，不加冠词；隔壁那一只是特指，双方都知道是哪只，用 the：the dog next door。", "tag": "article" },
+    { "id": "s3-u2-l4-e11", "day": "B", "type": "transform", "from": "The cats are independent.", "instructionZh": "这句话本来想泛指「猫（这种动物）都很独立」，可是多了一个词。改成泛指的说法。", "answers": ["Cats are independent."], "hintZh": "泛指一类动物要不要 the？", "explainZh": "加了 The，听起来像在说某几只猫。泛指一类动物用复数、不加冠词：Cats are independent.", "tag": "article" },
+    { "id": "s3-u2-l4-e12", "day": "B", "type": "transform", "from": "A dog is loyal.", "instructionZh": "改成最常用的泛指说法：复数、不加冠词。狗都很忠诚。", "answers": ["Dogs are loyal."], "hintZh": "名词变复数，is 也要跟着变。", "explainZh": "泛指一类东西，口语里最常用复数、不加冠词：Dogs are loyal. 主语变成复数，is 也变成 are。", "tag": "article" },
+    { "id": "s3-u2-l4-e13", "day": "B", "type": "transform", "from": "Cats are quiet, and dogs are noisy.", "instructionZh": "改成一句比较句：猫比狗安静。", "answers": ["Cats are quieter than dogs.", "Cats are much quieter than dogs."], "hintZh": "quiet 的比较级 + than", "explainZh": "比较两类动物：Cats are quieter than dogs. 两边都是泛指，都用复数、不加 the。", "tag": "comparison" },
+    { "id": "s3-u2-l4-e14", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "smart", "right": "聪明的" },
+      { "left": "careful", "right": "小心的；仔细的" },
+      { "left": "dangerous", "right": "危险的" },
+      { "left": "lonely", "right": "孤单的；寂寞的" },
+      { "left": "world", "right": "世界" }
+    ], "explainZh": "world 只有一个，前面用 the：the best cat in the world。lonely 是心里觉得孤单；一个人待着、不一定难过，用 alone。", "tag": "vocab" },
+    { "id": "s3-u2-l4-e15", "day": "B", "type": "choice", "prompt": "That dog is very big, and it doesn't like people. It's ___. Be careful!", "options": ["dangerous", "lonely", "loyal"], "answer": 0, "explainZh": "不喜欢人、可能会咬人的大狗是 dangerous（危险的）。lonely 是孤单的，loyal 是忠诚的。", "tag": "vocab" },
+    { "id": "s3-u2-l4-e16", "day": "B", "type": "appropriate", "situationZh": "同事兴奋地告诉你：他下个月结婚。", "prompt": "Guess what? My wedding is next month!", "options": [
+      { "en": "That's great news! I'm so happy for you.", "level": "good", "noteZh": "热情地回应好消息，再说一句为他高兴，同事会觉得你真心替他开心。" },
+      { "en": "OK.", "level": "blunt", "noteZh": "只说 OK.，听起来不感兴趣，同事会觉得有点扫兴。" },
+      { "en": "Oh no. That's too bad.", "level": "wrong", "noteZh": "That's too bad. 是回应坏消息的，同事会以为你觉得他结婚是件坏事。" }
+    ], "tag": "register" },
+
+    { "id": "s3-u2-l4-e17", "day": "C", "type": "dictation", "text": "Cats are quieter than dogs.", "hintZh": "五个词，比较猫和狗。", "explainZh": "泛指，用复数、不加 the；quiet 的比较级是 quieter，than 读得很轻。", "tag": "dictation" },
+    { "id": "s3-u2-l4-e18", "day": "C", "type": "dictation", "text": "I read about it on the internet.", "hintZh": "七个词，说你在哪儿看到的。", "explainZh": "这里的 read 是过去式，读 /red/，拼写不变；internet 前面要有 the。", "tag": "dictation" },
+    { "id": "s3-u2-l4-e19", "day": "C", "type": "transform", "from": "Dogs are friendly.", "instructionZh": "改成特指：隔壁的那几只狗很友好。在 Dogs 后面加上 next door。", "answers": ["The dogs next door are friendly."], "hintZh": "说的是具体的那几只，前面要加什么？", "explainZh": "Dogs are friendly. 是泛指；说隔壁那几只狗，是特指，前面加 the：The dogs next door are friendly.", "tag": "article" },
+    { "id": "s3-u2-l4-e20", "day": "C", "type": "choice", "prompt": "读物里，Mia 不在家的那两天，谁照顾她的猫？", "options": ["Lee", "Mia 的邻居", "没有人"], "answer": 0, "explainZh": "读物里说：Lee looked after Moon for her. He was very careful with her, and he fed her twice a day.", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "A cat called Moon",
+    "titleZh": "一只叫 Moon 的猫",
+    "sentences": [
+      { "en": "Two weeks later, Mia got a cat.", "zh": "两个星期以后，Mia 养了一只猫。" },
+      { "en": "Her name is Moon because she is white, like the moon.", "zh": "它叫 Moon（月亮），因为它是白色的，像月亮一样。" },
+      { "en": "Moon is smart and very independent.", "zh": "Moon 很聪明，也很独立。" },
+      { "en": "She sleeps all day, and at night she looks at the sky from the window.", "zh": "它白天一直睡觉，晚上就从窗户往外看天空。" },
+      { "en": "Mia works at night, so Moon is alone, but she isn't lonely.", "zh": "Mia 晚上上班，所以 Moon 是自己待着，不过它并不孤单。" },
+      { "en": "In the morning, Mia feeds her and plays with her.", "zh": "早上，Mia 喂它，陪它玩。" },
+      { "en": "Cats are easier than dogs, but they're still a lot of work.", "zh": "养猫比养狗省事，可还是很费工夫。" },
+      { "en": "Mia reads about cats on the internet every day.", "zh": "Mia 每天都在网上看关于猫的文章。" },
+      { "en": "People around the world post photos of cats on the internet.", "zh": "世界各地的人都在网上发猫的照片。" },
+      { "en": "Now Mia posts photos of Moon, too.", "zh": "现在 Mia 也发 Moon 的照片了。" },
+      { "en": "Last weekend, Mia went to the countryside for two days.", "zh": "上个周末，Mia 去乡下待了两天。" },
+      { "en": "Lee looked after Moon for her.", "zh": "Lee 帮她照顾 Moon。" },
+      { "en": "He was very careful with her, and he fed her twice a day.", "zh": "他照顾得很仔细，一天喂它两次。" },
+      { "en": "\"Moon is the best cat in the world,\" Lee said. \"But I like dogs better!\"", "zh": "「Moon 是世界上最好的猫，」Lee 说，「不过我还是更喜欢狗！」" }
+    ]
+  },
+  "output": {
+    "promptZh": "说说你对一类动物（或一类东西）的看法。说或写 4 句话：用复数泛指（Dogs are…），和另一类比一比，再说一句具体的（The dog next door…、My cat…）。",
+    "templates": ["___s are ___ and ___.", "I think ___s are ___er than ___s.", "___s need ___.", "The ___ next door ___.", "I read about ___ on the internet."],
+    "checklistZh": [
+      "泛指一类东西用复数、不加 the（Dogs are loyal.）",
+      "说具体的那几个时加 the（The dogs next door…）",
+      "独一无二的东西加 the（the internet, the world）",
+      "复数主语后面用 are / like / need，不用 is / likes / needs",
+      "用 I think… 说出了自己的看法"
+    ],
+    "anchors": {
+      "fail": { "en": "The dogs are loyal. Cat is quieter than dog. I read it on internet. The cats is my favorite.", "noteZh": "泛指狗不加 the：Dogs are loyal.；cat、dog 泛指要用复数：Cats are quieter than dogs.；internet 前面要有 the；最后一句主语是复数，is 要改成 are。" },
+      "pass": { "en": "Dogs are loyal and friendly. I think cats are quieter than dogs. The dog next door is very noisy. I read about pets on the internet.", "noteZh": "达标：泛指用复数、不加 the，特指的 the dog next door 和 the internet 都对。" },
+      "good": { "en": "I think rabbits are the best pets for small apartments. They're quieter than dogs, and they're really cute. But rabbits aren't as independent as cats, and they get lonely. My neighbor has two rabbits. The rabbits next door eat vegetables all day! I read about rabbits on the internet. They live for about ten years.", "noteZh": "优秀：泛指（rabbits）和特指（the rabbits next door）分得很清楚，还用上了最高级、比较级和 as…as，以及 independent、lonely、the internet。" }
+    }
+  }
+}

@@ -1,1 +1,320 @@
-{ "reading": [] }
+{
+  "reading": [
+    {
+      "id": "s3rd-1", "kind": "email", "header": { "from": "Anna", "to": "The team", "subject": "Team dinner next Friday" },
+      "titleEn": "Team dinner next Friday", "titleZh": "下周五的团队聚餐",
+      "sentences": [
+        { "en": "Hi team,", "zh": "大家好：", "say": null },
+        { "en": "We're finishing the big project this week, so I'm planning a team dinner next Friday, August 22.", "zh": "这周我们就要做完这个大项目了，所以我在计划下周五（8 月 22 日）的团队聚餐。", "say": "We're finishing the big project this week, so I'm planning a team dinner next Friday, August twenty-second." },
+        { "en": "Tom is going back to San Francisco at the end of the month, so it's also a goodbye dinner for him.", "zh": "Tom 月底要回旧金山，所以这也是给他的送别晚餐。", "say": null },
+        { "en": "I looked at three restaurants online, and I can't decide.", "zh": "我在网上看了三家饭馆，拿不定主意。", "say": null },
+        { "en": "The Sichuan restaurant on Green Street is the most popular, and the food is great.", "zh": "Green Street 上那家川菜馆最受欢迎，菜很好吃。", "say": null },
+        { "en": "But it's also the noisiest, and we always have to wait in line.", "zh": "可它也最吵，而且总要排队。", "say": null },
+        { "en": "The small restaurant next to the park is quieter and cheaper, but the portions aren't as big.", "zh": "公园旁边那家小饭馆安静一些，也便宜一些，可是分量没那么大。", "say": null },
+        { "en": "The hotel restaurant near the office has the best service, but it's the most expensive.", "zh": "公司附近那家酒店的餐厅服务最好，可是最贵。", "say": null },
+        { "en": "Tom loves spicy food, so I think the Sichuan restaurant is the best choice.", "zh": "Tom 爱吃辣，所以我觉得川菜馆是最好的选择。", "say": null },
+        { "en": "What do you think?", "zh": "你们觉得呢？", "say": null },
+        { "en": "Please reply by Wednesday and tell me which one you like.", "zh": "请在星期三以前回复，告诉我你们喜欢哪一家。", "say": null },
+        { "en": "Then I'll make a reservation on Thursday morning.", "zh": "然后我星期四上午去订位。", "say": null },
+        { "en": "Dinner starts at 7:00.", "zh": "晚饭七点开始。", "say": "Dinner starts at seven." },
+        { "en": "All three restaurants are only ten minutes from the office, so we can walk there together after work.", "zh": "三家饭馆离公司都只有十分钟，所以我们下班后可以一起走过去。", "say": null },
+        { "en": "If you can't come, that's OK, but please tell me before Thursday.", "zh": "如果你来不了也没关系，不过请在星期四以前告诉我。", "say": null },
+        { "en": "One more thing: Lee is making a big card for Tom, so please write something in it before Friday.", "zh": "还有一件事：Lee 在给 Tom 做一张大卡片，请大家在星期五以前在上面写几句话。", "say": null },
+        { "en": "It's a secret, so don't tell Tom!", "zh": "这是个秘密，别告诉 Tom！", "say": null },
+        { "en": "Thanks,", "zh": "谢谢，", "say": null },
+        { "en": "Anna", "zh": "Anna", "say": null }
+      ],
+      "questions": [
+        { "id": "s3rd-1-q1", "prompt": "Why is Anna planning a dinner?", "options": ["It's her birthday.", "They're finishing a big project, and Tom is going back to San Francisco.", "A new colleague is joining the team."], "answer": 1, "explainZh": "看这两句：\"We're finishing the big project this week, so I'm planning a team dinner…\" 和 \"Tom is going back to San Francisco…, so it's also a goodbye dinner for him.\"。" },
+        { "id": "s3rd-1-q2", "prompt": "What is true about the Sichuan restaurant?", "options": ["It's the cheapest.", "It's the quietest.", "It's the most popular, but it's noisy."], "answer": 2, "explainZh": "看这两句：\"The Sichuan restaurant on Green Street is the most popular…\" 和 \"But it's also the noisiest…\"。最便宜、最安静的是公园旁边那家小饭馆。" },
+        { "id": "s3rd-1-q3", "prompt": "Which restaurant has the best service?", "options": ["the hotel restaurant near the office", "the small restaurant next to the park", "the Sichuan restaurant"], "answer": 0, "explainZh": "看这一句：\"The hotel restaurant near the office has the best service, but it's the most expensive.\"。" },
+        { "id": "s3rd-1-q4", "prompt": "When does Anna want an answer?", "options": ["by Friday", "by Wednesday", "on Thursday morning"], "answer": 1, "explainZh": "看这一句：\"Please reply by Wednesday and tell me which one you like.\"。星期四上午是 Anna 打算订位的时间。" },
+        { "id": "s3rd-1-q5", "prompt": "What is Lee doing for Tom?", "options": ["He's making a big card.", "He's buying a gift.", "He's making a reservation."], "answer": 0, "explainZh": "看这一句：\"Lee is making a big card for Tom, so please write something in it before Friday.\"。订位是 Anna 要做的事。" }
+      ]
+    },
+    {
+      "id": "s3rd-2", "kind": "notice", "header": { "titleEn": "City Sports Center: Rules for Members" },
+      "titleEn": "City Sports Center: Rules for Members", "titleZh": "城市体育中心：会员须知",
+      "sentences": [
+        { "en": "Welcome to City Sports Center! Please read these rules before your first visit.", "zh": "欢迎来到城市体育中心！第一次来之前，请先读一读这些规定。", "say": null },
+        { "en": "Opening hours: We're open from 6:00 in the morning to 10:00 at night, seven days a week.", "zh": "开放时间：早上六点到晚上十点，一周七天都开。", "say": "Opening hours: We're open from six in the morning to ten at night, seven days a week." },
+        { "en": "Your member card: You have to show your card at the front desk when you come in.", "zh": "会员卡：进门时要在前台出示会员卡。", "say": null },
+        { "en": "If you forget your card, you can use the app on your phone.", "zh": "如果忘了带卡，可以用手机上的应用。", "say": null },
+        { "en": "Towels: You don't have to bring a towel. You can get one at the front desk.", "zh": "毛巾：不用自己带毛巾，在前台可以拿一条。", "say": null },
+        { "en": "Lockers: You don't have to pay for the lockers, but you have to bring your own lock.", "zh": "储物柜：用储物柜不用付钱，但要自己带锁。", "say": null },
+        { "en": "You can't use your phone in the locker room.", "zh": "更衣室里不许用手机。", "say": null },
+        { "en": "The gym: You must not use the machines in street shoes.", "zh": "健身房：不得穿外面穿的鞋使用器械。", "say": null },
+        { "en": "Please wear clean sneakers, and clean the machine with your towel after you use it.", "zh": "请穿干净的运动鞋，用完器械后用毛巾擦干净。", "say": null },
+        { "en": "Trainers: New members don't have to pay for the first class with a trainer.", "zh": "教练：新会员和教练上的第一节课不用付钱。", "say": null },
+        { "en": "After that, a class is $30.", "zh": "以后每节课三十美元。", "say": "After that, a class is thirty dollars." },
+        { "en": "You have to make an appointment at the front desk or in the app.", "zh": "要在前台或应用里预约。", "say": null },
+        { "en": "Running class: There's a running class by the river every Saturday at 8:00 in the morning, and it doesn't cost anything.", "zh": "跑步课：每周六早上八点在河边有一节跑步课，不用花钱。", "say": "Running class: There's a running class by the river every Saturday at eight in the morning, and it doesn't cost anything." },
+        { "en": "You don't have to be fast. Everyone is welcome.", "zh": "跑得不快也没关系，欢迎大家参加。", "say": null },
+        { "en": "Food and drinks: Please don't eat in the gym. Water is OK.", "zh": "食物和饮料：请不要在健身房里吃东西，可以喝水。", "say": null },
+        { "en": "Questions? Please ask at the front desk. We're happy to help!", "zh": "有问题？请到前台问，我们很乐意帮忙！", "say": null }
+      ],
+      "questions": [
+        { "id": "s3rd-2-q1", "prompt": "What do you have to do when you come in?", "options": ["show your member card", "bring a towel", "make an appointment"], "answer": 0, "explainZh": "看这一句：\"You have to show your card at the front desk when you come in.\"。忘了带卡也可以用手机上的应用。" },
+        { "id": "s3rd-2-q2", "prompt": "What do you have to bring for the lockers?", "options": ["a towel", "your own lock", "your member card"], "answer": 1, "explainZh": "看这一句：\"You don't have to pay for the lockers, but you have to bring your own lock.\"。毛巾不用带：You don't have to bring a towel." },
+        { "id": "s3rd-2-q3", "prompt": "Where can't you use your phone?", "options": ["at the front desk", "by the river", "in the locker room"], "answer": 2, "explainZh": "看这一句：\"You can't use your phone in the locker room.\"。这里的 can't 是「不许」。" },
+        { "id": "s3rd-2-q4", "prompt": "Do new members have to pay for the first class with a trainer?", "options": ["No, they don't.", "Yes. It's $30.", "Yes. It's $8."], "answer": 0, "explainZh": "看这两句：\"New members don't have to pay for the first class with a trainer. After that, a class is $30.\"。三十美元是以后每节课的价钱。" },
+        { "id": "s3rd-2-q5", "prompt": "What is true about the running class?", "options": ["You have to run fast.", "It's on Saturday mornings, and you don't have to pay.", "It's in the gym."], "answer": 1, "explainZh": "看这两句：\"There's a running class by the river every Saturday at 8:00 in the morning, and it doesn't cost anything. You don't have to be fast.\"。跑步课在河边，不在健身房里。" }
+      ]
+    },
+    {
+      "id": "s3rd-3", "kind": "article", "header": null,
+      "titleEn": "Car, subway or bike?", "titleZh": "开车、坐地铁还是骑车？",
+      "sentences": [
+        { "en": "How do you get to work every day?", "zh": "你每天怎么去上班？", "say": null },
+        { "en": "In big cities, people have a lot of choices.", "zh": "在大城市里，人们有很多选择。", "say": null },
+        { "en": "Let's compare three of them: the car, the subway and the bike.", "zh": "我们来比较其中三种：汽车、地铁和自行车。", "say": null },
+        { "en": "A lot of people think a car is the best way to travel.", "zh": "很多人觉得开车是最好的出行方式。", "say": null },
+        { "en": "It's comfortable, and you don't have to stand.", "zh": "车里舒服，也不用站着。", "say": null },
+        { "en": "But cars are expensive, and in the morning the streets are full of cars.", "zh": "可是汽车很贵，而且早上街上全是车。", "say": null },
+        { "en": "Sometimes driving is slower than walking!", "zh": "有时候开车比走路还慢！", "say": null },
+        { "en": "The subway is usually the fastest way to get to work.", "zh": "坐地铁通常是去上班最快的方式。", "say": null },
+        { "en": "It's much cheaper than a car, and it's convenient, because there's a station near most offices.", "zh": "地铁比汽车便宜得多，也很方便，因为大多数公司附近都有地铁站。", "say": null },
+        { "en": "But at eight in the morning, it's very busy, and you often can't get a seat.", "zh": "可是早上八点地铁里人很多，常常没有座位。", "say": null },
+        { "en": "Bikes are the cheapest of the three.", "zh": "三种里面自行车最便宜。", "say": null },
+        { "en": "They're also the healthiest, because you get some exercise every day.", "zh": "骑车也最健康，因为你每天都能锻炼一下。", "say": null },
+        { "en": "A bike isn't as fast as the subway, but in the city it's often faster than a car.", "zh": "自行车没有地铁快，但在城里常常比汽车快。", "say": null },
+        { "en": "But it isn't as comfortable as a car, and it can be dangerous on busy streets.", "zh": "不过骑车没有坐车舒服，在车多的街上还可能有危险。", "say": null },
+        { "en": "So which one is the best?", "zh": "那么哪一种最好呢？", "say": null },
+        { "en": "There isn't one answer for everyone.", "zh": "没有一个适合所有人的答案。", "say": null },
+        { "en": "If you live near your office, ride a bike.", "zh": "如果你住得离公司近，就骑车。", "say": null },
+        { "en": "If you live far away, the subway is probably the best choice.", "zh": "如果你住得远，坐地铁大概是最好的选择。", "say": null },
+        { "en": "And if you have to carry a lot of heavy things, take the car.", "zh": "如果你要带很多重东西，那就开车吧。", "say": null }
+      ],
+      "questions": [
+        { "id": "s3rd-3-q1", "prompt": "What is one good thing about cars?", "options": ["They're cheap.", "You don't have to stand.", "They're always fast."], "answer": 1, "explainZh": "看这一句：\"It's comfortable, and you don't have to stand.\"。文章说汽车很贵，早上开车有时比走路还慢。" },
+        { "id": "s3rd-3-q2", "prompt": "Why can driving be slow in the morning?", "options": ["The streets are full of cars.", "It's dark.", "It often rains."], "answer": 0, "explainZh": "看这两句：\"in the morning the streets are full of cars. Sometimes driving is slower than walking!\"。" },
+        { "id": "s3rd-3-q3", "prompt": "What is a problem with the subway?", "options": ["It's more expensive than a car.", "There aren't many stations.", "At eight in the morning, you often can't get a seat."], "answer": 2, "explainZh": "看这一句：\"But at eight in the morning, it's very busy, and you often can't get a seat.\"。文章说地铁比汽车便宜得多，大多数公司附近都有站。" },
+        { "id": "s3rd-3-q4", "prompt": "Why are bikes the healthiest?", "options": ["You can listen to music.", "You get some exercise every day.", "They're slower than cars."], "answer": 1, "explainZh": "看这一句：\"They're also the healthiest, because you get some exercise every day.\"。because 后面就是原因。" },
+        { "id": "s3rd-3-q5", "prompt": "What is the best choice for people who live far from the office?", "options": ["a bike", "a car", "the subway"], "answer": 2, "explainZh": "看这一句：\"If you live far away, the subway is probably the best choice.\"。住得近的人骑车，要带很多重东西的人开车。" }
+      ]
+    },
+    {
+      "id": "s3rd-4", "kind": "profile", "header": null,
+      "titleEn": "Kate: a day at the front desk", "titleZh": "Kate：前台的一天",
+      "sentences": [
+        { "en": "Kate works at the front desk of the Park Hotel in San Francisco.", "zh": "Kate 在旧金山 Park Hotel 的前台工作。", "say": null },
+        { "en": "She started the job three years ago, and she loves it.", "zh": "她三年前开始做这份工作，很喜欢它。", "say": null },
+        { "en": "\"Every day is different,\" she says. \"I meet people from all over the world.\"", "zh": "「每天都不一样，」她说，「我会遇到世界各地的人。」", "say": null },
+        { "en": "Kate's day starts at 7:00 in the morning.", "zh": "Kate 的一天从早上七点开始。", "say": "Kate's day starts at seven in the morning." },
+        { "en": "First, she checks the reservations for the day.", "zh": "她先查看当天的预订。", "say": null },
+        { "en": "Then she answers the phone and helps guests with check-in and check-out.", "zh": "然后接电话，帮客人办入住和退房。", "say": null },
+        { "en": "Guests ask her a lot of questions: \"What time is breakfast?\" \"Where's the subway station?\"", "zh": "客人会问她很多问题：「早饭几点？」「地铁站在哪儿？」", "say": null },
+        { "en": "\"They ask about the Wi-Fi password the most,\" she laughs.", "zh": "「问得最多的是 Wi-Fi 密码，」她笑着说。", "say": null },
+        { "en": "\"Last winter, a guest called me at eleven at night.", "zh": "「去年冬天，一位客人晚上十一点给我打电话。", "say": null },
+        { "en": "He was taking a shower when the hot water stopped.", "zh": "他正在洗澡，热水突然停了。", "say": null },
+        { "en": "I was working alone that night, so I couldn't leave the desk.", "zh": "那天晚上只有我一个人值班，我不能离开前台。", "say": null },
+        { "en": "I gave him a room on a different floor, and I sent him some hot tea.", "zh": "我给他换了一间别的楼层的房间，还给他送了一壶热茶。", "say": null },
+        { "en": "The next morning, he wrote a great review!\"", "zh": "第二天早上，他写了一条特别好的评价！」", "say": null },
+        { "en": "Kate thinks the most important thing in her job is to be calm and polite.", "zh": "Kate 觉得这份工作里最重要的是冷静和礼貌。", "say": null },
+        { "en": "\"When guests are tired or angry, I listen carefully, and I try to help quickly.\"", "zh": "「客人累了或者生气的时候，我会认真听，然后尽快帮忙。」", "say": null },
+        { "en": "After work, Kate likes to relax. She often goes for a run in the park.", "zh": "下班后 Kate 喜欢放松一下，她常去公园跑步。", "say": null },
+        { "en": "This summer, she's planning to take a vacation in China.", "zh": "今年夏天她打算去中国度假。", "say": null },
+        { "en": "\"My friend Tom lives in Chengdu now. I'm going to visit him,\" she says.", "zh": "「我的朋友 Tom 现在住在成都，我要去看他，」她说。", "say": null }
+      ],
+      "questions": [
+        { "id": "s3rd-4-q1", "prompt": "What time does Kate's day start?", "options": ["at 7:00 in the morning", "at 11:00 at night", "at 3:00 in the afternoon"], "answer": 0, "explainZh": "看这一句：\"Kate's day starts at 7:00 in the morning.\"。晚上十一点是那位客人打电话的时间。" },
+        { "id": "s3rd-4-q2", "prompt": "What do guests ask about most?", "options": ["breakfast", "the Wi-Fi password", "taxis"], "answer": 1, "explainZh": "看这一句：\"They ask about the Wi-Fi password the most.\"。ask about… the most 就是「问得最多的是……」。" },
+        { "id": "s3rd-4-q3", "prompt": "What happened last winter?", "options": ["Kate was taking a shower when a guest called.", "A guest couldn't find his room.", "The hot water stopped while a guest was taking a shower."], "answer": 2, "explainZh": "看这一句：\"He was taking a shower when the hot water stopped.\"。在洗澡的是那位客人，不是 Kate。" },
+        { "id": "s3rd-4-q4", "prompt": "What did Kate do for the guest?", "options": ["She gave him a different room.", "She went to his room.", "She called a taxi for him."], "answer": 0, "explainZh": "看这一句：\"I gave him a room on a different floor, and I sent him some hot tea.\"。她一个人值班，不能离开前台。" },
+        { "id": "s3rd-4-q5", "prompt": "What is Kate planning to do this summer?", "options": ["work at a hotel in Chengdu", "visit her friend in China", "start a new job"], "answer": 1, "explainZh": "看这两句：\"This summer, she's planning to take a vacation in China.\" 和 \"My friend Tom lives in Chengdu now. I'm going to visit him.\"。" }
+      ]
+    },
+    {
+      "id": "s3rd-5", "kind": "email", "header": { "from": "Nina", "to": "Lee", "subject": "Re: Movie on Saturday?" },
+      "titleEn": "Sorry, I can't make it", "titleZh": "抱歉，我去不了",
+      "sentences": [
+        { "en": "Hi Lee,", "zh": "嗨，Lee：", "say": null },
+        { "en": "Thanks for inviting me to the movie on Saturday.", "zh": "谢谢你请我星期六去看电影。", "say": null },
+        { "en": "I'd love to come, but I'm afraid I can't make it.", "zh": "我很想去，可是恐怕去不了。", "say": null },
+        { "en": "I have a big exam next Monday, and I have to study all weekend.", "zh": "我下周一有一场大考试，整个周末都得复习。", "say": null },
+        { "en": "It's my last exam this semester, so it's really important.", "zh": "这是这个学期最后一场考试，所以特别重要。", "say": null },
+        { "en": "I'm a bit stressed, but I'm trying to stay calm.", "zh": "我有点紧张，不过在努力让自己平静下来。", "say": null },
+        { "en": "On Saturday morning, I'm going to the library.", "zh": "星期六上午我要去图书馆。", "say": null },
+        { "en": "In the afternoon, I'm meeting two classmates, and we're going to study together.", "zh": "下午我和两个同学见面，一起复习。", "say": null },
+        { "en": "If I study hard this weekend, I'll probably do well.", "zh": "如果这个周末我好好复习，大概能考好。", "say": null },
+        { "en": "Then I'll be free!", "zh": "考完我就有空了！", "say": null },
+        { "en": "After the exam, I'm going to take a short break and sleep a lot.", "zh": "考完以后，我要好好休息几天，多睡一睡。", "say": null },
+        { "en": "Why don't we see a movie next Saturday instead?", "zh": "我们改到下个星期六去看电影怎么样？", "say": null },
+        { "en": "There's a new movie about red pandas at the theater on Green Street.", "zh": "Green Street 的电影院有一部讲小熊猫的新电影。", "say": null },
+        { "en": "My classmates say it's the funniest movie of the year.", "zh": "我同学说这是今年最好笑的电影。", "say": null },
+        { "en": "We could have dinner before the movie, too.", "zh": "我们还可以在看电影之前吃个晚饭。", "say": null },
+        { "en": "Maybe Anna and Ben could come with us. What do you think?", "zh": "也许 Anna 和 Ben 也可以一起来。你觉得呢？", "say": null },
+        { "en": "By the way, how was your presentation last week?", "zh": "对了，你上周的汇报怎么样？", "say": null },
+        { "en": "Anna told me you did a great job, and the client was very happy.", "zh": "Anna 告诉我你做得很好，客户很满意。", "say": null },
+        { "en": "Did you use the slides that Tom made?", "zh": "你用了 Tom 做的那些幻灯片吗？", "say": null },
+        { "en": "I want to hear all about it.", "zh": "我想听你好好讲讲。", "say": null },
+        { "en": "Let me know about next Saturday.", "zh": "下个星期六行不行，告诉我一声。", "say": null },
+        { "en": "Best,", "zh": "祝好，", "say": null },
+        { "en": "Nina", "zh": "Nina", "say": null }
+      ],
+      "questions": [
+        { "id": "s3rd-5-q1", "prompt": "Why can't Nina go to the movie on Saturday?", "options": ["She's sick.", "She has to study for an exam.", "She's going to a dinner."], "answer": 1, "explainZh": "看这一句：\"I have a big exam next Monday, and I have to study all weekend.\"。I'm afraid I can't make it 是礼貌地婉拒。" },
+        { "id": "s3rd-5-q2", "prompt": "What is Nina doing on Saturday afternoon?", "options": ["She's studying with two classmates.", "She's going to the library.", "She's taking an exam."], "answer": 0, "explainZh": "看这一句：\"In the afternoon, I'm meeting two classmates, and we're going to study together.\"。图书馆是上午去，考试是下周一。" },
+        { "id": "s3rd-5-q3", "prompt": "What does Nina say about the new movie?", "options": ["It's very long.", "Her classmates say it's very funny.", "It's about pandas in China."], "answer": 1, "explainZh": "看这一句：\"My classmates say it's the funniest movie of the year.\"。电影讲的是 red pandas（小熊猫）。" },
+        { "id": "s3rd-5-q4", "prompt": "What does Nina want to do next Saturday?", "options": ["study at the library", "go to a party", "see a movie and have dinner with Lee"], "answer": 2, "explainZh": "看这两句：\"Why don't we see a movie next Saturday instead?\" 和 \"We could have dinner before the movie, too.\"。" },
+        { "id": "s3rd-5-q5", "prompt": "What did Anna tell Nina?", "options": ["Lee did a great job in his presentation.", "Lee is free next Saturday.", "Lee has an exam on Monday."], "answer": 0, "explainZh": "看这一句：\"Anna told me you did a great job, and the client was very happy.\"。说的是 Lee 上周的汇报。" }
+      ]
+    },
+    {
+      "id": "s3rd-6", "kind": "notice", "header": { "titleEn": "Bamboo Forest Park: Before You Go" },
+      "titleEn": "Bamboo Forest Park: Before You Go", "titleZh": "竹林公园：出发前请看",
+      "sentences": [
+        { "en": "Bamboo Forest Park is open every day from 7:00 in the morning to 6:00 in the evening.", "zh": "竹林公园每天早上七点到晚上六点开放。", "say": "Bamboo Forest Park is open every day from seven in the morning to six in the evening." },
+        { "en": "Getting here: Take Bus 12 from the city center. It takes about an hour.", "zh": "怎么来：在市中心坐 12 路公交车，大约一个小时。", "say": "Getting here: Take Bus twelve from the city center. It takes about an hour." },
+        { "en": "The bus stops in front of the park gate.", "zh": "公交车停在公园门口。", "say": null },
+        { "en": "Tickets: You can buy tickets at the gate or in the park app.", "zh": "门票：可以在门口买，也可以在公园的应用里买。", "say": null },
+        { "en": "Paths: There are three paths in the park.", "zh": "步道：公园里有三条步道。", "say": null },
+        { "en": "The River Path is the shortest and the easiest. It takes about an hour.", "zh": "河边步道最短、最好走，大约一个小时。", "say": null },
+        { "en": "The Lake Path is longer, but it has the best views.", "zh": "湖边步道长一些，但风景最好。", "say": null },
+        { "en": "The Mountain Path isn't easy. It's very steep, and it could be slippery after rain.", "zh": "山路不好走，很陡，下雨以后可能会滑。", "say": null },
+        { "en": "If you don't want to walk up, take the cable car. It leaves every 15 minutes.", "zh": "不想走上山的话，可以坐缆车，每十五分钟一班。", "say": "If you don't want to walk up, take the cable car. It leaves every fifteen minutes." },
+        { "en": "Red pandas: You can often see red pandas near the bridge in the morning, when they're looking for food.", "zh": "小熊猫：早上在桥附近常能看到小熊猫，那时它们在找吃的。", "say": null },
+        { "en": "Please be quiet, and don't feed them.", "zh": "请保持安静，不要喂它们。", "say": null },
+        { "en": "Rules: You must not leave the paths.", "zh": "规定：不得离开步道。", "say": null },
+        { "en": "You can't ride bikes in the park, and you can't bring dogs.", "zh": "公园里不许骑自行车，也不许带狗。", "say": null },
+        { "en": "Please don't leave anything in the forest. Take it home with you.", "zh": "请不要把任何东西留在林子里，带回家去。", "say": null },
+        { "en": "Weather: Check the forecast before you come.", "zh": "天气：来之前看看天气预报。", "say": null },
+        { "en": "On rainy days, the Mountain Path is closed.", "zh": "下雨天山路关闭。", "say": null },
+        { "en": "Bring water and sunscreen. It's often cold at the top, so bring a warm jacket, too.", "zh": "带上水和防晒霜。山顶常常很冷，所以也带一件暖和的外套。", "say": null },
+        { "en": "Enjoy your day in nature!", "zh": "在大自然里玩得开心！", "say": null }
+      ],
+      "questions": [
+        { "id": "s3rd-6-q1", "prompt": "How can you get to the park?", "options": ["Take Bus 12 from the city center.", "Take the subway.", "Take the cable car from the city."], "answer": 0, "explainZh": "看这一句：\"Take Bus 12 from the city center. It takes about an hour.\"。缆车是在公园里上山用的。" },
+        { "id": "s3rd-6-q2", "prompt": "Which path has the best views?", "options": ["the River Path", "the Lake Path", "the Mountain Path"], "answer": 1, "explainZh": "看这一句：\"The Lake Path is longer, but it has the best views.\"。河边步道最短最好走，山路又陡又难走。" },
+        { "id": "s3rd-6-q3", "prompt": "When can you often see red pandas?", "options": ["in the evening", "on rainy days", "in the morning"], "answer": 2, "explainZh": "看这一句：\"You can often see red pandas near the bridge in the morning, when they're looking for food.\"。" },
+        { "id": "s3rd-6-q4", "prompt": "What can't you do in the park?", "options": ["take the cable car", "ride a bike", "walk on the Lake Path"], "answer": 1, "explainZh": "看这一句：\"You can't ride bikes in the park, and you can't bring dogs.\"。这里的 can't 是「不许」。" },
+        { "id": "s3rd-6-q5", "prompt": "Why should you bring a warm jacket?", "options": ["It's often cold at the top.", "The park is open at night.", "It always rains in the park."], "answer": 0, "explainZh": "看这一句：\"It's often cold at the top, so bring a warm jacket, too.\"。so 前面就是原因。" }
+      ]
+    },
+    {
+      "id": "s3rd-7", "kind": "article", "header": null,
+      "titleEn": "Healthy habits at the office", "titleZh": "办公室里的健康习惯",
+      "sentences": [
+        { "en": "A lot of people work at a desk for eight hours a day.", "zh": "很多人每天坐在办公桌前工作八个小时。", "say": null },
+        { "en": "They sit in front of a computer all day, and they hardly ever move.", "zh": "他们一整天坐在电脑前，几乎不动。", "say": null },
+        { "en": "Doctors say this is bad for your health.", "zh": "医生说这对健康不好。", "say": null },
+        { "en": "If you sit for a long time every day, your back could start to hurt.", "zh": "如果你每天坐很长时间，背可能会开始疼。", "say": null },
+        { "en": "Here are five easy habits that can help.", "zh": "下面五个简单的习惯会有帮助。", "say": null },
+        { "en": "First, you should stand up and walk around every hour.", "zh": "第一，每个小时应该站起来走一走。", "say": null },
+        { "en": "Get some water, or walk to a colleague's desk and talk to them.", "zh": "去倒杯水，或者走到同事的桌边和他们说几句话。", "say": null },
+        { "en": "Second, stretch regularly.", "zh": "第二，经常拉伸。", "say": null },
+        { "en": "Stretch your arms and your back slowly for two or three minutes.", "zh": "慢慢地拉伸手臂和后背，两三分钟就行。", "say": null },
+        { "en": "You don't have to go to the gym for this. You can do it at your desk.", "zh": "不必为这个去健身房，在办公桌旁就能做。", "say": null },
+        { "en": "Third, don't eat lunch at your desk.", "zh": "第三，别在办公桌上吃午饭。", "say": null },
+        { "en": "Take a break, and eat slowly with your colleagues in the cafeteria.", "zh": "好好休息一下，和同事在食堂里慢慢吃。", "say": null },
+        { "en": "If you have time, go for a short walk after lunch.", "zh": "有时间的话，午饭后出去散散步。", "say": null },
+        { "en": "Next, drink a lot of water and cut down on coffee.", "zh": "接下来，多喝水，少喝咖啡。", "say": null },
+        { "en": "Too much caffeine can make you stressed, and you won't sleep well at night.", "zh": "咖啡因太多会让人紧张，晚上也睡不好。", "say": null },
+        { "en": "Finally, look away from your screen sometimes.", "zh": "最后，时不时把目光从屏幕上移开。", "say": null },
+        { "en": "Your eyes get tired quickly when you look at a screen for a long time.", "zh": "长时间看屏幕，眼睛很快就会累。", "say": null },
+        { "en": "These habits are simple, but they work.", "zh": "这些习惯很简单，但很管用。", "say": null },
+        { "en": "Try them for two weeks. You'll probably feel much better!", "zh": "试两个星期，你大概会感觉好很多！", "say": null }
+      ],
+      "questions": [
+        { "id": "s3rd-7-q1", "prompt": "What should you do every hour?", "options": ["drink a cup of coffee", "stand up and walk around", "go to the gym"], "answer": 1, "explainZh": "看这一句：\"First, you should stand up and walk around every hour.\"。should 是「应该」，用来给建议。" },
+        { "id": "s3rd-7-q2", "prompt": "Where can you stretch?", "options": ["only at the gym", "only at home", "at your desk"], "answer": 2, "explainZh": "看这一句：\"You don't have to go to the gym for this. You can do it at your desk.\"。don't have to 是「不必」。" },
+        { "id": "s3rd-7-q3", "prompt": "What should you do at lunch?", "options": ["Eat it slowly with your colleagues, not at your desk.", "Eat it quickly at your desk.", "Don't eat lunch."], "answer": 0, "explainZh": "看这两句：\"Third, don't eat lunch at your desk. Take a break, and eat slowly with your colleagues in the cafeteria.\"。" },
+        { "id": "s3rd-7-q4", "prompt": "Why should you cut down on coffee?", "options": ["It's expensive.", "It's bad for your back.", "Too much caffeine can make you stressed."], "answer": 2, "explainZh": "看这一句：\"Too much caffeine can make you stressed, and you won't sleep well at night.\"。cut down on 是「减少」。" },
+        { "id": "s3rd-7-q5", "prompt": "What happens when you look at a screen for a long time?", "options": ["Your eyes get tired quickly.", "Your arms start to hurt.", "You sleep better."], "answer": 0, "explainZh": "看这一句：\"Your eyes get tired quickly when you look at a screen for a long time.\"。所以要时不时看看别处。" }
+      ]
+    },
+    {
+      "id": "s3rd-8", "kind": "profile", "header": null,
+      "titleEn": "Ben: a doctor from Canada", "titleZh": "Ben：从加拿大来的医生",
+      "sentences": [
+        { "en": "Ben is a doctor from Canada. He works at City Clinic in Chengdu.", "zh": "Ben 是从加拿大来的医生，在成都的 City Clinic 工作。", "say": null },
+        { "en": "He grew up in a small city near the mountains, and he came to China six years ago.", "zh": "他在山边的一座小城长大，六年前来到中国。", "say": null },
+        { "en": "\"At first, life here was very different,\" he says.", "zh": "「一开始，这里的生活很不一样，」他说。", "say": null },
+        { "en": "\"The food was much spicier than at home, and the summers were hotter and more humid.\"", "zh": "「这里的菜比家里辣得多，夏天也更热、更潮湿。」", "say": null },
+        { "en": "Ben couldn't speak Chinese when he came, so he took a class every evening.", "zh": "Ben 刚来的时候不会说中文，所以每天晚上都去上课。", "say": null },
+        { "en": "Now he can talk to the people who come to the clinic in Chinese or in English.", "zh": "现在来诊所看病的人，他可以用中文或英文和他们交流。", "say": null },
+        { "en": "He usually gets up at six and goes for a run by the river with his friend Lee.", "zh": "他通常六点起床，和朋友 Lee 去河边跑步。", "say": null },
+        { "en": "\"Lee always runs too fast at the start,\" he laughs. \"I always say, 'Slow down!'\"", "zh": "「Lee 一开始总是跑得太快，」他笑着说，「我总是说：『慢点儿！』」", "say": null },
+        { "en": "The clinic opens at eight, and Ben sees about twenty people a day.", "zh": "诊所八点开门，Ben 一天要看大约二十个人。", "say": null },
+        { "en": "A lot of them have a cough, a sore throat or the flu.", "zh": "其中很多人咳嗽、喉咙疼或者得了流感。", "say": null },
+        { "en": "His advice is always the same: \"You should get enough sleep, eat well and drink a lot of water.\"", "zh": "他的建议总是一样的：「你应该睡够觉、好好吃饭、多喝水。」", "say": null },
+        { "en": "This year, Ben moved to a new apartment.", "zh": "今年 Ben 搬进了新公寓。", "say": null },
+        { "en": "His new place is near the clinic, so now he walks to work.", "zh": "他的新家离诊所很近，所以他现在走路上班。", "say": null },
+        { "en": "On weekends, he likes going to the mountains with friends.", "zh": "周末他喜欢和朋友去爬山。", "say": null },
+        { "en": "Does he want to go back to Canada one day?", "zh": "他以后想回加拿大吗？", "say": null },
+        { "en": "\"Maybe,\" he says. \"But right now, Chengdu is my home.\"", "zh": "「也许吧，」他说，「不过现在，成都就是我的家。」", "say": null }
+      ],
+      "questions": [
+        { "id": "s3rd-8-q1", "prompt": "What did Ben do because he couldn't speak Chinese?", "options": ["He took a class every evening.", "He went back to Canada.", "He only talked in English."], "answer": 0, "explainZh": "看这一句：\"Ben couldn't speak Chinese when he came, so he took a class every evening.\"。so 后面是他的做法。" },
+        { "id": "s3rd-8-q2", "prompt": "Who does Ben go running with?", "options": ["his colleagues", "the people who come to the clinic", "his friend Lee"], "answer": 2, "explainZh": "看这一句：\"He usually gets up at six and goes for a run by the river with his friend Lee.\"。" },
+        { "id": "s3rd-8-q3", "prompt": "What does Ben say about Lee?", "options": ["Lee runs too slowly.", "Lee runs too fast at the start.", "Lee doesn't like running."], "answer": 1, "explainZh": "看这一句：\"Lee always runs too fast at the start.\"。所以 Ben 总说 Slow down!（慢点儿）。" },
+        { "id": "s3rd-8-q4", "prompt": "What is Ben's advice for most people?", "options": ["Take a lot of medicine.", "Go to the gym every day.", "Get enough sleep, eat well and drink a lot of water."], "answer": 2, "explainZh": "看这一句：\"You should get enough sleep, eat well and drink a lot of water.\"。" },
+        { "id": "s3rd-8-q5", "prompt": "Why does Ben walk to work now?", "options": ["His new apartment is near the clinic.", "He doesn't have a bike.", "The subway is too busy."], "answer": 0, "explainZh": "看这一句：\"His new place is near the clinic, so now he walks to work.\"。他是因为搬了家才走路上班的。" }
+      ]
+    },
+    {
+      "id": "s3rd-9", "kind": "notice", "header": { "titleEn": "Office News: New Computers on Monday" },
+      "titleEn": "Office News: New Computers on Monday", "titleZh": "公司通知：星期一换新电脑",
+      "sentences": [
+        { "en": "Next Monday, June 2, everyone in the office is getting a new computer.", "zh": "下周一（6 月 2 日），公司里每个人都会拿到一台新电脑。", "say": "Next Monday, June second, everyone in the office is getting a new computer." },
+        { "en": "Please read this carefully and do these things before Friday.", "zh": "请仔细阅读，并在星期五以前做好下面几件事。", "say": null },
+        { "en": "Before Friday: Back up all your files online.", "zh": "星期五以前：把你所有的文件在网上备份。", "say": null },
+        { "en": "After Friday, you can't use the files on your old computer.", "zh": "星期五以后，旧电脑上的文件就用不了了。", "say": null },
+        { "en": "Make a list of the apps that you use every day.", "zh": "把你每天用的应用列一个清单。", "say": null },
+        { "en": "Write down your passwords and keep them in a safe place.", "zh": "把密码记下来，放在安全的地方。", "say": null },
+        { "en": "On Friday: Turn off your old computer at 5:00 and leave it on your desk.", "zh": "星期五：五点关掉旧电脑，把它留在桌上。", "say": "On Friday: Turn off your old computer at five and leave it on your desk." },
+        { "en": "Please don't take anything home.", "zh": "请不要把任何东西带回家。", "say": null },
+        { "en": "On Monday morning: Your new computer is going to be on your desk at 8:30.", "zh": "星期一上午：八点半新电脑会放在你的桌上。", "say": "On Monday morning: Your new computer is going to be on your desk at eight thirty." },
+        { "en": "Turn it on and log in with your old password.", "zh": "开机，用旧密码登录。", "say": null },
+        { "en": "Then you have to choose a new password. Make it long, and don't use your name.", "zh": "然后你得设一个新密码。密码要长一点，别用你的名字。", "say": null },
+        { "en": "Update all your apps before you start working.", "zh": "开始工作之前，先把所有应用更新一下。", "say": null },
+        { "en": "Problems? Tom is in charge of the new computers this week.", "zh": "有问题？这周 Tom 负责新电脑的事。", "say": null },
+        { "en": "If something isn't working, send him a message, and he can come to your desk and help you set it up.", "zh": "如果有什么用不了，给他发消息，他可以到你桌边帮你设置。", "say": null },
+        { "en": "Monday morning is going to be busy, so please be calm and kind.", "zh": "星期一上午会很忙，请大家保持冷静、互相体谅。", "say": null },
+        { "en": "The video call app could be slow on the first day.", "zh": "第一天视频通话应用可能会比较慢。", "say": null },
+        { "en": "If you have a video call with a client on Monday, it's a good idea to move it to the afternoon.", "zh": "如果你星期一要和客户视频通话，最好挪到下午。", "say": null },
+        { "en": "Thank you for your help!", "zh": "谢谢大家的配合！", "say": null }
+      ],
+      "questions": [
+        { "id": "s3rd-9-q1", "prompt": "What do you have to do before Friday?", "options": ["choose a new password", "back up your files", "update your apps"], "answer": 1, "explainZh": "看这一句：\"Before Friday: Back up all your files online.\"。换新密码和更新应用是星期一的事。" },
+        { "id": "s3rd-9-q2", "prompt": "What should you do with your old computer on Friday?", "options": ["Turn it off and leave it on your desk.", "Take it home.", "Give it to Tom."], "answer": 0, "explainZh": "看这两句：\"Turn off your old computer at 5:00 and leave it on your desk. Please don't take anything home.\"。" },
+        { "id": "s3rd-9-q3", "prompt": "When is the new computer going to be on your desk?", "options": ["on Friday at 5:00", "on Monday afternoon", "on Monday at 8:30"], "answer": 2, "explainZh": "看这一句：\"Your new computer is going to be on your desk at 8:30.\"，说的是星期一上午。" },
+        { "id": "s3rd-9-q4", "prompt": "Who is in charge of the new computers?", "options": ["Tom", "the client", "everyone in the office"], "answer": 0, "explainZh": "看这一句：\"Tom is in charge of the new computers this week.\"。in charge of 是「负责」。" },
+        { "id": "s3rd-9-q5", "prompt": "Why is it a good idea to move a video call to Monday afternoon?", "options": ["The office is closed in the morning.", "The client is busy.", "The video call app could be slow on the first day."], "answer": 2, "explainZh": "看这两句：\"The video call app could be slow on the first day.\" 和 \"…it's a good idea to move it to the afternoon.\"。could 表示「可能」。" }
+      ]
+    },
+    {
+      "id": "s3rd-10", "kind": "email", "header": { "from": "Tom", "to": "Kate", "subject": "My first month in Chengdu" },
+      "titleEn": "My first month in Chengdu", "titleZh": "我在成都的第一个月",
+      "sentences": [
+        { "en": "Hi Kate,", "zh": "嗨，Kate：", "say": null },
+        { "en": "How are you? How are things at the hotel?", "zh": "你好吗？酒店那边一切都好吧？", "say": null },
+        { "en": "I'm sorry for the late email. My first month in Chengdu was really busy, but I love it here.", "zh": "抱歉这么晚才写信。我在成都的第一个月特别忙，但我很喜欢这里。", "say": null },
+        { "en": "The city is much bigger than San Francisco, and the streets are busier.", "zh": "这座城市比旧金山大得多，街上也更热闹。", "say": null },
+        { "en": "The weather is hotter and more humid, too.", "zh": "天气也更热、更潮湿。", "say": null },
+        { "en": "Everyone at the office is very friendly.", "zh": "公司里每个人都很友好。", "say": null },
+        { "en": "Lee showed me around on my first day, and Anna helped me find an apartment.", "zh": "第一天 Lee 带我四处看了看，Anna 帮我找了一套公寓。", "say": null },
+        { "en": "My apartment isn't as big as my place in San Francisco, but it's much cheaper.", "zh": "我的公寓没有我在旧金山的家大，可是便宜得多。", "say": null },
+        { "en": "It's only twenty minutes from the office by subway.", "zh": "坐地铁到公司只要二十分钟。", "say": null },
+        { "en": "Something funny happened last week.", "zh": "上周发生了一件好笑的事。", "say": null },
+        { "en": "I was having lunch in the cafeteria when a colleague asked me, \"Don't you like spicy food?\"", "zh": "我正在食堂吃午饭，一个同事问我：「你不喜欢吃辣吗？」", "say": null },
+        { "en": "I said, \"Yes, I do!\" But I was drinking a lot of water because the food was so spicy.", "zh": "我说：「我喜欢啊！」可菜太辣了，我一直在喝水。", "say": null },
+        { "en": "Everyone laughed, and now they call me \"Water Tom.\"", "zh": "大家都笑了，现在他们管我叫「喝水的 Tom」。", "say": null },
+        { "en": "I'm also taking a Chinese class on Tuesday and Thursday evenings. It's hard, but I'm making progress.", "zh": "我每周二和周四晚上还在上中文课，很难，但我在进步。", "say": null },
+        { "en": "Next month, the team is going to visit a nature park, and we'll probably see red pandas!", "zh": "下个月团队要去一个自然公园，我们大概能看到小熊猫！", "say": null },
+        { "en": "Why don't you come and visit me in July?", "zh": "你七月份来看我怎么样？", "say": null },
+        { "en": "You could stay at my place, and I'll take you to the best hot pot restaurant in the city.", "zh": "你可以住在我家，我带你去城里最好的火锅店。", "say": null },
+        { "en": "Let me know what you think.", "zh": "告诉我你的想法。", "say": null },
+        { "en": "Best,", "zh": "祝好，", "say": null },
+        { "en": "Tom", "zh": "Tom", "say": null }
+      ],
+      "questions": [
+        { "id": "s3rd-10-q1", "prompt": "What does Tom say about the weather in Chengdu?", "options": ["It's colder than in San Francisco.", "It's hotter and more humid.", "It's the same as in San Francisco."], "answer": 1, "explainZh": "看这一句：\"The weather is hotter and more humid, too.\"。和旧金山比，成都更热、更潮湿。" },
+        { "id": "s3rd-10-q2", "prompt": "Who helped Tom find an apartment?", "options": ["Anna", "Lee", "Kate"], "answer": 0, "explainZh": "看这一句：\"Lee showed me around on my first day, and Anna helped me find an apartment.\"。Lee 是带他四处看看的人。" },
+        { "id": "s3rd-10-q3", "prompt": "What is true about Tom's apartment?", "options": ["It's bigger than his place in San Francisco.", "It's far from the office.", "It's much cheaper than his place in San Francisco."], "answer": 2, "explainZh": "看这一句：\"My apartment isn't as big as my place in San Francisco, but it's much cheaper.\"。坐地铁到公司只要二十分钟。" },
+        { "id": "s3rd-10-q4", "prompt": "Why do his colleagues call him \"Water Tom\"?", "options": ["He doesn't drink coffee.", "He was drinking a lot of water because the food was spicy.", "He likes swimming."], "answer": 1, "explainZh": "看这两句：\"I was drinking a lot of water because the food was so spicy.\" 和 \"now they call me 'Water Tom.'\"。" },
+        { "id": "s3rd-10-q5", "prompt": "What is Tom's idea for July?", "options": ["Tom could go back to San Francisco.", "Kate could find a new job.", "Kate could come and visit him in Chengdu."], "answer": 2, "explainZh": "看这一句：\"Why don't you come and visit me in July?\"。Why don't you…? 是友好的建议和邀请。" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "g_articles_generic",
+  "stage": 3,
+  "titleZh": "冠词（三）：泛指不加冠词，独一无二用 the",
+  "titleEn": "Articles: general statements, the sun, the internet",
+  "explainZh": [
+    "S2 学过（见「a 和 the：第一次提到、再次提到和泛指」）：泛泛地说一类东西，不用冠词——能数的用复数，不能数的直接用：I like tomatoes. Rice is cheap. 比较的时候最常用这种句子：Cats are quieter than dogs. Dogs need a lot of time.",
+    "说具体的那几个（双方都知道是哪几个）时，加 the：Dogs are noisy.（狗都吵，说的是狗这种动物）/ The dogs next door are noisy.（隔壁那几只狗吵）。加不加 the，意思不一样。",
+    "世界上只有一个、大家都知道是哪一个的东西，前面用 the：the sun, the moon, the sky, the world, the internet。所以说 on the internet（在网上）、the best cat in the world（世界上最好的猫）。online 是副词，前面不加 the：I read about it online.",
+    "a / an 是「一个」，对方还不知道是哪一个：I want a cat.（想养一只猫，还没定是哪只）再次提到同一只时换成 the（S2 学过）：My friend has a dog. The dog is very smart.",
+    "复数泛指做主语时，动词用复数的形式：Cats are…, Cats like…, Dogs need…，不说 Cats is…、Dogs needs…。"
+  ],
+  "table": {
+    "head": ["说什么", "怎么说", "例句"],
+    "rows": [
+      ["一类东西（能数）", "复数，不加冠词", "Cats are quieter than dogs."],
+      ["一类东西（不能数）", "不加冠词", "Rice is cheap."],
+      ["具体的那几个", "the + 名词", "The dogs next door are noisy."],
+      ["独一无二的东西", "the + 名词", "the sun, the moon, the internet"],
+      ["随便哪一个", "a / an + 名词", "I want a cat."]
+    ]
+  },
+  "examples": [
+    { "en": "Cats are quieter than dogs.", "zh": "猫比狗安静。" },
+    { "en": "Dogs need a lot of time.", "zh": "养狗要花很多时间。" },
+    { "en": "The dogs next door are really noisy.", "zh": "隔壁那几只狗特别吵。" },
+    { "en": "I read about it on the internet.", "zh": "我在网上看到过。" },
+    { "en": "The moon is very big tonight.", "zh": "今晚的月亮好大。" }
+  ],
+  "pitfallZh": "中文没有冠词，「猫很独立」「隔壁的猫很吵」都直接说「猫」，所以容易两头出错：泛指时多加了 the（The cats are independent. 听起来像在说某几只猫），特指或独一无二时又漏了 the（I read it on internet.、Look at moon.）。开口前先问自己：我说的是这一类东西，还是对方知道的那几个、那一个？",
+  "quick": [
+    { "type": "choice", "prompt": "___ are very loyal.", "options": ["Dogs", "The dog", "Dog"], "answer": 0, "explainZh": "泛指狗这种动物，用复数、不加冠词：Dogs are very loyal. 单数的 dog 前面不能什么都不加。" },
+    { "type": "choice", "prompt": "I found the recipe on ___ internet.", "options": ["the", "a", "an"], "answer": 0, "explainZh": "互联网只有一个，前面用 the：on the internet。" },
+    { "type": "choice", "prompt": "Dogs are noisy. 这句话的意思是：", "options": ["狗（这种动物）都很吵", "那几只狗很吵", "有一只狗很吵"], "answer": 0, "explainZh": "复数、不加 the，是泛指一类动物。说「那几只狗」要加 the：The dogs are noisy." }
+  ]
+}

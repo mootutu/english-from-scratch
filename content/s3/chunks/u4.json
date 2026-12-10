@@ -1,0 +1,17 @@
+[
+  { "id": "ch_when_did_it_start", "en": "When did it start?", "zh": "什么时候开始的？", "say": null, "noteZh": "医生问症状从什么时候开始，用一般过去时：When did it start? 回答一个时间：On Saturday. / Two days ago. / Last night.", "audio": "chunks/when_did_it_start.mp3", "lessonId": "s3-u4-l1" },
+  { "id": "ch_its_nothing_serious", "en": "It's nothing serious.", "zh": "没什么大问题。／不严重。", "say": null, "noteZh": "医生告诉你病不重，或者你告诉别人「没事，小毛病」，都可以说这句。serious 是「严重的」。", "audio": "chunks/its_nothing_serious.mp3", "lessonId": "s3-u4-l1" },
+  { "id": "ch_get_some_rest", "en": "Get some rest.", "zh": "好好休息一下。", "say": null, "noteZh": "对生病或很累的人说。这里的 rest 是名词「休息」，S1 学过动词 rest。前面加 You should 是建议：You should get some rest.", "audio": "chunks/get_some_rest.mp3", "lessonId": "s3-u4-l1" },
+  { "id": "ch_i_cant_come_in_today", "en": "I can't come in today.", "zh": "我今天来不了（上不了班）。", "say": null, "noteZh": "打电话请假时最常用。come in 在这里是「来公司、来上班」。前面加 I'm afraid 更柔和：I'm afraid I can't come in today.", "audio": "chunks/i_cant_come_in_today.mp3", "lessonId": "s3-u4-l2" },
+  { "id": "ch_get_well_soon", "en": "Get well soon.", "zh": "祝你早日康复。", "say": null, "noteZh": "对生病的人说，也常写在卡片、短信和邮件的末尾：Get well soon! 意思和 S1 的 Feel better soon. 差不多。", "audio": "chunks/get_well_soon.mp3", "lessonId": "s3-u4-l2" },
+  { "id": "ch_take_care", "en": "Take care.", "zh": "保重。", "say": null, "noteZh": "道别时说，尤其是对生病的人或要出远门的人。回答 Thanks, I will. 或 You too.", "audio": "chunks/take_care.mp3", "lessonId": "s3-u4-l2" },
+  { "id": "ch_good_to_know", "en": "Good to know.", "zh": "知道了，这个有用。", "say": null, "noteZh": "别人告诉你一个有用的信息（规定、时间、地方）时，用它表示「谢谢，我记住了」。比只说 OK. 更有回应。", "audio": "chunks/good_to_know.mp3", "lessonId": "s3-u4-l3" },
+  { "id": "ch_that_makes_sense", "en": "That makes sense.", "zh": "有道理。／这样就说得通了。", "say": null, "noteZh": "听了别人的解释，觉得合理、明白了为什么，就说 That makes sense.。", "audio": "chunks/that_makes_sense.mp3", "lessonId": "s3-u4-l3" },
+  { "id": "ch_youre_all_set", "en": "You're all set.", "zh": "都办好了。／一切就绪。", "say": null, "noteZh": "前台、店员、同事帮你办完手续或准备好东西时常说：Here's your card. You're all set. 意思是「好了，可以了」。", "audio": "chunks/youre_all_set.mp3", "lessonId": "s3-u4-l3" },
+  { "id": "ch_youll_be_fine", "en": "You'll be fine.", "zh": "你会没事的。／你没问题的。", "say": null, "noteZh": "朋友紧张、担心的时候安慰他。常和 Don't worry. 连着说：Don't worry. You'll be fine.", "audio": "chunks/youll_be_fine.mp3", "lessonId": "s3-u4-l4" },
+  { "id": "ch_youre_right", "en": "You're right.", "zh": "你说得对。", "say": null, "noteZh": "同意别人的看法或建议。和 U2 学过的 That's a good point.（这一点说得好）比，You're right. 更直接地表示同意。", "audio": "chunks/youre_right.mp3", "lessonId": "s3-u4-l4" },
+  { "id": "ch_ill_try", "en": "I'll try.", "zh": "我试试。／我尽量。", "say": null, "noteZh": "接受别人的建议、答应试一试时说。will 表示当场决定（见 will 的语法卡）。比只说 OK. 更有诚意。", "audio": "chunks/ill_try.mp3", "lessonId": "s3-u4-l4" },
+  { "id": "ch_im_out_of_breath", "en": "I'm out of breath.", "zh": "我喘不过气来了。", "say": null, "noteZh": "跑步、爬楼梯以后上气不接下气时说。S2 学过 We're out of milk.（牛奶没了），out of breath 就是「气用完了」。", "audio": "chunks/im_out_of_breath.mp3", "lessonId": "s3-u4-l5" },
+  { "id": "ch_well_done", "en": "Well done!", "zh": "干得好！／真棒！", "say": null, "noteZh": "别人做成了一件事、表现很好时夸他。回答 Thanks!", "audio": "chunks/well_done.mp3", "lessonId": "s3-u4-l5" },
+  { "id": "ch_same_time_tomorrow", "en": "Same time tomorrow?", "zh": "明天还是这个时间？", "say": null, "noteZh": "约好明天同一时间再见面（跑步、上课、练习）。回答 Sure! / Sounds good.。tomorrow 可以换成 next week。", "audio": "chunks/same_time_tomorrow.mp3", "lessonId": "s3-u4-l5" }
+]

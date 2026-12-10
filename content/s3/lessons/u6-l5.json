@@ -1,0 +1,157 @@
+{
+  "id": "s3-u6-l5",
+  "stage": 3,
+  "unit": 6,
+  "order": 30,
+  "titleZh": "说说这几个月",
+  "titleEn": "Time flies!",
+  "canDo": [
+    "聊天时，我能用 actually、in fact 补充或纠正，用 well、I mean 想一想、改口，用 by the way 换话题，用 anyway 回到正题或结束谈话。",
+    "我能回顾这几个月学英语的情况，说出接下来的计划：I'm going to sign up for an English exam.",
+    "我能把学过的句型连起来说：who / which / that 从句、because / so、when / if。"
+  ],
+  "dialogue": {
+    "titleZh": "星期六下午，在咖啡馆，最后一次语言交换",
+    "lines": [
+      { "speaker": "A", "name": "Nina", "en": "Time flies! Today is the last time we practice together. How's your English going?", "zh": "时间过得真快！今天是我们最后一次一起练习了。你的英语怎么样了？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "So far, so good. Actually, I feel much more confident now. I booked a hotel in English!", "zh": "到目前为止还不错。其实，我现在自信多了。我用英语订过酒店了！", "say": null,
+        "alts": ["So far, so good. Actually, I feel a lot more confident now. I booked a hotel in English!", "So far, so good. Actually, I'm much more confident now. I booked a hotel in English!"]
+      },
+      { "speaker": "A", "name": "Nina", "en": "In fact, your English is much better than last year. How do you practice?", "zh": "说真的，你的英语比去年好多了。你是怎么练的？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Well, I downloaded an app. I look things up and practice speaking every day.", "zh": "嗯，我下载了一个 App。我每天用它查东西、练口语。", "say": null,
+        "alts": ["Well, I downloaded an app. I look things up and I practice speaking every day.", "Well, I downloaded an app. Every day I look things up and practice speaking."]
+      },
+      { "speaker": "A", "name": "Nina", "en": "Great. What are your plans for next year?", "zh": "真棒。明年你有什么计划？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "I'm going to sign up for an English exam next month. I mean, next summer.", "zh": "我打算下个月报名参加一个英语考试。我是说，明年夏天。", "say": null,
+        "alts": ["I'm going to sign up for an English test next month. I mean, next summer."]
+      },
+      { "speaker": "A", "name": "Nina", "en": "Good for you. You'll do well.", "zh": "真不错。你一定会考好的。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Thanks. By the way, are you free next Saturday? Tom and Mia are coming for dinner.", "zh": "谢谢。对了，你下星期六有空吗？Tom 和 Mia 要来吃晚饭。", "say": null,
+        "alts": ["Thanks. By the way, are you free next Saturday? Tom and Mia are coming over for dinner.", "Thank you. By the way, are you free next Saturday? Tom and Mia are coming for dinner."],
+        "choices": [
+          { "en": "Thanks. By the way, are you free next Saturday? Tom and Mia are coming for dinner.", "level": "good", "noteZh": "先道谢，再用 By the way 自然地换个话题，问对方有没有空，还说了还有谁来，是很得体的邀请。" },
+          { "en": "Saturday you free?", "level": "blunt", "noteZh": "照中文「星期六你有空？」的语序说，只有几个词，话题也转得太突然。" },
+          { "en": "Thanks. By the way, were you free last Saturday? Tom and Mia came for dinner.", "level": "wrong", "noteZh": "were 和 last Saturday 问的是上个星期六，已经过去了，Nina 听不出你在邀请她。" }
+        ]
+      },
+      { "speaker": "A", "name": "Nina", "en": "I'd love to come. And let's keep in touch, OK?", "zh": "我很愿意去。还有，以后我们保持联系，好吗？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Of course. Anyway, I have to go now. Talk to you later!", "zh": "当然。好啦，我得走了。回头再聊！", "say": null,
+        "alts": ["Of course. Anyway, I have to go. Talk to you later!", "Sure. Anyway, I have to go now. Talk to you later!", "Of course. Anyway, I need to go now. Talk to you later!"],
+        "choices": [
+          { "en": "Of course. Anyway, I have to go now. Talk to you later!", "level": "good", "noteZh": "先回答 Nina，再用 Anyway 表示「好了，聊得差不多了」，最后用 Talk to you later! 道别，结束得很自然。" },
+          { "en": "I go now. Bye.", "level": "blunt", "noteZh": "意思对，可是太短，也没有回答 Nina 的话，听起来像急着走。英语说「我得走了」一般说 I have to go，I go now 不是这个意思的自然说法。" },
+          { "en": "Of course. Anyway, you have to go now. Talk to you later!", "level": "wrong", "noteZh": "you 和 I 说反了，变成「你得走了」，像在赶 Nina 走。" }
+        ]
+      }
+    ]
+  },
+  "roleplay": {
+    "learner": "B",
+    "sceneZh": "你是 Lee。星期六下午，你和语伴 Nina 在咖啡馆做最后一次语言交换。你们聊聊这几个月你的英语和接下来的计划，最后你想请她下星期六来家里吃饭。",
+    "goalsZh": ["用 Actually… 说出你的进步", "用 Well… 想一想再回答，用 I mean… 改口", "用 By the way… 换个话题，邀请 Nina", "用 Anyway… 礼貌地结束谈话"]
+  },
+  "newItems": {
+    "A": ["ch_time_flies", "ch_so_far_so_good", "ch_lets_keep_in_touch", "lx_actually", "lx_by_the_way", "lx_anyway", "lx_well_dm", "lx_i_mean"],
+    "B": ["lx_in_fact", "lx_app", "lx_download", "lx_website", "lx_sign_up", "lx_look_up", "lx_make_friends", "lx_confident"]
+  },
+  "grammarCardId": "g_discourse_markers",
+  "pron": {
+    "titleZh": "话语标记后的停顿和语调；总复习",
+    "pointsZh": [
+      "话语标记后面常有一个小停顿，就像中文的「其实，……」「对了，……」：ACtually, ｜ I feel much more CONfident. / By the WAY, ｜ are you FREE next SATurday?",
+      "重音位置：ACtually /ˈæktʃuəli/、by the WAY、ANyway /ˈeniweɪ/、I MEAN。Anyway 用降调，表示「好了，说正事」或「我该走了」。",
+      "Well, 稍微拖长、语调放平，表示「让我想一想」：Well, ｜ I downloaded an app. I mean 后面接改正或解释：I mean, ｜ next SUMmer.",
+      "总复习，为 S3 关卡做准备：实词重读、虚词弱读（going to、can、that、to 都读得轻）；在意群之间停顿（when / if 从句、who / that 从句）；问句、建议和话语标记用对语调。"
+    ],
+    "examples": [
+      { "en": "Actually, I feel much more confident now.", "ipa": "/ˈæktʃuəli | aɪ ˌfiːl ˌmʌtʃ ˌmɔːr ˈkɑːnfɪdənt ˈnaʊ/" },
+      { "en": "By the way, are you free next Saturday?", "ipa": "/ˌbaɪ ðə ˈweɪ | ər jə ˈfriː nekst ˈsætərdeɪ/" },
+      { "en": "Anyway, I have to go now.", "ipa": "/ˈeniweɪ | aɪ ˈhæf tə ˈɡoʊ ˈnaʊ/" },
+      { "en": "I mean, next summer.", "ipa": "/aɪ ˈmiːn | nekst ˈsʌmər/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s3-u6-l5-e1", "day": "A", "type": "listenPick", "itemId": "ch_time_flies", "optionIds": ["ch_time_flies", "ch_just_in_time", "ch_what_time_is_it", "ch_on_time"], "explainZh": "Time flies! 是「时间过得真快！」。Just in time. 是「来得正好」，What time is it? 问几点，on time 是「准时」。", "tag": "listening" },
+    { "id": "s3-u6-l5-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "actually", "right": "其实" },
+      { "left": "by the way", "right": "对了；顺便说一下" },
+      { "left": "anyway", "right": "总之；好了（回到正题）" },
+      { "left": "well", "right": "嗯（说话前想一想）" },
+      { "left": "I mean", "right": "我是说" }
+    ], "tag": "vocab" },
+    { "id": "s3-u6-l5-e3", "day": "A", "type": "choice", "prompt": "朋友问你新工作怎么样。到现在一切都还顺利。你说：", "options": ["So far, so good.", "Time flies!", "Let's keep in touch."], "answer": 0, "explainZh": "So far, so good. 是「到目前为止还不错」。Time flies! 是感叹时间过得快；Let's keep in touch. 是分别时说「保持联系」。", "tag": "chunk" },
+    { "id": "s3-u6-l5-e4", "day": "A", "type": "choice", "prompt": "你和朋友在机场告别，想说以后常联系。你说：", "options": ["Let's keep in touch.", "So far, so good.", "It's hard to say."], "answer": 0, "explainZh": "Let's keep in touch. 是「我们保持联系吧」。另外两句是「目前还不错」和「很难说」。", "tag": "chunk" },
+    { "id": "s3-u6-l5-e5", "day": "A", "type": "builder", "zh": "其实，我现在自信多了。", "words": ["Actually,", "I", "feel", "much", "more", "confident", "now."], "extra": ["very", "Anyway,"], "explainZh": "Actually 放在句首，后面加逗号，表示「其实」。比较级前面加强语气用 much：much more confident，不用 very。", "tag": "connector" },
+
+    { "id": "s3-u6-l5-e6", "day": "B", "type": "choice", "prompt": "你和朋友正在聊电影，突然想起要问她明天有没有空。你说：___, are you free tomorrow?", "options": ["By the way", "Actually", "I mean"], "answer": 0, "explainZh": "突然换一个新话题，用 By the way（对了，顺便问一下）。Actually 用来纠正或补充意外的信息，I mean 用来改口或解释。", "tag": "connector" },
+    { "id": "s3-u6-l5-e7", "day": "B", "type": "choice", "prompt": "Is this your first English class? — ___, it's my third.", "options": ["Actually", "By the way", "Anyway"], "answer": 0, "explainZh": "对方猜错了，你温和地纠正：Actually, it's my third.（其实是第三次）。By the way 是换话题，Anyway 是回到正题或结束谈话。", "tag": "connector" },
+    { "id": "s3-u6-l5-e8", "day": "B", "type": "choice", "prompt": "The party is on Friday. ___, on Saturday. Sorry!", "options": ["I mean", "In fact", "By the way"], "answer": 0, "explainZh": "说错了马上改口，用 I mean（我是说）：The party is on Friday. I mean, on Saturday.", "tag": "connector" },
+    { "id": "s3-u6-l5-e9", "day": "B", "type": "choice", "prompt": "It was great to see you. ___, I have to go now. See you tomorrow!", "options": ["Anyway", "Actually", "In fact"], "answer": 0, "explainZh": "想结束谈话时，用 Anyway（好啦、总之）带出「我得走了」。Actually 和 In fact 是补充信息用的。", "tag": "connector" },
+    { "id": "s3-u6-l5-e10", "day": "B", "type": "cloze", "sentence": "Do you like the new app? — ___, it's OK, but it's a little slow.", "answers": ["Well"], "options": ["Well", "Anyway", "By the way"], "explainZh": "回答前想一想，或者答案不是简单的「是」时，用 Well 开头：Well, it's OK, but… 语气委婉。", "tag": "connector" },
+    { "id": "s3-u6-l5-e11", "day": "B", "type": "combine", "parts": ["I have a friend.", "She helps me with my English."], "instructionZh": "用 who 把两句合成一句：我有个朋友帮我学英语。", "answers": ["I have a friend who helps me with my English.", "I have a friend that helps me with my English."], "hintZh": "She 换成 who，放在 a friend 后面。", "explainZh": "说人用 who（也可以用 that）：a friend who helps me。who 代替 She，后面不再加 she；helps 加 -s。", "tag": "relative" },
+    { "id": "s3-u6-l5-e12", "day": "B", "type": "combine", "parts": ["I downloaded an app.", "It has a lot of English videos."], "instructionZh": "用 that 或 which 把两句合成一句：我下载了一个有很多英语视频的 App。", "answers": ["I downloaded an app that has a lot of English videos.", "I downloaded an app which has a lot of English videos."], "hintZh": "说东西用哪个词？", "explainZh": "说东西用 that / which：an app that has a lot of English videos。It 换成 that，后面不再加 it。", "tag": "relative" },
+    { "id": "s3-u6-l5-e13", "day": "B", "type": "combine", "parts": ["I practice every day.", "I want to pass the exam."], "instructionZh": "用 because 把两句合成一句：我每天练习，因为我想通过考试。", "answers": ["I practice every day because I want to pass the exam.", "Because I want to pass the exam, I practice every day."], "hintZh": "because 放在说原因的那半句前面。", "explainZh": "because 接原因：because I want to pass the exam。because 句放在前面时加逗号。也可以用 so 说结果：I want to pass the exam, so I practice every day.", "tag": "connector" },
+    { "id": "s3-u6-l5-e14", "day": "B", "type": "combine", "parts": ["You're free on Saturday.", "Come to my place for dinner."], "instructionZh": "用 if 把两句合成一句：你星期六有空的话，来我家吃晚饭吧。", "answers": ["If you're free on Saturday, come to my place for dinner.", "If you are free on Saturday, come to my place for dinner.", "Come to my place for dinner if you're free on Saturday.", "Come to my place for dinner if you are free on Saturday."], "hintZh": "if 放在说条件的那半句前面。", "explainZh": "不一定的条件用 if：If you're free on Saturday, … 结果部分可以是祈使句：come to my place for dinner。if 句放在前面时加逗号。", "tag": "conditional" },
+    { "id": "s3-u6-l5-e15", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "app", "right": "应用程序" },
+      { "left": "download", "right": "下载" },
+      { "left": "website", "right": "网站" },
+      { "left": "sign up", "right": "报名" },
+      { "left": "look up", "right": "查（词）" }
+    ], "explainZh": "sign up for… 是「报名参加……」：sign up for a class。look up 可以拆开：look it up。", "tag": "vocab" },
+    { "id": "s3-u6-l5-e16", "day": "B", "type": "choice", "prompt": "What does \"steep\" mean? I don't know. I'm going to ___ online.", "options": ["look it up", "look up it", "look it"], "answer": 0, "explainZh": "look up 是「查（词）」，代词 it 放在 look 和 up 中间：look it up。不说 look up it。", "tag": "phrasal-verb" },
+    { "id": "s3-u6-l5-e17", "day": "B", "type": "choice", "prompt": "I want to ___ for the English class. Can I do it on the website?", "options": ["sign up", "log in", "look up"], "answer": 0, "explainZh": "报名参加课程是 sign up for a class。log in 是登录，look up 是查。", "tag": "phrasal-verb" },
+    { "id": "s3-u6-l5-e18", "day": "B", "type": "choice", "prompt": "It's easy to ___ in this English class. Everyone is so friendly.", "options": ["make friends", "make a mistake", "take notes"], "answer": 0, "explainZh": "交朋友是 make friends，friends 用复数。make a mistake 是犯错，take notes 是记笔记。", "tag": "collocation" },
+    { "id": "s3-u6-l5-e19", "day": "B", "type": "appropriate", "situationZh": "你和同事正在聊咖啡，你突然想起要告诉她：明天的会改到下午了。", "prompt": "This coffee is great. I come here every morning.", "options": [
+      { "en": "It's really good. By the way, tomorrow's meeting is in the afternoon now.", "level": "good", "noteZh": "先接一句对方的话，再用 By the way 自然地换到正事上，对方不会觉得突然。" },
+      { "en": "Tomorrow's meeting is in the afternoon now.", "level": "blunt", "noteZh": "消息没错，可是没接对方的话，也没有任何过渡，像没在听她说话。" },
+      { "en": "It's really good. Anyway, I have to go. See you tomorrow!", "level": "wrong", "noteZh": "你直接结束了谈话，同事不知道明天的会改了时间。" }
+    ], "tag": "register" },
+
+    { "id": "s3-u6-l5-e20", "day": "C", "type": "dictation", "text": "By the way, are you free next Saturday?", "hintZh": "八个词，换个话题问对方有没有空。", "explainZh": "By the way 后面有逗号；Saturday 首字母大写；句末是问号。", "tag": "dictation" },
+    { "id": "s3-u6-l5-e21", "day": "C", "type": "dictation", "text": "Actually, I feel much more confident now.", "hintZh": "七个词，说你的进步。", "explainZh": "Actually 后面加逗号；much more confident 里 much 是「……得多」，confident 读 /ˈkɑːnfɪdənt/。", "tag": "dictation" },
+    { "id": "s3-u6-l5-e22", "day": "C", "type": "choice", "prompt": "读物里，Lee 明年打算做什么？", "options": ["报名参加一个英语考试", "去旧金山工作", "开一个语言交换班"], "answer": 0, "explainZh": "读物里说：Next year, Lee is going to sign up for an English exam.", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "A busy year",
+    "titleZh": "忙碌的一年",
+    "sentences": [
+      { "en": "Last Saturday, Lee and Nina met for the last time as language partners.", "zh": "上星期六，Lee 和 Nina 最后一次以语伴的身份见面。" },
+      { "en": "They met every week for a year. Time flies!", "zh": "这一年他们每周都见面。时间过得真快！" },
+      { "en": "At first, Lee was shy in English, but now he is much more outgoing.", "zh": "一开始，Lee 说英语的时候很害羞，现在他外向多了。" },
+      { "en": "In May, he flew to San Francisco for a business trip, and he booked his hotel in English.", "zh": "五月，他飞到旧金山出差，还用英语订了酒店。" },
+      { "en": "While he was traveling, he spoke English every day.", "zh": "出差的时候，他每天都说英语。" },
+      { "en": "Then Tom, the engineer who works with Lee, came to Chengdu, and they made friends quickly.", "zh": "后来，和 Lee 一起工作的工程师 Tom 来了成都，他们很快成了朋友。" },
+      { "en": "Lee also downloaded an app which helps him with his English.", "zh": "Lee 还下载了一个帮他学英语的 App。" },
+      { "en": "He uses it on the subway every day, with his headphones on.", "zh": "他每天在地铁上戴着耳机用它。" },
+      { "en": "Now his English is much better than it was last year.", "zh": "现在他的英语比去年好多了。" },
+      { "en": "In fact, he isn't afraid of mistakes now, and he feels more confident.", "zh": "而且，他现在不怕犯错了，也更有自信了。" },
+      { "en": "Next year, Lee is going to sign up for an English exam.", "zh": "明年，Lee 打算报名参加一个英语考试。" },
+      { "en": "He found a website that has a lot of practice tests.", "zh": "他找到了一个有很多模拟题的网站。" },
+      { "en": "\"If I study a little every day, I'll do well,\" he says.", "zh": "「如果我每天学一点，就能考好，」他说。" },
+      { "en": "Nina is going to be very busy with her new job, but they are going to keep in touch.", "zh": "Nina 的新工作会很忙，不过他们会保持联系。" },
+      { "en": "By the way, Lee is having a dinner party next Saturday, and Nina is coming!", "zh": "对了，Lee 下星期六要请大家吃晚饭，Nina 也会来！" }
+    ]
+  },
+  "output": {
+    "promptZh": "说或写 4–5 句话，回顾这几个月你学英语的情况，再说说接下来的计划。至少用 3 个话语标记（actually、in fact、well、I mean、by the way、anyway），再用 1 个 who / which / that 从句。",
+    "templates": ["Actually, my English is ___ than ___.", "In fact, I ___.", "I use an app that ___.", "Next ___, I'm going to ___.", "By the way, ___.", "Anyway, ___."],
+    "checklistZh": [
+      "至少用了 3 个话语标记，后面加逗号",
+      "actually / in fact 补充或纠正，by the way 换话题，anyway 收尾",
+      "用了 1 个 who / which / that 从句，紧跟在名词后面",
+      "计划用 be going to 或 will",
+      "比较用比较级：better than last year"
+    ],
+    "anchors": {
+      "fail": { "en": "Actually my English is more better. By the way I use a app which it help me. Next year I sign up a exam. Anyway.", "noteZh": "more better 要改成 much better；an app，which 后面不加 it，helps 加 -s；计划要用 I'm going to sign up for an exam；Anyway 后面要接一句话，话语标记后面加逗号。" },
+      "pass": { "en": "Actually, my English is much better than last year. I use an app that helps me with my English. Next year, I'm going to sign up for an English class. By the way, I made friends with my teacher! Anyway, I'm going to practice every day.", "noteZh": "达标：用了 actually、by the way、anyway 三个话语标记，后面都加了逗号；that 从句和比较级都对，计划用了 be going to。" },
+      "good": { "en": "Actually, my English is much better than last year. In fact, I watched a movie in English last week, and I understood a lot! I have a language partner who helps me every Saturday, and I use an app which has a lot of short videos. Next summer, I'm going to sign up for an English exam. I mean, maybe in the fall. Anyway, I'm going to study a little every day.", "noteZh": "优秀：用了 actually、in fact、I mean、anyway 四个话语标记，每个都用在合适的地方（补充、再进一步、改口、收尾）；who 和 which 从句都对；比较级、过去时和 be going to 都用得准确。" }
+    }
+  }
+}

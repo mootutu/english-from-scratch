@@ -1,10 +1,13 @@
-// S1 gate question bodies (lib/gates.js question types type-word, choice, cloze, reading).
+// S1 gate question bodies (lib/gates.js question types type-word, choice, cloze, reading; the S3 gate's
+// reading passages may be an email or a notice, shown with their header).
 // Like the rest of the gate, they show no right/wrong: a pick is only marked as picked, and a typed
 // answer stays editable until 下一题. onAnswer(value, moveFocus): value null takes the answer back.
 import { useId, useState } from 'react'
 import { langOf, splitGap } from '../../lib/compare'
 import { normalizeAnswer } from '../../lib/normalize'
+import { readerHeader } from '../../lib/readers'
 import AnswerInput from '../AnswerInput'
+import ReaderHeader from '../reader/ReaderHeader'
 
 /** Option buttons with the neutral "picked" look of the gate. */
 export function TestOptions({ options, picked, onPick, zh = false, label = '选项' }) {
@@ -127,18 +130,65 @@ export function ClozeQuestion({ q, answer, onAnswer }) {
 /** The reading passage: shown above every question of the reading section. */
 export function ReadingPassage({ passage }) {
   if (!passage) return null
+  const email = passage.kind === 'email'
+  // A notice's sign already shows its English title: no second title under it.
+  const sign = passage.kind === 'notice' && readerHeader(passage)?.kind === 'notice'
   return (
-    <article className="card test-passage" aria-label="阅读短文">
-      {passage.titleEn && (
+    <article className="card test-passage" aria-label={email ? '阅读：一封邮件' : passage.kind === 'notice' ? '阅读：一则通知' : '阅读短文'}>
+      {/* S3 passages (README "M4b additions"): an email shows From / To / Subject, a notice its sign. */}
+      {passage.kind && <ReaderHeader reader={passage} />}
+      {passage.titleEn && !(email && passage.header) && !sign && (
         <h3 className="test-passage__title" lang="en">
           {passage.titleEn}
         </h3>
       )}
-      <p className="test-passage__text" lang="en">
-        {passage.sentences.map((s) => s.en).join(' ')}
-      </p>
+      {email ? (
+        emailBlocks(passage.sentences).map((b, i) => (
+          <p key={i} className={`test-passage__text ${b.own ? 'test-passage__line' : ''}`} lang="en">
+            {b.text}
+          </p>
+        ))
+      ) : (
+        <p className="test-passage__text" lang="en">
+          {passage.sentences.map((s) => s.en).join(' ')}
+        </p>
+      )}
     </article>
   )
+}
+
+/**
+ * An email's sentences as it would be laid out: the greeting ("Hi Lee,"), the closing ("Best,") and
+ * the name each on a line of their own, the sentences between them as one paragraph.
+ */
+function emailBlocks(sentences) {
+  const out = []
+  let para = []
+  let afterClosing = false
+  const flush = () => {
+    if (para.length) out.push({ text: para.join(' '), own: false })
+    para = []
+  }
+  for (const s of sentences) {
+    const en = String(s.en || '').trim()
+    const words = en.split(/\s+/).length
+    if (/,$/.test(en) && words <= 5) {
+      flush()
+      out.push({ text: en, own: true })
+      afterClosing = out.length > 1
+      continue
+    }
+    if (afterClosing && words <= 3 && !/[.?!]$/.test(en)) {
+      flush()
+      out.push({ text: en, own: true })
+      afterClosing = false
+      continue
+    }
+    afterClosing = false
+    para.push(en)
+  }
+  flush()
+  return out
 }
 
 /** 阅读题: the question about the passage, pick an option. */

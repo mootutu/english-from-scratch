@@ -1,0 +1,75 @@
+{
+  "id": "s3-r13",
+  "stage": 3,
+  "unit": 4,
+  "order": 13,
+  "afterLessonId": "s3-u4-l1",
+  "kind": "article",
+  "header": null,
+  "titleEn": "Five ways to feel better",
+  "titleZh": "感冒了怎么办：五个好起来的办法",
+  "sentences": [
+    { "en": "Do you have a cold? A lot of people do.", "zh": "你感冒了吗？很多人都一样。", "say": null },
+    { "en": "Most people get two or three colds every year.", "zh": "大多数人每年要感冒两三次。", "say": null },
+    { "en": "A cold usually isn't serious, but you can feel terrible for a week.", "zh": "感冒通常不严重，可是你会难受上一个星期。", "say": null },
+    { "en": "Medicine can't stop a cold, but you can feel better faster.", "zh": "药不能让感冒马上停下来，不过你可以让自己好得快一些。", "say": null },
+    { "en": "1. Get some rest. Your body needs a lot of sleep.", "zh": "一、好好休息。身体需要多睡觉。", "say": "Number one. Get some rest. Your body needs a lot of sleep." },
+    { "en": "You should sleep eight hours or more, and you shouldn't stay up late.", "zh": "你应该睡够八个小时或者更多，也别熬夜。", "say": null },
+    { "en": "Take a day off and stay home. Your coworkers don't want your cold!", "zh": "请一天假，待在家里。你的同事可不想被你传染！", "say": null },
+    { "en": "2. Drink a lot of water. Warm water, tea and soup are all good.", "zh": "二、多喝水。温水、茶和汤都很好。", "say": "Number two. Drink a lot of water. Warm water, tea and soup are all good." },
+    { "en": "You shouldn't drink a lot of coffee, because it can keep you awake at night.", "zh": "别喝太多咖啡，因为它会让你晚上睡不着。", "say": null },
+    { "en": "3. Eat well. Maybe you aren't very hungry, but your body needs food.", "zh": "三、好好吃饭。也许你不太饿，可是身体需要吃的。", "say": "Number three. Eat well. Maybe you aren't very hungry, but your body needs food." },
+    { "en": "Hot soup is a great choice, and oranges have a lot of vitamin C.", "zh": "热汤是很好的选择，橙子里有很多维生素 C。", "say": null },
+    { "en": "Do you have a sore throat? A little honey in a cup of warm water can help.", "zh": "嗓子疼吗？在一杯温水里加点蜂蜜会有帮助。", "say": null },
+    { "en": "4. Wash your hands. It's easy to give your cold to your family and friends.", "zh": "四、勤洗手。感冒很容易传给家人和朋友。", "say": "Number four. Wash your hands. It's easy to give your cold to your family and friends." },
+    { "en": "So you should wash your hands often.", "zh": "所以你应该常洗手。", "say": null },
+    { "en": "You shouldn't share cups with other people, either.", "zh": "也别和别人共用杯子。", "say": null },
+    { "en": "5. See a doctor at the right time. Most colds get better in seven to ten days.", "zh": "五、该看医生的时候就去看。大多数感冒七到十天就会好。", "say": "Number five. See a doctor at the right time. Most colds get better in seven to ten days." },
+    { "en": "Is your fever still high after three days? Then you should see a doctor.", "zh": "三天以后还在发高烧？那你就应该去看医生。", "say": null },
+    { "en": "Is your cough worse after a week? You should see a doctor, too.", "zh": "一个星期以后咳嗽反而更厉害了？你也应该去看医生。", "say": null },
+    { "en": "Rest, water and good food are the best medicine. You'll feel better soon!", "zh": "休息、多喝水、好好吃饭，就是最好的药。你很快就会好起来的！", "say": null }
+  ],
+  "glossary": [
+    { "en": "body", "zh": "身体", "ipa": "/ˈbɑːdi/", "noteZh": null },
+    { "en": "vitamin C", "zh": "维生素 C", "ipa": "/ˌvaɪtəmɪn ˈsiː/", "noteZh": "美式 vitamin 开头读 /ˈvaɪ/，像 why。" },
+    { "en": "honey", "zh": "蜂蜜", "ipa": "/ˈhʌni/", "noteZh": null },
+    { "en": "high", "zh": "高的", "ipa": "/haɪ/", "noteZh": "a high fever：高烧；Is your fever still high? 烧还没退吗？gh 不发音。" }
+  ],
+  "questions": [
+    {
+      "id": "s3-r13-q1",
+      "prompt": "How many hours should you sleep with a cold?",
+      "options": ["eight hours or more", "about five hours", "two or three hours"],
+      "answer": 0,
+      "explainZh": "看这一句：\"You should sleep eight hours or more, and you shouldn't stay up late.\"。两三次是大多数人一年感冒的次数，不是睡觉的时间。"
+    },
+    {
+      "id": "s3-r13-q2",
+      "prompt": "Why shouldn't you drink a lot of coffee?",
+      "options": ["It's bad for your sore throat.", "It can keep you awake at night.", "It's too expensive."],
+      "answer": 1,
+      "explainZh": "看这一句：\"You shouldn't drink a lot of coffee, because it can keep you awake at night.\"。because 后面说的就是原因：喝多了晚上睡不着。"
+    },
+    {
+      "id": "s3-r13-q3",
+      "prompt": "What can help a sore throat?",
+      "options": ["cold water", "a cup of coffee", "honey in warm water"],
+      "answer": 2,
+      "explainZh": "看这一句：\"Do you have a sore throat? A little honey in a cup of warm water can help.\"。文章说的是温水，不是冷水；咖啡要少喝。"
+    },
+    {
+      "id": "s3-r13-q4",
+      "prompt": "Why should you wash your hands often?",
+      "options": ["You can give your cold to other people.", "Your hands get cold.", "Your doctor is going to check them."],
+      "answer": 0,
+      "explainZh": "看这两句：\"It's easy to give your cold to your family and friends.\" 和 \"So you should wash your hands often.\"。so 前面说的是原因：感冒很容易传给别人。"
+    },
+    {
+      "id": "s3-r13-q5",
+      "prompt": "When should you see a doctor?",
+      "options": ["after one day with a runny nose", "after three days with a high fever", "after one night with a sore throat"],
+      "answer": 1,
+      "explainZh": "看这一句：\"Is your fever still high after three days? Then you should see a doctor.\"。高烧三天还不退就该去看医生。大多数感冒七到十天会好，流一天鼻涕、嗓子疼一个晚上不用急着去。"
+    }
+  ]
+}

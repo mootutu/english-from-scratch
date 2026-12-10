@@ -1,0 +1,140 @@
+{
+  "id": "s3-u2-l5",
+  "stage": 3,
+  "unit": 2,
+  "order": 10,
+  "titleZh": "我要小的那个",
+  "titleEn": "I'll take the smaller one",
+  "canDo": [
+    "我能用 one / ones 代替前面说过的东西：the blue one, the black ones, a bigger one。",
+    "我能听懂并回答选择疑问句（The blue one or the black one?），在商店里礼貌地请店员拿东西给我看。",
+    "我能做出选择，并用 because / so 说出理由：It's lighter, so it's better for my trip."
+  ],
+  "dialogue": {
+    "titleZh": "星期六上午，在商场的箱包店",
+    "lines": [
+      { "speaker": "A", "name": "Clerk", "en": "Hi there. Can I help you?", "zh": "你好。需要帮忙吗？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Yes, I'm looking for a suitcase. Could I see that one, please?", "zh": "是的，我想买个行李箱。能让我看看那个吗？", "say": null,
+        "alts": ["Yes, I'm looking for a suitcase. Can I see that one, please?", "Yes, please. I'm looking for a suitcase. Could I see that one, please?"],
+        "choices": [
+          { "en": "Yes, I'm looking for a suitcase. Could I see that one, please?", "level": "good", "noteZh": "先说你要找什么，再用 Could I…, please? 礼貌地请店员把箱子拿给你看。" },
+          { "en": "Yes. Give me that one.", "level": "blunt", "noteZh": "意思对，可是 Give me… 是祈使句，像在命令店员，听起来不客气。" },
+          { "en": "Yes, I'm looking for a suitcase. Could you see that one, please?", "level": "wrong", "noteZh": "Could you see…? 是请店员自己去「看」那个箱子，意思反了。要看的是你，所以说 Could I see…?" }
+        ]
+      },
+      { "speaker": "A", "name": "Clerk", "en": "Sure. Which one? The blue one or the black one?", "zh": "好的。哪一个？蓝色的还是黑色的？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "The black one, please. And this gray one, too. What's the difference?", "zh": "黑色的，谢谢。还有这个灰色的。它们有什么区别？", "say": null,
+        "alts": ["The black one, please. And the gray one, too. What's the difference?", "The black one, please. And this gray one. What's the difference?"]
+      },
+      { "speaker": "A", "name": "Clerk", "en": "The gray one is bigger, but the black one is a carry-on. You can take it on the plane.", "zh": "灰色的大一些，不过黑色的是登机箱，可以带上飞机。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "That's perfect. I'm going on a business trip, and I want a light suitcase.", "zh": "那正合适。我要去出差，想要一个轻一点的箱子。", "say": null,
+        "alts": ["That's perfect. I'm going on a business trip, and I want a light one."]
+      },
+      { "speaker": "A", "name": "Clerk", "en": "It's light and strong, and it has four wheels. The cheaper ones only have two.", "zh": "它又轻又结实，还有四个轮子。便宜一些的那几个只有两个轮子。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "I'll take the smaller one, thanks. It's lighter, so it's better for my trip.", "zh": "我要小一点的那个，谢谢。它轻一些，所以更适合我出差用。", "say": null,
+        "alts": ["I'll take the smaller one, thanks. It's lighter, so it's better for my business trip.", "I'll take the smaller one, thanks, because it's lighter."],
+        "choices": [
+          { "en": "I'll take the smaller one, thanks. It's lighter, so it's better for my trip.", "level": "good", "noteZh": "用 the smaller one 说清楚要哪一个，再用 so 说出理由，店员一听就明白。" },
+          { "en": "The small one.", "level": "blunt", "noteZh": "店员听得懂，可是只有三个词，不说 thanks，也不说理由，听起来很冷淡。" },
+          { "en": "I'll take the smaller ones, thanks.", "level": "wrong", "noteZh": "ones 是复数，店员会以为你要买好几个小箱子。只要一个就说 the smaller one。" }
+        ]
+      },
+      { "speaker": "A", "name": "Clerk", "en": "Good choice. It's the most popular model this year. Cash or card?", "zh": "选得好。这是今年最受欢迎的款式。付现金还是刷卡？", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Can I pay with my phone?", "zh": "我能用手机付吗？", "say": null,
+        "alts": ["Could I pay with my phone?", "Can I pay with my phone, please?"]
+      }
+    ]
+  },
+  "roleplay": {
+    "learner": "B",
+    "sceneZh": "你是 Lee。下个月你要出差，星期六上午你去商场的箱包店买行李箱。你想要一个轻一点、能带上飞机的。",
+    "goalsZh": ["礼貌地请店员把箱子拿给你看：Could I see…?", "问两个箱子有什么区别", "用 the + 形容词 + one 说你要哪一个", "用 because 或 so 说出理由"]
+  },
+  "newItems": {
+    "A": ["ch_could_i_see_that_one", "ch_whats_the_difference", "ch_thats_perfect", "lx_suitcase", "lx_carry_on", "lx_wheel", "lx_strong", "lx_gray"],
+    "B": ["lx_comfortable", "lx_handle", "lx_fit", "lx_brown", "lx_pretty", "lx_space", "lx_inside", "lx_make_a_choice"]
+  },
+  "grammarCardId": "g_one_ones",
+  "pron": {
+    "titleZh": "选择疑问句：前升后降",
+    "pointsZh": [
+      "选择疑问句（A or B?）前一个选项用升调，后一个用降调：the BLUE one ↗ or the BLACK one ↘? 听到最后的降调，就知道选项说完了，该你选了。",
+      "如果整句一直往上升（the blue one or the black one ↗?），意思就变成「蓝的或者黑的，你要不要？」，对方会用 Yes 或 No 回答。",
+      "the + 形容词 + one 里，重音落在形容词上，one 读得轻：the SMALLer one，the CHEAPer ones。",
+      "so 前面稍微停一下，so 后面是结果：It's LIGHTer, ｜ so it's BETter for my TRIP. because 在句中常弱读成 /bɪˈkəz/。"
+    ],
+    "examples": [
+      { "en": "The blue one or the black one?", "ipa": "/ðə ˈbluː wʌn ↗ ər ðə ˈblæk wʌn ↘/" },
+      { "en": "I'll take the smaller one, thanks.", "ipa": "/aɪl ˈteɪk ðə ˈsmɔːlər wʌn ˈθæŋks/" },
+      { "en": "The cheaper ones only have two.", "ipa": "/ðə ˈtʃiːpər wʌnz ˈoʊnli hæv ˈtuː/" },
+      { "en": "It's lighter, so it's better for my trip.", "ipa": "/ɪts ˈlaɪtər | soʊ ɪts ˈbetər fər maɪ ˈtrɪp/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s3-u2-l5-e1", "day": "A", "type": "listenPick", "itemId": "ch_whats_the_difference", "optionIds": ["ch_whats_the_difference", "ch_whats_wrong", "ch_what_happened", "ch_whats_it_like"], "explainZh": "What's the difference? 问两样东西有什么区别。What's wrong? 问「你怎么了」，What happened? 问「发生什么事了」，What's it like? 问「那里怎么样」。", "tag": "listening" },
+    { "id": "s3-u2-l5-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "suitcase", "right": "行李箱" },
+      { "left": "carry-on", "right": "随身行李（能带上飞机的小箱子）" },
+      { "left": "wheel", "right": "轮子" },
+      { "left": "strong", "right": "结实的；强壮的" },
+      { "left": "gray", "right": "灰色（的）" }
+    ], "tag": "vocab" },
+    { "id": "s3-u2-l5-e3", "day": "A", "type": "choice", "prompt": "在商店里，你想请店员把架子上的一个包拿给你看。你说：", "options": ["Could I see that one, please?", "Could you see that one, please?", "Can I help you?"], "answer": 0, "explainZh": "要看的是你自己，所以说 Could I see…?。Could you see…? 是请店员去看；Can I help you? 是店员问顾客的话。", "tag": "chunk" },
+    { "id": "s3-u2-l5-e4", "day": "A", "type": "choice", "prompt": "店员拿来的箱子，大小、颜色都正合你的意。你说：", "options": ["That's perfect.", "That's too bad.", "That's enough."], "answer": 0, "explainZh": "完全合意说 That's perfect.。That's too bad. 是「真遗憾」，That's enough. 是「够了」。", "tag": "chunk" },
+    { "id": "s3-u2-l5-e5", "day": "A", "type": "builder", "zh": "我要小一点的那个。", "words": ["I'll", "take", "the", "smaller", "one."], "extra": ["ones", "small"], "explainZh": "「小一点的那个」：the + 比较级 + one。只要一个，用 one，不用 ones。", "tag": "comparison" },
+
+    { "id": "s3-u2-l5-e6", "day": "B", "type": "choice", "prompt": "We have blue suitcases and black suitcases. Do you like the blue ___ or the black ones?", "options": ["ones", "one", "it"], "answer": 0, "explainZh": "前面说的是好几个蓝色的箱子（suitcases），用复数 ones 代替：the blue ones。", "tag": "comparison" },
+    { "id": "s3-u2-l5-e7", "day": "B", "type": "choice", "prompt": "店员问：The blue one or the black one? 最后的 black one 用的是降调。她的意思是：", "options": ["请你在蓝的和黑的里选一个", "问你要不要买箱子", "问你喜不喜欢蓝色"], "answer": 0, "explainZh": "选择疑问句前升后降：the BLUE one ↗ or the BLACK one ↘? 是请你二选一，回答 The black one, please.，不回答 Yes 或 No。", "tag": "pron" },
+    { "id": "s3-u2-l5-e8", "day": "B", "type": "cloze", "sentence": "This suitcase is too small. Do you have a bigger ___?", "answers": ["one"], "hintZh": "代替 suitcase，只要一个。", "explainZh": "a + 形容词 + one：a bigger one（一个大一点的）。one 代替前面说过的 suitcase，不用再说一遍。", "tag": "comparison" },
+    { "id": "s3-u2-l5-e9", "day": "B", "type": "cloze", "sentence": "These shoes are too big. Can I try the smaller ___?", "answers": ["ones"], "hintZh": "shoes 是一个还是几个？", "explainZh": "shoes 是复数，用 ones 代替：the smaller ones。", "tag": "comparison" },
+    { "id": "s3-u2-l5-e10", "day": "B", "type": "transform", "from": "I want the blue suitcase.", "instructionZh": "用 one 代替 suitcase：我要蓝色的那个。", "answers": ["I want the blue one."], "hintZh": "形容词后面不能什么都没有。", "explainZh": "不想重复 suitcase，就用 one：the blue one。不能只说 the blue。", "tag": "comparison" },
+    { "id": "s3-u2-l5-e11", "day": "B", "type": "combine", "parts": ["I'll take the smaller one.", "It's lighter."], "instructionZh": "用 because 把两句合成一句：我要小一点的那个，因为它轻一些。", "answers": ["I'll take the smaller one because it's lighter.", "I'll take the smaller one, because it's lighter.", "I'll take the smaller one because it is lighter.", "I will take the smaller one because it's lighter.", "I will take the smaller one because it is lighter.", "Because it's lighter, I'll take the smaller one.", "Because it is lighter, I'll take the smaller one.", "Because it's lighter, I will take the smaller one."], "hintZh": "because 放在原因前面。", "explainZh": "because 后面接原因：I'll take the smaller one because it's lighter. because 那半句放在句首时，后面加逗号。", "tag": "connector" },
+    { "id": "s3-u2-l5-e12", "day": "B", "type": "combine", "parts": ["The black one is a carry-on.", "I can take it on the plane."], "instructionZh": "用 so 把两句合成一句：黑色的是登机箱，所以我可以带上飞机。", "answers": ["The black one is a carry-on, so I can take it on the plane.", "The black one is a carry-on so I can take it on the plane."], "hintZh": "so 放在结果前面，前面一般加逗号。", "explainZh": "so 后面接结果：…a carry-on, so I can take it on the plane. 一句里用了 so，就不要再加 because。", "tag": "connector" },
+    { "id": "s3-u2-l5-e13", "day": "B", "type": "combine", "parts": ["I like the gray one.", "It has more space inside."], "instructionZh": "用 because 把两句合成一句：我喜欢灰色的那个，因为它里面的空间更大。", "answers": ["I like the gray one because it has more space inside.", "I like the gray one, because it has more space inside.", "Because it has more space inside, I like the gray one."], "hintZh": "哪一句是原因？", "explainZh": "it has more space inside 是原因，前面用 because：I like the gray one because it has more space inside.", "tag": "connector" },
+    { "id": "s3-u2-l5-e14", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "comfortable", "right": "舒服的；舒适的" },
+      { "left": "handle", "right": "把手；拉杆" },
+      { "left": "fit", "right": "放得下；（大小）合适" },
+      { "left": "space", "right": "空间；地方" },
+      { "left": "make a choice", "right": "做选择" }
+    ], "explainZh": "comfortable 读 /ˈkʌmftərbəl/，中间的 or 几乎不发音。「做选择」用 make：make a choice，不用 do。", "tag": "vocab" },
+    { "id": "s3-u2-l5-e15", "day": "B", "type": "choice", "prompt": "My laptop doesn't ___ in this bag. The bag is too small.", "options": ["fit", "choose", "feed"], "answer": 0, "explainZh": "东西放不放得进去，用 fit：It doesn't fit in this bag. choose 是选择，feed 是喂。", "tag": "vocab" },
+    { "id": "s3-u2-l5-e16", "day": "B", "type": "appropriate", "situationZh": "你在商店里看中了一个棕色的包，想请店员拿给你看看。", "prompt": "Hi. Can I help you?", "options": [
+      { "en": "Yes. Could I see the brown one, please?", "level": "good", "noteZh": "用 Could I…, please? 礼貌地提出请求，又用 the brown one 说清楚是哪一个。" },
+      { "en": "Give me the brown one.", "level": "blunt", "noteZh": "店员听得懂，可是祈使句像在命令，听起来不客气。" },
+      { "en": "No, thanks. I'm just looking.", "level": "wrong", "noteZh": "这句是「不用了，我随便看看」，店员会以为你不需要帮忙，就走开了。" }
+    ], "tag": "register" },
+
+    { "id": "s3-u2-l5-e17", "day": "C", "type": "dictation", "text": "The blue one or the black one?", "hintZh": "七个词，店员在问你要哪一个。", "explainZh": "选择疑问句：the blue one 和 the black one 中间用 or 连接，句末是问号。", "tag": "dictation" },
+    { "id": "s3-u2-l5-e18", "day": "C", "type": "dictation", "text": "I'll take the smaller one, thanks.", "hintZh": "六个词，告诉店员你的选择。", "explainZh": "I'll 带撇号；smaller 的 -er 读得很轻，别漏写；thanks 前面有逗号。", "tag": "dictation" },
+    { "id": "s3-u2-l5-e19", "day": "C", "type": "transform", "from": "I'll take the smaller one because it's lighter.", "instructionZh": "用 so 改写，意思不变：它轻一些，所以我要小一点的那个。用 It's lighter 开头。", "answers": ["It's lighter, so I'll take the smaller one.", "It's lighter so I'll take the smaller one.", "It's lighter, so I will take the smaller one."], "hintZh": "原因放前面，结果放 so 后面。", "explainZh": "同一件事两种说法：结果在前用 because，原因在前用 so。It's lighter, so I'll take the smaller one. 一句里不能 because 和 so 都用。", "tag": "connector" },
+    { "id": "s3-u2-l5-e20", "day": "C", "type": "choice", "prompt": "读物里，Lee 为什么觉得 Anna 应该选小一点的那家酒店？", "options": ["它的点评更好，还能省钱", "它有游泳池", "它离山更近"], "answer": 0, "explainZh": "读物里 The reviews of the smaller one are better，Lee 还说 You can save some money. 有游泳池的是大一点的那家。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Anna's long weekend",
+    "titleZh": "Anna 的长周末",
+    "sentences": [
+      { "en": "Next month, there's a long weekend, and Anna wants to go on a trip.", "zh": "下个月有个长周末，Anna 想出去旅行。" },
+      { "en": "She is comparing two places near Chengdu: Qingcheng Mountain and a lake in the countryside.", "zh": "她在比较成都附近的两个地方：青城山和乡下的一个湖。" },
+      { "en": "The mountain isn't as far as the lake, so the trip is shorter.", "zh": "山没有湖那么远，所以路上的时间短一些。" },
+      { "en": "But the lake is quieter, and the hotels there are cheaper.", "zh": "不过湖边更安静，那里的酒店也便宜一些。" },
+      { "en": "Anna looked at two hotels by the lake on the internet.", "zh": "Anna 在网上看了湖边的两家酒店。" },
+      { "en": "The bigger one has a swimming pool, but it's more expensive.", "zh": "大一点的那家有游泳池，不过更贵。" },
+      { "en": "The smaller one is very simple, but it's clean and comfortable.", "zh": "小一点的那家很简单，不过干净又舒服。" },
+      { "en": "The reviews of the smaller one are better, too.", "zh": "小的那家点评也更好。" },
+      { "en": "\"I can't decide,\" she told Lee. \"What do you think?\"", "zh": "「我拿不定主意，」她对 Lee 说，「你觉得呢？」" },
+      { "en": "\"I like the lake because it's quieter,\" Lee said.", "zh": "「我喜欢湖那边，因为更安静，」Lee 说。" },
+      { "en": "\"And the smaller hotel is the better choice. You can save some money.\"", "zh": "「小的那家酒店是更好的选择。你还能省点钱。」" },
+      { "en": "So Anna made a choice: the lake and the smaller hotel.", "zh": "于是 Anna 做了决定：去湖边，住小的那家酒店。" },
+      { "en": "Then she asked Nina, \"Would you like to come with me?\"", "zh": "然后她问 Nina：「你想和我一起去吗？」" },
+      { "en": "\"I'd love to!\" Nina said.", "zh": "「我很想去！」Nina 说。" },
+      { "en": "Now Anna is looking for a new suitcase. She wants a pretty one with four wheels.", "zh": "现在 Anna 在找一个新行李箱。她想要一个好看的、有四个轮子的。" }
+    ]
+  },
+  "output": { "writeTaskId": "wt_s3_trip_plan" }
+}

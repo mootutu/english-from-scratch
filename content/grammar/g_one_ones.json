@@ -1,0 +1,36 @@
+{
+  "id": "g_one_ones",
+  "stage": 3,
+  "titleZh": "one / ones：the blue one, the cheaper ones",
+  "titleEn": "one and ones",
+  "explainZh": [
+    "S2 的语块 I'd like this one, please. 和 S3 前几课已经用过 this one / that one / which one：one 代替前面说过的一样东西，免得把名词再说一遍：Which suitcase? — That one.",
+    "这一课的新内容：形容词放在 one 前面，说「……的那个」：the blue one（蓝色的那个），the smaller one（小一点的那个），a bigger one（一个大一点的）。中文说「蓝色的」就够了，英语不能只说 the blue，后面要加 one。",
+    "指好几个东西时用 ones：the black ones（黑色的那些），the cheaper ones（便宜一些的那些）。one 跟着它代替的名词走：一个箱子用 one，几双鞋用 ones。one 只代替能数的名词；不能数的东西（water, rice）不用 one。",
+    "问「哪一个」用选择疑问句：Which one? The blue one or the black one? 回答直接说 The black one, please. 或 I'll take the smaller one.",
+    "做了选择，再说一句理由，把 S2 学过的 because 和 so 用上（见「because 和 so：说原因、说结果」）：I'll take the smaller one because it's lighter. / It's lighter, so I'll take the smaller one. because 后面接原因，so 后面接结果，一句话里只用一个。"
+  ],
+  "table": {
+    "head": ["说什么", "怎么说", "例句"],
+    "rows": [
+      ["这个 / 那个 / 哪个", "this / that / which one", "Could I see that one, please?"],
+      ["……的那个", "the + 形容词 + one", "The blue one or the black one?"],
+      ["……的那些", "the + 形容词 + ones", "The cheaper ones only have two wheels."],
+      ["一个……的", "a + 形容词 + one", "Do you have a bigger one?"],
+      ["说理由", "because / so", "It's lighter, so I'll take it."]
+    ]
+  },
+  "examples": [
+    { "en": "Which one? The blue one or the black one?", "zh": "哪一个？蓝色的还是黑色的？" },
+    { "en": "I'll take the smaller one, thanks.", "zh": "我要小一点的那个，谢谢。" },
+    { "en": "The cheaper ones only have two wheels.", "zh": "便宜一些的那几个只有两个轮子。" },
+    { "en": "Do you have a bigger one?", "zh": "有大一点的吗？" },
+    { "en": "It's lighter, so it's better for my trip.", "zh": "它轻一些，所以更适合我出差用。" }
+  ],
+  "pitfallZh": "中文「我要蓝色的」「小的那个」里没有和 one 对应的词，所以常说成 I want the blue. 或 I'll take the small.。英语的形容词后面要有名词，不想重复名词就用 one / ones：I want the blue one. 指几个东西时别忘了用 ones：the black ones；说成 the black one 就只是一个了。",
+  "quick": [
+    { "type": "choice", "prompt": "Which bag do you want? — The ___, please.", "options": ["red one", "red", "one red"], "answer": 0, "explainZh": "形容词后面要有 one：the red one。one 放在形容词后面，不放在前面。" },
+    { "type": "choice", "prompt": "These shoes are too small. Do you have bigger ___?", "options": ["ones", "one", "it"], "answer": 0, "explainZh": "shoes 是复数，用 ones 代替：bigger ones。" },
+    { "type": "choice", "prompt": "I'll take this one ___ it's cheaper.", "options": ["because", "so", "but"], "answer": 0, "explainZh": "it's cheaper 是原因，原因前面用 because。so 后面接结果：It's cheaper, so I'll take it." }
+  ]
+}

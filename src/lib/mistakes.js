@@ -5,11 +5,23 @@
 // pushes SRS items back into review.
 // Stage gates and S3 unit quizzes (lib/gates.recordAttempt) record every wrong question as
 // { itemId, tag: 'gate' }: SRS items (words, phrases, chunks, irregular verbs) show as items; grammar-bank
-// questions (s1g-…, s2g-…, q3g-…) and quiz appropriateness questions (q3a-…) show as exercises the
-// learner can redo here, filed under their own tag. Other gate questions (listening dialogues,
-// reading passages) need their audio / passage and are skipped.
+// questions (s1g-…, s2g-…, s3g-…, q3g-…) and appropriateness questions (S3 gate s3a-…, quizzes q3a-…)
+// show as exercises the learner can redo here, filed under their own tag. Other gate questions
+// (listening dialogues, reading passages, the S3 email and speaking) need their audio / passage / a
+// whole text and are skipped.
 import { isValidAppropriate } from './appropriate'
-import { allLessonsById, exercisesById, FACES, itemById, quizBank, quizzes, s1TestBank, s2TestBank, testsById } from '../content'
+import {
+  allLessonsById,
+  exercisesById,
+  FACES,
+  itemById,
+  quizBank,
+  quizzes,
+  s1TestBank,
+  s2TestBank,
+  s3TestBank,
+  testsById,
+} from '../content'
 import { enrollItem } from './learning'
 import { irrPastSound, State } from './srs'
 import { getState, update } from './storage'
@@ -163,10 +175,10 @@ function quizIdOf(x, stage = 3) {
 
 /**
  * Gate and unit-quiz bank questions by id, as exercises ExerciseRenderer can show: grammar
- * (content/tests/s1-bank.json, s2-grammar-bank.json, quiz-s3-bank.json) as choice { prompt, options,
- * answer } or cloze { sentence, answers, options? }, and quiz appropriateness questions (quiz-s3-bank.json
- * `appropriate`, type appropriate), plus gateId (the gate or quiz id). Only well-formed ones (a broken
- * item is skipped, not shown).
+ * (content/tests/s1-bank.json, s2-grammar-bank.json, s3-grammar-bank.json, quiz-s3-bank-uN.json) as
+ * choice { prompt, options, answer } or cloze { sentence, answers, options? }, and appropriateness
+ * questions (s3-grammar-bank.json and quiz-s3-bank-uN.json `appropriate`, type appropriate), plus gateId
+ * (the gate or quiz id). Only well-formed ones (a broken item is skipped, not shown).
  */
 const gateExercises = (() => {
   const out = {}
@@ -183,6 +195,9 @@ const gateExercises = (() => {
   }
   add(s1TestBank?.grammar, () => 'test_s1')
   add(s2TestBank?.grammar, () => 'test_s2')
+  // S3 gate (README "M4b additions"): grammar items and its own appropriateness items (s3a-…).
+  add(s3TestBank?.grammar, () => 'test_s3')
+  add(s3TestBank?.appropriate, () => 'test_s3', 'appropriate')
   add(quizBank?.grammar, (x) => quizIdOf(x))
   add(quizBank?.appropriate, (x) => quizIdOf(x), 'appropriate')
   return out

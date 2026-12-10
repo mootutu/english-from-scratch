@@ -1,0 +1,46 @@
+{
+  "id": "g_first_conditional",
+  "stage": 3,
+  "titleZh": "if 条件句：If you…, you'll…；when / after / before 说将来",
+  "titleEn": "First conditional: If you go to bed early, you'll feel better.",
+  "explainZh": [
+    "说「如果……，就会……」：If + 一般现在时, will + 动词原形。If you go to bed early, you'll feel better. 两件事都在将来，可是 if 后面用一般现在时（go），不用 will。will 只放在结果部分（见「will：当场决定、主动帮忙、答应别人」）。",
+    "结果部分也可以用学过的 should、have to、can 或祈使句：If you feel dizzy, you should lie down. If it rains, we can't play tennis. If you finish early, call me.",
+    "if 那半句可以放前面，也可以放后面，意思不变。放前面时后面加逗号；放后面不加逗号：If you calm down, you'll fall asleep. / You'll fall asleep if you calm down.",
+    "when、after、before 说将来的事，后面也用一般现在时：Call me when you finish the test. I'll call you after I get home. 不说 when you will finish。when 是「到时候」（肯定会发生），if 是「如果」（不一定发生）：When I get home, I'll call you.（我肯定会到家）/ If I have time, I'll call you.（不一定有空）",
+    "S3 学过用 when 讲过去的事（见「when 和 while：把过去的两件事连成一句」）。说将来的 when 句规则一样：when 那半句放前面时加逗号。",
+    "劝朋友时，用 If you…, you'll… 说出好结果，比直接命令柔和：If you study a little every day, you'll be fine. 比 Study every day! 好听得多。",
+    "中文的「如果……就……」「……的话」：如果下雨，我们就待在家 → If it rains, we'll stay home. 「就」不要翻成 so：不说 If it rains, so we stay home."
+  ],
+  "table": {
+    "head": ["句型", "例句", "说明"],
+    "rows": [
+      ["If + 一般现在时, will + 原形", "If you go to bed early, you'll feel better.", "如果……就会……"],
+      ["will + 原形 + if + 一般现在时", "You'll feel better if you go to bed early.", "if 句放后面，不加逗号"],
+      ["If…, should / 祈使句", "If you feel dizzy, lie down.", "结果也可以是建议"],
+      ["when + 一般现在时（将来）", "Call me when you finish the test.", "到时候一定会发生"],
+      ["after / before + 一般现在时", "I'll call you after I get home.", "说两件事的先后"]
+    ]
+  },
+  "timeline": {
+    "now": "现在",
+    "marks": [
+      { "label": "Nina is stressed and can't sleep.", "kind": "now", "zh": "现在：紧张、睡不着" },
+      { "label": "If you go to bed early tonight, …", "kind": "future", "zh": "将来可能做的事（if + 一般现在时）" },
+      { "label": "… you'll feel better tomorrow.", "kind": "future", "zh": "那样的话会有的结果（will + 原形）" }
+    ]
+  },
+  "examples": [
+    { "en": "If you go to bed early, you'll feel better.", "zh": "如果你早点睡，就会感觉好一些。" },
+    { "en": "If you drink coffee in the evening, you won't sleep well.", "zh": "要是晚上喝咖啡，你会睡不好。" },
+    { "en": "You'll fall asleep if you calm down.", "zh": "你平静下来就能睡着。" },
+    { "en": "Call me when you finish the test.", "zh": "考完试给我打电话。" },
+    { "en": "If it rains on Saturday, we'll stay home.", "zh": "如果星期六下雨，我们就待在家。" }
+  ],
+  "pitfallZh": "最常见的是在 if 和 when 后面也用 will：If you will go to bed early, you will feel better.、Call me when you will finish.。if / when 那半句说的虽然是将来，却要用一般现在时：If you go to bed early…、when you finish。另一个是照中文「如果……就……」把「就」翻成 so：If it rains, so we stay home.。if 和 so 不一起用，结果部分也别忘了 will：If it rains, we'll stay home.",
+  "quick": [
+    { "type": "choice", "prompt": "If it ___ tomorrow, we'll stay home.", "options": ["rains", "will rain", "rained"], "answer": 0, "explainZh": "if 后面用一般现在时说将来：If it rains…，不用 will rain。" },
+    { "type": "choice", "prompt": "If you study every day, you ___ fine.", "options": ["will be", "be", "to be"], "answer": 0, "explainZh": "结果部分用 will + 动词原形：you will be fine（you'll be fine）。" },
+    { "type": "choice", "prompt": "Call me when you ___ the test.", "options": ["finish", "will finish", "finished"], "answer": 0, "explainZh": "when 说将来，后面也用一般现在时：when you finish。" }
+  ]
+}

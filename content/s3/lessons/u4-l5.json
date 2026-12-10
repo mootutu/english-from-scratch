@@ -1,0 +1,153 @@
+{
+  "id": "s3-u4-l5",
+  "stage": 3,
+  "unit": 4,
+  "order": 20,
+  "titleZh": "慢慢跑",
+  "titleEn": "Breathe slowly",
+  "canDo": [
+    "我能用 -ly 副词说一件事怎么做：Stretch your legs slowly and carefully. I go for a run regularly.",
+    "我能分清形容词和副词：Her English is good. → She speaks English well.；也知道 fast、hard 不加 -ly：He runs fast. She works hard.",
+    "运动的时候，我能请对方放慢速度，也能得体地回应别人的夸奖。"
+  ],
+  "dialogue": {
+    "titleZh": "星期六早上六点半，Lee 和 Ben 在公园晨跑",
+    "lines": [
+      { "speaker": "A", "name": "Ben", "en": "Good morning, Lee! Let's warm up first. Stretch your legs slowly and carefully.", "zh": "早上好，Lee！我们先热身。慢慢地、仔细地拉伸一下腿。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "OK. This is my first run after my cold, so I'm going to run slowly today.", "zh": "好。这是我感冒以后第一次跑步，所以今天我打算慢慢跑。", "say": null,
+        "alts": ["OK. It's my first run after my cold, so I'm going to run slowly today.", "OK. This is my first run after my cold. I'm going to run slowly today."]
+      },
+      { "speaker": "A", "name": "Ben", "en": "Slowly? Lee, you're running too fast! Relax and breathe slowly.", "zh": "慢慢跑？Lee，你跑得太快了！放松，慢慢呼吸。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "I'm out of breath. Could we slow down a bit?", "zh": "我喘不过气了。我们能慢一点吗？", "say": null,
+        "alts": ["I'm out of breath. Could we slow down a little?", "I'm out of breath. Can we slow down a bit?", "Sorry, I'm out of breath. Could we slow down a bit?"],
+        "choices": [
+          { "en": "I'm out of breath. Could we slow down a bit?", "level": "good", "noteZh": "先说清楚为什么（喘不过气），再用 Could we…? 商量，Ben 马上就会放慢。" },
+          { "en": "Stop! Too fast!", "level": "blunt", "noteZh": "意思对，可是像在喊口令，听起来像在怪 Ben。" },
+          { "en": "I'm out of breath. Could we run a bit faster?", "level": "wrong", "noteZh": "意思反了：faster 是「再快一点」，Ben 会以为你还想加速。" }
+        ]
+      },
+      { "speaker": "A", "name": "Ben", "en": "Sure, sorry! I go for a run regularly, so this is easy for me.", "zh": "好，抱歉！我经常跑步，所以这个速度对我来说很轻松。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "You run so easily. I can't run as fast as you.", "zh": "你跑得真轻松。我跑不了你那么快。", "say": null,
+        "alts": ["You run so easily. I can't run as fast as you can.", "You run really easily. I can't run as fast as you.", "You run so easily! I can't run as fast as you."]
+      },
+      { "speaker": "A", "name": "Ben", "en": "Don't worry. You run really well. If you run every week, you'll get faster.", "zh": "别担心。你跑得很好。如果你每个星期都跑，就会越跑越快。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Thanks! I'm getting better.", "zh": "谢谢！我在进步。", "say": null,
+        "alts": ["Thanks! I'm getting better now.", "Thank you! I'm getting better.", "Thanks! I think I'm getting better."],
+        "choices": [
+          { "en": "Thanks! I'm getting better.", "level": "good", "noteZh": "先道谢，再说一句自己的感受，回应夸奖自然又不骄傲。" },
+          { "en": "Yes. Better now.", "level": "blunt", "noteZh": "只有几个词，听起来冷淡，好像不在乎 Ben 的夸奖。" },
+          { "en": "Thanks! You're getting better, too.", "level": "wrong", "noteZh": "说成了 you，好像你在评价 Ben 有进步。Ben 经常跑步，他会觉得莫名其妙。" }
+        ]
+      },
+      { "speaker": "A", "name": "Ben", "en": "Well done! Now let's walk for five minutes and stretch again.", "zh": "真棒！现在我们走五分钟，再拉伸一下。", "say": null },
+      {
+        "speaker": "B", "name": "Lee", "en": "Good idea. Same time tomorrow?", "zh": "好主意。明天还是这个时间？", "say": null,
+        "alts": ["Great. Same time tomorrow?", "OK. Same time tomorrow?", "Good idea. Same time next week?"]
+      }
+    ]
+  },
+  "roleplay": {
+    "learner": "B",
+    "sceneZh": "你是 Lee。感冒好了，星期六早上你第一次和 Ben 去公园晨跑。Ben 经常跑步，跑得比你快。",
+    "goalsZh": ["说你今天打算慢慢跑", "喘不过气时，礼貌地请 Ben 放慢", "用 -ly 副词夸 Ben 跑得轻松", "得体地回应 Ben 的夸奖，约下次跑步的时间"]
+  },
+  "newItems": {
+    "A": ["ch_im_out_of_breath", "ch_well_done", "ch_same_time_tomorrow", "lx_stretch", "lx_carefully", "lx_slow_down", "lx_regularly", "lx_easily"],
+    "B": ["lx_quickly", "lx_quietly", "lx_hard", "lx_badly", "lx_breathe", "lx_go_for_a_run", "lx_habit", "lx_health"]
+  },
+  "grammarCardId": "g_adverbs_ly",
+  "pron": {
+    "titleZh": "加 -ly 以后重音不变",
+    "pointsZh": [
+      "形容词加 -ly 变成副词，重音还在原来的音节上：SLOW → SLOWly，QUICK → QUICKly，CAREful → CAREfully，REGular → REGularly，EAsy → EAsily。",
+      "-ly 读 /li/，又轻又短。carefully 中间的 -ful- 弱读成 /fəl/：/ˈkerfəli/，听起来只有三个音节。",
+      "easily 里的 y 变成 i，读 /ˈiːzəli/；quietly 是三个音节 /ˈkwaɪətli/，别和两个音节的 quickly /ˈkwɪkli/ 弄混。",
+      "副词常放在句末，说「怎么做」的时候要重读：BREATHE SLOWly. / You RUN really WELL."
+    ],
+    "examples": [
+      { "en": "Stretch your legs slowly and carefully.", "ipa": "/ˈstretʃ jər ˈleɡz ˈsloʊli ən ˈkerfəli/" },
+      { "en": "Breathe slowly.", "ipa": "/ˈbriːð ˈsloʊli/" },
+      { "en": "I go for a run regularly.", "ipa": "/aɪ ˌɡoʊ fər ə ˈrʌn ˈreɡjələrli/" },
+      { "en": "You run really well.", "ipa": "/jə ˈrʌn ˈriːli ˈwel/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s3-u4-l5-e1", "day": "A", "type": "listenPick", "itemId": "ch_im_out_of_breath", "optionIds": ["ch_im_out_of_breath", "ch_were_out_of_milk", "ch_im_on_my_way", "ch_im_not_sure_yet"], "explainZh": "I'm out of breath. 是跑步以后「喘不过气来」。We're out of milk. 是牛奶没了，I'm on my way. 是我在路上了，I'm not sure yet. 是我还没定。", "tag": "listening" },
+    { "id": "s3-u4-l5-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "stretch", "right": "拉伸" },
+      { "left": "carefully", "right": "小心地；仔细地" },
+      { "left": "slow down", "right": "放慢速度" },
+      { "left": "regularly", "right": "经常地；有规律地" },
+      { "left": "easily", "right": "轻松地" }
+    ], "tag": "vocab" },
+    { "id": "s3-u4-l5-e3", "day": "A", "type": "choice", "prompt": "你的朋友第一次跑完了全程。你想夸他。你说：", "options": ["Well done!", "Same time tomorrow?", "Take care."], "answer": 0, "explainZh": "夸别人做得好说 Well done!。Same time tomorrow? 是约明天同一时间，Take care. 是道别时的「保重」。", "tag": "chunk" },
+    { "id": "s3-u4-l5-e4", "day": "A", "type": "choice", "prompt": "跑完步，Ben 说：Same time tomorrow? 他的意思是：", "options": ["明天还是这个时间吗？", "明天要跑同样长的时间吗？", "明天几点见？"], "answer": 0, "explainZh": "Same time tomorrow? 是约对方明天同一个时间再见。回答 Sure! 或 Sounds good.", "tag": "chunk" },
+    { "id": "s3-u4-l5-e5", "day": "A", "type": "builder", "zh": "慢慢地、仔细地拉伸你的腿。", "words": ["Stretch", "your", "legs", "slowly", "and", "carefully."], "extra": ["slow", "careful"], "explainZh": "说「怎么做」用副词：slowly、carefully，放在动词和宾语后面。slow、careful 是形容词，说人或东西「怎么样」。", "tag": "adverb" },
+    { "id": "s3-u4-l5-e6", "day": "A", "type": "choice", "prompt": "I'm tired. Could we ___ a bit?", "options": ["slow down", "warm up", "work out"], "answer": 0, "explainZh": "累了想慢一点：slow down（放慢速度）。warm up 是热身，work out 是锻炼。", "tag": "phrasal-verb" },
+
+    { "id": "s3-u4-l5-e7", "day": "B", "type": "choice", "prompt": "It's raining. Please drive ___.", "options": ["carefully", "careful", "care"], "answer": 0, "explainZh": "说「怎么开车」要用副词：drive carefully。careful 是形容词：Be careful.", "tag": "adverb" },
+    { "id": "s3-u4-l5-e8", "day": "B", "type": "cloze", "sentence": "Her English is very good. She speaks English really ___.", "answers": ["well"], "hintZh": "good 是形容词；说「说得怎么样」要换成它的副词。", "explainZh": "good 的副词是 well，不是 goodly：She speaks English really well. 形容词 good 修饰名词：Her English is good.", "tag": "adverb" },
+    { "id": "s3-u4-l5-e9", "day": "B", "type": "transform", "from": "He is a careful driver.", "instructionZh": "改成用副词说「他开车很小心」。用 He drives 开头。", "answers": ["He drives carefully."], "hintZh": "careful 加上什么就变成副词？", "explainZh": "a careful driver（形容词修饰名词）→ drives carefully（副词修饰动词）。careful 加 -ly：carefully，两个 l。", "tag": "adverb" },
+    { "id": "s3-u4-l5-e10", "day": "B", "type": "transform", "from": "Tom is a hard worker.", "instructionZh": "改成用副词说「Tom 工作很努力」。用 Tom works 开头。", "answers": ["Tom works hard.", "Tom works very hard.", "Tom works really hard."], "hintZh": "这个副词和形容词长得一样。", "explainZh": "hard 的副词还是 hard：Tom works hard. 不说 hardly，hardly 是另一个意思（几乎不）。", "tag": "adverb" },
+    { "id": "s3-u4-l5-e11", "day": "B", "type": "transform", "from": "His English is bad.", "instructionZh": "改成用副词说「他英语说得不好」。用 He speaks English 开头。", "answers": ["He speaks English badly."], "hintZh": "bad 的副词形式", "explainZh": "bad 加 -ly 变成 badly：He speaks English badly. 副词放在宾语 English 后面，不说 He speaks badly English.", "tag": "adverb" },
+    { "id": "s3-u4-l5-e12", "day": "B", "type": "choice", "prompt": "She runs very ___. She is faster than all her friends.", "options": ["fast", "fastly", "quick"], "answer": 0, "explainZh": "fast 既是形容词也是副词，不加 -ly：She runs very fast. 英语里没有 fastly。", "tag": "adverb" },
+    { "id": "s3-u4-l5-e13", "day": "B", "type": "cloze", "sentence": "Please talk ___. The baby is sleeping.", "answers": ["quietly"], "options": ["quietly", "quiet", "loudly"], "explainZh": "说「怎么说话」用副词 quietly（小声地）。quiet 是形容词：The room is quiet.", "tag": "adverb" },
+    { "id": "s3-u4-l5-e14", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "quickly", "right": "快地；迅速地" },
+      { "left": "hard", "right": "努力地；用功地" },
+      { "left": "badly", "right": "差；不好地" },
+      { "left": "habit", "right": "习惯" },
+      { "left": "health", "right": "健康" }
+    ], "explainZh": "health 是名词「健康」，healthy 是形容词「健康的」：Running is good for your health. / I want to be healthy.", "tag": "vocab" },
+    { "id": "s3-u4-l5-e15", "day": "B", "type": "choice", "prompt": "I want to be healthy, so I go for a run ___, three times a week.", "options": ["regularly", "badly", "quietly"], "answer": 0, "explainZh": "一周三次，是有规律地、经常地：regularly。badly 是差，quietly 是小声地。", "tag": "adverb" },
+    { "id": "s3-u4-l5-e16", "day": "B", "type": "listenPick", "itemId": "lx_breathe", "optionIds": ["lx_breathe", "lx_stretch", "lx_take_a_deep_breath", "lx_slow_down"], "explainZh": "breathe /briːð/ 是动词「呼吸」，结尾是浊音 /ð/，e 不发音。take a deep breath 是深吸一口气，里面的 breath /breθ/ 是名词。", "tag": "listening" },
+    { "id": "s3-u4-l5-e17", "day": "B", "type": "appropriate", "situationZh": "你和朋友一起跑步，他越跑越快，你已经跟不上了。", "prompt": "Come on! Let's go faster!", "options": [
+      { "en": "Sorry, I'm out of breath. Could we slow down a bit?", "level": "good", "noteZh": "先说出原因，再用 Could we…? 商量，朋友不会觉得扫兴。" },
+      { "en": "No. Slow down.", "level": "blunt", "noteZh": "意思对，可是一个 No 加一句命令，听起来像在发脾气。" },
+      { "en": "Sure! I'm out of breath.", "level": "wrong", "noteZh": "先说 Sure! 同意加速，又说自己喘不过气，朋友不知道你到底能不能跟上。" }
+    ], "tag": "register" },
+
+    { "id": "s3-u4-l5-e18", "day": "C", "type": "dictation", "text": "I go for a run regularly.", "hintZh": "六个词，说你的运动习惯。", "explainZh": "go for a run 是「去跑步」，a 很轻，别漏；regularly 拼写：regular + ly。", "tag": "dictation" },
+    { "id": "s3-u4-l5-e19", "day": "C", "type": "dictation", "text": "Stretch your legs slowly and carefully.", "hintZh": "六个词，热身的时候。", "explainZh": "slowly 一个 l，carefully 两个 l（careful + ly）。", "tag": "dictation" },
+    { "id": "s3-u4-l5-e20", "day": "C", "type": "choice", "prompt": "读物里，Lee 上个星期做到了什么？", "options": ["一口气跑了三十分钟", "跑得比 Ben 还快", "每天早上都去跑步"], "answer": 0, "explainZh": "读物里说：Last week Lee ran for thirty minutes, and he didn't stop! 他每星期跑两次，不是每天。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Lee's new habits",
+    "titleZh": "Lee 的新习惯",
+    "sentences": [
+      { "en": "After his cold, Lee wants to be healthier.", "zh": "感冒好了以后，Lee 想让自己的身体更健康。" },
+      { "en": "So every Saturday and Sunday, he goes for a run with Ben in the park.", "zh": "所以每个星期六和星期天，他都和 Ben 去公园跑步。" },
+      { "en": "They meet at six thirty in the morning.", "zh": "他们早上六点半见面。" },
+      { "en": "The park is quiet then, and the air is fresh.", "zh": "那个时候公园里很安静，空气也很新鲜。" },
+      { "en": "First, they warm up and stretch carefully.", "zh": "他们先热身，仔细地拉伸。" },
+      { "en": "Then they run slowly for twenty minutes.", "zh": "然后慢慢地跑二十分钟。" },
+      { "en": "Ben runs easily, but Lee is often out of breath.", "zh": "Ben 跑得很轻松，Lee 却常常喘不过气。" },
+      { "en": "\"Don't run too quickly at first,\" Ben always says. \"And breathe slowly.\"", "zh": "「一开始别跑太快，」Ben 总是说，「还有，慢慢呼吸。」" },
+      { "en": "Lee has some other new habits, too.", "zh": "Lee 还有一些别的新习惯。" },
+      { "en": "He goes to bed early, and he doesn't drink coffee after lunch.", "zh": "他早早上床睡觉，午饭以后不喝咖啡。" },
+      { "en": "He works hard at the office, but he doesn't stay late every night.", "zh": "他在公司努力工作，但不再每天晚上都待到很晚。" },
+      { "en": "Now his health is better, he has more energy, and he sleeps well.", "zh": "现在他身体更好了，精力更足，睡得也好。" },
+      { "en": "Last week Lee ran for thirty minutes, and he didn't stop!", "zh": "上个星期，Lee 跑了三十分钟，中间一次都没停！" },
+      { "en": "\"Well done!\" Ben said. \"If you run regularly, you'll get faster and faster.\"", "zh": "「真棒！」Ben 说，「如果你坚持跑，会越跑越快的。」" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 4–5 句话，说说你的健康习惯：你常做什么、怎么做（用 -ly 副词或 well / fast / hard），再说一个你想改的习惯和它的好处（If I…, I'll…）。",
+    "templates": ["I ___ regularly.", "I eat ___ and sleep ___.", "I work hard, but ___.", "I want to ___. If I ___, I'll ___."],
+    "checklistZh": [
+      "说「怎么做」用副词：slowly、carefully、regularly，放在动词（和宾语）后面",
+      "good 的副词是 well；fast、hard 不加 -ly",
+      "说人或东西「怎么样」仍然用形容词：I'm healthy. The park is quiet.",
+      "if 句里 if 后面用一般现在时，结果用 will"
+    ],
+    "anchors": {
+      "fail": { "en": "I run regular. I eat good and sleep good. I work hardly. I want to run fastly. If I will run every day, I am healthy.", "noteZh": "说「怎么做」要用副词：regularly、well；hard 和 fast 本身就是副词，不加 -ly（hardly 是另一个意思）；if 后面用一般现在时，结果用 will：If I run every day, I'll be healthy." },
+      "pass": { "en": "I go for a run regularly. I eat well and sleep well. I work hard, but I don't stay late. I want to eat more slowly. If I eat slowly, I'll feel better.", "noteZh": "达标：regularly、well、hard、slowly 都用对了，if 句形式正确。" },
+      "good": { "en": "I go for a run regularly, three times a week. I always warm up and stretch carefully, so I don't get hurt. I eat well, but I eat too quickly at lunch. I want to change this habit. If I eat slowly, I'll enjoy my food more and I won't feel tired in the afternoon. I also work hard, so I want to go to bed early every night.", "noteZh": "优秀：副词用得多又准，还用 so 说了原因和结果；想改的习惯具体，if 句说清了好处。" }
+    }
+  }
+}

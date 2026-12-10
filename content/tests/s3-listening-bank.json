@@ -1,1 +1,394 @@
-{ "listening": [] }
+{
+  "listening": [
+    {
+      "id": "s3l-01", "titleZh": "周末去乡下", "tag": "future",
+      "lines": [
+        { "speaker": "Nina", "en": "Hi, Lee. Any plans for the weekend?", "say": null },
+        { "speaker": "Lee", "en": "Yes. I'm going to visit my grandparents in the countryside. My dad is driving us there on Saturday morning.", "say": null },
+        { "speaker": "Nina", "en": "That sounds nice. Are you staying there on Sunday, too?", "say": null },
+        { "speaker": "Lee", "en": "No, we're coming back on Saturday night. My mom has to work on Sunday.", "say": null },
+        { "speaker": "Nina", "en": "So are you free on Sunday afternoon? My cousin is coming over, and we're going to make dumplings.", "say": null },
+        { "speaker": "Lee", "en": "I'd love to join you. What time should I come?", "say": null },
+        { "speaker": "Nina", "en": "How about three o'clock?", "say": null },
+        { "speaker": "Lee", "en": "That works for me. I'll bring some fruit from my grandparents' garden.", "say": null }
+      ],
+      "questions": [
+        { "id": "s3l-01-q1", "type": "choice", "promptZh": "Lee 星期六早上怎么去乡下？", "options": ["他爸爸开车送他们去", "他和妈妈坐火车去", "他自己骑车去"], "answer": 0, "explainZh": "Lee 说：My dad is driving us there on Saturday morning. drive us there 是「开车送我们去」，用现在进行时说已经安排好的事。" },
+        { "id": "s3l-01-q2", "type": "cloze", "sentence": "Lee is coming back from the countryside on Saturday ___.", "answers": ["night"], "explainZh": "Nina 问他星期天还在不在那儿，Lee 说：No, we're coming back on Saturday night. 他们星期六晚上就回来，因为妈妈星期天要上班。" },
+        { "id": "s3l-01-q3", "type": "choice", "promptZh": "Lee 星期天下午三点要做什么？", "options": ["去看爷爷奶奶", "去 Nina 那儿一起包饺子", "去上班"], "answer": 1, "explainZh": "Nina 说她的表亲（cousin）要来，We're going to make dumplings.，然后问 Lee 星期天下午有没有空。Lee 说 I'd love to join you.，Nina 提议 three o'clock。" }
+      ]
+    },
+    {
+      "id": "s3l-02", "titleZh": "看展览改个时间", "tag": "register",
+      "lines": [
+        { "speaker": "Anna", "en": "Mia, there's a new art exhibition at the museum. Would you like to go with me on Friday evening?", "say": null },
+        { "speaker": "Mia", "en": "Oh, I'd love to, but I'm afraid I can't. I'm working at the hospital on Friday night.", "say": null },
+        { "speaker": "Anna", "en": "That's too bad. What about Saturday? The museum is open until nine.", "say": null },
+        { "speaker": "Mia", "en": "Saturday is better. But I'm meeting my cousin for lunch, so can we go after four?", "say": null },
+        { "speaker": "Anna", "en": "Sure. Let's meet in front of the museum at four thirty.", "say": null },
+        { "speaker": "Mia", "en": "Great. Do we need tickets?", "say": null },
+        { "speaker": "Anna", "en": "No, we don't. On the weekend, you don't have to pay.", "say": null },
+        { "speaker": "Mia", "en": "Perfect. I'm really looking forward to it.", "say": null }
+      ],
+      "questions": [
+        { "id": "s3l-02-q1", "type": "choice", "promptZh": "Mia 为什么星期五不能去？", "options": ["她要和表亲吃午饭", "她不喜欢看展览", "她星期五晚上要在医院上班"], "answer": 2, "explainZh": "Mia 说：I'm afraid I can't. I'm working at the hospital on Friday night. 先用 I'm afraid I can't 婉拒，再说理由。和表亲（cousin）吃午饭是星期六的事。" },
+        { "id": "s3l-02-q2", "type": "cloze", "sentence": "Anna and Mia are meeting in front of the museum at four ___.", "answers": ["thirty", "30"], "explainZh": "Anna 说：Let's meet in front of the museum at four thirty. four thirty 就是 4:30。" },
+        { "id": "s3l-02-q3", "type": "choice", "promptZh": "展览的门票怎么办？", "options": ["要提前在网上买", "不用买，周末不用花钱", "在门口买，比较贵"], "answer": 1, "explainZh": "Mia 问 Do we need tickets?，Anna 说：No, we don't. On the weekend, you don't have to pay. don't have to pay 是「不用付钱」。" }
+      ]
+    },
+    {
+      "id": "s3l-03", "titleZh": "出差的日程", "tag": "future",
+      "lines": [
+        { "speaker": "Anna", "en": "Lee, do you have a minute? Let's look at your schedule for next week.", "say": null },
+        { "speaker": "Lee", "en": "Sure. Let me check my calendar.", "say": null },
+        { "speaker": "Anna", "en": "Your flight to San Francisco is on Thursday, May 15, right?", "say": "Your flight to San Francisco is on Thursday, May fifteenth, right?" },
+        { "speaker": "Lee", "en": "Yes. It leaves at 10:15 in the morning.", "say": "Yes. It leaves at ten fifteen in the morning." },
+        { "speaker": "Anna", "en": "Good. The conference is on Friday and Saturday. On Saturday afternoon, there's another meeting, but you don't have to go. You can go sightseeing instead.", "say": null },
+        { "speaker": "Lee", "en": "Great. Then I'm going to look around the city.", "say": null },
+        { "speaker": "Anna", "en": "And you're meeting the client on Monday morning. Tom is going to take you to the client's office.", "say": null },
+        { "speaker": "Lee", "en": "OK. And my flight back is on Monday afternoon, right?", "say": null },
+        { "speaker": "Anna", "en": "That's right. It's going to be a busy trip!", "say": null }
+      ],
+      "questions": [
+        { "id": "s3l-03-q1", "type": "cloze", "sentence": "Lee is meeting the ___ on Monday morning.", "answers": ["client"], "explainZh": "Anna 说：And you're meeting the client on Monday morning. 用现在进行时说已经约好的事。" },
+        { "id": "s3l-03-q2", "type": "choice", "promptZh": "星期六下午 Lee 打算做什么？", "options": ["在城里四处看看", "去开会", "坐飞机回成都"], "answer": 0, "explainZh": "Anna 说星期六下午还有一个会，but you don't have to go（不是非去不可），You can go sightseeing instead. Lee 说：Then I'm going to look around the city." },
+        { "id": "s3l-03-q3", "type": "choice", "promptZh": "Lee 什么时候坐飞机回来？", "options": ["五月十五日上午", "星期六下午", "星期一下午"], "answer": 2, "explainZh": "Lee 问 And my flight back is on Monday afternoon, right?，Anna 说 That's right.。五月十五日（星期四）是他去旧金山的日子。" }
+      ]
+    },
+    {
+      "id": "s3l-04", "titleZh": "挑一部新手机", "tag": "comparison",
+      "lines": [
+        { "speaker": "Shop assistant", "en": "Hi. Can I help you?", "say": null },
+        { "speaker": "Nina", "en": "Yes, I'm looking for a new phone. What's the difference between these two?", "say": null },
+        { "speaker": "Shop assistant", "en": "This one is newer, and the screen is bigger. But that one is lighter.", "say": null },
+        { "speaker": "Nina", "en": "Which one has a better battery?", "say": null },
+        { "speaker": "Shop assistant", "en": "This one. It's much better. You only have to charge it every two days.", "say": null },
+        { "speaker": "Nina", "en": "How much is it?", "say": null },
+        { "speaker": "Shop assistant", "en": "It's $499. That one is $350, so it's cheaper.", "say": "It's four hundred and ninety-nine dollars. That one is three hundred and fifty dollars, so it's cheaper." },
+        { "speaker": "Nina", "en": "Well, I watch a lot of videos, so a big screen is important for me. I'll take the new one.", "say": null }
+      ],
+      "questions": [
+        { "id": "s3l-04-q1", "type": "choice", "promptZh": "哪一部手机比较轻？", "options": ["新的那部", "350 美元的那部", "两部一样轻"], "answer": 1, "explainZh": "店员说：This one is newer… But that one is lighter. 后来又说 That one is $350, so it's cheaper. 便宜的那部（that one）更轻。" },
+        { "id": "s3l-04-q2", "type": "cloze", "sentence": "With the new phone, Nina only has to charge it every ___ days.", "answers": ["two", "2"], "explainZh": "店员说新手机的电池好得多：You only have to charge it every two days. 两天充一次电就行。" },
+        { "id": "s3l-04-q3", "type": "choice", "promptZh": "Nina 为什么买新的那部？", "options": ["它更便宜", "它更轻", "她常看视频，大屏幕对她很重要"], "answer": 2, "explainZh": "Nina 说：I watch a lot of videos, so a big screen is important for me. 新手机的屏幕更大，所以她说 I'll take the new one." }
+      ]
+    },
+    {
+      "id": "s3l-05", "titleZh": "周末聚餐选饭馆", "tag": "comparison",
+      "lines": [
+        { "speaker": "Ben", "en": "Anna, where should we have dinner with Mia on Saturday?", "say": null },
+        { "speaker": "Anna", "en": "Let me look at the reviews. The hot pot place on Green Street is the most popular.", "say": null },
+        { "speaker": "Ben", "en": "Yes, but it's also the most expensive, and you always have to wait in line.", "say": null },
+        { "speaker": "Anna", "en": "What about the small restaurant near the office? It's the cheapest.", "say": null },
+        { "speaker": "Ben", "en": "It's cheap, but it's really small and noisy.", "say": null },
+        { "speaker": "Anna", "en": "Then let's try the new restaurant by the river. The reviews say the service is great, and the portions are huge.", "say": null },
+        { "speaker": "Ben", "en": "Does it have vegetarian food? Mia doesn't eat much meat.", "say": null },
+        { "speaker": "Anna", "en": "Yes, a lot. And it's quieter than the other two.", "say": null },
+        { "speaker": "Ben", "en": "Perfect. I'll make a reservation for Saturday.", "say": null }
+      ],
+      "questions": [
+        { "id": "s3l-05-q1", "type": "choice", "promptZh": "Green Street 的火锅店怎么样？", "options": ["最受欢迎，可是最贵，还总要排队", "最便宜，可是又小又吵", "服务好，分量大"], "answer": 0, "explainZh": "Anna 说它 the most popular，Ben 说：it's also the most expensive, and you always have to wait in line. 又小又吵的是公司附近的那家小饭馆。" },
+        { "id": "s3l-05-q2", "type": "cloze", "sentence": "Mia doesn't eat much ___.", "answers": ["meat"], "explainZh": "Ben 问那家店有没有素菜，因为 Mia doesn't eat much meat.（Mia 不怎么吃肉）。" },
+        { "id": "s3l-05-q3", "type": "choice", "promptZh": "他们最后选了哪一家？", "options": ["公司附近的小饭馆", "河边的新餐厅", "Green Street 的火锅店"], "answer": 1, "explainZh": "Anna 说 let's try the new restaurant by the river：评价说服务好、分量大，素菜很多，而且 quieter than the other two。Ben 说 Perfect，要去订位。" }
+      ]
+    },
+    {
+      "id": "s3l-06", "titleZh": "旧金山和成都", "tag": "comparison",
+      "lines": [
+        { "speaker": "Mia", "en": "Tom, how do you like Chengdu? Is it very different from San Francisco?", "say": null },
+        { "speaker": "Tom", "en": "Yes, it is. Chengdu is much bigger. It has a population of about twenty million.", "say": null },
+        { "speaker": "Mia", "en": "Really? And San Francisco?", "say": null },
+        { "speaker": "Tom", "en": "It's a lot smaller, and it isn't as busy as Chengdu.", "say": null },
+        { "speaker": "Mia", "en": "What about the weather?", "say": null },
+        { "speaker": "Tom", "en": "San Francisco isn't as hot as Chengdu in the summer. It's windy, and the nights are cold.", "say": null },
+        { "speaker": "Mia", "en": "Is it as cheap as Chengdu?", "say": null },
+        { "speaker": "Tom", "en": "No, it's much more expensive. A small apartment there costs a lot of money.", "say": null },
+        { "speaker": "Mia", "en": "And the food? Which city has better food?", "say": null },
+        { "speaker": "Tom", "en": "Chengdu, of course! The food here is spicier, but I love it.", "say": null }
+      ],
+      "questions": [
+        { "id": "s3l-06-q1", "type": "choice", "promptZh": "关于两个城市的大小，Tom 说了什么？", "options": ["成都大得多，有大约两千万人", "旧金山比成都大", "两个城市差不多大"], "answer": 0, "explainZh": "Tom 说：Chengdu is much bigger. It has a population of about twenty million. 旧金山 a lot smaller。" },
+        { "id": "s3l-06-q2", "type": "choice", "promptZh": "夏天旧金山的天气怎么样？", "options": ["和成都一样热", "比成都热", "没有成都热，比较凉快"], "answer": 2, "explainZh": "Tom 说：San Francisco isn't as hot as Chengdu in the summer. It's windy, and the nights are cold. not as hot as 是「没有……那么热」。" },
+        { "id": "s3l-06-q3", "type": "cloze", "sentence": "Tom says San Francisco is much more ___ than Chengdu.", "answers": ["expensive"], "explainZh": "Mia 问 Is it as cheap as Chengdu?（和成都一样便宜吗？），Tom 说：No, it's much more expensive. expensive 是长词，比较级用 more expensive。" }
+      ]
+    },
+    {
+      "id": "s3l-07", "titleZh": "买运动鞋", "tag": "comparison",
+      "lines": [
+        { "speaker": "Shop assistant", "en": "Hi there. Are you looking for anything special?", "say": null },
+        { "speaker": "Mia", "en": "Yes, I need some sneakers for the gym. Could I see those, please?", "say": null },
+        { "speaker": "Shop assistant", "en": "The white ones or the black ones?", "say": null },
+        { "speaker": "Mia", "en": "The white ones, please.", "say": null },
+        { "speaker": "Shop assistant", "en": "Here you are. They're very light and comfortable.", "say": null },
+        { "speaker": "Mia", "en": "They're nice, but they're $120. Do you have any cheaper ones?", "say": "They're nice, but they're a hundred and twenty dollars. Do you have any cheaper ones?" },
+        { "speaker": "Shop assistant", "en": "These gray ones are $80. They aren't as light as the white ones, but they're stronger.", "say": "These gray ones are eighty dollars. They aren't as light as the white ones, but they're stronger." },
+        { "speaker": "Mia", "en": "I go to the gym four times a week, so I need strong ones. I'll take the gray ones.", "say": null }
+      ],
+      "questions": [
+        { "id": "s3l-07-q1", "type": "choice", "promptZh": "Mia 买运动鞋做什么？", "options": ["送给朋友", "去健身房穿", "去爬山穿"], "answer": 1, "explainZh": "Mia 说：I need some sneakers for the gym. 她一周去四次健身房。" },
+        { "id": "s3l-07-q2", "type": "cloze", "sentence": "The gray sneakers cost ___ dollars.", "answers": ["80", "eighty"], "explainZh": "店员说：These gray ones are $80.（读作 eighty dollars）。白色的那双是 $120。" },
+        { "id": "s3l-07-q3", "type": "choice", "promptZh": "灰色的鞋和白色的比，怎么样？", "options": ["没有白色的轻，但更结实", "比白色的轻", "比白色的贵"], "answer": 0, "explainZh": "店员说：They aren't as light as the white ones, but they're stronger. Mia 要常去健身房，需要结实的鞋，所以买了灰色的。" }
+      ]
+    },
+    {
+      "id": "s3l-08", "titleZh": "信号不好的电话", "tag": "register",
+      "lines": [
+        { "speaker": "Tom", "en": "Hello, this is Tom. Is this Lee?", "say": null },
+        { "speaker": "Lee", "en": "Yes, speaking. Hi, Tom!", "say": null },
+        { "speaker": "Tom", "en": "I'm calling about the conference next month. Can you hear me?", "say": null },
+        { "speaker": "Lee", "en": "Sorry, I didn't catch that. The signal isn't very good. Could you speak up, please?", "say": null },
+        { "speaker": "Tom", "en": "Sure. The conference starts at nine in the morning, not ten.", "say": null },
+        { "speaker": "Lee", "en": "Got it. Nine o'clock. Thanks for telling me.", "say": null },
+        { "speaker": "Tom", "en": "No problem. I have to go now, but I'll send you an email with the details tonight.", "say": null },
+        { "speaker": "Lee", "en": "Great. Talk to you soon.", "say": null }
+      ],
+      "questions": [
+        { "id": "s3l-08-q1", "type": "choice", "promptZh": "Lee 为什么请 Tom 说大声一点？", "options": ["Tom 说得太快", "Lee 旁边太吵", "信号不好，他没听清"], "answer": 2, "explainZh": "Lee 说：Sorry, I didn't catch that. The signal isn't very good. Could you speak up, please? 信号不好，没听清，所以请对方大声一点。" },
+        { "id": "s3l-08-q2", "type": "choice", "promptZh": "会议几点开始？", "options": ["早上九点", "早上十点", "晚上九点"], "answer": 0, "explainZh": "Tom 说：The conference starts at nine in the morning, not ten. 是早上九点，不是十点。" },
+        { "id": "s3l-08-q3", "type": "cloze", "sentence": "Tonight, Tom is going to send Lee an ___ with the details.", "answers": ["email"], "explainZh": "Tom 说：I'll send you an email with the details tonight. 他今晚给 Lee 发邮件，写清楚细节。" }
+      ]
+    },
+    {
+      "id": "s3l-09", "titleZh": "打电话订房间", "tag": "question",
+      "lines": [
+        { "speaker": "Kate", "en": "Good morning, Park Hotel. This is Kate speaking.", "say": null },
+        { "speaker": "Anna", "en": "Hi. I'd like to book a single room for June 8 and 9. Do you have any rooms available?", "say": "Hi. I'd like to book a single room for June eighth and ninth. Do you have any rooms available?" },
+        { "speaker": "Kate", "en": "Let me check. I'm sorry, we're fully booked on June 8. But we have a room from June 9 to June 11.", "say": "Let me check. I'm sorry, we're fully booked on June eighth. But we have a room from June ninth to June eleventh." },
+        { "speaker": "Anna", "en": "OK, that's fine. I can change my plans. How much is it per night?", "say": null },
+        { "speaker": "Kate", "en": "It's $140, and that includes breakfast.", "say": "It's a hundred and forty dollars, and that includes breakfast." },
+        { "speaker": "Anna", "en": "Great. What time is check-in?", "say": null },
+        { "speaker": "Kate", "en": "Check-in is at three, and you have to check out before eleven.", "say": null },
+        { "speaker": "Anna", "en": "And how far is the hotel from the airport?", "say": null },
+        { "speaker": "Kate", "en": "It's about thirty minutes by taxi.", "say": null }
+      ],
+      "questions": [
+        { "id": "s3l-09-q1", "type": "choice", "promptZh": "Anna 为什么改了日期？", "options": ["六月八日那天房价太贵", "酒店六月八日已经订满了", "她六月八日要开会"], "answer": 1, "explainZh": "Kate 说：I'm sorry, we're fully booked on June 8. fully booked 是「订满了」，所以 Anna 说 I can change my plans." },
+        { "id": "s3l-09-q2", "type": "cloze", "sentence": "Check-in is at ___.", "answers": ["three", "3"], "explainZh": "Anna 问 What time is check-in?，Kate 说：Check-in is at three. 退房要在十一点以前。" },
+        { "id": "s3l-09-q3", "type": "choice", "promptZh": "每晚 140 美元的房价包括什么？", "options": ["包括早餐", "包括机场接送", "什么都不包括"], "answer": 0, "explainZh": "Kate 说：It's $140, and that includes breakfast. include 是「包括」。" }
+      ]
+    },
+    {
+      "id": "s3l-10", "titleZh": "出差第一天", "tag": "past-continuous",
+      "lines": [
+        { "speaker": "Ben", "en": "Welcome back, Lee! How was San Francisco?", "say": null },
+        { "speaker": "Lee", "en": "It was great, but the first day was really long.", "say": null },
+        { "speaker": "Ben", "en": "Why? What happened?", "say": null },
+        { "speaker": "Lee", "en": "While I was looking for Tom's coworker at baggage claim, my phone ran out of battery.", "say": null },
+        { "speaker": "Ben", "en": "Oh no. So how did you call Tom?", "say": null },
+        { "speaker": "Lee", "en": "I didn't. I was walking to the door when a man said, \"Excuse me, are you Lee?\" It was Tom's boss!", "say": null },
+        { "speaker": "Ben", "en": "That's lucky!", "say": null },
+        { "speaker": "Lee", "en": "Yes. He drove me to the hotel. But when we got there, it was raining hard, and I didn't have an umbrella.", "say": null },
+        { "speaker": "Ben", "en": "Did you get wet?", "say": null },
+        { "speaker": "Lee", "en": "Very wet!", "say": null }
+      ],
+      "questions": [
+        { "id": "s3l-10-q1", "type": "choice", "promptZh": "Lee 的手机什么时候没电了？", "options": ["在飞机上的时候", "到了酒店以后", "他在行李提取处找 Tom 的同事的时候"], "answer": 2, "explainZh": "Lee 说：While I was looking for Tom's coworker at baggage claim, my phone ran out of battery. while 后面是正在进行的事（在行李提取处找人），这时发生了另一件事（手机没电）。" },
+        { "id": "s3l-10-q2", "type": "choice", "promptZh": "谁开车送 Lee 去酒店？", "options": ["Tom 的老板", "Tom", "出租车司机"], "answer": 0, "explainZh": "Lee 往门口走的时候，一个人问他是不是 Lee，It was Tom's boss! 后来 He drove me to the hotel." },
+        { "id": "s3l-10-q3", "type": "cloze", "sentence": "When Lee got to the hotel, it was ___ hard.", "answers": ["raining"], "explainZh": "Lee 说：When we got there, it was raining hard, and I didn't have an umbrella. 到的时候正在下大雨，用过去进行时 was raining。" }
+      ]
+    },
+    {
+      "id": "s3l-11", "titleZh": "糟糕的一天", "tag": "past-continuous",
+      "lines": [
+        { "speaker": "Anna", "en": "Nina, you look tired. Are you OK?", "say": null },
+        { "speaker": "Nina", "en": "I'm fine, but yesterday was a bad day. I was riding my bike to class when it started to rain.", "say": null },
+        { "speaker": "Anna", "en": "Oh no! Did you have an umbrella?", "say": null },
+        { "speaker": "Nina", "en": "No, I didn't. So I stopped at a coffee shop and waited.", "say": null },
+        { "speaker": "Anna", "en": "Good idea.", "say": null },
+        { "speaker": "Nina", "en": "While I was waiting, I read my notes for the exam. Then I looked at the time. I was late for class!", "say": null },
+        { "speaker": "Anna", "en": "What did your teacher say?", "say": null },
+        { "speaker": "Nina", "en": "Nothing! When I got there, the teacher wasn't there. His train was late, too.", "say": null }
+      ],
+      "questions": [
+        { "id": "s3l-11-q1", "type": "choice", "promptZh": "Nina 骑车去上课的路上，发生了什么？", "options": ["她的自行车坏了", "开始下雨了", "她遇到了老师"], "answer": 1, "explainZh": "Nina 说：I was riding my bike to class when it started to rain. 她正骑着车，突然下起雨来。" },
+        { "id": "s3l-11-q2", "type": "cloze", "sentence": "Nina waited at a coffee ___.", "answers": ["shop"], "explainZh": "Nina 没带伞，So I stopped at a coffee shop and waited. 她在一家咖啡店里等雨停。" },
+        { "id": "s3l-11-q3", "type": "choice", "promptZh": "Nina 到了以后，老师为什么不在？", "options": ["老师的火车也晚点了", "老师生病了", "那天不上课"], "answer": 0, "explainZh": "Nina 说：When I got there, the teacher wasn't there. His train was late, too. 老师坐的火车也晚了。" }
+      ]
+    },
+    {
+      "id": "s3l-12", "titleZh": "在机场办登机", "tag": "question",
+      "lines": [
+        { "speaker": "Clerk", "en": "Good morning. Where are you flying today?", "say": null },
+        { "speaker": "Lee", "en": "To San Francisco. Here's my passport.", "say": null },
+        { "speaker": "Clerk", "en": "Thank you. Would you like a window seat or an aisle seat?", "say": null },
+        { "speaker": "Lee", "en": "An aisle seat, please. It's a long flight, and I want to walk around.", "say": null },
+        { "speaker": "Clerk", "en": "OK. Do you have any bags to check?", "say": null },
+        { "speaker": "Lee", "en": "Just this suitcase. The small one is my carry-on.", "say": null },
+        { "speaker": "Clerk", "en": "Here's your boarding pass. Your flight leaves from Gate 12 at 10:15.", "say": "Here's your boarding pass. Your flight leaves from Gate twelve at ten fifteen." },
+        { "speaker": "Lee", "en": "Thanks. Is the flight on time?", "say": null },
+        { "speaker": "Clerk", "en": "I'm afraid there's a short delay. It's leaving at 10:40 now.", "say": "I'm afraid there's a short delay. It's leaving at ten forty now." }
+      ],
+      "questions": [
+        { "id": "s3l-12-q1", "type": "choice", "promptZh": "Lee 要了什么座位？为什么？", "options": ["靠窗的座位，因为想看外面", "靠过道的座位，因为想走动走动", "靠过道的座位，因为想早点下飞机"], "answer": 1, "explainZh": "Lee 说：An aisle seat, please. It's a long flight, and I want to walk around. aisle seat 是靠过道的座位。" },
+        { "id": "s3l-12-q2", "type": "cloze", "sentence": "Lee's flight leaves from Gate ___.", "answers": ["12", "twelve"], "explainZh": "工作人员说：Your flight leaves from Gate 12（读作 Gate twelve）。" },
+        { "id": "s3l-12-q3", "type": "choice", "promptZh": "航班准时吗？", "options": ["准时，十点十五分起飞", "取消了", "晚一点，现在十点四十分起飞"], "answer": 2, "explainZh": "工作人员说：I'm afraid there's a short delay. It's leaving at 10:40 now. delay 是「晚点」，原来是 10:15。" }
+      ]
+    },
+    {
+      "id": "s3l-13", "titleZh": "Nina 去看病", "tag": "modal",
+      "lines": [
+        { "speaker": "Doctor", "en": "Hello, Nina. What's the problem?", "say": null },
+        { "speaker": "Nina", "en": "I have a sore throat and a bad cough. And last night I had a fever.", "say": null },
+        { "speaker": "Doctor", "en": "When did it start?", "say": null },
+        { "speaker": "Nina", "en": "On Sunday. I was running in the park when it started to rain.", "say": null },
+        { "speaker": "Doctor", "en": "Let me take your temperature. It's a little high. I think it's the flu.", "say": null },
+        { "speaker": "Nina", "en": "Should I take some medicine?", "say": null },
+        { "speaker": "Doctor", "en": "Yes. Take these pills three times a day, after meals. And you should drink a lot of water.", "say": null },
+        { "speaker": "Nina", "en": "Can I go to work tomorrow?", "say": null },
+        { "speaker": "Doctor", "en": "No, you shouldn't. Stay home and get some rest for two or three days.", "say": null }
+      ],
+      "questions": [
+        { "id": "s3l-13-q1", "type": "cloze", "sentence": "The doctor thinks Nina has the ___.", "answers": ["flu"], "explainZh": "医生量完体温说：I think it's the flu. flu 是「流感」。" },
+        { "id": "s3l-13-q2", "type": "choice", "promptZh": "药怎么吃？", "options": ["一天两次，饭前吃", "一天三次，饭后吃", "睡觉前吃一次"], "answer": 1, "explainZh": "医生说：Take these pills three times a day, after meals. three times a day 是「一天三次」，after meals 是「饭后」。" },
+        { "id": "s3l-13-q3", "type": "choice", "promptZh": "明天 Nina 可以去上班吗？", "options": ["不应该去，要在家休息两三天", "可以去，但要多喝水", "可以去，但只上半天"], "answer": 0, "explainZh": "Nina 问 Can I go to work tomorrow?，医生说：No, you shouldn't. Stay home and get some rest for two or three days." }
+      ]
+    },
+    {
+      "id": "s3l-14", "titleZh": "健身房的规定", "tag": "modal",
+      "lines": [
+        { "speaker": "Receptionist", "en": "Hi, welcome to the gym. Is this your first time here?", "say": null },
+        { "speaker": "Nina", "en": "Yes, I'm a new member. Do I have to bring my own towel?", "say": null },
+        { "speaker": "Receptionist", "en": "No, you don't have to. There are towels in the locker room.", "say": null },
+        { "speaker": "Nina", "en": "Great. Can I use my phone in the locker room?", "say": null },
+        { "speaker": "Receptionist", "en": "No, you can't. That's the rule here.", "say": null },
+        { "speaker": "Nina", "en": "OK. Do I have to make an appointment for the machines?", "say": null },
+        { "speaker": "Receptionist", "en": "No, you don't. But you have to make an appointment for a class with a trainer.", "say": null },
+        { "speaker": "Nina", "en": "Do I have to pay for that?", "say": null },
+        { "speaker": "Receptionist", "en": "Not for the first class. After that, it's $30 a class.", "say": "Not for the first class. After that, it's thirty dollars a class." }
+      ],
+      "questions": [
+        { "id": "s3l-14-q1", "type": "choice", "promptZh": "关于毛巾，前台怎么说？", "options": ["必须自己带", "要另外买", "不用自己带，更衣室里有"], "answer": 2, "explainZh": "前台说：No, you don't have to. There are towels in the locker room. don't have to 是「不必」，不是「不许」。" },
+        { "id": "s3l-14-q2", "type": "choice", "promptZh": "在更衣室里可以用手机吗？", "options": ["不可以，这是规定", "可以", "只能打电话"], "answer": 0, "explainZh": "前台说：No, you can't. That's the rule here. 这里的 can't 是「不许」。" },
+        { "id": "s3l-14-q3", "type": "cloze", "sentence": "After the first class, a class with a trainer is ___ dollars.", "answers": ["30", "thirty"], "explainZh": "Nina 问上教练课要不要付钱，前台说：Not for the first class. After that, it's $30 a class.（读作 thirty dollars）。第一节课不用付钱，以后每节三十美元。" }
+      ]
+    },
+    {
+      "id": "s3l-15", "titleZh": "约好去跑步", "tag": "conditional",
+      "lines": [
+        { "speaker": "Ben", "en": "Tom, I'm going to run in the park on Saturday morning. Would you like to come?", "say": null },
+        { "speaker": "Tom", "en": "Sure. But the forecast says it's going to rain on Saturday.", "say": null },
+        { "speaker": "Ben", "en": "If it rains, we'll go on Sunday instead.", "say": null },
+        { "speaker": "Tom", "en": "OK. What time do you want to start?", "say": null },
+        { "speaker": "Ben", "en": "At seven. If we start early, it won't be too hot.", "say": null },
+        { "speaker": "Tom", "en": "Seven? I'm not a morning person!", "say": null },
+        { "speaker": "Ben", "en": "Don't worry. I'll call you when I get up.", "say": null },
+        { "speaker": "Tom", "en": "Thanks. And if I'm late, please don't wait for me.", "say": null }
+      ],
+      "questions": [
+        { "id": "s3l-15-q1", "type": "choice", "promptZh": "如果星期六下雨，他们怎么办？", "options": ["下午再去", "改到星期天去", "去健身房跑"], "answer": 1, "explainZh": "Ben 说：If it rains, we'll go on Sunday instead. if 从句用一般现在时 rains，结果用 will。" },
+        { "id": "s3l-15-q2", "type": "cloze", "sentence": "Ben wants to start at ___ in the morning.", "answers": ["seven", "7"], "explainZh": "Ben 说：At seven. If we start early, it won't be too hot. 早点出发就不会太热。" },
+        { "id": "s3l-15-q3", "type": "choice", "promptZh": "Ben 起床以后会做什么？", "options": ["给 Tom 打电话", "去 Tom 家接他", "自己先跑"], "answer": 0, "explainZh": "Ben 说：I'll call you when I get up. when 从句说将来的事也用一般现在时 get up。" }
+      ]
+    },
+    {
+      "id": "s3l-16", "titleZh": "新项目的分工", "tag": "verb-pattern",
+      "lines": [
+        { "speaker": "Anna", "en": "Tom, do you have a minute? I need to talk to you about the new project.", "say": null },
+        { "speaker": "Tom", "en": "Sure. What is it?", "say": null },
+        { "speaker": "Anna", "en": "The client wants to see the first design by Friday. Do you mind working late on Thursday?", "say": null },
+        { "speaker": "Tom", "en": "Not at all. I enjoy working on designs.", "say": null },
+        { "speaker": "Anna", "en": "Thanks. Lee is in charge of the report, so you don't have to write it.", "say": null },
+        { "speaker": "Tom", "en": "Good. Who's going to do the presentation?", "say": null },
+        { "speaker": "Anna", "en": "I am. Could you help me with the slides?", "say": null },
+        { "speaker": "Tom", "en": "Of course. Let's finish them before the meeting on Friday morning.", "say": null }
+      ],
+      "questions": [
+        { "id": "s3l-16-q1", "type": "choice", "promptZh": "客户想什么时候看到第一版设计？", "options": ["星期四", "下个星期一", "星期五以前"], "answer": 2, "explainZh": "Anna 说：The client wants to see the first design by Friday. by Friday 是「星期五以前」。所以她问 Tom 星期四能不能加班。" },
+        { "id": "s3l-16-q2", "type": "cloze", "sentence": "Tom doesn't mind working ___ on Thursday.", "answers": ["late"], "explainZh": "Anna 问 Do you mind working late on Thursday?，Tom 说 Not at all.（一点也不介意）。别照中文答 Yes，那是「介意」。" },
+        { "id": "s3l-16-q3", "type": "choice", "promptZh": "谁负责写报告？", "options": ["Tom", "Lee", "Anna"], "answer": 1, "explainZh": "Anna 说：Lee is in charge of the report, so you don't have to write it. in charge of 是「负责」。Anna 自己做汇报。" }
+      ]
+    },
+    {
+      "id": "s3l-17", "titleZh": "Tom 在成都的生活", "tag": "article",
+      "lines": [
+        { "speaker": "Mia", "en": "So, Tom, how do you get to work here in Chengdu?", "say": null },
+        { "speaker": "Tom", "en": "I go to work by subway. It only takes twenty minutes.", "say": null },
+        { "speaker": "Mia", "en": "That's not bad. Do you have lunch at work?", "say": null },
+        { "speaker": "Tom", "en": "Yes, I usually eat in the cafeteria with Lee. The food is cheap, and it's pretty good.", "say": null },
+        { "speaker": "Mia", "en": "What do you do after work?", "say": null },
+        { "speaker": "Tom", "en": "On Tuesdays and Thursdays, I go to class. I'm learning Chinese.", "say": null },
+        { "speaker": "Mia", "en": "Really? How is it going?", "say": null },
+        { "speaker": "Tom", "en": "It's hard, but I'm making progress. After class, I'm always tired, so I go to bed early.", "say": null }
+      ],
+      "questions": [
+        { "id": "s3l-17-q1", "type": "choice", "promptZh": "Tom 怎么去上班？", "options": ["骑自行车", "坐公交车", "坐地铁"], "answer": 2, "explainZh": "Tom 说：I go to work by subway. by subway 是「坐地铁」，固定说法里不加 the。" },
+        { "id": "s3l-17-q2", "type": "cloze", "sentence": "Tom usually has lunch in the ___ with Lee.", "answers": ["cafeteria"], "explainZh": "Tom 说：I usually eat in the cafeteria with Lee. cafeteria 是公司的食堂。" },
+        { "id": "s3l-17-q3", "type": "choice", "promptZh": "Tom 星期二和星期四下班以后做什么？", "options": ["去上中文课", "去健身房", "和 Lee 吃晚饭"], "answer": 0, "explainZh": "Tom 说：On Tuesdays and Thursdays, I go to class. I'm learning Chinese. go to class 是「去上课」。" }
+      ]
+    },
+    {
+      "id": "s3l-18", "titleZh": "聚会上的人", "tag": "relative",
+      "lines": [
+        { "speaker": "Mia", "en": "Anna, who's the man who's standing next to Ben?", "say": null },
+        { "speaker": "Anna", "en": "The tall man with the beard? That's Sam. He's the cook who opened Sam's Kitchen, the small coffee shop.", "say": null },
+        { "speaker": "Mia", "en": "Oh, I love that place! And who's the woman who's talking to Tom?", "say": null },
+        { "speaker": "Anna", "en": "The one with the curly hair? That's Kate. She works at a hotel in San Francisco.", "say": null },
+        { "speaker": "Mia", "en": "Is she here on vacation?", "say": null },
+        { "speaker": "Anna", "en": "Yes. She's visiting Tom for a week. They're old friends.", "say": null },
+        { "speaker": "Mia", "en": "She looks really friendly.", "say": null },
+        { "speaker": "Anna", "en": "She is. She's very outgoing, and she's funny. Come on, I'll introduce you.", "say": null }
+      ],
+      "questions": [
+        { "id": "s3l-18-q1", "type": "choice", "promptZh": "站在 Ben 旁边的男人是谁？", "options": ["Tom，Lee 的同事", "Sam，开了 Sam's Kitchen 咖啡馆的厨师", "Kate 的哥哥"], "answer": 1, "explainZh": "Anna 说：That's Sam. He's the cook who opened Sam's Kitchen, the small coffee shop. who 从句说明他是哪个厨师。" },
+        { "id": "s3l-18-q2", "type": "cloze", "sentence": "Kate has ___ hair.", "answers": ["curly"], "explainZh": "Anna 说：The one with the curly hair? That's Kate. curly 是「卷的」。" },
+        { "id": "s3l-18-q3", "type": "choice", "promptZh": "Anna 最后要做什么？", "options": ["带 Mia 去那家咖啡馆", "给 Kate 打电话", "把 Mia 介绍给 Kate"], "answer": 2, "explainZh": "Anna 说：Come on, I'll introduce you. 她要带 Mia 过去，介绍她和 Kate 认识。" }
+      ]
+    },
+    {
+      "id": "s3l-19", "titleZh": "周末爬山看天气", "tag": "future",
+      "lines": [
+        { "speaker": "Nina", "en": "Ben, are we still going to the mountain on Saturday?", "say": null },
+        { "speaker": "Ben", "en": "I'm not sure. I looked at the forecast this morning. It'll probably rain on Saturday.", "say": null },
+        { "speaker": "Nina", "en": "Oh no. What about Sunday?", "say": null },
+        { "speaker": "Ben", "en": "Sunday will probably be sunny, but it could be cold at the top.", "say": null },
+        { "speaker": "Nina", "en": "Then let's go on Sunday. I'll bring a warm jacket.", "say": null },
+        { "speaker": "Ben", "en": "Good idea. The path could be slippery after the rain, so wear good shoes.", "say": null },
+        { "speaker": "Nina", "en": "Should we take the cable car to the top?", "say": null },
+        { "speaker": "Ben", "en": "Let's walk up and take the cable car down. We'll probably be tired by then.", "say": null }
+      ],
+      "questions": [
+        { "id": "s3l-19-q1", "type": "choice", "promptZh": "星期六的天气会怎么样？", "options": ["可能会下雨", "一定是晴天", "可能会下雪"], "answer": 0, "explainZh": "Ben 说：It'll probably rain on Saturday. will probably 是「很可能会」，所以他们改到星期天。" },
+        { "id": "s3l-19-q2", "type": "cloze", "sentence": "Nina is going to bring a warm ___.", "answers": ["jacket"], "explainZh": "Ben 说山顶可能会冷（it could be cold at the top），Nina 说：I'll bring a warm jacket." },
+        { "id": "s3l-19-q3", "type": "choice", "promptZh": "他们打算怎么上山、怎么下山？", "options": ["坐缆车上去，走下来", "走上去，坐缆车下来", "上山下山都坐缆车"], "answer": 1, "explainZh": "Ben 说：Let's walk up and take the cable car down. 走上去，下山时可能累了，就坐缆车。" }
+      ]
+    },
+    {
+      "id": "s3l-20", "titleZh": "电脑开不了视频会议", "tag": "phrasal-verb",
+      "lines": [
+        { "speaker": "Anna", "en": "Lee, can you help me? My computer isn't working, and I have a video call with the client at ten.", "say": null },
+        { "speaker": "Lee", "en": "Sure. What's the problem?", "say": null },
+        { "speaker": "Anna", "en": "I can't open the video call app.", "say": null },
+        { "speaker": "Lee", "en": "Did you update the app?", "say": null },
+        { "speaker": "Anna", "en": "No, I didn't.", "say": null },
+        { "speaker": "Lee", "en": "Let's update it first. Then turn the computer off and turn it back on.", "say": null },
+        { "speaker": "Anna", "en": "OK. It's working now! But I have to log in again, and I can't remember my password.", "say": null },
+        { "speaker": "Lee", "en": "Don't you keep your passwords in your notebook?", "say": null },
+        { "speaker": "Anna", "en": "Yes, here it is. Thanks, Lee. I owe you one.", "say": null },
+        { "speaker": "Lee", "en": "No problem. And back up your files today, just in case.", "say": null }
+      ],
+      "questions": [
+        { "id": "s3l-20-q1", "type": "choice", "promptZh": "Anna 十点要做什么？", "options": ["和客户开视频会议", "去见客户", "买一台新电脑"], "answer": 0, "explainZh": "Anna 说：I have a video call with the client at ten. video call 是「视频通话」。" },
+        { "id": "s3l-20-q2", "type": "choice", "promptZh": "Lee 让 Anna 先做什么？", "options": ["换一个新密码", "更新那个应用，然后关机再开机", "给客户打电话"], "answer": 1, "explainZh": "Lee 说：Let's update it first. Then turn the computer off and turn it back on. turn it back on 是「重新打开」，代词 it 放在 turn 和 back on 中间。" },
+        { "id": "s3l-20-q3", "type": "cloze", "sentence": "Lee says Anna should back up her ___ today.", "answers": ["files"], "explainZh": "Lee 最后说：And back up your files today, just in case. back up 是「备份」，just in case 是「以防万一」。" }
+      ]
+    },
+    {
+      "id": "s3l-21", "titleZh": "在自然公园看小熊猫", "tag": "relative",
+      "lines": [
+        { "speaker": "Nina", "en": "Look, Ben! What's that animal in the tree? Is it a cat?", "say": null },
+        { "speaker": "Ben", "en": "No, it's a red panda. It's an animal that lives in trees and eats bamboo.", "say": null },
+        { "speaker": "Nina", "en": "It's so cute! Are red pandas rare?", "say": null },
+        { "speaker": "Ben", "en": "Yes, they are. There aren't many in the wild.", "say": null },
+        { "speaker": "Nina", "en": "Is this the path that goes to the lake?", "say": null },
+        { "speaker": "Ben", "en": "No, this one goes to the river. The path that goes to the lake is over there, near the bridge.", "say": null },
+        { "speaker": "Nina", "en": "Let's go to the lake first. I want to take some photos of the view.", "say": null },
+        { "speaker": "Ben", "en": "OK. But watch your step. That path is a bit steep.", "say": null }
+      ],
+      "questions": [
+        { "id": "s3l-21-q1", "type": "choice", "promptZh": "小熊猫住在哪里、吃什么？", "options": ["住在河边，吃鱼", "住在树上，吃竹子", "住在地上，吃水果"], "answer": 1, "explainZh": "Ben 说：It's an animal that lives in trees and eats bamboo. that 从句说明这是一种什么样的动物。" },
+        { "id": "s3l-21-q2", "type": "cloze", "sentence": "The path to the lake is near the ___.", "answers": ["bridge"], "explainZh": "Ben 说：The path that goes to the lake is over there, near the bridge. 眼前这条路通到河边，不通到湖边。" },
+        { "id": "s3l-21-q3", "type": "choice", "promptZh": "Nina 为什么想先去湖边？", "options": ["她想拍风景的照片", "那里有更多小熊猫", "那条路不陡"], "answer": 0, "explainZh": "Nina 说：I want to take some photos of the view. view 是「风景」。Ben 还提醒她 That path is a bit steep.（有点陡）。" }
+      ]
+    }
+  ]
+}

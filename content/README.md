@@ -724,7 +724,12 @@ the Map say S4 is being made, like S2 → S3 before M4a.
 (To, Subject, body; draft kept in the run). `checklist` has exactly 8 items; an item with `auto` is decided by
 `lib/writingCheck.js` `checkEmail` (`greeting` greeting line; `closing` closing word + name; `subject` subject present;
 `words` within minWords–maxWords; `mechanics` capitals, `I`, half-width punctuation, final marks) and cannot be ticked by
-hand; the other items are ticked by the learner after comparing with the prompt's three anchors. Points = items met.
+hand; the other items are ticked by the learner after comparing with the prompt's three anchors. Points = items met,
+except that hand-ticked items count only when the email has at least `minWords` words (`lib/gates.js` `scoreEmail`
+returns `short` and marks such items `ticked` but not met; the auto items still count). Each hand-ticked item checks one
+thing (the current bank: `purpose`, `details`, `polite` = polite invite / accept / decline wording, `future` = future
+forms); asking a question back and a friendly last line stay in the prompts and anchors but are not checklist items.
+check-content reports an error when a pass or good anchor is under `minWords` and a warning when it is over `maxWords`.
 
 **Speaking in the gate**: read-aloud sentences use speech recognition when the probe passed (lib/roleplay `matchSpoken`
 score shown per sentence), otherwise record (RecordCompare / MediaRecorder; no microphone: read aloud) and self-check;

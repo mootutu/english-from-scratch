@@ -1,0 +1,153 @@
+{
+  "id": "s3-u3-l2",
+  "stage": 3,
+  "unit": 3,
+  "order": 12,
+  "titleZh": "别忘了订酒店",
+  "titleEn": "Did you remember to book the hotel?",
+  "canDo": [
+    "我能用「动词 + to + 动词原形」说需要、希望、打算、决定、忘了做的事：I need to call the hotel. I forgot to!",
+    "我能先问同事有没有空，再礼貌地请她帮忙：Do you have a minute? Could you help me with my schedule?",
+    "出差前，我能说出要带的东西和要办的事：passport, visa, carry-on, print the schedule。"
+  ],
+  "dialogue": {
+    "titleZh": "出发前一周，星期四下午，在办公室",
+    "lines": [
+      {
+        "speaker": "A", "name": "Lee", "en": "Anna, do you have a minute? Could you help me with my schedule?", "zh": "Anna，你现在有空吗？能帮我看看我的行程安排吗？", "say": null,
+        "alts": ["Anna, do you have a minute? Can you help me with my schedule?", "Anna, do you have a minute? Could you help me with my schedule, please?", "Hi, Anna. Do you have a minute? Could you help me with my schedule?"],
+        "choices": [
+          { "en": "Anna, do you have a minute? Could you help me with my schedule?", "level": "good", "noteZh": "先问 Anna 现在有没有空，再用 Could you…? 请她帮忙，她可以说好，也可以说等一会儿。" },
+          { "en": "Help me with my schedule.", "level": "blunt", "noteZh": "意思对，可是祈使句像在下命令，也没先问 Anna 有没有空。" },
+          { "en": "Anna, do you have a minute? Could I help you with your schedule?", "level": "wrong", "noteZh": "意思反了：Could I help you…? 是你要帮 Anna 安排她的日程，Anna 会以为需要帮忙的是她自己。" }
+        ]
+      },
+      { "speaker": "B", "name": "Anna", "en": "Sure. You're leaving next Thursday, right? Did you remember to book the hotel?", "zh": "当然。你下星期四出发，对吧？你记得订酒店了吗？", "say": null },
+      {
+        "speaker": "A", "name": "Lee", "en": "Oh no, I forgot to! I need to call them today.", "zh": "糟了，我忘了！我今天得给他们打个电话。", "say": null,
+        "alts": ["Oh no, I forgot! I need to call them today.", "Oh no, I forgot to! I need to call the hotel today.", "Oh no, I forgot to book it! I need to call them today."]
+      },
+      { "speaker": "B", "name": "Anna", "en": "Don't worry. There's still time. What about your passport and visa?", "zh": "别担心，还来得及。护照和签证呢？", "say": null },
+      {
+        "speaker": "A", "name": "Lee", "en": "They're ready. And I decided to take only a carry-on, so packing is easy.", "zh": "都准备好了。我还决定只带一个登机箱，所以收拾行李很简单。", "say": null,
+        "alts": ["They're ready. And I decided to take only a carry-on, so I don't need to pack much.", "They're ready. I decided to take only a carry-on, so packing is easy."]
+      },
+      { "speaker": "B", "name": "Anna", "en": "Smart. Are you planning to do anything after the conference?", "zh": "聪明。会议结束以后，你打算做点什么吗？", "say": null },
+      {
+        "speaker": "A", "name": "Lee", "en": "Tom agreed to have dinner with me. I hope to see the city, too.", "zh": "Tom 答应和我一起吃晚饭。我也希望能在城里看看。", "say": null,
+        "alts": ["Yes. Tom agreed to have dinner with me. I hope to see the city, too.", "Tom agreed to have dinner with me, and I hope to see the city, too."]
+      },
+      { "speaker": "B", "name": "Anna", "en": "Here's some advice. It's a long direct flight, so try to sleep on the plane. Then your jet lag won't be so bad.", "zh": "给你个建议：直飞的时间很长，所以在飞机上尽量睡一会儿。这样时差反应就不会那么严重。", "say": null },
+      {
+        "speaker": "A", "name": "Lee", "en": "Thanks, that's really helpful.", "zh": "谢谢，这真有用。", "say": null,
+        "alts": ["Thanks, that's very helpful.", "Thank you, that's really helpful.", "Thanks, Anna. That's really helpful."],
+        "choices": [
+          { "en": "Thanks, that's really helpful.", "level": "good", "noteZh": "先道谢，再说她的建议很有用，Anna 知道你认真听了，会很高兴。" },
+          { "en": "OK.", "level": "blunt", "noteZh": "只说一个 OK.，听起来像没在听，也没谢谢 Anna 的建议。" },
+          { "en": "You're welcome, Anna.", "level": "wrong", "noteZh": "You're welcome. 是别人谢你时说的「不客气」。帮忙的是 Anna，你却说不客气，角色就反了。" }
+        ]
+      },
+      { "speaker": "B", "name": "Anna", "en": "No problem. Now go and call the hotel!", "zh": "不客气。现在快去给酒店打电话吧！", "say": null }
+    ]
+  },
+  "roleplay": {
+    "learner": "A",
+    "sceneZh": "你是 Lee。下星期四你要飞去旧金山出差。星期四下午在办公室，你请同事 Anna 帮你理一理行程，结果发现酒店还没订。",
+    "goalsZh": ["先问 Anna 有没有空，再礼貌地请她帮忙", "用 forgot to / need to 说你忘了订酒店、今天要打电话", "用 decided to / agreed to / hope to 说你的安排和希望", "谢谢 Anna 的建议"]
+  },
+  "newItems": {
+    "A": ["ch_do_you_have_a_minute", "ch_i_forgot_to", "ch_theres_still_time", "lx_passport", "lx_visa", "lx_hope", "lx_agree", "lx_plan_v"],
+    "B": ["lx_pack", "lx_advice", "lx_direct_flight", "lx_jet_lag", "lx_helpful", "lx_print", "lx_abroad", "lx_aisle_seat"]
+  },
+  "grammarCardId": "g_verb_to_do",
+  "pron": {
+    "titleZh": "to 的弱读和句末的强读：I NEED to CALL them. / I forGOT to.",
+    "pointsZh": [
+      "S2 学过 to 的弱读（s2-u3-l1）：夹在两个动词中间的 to 读得又轻又短 /tə/，和前后的词连在一起：I NEED to CALL them. 重音落在 need 和 call 上。",
+      "动词 + to do 的整句节奏：重音落在动词、名词这些实词上，to、the、my 挤在重音中间快快带过：I deCIDed to TAKE a CARry-on. / Did you reMEMber to BOOK the hoTEL?",
+      "新点：后面的动词省掉、to 留在句末时，要读强式 /tuː/，不能吞掉：I forGOT to. / I'd LOVE to. 读成轻轻的 /tə/，听起来像话没说完。",
+      "hope 只有一个音节 /hoʊp/；agree、forget 的重音在后一个音节：aGREE、forGET。"
+    ],
+    "examples": [
+      { "en": "I need to call them.", "ipa": "/aɪ ˈniːd tə ˈkɔːl ðəm/" },
+      { "en": "Did you remember to book the hotel?", "ipa": "/dɪdʒə rɪˈmembər tə ˈbʊk ðə hoʊˈtel/" },
+      { "en": "Oh no, I forgot to!", "ipa": "/oʊ ˈnoʊ | aɪ fərˈɡɑːt tuː/" },
+      { "en": "Try to sleep on the plane.", "ipa": "/ˈtraɪ tə ˈsliːp ɑːn ðə ˈpleɪn/" }
+    ]
+  },
+  "exercises": [
+    { "id": "s3-u3-l2-e1", "day": "A", "type": "listenPick", "itemId": "ch_i_forgot_to", "optionIds": ["ch_i_forgot_to", "ch_i_worked_late", "ch_i_got_home_late", "ch_i_cant_make_it"], "explainZh": "听 I 后面的动词：forgot 是 forget 的过去式，I forgot to. 是「我忘了（做）」。句末的 to 读得很清楚 /tuː/。", "tag": "listening" },
+    { "id": "s3-u3-l2-e2", "day": "A", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "passport", "right": "护照" },
+      { "left": "visa", "right": "签证" },
+      { "left": "hope", "right": "希望" },
+      { "left": "agree", "right": "同意；答应" },
+      { "left": "plan", "right": "计划做；打算做（某事）" }
+    ], "explainZh": "plan 在 S2 学过名词「计划」（make plans）；这里是动词：I'm planning to visit Tom.（我打算去看 Tom。）", "tag": "vocab" },
+    { "id": "s3-u3-l2-e3", "day": "A", "type": "choice", "prompt": "Anna 问你：Did you remember to book the hotel? 你忘了订。你说：", "options": ["Oh no, I forgot to!", "Yes, I remembered.", "Don't worry. There's still time."], "answer": 0, "explainZh": "忘了做就说 I forgot to!，book the hotel 不用再说一遍，留下 to 就行。There's still time. 是安慰别人「还来得及」。", "tag": "chunk" },
+    { "id": "s3-u3-l2-e4", "day": "A", "type": "choice", "prompt": "同事很着急：The conference is next week, and I didn't book a hotel! 你安慰她：", "options": ["Don't worry. There's still time.", "Do you have a minute?", "Thanks, that's really helpful."], "answer": 0, "explainZh": "There's still time. 是「还来得及」，前面加 Don't worry. 安慰对方。Do you have a minute? 是问别人现在有没有空。", "tag": "chunk" },
+    { "id": "s3-u3-l2-e5", "day": "A", "type": "builder", "zh": "我今天得给他们打个电话。", "words": ["I", "need", "to", "call", "them", "today."], "extra": ["calling", "for"], "explainZh": "need 后面接动作时用 need to + 动词原形：I need to call them.", "tag": "verb-pattern" },
+
+    { "id": "s3-u3-l2-e6", "day": "B", "type": "choice", "prompt": "I need ___ the hotel today.", "options": ["to call", "call", "calling"], "answer": 0, "explainZh": "need 后面接动作：need to + 动词原形。I need call… 漏了 to。", "tag": "verb-pattern" },
+    { "id": "s3-u3-l2-e7", "day": "B", "type": "cloze", "sentence": "Tom agreed ___ dinner with Lee after the conference.", "answers": ["to have", "to eat"], "hintZh": "agree 后面接 to + 动词原形；「吃晚饭」。", "explainZh": "agree to + 动词原形：Tom agreed to have dinner with Lee. 时态变在 agreed 上，to 后面用原形 have。", "tag": "verb-pattern" },
+    { "id": "s3-u3-l2-e8", "day": "B", "type": "cloze", "sentence": "Are you planning ___ anything after the conference?", "answers": ["to do"], "hintZh": "plan 后面接什么形式？想想「做（什么事）」用哪个动词。", "explainZh": "plan to + 动词原形：Are you planning to do anything? 进行时 planning 要双写 n。", "tag": "verb-pattern" },
+    { "id": "s3-u3-l2-e9", "day": "B", "type": "transform", "from": "Did you book the hotel?", "instructionZh": "用 remember to 改写：你记得订酒店了吗？", "answers": ["Did you remember to book the hotel?"], "hintZh": "Did you + remember + to + 动词原形 …?", "explainZh": "did 已经表示过去，后面的 remember 用原形，to 后面的 book 也用原形：Did you remember to book the hotel?", "tag": "verb-pattern" },
+    { "id": "s3-u3-l2-e10", "day": "B", "type": "transform", "from": "I'm going to take only a carry-on.", "instructionZh": "用 decided to 改写：我（已经）决定只带一个登机箱。", "answers": ["I decided to take only a carry-on.", "I decided to only take a carry-on."], "hintZh": "decide 的过去式 + to + 动词原形。", "explainZh": "decided to + 动词原形：I decided to take only a carry-on. 不说 decided to took。", "tag": "verb-pattern" },
+    { "id": "s3-u3-l2-e11", "day": "B", "type": "matching", "promptZh": "把英文和中文配成对。", "pairs": [
+      { "left": "pack", "right": "收拾（行李）" },
+      { "left": "advice", "right": "建议；忠告" },
+      { "left": "direct flight", "right": "直飞航班" },
+      { "left": "jet lag", "right": "时差反应" },
+      { "left": "aisle seat", "right": "靠过道的座位" }
+    ], "explainZh": "aisle 里的 s 不发音，读 /aɪl/，和 I'll 同音。jet lag 是坐长途飞机以后又困又累的感觉；time difference 只是两地的时差。", "tag": "vocab" },
+    { "id": "s3-u3-l2-e12", "day": "B", "type": "choice", "prompt": "It's my first time abroad. Could you give me some ___?", "options": ["advice", "advices", "an advice"], "answer": 0, "explainZh": "advice（建议）不能数，没有复数，也不加 a：some advice。想说「一条建议」可以说 a piece of advice。", "tag": "countable" },
+    { "id": "s3-u3-l2-e13", "day": "B", "type": "cloze", "sentence": "It's my first time ___, so I'm a little nervous.", "answers": ["abroad"], "options": ["abroad", "to abroad", "in abroad"], "explainZh": "abroad 本身就是「在国外、到国外」，前面不加 to 或 in：go abroad, my first time abroad。", "tag": "vocab" },
+    { "id": "s3-u3-l2-e14", "day": "B", "type": "choice", "prompt": "We ___ take the train. We're going to fly.", "options": ["decided not to", "decided don't", "not decided to"], "answer": 0, "explainZh": "「决定不做」：decided not to + 动词原形，not 放在 to 前面。", "tag": "verb-pattern" },
+    { "id": "s3-u3-l2-e15", "day": "B", "type": "appropriate", "situationZh": "这是你第一次出国。你想请一位常去美国出差的同事给你一些建议，她正坐在工位上。", "prompt": null, "options": [
+      { "en": "Do you have a minute? Could you give me some advice about my trip?", "level": "good", "noteZh": "先问她现在有没有空，再用 Could you…? 请她帮忙，礼貌又自然。" },
+      { "en": "Give me some advice about my trip.", "level": "blunt", "noteZh": "意思对，可是祈使句像在下命令，也没管她现在忙不忙。" },
+      { "en": "Do you have a minute? I can give you some advice about my trip.", "level": "wrong", "noteZh": "意思反了：变成你要给她建议。她会觉得奇怪：你还没去过，怎么给我建议？" }
+    ], "tag": "register" },
+
+    { "id": "s3-u3-l2-e16", "day": "C", "type": "dictation", "text": "Did you remember to book the hotel?", "hintZh": "七个词，问对方有没有记得做一件事。", "explainZh": "remember to 中间的 to 读得很轻，别漏写；hotel 的重音在后面 /hoʊˈtel/。", "tag": "dictation" },
+    { "id": "s3-u3-l2-e17", "day": "C", "type": "dictation", "text": "Try to sleep on the plane.", "hintZh": "六个词，Anna 给 Lee 的建议。", "explainZh": "try to 连读，to 很轻；plane 是飞机，别写成 plan。", "tag": "dictation" },
+    { "id": "s3-u3-l2-e18", "day": "C", "type": "transform", "from": "Don't forget your charger.", "instructionZh": "用 Remember to… 改写，意思不变：记得带上你的充电器。", "answers": ["Remember to bring your charger.", "Remember to take your charger.", "Remember to pack your charger."], "hintZh": "Remember to + 一个动词（带上、装上）+ your charger。", "explainZh": "Don't forget… 和 Remember to… 意思一样。remember 后面接 to + 动词原形，要说出做什么：Remember to bring your charger.", "tag": "verb-pattern" },
+    { "id": "s3-u3-l2-e19", "day": "C", "type": "choice", "prompt": "读物里，Lee 为什么想要靠过道的座位？", "options": ["他打算在飞机上常常起来走走", "他想看窗外的风景", "靠窗的座位都订满了"], "answer": 0, "explainZh": "读物里说：He asked for an aisle seat, because he plans to get up and walk a lot. 坐在过道边，起身不用打扰别人。", "tag": "reading" }
+  ],
+  "reader": {
+    "titleEn": "Lee's list",
+    "titleZh": "Lee 的清单",
+    "sentences": [
+      { "en": "Lee is flying to San Francisco next Thursday, and he has a lot to do.", "zh": "Lee 下星期四要飞去旧金山，要做的事很多。" },
+      { "en": "On Thursday evening, he made a list.", "zh": "星期四晚上，他列了一张清单。" },
+      { "en": "First, he needs to book a hotel near the conference.", "zh": "第一，他得订一家离会场近的酒店。" },
+      { "en": "He forgot to do it last week, so he's going to call the Park Hotel tonight.", "zh": "上星期他忘了订，所以今晚要给 Park Hotel 打电话。" },
+      { "en": "Second, he needs to print the schedule of the conference.", "zh": "第二，他得把会议日程打印出来。" },
+      { "en": "His passport and visa are ready, and they're in his bag.", "zh": "护照和签证都准备好了，放在他的包里。" },
+      { "en": "It's his first time abroad, so he's a little nervous.", "zh": "这是他第一次出国，所以有点紧张。" },
+      { "en": "Anna gave him some good advice: \"Try to sleep on the plane.\"", "zh": "Anna 给了他一个好建议：「在飞机上尽量睡一会儿。」" },
+      { "en": "He asked for an aisle seat, because he plans to get up and walk a lot.", "zh": "他要了一个靠过道的座位，因为他打算在飞机上常常起来走走。" },
+      { "en": "He hopes to speak a lot of English at the conference.", "zh": "他希望在会上多说英语。" },
+      { "en": "He promised to bring some Chinese tea for Tom.", "zh": "他答应给 Tom 带些中国茶。" },
+      { "en": "And Tom agreed to take him to a famous restaurant after the conference.", "zh": "Tom 也答应会后带他去一家有名的饭馆。" },
+      { "en": "Lee decided to take only a carry-on, so packing is easy.", "zh": "Lee 决定只带一个登机箱，所以收拾行李很简单。" },
+      { "en": "On the last line of his list, he wrote, \"Don't forget the charger!\"", "zh": "清单的最后一行，他写着：「别忘了充电器！」" },
+      { "en": "Last year, he forgot to pack it on a business trip.", "zh": "去年出差，他就忘了带。" }
+    ]
+  },
+  "output": {
+    "promptZh": "写 4–5 句话，说说你下一次出行（或者下周）的安排：需要做什么、希望做什么、已经决定了什么、千万别忘了什么。每句都用一个「动词 + to + 动词原形」，至少用 3 个不同的动词。",
+    "templates": ["Before my trip, I need to ___.", "I hope to ___.", "I decided to ___.", "I'm planning to ___.", "I promised to ___.", "I need to remember to ___."],
+    "checklistZh": [
+      "动词后面接 to + 动词原形：need to call，不说 need call",
+      "to 后面用原形：decided to take，不说 decided to took",
+      "至少用了 3 个不同的动词：need、hope、plan、decide、promise、remember……",
+      "时态变在前面的动词上：I decided…、I'm planning…"
+    ],
+    "anchors": {
+      "fail": { "en": "I need book a hotel. I hope see my cousin. I decided to took the train. Remember pack.", "noteZh": "need、hope 后面漏了 to；decided to 后面要用原形 take；Remember pack. 漏了 to，也没说带什么。" },
+      "pass": { "en": "Before my trip, I need to book a hotel. I hope to see my cousin in Xi'an. I decided to take the train. I need to remember to pack my charger.", "noteZh": "达标：四句都用了「动词 + to + 动词原形」，用了 need、hope、decide、remember 四个不同的动词，to 后面都是原形。" },
+      "good": { "en": "Next month I'm going to Xi'an for a conference. Before my trip, I need to book a hotel near the conference and print the schedule. I decided to take the train because it's more comfortable than the plane. My cousin lives there, and she agreed to have dinner with me on Friday. I hope to see some old friends, too. And I need to remember to pack my charger. I always forget to!", "noteZh": "优秀：安排具体，用了 need、decide、agree、hope、remember、forget 六个动词；用 because 说理由；最后用 I always forget to! 把动词省掉，很地道。" }
+    }
+  }
+}

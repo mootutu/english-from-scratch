@@ -1,0 +1,38 @@
+{
+  "id": "g_negative_questions",
+  "stage": 3,
+  "titleZh": "否定疑问句：Don't you…? Aren't you…? 怎么回答",
+  "titleEn": "Negative questions",
+  "explainZh": [
+    "否定疑问句就是用 don't / doesn't / didn't / isn't / aren't / can't 开头的问句：Don't you eat spicy food? Aren't you hungry? Isn't the cafeteria open? 说话的人常常是有点惊讶，或者心里有个想法、想让对方确认：「你不是……吗？」「难道你不……？」。",
+    "形式和普通问句一样（见「疑问句的完整规则：助动词、语序、介词放句末」），只是助动词加了 n't：Don't you…? Doesn't he…? Didn't you…? Aren't you…? Isn't it…? Can't you…? 后面的动词照样用原形：Didn't you go?，不说 Didn't you went?",
+    "回答只看事实，和回答普通问句完全一样（简短回答 S1 学过，见「Do / Does 问句和简短回答」「be 动词：否定、疑问和简短回答」）：吃就是 Yes, I do.，不吃就是 No, I don't.；饿就是 Yes, I am.，不饿就是 No, I'm not. 问题里有没有 not，都不影响回答。",
+    "中文正好相反：「你不吃辣吗？」——「对，我不吃」，用「对」来同意对方的话。照中文说 Yes. 或 Yes, I don't.，英语里意思就反了，对方会以为你喜欢吃辣。记住：Yes 后面一定是肯定（Yes, I do. / Yes, I am.），No 后面一定是否定（No, I don't. / No, I'm not.），两边不能混。",
+    "只说一个 Yes 或 No 容易让人误会，最好把简短回答说完整，再补一句说明：No, I don't. Not these days. It's bad for my stomach. / Yes, I am! I didn't have breakfast.",
+    "U1 学过的 Why don't we…? 是提建议（见「提建议：Let's / Why don't we…? / How about…? / We could…」），不是这种否定疑问句，回答 Good idea. 或 I'm not sure about that."
+  ],
+  "table": {
+    "head": ["问句", "事实", "回答"],
+    "rows": [
+      ["Don't you eat spicy food?", "不吃", "No, I don't."],
+      ["Don't you eat spicy food?", "吃", "Yes, I do."],
+      ["Aren't you hungry?", "饿了", "Yes, I am."],
+      ["Aren't you hungry?", "不饿", "No, I'm not."],
+      ["Didn't you pass the exam?", "通过了", "Yes, I did."],
+      ["Isn't the cafeteria open?", "还没开", "No, it isn't."]
+    ]
+  },
+  "examples": [
+    { "en": "Don't you eat spicy food? — No, I don't. Not these days. It's bad for my stomach.", "zh": "你不吃辣吗？——对，我最近不吃。吃辣的我胃不舒服。" },
+    { "en": "Aren't you hungry? — Yes, I am. I didn't have breakfast.", "zh": "你不饿吗？——不，我饿了。我没吃早饭。" },
+    { "en": "Aren't you from Chengdu? — Yes, I am.", "zh": "你不是成都人吗？——是啊，我是。" },
+    { "en": "Didn't you go to class last night? — No, I didn't. I worked late.", "zh": "你昨晚没去上课吗？——没去，我加班到很晚。" },
+    { "en": "Isn't the cafeteria food good? — It's OK.", "zh": "食堂的饭不好吃吗？——还行。" }
+  ],
+  "pitfallZh": "最常见的问题是照中文的「对」来回答：Don't you eat spicy food? — Yes.（想说「对，我不吃」），可英语的 Yes 意思是「我吃」。回答前先想事实：不吃就说 No, I don't.，吃就说 Yes, I do.。也别说 Yes, I don't. 或 No, I do.，Yes 和 No 要和后面的话一致。",
+  "quick": [
+    { "type": "choice", "prompt": "Don't you like coffee? — ___（你不喜欢咖啡）", "options": ["No, I don't.", "Yes, I don't.", "Yes."], "answer": 0, "explainZh": "回答只看事实：不喜欢就是 No, I don't.。Yes 的意思是「我喜欢」。" },
+    { "type": "choice", "prompt": "Aren't you tired? — ___（你很累）", "options": ["Yes, I am.", "No, I am.", "Yes, I'm not."], "answer": 0, "explainZh": "累就是 Yes, I am.。Yes 后面跟肯定，No 后面跟否定。" },
+    { "type": "choice", "prompt": "___ you go to the meeting yesterday?", "options": ["Didn't", "Don't", "Weren't"], "answer": 0, "explainZh": "yesterday 是过去，动词 go 是原形，用 Didn't you go…?" }
+  ]
+}

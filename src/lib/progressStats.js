@@ -103,6 +103,24 @@ export function stageLessonProgress(stage, progress) {
   return { done, planned, share: planned ? Math.min(1, done / planned) : 0 }
 }
 
+/** Each stage's gate (passing it, or soft-unlocking it, closes the stage). */
+const STAGE_GATE = { 0: 'test_s0', 1: 'test_s1', 2: 'test_s2', 3: 'test_s3' }
+
+/**
+ * Is the learner's stage finished? Every planned lesson of it exists and is done, and its gate exists
+ * and is passed or soft-unlocked. For S0–S2 that also opens the next stage (learnerStage moves on), so
+ * in practice this is true only for the last stage the site has: S3 done while S4 is being made.
+ */
+export function stageFinished(stage, progress) {
+  const planned = STAGE_PLAN[stage]?.lessons || 0
+  const list = STAGE_LESSONS[stage] || []
+  const lessonRecs = isPlainObject(progress?.lessons) ? progress.lessons : {}
+  if (!planned || list.length < planned || !list.every((l) => lessonRecs[l.id]?.status === 'done')) return false
+  const gateId = STAGE_GATE[stage]
+  const rec = progress?.tests?.[gateId]
+  return Boolean(gateId && testsById[gateId] && (rec?.passedAt || rec?.softUnlocked))
+}
+
 /* ------------------------------------------------------------------ 1. words learnt */
 
 const WORD_KIND_BY_PREFIX = { w_: 'phonics', sw_: 'sight', lx_: 'lex', iv_: 'irr', rw_: 'rw' }
@@ -188,7 +206,7 @@ export const SKILL_AXES = [
  *   listening, dialogue, pairs, letter-sound (S0: telling sounds
  *     apart by ear is the first listening skill)                  → 听力
  *   reading                                                       → 阅读
- *   writing                                                       → 写作
+ *   writing, email (the S3 gate's email, M4b)                     → 写作
  *   speaking, appropriate                                         → 口语
  * `appropriate` (pick the polite / natural reply in a situation) is pragmatics: choosing what to *say*
  * to a person, the skill the role-play and 真人口语 train. It is not grammar (all three options are
@@ -207,6 +225,7 @@ export const SKILL_AXIS_OF = {
   'letter-sound': 'listening',
   reading: 'reading',
   writing: 'writing',
+  email: 'writing',
   speaking: 'speaking',
   appropriate: 'speaking',
 }
@@ -424,16 +443,23 @@ export function estimateFinish(state, now = new Date()) {
 
 /* ------------------------------------------------------------------ everything for the page */
 
+/**
+ * stageDone: the learner's stage is finished (stageFinished: S3 done while S4 is being made); then
+ * nextPlan is the stage after it and the word reference is that stage's line (where the learner heads).
+ */
 export function progressSummary(state, now = new Date()) {
   const progress = state?.progress || {}
   const stage = learnerStage(progress)
   const words = wordsLearnt(state?.srs)
+  const stageDone = stageFinished(stage, progress) && stage + 1 < STAGE_PLAN.length
   return {
     stage,
     stagePlan: STAGE_PLAN[stage],
+    stageDone,
+    nextPlan: stageDone ? STAGE_PLAN[stage + 1] : null,
     stageLessons: stageLessonProgress(stage, progress),
     words,
-    reference: wordReference(stage, words.words),
+    reference: wordReference(stageDone ? stage + 1 : stage, words.words),
     skills: skillScores(state, now),
     weeks: weeklyMinutes(state?.log, now, 12),
     finish: estimateFinish(state, now),

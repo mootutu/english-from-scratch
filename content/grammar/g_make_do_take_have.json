@@ -1,0 +1,37 @@
+{
+  "id": "g_make_do_take_have",
+  "stage": 3,
+  "titleZh": "make / do / take / have 的固定搭配：开会、做决定、休息一下",
+  "titleEn": "Collocations with make, do, take and have",
+  "explainZh": [
+    "中文的「做决定」「犯错」「开会」「休息一下」，动词各不相同，英语也一样：选哪个动词要看后面的名词，不能按中文一个字一个字地翻。这种固定搭配要整块记：make a decision（做决定），不说 do a decision；take a break（休息一下），不说 make a break。",
+    "make 多和「做出、弄出一个东西或结果」搭配：make a decision（做决定）、make a mistake（犯错）。学过的还有 make plans、make a reservation、make an appointment、make a phone call、make copies、make progress。",
+    "do 多和工作、任务、活动搭配：do a project（做项目）、do your best（尽力）。学过的还有 do homework、do the dishes（S2）、do a good job、do well。",
+    "take 多和「花一点时间做一件事」以及「拿、坐」搭配：take a break（休息一下）、take notes（记笔记）。学过的还有 take a shower、take a nap、take photos（S2）、take a day off、take a taxi、take medicine、take a class。",
+    "have 多和活动、吃饭、生病搭配：have a meeting（开会）、have a chat（聊一聊）。学过的还有 have lunch、have breakfast、have a fever、have a good flight。",
+    "动词照常变时态，后面的部分不变：I made a mistake. We're having a meeting at three. Did you take notes? do your best 里的 your 跟着主语换：I'll do my best. She did her best."
+  ],
+  "table": {
+    "head": ["动词", "本课新学", "学过的（复习）"],
+    "rows": [
+      ["make", "make a decision, make a mistake", "make plans, make a reservation, make an appointment, make a phone call, make copies, make progress"],
+      ["do", "do a project, do your best", "do homework, do the dishes, do a good job, do well"],
+      ["take", "take a break, take notes", "take a shower, take a nap, take photos, take a day off, take a taxi, take medicine, take a class"],
+      ["have", "have a meeting, have a chat", "have lunch, have a fever, have a good flight"]
+    ]
+  },
+  "examples": [
+    { "en": "We have to make a decision today.", "zh": "我们今天得做个决定。" },
+    { "en": "Sorry, I made a mistake.", "zh": "对不起，我弄错了。" },
+    { "en": "We're having a meeting at three.", "zh": "我们三点开会。" },
+    { "en": "Can you take notes? — Sure.", "zh": "你能记一下笔记吗？——没问题。" },
+    { "en": "Why don't we take a break?", "zh": "我们休息一下吧？" },
+    { "en": "Don't worry. I'll do my best.", "zh": "别担心，我会尽力的。" }
+  ],
+  "pitfallZh": "最常见的是照中文「做」都用 do：do a decision、do a mistake，要说 make a decision、make a mistake。「开会」不说 open a meeting，说 have a meeting；「休息一下」不说 make a break，说 take a break。记的时候整块记，不要只记一个动词。",
+  "quick": [
+    { "type": "choice", "prompt": "We have to ___ a decision today.", "options": ["make", "do", "take"], "answer": 0, "explainZh": "「做决定」是 make a decision。" },
+    { "type": "choice", "prompt": "Let's ___ a break. We started at two.", "options": ["take", "make", "do"], "answer": 0, "explainZh": "「休息一下」是 take a break。" },
+    { "type": "choice", "prompt": "Sorry, I ___ a mistake in the report.", "options": ["made", "did", "had"], "answer": 0, "explainZh": "「犯错」是 make a mistake，过去式 made a mistake。" }
+  ]
+}
