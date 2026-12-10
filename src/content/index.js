@@ -8,6 +8,7 @@ import testS0 from '../../content/tests/s0.json'
 import testS1 from '../../content/tests/s1.json'
 import s1TestBank from '../../content/tests/s1-bank.json'
 import testS2 from '../../content/tests/s2.json'
+import testS3 from '../../content/tests/s3.json'
 import irregularVerbs from '../../content/s2/irregular-verbs.json'
 import writeTasks from '../../content/write/tasks.json'
 import links from '../../content/links.json'
@@ -26,14 +27,16 @@ const s2Chunks = byFile(import.meta.glob('../../content/s2/chunks/*.json', { eag
 const s2StoryModules = import.meta.glob('../../content/s2/stories/*.json', { eager: true, import: 'default' })
 // S2 gate bank: one file per part (content/tests/s2-<part>-bank.json, README "M3b additions").
 const s2BankModules = import.meta.glob('../../content/tests/s2-*-bank.json', { eager: true, import: 'default' })
+// S3 gate bank: one file per part (content/tests/s3-<part>-bank.json, README "M4b additions").
+const s3BankModules = import.meta.glob('../../content/tests/s3-*-bank.json', { eager: true, import: 'default' })
 // Stage S3 (M4): lessons, per-unit words/phrases/chunks, readers (emails, notices, profiles, stories), unit quizzes.
 const s3LessonModules = import.meta.glob('../../content/s3/lessons/*.json', { eager: true, import: 'default' })
 const s3Lexicon = byFile(import.meta.glob('../../content/s3/lexicon/*.json', { eager: true, import: 'default' }))
 const s3Chunks = byFile(import.meta.glob('../../content/s3/chunks/*.json', { eager: true, import: 'default' }))
 const s3ReaderModules = import.meta.glob('../../content/s3/readers/*.json', { eager: true, import: 'default' })
-// Unit quizzes (content/tests/quiz-s3-uN.json) and their shared bank (content/tests/quiz-s3-bank.json), README "M4a additions".
+// Unit quizzes (content/tests/quiz-s3-uN.json) and their bank, one file per unit (content/tests/quiz-s3-bank-uN.json), README "M4a/M4b additions".
 const quizModules = import.meta.glob('../../content/tests/quiz-s3-u*.json', { eager: true, import: 'default' })
-const quizBankModules = import.meta.glob('../../content/tests/quiz-s3-bank.json', { eager: true, import: 'default' })
+const quizBankModules = import.meta.glob('../../content/tests/quiz-s3-bank*.json', { eager: true, import: 'default' })
 const grammarModules = import.meta.glob('../../content/grammar/*.json', { eager: true, import: 'default' })
 
 /** `chunks` = S0 survival chunks (the Chunks page); S1 lesson chunks are `s1Chunks`. */
@@ -65,6 +68,23 @@ export const s2TestBank = Object.keys(s2BankModules)
       return bank
     },
     { grammar: [], listening: [], reading: [], writing: null, speaking: null },
+  )
+
+/**
+ * Question bank for the S3 gate, merged from content/tests/s3-*-bank.json:
+ * { grammar: [], appropriate: [], listening: [], reading: [], writing: {…}|null, speaking: {…}|null } (README "M4b additions").
+ */
+export const s3TestBank = Object.keys(s3BankModules)
+  .sort()
+  .reduce(
+    (bank, k) => {
+      for (const [key, val] of Object.entries(s3BankModules[k] || {})) {
+        if (Array.isArray(val)) bank[key] = [...(bank[key] || []), ...val]
+        else if (val != null) bank[key] = val
+      }
+      return bank
+    },
+    { grammar: [], appropriate: [], listening: [], reading: [], writing: null, speaking: null },
   )
 
 /** Stage S2 standard lessons in order (ids `s2-uU-lL`, same schema as S1). */
@@ -130,6 +150,7 @@ export const testsById = {
   [testS0.id]: testS0,
   [testS1.id]: testS1,
   [testS2.id]: testS2,
+  [testS3.id]: testS3,
   ...Object.fromEntries(quizzes.map((q) => [q.id, q])),
 }
 

@@ -92,7 +92,7 @@ const s1Chunks = flatDir('s1/chunks')
 const s1Lessons = readDir('s1/lessons').sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0))
 const grammarCards = readDir('grammar')
 // M2b: tests/*-bank.json are question banks (tests/s1-bank.json), not gate configs.
-const isBankFile = (name) => /-bank$/.test(name)
+const isBankFile = (name) => /-bank(-u\d+)?$/.test(name)
 // M4a: tests/quiz-s3-uN.json are unit quizzes (kind "quiz"), checked apart from the stage gates.
 const isQuizFile = (name) => /^quiz-/.test(name)
 const tests = readDir('tests').filter((t) => !isBankFile(t.name) && !isQuizFile(t.name))
@@ -111,7 +111,19 @@ const s3Lexicon = flatDir('s3/lexicon')
 const s3Chunks = flatDir('s3/chunks')
 const s3Lessons = readDir('s3/lessons').sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0))
 const s3Readers = readDir('s3/readers').sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0))
-const quizBankRaw = optionalJson('tests/quiz-s3-bank.json')
+// Unit-quiz bank, one file per unit (tests/quiz-s3-bank-uN.json, README "M4b additions"); arrays concatenate.
+const quizBankFiles = existsSync(join(root, 'tests'))
+  ? readdirSync(join(root, 'tests')).filter((f) => /^quiz-s3-bank.*\.json$/.test(f)).sort()
+  : []
+const quizBankRaw = quizBankFiles.length
+  ? quizBankFiles.reduce((bank, f) => {
+      const part = readJson(`tests/${f}`)
+      for (const [k, v] of Object.entries(part && typeof part === 'object' ? part : {})) {
+        if (Array.isArray(v)) bank[k] = [...(bank[k] || []), ...v]
+      }
+      return bank
+    }, {})
+  : null
 const writeTasksRaw = optionalJson('write/tasks.json')
 const linksRaw = optionalJson('links.json')
 const irregularVerbs = Array.isArray(irregularRaw) ? irregularRaw : []
@@ -2112,7 +2124,7 @@ for (const { file, name, data: q } of quizConfigs) {
 
 /* ---------- M4a: unit-quiz bank (tests/quiz-s3-bank.json) ---------- */
 if (quizBankRaw != null || quizConfigs.length) {
-  const where = 'tests/quiz-s3-bank.json'
+  const where = 'tests/quiz-s3-bank-uN.json'
   const bank = quizBankRaw && typeof quizBankRaw === 'object' && !Array.isArray(quizBankRaw) ? quizBankRaw : null
   if (!quizBankRaw) err(`${where}: missing (the unit quizzes draw grammar, listening and appropriate from it)`)
   else if (!bank) err(`${where}: must be an object { "grammar": [], "listening": [], "appropriate": [] }`)
